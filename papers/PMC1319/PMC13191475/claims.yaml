@@ -63,6 +63,7 @@ claims:
     comparator:
       kind: cell_line
       label: NCM460
+      id: CVCL_0460
   reported_stats:
     stars: 3
     read_from_figure: true
@@ -76,6 +77,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
     unit: months
   direction: decrease
   context_id: ctx_tissue
@@ -673,6 +675,7 @@ claims:
     measures:
       kind: cellular_component
       label: mitochondrion
+      id: GO:0005739
   direction: increase
   context_id: ctx_sw620
   claim_type: qualitative_result
@@ -1701,6 +1704,7 @@ claims:
     measures:
       kind: cellular_component
       label: mitochondrion
+      id: GO:0005739
   direction: decrease
   context_id: ctx_rescue
   claim_type: qualitative_result

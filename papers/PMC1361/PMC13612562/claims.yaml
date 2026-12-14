@@ -1,0 +1,597 @@
+schema_version: '0.4'
+paper_id: PMC13612562
+claims:
+- claim_id: PMC13612562.c01
+  subject:
+    kind: measured_outcome
+    label: T/NK cell percentage
+  predicate: differs_between
+  object:
+    kind: other
+    label: primary tumour tissue
+    description: the HCC07T primary hepatocellular carcinoma sample of patient HCC07
+  direction: decrease
+  context_id: ctx_hcc07
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-tumour liver
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e01
+  magnitude: 20.0% of Tumor cells against 66.5% of Normal cells
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
+  rests_on: both
+  locator:
+    section: Results
+    quote: T/NK cells represented 66.5% of Normal cells, compared with 12.9% of PVTT cells and 20.0% of Tumor cells (Figure
+      2C).
+    figure_or_table: Figure 2C
+- claim_id: PMC13612562.c02
+  subject:
+    kind: measured_outcome
+    label: T/NK cell percentage
+  predicate: differs_between
+  object:
+    kind: other
+    label: portal vein tumour thrombus tissue
+    description: the HCC07P portal vein tumour thrombus sample of patient HCC07
+  direction: decrease
+  context_id: ctx_hcc07
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-tumour liver
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e01
+  magnitude: 12.9% of PVTT cells against 66.5% of Normal cells
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
+  rests_on: both
+  locator:
+    section: Results
+    quote: T/NK cells represented 66.5% of Normal cells, compared with 12.9% of PVTT cells and 20.0% of Tumor cells (Figure
+      2C).
+    figure_or_table: Figure 2C
+- claim_id: PMC13612562.c03
+  subject:
+    kind: measured_outcome
+    label: fraction of cells in G2/M phase
+  predicate: differs_between
+  object:
+    kind: other
+    label: portal vein tumour thrombus tissue
+    description: the HCC07P portal vein tumour thrombus sample of patient HCC07
+  direction: increase
+  context_id: ctx_hcc07
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-tumour liver
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e02
+  magnitude: 17.1% against 4.9%
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
+  rests_on: both
+  locator:
+    section: Results
+    quote: 'Cell-cycle phase composition varied across the three tissue compartments: Normal: G1 66.4%, S 28.7%, and G2/M
+      4.9%, PVTT: G1 59.4%, S 23.6%, and G2/M 17.1%, and Tumor: G1 63.3%, S 22.0%, and G2/M 14.7% (Figure 3A).'
+    figure_or_table: Figure 3A
+- claim_id: PMC13612562.c04
+  subject:
+    kind: rna
+    label: TNFRSF18
+    id: ENSG00000186891
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: TNFRSF4
+    id: ENSG00000186827
+  direction: increase
+  context_id: ctx_hcc07
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e03
+  magnitude: r = 0.46
+  notes: Pearson correlation across single cells of one patient, retained by a 0.30 absolute-correlation threshold. No p value
+    is given and no correction for the number of gene pairs is reported.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Thresholded gene-correlation analysis retained TNFRSF18-TNFRSF4 (r = 0.46) and MASP2-AKR7A3 (r = 0.38) among the
+      displayed highly variable genes (Figure 4D).
+    figure_or_table: Figure 4D
+- claim_id: PMC13612562.c05
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  direction: present
+  context_id: ctx_hcc07
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e04
+  notes: NKG7 signal falls in the region of the shared UMAP embedding annotated as T/NK cells. The resource annotation merges
+    T and NK cells into one label, so this does not separate NK cells from T cells.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Feature plots localized CD3D, CD8A, NKG7, and CD14 expression to distinct regions of the shared UMAP embedding
+      (Figure 5A).
+    figure_or_table: Figure 5A
+- claim_id: PMC13612562.c06
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: other
+    label: primary tumour tissue
+    description: the HCC07T primary hepatocellular carcinoma sample of patient HCC07
+  direction: decrease
+  context_id: ctx_hcc07
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-tumour liver
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e05
+  reported_stats:
+    read_from_figure: true
+  notes: 'Read from the panels: in Figure 6D the Normal density carries a broad high-NKG7 shoulder that the Tumor and PVTT
+    densities lack, and in Figure 6E NKG7 is the strongest positive block in the Normal columns. The text names the panels
+    without stating a direction. All single-cell comparisons come from one patient (HCC07), so the unit of replication is
+    a single donor and the percentages are not evidence of a difference between patients.'
+  rests_on: figure
+  locator:
+    section: Results
+    quote: Per-cell distributions of CD3D, CD8A, NKG7, CD14, and CD68 are shown in Figure 5D.
+    figure_or_table: Figure 6D, Figure 6E
+- claim_id: PMC13612562.c07
+  subject:
+    kind: rna
+    label: CD3D
+    id: ENSG00000167286
+  predicate: differs_between
+  object:
+    kind: other
+    label: primary tumour tissue
+    description: the HCC07T primary hepatocellular carcinoma sample of patient HCC07
+  direction: decrease
+  context_id: ctx_hcc07
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-tumour liver
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e05
+  reported_stats:
+    read_from_figure: true
+  notes: Read from the Figure 6E clustermap, where CD3D is positive across the Normal columns and negative across the PVTT
+    and Tumor columns. All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor
+    and the percentages are not evidence of a difference between patients.
+  rests_on: figure
+  locator:
+    section: Results
+    quote: Per-cell distributions of CD3D, CD8A, NKG7, CD14, and CD68 are shown in Figure 5D.
+    figure_or_table: Figure 6E
+- claim_id: PMC13612562.c08
+  subject:
+    kind: measured_outcome
+    label: myeloid cell percentage
+  predicate: differs_between
+  object:
+    kind: other
+    label: primary tumour tissue
+    description: the HCC07T primary hepatocellular carcinoma sample of patient HCC07
+  direction: increase
+  context_id: ctx_hcc07
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-tumour liver
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e06
+  magnitude: 46.5% against 22.4%
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In the observed samples, T/NK cells accounted for 66.5% of Normal cells and 20.0% of Tumor cells, whereas the corresponding
+      Normal and Tumor percentages were 22.4% and 46.5% for Myeloid cells, 1.4% and 16.7% for Hepatocyte cells, and 4.6% and
+      14.7% for B cells (Figure 7E).
+    figure_or_table: Figure 7E
+- claim_id: PMC13612562.c09
+  subject:
+    kind: measured_outcome
+    label: hepatocyte percentage
+  predicate: differs_between
+  object:
+    kind: other
+    label: primary tumour tissue
+    description: the HCC07T primary hepatocellular carcinoma sample of patient HCC07
+  direction: increase
+  context_id: ctx_hcc07
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-tumour liver
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e06
+  magnitude: 16.7% against 1.4%
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In the observed samples, T/NK cells accounted for 66.5% of Normal cells and 20.0% of Tumor cells, whereas the corresponding
+      Normal and Tumor percentages were 22.4% and 46.5% for Myeloid cells, 1.4% and 16.7% for Hepatocyte cells, and 4.6% and
+      14.7% for B cells (Figure 7E).
+    figure_or_table: Figure 7E
+- claim_id: PMC13612562.c10
+  subject:
+    kind: measured_outcome
+    label: B cell percentage
+  predicate: differs_between
+  object:
+    kind: other
+    label: primary tumour tissue
+    description: the HCC07T primary hepatocellular carcinoma sample of patient HCC07
+  direction: increase
+  context_id: ctx_hcc07
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-tumour liver
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e06
+  magnitude: 14.7% against 4.6%
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In the observed samples, T/NK cells accounted for 66.5% of Normal cells and 20.0% of Tumor cells, whereas the corresponding
+      Normal and Tumor percentages were 22.4% and 46.5% for Myeloid cells, 1.4% and 16.7% for Hepatocyte cells, and 4.6% and
+      14.7% for B cells (Figure 7E).
+    figure_or_table: Figure 7E
+- claim_id: PMC13612562.c11
+  subject:
+    kind: rna
+    label: KLRF1
+    id: ENSG00000150045
+  predicate: differs_between
+  object:
+    kind: other
+    label: primary tumour tissue
+    description: the HCC07T primary hepatocellular carcinoma sample of patient HCC07
+  direction: decrease
+  context_id: ctx_hcc07
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-tumour liver
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e07
+  magnitude: mean-expression ratio −5.54 at the Normal end of the ranking
+  notes: KLRF1 encodes NKp80, an NK cell receptor, and sits among the three genes most shifted towards adjacent normal liver.
+    The ranking statistic is a mean-expression ratio, not a tested fold change. All single-cell comparisons come from one
+    patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between
+    patients.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The mean-expression ratio ranking placed SPP1 (6.20), IGHV3-73 (6.07), and IGLV1-44 (5.97) at the Tumor end of
+      the display and FCN3 (−5.90), CD5L (−5.90), and KLRF1 (−5.54) at the Normal end (Figure 1A).
+    figure_or_table: Figure 1A
+- claim_id: PMC13612562.c12
+  subject:
+    kind: rna
+    label: SPP1
+    id: ENSG00000118785
+  predicate: differs_between
+  object:
+    kind: other
+    label: primary tumour tissue
+    description: the HCC07T primary hepatocellular carcinoma sample of patient HCC07
+  direction: increase
+  context_id: ctx_hcc07
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-tumour liver
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e07
+  magnitude: mean-expression ratio 6.20 at the Tumor end of the ranking
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The mean-expression ratio ranking placed SPP1 (6.20), IGHV3-73 (6.07), and IGLV1-44 (5.97) at the Tumor end of
+      the display and FCN3 (−5.90), CD5L (−5.90), and KLRF1 (−5.54) at the Normal end (Figure 1A).
+    figure_or_table: Figure 1A
+- claim_id: PMC13612562.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: M2 macrophage-conditioned medium
+      description: culture medium conditioned for 72 h by M2-polarised macrophages, used to simulate the tumour microenvironment
+  predicate: increases
+  object:
+    kind: rna
+    label: SPP1
+    id: ENSG00000118785
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: normal medium control
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e08
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: 3.47-fold in HepG2 and 3.29-fold in Huh-7
+  notes: n = 3 independent cultures per line; the authors call these results hypothesis-generating because of the limited
+    power.
+  rests_on: both
+  locator:
+    section: Results
+    quote: 'M2-conditioned cells demonstrated significant upregulation of SPP1 (HepG2: 3.47-fold, Huh-7: 3.29-fold; both p
+      < 0.001), CXCL8 (4.15-fold; 3.88-fold; p < 0.001), APOE (2.82-fold; 2.67-fold; p < 0.01), and CCL3 (2.61-fold; 2.44-fold;
+      p < 0.01) compared to controls.'
+    figure_or_table: Figure 8A, Figure 8B
+- claim_id: PMC13612562.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: M2 macrophage-conditioned medium
+      description: culture medium conditioned for 72 h by M2-polarised macrophages, used to simulate the tumour microenvironment
+  predicate: increases
+  object:
+    kind: rna
+    label: CXCL8
+    id: ENSG00000169429
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: normal medium control
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e08
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: 4.15-fold in HepG2 and 3.88-fold in Huh-7
+  rests_on: both
+  locator:
+    section: Results
+    quote: 'M2-conditioned cells demonstrated significant upregulation of SPP1 (HepG2: 3.47-fold, Huh-7: 3.29-fold; both p
+      < 0.001), CXCL8 (4.15-fold; 3.88-fold; p < 0.001), APOE (2.82-fold; 2.67-fold; p < 0.01), and CCL3 (2.61-fold; 2.44-fold;
+      p < 0.01) compared to controls.'
+    figure_or_table: Figure 8A, Figure 8B
+- claim_id: PMC13612562.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: M2 macrophage-conditioned medium
+      description: culture medium conditioned for 72 h by M2-polarised macrophages, used to simulate the tumour microenvironment
+  predicate: increases
+  object:
+    kind: rna
+    label: APOE
+    id: ENSG00000130203
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: normal medium control
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e08
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: 2.82-fold in HepG2 and 2.67-fold in Huh-7
+  rests_on: both
+  locator:
+    section: Results
+    quote: 'M2-conditioned cells demonstrated significant upregulation of SPP1 (HepG2: 3.47-fold, Huh-7: 3.29-fold; both p
+      < 0.001), CXCL8 (4.15-fold; 3.88-fold; p < 0.001), APOE (2.82-fold; 2.67-fold; p < 0.01), and CCL3 (2.61-fold; 2.44-fold;
+      p < 0.01) compared to controls.'
+    figure_or_table: Figure 8A, Figure 8B
+- claim_id: PMC13612562.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: M2 macrophage-conditioned medium
+      description: culture medium conditioned for 72 h by M2-polarised macrophages, used to simulate the tumour microenvironment
+  predicate: increases
+  object:
+    kind: protein
+    label: SPP1
+    id: ENSG00000118785
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: normal medium control
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e09
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: elevated in culture supernatant of both lines
+  notes: ELISA on supernatant; the text gives no fold change. IL-10, VEGFA, TGF-beta1, CXCL8 and CCL3 proteins were reported
+    in the same direction.
+  rests_on: both
+  locator:
+    section: Results
+    quote: ELISA quantification confirmed elevated protein levels of SPP1 (osteopontin), CXCL8 (IL-8), CCL3 (MIP-1α), IL-10,
+      VEGFA, and TGF-β1 in culture supernatants from both conditioned cell lines versus controls (all p < 0.01).
+    figure_or_table: Figure 8C, Figure 8D
+- claim_id: PMC13612562.c17
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: ionising irradiation
+      description: single-fraction irradiation of HCC cell lines at 0, 4, 8 or 12 Gy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: calreticulin surface exposure
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: dose_response
+    dose:
+      min: 0
+      max: 12
+      unit: Gy
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e10
+  reported_stats:
+    read_from_figure: true
+  magnitude: dose-dependent across 4 to 12 Gy
+  notes: The text asserts dose dependence for calreticulin exposure, HMGB1 secretion and ATP release without giving a trend
+    statistic.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Radiation dose-response experiments further demonstrated that irradiation (4–12 Gy) induced calreticulin surface
+      exposure, HMGB1 secretion, and ATP release in both HepG2 and Huh-7 cell lines in a dose-dependent manner, confirming
+      radiation-driven ICD signaling in HCC cells.
+    figure_or_table: Figure 8E
+- claim_id: PMC13612562.c18
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: M2 macrophage-conditioned medium
+      description: culture medium conditioned for 72 h by M2-polarised macrophages, used to simulate the tumour microenvironment
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: radiation-induced calreticulin surface exposure
+  direction: decrease
+  context_id: ctx_lines
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: ionising irradiation
+        description: single-fraction irradiation of HCC cell lines at 0, 4, 8 or 12 Gy
+  comparison:
+    type: two_group
+    comparator:
+      label: normal medium control
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13612562.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: about a 40% reduction
+  notes: The 40% figure is given in the text as approximate, with no confidence interval.
+  rests_on: both
+  locator:
+    section: Results
+    quote: However, co-treatment with M2-conditioned medium attenuated radiation-induced calreticulin exposure by approximately
+      40% (p < 0.05)
+    figure_or_table: Figure 8E

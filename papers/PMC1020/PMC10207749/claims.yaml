@@ -1,0 +1,651 @@
+schema_version: '0.4'
+paper_id: PMC10207749
+claims:
+- claim_id: PMC10207749.c01
+  subject:
+    kind: rna
+    label: GSDMA
+    id: ENSG00000167914
+  predicate: differs_between
+  object:
+    kind: disease
+    label: head and neck squamous cell carcinoma
+    id: MONDO:0010150
+  direction: decrease
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: normal tissue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e01
+  notes: The text gives no coefficient for this gene; significance thresholds for Figure 1D are given only in the legend.
+  rests_on: both
+  locator:
+    section: Results
+    quote: 1D, the majority of PRGs were significantly elevated in tumor tissue, while GSDMA and CTSG were significantly decreased.
+    figure_or_table: Fig. 1D
+- claim_id: PMC10207749.c02
+  subject:
+    kind: rna
+    label: CTSG
+    id: ENSG00000100448
+  predicate: differs_between
+  object:
+    kind: disease
+    label: head and neck squamous cell carcinoma
+    id: MONDO:0010150
+  direction: decrease
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: normal tissue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e01
+  rests_on: both
+  locator:
+    section: Results
+    quote: 1D, the majority of PRGs were significantly elevated in tumor tissue, while GSDMA and CTSG were significantly decreased.
+    figure_or_table: Fig. 1D
+- claim_id: PMC10207749.c03
+  subject:
+    kind: measured_outcome
+    label: overall survival of HPV-positive HNSCC patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: pyrocluster A
+    description: HPV-positive HNSCC tumours in consensus-clustering group A of 27 pyroptosis-related genes, n = 66
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: survival
+    comparator:
+      label: pyrocluster B
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e02
+  reported_stats:
+    p_value: 0.037
+  notes: Clusters were derived from the same expression data, so this is a group difference in a retrospective cohort rather
+    than an effect of pyroptosis.
+  rests_on: both
+  locator:
+    section: Results
+    quote: K-M analysis showed that patients in pyrocluster A had a significantly better OS time than those in pyrocluster
+      B (p = 0.037, Fig.
+    figure_or_table: Fig. 2C
+- claim_id: PMC10207749.c04
+  subject:
+    kind: measured_outcome
+    label: T stage
+  predicate: differs_between
+  object:
+    kind: other
+    label: pyrocluster B
+    description: HPV-positive HNSCC tumours in consensus-clustering group B of 27 pyroptosis-related genes, n = 72
+  direction: decrease
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: pyrocluster A
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e03
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  locator:
+    section: Results
+    quote: 2D, pyrocluster B had significantly higher mortality and lower T staging (p < 0.05) compared to pyrocluster A.
+    figure_or_table: Fig. 2D
+- claim_id: PMC10207749.c05
+  subject:
+    kind: measured_outcome
+    label: ESTIMATE immune score
+  predicate: differs_between
+  object:
+    kind: other
+    label: pyrocluster A
+    description: HPV-positive HNSCC tumours in consensus-clustering group A of 27 pyroptosis-related genes, n = 66
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: pyrocluster B
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e04
+  rests_on: both
+  locator:
+    section: Results
+    quote: We found that patients in pyrocluster A had remarkably higher immunescores and estimatescores, while patients in
+      pyrocluster B had remarkably higher tumor purity (Fig.
+    figure_or_table: Fig. 3B
+- claim_id: PMC10207749.c06
+  subject:
+    kind: measured_outcome
+    label: tumor purity
+  predicate: differs_between
+  object:
+    kind: other
+    label: pyrocluster B
+    description: HPV-positive HNSCC tumours in consensus-clustering group B of 27 pyroptosis-related genes, n = 72
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: pyrocluster A
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e04
+  rests_on: both
+  locator:
+    section: Results
+    quote: We found that patients in pyrocluster A had remarkably higher immunescores and estimatescores, while patients in
+      pyrocluster B had remarkably higher tumor purity (Fig.
+    figure_or_table: Fig. 3C
+- claim_id: PMC10207749.c07
+  subject:
+    kind: rna
+    label: LAG3
+    id: ENSG00000089692
+  predicate: differs_between
+  object:
+    kind: other
+    label: pyrocluster A
+    description: HPV-positive HNSCC tumours in consensus-clustering group A of 27 pyroptosis-related genes, n = 66
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: pyrocluster B
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e05
+  notes: PD-1, PD-L1, GAL9 and CTLA4 were reported as higher in pyrocluster A in the same panel.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Given the unique role of immune checkpoint molecules in tumor immune microenvironment (TIME), we explored the expression
+      of PD-1, PD-L1, LAG3, GAL9 and CTLA4 and found that the expression of these molecules was significantly elevated in
+      pyrocluster A than that in pyrocluster B (Fig.
+    figure_or_table: Fig. 3D
+- claim_id: PMC10207749.c08
+  subject:
+    kind: measured_outcome
+    label: activated natural killer cell infiltration
+  predicate: differs_between
+  object:
+    kind: other
+    label: pyrocluster A
+    description: HPV-positive HNSCC tumours in consensus-clustering group A of 27 pyroptosis-related genes, n = 66
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: pyrocluster B
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e06
+  notes: CIBERSORT estimate. CD8-positive T cells, memory B cells, activated memory CD4 T cells and M1 macrophages were reported
+    in the same direction.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The results showed that the activated TIICs, especially B memory cells, CD8(+) T cells, CD4 memory-activated T
+      cells, activated NK cells, and M1 macrophage cells infiltration were notably higher in pyrocluster A than those in pyrocluster
+      B, while CD4 memory-resting T cells, regulatory T cells (Tregs), activated dendritic cells and activated mast cells
+      infiltration were notably higher in pyrocluster B than those in pyrocluster A (Fig.
+    figure_or_table: Fig. 3E
+- claim_id: PMC10207749.c09
+  subject:
+    kind: measured_outcome
+    label: regulatory T cell infiltration
+  predicate: differs_between
+  object:
+    kind: other
+    label: pyrocluster B
+    description: HPV-positive HNSCC tumours in consensus-clustering group B of 27 pyroptosis-related genes, n = 72
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: pyrocluster A
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e06
+  rests_on: both
+  locator:
+    section: Results
+    quote: The results showed that the activated TIICs, especially B memory cells, CD8(+) T cells, CD4 memory-activated T
+      cells, activated NK cells, and M1 macrophage cells infiltration were notably higher in pyrocluster A than those in pyrocluster
+      B, while CD4 memory-resting T cells, regulatory T cells (Tregs), activated dendritic cells and activated mast cells
+      infiltration were notably higher in pyrocluster B than those in pyrocluster A (Fig.
+    figure_or_table: Fig. 3E
+- claim_id: PMC10207749.c10
+  subject:
+    kind: measured_outcome
+    label: overall survival of HPV-positive HNSCC patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: genecluster A
+    description: HPV-positive HNSCC tumours in consensus-clustering group A of the 66 prognostic differentially expressed
+      genes
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: survival
+    comparator:
+      label: genecluster B
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e07
+  reported_stats:
+    p_value: 0.023
+  notes: The text reports a significant difference without naming which gene subtype fared better; the direction is read from
+    Figure 4D.
+  rests_on: both
+  locator:
+    section: Results
+    quote: K-M analysis method showed the significant difference of OS time between the gene subtypes (p = 0.023) (Fig.
+    figure_or_table: Fig. 4D
+- claim_id: PMC10207749.c11
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: other
+    label: pyrocluster B
+    description: HPV-positive HNSCC tumours in consensus-clustering group B of 27 pyroptosis-related genes, n = 72
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: pyrocluster A
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e08
+  notes: NKG7 is one of six random-forest signature genes; the text states all six were low in pyrocluster A and high in pyrocluster
+    B, with no statistic. This sits awkwardly beside Figure 6G, where Pyroscore, built from these same genes, is reported
+    as negatively associated with GZMA, GZMB and PRF1.
+  rests_on: both
+  locator:
+    section: Results
+    quote: It could be seen that all signature genes were low expressed in pyrocluster A, whereas high expressed in pyrocluster
+      B.
+    figure_or_table: Fig. 5D
+- claim_id: PMC10207749.c12
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: six-gene pyroptosis signature classifier built with a random forest and an artificial neural network
+  task:
+    label: classification of HPV-positive HNSCC tumours into pyrocluster A or B
+    outcome_ref:
+      kind: measured_outcome
+      label: pyrocluster assignment
+  comparison_outcome: standalone
+  metrics:
+  - name: AUC
+    higher_is_better: true
+    method_value: 0.892
+  evaluation_split: held_out_external
+  split_notes: External GEO cohorts GSE3292 and GSE6792; the AUC in the TCGA-HNSCC plus GSE65858 training set was 0.997.
+  is_authors_own_method: true
+  context_id: ctx_public
+  significance: not_reported
+  backed_by:
+  - PMC10207749.e09
+  rests_on: both
+  locator:
+    section: Results
+    quote: 5F, the AUC of the test group was up to 0.892.
+    figure_or_table: Fig. 5F
+- claim_id: PMC10207749.c13
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: disease
+    label: head and neck squamous cell carcinoma
+    id: MONDO:0010150
+  direction: increase
+  context_id: ctx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent normal tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e10
+  notes: qRT-PCR on the authors' own paired specimens. The text asserts all six signature genes were higher in tumour without
+    giving a sample size or a test statistic, and does not reconcile this with Figure 5D.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In addition, the mRNA expression levels of the signature genes in HPV-positive HNSCC tissues were verified to be
+      higher than that in adjacent normal tissues detected by qRT-PCR (Fig.
+    figure_or_table: Fig. 5G
+- claim_id: PMC10207749.c14
+  subject:
+    kind: measured_outcome
+    label: overall survival of HPV-positive HNSCC patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: low Pyroscore group
+    description: HPV-positive HNSCC patients below the optimal Pyroscore cut-off of the principal-component pyroptosis score
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: survival
+    comparator:
+      label: high Pyroscore group
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e11
+  reported_stats:
+    p_value: 0.006
+  notes: p = 0.006 in the training set; the two validation sets gave p = 0.024 and p = 0.035.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In addition, in the training and two validation cohorts, K-M analysis showed significantly higher OS time in low
+      Pyroscore groups than those in high groups (p = 0.006; p = 0.024; p = 0.035;Fig.
+    figure_or_table: Fig. 6D, Fig. 6E, Fig. 6F
+- claim_id: PMC10207749.c15
+  subject:
+    kind: measured_outcome
+    label: Pyroscore
+  predicate: negatively_associated_with
+  object:
+    kind: rna
+    label: GZMB
+    id: ENSG00000100453
+  direction: decrease
+  context_id: ctx_public
+  comparison:
+    type: continuous
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e12
+  notes: GZMA and PRF1 are reported in the same direction. No coefficient or p value is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Moreover, Pyroscore was found to be negatively associated with the expression of most PRGs, especially GZMA, GZMB
+      and PRF1 (Fig.
+    figure_or_table: Fig. 6G
+- claim_id: PMC10207749.c16
+  subject:
+    kind: measured_outcome
+    label: CD8-positive T cell infiltration
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: Pyroscore
+  direction: decrease
+  context_id: ctx_public
+  comparison:
+    type: continuous
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e13
+  notes: Reported across XCELL, TIMER, QUANTISEQ, MCPCOUNTER, EPIC and CIBERSORT-ABS; coefficients are in a supplementary
+    table, not the text.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Surprisingly, Pyroscore was negatively correlated with the level of infiltration of most immune cells, except for
+      uncharacterized cells (EPIC) and NK-resting cells (CIBERSORT-ABS) (Fig.
+    figure_or_table: Fig. 7A
+- claim_id: PMC10207749.c17
+  subject:
+    kind: measured_outcome
+    label: ESTIMATE immune score
+  predicate: differs_between
+  object:
+    kind: other
+    label: low Pyroscore group
+    description: HPV-positive HNSCC patients below the optimal Pyroscore cut-off of the principal-component pyroptosis score
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: high Pyroscore group
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e14
+  rests_on: both
+  locator:
+    section: Results
+    quote: Patients in the low Pyroscore group had higher stromalscore, immunescore and ESTIMATEscore as well as lower tumor
+      purity compared to the high Pyroscore group (Fig.
+    figure_or_table: Fig. 7B
+- claim_id: PMC10207749.c18
+  subject:
+    kind: measured_outcome
+    label: T cell-inflamed gene expression profile
+  predicate: differs_between
+  object:
+    kind: other
+    label: low Pyroscore group
+    description: HPV-positive HNSCC patients below the optimal Pyroscore cut-off of the principal-component pyroptosis score
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: high Pyroscore group
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e15
+  reported_stats:
+    numerator: 17
+    denominator: 18
+  notes: 17 of the 18 T cell-inflamed genes were higher in the low Pyroscore group; the paper does not name the one that was
+    not.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Of the 18 T cell-inflamed genes, 17 genes were considerably higher in the low Pyroscore groups than that in the
+      high Pyroscore groups (Fig.
+    figure_or_table: Fig. 7D
+- claim_id: PMC10207749.c19
+  subject:
+    kind: rna
+    label: LAG3
+    id: ENSG00000089692
+  predicate: differs_between
+  object:
+    kind: other
+    label: low Pyroscore group
+    description: HPV-positive HNSCC patients below the optimal Pyroscore cut-off of the principal-component pyroptosis score
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: high Pyroscore group
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e16
+  notes: CTLA-4, GAL9, PD-1 and PD-L1 were reported in the same direction in this panel.
+  rests_on: both
+  locator:
+    section: Results
+    quote: We found that the low Pyroscore group had higher expression of CTAL-4, GAL9, LAG3, PD-1and PD-L1, suggesting that
+      patients with low Pyroscore may be more sensitive to immunosuppressive therapies (Fig.
+    figure_or_table: Fig. 8A
+- claim_id: PMC10207749.c20
+  subject:
+    kind: measured_outcome
+    label: tumor mutational burden
+  predicate: differs_between
+  object:
+    kind: other
+    label: low Pyroscore group
+    description: HPV-positive HNSCC patients below the optimal Pyroscore cut-off of the principal-component pyroptosis score
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: high Pyroscore group
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e17
+  rests_on: both
+  locator:
+    section: Results
+    quote: 8B, we found that patients with low Pyroscore showed a significantly higher TMB than patients with high Pyroscore.
+    figure_or_table: Fig. 8B
+- claim_id: PMC10207749.c21
+  subject:
+    kind: measured_outcome
+    label: overall survival of HPV-positive HNSCC patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: low tumour mutational burden group
+    description: HPV-positive HNSCC patients below the tumour mutational burden cut-off used in Figure 8C
+  direction: increase
+  context_id: ctx_public
+  comparison:
+    type: survival
+    comparator:
+      label: high tumour mutational burden group
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e17
+  notes: The text describes Figure 8C as a survival comparison by tumour mutational burden, while the figure legend describes
+    it as a comparison between Pyroscore groups.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Further, compared with the high TMB group, patients with low TMB have a better OS time (Fig.
+    figure_or_table: Fig. 8C
+- claim_id: PMC10207749.c22
+  subject:
+    kind: measured_outcome
+    label: paclitaxel half maximal inhibitory concentration
+  predicate: differs_between
+  object:
+    kind: other
+    label: high Pyroscore group
+    description: HPV-positive HNSCC patients above the optimal Pyroscore cut-off
+  direction: decrease
+  context_id: ctx_public
+  comparison:
+    type: two_group
+    comparator:
+      label: low Pyroscore group
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10207749.e18
+  notes: Predicted from expression with pRRophetic, not measured. Docetaxel went the same way; axitinib, methotrexate and
+    gemcitabine went the other way.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The IC50 values of paclitaxel and docetaxel were considerably lower in the high Pyroscore group, whereas the values
+      of axitinib, methotrexate, and gemcitabine were significantly higher in the high Pyroscore group compared to the low
+      Pyroscore group (Fig.
+    figure_or_table: Fig. 8D, Fig. 8E
+discrepancies:
+- discrepancy_id: PMC10207749.d01
+  kind: within_paper
+  statements:
+  - quote: It could be seen that all signature genes were low expressed in pyrocluster A, whereas high expressed in pyrocluster
+      B.
+    locator:
+      section: Results
+      figure_or_table: Fig. 5D
+  - quote: Moreover, Pyroscore was found to be negatively associated with the expression of most PRGs, especially GZMA, GZMB
+      and PRF1 (Fig.
+    locator:
+      section: Results
+      figure_or_table: Fig. 6G
+  claim_ids:
+  - PMC10207749.c11
+  - PMC10207749.c15

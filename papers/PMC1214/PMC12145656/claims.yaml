@@ -1,0 +1,559 @@
+schema_version: '0.4'
+paper_id: PMC12145656
+claims:
+- claim_id: PMC12145656.c01
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: C13-gamma-delta-GNLY cytotoxic gamma-delta T cells
+    id: CL:0000798
+  direction: present
+  context_id: ctx_sc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other four circulating gamma-delta T cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C
+    quote: The C13-γδ-GNLY subtype exhibited the expression of cytotoxic molecule NKG7 and GNLY which indicated the status of cytotoxic γδ T cells.
+  notes: Read from the marker dot plot, where NKG7 together with GNLY is what names this cluster cytotoxic. No statistics are given for the cluster marker comparison.
+- claim_id: PMC12145656.c02
+  subject:
+    kind: cell_type
+    label: C14-gamma-delta-TIGIT exhausted gamma-delta T cells
+    id: CL:0000798
+  predicate: differs_between
+  object:
+    kind: disease
+    label: diffuse large B-cell lymphoma
+    id: MONDO:0018905
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy individuals
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e02
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D, Fig. 1E
+    quote: Not only did they present an increase in circulating C14-γδ-TIGIT, but they also exhibited a reduction in circulating C11-γδ-GZMK and C12-γδ-TNF (Fig.
+  notes: Most marked in relapsed or refractory patients. Six patients against two healthy individuals, so the proportions rest on eight donors in total; the flow cytometry cohort in Fig. 5 is the real test of this.
+- claim_id: PMC12145656.c03
+  subject:
+    kind: cell_type
+    label: C11-gamma-delta-GZMK memory gamma-delta T cells
+    id: CL:0000798
+  predicate: differs_between
+  object:
+    kind: disease
+    label: diffuse large B-cell lymphoma
+    id: MONDO:0018905
+  direction: decrease
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy individuals
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e02
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D, Fig. 1E
+    quote: Not only did they present an increase in circulating C14-γδ-TIGIT, but they also exhibited a reduction in circulating C11-γδ-GZMK and C12-γδ-TNF (Fig.
+  notes: The C12-gamma-delta-TNF subset fell in the same comparison.
+- claim_id: PMC12145656.c04
+  subject:
+    kind: cell_type
+    label: TIGIT-positive gamma-delta T cells
+    id: CL:0000798
+  predicate: differs_between
+  object:
+    kind: disease
+    label: diffuse large B-cell lymphoma
+    id: MONDO:0018905
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy individuals in a published large-scale single-cell dataset
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. S2C
+    quote: Notably, the proportion of TIGIT+ γδ T cell was consistent with our results, showing a lower frequency in healthy individuals compared to DLBCL patients (Fig.
+  notes: An external healthy reference dataset in which the authors found a comparable TIGIT-positive subset, used to check that the subset is not an artefact of their two healthy donors.
+- claim_id: PMC12145656.c05
+  subject:
+    kind: measured_outcome
+    label: gamma-delta T cell cytotoxicity score
+  predicate: differs_between
+  object:
+    kind: disease
+    label: diffuse large B-cell lymphoma
+    id: MONDO:0018905
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy individuals
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: The γδ T cells in DLBCL patients exhibited a higher cytotoxic and exhausted score (P < 0.05) when compared with HIs (Fig.
+  notes: The exhaustion score was likewise higher. Tested by Wilcoxon rank sum across single cells, not across the eight donors, so the p value counts cells rather than people and the eight-donor sample is the real unit of replication.
+- claim_id: PMC12145656.c06
+  subject:
+    kind: gene_set
+    label: genes upregulated in DLBCL gamma-delta T cells
+    defined_as: the GSVA-scored KEGG pathway genes raised in patients' gamma-delta T cells relative to healthy individuals
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: transforming growth factor beta receptor signaling pathway
+    id: GO:0007179
+  direction: present
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T cells of healthy individuals
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: 'Furthermore, we performed GSVA analysis of KEGG signaling pathway to gain more insights into the functional divergence of γδ T cells: The status of DLBCL disease upregulates a list of genes in γδ T cells categorized into signaling pathways, including cell apoptosis, TGF-β signaling pathway (Fig.'
+  notes: Cell apoptosis was the other raised pathway. The paper names the KEGG TGF-beta pathway; the registry term here is the GO process of the same name.
+- claim_id: PMC12145656.c07
+  subject:
+    kind: gene_set
+    label: genes downregulated in DLBCL gamma-delta T cells
+    defined_as: the GSVA-scored KEGG pathway genes lowered in patients' gamma-delta T cells relative to healthy individuals
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: T cell receptor signaling pathway
+    id: GO:0050852
+  direction: present
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T cells of healthy individuals
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: 'Furthermore, we performed GSVA analysis of KEGG signaling pathway to gain more insights into the functional divergence of γδ T cells: The status of DLBCL disease upregulates a list of genes in γδ T cells categorized into signaling pathways, including cell apoptosis, TGF-β signaling pathway (Fig.'
+- claim_id: PMC12145656.c08
+  subject:
+    kind: measured_outcome
+    label: gamma-delta T cell exhaustion score
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: C14-gamma-delta-TIGIT exhausted gamma-delta T cells
+    id: CL:0000798
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other four circulating gamma-delta T cell clusters
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: Compared with other subsets, C13-γδ-GNLY and C14-γδ-TIGIT possessed a higher cytotoxicity score, while C14-γδ-TIGIT also demonstrated a higher cell exhaustion score (P < 0.001) (Fig.
+  notes: C13-gamma-delta-GNLY and C14-gamma-delta-TIGIT both scored higher for cytotoxicity than the remaining subsets, but only C14 also scored higher for exhaustion, which is the paper's central point about this subset. Kruskal-Wallis across cells.
+- claim_id: PMC12145656.c09
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: C14-gamma-delta-TIGIT exhausted gamma-delta T cells
+    id: CL:0000798
+  direction: present
+  context_id: ctx_sc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the naive, memory and TNF gamma-delta T cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: Moreover, C14-γδ-TIGIT and C13-γδ-GNLY both exhibited high expression for various genes associated with effector function (KLRD1, KLRG1, NKG7), cytotoxicity (PRF1, GZMB), yet it is noteworthy to mention that the genes associated with immune inhibition (TOX, CD160, TIGIT) are higher expressed in C14-γδ-TIGIT (Fig.
+  notes: NKG7 sits with KLRD1 and KLRG1 as effector genes high in both C13-GNLY and C14-TIGIT, alongside the cytotoxic genes PRF1 and GZMB; the inhibitory genes TOX, CD160 and TIGIT separate C14 from C13. This is the finding that puts NKG7 in a cell that is cytotoxic and exhausted at once.
+- claim_id: PMC12145656.c10
+  subject:
+    kind: gene_set
+    label: C14-gamma-delta-TIGIT and C13-gamma-delta-GNLY marker genes
+    defined_as: genes defining the TIGIT and GNLY gamma-delta T cell clusters in the GSVA gene ontology analysis
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: T cell mediated cytotoxicity
+    id: GO:0001913
+  direction: present
+  context_id: ctx_sc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other gamma-delta T cell clusters
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2E
+    quote: C14-γδ-TIGIT and C13-γδ-GNLY are shared with some enriched functions related to T cell mediated cytotoxicity, natural killer cell mediated immunity, pyroptosis, and cytolysis (Fig.
+  notes: Natural killer cell mediated immunity, pyroptosis and cytolysis were shared as well; only C13-GNLY additionally carried gamma delta T cell differentiation.
+- claim_id: PMC12145656.c11
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: gamma-delta TIGIT.2 cells
+    id: CL:0000798
+  direction: present
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta TIGIT.1 cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: Along the analysis of DEGs, accounting for some functional specific genes, γδ_TIGIT.1 highly expressed TCF7, LTB, CD69, IFNG, GZMK, CD160, while γδ_TIGIT.2 exhibited high expressions in GNLY, GZMB, PRF1, NKG7, KLRG1, KLRD1, TIGIT, TOX, PDCD1 and LAG3 (Fig.
+  notes: On reclustering the TIGIT subset, the CX3CR1-high TIGIT.2 cells carry NKG7 with GNLY, GZMB, PRF1, KLRG1 and KLRD1 and also TIGIT, TOX, PDCD1 and LAG3, while the CXCR4-high TIGIT.1 cells carry TCF7, CD69, IFNG, GZMK and CD160. Read from a dot plot; the volcano statistics in 3B are not broken out per gene in the text.
+- claim_id: PMC12145656.c12
+  subject:
+    kind: cell_type
+    label: gamma-delta TIGIT.2 cells
+    id: CL:0000798
+  predicate: differs_between
+  object:
+    kind: other
+    label: relapsed or refractory DLBCL
+    description: the two relapsed or refractory patients in the single-cell cohort
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: multi_level
+    comparator:
+      label: healthy individuals and newly diagnosed patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e09
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: There was a higher percentage of γδ_TIGIT.1 in the HIs and ND DLBCL patients whereas γδ_TIGIT.2 constituted the majority in R/R DLBCL patients (Fig.
+  notes: This rests on two relapsed or refractory donors, which the paper does not flag; entered as suggested for that reason.
+- claim_id: PMC12145656.c13
+  subject:
+    kind: measured_outcome
+    label: gamma-delta T cell exhaustion score
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: gamma-delta TIGIT.2 cells
+    id: CL:0000798
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta TIGIT.1 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3E, Fig. 3F
+    quote: The increased cytotoxicity and exhaustion scores in γδ_TIGIT.2 potentially imply that this subtype is cytotoxic and exhausted at the same time (Fig.
+  notes: The cytotoxicity score was also higher in TIGIT.2. Wilcoxon rank sum across cells.
+- claim_id: PMC12145656.c14
+  subject:
+    kind: cell_type
+    label: C10-gamma-delta-TCF7 naive gamma-delta T cells
+    id: CL:0000798
+  predicate: associated_with
+  object:
+    kind: cell_type
+    label: gamma-delta TIGIT.2 cells
+    id: CL:0000798
+  direction: not_stated
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: the naive and GZMK clusters at the start of the trajectory
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A, Fig. 4B, Fig. 4C
+    quote: With the temporal dynamics of γδ T cell states across differentiation, it can be inferred that C10-γδ-TCF and C11-γδ-GZMK may serve as progenitor γδ T cells and may potentially leading to three directions of terminal differentiation, enriched with C13-γδ-GNLY, γδ_TIGIT.2 and C12-γδ-TNF.
+  notes: 'Pseudotime trajectory places the naive and GZMK clusters at the start and the TIGIT.2 cells at the end of one of three branches, which the authors read as a possible naive to exhausted transition. Entered as speculated: pseudotime orders cells by expression similarity at one time point and nothing here follows cells over time.'
+- claim_id: PMC12145656.c15
+  subject:
+    kind: cell_type
+    label: gamma-delta T cells
+    id: CL:0000798
+  predicate: differs_between
+  object:
+    kind: disease
+    label: diffuse large B-cell lymphoma
+    id: MONDO:0018905
+  direction: decrease
+  context_id: ctx_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy individuals
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  reported_stats:
+    p_value: 0.0004
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: The proportion of γδ T cells significantly decreased in DLBCL, while the proportion of TIGIT+ γδ T cells significantly increased (P = 0.0004, 0.03).
+  notes: Measured as a share of CD3-positive T cells by flow cytometry in 29 patients and 30 healthy individuals, the one comparison in the paper with a per-donor sample worth the name.
+- claim_id: PMC12145656.c16
+  subject:
+    kind: cell_type
+    label: TIGIT-positive gamma-delta T cells
+    id: CL:0000798
+  predicate: differs_between
+  object:
+    kind: disease
+    label: diffuse large B-cell lymphoma
+    id: MONDO:0018905
+  direction: increase
+  context_id: ctx_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy individuals
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  reported_stats:
+    p_value: 0.03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: The proportion of γδ T cells significantly decreased in DLBCL, while the proportion of TIGIT+ γδ T cells significantly increased (P = 0.0004, 0.03).
+  notes: The flow cytometry confirmation of the single-cell observation in Fig. 1.
+- claim_id: PMC12145656.c17
+  subject:
+    kind: measured_outcome
+    label: progression-free survival
+  predicate: differs_between
+  object:
+    kind: other
+    label: DLBCL patients with high TIGIT expression on gamma-delta T cells
+    description: the 14 patients above the 68.6 percent TIGIT cut-off
+  direction: decrease
+  context_id: ctx_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: patients below the TIGIT cut-off, n = 15
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  reported_stats:
+    p_value: 0.037
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5E
+    quote: The Kaplan-Meier survival analysis demonstrated that patients with higher TIGIT expression experienced the poorer outcomes, as evidenced by a reduced time to progression-free survival (PFS) (P = 0.037) (Fig.
+  notes: Kaplan-Meier split at a TIGIT cut-off of 68.6 percent, 14 high against 15 low. The cut-off is described as optimal, meaning it was chosen on these same data, and with 29 patients and no multivariable model this is a single exploratory split rather than a validated prognostic threshold.
+- claim_id: PMC12145656.c18
+  subject:
+    kind: measured_outcome
+    label: PD-1-positive fraction of gamma-delta T cells
+    unit: percent
+  predicate: not_associated_with
+  object:
+    kind: cell_type
+    label: gamma-delta TIGIT.2 cells
+    id: CL:0000798
+  direction: 'null'
+  context_id: ctx_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta TIGIT.1 cells, gated as TIGIT-positive CXCR4-positive
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. S5A
+    quote: The average proportion of PD-1+ γδ T cells were not statistically significantly different between γδ_TIGIT.1 (TIGIT+ CXCR4+ γδ T cells) and γδ_TIGIT.2 (TIGIT+ CXCR4− γδ T cells) (Fig.
+  notes: By flow cytometry the two TIGIT subsets are separated on CXCR4 alone, so this gating is a proxy for the transcriptomic subsets and not the same definition. PD-1-positive fractions of both subsets were lower in healthy individuals than in patients.
+- claim_id: PMC12145656.c19
+  subject:
+    kind: rna
+    label: PRF1
+    id: ENSG00000180644
+  predicate: differs_between
+  object:
+    kind: disease
+    label: diffuse large B-cell lymphoma
+    id: MONDO:0018905
+  direction: decrease
+  context_id: ctx_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy individuals
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. S5D
+    quote: Our data claimed that the PBMC from DLBCL possess a lower expression of effector molecules such as perforin, IFNG, TNF and activated marker CD69 (Fig.
+  notes: Described by the authors as preliminary qPCR validation on whole PBMC, not sorted gamma-delta T cells; IFNG, TNF and CD69 fell with it, CXCR4 was higher and CX3CR1 lower. It sits awkwardly beside the raised single-cell cytotoxicity score, and the paper does not reconcile the two.

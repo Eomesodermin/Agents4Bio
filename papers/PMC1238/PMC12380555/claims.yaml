@@ -1,0 +1,405 @@
+schema_version: '0.4'
+paper_id: PMC12380555
+claims:
+- claim_id: PMC12380555.c01
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: acute cycle ergometry exercise session
+      description: eight 2-min bouts of cycling at 60% of peak work rate separated by 1-min rests
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: blood lactate concentration
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: pre-exercise baseline
+      description: blood drawn immediately before the acute exercise session
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  reported_stats:
+    p_value: 0.001
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Blood lactate concentration (a surrogate for intense effort) and NK cell proportions increased significantly following the acute exercise session in both groups (P=0.001 for time effect in ALL and controls), with no significant group by time interaction effect (P=0.296 and 0.263 respectively) ( Figures 1B, C ).
+- claim_id: PMC12380555.c02
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: acute cycle ergometry exercise session
+      description: eight 2-min bouts of cycling at 60% of peak work rate separated by 1-min rests
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of circulating NK cells
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: pre-exercise baseline
+      description: blood drawn immediately before the acute exercise session
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  reported_stats:
+    p_value: 0.001
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Blood lactate concentration (a surrogate for intense effort) and NK cell proportions increased significantly following the acute exercise session in both groups (P=0.001 for time effect in ALL and controls), with no significant group by time interaction effect (P=0.296 and 0.263 respectively) ( Figures 1B, C ).
+  notes: The group-by-time interaction was not significant (P = 0.263), so the rise was comparable in both groups.
+- claim_id: PMC12380555.c03
+  subject:
+    kind: measured_outcome
+    label: relative exercise intensity of the session
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: B-cell acute lymphoblastic leukemia
+    id: MONDO:0004947
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: nine healthy children matched to the leukemia group for age and sex
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Relative exercise intensity of the exercise session (percentage of peak work rate and peak heart rate) was similar in ALL children in remission and controls ( Figure 1A ).
+  notes: Percentage of peak work rate and of peak heart rate were similar in both groups, so the exercise stimulus was matched.
+- claim_id: PMC12380555.c04
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: acute cycle ergometry exercise session
+      description: eight 2-min bouts of cycling at 60% of peak work rate separated by 1-min rests
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxic activity in vitro
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: pre-exercise baseline
+      description: blood drawn immediately before the acute exercise session
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 0.02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Both ALL and control groups increased NKCA following exercise (P=0.02 in both groups) with no significant differences between groups (P=0.33) ( Figure 2A ).
+- claim_id: PMC12380555.c05
+  subject:
+    kind: measured_outcome
+    label: exercise-induced increase in NK cell cytotoxic activity
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: B-cell acute lymphoblastic leukemia
+    id: MONDO:0004947
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: nine healthy children matched to the leukemia group for age and sex
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 0.33
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Both ALL and control groups increased NKCA following exercise (P=0.02 in both groups) with no significant differences between groups (P=0.33) ( Figure 2A ).
+- claim_id: PMC12380555.c06
+  subject:
+    kind: measured_outcome
+    label: NK cytotoxic activity after IL-2 stimulation
+  predicate: differs_between
+  object:
+    kind: disease
+    label: B-cell acute lymphoblastic leukemia
+    id: MONDO:0004947
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: nine healthy children matched to the leukemia group for age and sex
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 0.001
+  magnitude: average 62% in children with ALL in remission versus 143% in controls at baseline
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: At baseline, NK cells from ALL children in remission exhibited lower NKCA following IL-2 stimulation compared to controls (average 62% vs.
+- claim_id: PMC12380555.c07
+  subject:
+    kind: measured_outcome
+    label: NK cytotoxic activity after IL-2 stimulation
+  predicate: differs_between
+  object:
+    kind: disease
+    label: B-cell acute lymphoblastic leukemia
+    id: MONDO:0004947
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: nine healthy children matched to the leukemia group for age and sex
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 0.09
+  magnitude: average 80% in children with ALL in remission versus 155% in controls after the exercise session
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: 143%, respectively; P=0.001), and after exercise, NKCA increased in both groups but remained lower in ALL compared to controls, (average 80% vs.
+  notes: After exercise the gap narrowed but did not reach the 0.05 threshold; the figure legend marks it at p < 0.1.
+- claim_id: PMC12380555.c08
+  subject:
+    kind: gene_set
+    label: NK cell genes differentially expressed at baseline in children with ALL in remission
+    defined_as: 284 genes differentially expressed at p < 0.01 between NK cells of children with B-cell ALL in remission and matched controls at baseline
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Th1 and Th2 Activation Pathway
+  direction: present
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: nine healthy children matched to the leukemia group for age and sex
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  reported_stats:
+    p_at_most: 0.01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: These genes were enriched in 9 gene pathways related to immune function (e.g., hematopoiesis from multipotent stem cells, Th1 and Th2 Activation Pathway, transcriptional regulation by RUNX2; p < 0.01, Figure 3 ).
+  notes: One of nine immune-function pathways enriched among the 284 baseline differentially expressed genes.
+- claim_id: PMC12380555.c09
+  subject:
+    kind: gene_set
+    label: NK cell genes differentially expressed at baseline in children with ALL in remission
+    defined_as: 284 genes differentially expressed at p < 0.01 between NK cells of children with B-cell ALL in remission and matched controls at baseline
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Th2 Pathway
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: nine healthy children matched to the leukemia group for age and sex
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  reported_stats:
+    p_at_most: 0.01
+  magnitude: Ingenuity Pathway Analysis activation Z-score -0.82
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Two pathways ("Th2 Pathway" and "Regulation of the Epithelial Mesenchymal Transition by Growth Factors Pathway") were inhibited in NK cells from children with ALL in remission compared to controls (Z-score values of activation -0.82 and -0.33 respectively), while two pathways ("Epithelial Adherens Junction Signaling" and "Transcriptional regulation by RUNX2") were activated in the former (Z-score values of activation 1.13 and 0.45 respectively) ( Figure 3 ).
+- claim_id: PMC12380555.c10
+  subject:
+    kind: rna
+    label: IL4
+    id: ENSG00000113520
+  predicate: differs_between
+  object:
+    kind: disease
+    label: B-cell acute lymphoblastic leukemia
+    id: MONDO:0004947
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: nine healthy children matched to the leukemia group for age and sex
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  reported_stats:
+    p_at_most: 0.01
+  magnitude: log2 fold change -3.83 in ALL versus controls
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Several genes involved in IL-2 family signaling (HAVCR2, IL3RA, INPP5J), Glucocorticoid Receptor Signaling (ANXA1, AR, HLA-DQA1, IFNLR1, IL3RA, IL4, KRT1, MMP1, MT-ND3, MT-ND6, RARB, SDHA), PI3K/AKT Signaling (IFNLR1, IL3RA, INPP5J, ITGAD, YWHAQ), and molecular mechanisms of cancer (ADGRA3, C5AR2, CDKN2C, CTNNA1, GPR173, GPR183, IFNLR1, IL3RA, ITGAD, MMP1, PTGDR2, PTGER3, RBL1) were differently expressed in NK cells from children with ALL in remission compared to controls ( Table 2 , Supplementary Tables S1 , S2 ).
+  notes: Listed in Table 2 under Glucocorticoid Receptor Signaling; the fold change is read from that table.
+- claim_id: PMC12380555.c11
+  subject:
+    kind: rna
+    label: MMP1
+    id: ENSG00000196611
+  predicate: differs_between
+  object:
+    kind: disease
+    label: B-cell acute lymphoblastic leukemia
+    id: MONDO:0004947
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: nine healthy children matched to the leukemia group for age and sex
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  reported_stats:
+    p_at_most: 0.01
+  magnitude: log2 fold change 3.45 in ALL versus controls
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Several genes involved in IL-2 family signaling (HAVCR2, IL3RA, INPP5J), Glucocorticoid Receptor Signaling (ANXA1, AR, HLA-DQA1, IFNLR1, IL3RA, IL4, KRT1, MMP1, MT-ND3, MT-ND6, RARB, SDHA), PI3K/AKT Signaling (IFNLR1, IL3RA, INPP5J, ITGAD, YWHAQ), and molecular mechanisms of cancer (ADGRA3, C5AR2, CDKN2C, CTNNA1, GPR173, GPR183, IFNLR1, IL3RA, ITGAD, MMP1, PTGDR2, PTGER3, RBL1) were differently expressed in NK cells from children with ALL in remission compared to controls ( Table 2 , Supplementary Tables S1 , S2 ).
+- claim_id: PMC12380555.c12
+  subject:
+    kind: gene_set
+    label: NK cell genes differentially altered by acute exercise in children with ALL in remission
+    defined_as: 179 genes with a significant group-by-time interaction at p < 0.01 in NK cells of children with B-cell ALL in remission versus matched controls
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: S100 Family Signaling Pathway
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: nine healthy children matched to the leukemia group for age and sex
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  reported_stats:
+    p_adjust_at_most: 0.05
+  magnitude: activation Z-scores across the 28 enriched pathways ranged from -1.63 to -5.00
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: These pathways were inhibited by exercise in NK cells from cancer in remission compared to controls (Z-score values of activation ranged from -1.63 to -5.00, except for one pathway, "Cellular Effects of Sildenafil," which was activated, Z-score = 3.36) ( Figure 4 , Supplementary Table S4 ).
+  notes: One of 28 inflammation- and cancer-related pathways enriched among the 179 exercise-interaction genes, almost all of them inhibited in the leukemia group.
+- claim_id: PMC12380555.c13
+  subject:
+    kind: gene
+    label: IL1B
+    id: ENSG00000125538
+  predicate: component_of
+  object:
+    kind: other
+    label: top-scoring Ingenuity Pathway Analysis gene network of the exercise response
+    description: the highest-scoring IPA network (score 46) built from the genes differentially altered by acute exercise in NK cells of children with ALL in remission versus controls
+  direction: present
+  context_id: ctx1
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5
+    quote: The top-IPA gene network (IPA score 46) highlighted molecular functions, such as cellular function and maintenance, hematological system development and function, and inflammatory response differently altered by exercise in children with ALL in remission compared to controls ( Figure 5 ), where IL1B gene presented the highest number of connections in this gene network ( Supplementary Table S5 ).
+  notes: IL1B carried the highest number of connections in the network, making it the top hub gene.

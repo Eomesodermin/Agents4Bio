@@ -94,7 +94,7 @@ claims:
   - claim_id: P11474080.c05
     subject: {kind: other, label: Cre-less AAV model, description: "LSL-Cas9/+; Pax8 Cre/+ mice orthotopically injected in kidney with Cre-less AAV targeting Keap1, Pbrm1, Vhl, and Tsc1"}
     predicate: negatively_associated_with
-    object: {kind: measured_outcome, label: overall survival}
+    object: {kind: measured_outcome, id: "EFO:0000638", label: overall survival}
     direction: decrease
     context_id: ctx_creless_tumor
     comparison:
@@ -957,7 +957,7 @@ claims:
       label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
       defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
     predicate: enriched_in
-    object: {kind: pathway_or_process, label: Glycolysis}
+    object: {kind: pathway_or_process, id: "R-HSA-70171", label: Glycolysis}
     direction: increase
     context_id: ctx_creless_tumor
     comparison:
@@ -1065,7 +1065,7 @@ claims:
       label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
       defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
     predicate: enriched_in
-    object: {kind: pathway_or_process, label: Fatty Acid Metabolism}
+    object: {kind: pathway_or_process, id: "R-HSA-8978868", label: Fatty Acid Metabolism}
     direction: decrease
     context_id: ctx_creless_tumor
     comparison:
@@ -1199,7 +1199,7 @@ claims:
       label: genes ranked in TCGA ccRCC compared with normal human kidney
       defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
     predicate: enriched_in
-    object: {kind: pathway_or_process, label: Glycolysis}
+    object: {kind: pathway_or_process, id: "R-HSA-70171", label: Glycolysis}
     direction: increase
     context_id: ctx_tcga_kirc
     comparison:
@@ -1307,7 +1307,7 @@ claims:
       label: genes ranked in TCGA ccRCC compared with normal human kidney
       defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
     predicate: enriched_in
-    object: {kind: pathway_or_process, label: Fatty Acid Metabolism}
+    object: {kind: pathway_or_process, id: "R-HSA-8978868", label: Fatty Acid Metabolism}
     direction: decrease
     context_id: ctx_tcga_kirc
     comparison:

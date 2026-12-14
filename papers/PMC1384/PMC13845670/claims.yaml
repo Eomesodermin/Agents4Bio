@@ -573,6 +573,7 @@ claims:
   object:
     kind: measured_outcome
     label: abnormal cell morphology
+    id: MP:0000358
   direction: increase
   context_id: j_ts11_cdc16_tag
   claim_type: qualitative_result

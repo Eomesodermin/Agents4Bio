@@ -642,6 +642,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: S2R+
+    id: CVCL_Z831
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: embryo-derived cultured cell line
@@ -655,6 +656,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: S2R+
+    id: CVCL_Z831
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: embryo-derived cultured cell line
@@ -668,6 +670,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: S2R+
+    id: CVCL_Z831
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: embryo-derived cultured cell line

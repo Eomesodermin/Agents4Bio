@@ -658,6 +658,7 @@ def test_recomputed_contradiction_disputed_and_retracted_or_open_question_exclus
                     "source": "stage1_data_table",
                     "paper_id": "PMC0000599",
                     "claim_id": "PMC0000599.c01",
+                    "is_signed_summary": True,
                     "verification_status": "reproduced",
                     "direction_agreement": "disagrees",
                 }
@@ -681,6 +682,7 @@ def test_recomputed_contradiction_disputed_and_retracted_or_open_question_exclus
                     "source": "stage1_data_table",
                     "paper_id": "PMC0000599",
                     "claim_id": "PMC0000599.c01",
+                    "is_signed_summary": True,
                     "verification_status": "disputed",
                     "direction_agreement": "agrees",
                 }
@@ -1067,6 +1069,7 @@ def test_b2_f1_f2_f5_unreproduced_table_retracted_link_authors_and_match_fields(
                     "source": "stage1_data_table",
                     "paper_id": "PMC0000641",
                     "claim_id": "PMC0000641.c01",
+                    "is_signed_summary": True,
                     "verification_status": "reproduced",
                     "direction_agreement": "agrees",
                 }
@@ -1087,6 +1090,7 @@ def test_b2_f1_f2_f5_unreproduced_table_retracted_link_authors_and_match_fields(
                 "source": "stage1_data_table",
                 "paper_id": "PMC1",
                 "claim_id": "PMC1.c01",
+                "is_signed_summary": True,
                 "verification_status": "reproduced",
                 "direction_agreement": "agrees",
                 **bad_fields,
@@ -1458,14 +1462,14 @@ def test_f9_kill_surviving_mutants_across_producers_and_validators(
 
     # 3. ci_supported_despite_disagree, ci_supported_despite_disputed, ci_null_not_opposition
     s_mix_disagree = summarize_recomputed_support([
-        {"source": "stage1_data_table", "paper_id": "P1", "claim_id": "P1.c1", "verification_status": "reproduced", "direction_agreement": "agrees"},
-        {"source": "stage1_data_table", "paper_id": "P2", "claim_id": "P2.c1", "verification_status": "reproduced", "direction_agreement": "disagrees"},
+        {"source": "stage1_data_table", "paper_id": "P1", "claim_id": "P1.c1", "is_signed_summary": True, "verification_status": "reproduced", "direction_agreement": "agrees"},
+        {"source": "stage1_data_table", "paper_id": "P2", "claim_id": "P2.c1", "is_signed_summary": True, "verification_status": "reproduced", "direction_agreement": "disagrees"},
     ])
     assert s_mix_disagree["supported"] is False and s_mix_disagree["status"] == "mixed"
 
     s_mix_disputed = summarize_recomputed_support([
-        {"source": "stage1_data_table", "paper_id": "P1", "claim_id": "P1.c1", "verification_status": "reproduced", "direction_agreement": "agrees"},
-        {"source": "stage1_data_table", "paper_id": "P2", "claim_id": "P2.c1", "verification_status": "disputed", "direction_agreement": "agrees"},
+        {"source": "stage1_data_table", "paper_id": "P1", "claim_id": "P1.c1", "is_signed_summary": True, "verification_status": "reproduced", "direction_agreement": "agrees"},
+        {"source": "stage1_data_table", "paper_id": "P2", "claim_id": "P2.c1", "is_signed_summary": True, "verification_status": "disputed", "direction_agreement": "agrees"},
     ])
     assert s_mix_disputed["supported"] is False and s_mix_disputed["status"] == "mixed"
 

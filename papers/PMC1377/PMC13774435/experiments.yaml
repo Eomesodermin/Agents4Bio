@@ -51,6 +51,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: THP-1
+    id: CVCL_0006
   disease_state: null
 - context_id: ctx_thp1dual
   taxon: NCBITaxon:9606
@@ -76,6 +77,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
   disease_state: null
 - context_id: ctx_a549
   taxon: NCBITaxon:9606
@@ -140,6 +142,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HT-29
+    id: CVCL_0320
   disease_state: null
 - context_id: ctx_umuc3
   taxon: NCBITaxon:9606
@@ -151,6 +154,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: UM-UC-3
+    id: CVCL_1783
   disease_state: null
 - context_id: ctx_cellfree
   taxon: NCBITaxon:9606

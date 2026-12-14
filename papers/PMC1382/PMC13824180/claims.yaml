@@ -136,6 +136,7 @@ claims:
   object:
     kind: cell_line
     label: SW480
+    id: CVCL_0546
   direction: increase
   context_id: ctx_lines
   comparison:
@@ -198,6 +199,7 @@ claims:
   object:
     kind: cell_line
     label: SW620
+    id: CVCL_0547
   direction: increase
   context_id: ctx_lines
   comparison:
@@ -260,6 +262,7 @@ claims:
   object:
     kind: cell_line
     label: SW480
+    id: CVCL_0546
   direction: increase
   context_id: ctx_lines
   comparison:
@@ -322,6 +325,7 @@ claims:
   object:
     kind: cell_line
     label: SW620
+    id: CVCL_0547
   direction: increase
   context_id: ctx_lines
   comparison:
@@ -353,6 +357,7 @@ claims:
   object:
     kind: cell_line
     label: SW620
+    id: CVCL_0547
   direction: increase
   context_id: ctx_lines
   comparison:
@@ -497,6 +502,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_patient
   comparison:
@@ -777,6 +783,7 @@ claims:
   object:
     kind: pathway_or_process
     label: regulation of DNA damage response, signal transduction by p53 class mediator
+    id: GO:0043516
   direction: increase
   context_id: ctx_tcga_crc
   comparison:
@@ -1744,6 +1751,7 @@ claims:
   object:
     kind: cell_line
     label: SW620
+    id: CVCL_0547
   direction: increase
   context_id: ctx_lines
   comparison:
@@ -1774,6 +1782,7 @@ claims:
   object:
     kind: cell_line
     label: SW620
+    id: CVCL_0547
   direction: increase
   context_id: ctx_lines
   comparison:

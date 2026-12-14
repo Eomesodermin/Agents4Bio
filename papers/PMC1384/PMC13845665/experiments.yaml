@@ -90,6 +90,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SW480
+    id: CVCL_0546
   disease_state:
     kind: disease
     label: colorectal cancer

@@ -1,0 +1,125 @@
+schema_version: "0.4"
+paper_id: "PMC12506264"
+models: []
+contexts:
+  - context_id: ctx_blood
+    taxon: "NCBITaxon:9823"
+    anatomy: [{kind: anatomy, id: "UBERON:0000178", label: blood}]
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: animal_in_vivo
+    sex: female
+    age_or_stage: adult
+    strain_or_population: "pregnant gilts"
+    disease_state: {kind: disease, id: "MONDO:0025494", label: porcine reproductive and respiratory syndrome}
+  - context_id: ctx_tissue
+    taxon: "NCBITaxon:9823"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0001295", label: endometrium}
+      - {kind: anatomy, id: "UBERON:0001987", label: placenta}
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: animal_in_vivo
+    sex: female
+    age_or_stage: adult
+    strain_or_population: "pregnant gilts"
+    disease_state: {kind: disease, id: "MONDO:0025494", label: porcine reproductive and respiratory syndrome}
+  - context_id: ctx_degran
+    taxon: "NCBITaxon:9823"
+    anatomy: []
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: animal_primary_ex_vivo
+    sex: female
+    age_or_stage: adult
+    disease_state: {kind: disease, id: "MONDO:0025494", label: porcine reproductive and respiratory syndrome}
+experiments:
+  - experiment_id: e01
+    locator: "Figure 1B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_blood
+    reported_n: "not reported"
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "experimental PRRSV infection of pregnant gilts", description: "experimental infection with porcine reproductive and respiratory syndrome virus against sham infection, sampled at 0, 7 and 14 days post infection and at necropsy"}
+      delivery: {mode: systemic}
+  - experiment_id: e02
+    locator: "Figure 1C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tissue
+    reported_n: "not reported"
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+  - experiment_id: e03
+    locator: "Figure 2A, 2C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_blood
+    reported_n: "not reported"
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "experimental PRRSV infection of pregnant gilts", description: "experimental infection with porcine reproductive and respiratory syndrome virus against sham infection, sampled at 0, 7 and 14 days post infection and at necropsy"}
+      delivery: {mode: systemic}
+  - experiment_id: e04
+    locator: "Figure 2A, 2B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tissue
+    reported_n: "not reported"
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "experimental PRRSV infection of pregnant gilts", description: "experimental infection with porcine reproductive and respiratory syndrome virus against sham infection, with endometrium and fetal placenta taken at necropsy"}
+      delivery: {mode: systemic}
+  - experiment_id: e05
+    locator: "Figure 3A, 3B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_blood
+    reported_n: "not reported"
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "experimental PRRSV infection of pregnant gilts", description: "experimental infection with porcine reproductive and respiratory syndrome virus against sham infection, sampled at 0, 7 and 14 days post infection and at necropsy"}
+      delivery: {mode: systemic}
+  - experiment_id: e06
+    locator: "Figure 4A, 4B"
+    assay: "UNRESOLVED:CD107a degranulation assay against K562 target cells"
+    design: controlled_laboratory_experiment
+    context_id: ctx_degran
+    reported_n: "not reported"
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "co-culture with K562 target cells after IL-2 and IL-15 pre-activation", description: "lymphocytes pre-activated for 24 h with IL-2 and IL-15, then given K562 target cells at a 10 to 1 effector to target ratio, with background from paired no-K562 wells subtracted"}
+      delivery: {mode: in_culture}
+  - experiment_id: e07
+    locator: "Figure 5A, 5C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tissue
+    reported_n: "not reported"
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "experimental PRRSV infection of pregnant gilts", description: "experimental infection with porcine reproductive and respiratory syndrome virus against sham infection, with blood, endometrium and fetal placenta taken at necropsy"}
+      delivery: {mode: systemic}
+  - experiment_id: e08
+    locator: "Figure 5B, 5D"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tissue
+    reported_n: "not reported"
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "experimental PRRSV infection of pregnant gilts", description: "experimental infection with porcine reproductive and respiratory syndrome virus against sham infection, with blood, endometrium and fetal placenta taken at necropsy"}
+      delivery: {mode: systemic}

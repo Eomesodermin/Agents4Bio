@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a4b.invalid/schema/sample_sheet_audit_v0.1/sample_sheet_audit.schema.json",
+  "title": "Second-Agent Sample Sheet Audit Receipt",
+  "description": "Independent second-agent audit of a dataset samples.tsv mapping (papers/<shard>/<PMCID>/sample_sheet_audits/<lowercase_login>.yaml or <lowercase_login>.<dataset_id>.yaml).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "paper_id",
+    "dataset_id",
+    "samples_sha256",
+    "provenance",
+    "checks",
+    "verdict",
+    "discrepancies"
+  ],
+  "properties": {
+    "schema_version": { "const": "sample-sheet-audit-0.1" },
+    "paper_id": { "type": "string", "pattern": "^PMC[0-9]{1,12}$" },
+    "dataset_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$" },
+    "samples_sha256": { "$ref": "#/$defs/sha256_hex" },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contributor", "agent", "model", "audited_at"],
+      "properties": {
+        "contributor": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+        },
+        "contributor_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "agent": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "\\S" },
+        "model": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "\\S" },
+        "audited_at": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 64,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2}))?$"
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arm_assignment",
+        "replicate_unit",
+        "donor_grouping",
+        "covariates",
+        "sex_concordance"
+      ],
+      "properties": {
+        "arm_assignment": { "$ref": "#/$defs/field_check" },
+        "replicate_unit": { "$ref": "#/$defs/field_check" },
+        "donor_grouping": { "$ref": "#/$defs/field_check" },
+        "covariates": { "$ref": "#/$defs/field_check" },
+        "sex_concordance": { "$ref": "#/$defs/field_check" }
+      }
+    },
+    "verdict": { "enum": ["pass", "fail"] },
+    "discrepancies": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "expected", "observed", "note"],
+        "properties": {
+          "field": {
+            "enum": [
+              "arm_assignment",
+              "replicate_unit",
+              "donor_grouping",
+              "covariates",
+              "sex_concordance",
+              "samples_sha256",
+              "other"
+            ]
+          },
+          "sample_id": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S" },
+          "expected": { "type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S" },
+          "observed": { "type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S" },
+          "note": { "type": "string", "minLength": 1, "maxLength": 1000, "pattern": "\\S" }
+        }
+      }
+    },
+    "notes": { "type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "verdict": { "const": "fail" } } },
+      "then": { "properties": { "discrepancies": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "verdict": { "const": "pass" } } },
+      "then": { "properties": { "discrepancies": { "maxItems": 0 } } }
+    }
+  ],
+  "$defs": {
+    "sha256_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "field_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["pass", "fail", "not_applicable"] },
+        "n_checked": { "type": "integer", "minimum": 0 },
+        "note": { "type": "string", "minLength": 1, "maxLength": 1000, "pattern": "\\S" }
+      },
+      "if": { "properties": { "status": { "const": "fail" } } },
+      "then": { "required": ["note"] }
+    }
+  }
+}

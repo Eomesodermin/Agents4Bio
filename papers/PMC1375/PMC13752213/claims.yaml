@@ -1,0 +1,432 @@
+schema_version: "0.4"
+paper_id: "PMC13752213"
+claims:
+- claim_id: PMC13752213.m01
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: SingleRepExplorer transcriptomic clustering module
+    version: v1.1.1
+  task:
+    label: clustering of a 50,143-cell PBMC single-cell transcriptome dataset
+  comparison_outcome: equivalent
+  comparator:
+    kind: method
+    label: command-line Seurat clustering workflow
+  metrics:
+  - name: adjusted Rand index
+    higher_is_better: true
+    method_value: 0.9
+  - name: normalized mutual information
+    higher_is_better: true
+    method_value: 0.93
+  significance: not_tested
+  evaluation_split: authors_own_data
+  is_authors_own_method: true
+  context_id: ctx_pbmc
+  backed_by:
+  - PMC13752213.e05
+  notes: Both pipelines resolved 21 clusters on the same dataset. The benchmark asks whether the graphical layer preserves the result of the underlying Seurat call, not whether Seurat is correct, and it is run on the single demonstration dataset only.
+  rests_on: text
+  locator:
+    section: Results
+    quote: "Transcriptomic clustering concordance with an independent command-line Seurat workflow was high (ARI = 0.90, NMI = 0.93; both pipelines resolved 21 clusters)."
+- claim_id: PMC13752213.m02
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: SingleRepExplorer clonotype calling module
+    version: v1.1.1
+  task:
+    label: assignment of paired TCR clonotypes to single cells
+  comparison_outcome: equivalent
+  comparator:
+    kind: method
+    label: command-line scRepertoire run
+  metrics:
+  - name: adjusted Rand index of the induced clone partition
+    higher_is_better: true
+    method_value: 0.998
+  - name: Spearman rank correlation of the twenty largest clone sizes
+    higher_is_better: true
+    method_value: 1.0
+  significance: not_tested
+  evaluation_split: authors_own_data
+  is_authors_own_method: true
+  context_id: ctx_pbmc
+  backed_by:
+  - PMC13752213.e06
+  notes: 29,252 of the 29,254 cells given a clonotype by the application were also given one by the independent run, scored on the induced partition because clone identifiers are arbitrary strings. Both runs start from the same contig file, so this tests the ingest and labelling layer rather than the calling algorithm.
+  rests_on: text
+  locator:
+    section: Results
+    quote: "Clonotype calling was essentially exact: of the 29,254 cells to which the application assigned a clonotype, 29,252 were also assigned one by an independent scRepertoire run from the same raw contig file, the induced clone partitions agreed at ARI = 0.998 against both nucleotide- and amino-acid-level clone definitions, and the twenty largest clones were recovered in identical rank order (Spearman ρ = 1.00)."
+- claim_id: PMC13752213.m03
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: SingleRepExplorer cell-cell communication module
+    version: v1.1.1
+  task:
+    label: inference of signalling pathways between transcriptomic clusters
+  comparison_outcome: equivalent
+  comparator:
+    kind: method
+    label: canonical command-line CellChat pipeline
+  metrics:
+  - name: Jaccard index of the recovered pathway sets
+    higher_is_better: true
+    method_value: 1.0
+  - name: Spearman rank correlation of pathway strengths
+    higher_is_better: true
+    method_value: 1.0
+  significance: not_tested
+  evaluation_split: authors_own_data
+  is_authors_own_method: true
+  context_id: ctx_pbmc
+  backed_by:
+  - PMC13752213.e07
+  notes: Exact reproduction holds only when both runs use the same cells and the same parameters; the stability of the inference itself under the module's default downsampling is a separate and much weaker result.
+  rests_on: text
+  locator:
+    section: Results
+    quote: "For cell-cell communication, the application reproduced a canonical CellChat pipeline exactly when both were run on the same cells with the same parameters: the two runs returned an identical set of 20 signalling pathways (Jaccard index = 1.00) with perfectly concordant pathway strengths (Spearman ρ = 1.00)."
+- claim_id: PMC13752213.m04
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: SingleRepExplorer cell-cell communication module with default downsampling
+    version: v1.1.1
+  task:
+    label: reproducibility of the inferred pathway set across downsampling seeds
+  comparison_outcome: standalone
+  metrics:
+  - name: mean pairwise Jaccard index between replicate pathway sets
+    higher_is_better: true
+    method_value: 0.65
+  - name: number of recovered pathways across eight seeds, lowest
+    higher_is_better: true
+    method_value: 18
+  - name: number of recovered pathways across eight seeds, highest
+    higher_is_better: true
+    method_value: 30
+  significance: not_tested
+  evaluation_split: authors_own_data
+  is_authors_own_method: true
+  context_id: ctx_pbmc
+  backed_by:
+  - PMC13752213.e07
+  notes: Eight seeds at the default depth of 3,000 cells on one condition. The author reports that downsampling both loses real pathways and manufactures spurious ones, that only MIF kept its direction in every replicate of the two-condition comparison, and therefore computed every communication result in the paper with downsampling disabled. This is a negative finding about the tool's own default setting.
+  rests_on: text
+  locator:
+    section: Results
+    quote: "Repeating the analysis of one condition across eight downsampling seeds at the default depth of 3,000 cells, the number of recovered pathways ranged from 18 to 30 and the mean pairwise Jaccard index between replicate pathway sets was only 0.65."
+- claim_id: PMC13752213.m05
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: SingleRepExplorer B cell lineage reconstruction module
+    version: v1.1.1
+  task:
+    label: recovery of a known intra-clonal lineage topology
+  comparison_outcome: standalone
+  metrics:
+  - name: mean normalized Robinson-Foulds distance at high mutation load
+    higher_is_better: false
+    method_value: 0.17
+  - name: mean normalized Robinson-Foulds distance at intermediate load
+    higher_is_better: false
+    method_value: 0.4
+  - name: mean normalized Robinson-Foulds distance at low mutation load
+    higher_is_better: false
+    method_value: 0.55
+  significance: not_tested
+  evaluation_split: synthetic_or_simulation
+  is_authors_own_method: true
+  context_id: ctx_simulation
+  backed_by:
+  - PMC13752213.e08
+  notes: Ten-variant clones, 400-nucleotide heavy chains, 20 replicates per condition; the true topology was recovered exactly in only 25 percent of replicates even at the highest simulated mutation load. The author concludes that the module should be read as a resolved genealogy only for deeply mutated clones, and that the demonstration clone in this paper shared no internal split with an independent maximum-parsimony tree.
+  rests_on: text
+  locator:
+    section: Results
+    quote: "At a high simulated somatic hypermutation load (0.15 substitutions per site summed over the tree) the module recovered the true topology of a ten-variant clone with a mean nRF distance of 0.17, with the topology recovered exactly in 25% of replicates; at intermediate load (0.05) mean nRF was 0.40, and at low load (0.02) it was 0.55, since a 400-nt sequence carrying only a handful of mutations cannot resolve internal branches."
+- claim_id: PMC13752213.c01
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: "CL:2000001"
+    label: peripheral blood mononuclear cell
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752213.e01
+  notes: Feature plot only. NKG7, GNLY and GZMH mark one discrete cluster of the 21-cluster UMAP, which the author reads as the cytotoxic effector compartment; the cluster is not given a formal cell ontology annotation at this point, so the object is the sampled compartment rather than a named subset, and no statistic is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Figure 2C"
+    quote: "Feature plots of canonical lineage and effector markers confirmed the expected immune cell-type assignments, with cytotoxic effector genes (GNLY, NKG7, GZMH) concentrated in a discrete upper-left cluster (Figure 2C)."
+- claim_id: PMC13752213.c02
+  subject:
+    kind: measured_outcome
+    label: inverse Simpson diversity of the TCR repertoire
+  predicate: differs_between
+  object:
+    kind: other
+    label: convalescent healthcare worker samples
+    description: the pooled HCW_convalescent condition of the reused cohort, sampled after SARS-CoV-2 infection
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: baseline healthcare worker samples
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752213.e02
+  magnitude: inverse Simpson 48.6 against 215.4, about a 4.4-fold reduction
+  notes: Conditions are pooled across donors, so there is one value per condition and no test, no interval and no donor-level replication. The author states explicitly that the case-study results illustrate platform functionality and are not offered as independent biological findings.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Figure 3A"
+    quote: "Diversity quantification using the Inverse Simpson index revealed lower TCR diversity in the HCW_convalescent condition (Inverse Simpson = 48.6) than in HCW_baseline (215.4), Vaccine_post (235.6), and Vaccine_pre (274.7), representing an approximately 4.4-fold reduction relative to the HCW_baseline condition, a pattern compatible with clonal expansion in this condition (Figure 3A)."
+- claim_id: PMC13752213.c03
+  subject:
+    kind: measured_outcome
+    label: frequency of TCR clonotype 1
+  predicate: differs_between
+  object:
+    kind: other
+    label: convalescent healthcare worker samples
+    description: the pooled HCW_convalescent condition of the reused cohort, sampled after SARS-CoV-2 infection
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: baseline healthcare worker samples
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752213.e02
+  reported_stats:
+    numerator: 833
+    denominator: 5965
+  notes: Clonotype 1 carries paired TRBV21-1 and TRBV6-5 segments, reaches 14.0 percent of paired-TCR cells in the convalescent condition, sits at low frequency at baseline and is undetectable at the two vaccination timepoints. No test is reported and the design is pooled.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Figure 3B, Figure 3C"
+    quote: "Clonotype frequency analysis identified clonotype 1 (encoding paired TRBV21-1 and TRBV6-5 V-gene segments) as the most abundant clone in HCW_convalescent, reaching 14.0% of the 5,965 paired-TCR cells in that condition (833 cells)."
+- claim_id: PMC13752213.c04
+  subject:
+    kind: other
+    label: clonotype 1 T cells
+    description: T cells carrying the expanded clonotype with paired TRBV21-1 and TRBV6-5 V-gene segments
+  predicate: occurs_in
+  object:
+    kind: other
+    label: transcriptomic cluster 7
+    description: one of the 21 Seurat clusters of the 50,143-cell dataset, containing 1,637 cells
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752213.e03
+  notes: Read from the highlighted UMAP; lasso re-clustering of the region returned a single homogeneous sub-cluster dominated by the same clonotype. No quantity is given for how exclusive the mapping is.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Figure 4A, Figure 4B"
+    quote: "These cells mapped almost exclusively to a single compact cluster (Cluster 7), consistent with a shared transcriptional state (Figure 4A)."
+- claim_id: PMC13752213.c05
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: transcriptomic cluster 7
+    description: the 1,637 cells of the cluster dominated by the expanded clonotype 1
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: all other clusters
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752213.e03
+  magnitude: average log2 fold change 2.11, detected in 99.6 percent of cluster 7 cells against 35.2 percent elsewhere
+  reported_stats:
+    p_adjust_at_most: 1.0e-300
+  notes: Table 3; Seurat Wilcoxon rank-sum test with Benjamini-Hochberg adjustment on all 50,143 cells, 1,637 against 48,506. The adjusted p value falls below double-precision representation and is reported only as below 1e-300, so an at-most value is recorded. The test is across cells of a pooled cohort, not across donors, so the p value does not carry donor-level replication; this is the paper's one measured NKG7 result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Table 3, Figure 5A"
+    quote: "Canonical cytotoxic effector molecules-GNLY, GZMH, NKG7, CD8A, and GZMB-were all strongly upregulated."
+- claim_id: PMC13752213.c06
+  subject:
+    kind: rna
+    id: ENSG00000115523
+    label: GNLY
+  predicate: differs_between
+  object:
+    kind: other
+    label: transcriptomic cluster 7
+    description: the 1,637 cells of the cluster dominated by the expanded clonotype 1
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: all other clusters
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752213.e03
+  magnitude: average log2 fold change 2.26
+  reported_stats:
+    p_adjust_at_most: 1.0e-300
+  notes: Table 3, same Wilcoxon comparison across cells as the NKG7 claim. GZMH (2.04), CD8A (1.96), GZMB (1.79), CST7 (1.83) and KLRD1 (2.34) behave the same way and are not entered as separate claims.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Table 3, Figure 5A"
+    quote: "Canonical cytotoxic effector molecules-GNLY, GZMH, NKG7, CD8A, and GZMB-were all strongly upregulated."
+- claim_id: PMC13752213.c07
+  subject:
+    kind: rna
+    id: ENSG00000240403
+    label: KIR3DL2
+  predicate: differs_between
+  object:
+    kind: other
+    label: transcriptomic cluster 7
+    description: the 1,637 cells of the cluster dominated by the expanded clonotype 1
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: all other clusters
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752213.e03
+  magnitude: average log2 fold change 4.40, detected in 59.3 percent of cluster 7 cells against 3.1 percent elsewhere
+  reported_stats:
+    p_adjust_at_most: 1.0e-300
+  notes: Table 3. KIR3DL2 and KIR2DL3 are the killer immunoglobulin-like receptors the author reads as the signature of a terminally differentiated NK-like cytotoxic T cell; the two TCR V-gene segments of the clonotype itself rank above them and are set membership of the clone rather than a phenotype.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: "Table 3"
+- claim_id: PMC13752213.c08
+  subject:
+    kind: measured_outcome
+    label: expression of the cytotoxic marker gene panel
+  predicate: differs_between
+  object:
+    kind: other
+    label: transcriptomic cluster 7
+    description: the 1,637 cells of the cluster dominated by the expanded clonotype 1
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: multi_level
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752213.e03
+  notes: Dot plot across all 21 clusters, read by eye; no statistic accompanies the specificity statement. The author treats the resulting call of a highly differentiated CTL population as a suggestion, not a result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Figure 5B"
+    quote: "Dot plot visualization across all 21 clusters demonstrated that this cytotoxic gene signature was highly specific to Cluster 7 (Figure 5B), suggesting that clonotype 1 may represent a highly differentiated CTL population."
+- claim_id: PMC13752213.c09
+  subject:
+    kind: measured_outcome
+    label: outgoing TNF signalling strength
+  predicate: differs_between
+  object:
+    kind: other
+    label: interferon-stimulated cluster 16
+    description: a small cluster expressing IFIT1, IFIT2, IFIT3, OASL, ISG15 and TNF itself
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the MAIT-like cluster 9
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13752213.e04
+  magnitude: outgoing strength 0.47 against 0.24
+  notes: Inferred from ligand and receptor expression by CellChat with five bootstrap permutations on all cells of the convalescent condition, not a measurement of TNF protein or of any interaction. The author labels the whole communication section exploratory.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Figure 6A"
+    quote: "Cluster 16, a small interferon-stimulated cluster expressing IFIT1, IFIT2, IFIT3, OASL and ISG15 together with TNF itself, was the dominant TNF source (outgoing strength 0.47), followed by the MAIT-like Cluster 9 (0.24); their signals converged on Clusters 19, 18 and 14."
+- claim_id: PMC13752213.c10
+  subject:
+    kind: measured_outcome
+    label: relative information flow of CCL signalling
+  predicate: differs_between
+  object:
+    kind: other
+    label: convalescent healthcare worker samples
+    description: the pooled HCW_convalescent condition of the reused cohort, sampled after SARS-CoV-2 infection
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: baseline healthcare worker samples
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13752213.e04
+  magnitude: relative flow 0.87 toward the convalescent condition
+  notes: Nineteen pathways were recovered; TGF-beta was detected only in the convalescent condition. The author's own benchmark shows that pathway direction in this two-condition comparison is unstable under resampling, states that the pooled design precludes donor-level inference, and presents the comparison as an illustration of the workflow.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Figure 6B"
+    quote: "The largest shifts were TGF-β, which was detected only in HCW_convalescent, and CCL (relative flow 0.87 toward HCW_convalescent)."
