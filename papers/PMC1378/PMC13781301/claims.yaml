@@ -1,0 +1,400 @@
+schema_version: '0.4'
+paper_id: PMC13781301
+claims:
+- claim_id: PMC13781301.c01
+  subject:
+    kind: protein
+    id: ENSG00000164136
+    label: IL-15
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of KIR-expressing NK cells at day 28 of CD34+ HPC culture
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_invitro
+  comparison:
+    type: two_group
+    comparator:
+      label: delayed IL-15 (15-D), IL-15 withheld until day 14
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e01
+  notes: Continuous IL-15 from day 0 (15-C) gave lower day 28 KIR+ NK cell frequencies than delayed IL-15 (15-D), which also
+    beat a standard five-cytokine cocktail.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 1B-1E
+    quote: At day 28, the 15-D condition yielded significantly higher frequencies of KIR+ NK cells compared to the 15-C condition
+      as well as to a standard 5-cytokine cocktail widely employed in previous protocols42-44,69 (Figures 1B-1E).
+- claim_id: PMC13781301.c02
+  subject:
+    kind: other
+    label: anti-IL-15 neutralizing antibody during the first two weeks of culture
+    description: neutralizing antibody against IL-15 added to continuous IL-15 (15-C) cultures for days 0-14
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of KIR-expressing NK cells at day 28 in continuous IL-15 cultures
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_invitro
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control antibody in 15-C cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e02
+  notes: Blocking IL-15 early brought KIR acquisition and NK cell frequencies in 15-C cultures up to 15-D amounts, while it
+    did not change 15-D cultures.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 1M-1O
+    quote: Neutralization of IL-15 in the 15-C condition restored KIR acquisition and NK cell frequencies to amounts comparable
+      to the 15-D condition (Figures 1M-1O).
+- claim_id: PMC13781301.c03
+  subject:
+    kind: measured_outcome
+    label: NK developmental maturation module score
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: day 28 NK developmental intermediates derived with delayed IL-15 (15-D)
+    description: Lin- CD45+ CD161+ NKDIs sorted at day 28 from cultures in which IL-15 was withheld until day 14
+  direction: increase
+  context_id: ctx_invitro
+  comparison:
+    type: two_group
+    comparator:
+      label: day 28 NKDIs derived with continuous IL-15 (15-C)
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e03
+  notes: 15-C NKDIs instead scored higher for the less mature tonsil stage 3 and stage 4A modules; 15-D NKDIs also had higher
+    EOMES, TBX21, AIOLOS and IRF1 regulon activity.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 2D and 2E
+    quote: 15-C NKDIs scored higher for tonsil S3 and S4A modules, whereas 15-D NKDIs scored higher for tonsil S4B and S5
+      modules as well as the PB S5/6 module, indicating enhanced maturation (Figure 2D).
+- claim_id: PMC13781301.c04
+  subject:
+    kind: protein
+    id: ENSG00000164136
+    label: IL-15
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: DNA methylation at KIR gene proximal promoters near transcriptional start sites
+  direction: increase
+  context_id: ctx_invitro
+  comparison:
+    type: two_group
+    comparator:
+      label: delayed IL-15 (15-D) day 28 NKDIs
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e04
+  notes: 15-D NKDIs often resembled physiologic tonsil stage 5 NKDIs; the KIR2DL4 promoter was similarly hypomethylated in
+    every population.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2I
+    quote: Likewise, DNA methylation at KIR gene proximal promoters near transcriptional start sites94 was less in 15-D NKDIs
+      compared to in 15-C NKDIs, often resembling physiologic tonsil S5 NKDIs (Figure 2I).
+- claim_id: PMC13781301.c05
+  subject:
+    kind: protein
+    id: ENSG00000164136
+    label: IL-15
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: killing of K562 target cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_invitro
+  comparison:
+    type: two_group
+    comparator:
+      label: delayed IL-15 (15-D) day 28 NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e05
+  notes: Killing of the MHC class I-expressing lines MV411 and U937 did not differ between conditions, and early IL-15 blockade
+    restored K562 killing in 15-C cultures.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 3C and 3D
+    quote: Functionally, purified 15-D NK cells showed greater killing of MHC class I-negative K562 targets than equivalent
+      numbers of 15-C NK cells (Figures 3C and 3D).
+- claim_id: PMC13781301.c06
+  subject:
+    kind: protein
+    id: ENSG00000164136
+    label: IL-15
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: interferon gamma production by NK cells
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+  direction: decrease
+  context_id: ctx_invitro
+  comparison:
+    type: two_group
+    comparator:
+      label: delayed IL-15 (15-D) day 28 NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e06
+  notes: Early IL-15 blockade in 15-C cultures also rescued IFN-gamma production; KIR+ and KIR- NK cells did not differ, so
+    the gain was not simply more educated KIR+ cells.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 3E-3G
+    quote: Following overnight stimulation with IL-12, IL-15, and IL-18, 15-D NK cells produced significantly more IFNγ compared
+      to isotype control antibody-treated 15-C cells (Figures 3E-3G); and this was again rescued with IL-15 blockade in 15-C
+      cultures.
+- claim_id: PMC13781301.c07
+  subject:
+    kind: measured_outcome
+    label: normalized count of KIR+ NK cells produced
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: day 14 CD161+CD94+ cells sorted from delayed IL-15 (15-D) cultures
+    description: KIR-negative CD161+CD94+ NK developmental intermediates purified at day 14 from cultures without IL-15 and
+      re-cultured with IL-15
+  direction: increase
+  context_id: ctx_invitro
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e07
+  notes: These cells also produced more KIR+ and total NK cells than their day 14 15-C counterparts, with no difference in
+    stage 4 or stage 5 NKDI output.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 4H-4K
+    quote: At day 28, KIR+ NK cells arose almost exclusively in cultures initiated from CD161+ cells, with d14 15-D CD161+CD94+
+      cells generating significantly more KIR+ NK cells compared to any other d14 subset (Figure 4H).
+- claim_id: PMC13781301.c08
+  subject:
+    kind: measured_outcome
+    label: single-cell cloning efficiency
+  predicate: differs_between
+  object:
+    kind: other
+    label: day 14 CD161+CD94+ cells from delayed IL-15 (15-D) cultures
+    description: CD161+CD94+ cells sorted at day 14 from cultures in which IL-15 had not yet been added
+  direction: increase
+  context_id: ctx_invitro
+  comparison:
+    type: two_group
+    comparator:
+      label: day 14 CD161+CD94+ cells from continuous IL-15 (15-C) cultures
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e08
+  reported_stats:
+    numerator: 58
+    denominator: 600
+  notes: No clones at all grew from day 14 15-C cells (0 of 600); most 15-D clones contained KIR+ NK cells, including CD16+
+    stage 5 cells.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 4L and 4M
+    quote: While no clones were derived from d14 15-C cells (0/600), d14 15-D cells cloned with approximately 10% efficiency
+      (58/600).23 Most clones derived from CD161+CD94+ d14 15-D cells contained KIR+ NK cells, including CD16+ S5 NKDIs (Figures
+      4L and S4G).
+- claim_id: PMC13781301.c09
+  subject:
+    kind: protein
+    id: ENSG00000164136
+    label: IL-15
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: hypomethylation of STAT5, AP-1 and HIF1-alpha motifs
+  direction: increase
+  context_id: ctx_invitro
+  comparison:
+    type: two_group
+    comparator:
+      label: day 14 cells cultured without IL-15 (15-D)
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e09
+  notes: Hypomethylated motifs in the IL-15-free day 14 cells instead pointed to SpiB, POU4F3, CTCF and KLF9, read by the
+    authors as a quiescent, immature state.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: Further analyses showed that enriched and hypomethylated motifs in d14 15-C NK cells included those for STAT5,
+      c-FOS (AP-1), and ARNT/HIF1α (mTOR), indicating that continuous IL-15 signaling was associated with altered DNA methylation
+      at motifs corresponding to its downstream effectors26,37 (Figure 5F).
+- claim_id: PMC13781301.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: sirolimus
+    detail: rapamycin added during the first two weeks of continuous IL-15 culture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of KIR-expressing NK cells at day 28 in continuous IL-15 cultures
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_invitro
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle (DMSO) treated 15-C cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e10
+  notes: Rapamycin restored KIR+ frequencies to those of 15-D cultures; inhibitors of STAT5, STAT3, AKT and MEK1/2 did not.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: Among all inhibitors, only mTOR inhibition (mTORi) with rapamycin significantly rescued KIR acquisition by 15-C
+      NK cells at d28, restoring frequencies to those observed in d28 15-D cultures (Figure 6A).
+- claim_id: PMC13781301.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: sirolimus
+    detail: rapamycin added during the first two weeks of continuous IL-15 culture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: interferon gamma production and K562 killing
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_invitro
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle (DMSO) treated 15-C cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e11
+  - PMC13781301.e12
+  notes: Early mTOR inhibition also shifted lineage output toward NK cells and toward CD16+ stage 5 cells.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 6B-6F
+    quote: Early mTORi also shifted lineage output toward NK cells and significantly enhanced effector functions, including
+      IL-12/15/18-induced IFNγ production and K562 cytotoxicity (Figures 6B-6F).
+- claim_id: PMC13781301.c12
+  subject:
+    kind: measured_outcome
+    label: IL-15 and mTOR signalling gene signature module scores in donor-derived NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: donor NK cells at day 30 after allo-HSCT
+    description: circulating and bone marrow donor-derived NK cells sampled 30 days after allo-HSCT, when the homeostatic
+      cytokine surge peaks
+  direction: increase
+  context_id: ctx_hsct
+  comparison:
+    type: two_group
+    comparator:
+      label: pre-transplant donor and healthy control NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781301.e13
+  - PMC13781301.e14
+  notes: Day 30 stage 4B and stage 5/6 subsets were both enriched for IL-15 and mTOR gene sets by GSEA, and regulons BHLHE40
+    and CREM rose as in the day 28 continuous IL-15 cultures.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 7C-7F
+    quote: These pathways included IL-15, and at day 30 post-transplant, coinciding with the peak cytokine surge,58-60 donor-derived
+      NK cells exhibited significantly increased IL-15 and mTOR signaling signatures compared with donor and healthy control
+      (HC) NK cells (Figures 7C-7F).
