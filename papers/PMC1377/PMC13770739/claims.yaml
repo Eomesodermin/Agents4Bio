@@ -234,6 +234,7 @@ claims:
   object:
     kind: pathway_or_process
     label: DNA methylation
+    id: R-HSA-5334118
   direction: 'null'
   context_id: ctx1
   claim_type: qualitative_result

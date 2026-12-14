@@ -1,0 +1,368 @@
+schema_version: '0.4'
+paper_id: PMC13718019
+claims:
+- claim_id: PMC13718019.c01
+  subject:
+    kind: gene
+    id: ENSG00000135318
+    label: NT5E
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of lung adenocarcinoma patients
+  direction: decrease
+  context_id: ctx_luad_patients
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low CD73 expression
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e01
+  notes: Kaplan-Meier analysis of Human Protein Atlas data with a log-rank test, 28 CD73-high against 78 CD73-low patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1a
+    quote: Kaplan-Meier analysis showed that patients with high CD73 expression had significantly worse overall survival than those with low CD73 expression (Fig.
+- claim_id: PMC13718019.c02
+  subject:
+    kind: protein
+    id: ENSG00000135318
+    label: NT5E
+  predicate: differs_between
+  object:
+    kind: other
+    label: relapsed or refractory lung adenocarcinoma tumour tissue
+    description: tumour tissue from patients with relapsed or refractory lung adenocarcinoma, n = 6
+  direction: increase
+  context_id: ctx_luad_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: primary lung adenocarcinoma tumour tissue, n = 3
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e02
+  notes: Immunohistochemical staining intensity in an independent clinical cohort; the authors call the sample size too small for biomarker validation and give no p value in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1c, Fig. 1d
+    quote: Immunohistochemical analysis of our independent clinical cohort (primary LUAD, n = 3; R/R LUAD, n = 6) further showed higher CD73 protein expression in R/R LUAD tumors than in primary tumors (Fig.
+- claim_id: PMC13718019.c03
+  subject:
+    kind: protein
+    id: ENSG00000135318
+    label: NT5E
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  direction: present
+  context_id: ctx_luad_lines
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e03
+  notes: Membrane staining was prominent in A549 and SK cells and highest in the lymph-node-metastasis-derived PC-9 and H1299 lines, while CD73 was virtually undetectable in normal bronchial epithelial BEAS-2B cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1e, Fig. 1f, Fig. 1g
+    quote: Consistently, immunofluorescence showed prominent membrane‑localized CD73 staining in A549 and SK cells, whereas the lymph node metastasis‑derived PC-9 and H1299 cells exhibited the highest CD73 expression, and CD73 was virtually undetectable in normal bronchial epithelial BEAS‑2B cells (Fig.
+- claim_id: PMC13718019.c04
+  subject:
+    kind: other
+    label: CD73-targeted chimeric antigen receptor in NK92 cells
+    description: second-generation anti-CD73 scFv-4-1BB-CD3 zeta CAR expressed in NK92 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: granzyme B, perforin, TNF-alpha and IFN-gamma in co-culture supernatant
+  direction: increase
+  context_id: ctx_cocult_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: parental NK92 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e04
+  notes: ELISA after co-culture with CD73-high H1299 cells; two-way ANOVA with Sidak's test on three independent experiments.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2c, Fig. 2d, Fig. 2e, Fig. 2f
+    quote: Following co‑culture with CD73‑high H1299 cells, ELISA analysis revealed that PRF1, GZMB, TNF‑α, and IFN‑γ levels were prominently elevated in the CD73‑CAR‑NK92 group relative to the NK92 group (Fig.
+- claim_id: PMC13718019.c05
+  subject:
+    kind: other
+    label: CD73-targeted chimeric antigen receptor in NK92 cells
+    description: second-generation anti-CD73 scFv-4-1BB-CD3 zeta CAR expressed in NK92 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: surface CD107a, FASL, NKG2D and NKp46 on NK cells
+  direction: increase
+  context_id: ctx_cocult_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: parental NK92 cells after the same tumour co-culture
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e05
+  notes: Measured by flow cytometry after co-culture with LUAD lines. In the same panels the inhibitory receptors TIGIT and NKG2A were significantly reduced on CD73-CAR-NK92 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2g, Fig. 2h, Fig. 2i, Fig. 2j
+    quote: At the phenotypic level, co‑culture with LUAD cell lines significantly upregulated activation markers CD107a, FASL, NKG2D, and NKp46 on CD73‑CAR‑NK92 cells (Fig.
+- claim_id: PMC13718019.c06
+  subject:
+    kind: other
+    label: CD73-targeted chimeric antigen receptor in NK92 cells
+    description: second-generation anti-CD73 scFv-4-1BB-CD3 zeta CAR expressed in NK92 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: killing of CD73-high lung adenocarcinoma cells
+  direction: increase
+  context_id: ctx_cocult_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: parental NK92 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e06
+  conditions:
+  - role: only_in
+    entity:
+      kind: cell_type
+      id: CL:0001063
+      label: CD73-high PC-9 and H1299 tumour cells
+  notes: Killing of CD73-low A549 cells was comparable to parental NK92; against PC-9 and H1299 the CAR cells reached near-complete killing where NK92 killed about 50 to 60 per cent. Killing of normal BEAS-2B cells stayed below 20 per cent at every E:T ratio (Supplementary Fig. 3a).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3a, Fig. 3g, Fig. 3h, Fig. 3i, Fig. 3j
+    quote: 'Across the tested E: T ratios, both groups showed similar cytotoxicity against A549 cells, whereas CD73-CAR-NK92 cells achieved near-complete killing of PC-9 and H1299 cells compared with approximately 50-60% killing by parental NK92 cells (Fig.'
+- claim_id: PMC13718019.c07
+  subject:
+    kind: gene
+    id: ENSG00000135318
+    label: NT5E
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: killing of target cells by CD73-CAR-NK92 cells
+  direction: increase
+  context_id: ctx_cocult_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: control siRNA H1299 cells and vector-control A549 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e07
+  - PMC13718019.e08
+  notes: Knocking CD73 down in H1299 cells removed the cytotoxic advantage of the CAR cells, and forcing CD73 expression in A549 cells increased CAR-mediated killing; this is the antigen-dependence test for the CAR.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3k, Fig. 3l
+    quote: siRNA-mediated CD73 knockdown in H1299 cells attenuated the cytotoxic advantage of CD73-CAR-NK92 cells, whereas enforced CD73 overexpression in A549 cells enhanced CAR-mediated killing (Fig.
+- claim_id: PMC13718019.c08
+  subject:
+    kind: protein
+    label: phosphorylated PKA substrate
+    form:
+      modifications:
+      - type: phosphorylation
+  predicate: differs_between
+  object:
+    kind: other
+    label: parental NK92 cells exposed to adenosine or to H1299 co-culture
+    description: parental NK92 and primary PBNK cells given 10 uM adenosine or co-cultured with H1299 cells
+  direction: increase
+  context_id: ctx_cocult_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: CD73-CAR-NK92 and CD73-CAR-PBNK cells under the same conditions
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e09
+  notes: Adenosine at 10 uM and H1299 co-culture both raised PKA substrate phosphorylation in parental NK92 and primary PBNK cells, with no significant rise in the CAR-engineered counterparts; consistent with this, CAR cells largely kept their killing under adenosine while NK92 killing was markedly impaired (Fig. 3o-r).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3m, Fig. 3n
+    quote: Exogenous adenosine and H1299 co-culture increased PKA substrate phosphorylation in NK92 and PBNK cells, whereas no significant increase was observed in CD73-CAR-NK92 or CD73-CAR-PBNK cells (Fig.
+- claim_id: PMC13718019.c09
+  subject:
+    kind: other
+    label: CD73-targeted chimeric antigen receptor in primary NK cells
+    description: second-generation anti-CD73 scFv-4-1BB-CD3 zeta CAR expressed in peripheral-blood, cord-blood and iPSC-derived NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: killing of CD73-high lung adenocarcinoma cells
+  direction: increase
+  context_id: ctx_cocult_primary
+  comparison:
+    type: two_group
+    comparator:
+      label: the matching unmodified NK cell source
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e10
+  conditions:
+  - role: only_in
+    entity:
+      kind: cell_type
+      id: CL:0001063
+      label: CD73-high PC-9 and H1299 tumour cells
+  notes: Holds for peripheral-blood, umbilical-cord-blood and iPSC-derived NK cells in both the E:T titrations and the real-time viability curves, and not for CD73-low A549 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4a, Fig. 4b, Fig. 4c, Fig. 4d, Fig. 4e, Fig. 4f, Fig. 4g
+    quote: CD73-CAR engineering consistently enhanced cytotoxicity against PC-9 and H1299 cells with higher CD73 expression, but not CD73-low A549 cells, in peripheral blood-derived NK (PBNK), umbilical cord blood-derived NK (UBNK), and iPSC-derived NK (iNK) cells.
+- claim_id: PMC13718019.c10
+  subject:
+    kind: other
+    label: CD73-CAR-NK92 cell treatment
+    description: adoptive transfer of NK92 cells carrying the anti-CD73 scFv-4-1BB-CD3 zeta CAR
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: growth of H1299 subcutaneous xenograft tumours
+  direction: decrease
+  context_id: ctx_cdx
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS and parental NK92 treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e11
+  notes: All PBS mice reached the endpoint by day 21 and only one NK92 mouse survived, while all CD73-CAR-NK92 mice were alive; Kaplan-Meier analysis showed prolonged survival. Flow cytometry also found more CAR cells in blood at day 3 and in tumours at day 7 (Fig. 5h-k).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5c, Fig. 5d, Fig. 5e, Fig. 5f
+    quote: Consistent with these imaging findings, tumor volume measurements showed significantly slower tumor growth in the CD73-CAR-NK92 group than in both control groups (Fig.
+- claim_id: PMC13718019.c11
+  subject:
+    kind: other
+    label: CD73-CAR-NK92 cell treatment
+    description: adoptive transfer of NK92 cells carrying the anti-CD73 scFv-4-1BB-CD3 zeta CAR
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: pulmonary metastatic tumour burden
+  direction: decrease
+  context_id: ctx_mets
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS and parental NK92 treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e12
+  notes: Bioluminescence was equivalent across groups at days 3 and 7 and diverged from day 10; the histological tumour area fraction at day 17 fell markedly with CAR treatment and modestly with NK92. One-way ANOVA with Welch's correction and Dunnett's T3 test, four mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6d, Fig. 6e, Fig. 6f, Fig. 6g, Fig. 6h, Fig. 6i
+    quote: From day 10 onward, however, signals in the PBS and NK92 groups rose sharply, whereas those in the CD73-CAR-NK92 group steadily declined (Fig.
+- claim_id: PMC13718019.c12
+  subject:
+    kind: other
+    label: CD73-CAR-NK92 cell treatment
+    description: adoptive transfer of NK92 cells carrying the anti-CD73 scFv-4-1BB-CD3 zeta CAR
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: intratumoural perforin and granulysin in a LUAD PDX
+  direction: increase
+  context_id: ctx_pdx
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS and parental NK92 treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e13
+  notes: In the same relapsed/refractory LUAD PDX the CAR group showed marked tumour regression, about eightfold more splenic and more intratumoural NK cells, roughly tenfold more CD107a-positive splenic NK cells, and about twofold TNF-alpha and threefold IFN-gamma inside the tumour while peripheral levels stayed low.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7h, Fig. 7i
+    quote: Consistent with these findings, intratumoral PRF1 and GNLY levels were significantly higher in the CD73-CAR-NK92 group than in the PBS and NK92 groups, while NK92 treatment produced modest increases relative to PBS (Fig.
+- claim_id: PMC13718019.c13
+  subject:
+    kind: other
+    label: CD73-CAR-NK92 cell treatment
+    description: adoptive transfer of NK92 cells carrying the anti-CD73 scFv-4-1BB-CD3 zeta CAR
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: tumour-infiltrating NK, dendritic, CD8 and CD4 T cells
+  direction: increase
+  context_id: ctx_hupdx
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS and parental NK92 treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13718019.e14
+  notes: 'Immune-humanized huHSC-NCG PDX model: tumours shrank markedly and cleared completely in several mice, infiltrating populations carried higher activation markers, intratumoural perforin and granulysin rose, and intratumoural TNF-alpha and IFN-gamma were about two- and fivefold higher while serum levels stayed low over the 20-day observation.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 8g, Fig. 8h, Fig. 8i, Fig. 8j
+    quote: Flow-cytometric analysis further revealed increased infiltration of NK cells, DCs, CD8⁺ T cells, and CD4⁺ T cells in tumors following treatment, with activation-associated markers showing a similar pattern (Fig.

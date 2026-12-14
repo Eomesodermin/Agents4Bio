@@ -169,6 +169,7 @@ claims:
   object:
     kind: pathway_or_process
     label: negative regulation of TCF-dependent signaling by WNT ligand antagonists
+    id: R-HSA-3772470
   direction: present
   context_id: ctx_arpe19_r345w
   claim_type: qualitative_result
@@ -3618,6 +3619,7 @@ claims:
   object:
     kind: cellular_component
     label: cell junction
+    id: GO:0030054
   direction: present
   context_id: ctx_human_amd
   claim_type: qualitative_result

@@ -1,0 +1,731 @@
+schema_version: '0.4'
+paper_id: PMC13732337
+claims:
+- claim_id: PMC13732337.c01
+  subject:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: ccRCC tumour tissue
+    description: clear cell renal cell carcinoma tumour tissue from 20 patients
+  direction: increase
+  context_id: ctx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: adjacent normal renal tissue
+      description: paired adjacent non-tumour renal tissue from the same 20 patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e01
+  notes: qRT-PCR on 20 paired tumour and adjacent normal kidney samples, Fig. 1E. No fold change or p value is printed in the text; the panel carries significance stars only. NKG7 was not taken forward and no further NKG7 experiment is reported, so this is the paper's only NKG7 measurement.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E
+    quote: Our results revealed a significant upregulation of CXCL9 and NKG7 in ccRCC tissues compared to adjacent normal tissues (full clinical information listed in Table S2).
+- claim_id: PMC13732337.c02
+  subject:
+    kind: gene
+    id: ENSG00000138755
+    label: CXCL9
+  predicate: differs_between
+  object:
+    kind: other
+    label: ccRCC tumour tissue
+    description: clear cell renal cell carcinoma tumour tissue from 20 patients
+  direction: increase
+  context_id: ctx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: adjacent normal renal tissue
+      description: paired adjacent non-tumour renal tissue from the same 20 patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e01
+  notes: qRT-PCR, Fig. 1D; immunohistochemistry in Fig. 1G agrees at protein level.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: Our results revealed a significant upregulation of CXCL9 and NKG7 in ccRCC tissues compared to adjacent normal tissues (full clinical information listed in Table S2).
+- claim_id: PMC13732337.c03
+  subject:
+    kind: gene_set
+    label: CXCL10, CD27 and LAG3
+    defined_as: three of the five hub genes selected from the prognostic signature, measured by qRT-PCR in the same paired samples
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: ccRCC tumour tissue
+    description: clear cell renal cell carcinoma tumour tissue from 20 patients
+  direction: 'null'
+  context_id: ctx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: adjacent normal renal tissue
+      description: paired adjacent non-tumour renal tissue from the same 20 patients
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e01
+  notes: Grouped null for Fig. 1B, 1C and 1F; no p values are given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: Conversely, CXCL10, CD27, and LAG3 demonstrated no significant differences between tumor and normal tissues.
+- claim_id: PMC13732337.c04
+  subject:
+    kind: gene
+    id: ENSG00000138755
+    label: CXCL9
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  direction: decrease
+  context_id: ctx_tcga
+  comparison:
+    type: survival
+    comparator:
+      kind: other
+      label: low CXCL9 expression group
+      description: TCGA-KIRC patients below the data-derived CXCL9 cutoff
+  significance: significant
+  reported_stats:
+    p_value: 0.0061
+    ci:
+      low: 1.15
+      high: 2.39
+      level: 95
+  magnitude: hazard ratio 1.66
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e02
+  notes: Fig. 1K. The legend calls the log-rank p apparent and the hazard ratio unadjusted, and the cutoff was derived from the same data, so the estimate is optimistic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1K
+    quote: Survival analysis revealed that patients with high CXCL9 expression demonstrated significantly shorter overall survival than those with low CXCL9 expression (Fig.
+- claim_id: PMC13732337.c05
+  subject:
+    kind: gene
+    id: ENSG00000138755
+    label: CXCL9
+  predicate: differs_between
+  object:
+    kind: other
+    label: M1 stage ccRCC tumours
+    description: clear cell renal cell carcinoma tumours with distant metastasis in the TCGA-KIRC cohort
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: M0 stage ccRCC tumours
+      description: tumours without distant metastasis in the same cohort
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e02
+  notes: Fig. 1J; no p value is printed in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1J
+    quote: Further analysis of CXCL9 expression across different clinical stages of ccRCC revealed that CXCL9 expression was significantly higher in M1-stage tumors than in M0-stage tumors (Fig.
+- claim_id: PMC13732337.c06
+  subject:
+    kind: measured_outcome
+    label: sunitinib half maximal inhibitory concentration
+  predicate: differs_between
+  object:
+    kind: other
+    label: high CXCL9 expression tumours
+    description: TCGA-KIRC tumours above the CXCL9 cutoff, for which drug sensitivity was imputed
+  direction: decrease
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: low CXCL9 expression tumours
+      description: tumours below the CXCL9 cutoff in the same cohort
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e02
+  notes: Fig. 1I. The IC50 values are computationally imputed from expression data, not measured in patients, and the pazopanib comparison in the same panel was not significant.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1I
+    quote: The results revealed that patients with ccRCC with high CXCL9 expression were more sensitive to sunitinib, whereas no significant difference in IC50 values for pazopanib was observed between the high- and low-CXCL9 groups, indicating that CXCL9 expression was not associated with sensitivity to pazopanib (Fig.
+- claim_id: PMC13732337.c07
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ccRCC cell proliferation
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control cells
+      description: A498 and Caki-2 cells carrying the non-targeting sh-NC construct
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e03
+  notes: Fig. 2C, in A498 and Caki-2 cells; three independent cultures.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: Upon CXCL9 knockdown, we observed a significant decrease in cell proliferation, accompanied by increased apoptosis, impaired colony formation, reduced cell migration and invasion capabilities in ccRCC cells (Fig.
+- claim_id: PMC13732337.c08
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ccRCC cell apoptosis
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control cells
+      description: A498 and Caki-2 cells carrying the non-targeting sh-NC construct
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e03
+  notes: Fig. 2D.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: Upon CXCL9 knockdown, we observed a significant decrease in cell proliferation, accompanied by increased apoptosis, impaired colony formation, reduced cell migration and invasion capabilities in ccRCC cells (Fig.
+- claim_id: PMC13732337.c09
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ccRCC cell migration and invasion
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control cells
+      description: A498 and Caki-2 cells carrying the non-targeting sh-NC construct
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e03
+  notes: Fig. 2G and 2H, transwell and invasion assays.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2G
+    quote: Upon CXCL9 knockdown, we observed a significant decrease in cell proliferation, accompanied by increased apoptosis, impaired colony formation, reduced cell migration and invasion capabilities in ccRCC cells (Fig.
+- claim_id: PMC13732337.c10
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: endothelial branch number in tube formation assay
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control cells
+      description: A498 and Caki-2 cells carrying the non-targeting sh-NC construct
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e04
+  notes: Fig. 2I. The knockdown is in the ccRCC cells; the human umbilical vein endothelial cells that form the tubes are not modified, so the effect is on the tumour cells' angiogenic output.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2I
+    quote: Furthermore, CXCL9 knockdown decreased the number and length of HUVEC branches, indicating that CXCL9 could promote angiogenesis in vitro (Fig.
+- claim_id: PMC13732337.c11
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000112715
+    label: VEGFA
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control cells
+      description: A498 and Caki-2 cells carrying the non-targeting sh-NC construct
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e05
+  notes: Secreted VEGFA measured by ELISA in culture supernatant, Fig. 2J; secreted IL-6 fell in the same assay.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2J
+    quote: ELISA assays revealed that CXCL9 knockdown significantly reduced secreted VEGFA and IL-6 in the culture supernatants of both A498 and Caki-2 cells (Fig.
+- claim_id: PMC13732337.c12
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000168610
+    label: STAT3
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control cells
+      description: A498 and Caki-2 cells carrying the non-targeting sh-NC construct
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e06
+  notes: Fig. 3A and 3B, at both mRNA and protein level; JAK2, JAK3 and CXCR3 fell in the same experiment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: Our results revealed that CXCL9 knockdown significantly downregulated the mRNA and protein expression of JAK-STAT3 signaling molecules, including JAK2, JAK3, and STAT3, and also reduced the mRNA and protein levels of CXCR3 simultaneously (Fig.
+- claim_id: PMC13732337.c13
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000039068
+    label: CDH1
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control cells
+      description: A498 and Caki-2 cells carrying the non-targeting sh-NC construct
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e06
+  notes: E-cadherin by western blot, Fig. 3C; vimentin and N-cadherin fell in the same blot.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: The expression of vimentin and N-cadherin was downregulated by sh-CXCL9, whereas E-Cadherin was upregulated (Fig.
+- claim_id: PMC13732337.c14
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000171791
+    label: BCL2
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control cells
+      description: A498 and Caki-2 cells carrying the non-targeting sh-NC construct
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e06
+  notes: Fig. 3D; Bax, caspase-3 and caspase-9 rose in the same blot.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: Furthermore, CXCL9 knockdown increased the expression of pro-apoptotic proteins, including Bax, Caspase-3, and Caspase-9.
+- claim_id: PMC13732337.c15
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000186810
+      label: CXCR3
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ccRCC cell proliferation
+  direction: increase
+  context_id: ctx_lines_sh
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: CXCL9 knockdown cells without rescue
+      description: sh-CXCL9 A498 and Caki-2 cells given neither CXCR3 overexpression nor coumermycin A1
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e07
+  notes: Rescue experiment on the CXCL9 knockdown background, Fig. 4A. CXCL9 itself stayed low in the rescued cells, so the rescue acts downstream of CXCL9.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: Conversely, CXCR3 overexpression or JAK-STAT3 activator Coumermycin A1 (CA1) administration significantly reversed the above biological effects, leading to remarkably restored cell proliferation and migration, as well as markedly reduced apoptosis (Fig.
+- claim_id: PMC13732337.c16
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:3907
+      label: coumermycin A1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ccRCC cell apoptosis
+  direction: decrease
+  context_id: ctx_lines_sh
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: CXCL9 knockdown cells without rescue
+      description: sh-CXCL9 A498 and Caki-2 cells given neither CXCR3 overexpression nor coumermycin A1
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e08
+  notes: JAK-STAT3 activator given to CXCL9 knockdown cells, Fig. 4B. No dose or duration is reported in the Results text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: Conversely, CXCR3 overexpression or JAK-STAT3 activator Coumermycin A1 (CA1) administration significantly reversed the above biological effects, leading to remarkably restored cell proliferation and migration, as well as markedly reduced apoptosis (Fig.
+- claim_id: PMC13732337.c17
+  subject:
+    kind: gene_set
+    label: CXCL9 knockdown downregulated genes
+    defined_as: the 1001 genes significantly downregulated in sh-CXCL9 ccRCC cells relative to sh-NC cells by RNA sequencing
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0000278
+    label: mitotic cell cycle
+  direction: present
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the biological process enrichment analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e09
+  notes: Fig. 5C; no adjusted p values are given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: 5B), whereas downregulated DEGs were significantly enriched in the mitotic cell cycle, insulin response, and stem cell differentiation (Fig.
+- claim_id: PMC13732337.c18
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+  predicate: decreases
+  object:
+    kind: pathway_or_process
+    id: GO:0001837
+    label: epithelial to mesenchymal transition
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control cells
+      description: A498 and Caki-2 cells carrying the non-targeting sh-NC construct
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13732337.e09
+  notes: Gene set enrichment analysis of the EMT hallmark in Fig. 5D. The authors describe a markedly decreasing trend and report no enrichment score, nominal p or FDR, so I did not call it significant.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D
+    quote: Further, GSEA revealed a markedly decreasing trend in the enrichment of EMT-related pathways in the sh-CXCL9 group compared with the sh-NC group (Fig.
+- claim_id: PMC13732337.c19
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+      taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: xenograft tumour weight
+  direction: decrease
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control xenografts
+      description: xenograft tumours grown from sh-NC transfected ccRCC cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e11
+  notes: Fig. 6A and 6B; three animals per arm, which is small for an in vivo growth comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6B
+    quote: Our results demonstrated a significant decrease in tumor growth rate and tumor weight in xenograft mouse models upon CXCL9 knockdown (Fig.
+- claim_id: PMC13732337.c20
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+      taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000261371
+    label: PECAM1
+    taxon: NCBITaxon:9606
+  direction: decrease
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control xenografts
+      description: xenograft tumours grown from sh-NC transfected ccRCC cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e11
+  notes: CD31 immunohistochemistry used as a microvessel density readout, Fig. 6F; Ki-67 fell in the same tumours.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6F
+    quote: IHC results indicated significant downregulation of Ki-67, CD31 and CXCL9 in the sh-CXCL9 group (Fig.
+- claim_id: PMC13732337.c21
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+      taxon: NCBITaxon:9606
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: apoptotic cell proportion in xenograft tumours
+  direction: increase
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control xenografts
+      description: xenograft tumours grown from sh-NC transfected ccRCC cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e11
+  notes: TUNEL staining, Fig. 6G.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6G
+    quote: TUNEL analysis revealed that sh-CXCL9 tumors exhibited a significant increase in apoptotic cell proportion in the tumor, compared with the sh-NC group (Fig.
+- claim_id: PMC13732337.c22
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+      taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000128052
+    label: KDR
+    taxon: NCBITaxon:9606
+  direction: decrease
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control xenografts
+      description: xenograft tumours grown from sh-NC transfected ccRCC cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e12
+  notes: VEGFR2 by western blot of xenograft tumours, Fig. 7A; VEGFA fell in the same blot.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7A
+    quote: CXCL9 knockdown resulted in the downregulated expression of VEGFA and its receptor VEGFR2, indicating that sh-CXCL9 might have an anti-angiogenic capacity for ccRCC (Fig.
+- claim_id: PMC13732337.c23
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+      taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000136244
+    label: IL6
+    taxon: NCBITaxon:9606
+  direction: decrease
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scrambled shRNA control xenografts
+      description: xenograft tumours grown from sh-NC transfected ccRCC cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13732337.e12
+  notes: Fig. 8B; TNF-alpha and IL-1beta fell in the same blot. The xenografts are in immunodeficient mice, so these cytokines are tumour-cell derived and say nothing about an immune infiltrate.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 8B
+    quote: Finally, we found that CXCL9 knockdown led to the down-regulation of inflammation-related cytokines, TNF-α, IL-1β, and IL-6 (Fig.

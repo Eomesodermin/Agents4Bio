@@ -1,0 +1,356 @@
+schema_version: '0.4'
+paper_id: PMC13620086
+claims:
+- claim_id: PMC13620086.c01
+  subject:
+    kind: measured_outcome
+    label: CCL5-centred cytotoxic core score
+  predicate: differs_between
+  object:
+    kind: other
+    label: IL18R1-positive CD8 T cells in tumour
+    description: CD8 T cells expressing IL18R1 within tumour tissue, compared within the same patient
+  direction: increase
+  context_id: ctx_human_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: IL18R1-negative CD8 T cells in tumour
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13620086.e01
+  notes: Within-patient contrast, then a difference-in-differences against the same contrast in adjacent liver. Mean DiD was
+    positive in all three paired cohorts; GSE140228 showed the same direction with greater interpatient variability. The text
+    reports no p value or confidence interval for these DiD values. NKG7 enters this paper only as one of nine genes defining
+    the cytotoxic core signature (CCL5, PRF1, GZMB, NKG7, GNLY, GZMK, XCL1, XCL2, CXCR3). That is set membership, so no claim
+    about NKG7 itself was entered.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In GSE189903, most patients demonstrated positive enrichment of the CCL5-centered cytotoxic signature in IL18R1-positive
+      CD8 T cells (Fig. 2a). Similar enrichment was observed in GSE149614 (Fig. 2b), whereas GSE140228 showed a comparable
+      direction of effect with greater interpatient variability (Fig. 2c). Across all three paired cohorts, mean DiD values
+      remained consistently positive (Fig. 2d), indicating tumor-specific enrichment of a CCL5-associated cytotoxic program
+      within IL18R1-positive CD8 T cells.
+    figure_or_table: Fig. 2a, Fig. 2d
+- claim_id: PMC13620086.c02
+  subject:
+    kind: measured_outcome
+    label: mean difference-in-differences of the cytotoxic signature
+  predicate: differs_between
+  object:
+    kind: other
+    label: strict CD8-focused gating
+    description: analysis restricted to a strictly gated CD8 T cell compartment
+  direction: increase
+  context_id: ctx_human_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: broad lymphoid gating
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13620086.e02
+  notes: Gating comparison in GSE149614 and GSE140228. The authors read the directional consistency across gating strategies
+    as arguing against a contribution from NK-like populations; that is an interpretation of the gating result, not a separate
+    measurement.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In GSE149614, stricter CD8-focused analyses enhanced recovery of cytotoxic and effector-memory signals relative
+      to broader lymphoid analyses (Fig. 3a). Similar findings were observed in GSE140228 (Fig. 3b).
+    figure_or_table: Fig. 3a, Fig. 3b
+- claim_id: PMC13620086.c03
+  subject:
+    kind: measured_outcome
+    label: fraction of patients with positive tumour-specific enrichment
+  predicate: differs_between
+  object:
+    kind: other
+    label: CCL5-centred cytotoxic signature
+    description: the CCL5-centred cytotoxic transcriptional signature scored per patient
+  direction: increase
+  context_id: ctx_human_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: IFNG-axis signature
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13620086.e03
+  notes: The cytotoxic signature had both the most reproducible positive mean DiD and the highest fraction of patients with
+    positive enrichment; the broader IFNG-axis program was less consistent. No statistic is given for the comparison between
+    signatures.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Among the evaluated transcriptional programs, the CCL5-centered cytotoxic signature exhibited the most reproducible
+      positive mean DiD values across cohorts (Fig. 3c) and the highest proportion of patients demonstrating positive enrichment
+      (Fig. 3d).
+    figure_or_table: Fig. 3c, Fig. 3d
+- claim_id: PMC13620086.c04
+  subject:
+    kind: measured_outcome
+    label: consistency of cytotoxic signature enrichment
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumour-only cohorts
+    description: the tumour-only single-cell cohorts GSE151530 and GSE125449, analysed by within-sample IL18R1-positive versus
+      IL18R1-negative contrast
+  direction: decrease
+  context_id: ctx_human_tumonly
+  comparison:
+    type: two_group
+    comparator:
+      label: paired tumour and adjacent cohorts
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13620086.e04
+  notes: IL18R1-positive CD8 T cells were detected in GSE151530 but enrichment varied in direction and magnitude. In GSE125449
+    the detection of IL18R1 was too sparse to evaluate, which the authors state outright.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In GSE151530, IL18R1-positive CD8 T cells were detected but exhibited substantial variability in cytotoxic signature
+      enrichment (Fig. 4a). Compared with paired cohorts, enrichment patterns were less consistent, resulting in a weaker
+      overall support for the conserved cytotoxic program.
+    figure_or_table: Fig. 4a
+- claim_id: PMC13620086.c05
+  subject:
+    kind: measured_outcome
+    label: overall survival of TCGA-LIHC patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: cytotoxic-core-high tumours
+    description: TCGA-LIHC patients above the median CCL5-centred cytotoxic core score
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: survival
+    comparator:
+      label: cytotoxic-core-low tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13620086.e05
+  reported_stats:
+    threshold_p: 0.05
+  notes: Median split, log-rank. The authors report only that the log-rank p was below 0.05.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Patients with high CCL5-centered cytotoxic core scores demonstrated significantly improved overall survival compared
+      with those with low scores (log-rank P < 0.05; Fig. 5a). In contrast, CCL5 expression alone was not significantly associated
+      with survival (Fig. 5b).
+    figure_or_table: Fig. 5a
+- claim_id: PMC13620086.c06
+  subject:
+    kind: rna
+    label: CCL5
+    id: ENSG00000271503
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of TCGA-LIHC patients
+  direction: 'null'
+  context_id: ctx_tcga
+  comparison:
+    type: survival
+    comparator:
+      label: CCL5-low tumours
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13620086.e05
+  notes: CCL5 expression alone was not associated with overall survival, in contrast to the composite score. No statistic
+    is given.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Patients with high CCL5-centered cytotoxic core scores demonstrated significantly improved overall survival compared
+      with those with low scores (log-rank P < 0.05; Fig. 5a). In contrast, CCL5 expression alone was not significantly associated
+      with survival (Fig. 5b).
+    figure_or_table: Fig. 5b
+- claim_id: PMC13620086.c07
+  subject:
+    kind: measured_outcome
+    label: CCL5-centred cytotoxic core score
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of TCGA-LIHC patients
+  direction: 'null'
+  context_id: ctx_tcga
+  comparison:
+    type: survival
+    comparator:
+      label: cytotoxic-core-low tumours
+    adjusted_for:
+    - kind: other
+      label: patient age
+      description: age at diagnosis in the TCGA-LIHC cohort
+    - kind: other
+      label: AJCC stage
+      description: AJCC pathological stage category
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13620086.e05
+  reported_stats:
+    p_value: 0.076
+    ci:
+      low: 0.482
+      high: 1.036
+      level: 95
+  magnitude: HR 0.707
+  notes: The authors state the association was attenuated after adjustment and conclude the cytotoxic core is best read as
+    an immune stratification feature rather than an independent prognostic biomarker. The underlying table is supplementary.
+  rests_on: text
+  locator:
+    section: Results
+    quote: In exploratory multivariable Cox regression analysis adjusting for age and AJCC stage, the association between
+      the cytotoxic core score and overall survival was attenuated and did not reach statistical significance (HR 0.707, 95%
+      CI 0.482–1.036; P = 0.076).
+- claim_id: PMC13620086.c08
+  subject:
+    kind: measured_outcome
+    label: CCL5-centred cytotoxic core score
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD8-positive, alpha-beta T cell
+    id: CL:0000625
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: multi_level
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13620086.e06
+  notes: Murine Xenium spatial data. Scores were detectable in other immune and non-immune populations too, so the authors
+    describe the state as CD8-biased rather than CD8-exclusive.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The CD8 cytotoxic core score was the highest in CD8 T cells, indicating preferential enrichment within this compartment
+      (Fig. 6a).
+    figure_or_table: Fig. 6a
+- claim_id: PMC13620086.c09
+  subject:
+    kind: measured_outcome
+    label: CCL5-centred cytotoxic core score
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: tumour regions in control animals
+    description: tumour-annotated spatial regions in the untreated arm of the murine liver tumour model
+  direction: 'null'
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: non-tumour regions in control animals
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13620086.e07
+  notes: Marked ns in the panel; no p value is printed for this contrast.
+  rests_on: both
+  locator:
+    section: Results
+    quote: No significant difference was observed between tumor and non-tumor regions in control samples, whereas tumor regions
+      from treated animals demonstrated increased cytotoxic core scores (Fig. 6c).
+    figure_or_table: Fig. 6c
+- claim_id: PMC13620086.c10
+  subject:
+    kind: measured_outcome
+    label: CCL5-centred cytotoxic core score
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumour regions in treated animals
+    description: tumour-annotated spatial regions in the treated arm of the murine liver tumour model
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: non-tumour regions in treated animals
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13620086.e07
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+    stars: 4
+  notes: Wilcoxon rank-sum at the single-cell level, so the statistic reflects cell numbers rather than the number of animals;
+    the Results do not state how many animals were profiled.
+  rests_on: both
+  locator:
+    section: Results
+    quote: No significant difference was observed between tumor and non-tumor regions in control samples, whereas tumor regions
+      from treated animals demonstrated increased cytotoxic core scores (Fig. 6c).
+    figure_or_table: Fig. 6c
+- claim_id: PMC13620086.c11
+  subject:
+    kind: measured_outcome
+    label: CCL5-centred cytotoxic core score
+  predicate: differs_between
+  object:
+    kind: other
+    label: treated animals
+    description: the treatment arm of the murine liver tumour model
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: control animals
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13620086.e07
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+    stars: 4
+  notes: The authors state explicitly that these analyses were not intended to evaluate treatment efficacy. Single-cell Wilcoxon
+    test, so the same caveat about cells versus animals applies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: A significant increase in cytotoxic core scores under treatment conditions further supported the biological relevance
+      and modifiability of this immune state (Fig. 6d),
+    figure_or_table: Fig. 6d

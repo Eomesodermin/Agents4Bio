@@ -1265,6 +1265,180 @@ def parse_cellosaurus(sources_dir: Path, entry: dict, by_key: dict[str, dict], e
     return [kept[tid] for tid in sorted(kept)]
 
 
+_TRAIT_AMBIGUOUS_BLOCKLIST = frozenset({
+    "control", "controls", "normal", "healthy", "baseline", "model", "treatment",
+    "cells", "mice", "patients", "sample", "samples", "other", "unknown",
+    "score", "level", "size", "weight", "height", "volume", "count", "rate",
+})
+
+
+def _extract_obo_synonyms(st: dict[str, list[str]], source_key: str, tid: str, excl: Exclusions,
+                          stats: collections.Counter) -> list[str]:
+    syns: list[str] = []
+    for s in st.get("synonym", []):
+        m = SYN_RE.match(s)
+        if not m:
+            excl.add(source_key, f"{tid} synonym {s[:80]}", "unparsed synonym line")
+            continue
+        text, scope, styp, xref = m.group(1).replace('\\"', '"'), m.group(2), m.group(3), m.group(4)
+        if scope not in KEEP_SCOPES:
+            stats[f"synonyms_dropped_scope_{scope}"] += 1
+            continue
+        if styp == "IUPAC:NAME" or (xref and xref.lower() == "iupac"):
+            stats["synonyms_dropped_iupac_name"] += 1
+            continue
+        syns.append(text)
+    return syns
+
+
+def parse_oba(sources_dir: Path, entry: dict, by_key: dict[str, dict], excl: Exclusions,
+              meta: dict[str, dict]) -> tuple[list[dict], list[tuple[str, str, str]]]:
+    """Parse OBA (oba-basic.obo) native OBA: terms as type 'trait' plus is_a parent edges."""
+    lic, layer = entry["licence"], entry["licence_layer"]
+    stanzas = parse_obo(_path(sources_dir, by_key["oba"]))
+    header = next(stanzas)
+    version = (header.get("data-version") or [str(entry["release"])])[0]
+    hdr_lic = [v for k, vals in header.items() if k == "property_value" for v in vals if "license" in v.lower()]
+    stats = collections.Counter()
+    kept: dict[str, dict] = {}
+    rel_edges: dict[str, list[tuple[str, str]]] = {}
+
+    for st in stanzas:
+        tid = EFO_ID_RE.sub(r"EFO:\1", st["id"][0])
+        is_a_targets = [t for v in st.get("is_a", []) if (t := _parse_obo_target(v))]
+        edges: list[tuple[str, str]] = [(t, "is_a") for t in is_a_targets]
+        for rel_line in st.get("relationship", []):
+            parts = rel_line.split()
+            if len(parts) >= 2 and parts[0] in PART_OF_TOKENS:
+                edges.append((EFO_ID_RE.sub(r"EFO:\1", parts[1]), "part_of"))
+        rel_edges[tid] = edges
+        if not tid.startswith("OBA:"):
+            stats["terms_with_other_prefix"] += 1
+            continue
+        if st.get("is_obsolete", ["false"])[0] == "true":
+            stats["obsolete"] += 1
+            continue
+        if "name" not in st:
+            excl.add("oba", tid, "term has no name")
+            continue
+        name = st["name"][0]
+        syns = _extract_obo_synonyms(st, "oba", tid, excl, stats)
+        kept[tid] = {
+            "id": tid,
+            "type": "trait",
+            "name": name,
+            "source": f"oba {version}",
+            "licence": lic,
+            "licence_layer": layer,
+            "synonyms": _dedup_syns(name, tid, syns),
+        }
+
+    parent_edges = sorted({
+        (tid, target, rel)
+        for tid in kept
+        for target, rel in rel_edges.get(tid, ())
+        if target != tid
+    })
+    for _, _, rel in parent_edges:
+        stats[f"parents_{rel}"] += 1
+    stats["terms"] = len(kept)
+    meta["oba"]["release"] = version
+    meta["oba"]["header_licence"] = hdr_lic
+    meta["oba"]["subset_rule"] = "all non-obsolete native OBA terms (oba-basic.obo); EXACT and RELATED synonyms only"
+    meta["oba"]["counts"] = dict(stats)
+    return [kept[tid] for tid in sorted(kept)], parent_edges
+
+
+def parse_efo_traits(sources_dir: Path, entry: dict, by_key: dict[str, dict], excl: Exclusions,
+                     meta: dict[str, dict]) -> tuple[list[dict], list[tuple[str, str, str]]]:
+    """Parse native EFO measurement (EFO:0001444) and phenotype (EFO:0000651) terms, excluding OBI assays and EFO diseases."""
+    lic, layer = entry["licence"], entry["licence_layer"]
+    stanzas = parse_obo(_path(sources_dir, by_key["efo_traits"]))
+    header = next(stanzas)
+    version = (header.get("data-version") or [str(entry["release"])])[0]
+    hdr_lic = [v for k, vals in header.items() if k == "property_value" for v in vals if "license" in v.lower()]
+    stats = collections.Counter()
+    kept: dict[str, dict] = {}
+    parents: dict[str, list[str]] = {}
+    is_measurement: set[str] = set()
+
+    for st in stanzas:
+        tid = EFO_ID_RE.sub(r"EFO:\1", st["id"][0])
+        is_a_targets = [t for v in st.get("is_a", []) if (t := _parse_obo_target(v))]
+        parents[tid] = is_a_targets
+        if not tid.startswith("EFO:"):
+            stats["terms_with_other_prefix"] += 1
+            continue
+        if st.get("is_obsolete", ["false"])[0] == "true":
+            stats["obsolete"] += 1
+            continue
+        if "name" not in st:
+            excl.add("efo_traits", tid, "term has no name")
+            continue
+        name = st["name"][0]
+        syns = _extract_obo_synonyms(st, "efo_traits", tid, excl, stats)
+        kept[tid] = {
+            "id": tid,
+            "type": "trait",
+            "name": name,
+            "source": f"efo {version}",
+            "licence": lic,
+            "licence_layer": layer,
+            "synonyms": _dedup_syns(name, tid, syns),
+        }
+
+    memo: dict[str, set[str]] = {}
+    for tid in list(kept):
+        anc = _ancestors(parents, tid, memo)
+        if tid in ("OBI:0000070", "EFO:0000408") or "OBI:0000070" in anc or "EFO:0000408" in anc:
+            del kept[tid]
+            stats["excluded_assay_or_disease"] += 1
+            continue
+        under_meas = tid == "EFO:0001444" or "EFO:0001444" in anc
+        under_pheno = tid == "EFO:0000651" or "EFO:0000651" in anc
+        if not (under_meas or under_pheno):
+            del kept[tid]
+            stats["not_under_measurement_or_phenotype"] += 1
+            continue
+        if under_meas:
+            is_measurement.add(tid)
+            stats["kept_measurement"] += 1
+        else:
+            stats["kept_phenotype"] += 1
+
+    for tid in is_measurement:
+        rec = kept[tid]
+        name = rec["name"]
+        if name.endswith(" measurement"):
+            stripped = name[: -len(" measurement")].strip()
+            existing_low = {name.lower(), tid.lower(), *(s.lower() for s in rec["synonyms"])}
+            if (
+                len(stripped) >= 5
+                and stripped.lower() not in _TRAIT_AMBIGUOUS_BLOCKLIST
+                and stripped.lower() not in existing_low
+            ):
+                rec["ambiguous_synonyms"] = [stripped]
+                stats["measurement_suffix_ambiguous_synonyms"] += 1
+
+    parent_edges = sorted({
+        (tid, target, "is_a")
+        for tid in kept
+        for target in parents.get(tid, ())
+        if target != tid
+    })
+    stats["parents_is_a"] = len(parent_edges)
+    stats["terms"] = len(kept)
+    meta["efo_traits"]["release"] = version
+    meta["efo_traits"]["header_licence"] = hdr_lic
+    meta["efo_traits"]["subset_rule"] = (
+        "EFO terms with is_a ancestor EFO:0001444 (measurement) or EFO:0000651 (phenotype), "
+        "excluding OBI:0000070 (assay) and EFO:0000408 (disease); native prefix only; obsolete terms dropped; "
+        "EXACT and RELATED synonyms only, IUPAC systematic names dropped"
+    )
+    meta["efo_traits"]["counts"] = dict(stats)
+    return [kept[tid] for tid in sorted(kept)], parent_edges
+
+
 def seed_check(
     terms_by_id: dict[str, dict],
     loaded_scopes: set[str] | set[tuple[str, str]],
@@ -1513,17 +1687,23 @@ def build(sources_dir: Path, cfg: dict, out_dir: Path, pins: dict[str, str] | No
         if not p.exists():
             raise FileNotFoundError(f"{p} missing; run the download step first")
         got = sha256(p)
-        verify_source(src, p, got, log, pins or {})
+        log_key = src["key"] if src["key"] in log else ("efo" if src["key"] == "efo_traits" and "efo" in log else src["key"])
+        if log_key != src["key"]:
+            log_for_verify = {**log, src["key"]: log[log_key]}
+        else:
+            log_for_verify = log
+        verify_source(src, p, got, log_for_verify, pins or {})
+        log_entry = log_for_verify[src["key"]]
         meta[src["key"]] = {"url": src["url"], "file": p.name, "bytes": p.stat().st_size, "sha256": got,
-                            "retrieved": log[src["key"]]["retrieved"], "release": src.get("release"),
+                            "retrieved": log_entry["retrieved"], "release": src.get("release"),
                             "licence": src["licence"], "licence_layer": src.get("licence_layer", OPEN_CORE),
                             "licence_source": src["licence_url"], "licence_checked": src["licence_checked"]}
         if src.get("licence_quote"):
             meta[src["key"]]["licence_quote"] = src["licence_quote"]
         if src.get("licence_note"):
             meta[src["key"]]["licence_note"] = src["licence_note"]
-        if log[src["key"]].get("provider_checksum"):
-            meta[src["key"]]["provider_checksum"] = log[src["key"]]["provider_checksum"]
+        if log_entry.get("provider_checksum"):
+            meta[src["key"]]["provider_checksum"] = log_entry["provider_checksum"]
 
     species = {sp["key"]: sp for sp in cfg["species"]}
     ref = species[cfg["ortholog_reference"]]
@@ -1605,6 +1785,14 @@ def build(sources_dir: Path, cfg: dict, out_dir: Path, pins: dict[str, str] | No
             raw_parents.extend(rx_p)
         if "cellosaurus" in ss:
             set_terms_list.extend(parse_cellosaurus(sources_dir, ss["cellosaurus"], by_key, excl, meta))
+        if "oba" in ss:
+            oba_t, oba_p = parse_oba(sources_dir, ss["oba"], by_key, excl, meta)
+            set_terms_list.extend(oba_t)
+            raw_parents.extend(oba_p)
+        if "efo_traits" in ss:
+            efo_t, efo_p = parse_efo_traits(sources_dir, ss["efo_traits"], by_key, excl, meta)
+            set_terms_list.extend(efo_t)
+            raw_parents.extend(efo_p)
 
         # Declared FamPlex equivalences (identity links) stay separate from Complex Portal GO complex annotations.
         go_complex_ids: set[str] = set()
@@ -1737,6 +1925,10 @@ def build(sources_dir: Path, cfg: dict, out_dir: Path, pins: dict[str, str] | No
     loaded = {(spec["prefix"], spec["type"]) for spec in ONTOLOGIES.values()} | {("ENS", "gene")}
     if ss:
         loaded |= {"FPLX", "CPX", "GO", "R-HSA", "CVCL"}
+        if "oba" in ss:
+            loaded.add(("OBA", "trait"))
+        if "efo_traits" in ss:
+            loaded.add(("EFO", "trait"))
     rows = seed_check(terms_by_id, loaded)
     with open(out_dir / "registry_v1_seed_check.tsv", "w", encoding="utf-8") as f:
         f.write("id\tseed_name\tsource_name\tstatus\n")
@@ -1754,10 +1946,15 @@ def build(sources_dir: Path, cfg: dict, out_dir: Path, pins: dict[str, str] | No
     manifest["exclusions"] = {f"{s}: {r}": n for (s, r), n in sorted(excl.counts.items())}
     manifest["seed_check"] = dict(collections.Counter(r[3] for r in rows))
     out_manifest = out_dir / "registry_v1_sources.yaml"
-    if out_manifest.is_file() and (out_dir / "mondo_exact_synonyms.tsv.gz").is_file():
+    if out_manifest.is_file():
         prev_manifest = yaml.safe_load(out_manifest.read_text(encoding="utf-8"))
-        if isinstance(prev_manifest, dict) and "mondo_exact_synonyms" in prev_manifest:
-            manifest["mondo_exact_synonyms"] = prev_manifest["mondo_exact_synonyms"]
+        if isinstance(prev_manifest, dict):
+            for key, filename in (
+                ("mondo_exact_synonyms", "mondo_exact_synonyms.tsv.gz"),
+                ("viridiplantae_taxa", "viridiplantae_taxa.tsv.gz"),
+            ):
+                if key in prev_manifest and (out_dir / filename).is_file():
+                    manifest[key] = prev_manifest[key]
     manifest["sources"] = [{"key": k, **v} for k, v in meta.items()]
     out_manifest.write_text(yaml.safe_dump(manifest, sort_keys=False, allow_unicode=True),
                             encoding="utf-8")

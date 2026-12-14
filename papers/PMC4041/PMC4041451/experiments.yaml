@@ -20,6 +20,7 @@ contexts:
     cell_type: []
     cell_line:
       kind: cell_line
+      id: CVCL_0372
       label: KB
     model_system: human_cell_line
     sex: not_reported
@@ -31,6 +32,7 @@ contexts:
     cell_type: []
     cell_line:
       kind: cell_line
+      id: CVCL_0372
       label: KB
     model_system: human_cell_line
     sex: not_reported

@@ -1,0 +1,483 @@
+schema_version: '0.4'
+paper_id: PMC13315798
+claims:
+- claim_id: PMC13315798.c01
+  subject:
+    kind: measured_outcome
+    label: GFI1-tdTomato reporter geometric mean fluorescence intensity
+    measures:
+      kind: gene
+      id: ENSMUSG00000029275
+      label: Gfi1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: CD11b+KLRG1- M1 splenic NK cells
+  direction: increase
+  context_id: ctx_tdtom_spleen
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e01
+  notes: Compared with immature (CD11b-KLRG1-) and M2 (CD11b+KLRG1+) splenic NK cells of the same reporter mice; one-way ANOVA
+    with Tukey post-test, no exact p value given in the text.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1b
+    quote: To ascertain this, GFI1-tdTomato expression was analysed in splenic NK cell subsets, revealing that CD11b+KLRG1-
+      M1 cells expressed significantly higher GFI1-tdTomato than Imm and CD11b+KLRG1+ M2 NK cells (Fig.
+- claim_id: PMC13315798.c02
+  subject:
+    kind: measured_outcome
+    label: frequency of immature (CD11b-KLRG1-) NK cells among total splenic NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NK-cell-specific Gfi1-deficient mice (NcriCreT/+Gfi1fl/fl)
+  direction: increase
+  context_id: ctx_gfi1ko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: NcriCreT/+ control mice
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e02
+  notes: The same comparison showed a reduced frequency of M2 NK cells; exact p values are not given in the text.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1c
+    quote: At steady-state, NK cell-specific deletion (using Ncr1tm1.1(icre)Viv referred to as NcriCreT/+) of GFI122 (NcriCreT/+Gfi1fl/fl
+      mice) showed an increase in the frequency of Imm NK cells and reduced frequency of M2 cells in the spleen compared with
+      controls (NcriCreT/+ mice)(Fig.
+- claim_id: PMC13315798.c03
+  subject:
+    kind: measured_outcome
+    label: frequency of donor-derived NK cells in spleen of mixed bone marrow chimeras
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NcriCreT/+Gfi1fl/fl donor bone marrow
+  direction: decrease
+  context_id: ctx_chimera_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: NcriCreT/+ wildtype donor bone marrow in the same chimera
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e03
+  notes: B cells developed equally from both donor marrows, which the authors read as a cell-intrinsic NK cell requirement
+    for GFI1; no exact p value in the text.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1f
+    quote: Reconstitution of chimeras resulted in the development of B cells equally from each donor BM, while the frequency
+      of NK cells developing from NcriCreT/+Gfi1fl/fl BM was significantly reduced compared with wildtype bone marrow (NcriCreT/+)
+      (Fig.
+- claim_id: PMC13315798.c04
+  subject:
+    kind: protein
+    id: ENSMUSG00000032446
+    label: Eomes
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NcriCreT/+Gfi1fl/fl donor-derived NK cells in mixed bone marrow chimeras
+  direction: increase
+  context_id: ctx_chimera_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: NcriCreT/+ wildtype donor-derived NK cells in the same chimera
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e03
+  notes: The same sentence reports reduced T-BET in GFI1-deficient NK cells across all subsets; no exact p value in the text.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1i
+    quote: Consistent with altered differentiation, GFI1-deficient NK cells displayed increased EOMES and reduced T-BET across
+      all NK cell subsets compared with wildtype (NcriCreT/+) NK cells (Fig.
+- claim_id: PMC13315798.c05
+  subject:
+    kind: gene
+    id: ENSMUSG00000001444
+    label: Tbx21
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NcriCreT/+Gfi1fl/fl splenic NK cells
+  direction: decrease
+  context_id: ctx_gfi1ko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: NcriCreT/+ splenic NK cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e04
+  notes: Pseudobulk scRNA-seq of the multiome dataset; Zeb2 was reduced in the same analysis and the Tbx21 locus also lost
+    chromatin accessibility (Fig. 2g, 2i).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2f
+    quote: Pseudobulk scRNA-seq analysis showed reduced expression of key transcription factors involved in NK cell differentiation,
+      such as Tbx21 and Zeb2, in GFI1-deficient cells (Fig.
+- claim_id: PMC13315798.c06
+  subject:
+    kind: measured_outcome
+    label: frequency of Ki-67+ cells among splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000031004
+      label: Mki67
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NcriCreT/+Gfi1fl/fl mice
+  direction: decrease
+  context_id: ctx_gfi1ko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: NcriCreT/+ mice
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e05
+  notes: Reduction seen in all NK cell subsets; two-tailed Student t test, exact p values not given in the text.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3c
+    quote: All GFI1-deficient NK cell subsets showed a reduction in Ki-67 expression suggesting reduced proliferation across
+      all NK cell subsets in GFI1-deficient mice (Fig.
+- claim_id: PMC13315798.c07
+  subject:
+    kind: measured_outcome
+    label: NK cell division after 5 days of IL-15 culture
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NcriCreT/+Gfi1fl/fl NK cells
+  direction: decrease
+  context_id: ctx_gfi1ko_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: NcriCreT/+ NK cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e06
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      id: ENSMUSG00000031712
+      label: Il15
+  notes: Sorted immature, M1 and M2 subsets cultured with 25 or 50 ng/mL recombinant IL-15; very few GFI1-deficient cells
+    entered division even at the high dose.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3e
+    quote: This showed that very few GFI1-deficient NK cells entered cell division at higher concentrations of IL-15 and exhibited
+      limited proliferative capacity when compared with NcriCreT/+ NK cells (Fig.
+- claim_id: PMC13315798.c08
+  subject:
+    kind: protein
+    id: ENSMUSG00000034028
+    label: Cd226
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NcriCreT/+Gfi1fl/fl splenic NK cells
+  direction: decrease
+  context_id: ctx_gfi1ko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype NcriCreT/+ splenic NK cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e07
+  notes: DNAM-1 (Cd226) and TIGIT proteins were both reduced at steady state, alongside reduced chromatin accessibility at
+    both loci.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3j
+    quote: Moreover, GFI1-deficient NK cells showed reduced expression of both DNAM-1 and TIGIT proteins at steady-state compared
+      with wildtype NK cells (Fig.
+- claim_id: PMC13315798.c09
+  subject:
+    kind: measured_outcome
+    label: number of B16-F10 lung metastases at day 14
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NcriCreT/+Gfi1fl/fl mice
+  direction: increase
+  context_id: ctx_gfi1ko_tumour_lung
+  comparison:
+    type: two_group
+    comparator:
+      label: NcriCreT/+ control mice
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e08
+  notes: Pooled from three experiments with 17 or 19 mice per genotype; two-tailed Mann-Whitney U test, exact p value not
+    given in the text.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4c
+    quote: Although GFI1-sufficient NK cells largely controlled the B16-F10 melanoma as evidenced by low tumour burden, GFI1-deficient
+      NK cells were unable to prevent the development of tumours in lungs, resulting in higher tumour burden than controls
+      (Fig.
+- claim_id: PMC13315798.c10
+  subject:
+    kind: measured_outcome
+    label: specific lysis of B16-F10 target cells in vitro
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NcriCreT/+Gfi1fl/fl NK cells
+  direction: decrease
+  context_id: ctx_gfi1ko_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: NcriCreT/+ NK cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e09
+  notes: Killing measured across several NK-to-target ratios; the text does not give exact values or p values.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4j
+    quote: In vitro killing assay demonstrated that the lack of GFI1 severely reduced NK cell killing capacity (Fig.
+- claim_id: PMC13315798.c11
+  subject:
+    kind: measured_outcome
+    label: GFI1-tdTomato gMFI in splenic NK cell subsets
+    measures:
+      kind: gene
+      id: ENSMUSG00000029275
+      label: Gfi1
+  predicate: differs_between
+  object:
+    kind: other
+    label: MCMV infection
+    description: intraperitoneal murine cytomegalovirus infection of Gfi1tdTomato/+ reporter mice
+  direction: decrease
+  context_id: ctx_tdtom_mcmv
+  comparison:
+    type: time_course
+    time:
+      min: 3
+      max: 5
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e10
+  notes: Downregulation occurred in all NK cell subsets and was maintained at days 3 and 5 after infection, in parallel with
+    MCMV-induced maturation.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5b
+    quote: This MCMV-induced maturation29 was parallelled by significant GFI1-tdTomato downregulation in all NK cell subsets
+      that was maintained at day 3 and 5 (Fig.
+- claim_id: PMC13315798.c12
+  subject:
+    kind: measured_outcome
+    label: MCMV titre in spleen and lungs at day 3 after infection
+  predicate: not_associated_with
+  object:
+    kind: organism
+    label: NcriCreT/+Gfi1fl/fl mice
+  direction: 'null'
+  context_id: ctx_gfi1ko_mcmv
+  comparison:
+    type: two_group
+    comparator:
+      label: NcriCreT/+ control mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e11
+  notes: Plaque assay on 8 or 10 mice per genotype; the authors conclude NK cell cytotoxicity alone is not essential for MCMV
+    control.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5l
+    quote: However, virus control was similar in the spleen and lungs (Fig.
+- claim_id: PMC13315798.c13
+  subject:
+    kind: protein
+    id: ENSMUSG00000044167
+    label: Foxo1
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NcriCreT/+Gfi1fl/fl splenic NK cells
+  direction: increase
+  context_id: ctx_gfi1ko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: NcriCreT/+ splenic NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e14
+  notes: FOXO1 protein was elevated in every GFI1-deficient NK cell subset, matching increased Foxo1 transcript and chromatin
+    accessibility (Fig. 6a).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6b
+    quote: Analysis of FOXO1 protein showed that it was significantly elevated in all GFI1-/- NK cell subsets (Fig.
+- claim_id: PMC13315798.c14
+  subject:
+    kind: measured_outcome
+    label: frequency of M2 (CD11b+KLRG1+) NK cells among splenic NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: organism
+    label: DKO mice
+  direction: decrease
+  context_id: ctx_dko_spleen
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e12
+  notes: Loss of FOXO1 alone raised the M2 frequency above wildtype; adding Gfi1 deletion brought it back down to the NcriCreT/+
+    level, which the authors read as a rescue of the GFI1-deficient maturation block.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6c
+    quote: While the loss of FOXO1 alone resulted in an increase in the prevalence of M2 NK cells, the combined loss of FOXO1
+      and GFI1 reduced the frequency of M2 NK cells to that of NcriCreT/+ NK cells (Fig.
+- claim_id: PMC13315798.c15
+  subject:
+    kind: measured_outcome
+    label: number of B16-F10 lung metastases at day 14
+  predicate: differs_between
+  object:
+    kind: organism
+    label: DKO mice
+  direction: not_stated
+  context_id: ctx_dko_tumour_lung
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype mice
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e13
+  notes: Tumour burden in the double knockout was comparable with wildtype, unlike the raised burden of GFI1-single-knockout
+    mice; FOXO1-single-knockout mice had fewer metastases than wildtype.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 7g
+    quote: In contrast, mice lacking both GFI1 and FOXO1 developed a tumour burden comparable with wildtype mice (Fig.
+- claim_id: PMC13315798.c16
+  subject:
+    kind: protein
+    id: ENSMUSG00000001444
+    label: Tbx21
+  predicate: differs_between
+  object:
+    kind: organism
+    label: DKO NK cells
+  direction: decrease
+  context_id: ctx_dko_spleen
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13315798.e15
+  notes: Only EOMES protein returned to wildtype levels in the double knockout, while T-BET stayed low, which the authors
+    read as FOXO1-independent regulation of T-BET by GFI1.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 7c
+    quote: However, only EOMES protein expression was restored to wildtype levels in DKO NK cells, whereas T-BET expression
+      remained lower in NcriCreT/+Gfi1fl/flFoxo1fl/fl NK cells (Fig.

@@ -1,0 +1,392 @@
+schema_version: '0.4'
+paper_id: PMC13690738
+claims:
+- claim_id: PMC13690738.c01
+  subject:
+    kind: measured_outcome
+    label: number of differentially expressed transcripts between NK developmental stages
+  predicate: differs_between
+  object:
+    kind: other
+    label: the NK progenitor to immature NK cell transition
+    description: comparison of sorted NKP and iNK cells from wild-type spleen
+  direction: increase
+  context_id: ctx_wt_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: the immature to mature NK cell transition
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e02
+  reported_stats:
+    threshold_p: 0.05
+  notes: 2443 up and 2098 down between NKP and iNK (1136 and 849 of them m6A-modified) versus 490 up and 814 down between iNK and mNK; DESeq2 adjusted P <= 0.05, log2 fold-change >= 0.5.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1F, Fig. 1G
+    quote: iNK), differential expression analysis (DESeq2/DEG analysis) identified 2443 upregulated and 2098 downregulated transcripts.
+- claim_id: PMC13690738.c02
+  subject:
+    kind: gene
+    label: Mettl14
+    id: ENSMUSG00000028114
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: NK progenitor cell
+    id: CL:0000825
+  direction: increase
+  context_id: ctx_wt_nk
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e03
+  notes: Writers (Mettl3, Mettl14), readers (Ythdf1, Ythdf2, Ythdc1, Ythdc2) and the eraser Fto all peaked in NKP cells relative to iNK and mNK cells, confirmed by qRT-PCR (n = 3 mice per group).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A, Fig. 2B
+    quote: Notably, m6A machinery genes, including writers (Mettl3, Mettl14), readers (Ythdf1, Ythdf2, Ythdc1, Ythdc2), and the eraser Fto, exhibited peak expression in NKP cells compared to iNK and mNK populations (Fig.
+- claim_id: PMC13690738.c03
+  subject:
+    kind: measured_outcome
+    label: NK cell frequency and absolute number
+    measures:
+      kind: cell_type
+      label: natural killer cell
+      id: CL:0000623
+  predicate: differs_between
+  object:
+    kind: other
+    label: Mettl14-deficient (CD122-Cre) NK cells
+    description: NK cells from Mettl14fl/fl CD122-Cre+ mice, in which Mettl14 is deleted from the NK progenitor stage
+  direction: decrease
+  context_id: ctx_cko_invivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Mettl14-floxed Cre-negative littermate controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e04
+  reported_stats:
+    approximate: true
+  notes: Reductions of 80-85% in both frequency and absolute number across the four organs (n = 8-26 mice per group).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C, Fig. 2D, Fig. 2E
+    quote: Compared to Mettl14WT littermate controls (Mettl14fl/flCD122-Cre−), conditional Mettl14 deletion caused severe NK cell lymphopenia, with 80-85% reductions in NK cell frequency and absolute numbers across multiple organs, including spleen, bone marrow (BM), liver, and lung (Fig.
+- claim_id: PMC13690738.c04
+  subject:
+    kind: measured_outcome
+    label: donor-derived NK cell output in competitive bone marrow chimeras
+    measures:
+      kind: cell_type
+      label: natural killer cell
+      id: CL:0000623
+  predicate: differs_between
+  object:
+    kind: other
+    label: Mettl14-deficient (CD122-Cre) NK cells
+    description: NK cells from Mettl14fl/fl CD122-Cre+ mice, in which Mettl14 is deleted from the NK progenitor stage
+  direction: decrease
+  context_id: ctx_cko_invivo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type (CD45.1+) donor compartment in the same host
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e05
+  notes: Overall haematopoietic reconstitution was equivalent, so the NK cell deficit is cell-intrinsic (n = 5 mice per group, 8 weeks after reconstitution).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2F, Fig. 2G
+    quote: Despite equivalent reconstitution efficiency of Mettl14-deficient hematopoietic stem cells (HSCs) in spleen and BM, NK cells derived from Mettl14CD122-Cre BM were markedly reduced (Fig.
+- claim_id: PMC13690738.c05
+  subject:
+    kind: measured_outcome
+    label: frequency of mature NK cells among splenic and bone-marrow NK cells
+    measures:
+      kind: cell_type
+      label: natural killer cell
+      id: CL:0000623
+  predicate: differs_between
+  object:
+    kind: other
+    label: Mettl14-deficient (CD122-Cre) NK cells
+    description: NK cells from Mettl14fl/fl CD122-Cre+ mice, in which Mettl14 is deleted from the NK progenitor stage
+  direction: decrease
+  context_id: ctx_cko_invivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Mettl14-floxed Cre-negative littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e06
+  notes: NKP and iNK frequencies rose while mNK frequency fell; absolute numbers of iNK and mNK cells were reduced in both tissues, whereas bone-marrow CLP, pre-NKP and rNKP numbers were unchanged (n = 14-15 mice per group).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C, Fig. 3D, Fig. 3E
+    quote: In spleen and bone marrow, Mettl14CD122-Cre mice exhibited significantly increased frequencies of NKPs and iNK cells, but decreased frequencies of mNK cells (Fig.
+- claim_id: PMC13690738.c06
+  subject:
+    kind: measured_outcome
+    label: proportion of CD49b-positive NK cells and Ly49 receptor expression
+    measures:
+      kind: cell_type
+      label: natural killer cell
+      id: CL:0000623
+  predicate: differs_between
+  object:
+    kind: other
+    label: Mettl14-deficient (CD122-Cre) NK cells
+    description: NK cells from Mettl14fl/fl CD122-Cre+ mice, in which Mettl14 is deleted from the NK progenitor stage
+  direction: decrease
+  context_id: ctx_cko_invivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Mettl14-floxed Cre-negative littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e07
+  notes: Splenic knockout NK cells retained CD117 and CD127 and accumulated in the immature CD27-CD11b- and CD27 single-positive stages (n = 4-15 mice per group).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3K, Fig. 3L, Fig. 3M
+    quote: Conversely, the acquisition of late-stage maturation markers was severely impaired, as evidenced by a diminished proportion of CD49b+ NK cells and a stark reduction in the expression of individual Ly49 receptors (Fig.
+- claim_id: PMC13690738.c07
+  subject:
+    kind: protein
+    label: Eomes
+    id: ENSMUSG00000032446
+  predicate: differs_between
+  object:
+    kind: other
+    label: Mettl14-deficient (CD122-Cre) NK cells
+    description: NK cells from Mettl14fl/fl CD122-Cre+ mice, in which Mettl14 is deleted from the NK progenitor stage
+  direction: increase
+  context_id: ctx_cko_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Mettl14-floxed Cre-negative littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e09
+  notes: E4BP4, T-bet and Eomes protein were raised in knockout NKPs, E4BP4 and Eomes also in iNK and mNK cells, while TCF-1 fell at later stages; Nfil3, Tbx21, Eomes, Id2 and Tcf7 transcripts all carry m6A peaks (n = 3-6 mice per group).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4H, Fig. 4I
+    quote: Flow cytometry confirmed elevated protein levels of E4BP4, T-bet, and Eomes in Mettl14-deficient NKPs, with E4BP4 and Eomes also increased in iNK and mNK cells, whereas TCF-1 was downregulated in later stages (Fig.
+- claim_id: PMC13690738.c08
+  subject:
+    kind: measured_outcome
+    label: frequency of Ki-67-positive NK cells at steady state
+    measures:
+      kind: cell_type
+      label: natural killer cell
+      id: CL:0000623
+  predicate: differs_between
+  object:
+    kind: other
+    label: Mettl14-deficient (CD122-Cre) NK cells
+    description: NK cells from Mettl14fl/fl CD122-Cre+ mice, in which Mettl14 is deleted from the NK progenitor stage
+  direction: increase
+  context_id: ctx_cko_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Mettl14-floxed Cre-negative littermate controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e10
+  reported_stats:
+    approximate: true
+  notes: A two- to five-fold rise in Ki-67+ cells within iNK and mNK subsets, with more cells in G1 and S phase, raised p53 protein and raised Cdkn1a mRNA (n = 3-6 mice per group).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A, Fig. 5B
+    quote: Contrary to expectations, Ki-67 staining revealed a two- to five-fold increase in the frequency of Ki-67⁺ cells within both iNK and mNK subsets at steady state (Fig.
+- claim_id: PMC13690738.c09
+  subject:
+    kind: measured_outcome
+    label: frequency of Annexin V-positive NK cells
+    measures:
+      kind: cell_type
+      label: natural killer cell
+      id: CL:0000623
+  predicate: differs_between
+  object:
+    kind: other
+    label: Mettl14-deficient (CD122-Cre) NK cells
+    description: NK cells from Mettl14fl/fl CD122-Cre+ mice, in which Mettl14 is deleted from the NK progenitor stage
+  direction: increase
+  context_id: ctx_cko_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Mettl14-floxed Cre-negative littermate controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e11
+  reported_stats:
+    approximate: true
+  notes: About a two-fold increase in Annexin V+ cells with raised caspase activity, most marked in iNK and mNK subsets, alongside higher FAS, DR5 and TRAIL and lower BCL-2 protein (n = 3-6 mice per group).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5K, Fig. 5M
+    quote: Indeed, freshly isolated Mettl14CD122-Cre NK cells exhibited an approximately two-fold increase in Annexin V⁺ cells and significantly elevated caspase activity (Fig.
+- claim_id: PMC13690738.c10
+  subject:
+    kind: protein
+    label: ribosomal protein S6
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  predicate: differs_between
+  object:
+    kind: other
+    label: Mettl14-deficient (CD122-Cre) NK cells
+    description: NK cells from Mettl14fl/fl CD122-Cre+ mice, in which Mettl14 is deleted from the NK progenitor stage
+  direction: increase
+  context_id: ctx_cko_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Mettl14-floxed Cre-negative littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e12
+  notes: mTORC1 gene sets were enriched and p-S6 rose, most clearly in mNK cells, while AKT phosphorylation at Ser473 and Thr308 was unchanged and Tsc2 mRNA fell; knockout cells also took up more glucose and carried more mitochondrial mass and membrane potential (n = 3-5 mice per group).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6E, Fig. 6F
+    quote: Accordingly, phosphorylation of the mTORC1 substrate S6 (p-S6) was significantly elevated, particularly in mNK subsets (Fig.
+- claim_id: PMC13690738.c11
+  subject:
+    kind: measured_outcome
+    label: number of metastatic lung nodules 14 days after intravenous B16-F10 challenge
+  predicate: differs_between
+  object:
+    kind: other
+    label: Mettl14-deficient (CD122-Cre) NK cells
+    description: NK cells from Mettl14fl/fl CD122-Cre+ mice, in which Mettl14 is deleted from the NK progenitor stage
+  direction: decrease
+  context_id: ctx_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: Mettl14-floxed Cre-negative littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e14
+  notes: Fewer nodules despite fewer tumour-infiltrating NK cells; anti-NK1.1 depletion raised metastasis in both genotypes and abolished the extra CD8 T cell infiltration (n = 3-9 mice per group).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 7K, Fig. 7L
+    quote: Although Mettl14-deficient mice exhibited reduced percentages and absolute numbers of tumor-infiltrating NK cells, they developed significantly fewer lung metastatic nodules than wild-type controls (Fig.
+- claim_id: PMC13690738.c12
+  subject:
+    kind: rna
+    label: Socs3
+    id: ENSMUSG00000053113
+  predicate: differs_between
+  object:
+    kind: other
+    label: Mettl14-deficient (CD122-Cre) NK cells
+    description: NK cells from Mettl14fl/fl CD122-Cre+ mice, in which Mettl14 is deleted from the NK progenitor stage
+  direction: decrease
+  context_id: ctx_cko_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Mettl14-floxed Cre-negative littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e15
+  notes: Cish and Ptpn11 transcripts were unchanged; SOCS3 protein was also reduced and STAT5 phosphorylation was raised while surface CD122 was unchanged (n = 3-6 mice per group).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 8F, Fig. 8G
+    quote: Among these, Socs3 mRNA was significantly reduced in Mettl14-null NK cells, while Cish and Ptpn11 levels were unaffected (Fig.
+- claim_id: PMC13690738.c13
+  subject:
+    kind: gene
+    label: Mettl14
+    id: ENSMUSG00000028114
+  predicate: associated_with
+  object:
+    kind: pathway_or_process
+    label: NK progenitor to immature NK cell transition
+  direction: not_stated
+  context_id: ctx_cko_invivo
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13690738.e04
+  - PMC13690738.e06
+  supported_by_claims:
+  - PMC13690738.c03
+  - PMC13690738.c05
+  - PMC13690738.c07
+  significance: not_tested
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C, Fig. 3D, Fig. 3E
+    quote: In spleen and bone marrow, Mettl14CD122-Cre mice exhibited significantly increased frequencies of NKPs and iNK cells, but decreased frequencies of mNK cells (Fig.
+  notes: The authors read the accumulation of NKP and iNK cells with loss of mature NK cells as a block at the NKP-to-iNK transition imposed by loss of METTL14.

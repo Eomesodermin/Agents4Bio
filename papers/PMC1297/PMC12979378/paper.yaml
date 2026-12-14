@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12979378"
+kind: research
+pmid: "41836384"
+pmcid: "PMC12979378"
+doi: "10.3389/fimmu.2026.1758205"
+title: "Single-cell profiling of PBMCS reveals an immune signature of irAEs in anti-PD-1-treated acral melanoma patients"
+year: 2026
+journal: "Frontiers in Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: Eomesodermin
+  agent: claude-code
+  model: Opus 5

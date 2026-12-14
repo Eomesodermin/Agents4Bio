@@ -97,6 +97,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: LMH
+    id: CVCL_2580
 - context_id: ctx_chicken_apec
   taxon: NCBITaxon:9031
   anatomy:

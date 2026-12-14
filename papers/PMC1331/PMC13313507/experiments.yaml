@@ -1,0 +1,139 @@
+schema_version: "0.4"
+paper_id: PMC13313507
+models: []
+contexts:
+- context_id: ctx_patients
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+- context_id: ctx_patient_nk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+- context_id: ctx_healthy_nk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+experiments:
+- experiment_id: PMC13313507.e01
+  locator: Figures 1B-1L
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_patients
+  reported_n: 14
+  reported_unit: donor
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supporting Data Values
+- experiment_id: PMC13313507.e02
+  locator: Figures 2B-2K
+  assay: UNRESOLVED:time-lapse confocal microwell killing assay
+  design: prospective_cohort
+  context_id: ctx_patient_nk
+  reported_n: "not reported"
+  reported_unit: donor
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supporting Data Values
+- experiment_id: PMC13313507.e03
+  locator: Figures 3E-3I
+  assay: EFO:0008913
+  design: prospective_cohort
+  context_id: ctx_patients
+  reported_n: 4
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: transcriptomic data available pending permits via https://doi.org/10.48723/cmgs-aj72
+- experiment_id: PMC13313507.e04
+  locator: Figures 4A-4D
+  assay: UNRESOLVED:plasma proteomics
+  design: prospective_cohort
+  context_id: ctx_patients
+  reported_n: "not reported"
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: proteomic data available pending permits via https://doi.org/10.48723/cmgs-aj72
+- experiment_id: PMC13313507.e05
+  locator: Figures 5B-5G
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_healthy_nk
+  reported_n: "not reported"
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: recombinant cytokines or TGF-beta
+      description: purified NK cells stimulated with IL-15, IL-12, IL-1beta or IL-18 alone or combined, or with IL-15 plus TGF-beta with or without a blocking antibody
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supporting Data Values
+- experiment_id: PMC13313507.e06
+  locator: Figures 6A-6D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_healthy_nk
+  reported_n: "not reported"
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: IgG-depleted pooled patient plasma
+      description: 20 percent pooled acute or convalescent malaria plasma, IgG removed on protein G columns, with or without added IL-12 and IL-15
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supporting Data Values
+- experiment_id: PMC13313507.e07
+  locator: Figures 7A-7G
+  assay: UNRESOLVED:plasma proteomics with gene ontology enrichment
+  design: prospective_cohort
+  context_id: ctx_patients
+  reported_n: "not reported"
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: proteomic data available pending permits via https://doi.org/10.48723/cmgs-aj72

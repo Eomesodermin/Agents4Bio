@@ -1,0 +1,295 @@
+schema_version: "0.4"
+paper_id: PMC13618007
+models: []
+contexts:
+- context_id: ctx_nk92
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NK-92
+    id: CVCL_2142
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_xeno_tumour
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000981
+    label: femur
+  cell_type: []
+  model_system: animal_in_vivo
+  cell_line:
+    kind: cell_line
+    label: 143B
+    id: CVCL_2270
+  strain_or_population: BALB/c nude
+  sex: male
+  age_or_stage: three weeks old at implantation
+  disease_state:
+    kind: disease
+    id: MONDO:0009807
+    label: osteosarcoma
+- context_id: ctx_xeno_host
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000981
+    label: femur
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  strain_or_population: BALB/c nude
+  sex: male
+  age_or_stage: three weeks old at implantation
+  disease_state:
+    kind: disease
+    id: MONDO:0009807
+    label: osteosarcoma
+experiments:
+- experiment_id: PMC13618007.e01
+  locator: Fig. 1H-1J
+  assay: UNRESOLVED:immunofluorescence colocalisation and flow cytometry of NK-tumour cocultures
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CAF-conditioned medium
+      description: conditioned medium from cocultures of patient-derived osteosarcoma cancer-associated fibroblasts with osteosarcoma cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13618007.e02
+  locator: Fig. 2A-2E
+  assay: UNRESOLVED:extracellular acidification and oxygen consumption rate assays
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CAF-conditioned medium
+      description: conditioned medium from patient-derived osteosarcoma cancer-associated fibroblasts
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13618007.e03
+  locator: Fig. 3A-3D
+  assay: UNRESOLVED:colorimetric fatty acid oxidation assay and BODIPY lipid droplet staining
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CAF-conditioned medium
+      description: conditioned medium from patient-derived osteosarcoma cancer-associated fibroblasts
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13618007.e04
+  locator: Fig. 3H-3I
+  assay: UNRESOLVED:ELISA for interferon gamma and immunofluorescence colocalisation
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:70778
+      label: GW 7647
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13618007.e05
+  locator: Fig. 4C-4D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:10983
+      label: (R)-3-hydroxybutyrate
+    dose:
+      value: 5
+      unit: mM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13618007.e06
+  locator: Fig. 4E-4J
+  assay: UNRESOLVED:colorimetric fatty acid oxidation assay, RT-qPCR, CCK-8 and ELISA
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:10983
+      label: (R)-3-hydroxybutyrate
+    dose:
+      value: 5
+      unit: mM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13618007.e07
+  locator: Fig. 5B-5D
+  assay: UNRESOLVED:tumour volume measurement and serum beta-hydroxybutyrate assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno_tumour
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CAF-conditioned medium
+      description: peritumoral injection of 75 microlitres of CAF-conditioned medium every other day from day 7, five injections
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0000981
+        label: femur
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13618007.e08
+  locator: Fig. 5E-5F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno_host
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CAF-conditioned medium
+      description: peritumoral injection of 75 microlitres of CAF-conditioned medium every other day from day 7, five injections
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0000981
+        label: femur
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13618007.e09
+  locator: Fig. 6E, Fig. 6I
+  assay: UNRESOLVED:immunoprecipitation followed by western blot
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:10983
+      label: (R)-3-hydroxybutyrate
+    dose:
+      value: 5
+      unit: mM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13618007.e10
+  locator: Fig. 6N
+  assay: UNRESOLVED:colorimetric fatty acid oxidation assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000100393
+      label: EP300
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13618007.e11
+  locator: Fig. 7K-7L
+  assay: UNRESOLVED:western blot and ELISA for interferon gamma and perforin
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSG00000114416
+      label: FXR1
+    detail: FXR1 K56R point mutant expressed in NK-92 cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13618007.e12
+  locator: Fig. 8G
+  assay: UNRESOLVED:chromatin immunoprecipitation followed by qPCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:10983
+      label: (R)-3-hydroxybutyrate
+    dose:
+      value: 5
+      unit: mM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

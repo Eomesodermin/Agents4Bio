@@ -128,6 +128,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_c2c12
   claim_type: qualitative_result

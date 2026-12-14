@@ -170,6 +170,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tissue
   claim_type: quantitative_result
@@ -199,6 +200,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tissue
   claim_type: quantitative_result
@@ -228,6 +230,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tissue
   claim_type: quantitative_result
@@ -443,6 +446,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tissue
   claim_type: quantitative_result
@@ -478,6 +482,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tissue
   claim_type: quantitative_result
@@ -513,6 +518,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tissue
   claim_type: quantitative_result
@@ -548,6 +554,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: 'null'
   context_id: ctx_tissue
   claim_type: quantitative_result
@@ -583,6 +590,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: 'null'
   context_id: ctx_tissue
   claim_type: quantitative_result
@@ -618,6 +626,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: 'null'
   context_id: ctx_tissue
   claim_type: quantitative_result
@@ -839,6 +848,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_public
   claim_type: quantitative_result
@@ -2743,6 +2753,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_cc
   claim_type: qualitative_result
@@ -2766,6 +2777,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_cc
   claim_type: qualitative_result
@@ -3219,6 +3231,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_cc
   claim_type: qualitative_result
@@ -4077,6 +4090,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_cc
   claim_type: qualitative_result
@@ -4100,6 +4114,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_cc
   claim_type: qualitative_result
@@ -4147,6 +4162,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_cc
   claim_type: qualitative_result
@@ -5241,6 +5257,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_cc
   claim_type: qualitative_result
@@ -5266,6 +5283,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_cc
   claim_type: qualitative_result

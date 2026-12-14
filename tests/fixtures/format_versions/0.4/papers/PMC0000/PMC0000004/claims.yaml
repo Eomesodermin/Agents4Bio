@@ -59,6 +59,7 @@ claims:
   predicate: negatively_associated_with
   object:
     kind: measured_outcome
+    id: EFO:0000638
     label: overall survival
   direction: decrease
   context_id: ctx_cohort

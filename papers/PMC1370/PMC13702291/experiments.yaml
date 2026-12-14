@@ -1,0 +1,183 @@
+schema_version: "0.4"
+paper_id: PMC13702291
+models:
+- model_id: m_micb
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000204516
+      label: MICB
+      taxon: NCBITaxon:9606
+    detail: human full-length MICB driven by the rat probasin promoter, expressed in male B6/MICB mice
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_micb_tumour
+  taxon: NCBITaxon:10090
+  model_id: m_micb
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_splenocyte
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_primary_ex_vivo
+  strain_or_population: C57BL/6
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+experiments:
+- experiment_id: PMC13702291.e01
+  locator: Figures 1B and 1C
+  assay: UNRESOLVED:subcutaneous tumour growth and survival measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_micb_tumour
+  reported_n: "3 to 8 per group"
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-sMIC antibody B10G5 with Pmel adoptive cell transfer
+      description: B10G5 (3 mg/kg twice weekly) given with a single transfer of 5x10^6 gp100-specific Pmel-1 cells, against isotype IgG1 and either monotherapy
+    dose:
+      value: 3
+      unit: mg/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13702291.e02
+  locator: Figures 2A-2G
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_micb_tumour
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-sMIC antibody B10G5 with Pmel adoptive cell transfer
+      description: mechanistic-endpoint experiment ended 8 days after Pmel transfer, tracking Thy1.1+ donor CD8+ T cells
+    dose:
+      value: 3
+      unit: mg/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13702291.e03
+  locator: Figures 3A and 3B
+  assay: UNRESOLVED:interferon gamma ELISpot assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_micb_tumour
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-sMIC antibody B10G5 with Pmel adoptive cell transfer
+      description: splenocytes restimulated ex vivo with gp100(25-33) peptide after in vivo B10G5 or isotype treatment
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13702291.e04
+  locator: Figures 4B-4H
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_micb_tumour
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody PK136
+      description: 3 mg/kg twice weekly to the study endpoint, on top of B10G5 plus Pmel adoptive transfer
+    dose:
+      value: 3
+      unit: mg/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13702291.e05
+  locator: Figures 5A-5L
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_micb_tumour
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody PK136
+      description: NK depletion during B10G5 plus Pmel adoptive transfer, with splenocytes and draining lymph node cells restimulated ex vivo
+    dose:
+      value: 3
+      unit: mg/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13702291.e06
+  locator: Figures 6A-6E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_splenocyte
+  reported_n: "not reported"
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: magnetic NK cell depletion of splenocytes
+      description: anti-NK1.1 bead depletion before anti-CD3/anti-CD28 stimulation with B10G5/sMICB complex for 3 days
+    time:
+      value: 3
+      unit: days
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

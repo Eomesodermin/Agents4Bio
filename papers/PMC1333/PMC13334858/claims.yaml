@@ -1,0 +1,459 @@
+schema_version: '0.4'
+paper_id: PMC13334858
+claims:
+- claim_id: PMC13334858.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Bacteroides intestinalis
+      description: live Bacteroides intestinalis given by oral gavage after antibiotic depletion
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: subcutaneous LLC1 tumour growth
+  direction: decrease
+  context_id: ctx_mouse
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e01
+  notes: Of six strains enriched after mild DSS colitis, only B. intestinalis slowed growth; Paraprevotella clara and PBS
+    did not.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 1E-1G
+    quote: Subsequent single‐strain colonization experiments with six significantly enriched and isolated strains revealed
+      that only Bacteroides intestinalis administration resulted in significant tumor growth inhibition (Figure 1E-G and Figure
+      S1O-R), identifying B.
+- claim_id: PMC13334858.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Bacteroides intestinalis
+      description: live Bacteroides intestinalis given by oral gavage after antibiotic depletion
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: tumour infiltration by NK and CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS-treated control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e02
+  - PMC13334858.e03
+  notes: Flow cytometry confirmed the single-cell result and showed better NK effector function, while CD4+ T cell infiltration
+    and colon immune composition did not change.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 2A, 2B and 2H-2L
+    quote: intestinalis colonization significantly increased tumor infiltration of NK and CD8+ T cells compared to the control
+      (Figure 2B).
+- claim_id: PMC13334858.c03
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: tumour suppression by Bacteroides intestinalis
+  direction: present
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: IgG-treated mice given Bacteroides intestinalis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e04
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-NK1.1 depleting antibody
+        description: NK-cell neutralising antibody given intraperitoneally
+  notes: Depleting NK cells also removed the gain in CD8+ T cells, which the authors read as NK to CD8 crosstalk.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 2P-2T
+    quote: This abrogated the antitumor effects of B.
+- claim_id: PMC13334858.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Bacteroides intestinalis outer membrane vesicles
+      description: outer membrane vesicles purified from Bacteroides intestinalis and added to NK-92 cells
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000111537
+    label: IFNG
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: outer membrane vesicles from Bacteroides stercorirosoris
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e05
+  notes: The two species' vesicles did not differ in size distribution, and the vesicles were taken up by the NK cells before
+    the effect appeared.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3F
+    quote: intestinalis selectively stimulated Ifng expression in NK cells after uptake (Figure S4E and Figure 3F).
+- claim_id: PMC13334858.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Bacteroides intestinalis outer membrane vesicles
+      description: 40 ug outer membrane vesicles given every other day to tumour-bearing mice
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of NK and IFN-gamma+ NK cells in blood and tumour
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS-treated mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e06
+  notes: The same vesicles slowed LLC1 growth (Figures 3H and 3I); vesicles from B. stercorirosoris did neither.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 3G-3K
+    quote: Flow cytometric analysis revealed increased proportions of NK cells and cytotoxic NK cells in both peripheral blood
+      and tumor tissues following OMV administration (Figure 3J, K and Figure S4J-M).
+- claim_id: PMC13334858.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16393
+      label: sphingosine
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000111537
+    label: IFNG
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e07
+  notes: Sphingosine was the strongest of seven metabolites enriched in glycerophospholipid and sphingolipid pathways of 34
+    C vesicles; it also raised Ccl4 and Gzmb.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3O
+    quote: Among the seven upregulated metabolites in these pathways, sphingosine (SP) exhibited the most pronounced effect
+      on Ifng expression in NK‐92 cells (Figure 3O and Figure S5H-M).
+- claim_id: PMC13334858.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16393
+      label: sphingosine
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of K562 target cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e08
+  notes: The authors report the gain was independent of NK cell proliferation, and sphingosine did not change cytotoxic or
+    chemokine genes in CD8+ T cells.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3Q
+    quote: Functional validation showed that SP accumulated in the cytoplasm of NK cells within a short period of time and
+      significantly enhanced NK cell cytotoxicity against tumor cells, independent of NK cell proliferation (Figure 3Q and
+      Figure S5O-Q).
+- claim_id: PMC13334858.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16393
+      label: sphingosine
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: subcutaneous LLC1 tumour growth
+  direction: decrease
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-injected mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e09
+  notes: Sphingosine also raised the proportion and number of NK and IFN-gamma+ NK cells in blood and tumour, and its effect
+    was lost when NK cells were depleted.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 4A-4F
+    quote: To evaluate the in vivo antitumor effects of SP, we administered it intraperitoneally to mice and observed significant
+      inhibition of subcutaneous tumor growth (Figure 4A-C).
+- claim_id: PMC13334858.c09
+  subject:
+    kind: protein
+    id: ENSMUSG00000018930
+    label: Ccl4
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: tumour suppression by sphingosine
+  direction: present
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype-treated mice given sphingosine
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e10
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: maraviroc or CCL4 neutralising antibody
+        description: CCR5 antagonist or CCL4 neutralising antibody given alongside sphingosine
+  notes: Blocking CCR5 or CCL4 also removed the rise in CCR5+ and IFN-gamma+ NK cells, which supports a CCL4-CCR5 route for
+    NK recruitment.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 4I-4Q
+    quote: Inhibition of the CCR5 receptor or CCL4 not only abrogated the tumor growth‐inhibitory activity of SP but also
+      eliminated its effect on CCR5+ and IFN‐γ+ NK cells (Figure 4I-Q and Figure S6H).
+- claim_id: PMC13334858.c10
+  subject:
+    kind: chemical
+    id: CHEBI:16393
+    label: sphingosine
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSG00000152234
+    label: ATP5F1A
+  direction: present
+  context_id: ctx_cellfree
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e11
+  notes: Photoaffinity probes, a pull-down and docking agreed; mutating the predicted contacts G207A, A236V and Q243A lowered
+    binding in the same assay.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5H
+    quote: Surface plasmon resonance (SPR) experiments further validated stable direct binding of SP to ATP5F1A (Figure 5H).
+- claim_id: PMC13334858.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16393
+      label: sphingosine
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ATP synthase activity and intracellular ATP
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e12
+  notes: ATP5F1A protein also rose without a change in its mRNA, which the authors attribute to slower proteasomal degradation.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 5I-5K
+    quote: We also measured ATP synthase enzyme activity and ATP production, finding significant increases in both parameters
+      following SP treatment (Figure 5J,K).
+- claim_id: PMC13334858.c12
+  subject:
+    kind: gene
+    id: ENSG00000152234
+    label: ATP5F1A
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: sphingosine-induced interferon gamma production
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+  direction: present
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type NK-92 cells given sphingosine
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e13
+  notes: Knockdown of ATP5F1A removed the sphingosine-driven rise in intracellular IFN-gamma in NK-92 cells.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5L
+    quote: The ability of SP to stimulate IFN‐γ production was abrogated by ATP5F1A knockdown, indicating that ATP5F1A plays
+      a key role in SP‐mediated enhancement of NK cell cytotoxicity (Figure 5L and Figure S7R).
+- claim_id: PMC13334858.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16393
+      label: sphingosine
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: oxygen consumption rate of NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e14
+  notes: Sphingosine also lowered basal reactive oxygen species and raised mitochondrial membrane potential, and the same
+    pattern held for splenic NK cells of treated mice.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 6A-6C
+    quote: Oxygen consumption rate (OCR) assays revealed that SP significantly enhanced aerobic respiration (Figure 6A).
+- claim_id: PMC13334858.c14
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:25675
+      label: oligomycin
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: sphingosine-induced IFN-gamma and K562 killing
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: sphingosine without oligomycin
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13334858.e15
+  notes: The ATP synthase inhibitor removed both the IFN-gamma rise and the killing advantage, which the authors take as evidence
+    that the effect runs through ATP synthase.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 6D and 6E
+    quote: Functional validation demonstrated that SP‐induced IFN‐γ production in NK‐92 cells was abrogated by oligomycin,
+      an ATP synthase inhibitor (Figure 6D).

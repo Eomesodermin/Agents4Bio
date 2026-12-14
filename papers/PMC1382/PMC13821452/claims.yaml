@@ -1,0 +1,818 @@
+schema_version: '0.4'
+paper_id: PMC13821452
+claims:
+- claim_id: PMC13821452.c01
+  subject:
+    kind: protein
+    id: ENSG00000135077
+    label: HAVCR2
+  predicate: differs_between
+  object:
+    kind: other
+    label: peripheral blood NK cells from GBM patients
+    description: NK cells in whole blood of patients with glioblastoma, n = 6
+  direction: increase
+  context_id: ctx_nk_sources
+  comparison:
+    type: two_group
+    comparator:
+      label: peripheral blood NK cells from healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e01
+  notes: ANOVA with Dunnett's multiple comparison against the healthy donor group; tumour-infiltrating NK cells from the same patients carried low TIM-3 like healthy donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Meanwhile, TIM‐3 was highly expressed on peripheral NK cells from GBM patients, as well as on ex vivo NK cells.
+- claim_id: PMC13821452.c02
+  subject:
+    kind: protein
+    id: ENSG00000135077
+    label: HAVCR2
+  predicate: differs_between
+  object:
+    kind: other
+    label: ex vivo expanded NK cells
+    description: healthy donor peripheral blood NK cells primed in RPMIf with IL-2, IL-21, 4-1BBL and K562 feeder cells
+  direction: increase
+  context_id: ctx_nk_sources
+  comparison:
+    type: two_group
+    comparator:
+      label: freshly isolated healthy donor peripheral blood NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e01
+  notes: High TIM-3 appeared on ex vivo culture and was kept for the whole proliferative period, reported as above 80 per cent over four weeks in the Discussion.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A,B
+    quote: Notably, these high levels of TIM‐3 were induced upon ex vivo culture and persisted throughout the entire duration of the NK cell proliferative period (Figure 1A,B and Figure S1).
+- claim_id: PMC13821452.c03
+  subject:
+    kind: protein
+    id: ENSG00000168961
+    label: LGALS9
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  direction: present
+  context_id: ctx_gbm43
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e02
+  notes: Of the four TIM-3 ligands phenotyped on GBM43 cells, Galectin-9 was the highest and CEACAM-1 the lowest; HMGB1 and phosphatidylserine were moderate.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C,D
+    quote: Gal‐9 exhibited the highest expression, predominantly intracellularly, with minimal surface expression on GBM43 cells.
+- claim_id: PMC13821452.c04
+  subject:
+    kind: gene
+    id: ENSG00000168961
+    label: LGALS9
+  predicate: expressed_in
+  object:
+    kind: anatomy
+    id: UBERON:0000955
+    label: brain
+  direction: present
+  context_id: ctx_patients
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e03
+  notes: TIMER2.0 view of TCGA expression, comparing GBM patient tumours with healthy brain tissue; the text asserts expression without giving a test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Indeed, data generated from TIMER confirmed that Gal‐9 was expressed in GBM patients
+- claim_id: PMC13821452.c05
+  subject:
+    kind: gene
+    id: ENSG00000168961
+    label: LGALS9
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: NK cell infiltration into GBM tumours
+  direction: 'null'
+  context_id: ctx_patients
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e04
+  notes: Correlation computed in TIMER2.0 across GBM patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: although there was no significant correlation between Gal‐9 expression and NK cell infiltration into GBM (Figure 1E,F)
+- claim_id: PMC13821452.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-TIM-3 and anti-Galectin-9 neutralizing antibodies
+      description: 10 ug/mL anti-Galectin-9 and 10 ug/mL anti-TIM-3 clone F38-2E2, alone or together, during a 4 h co-culture
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity against GBM43 cells
+  direction: 'null'
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK-GBM43 co-culture
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e05
+  notes: The F38-2E2 clone blocks the CEACAM-1 and phosphatidylserine sites rather than the Galectin-9 site, which the authors state as a limit of the blockade.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: However, no significant differences in cytotoxicity were observed across any of the donors (Figure 1G).
+- claim_id: PMC13821452.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000135077
+      label: HAVCR2
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000135077
+    label: HAVCR2
+  direction: decrease
+  context_id: ctx_nk_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells electroporated with buffer alone
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e06
+  notes: Cas9 ribonucleoprotein electroporation at 250 V, 4.0 ms, one pulse; the authors report an average of up to 40 per cent loss of expression and strong donor dependence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A,B
+    quote: we performed TIM‐3 knock‐out with the RNP complex and achieved, on average, up to 40% decrease in expression, efficiencies that were donor‐dependent (Figure 2A,B and Figure S3)
+- claim_id: PMC13821452.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000135077
+      label: HAVCR2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: expression of other inhibitory and TIM-3-related receptors
+  direction: 'null'
+  context_id: ctx_nk_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells electroporated with buffer alone
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e07
+  notes: Panel covers PD-1, LAG-3, CEACAM-1 and NKG2A; no test is reported for the comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Loss of TIM‐3 on human NK cells (RNP or NKTIM‐3KO) did not affect their phenotype (Figure 2C).
+- claim_id: PMC13821452.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000135077
+      label: HAVCR2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity against GBM43 cells
+  direction: decrease
+  context_id: ctx_cocult_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells electroporated with buffer alone
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e08
+  notes: Described as a moderate decrease, stratified by donor, with knockout efficiency itself donor-dependent and only partial.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: we observed a moderate decrease in NK cell cytotoxicity when challenged with GBM43 cells (Figure 2D)
+- claim_id: PMC13821452.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000135077
+      label: HAVCR2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: phosphorylation of ERK and p70 S6K in NK cell lysate
+  direction: decrease
+  context_id: ctx_nk_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells electroporated with buffer alone
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e09
+  notes: Phosphorylation ELISA on cell lysate; the authors note broad intra-donor variability, and read AKT phosphorylation as preserved.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: we observed a decrease in ERK and p70 S6K on RNP (NKTIM‐3KO) NK cells compared to those on EP (NKTIM‐3) NK cells for all of the donors tested (Figure 2E)
+- claim_id: PMC13821452.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000135077
+      label: HAVCR2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell proliferation after electroporation
+  direction: 'null'
+  context_id: ctx_nk_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells electroporated with buffer alone
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e10
+  notes: A slight decrease was seen but did not reach significance.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: A slight decrease in cellular proliferation post‐transfection was observed between untransfected (electroporated (EP) with only buffer, or NKTIM‐3) and RNP (NKTIM‐3KO) groups (Figure 2F), however, this was not significant.
+- claim_id: PMC13821452.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:18388
+      label: apigenin
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000135077
+    label: HAVCR2
+  direction: decrease
+  context_id: ctx_nk_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated ex vivo primed NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e11
+  notes: Apigenin is a GLUT-1 inhibitor that also hits NF-kB, MAPK and PI3K-Akt; the authors read the loss of TIM-3 as a consequence of this broad inhibition.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: However, when challenged with apigenin, TIM‐3 expression was downregulated, together with severely compromised NK cell function, as measured by IFN‐γ production (Figure 3A).
+- claim_id: PMC13821452.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:18388
+      label: apigenin
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma production by NK cells
+  direction: decrease
+  context_id: ctx_nk_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated ex vivo primed NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e11
+  notes: Measured by IFN-gamma ELISA on 24 h supernatant, n = 3.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: However, when challenged with apigenin, TIM‐3 expression was downregulated, together with severely compromised NK cell function, as measured by IFN‐γ production (Figure 3A).
+- claim_id: PMC13821452.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: single-target metabolic inhibitors
+      description: etomoxir, BCH, oligomycin, CTPI-2, BMS303141, and glucose or glutamine deprivation, each for 24 h
+    time:
+      value: 24
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: TIM-3 expression and IFN-gamma production by NK cells
+  direction: 'null'
+  context_id: ctx_nk_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated ex vivo primed NK cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e12
+  notes: One grouped null covering every inhibitor in Table 1 plus glucose and glutamine deprivation; the authors read it as metabolic resilience of TIM-3 positive ex vivo NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B,C
+    quote: To our surprise, neither TIM‐3 expression nor IFN‐γ production were significantly changed upon exposure to these inhibitors, including inhibition of glycolysis and OxPhos
+- claim_id: PMC13821452.c15
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:84327
+      label: torin 1
+    detail: low concentrations of the dual mTORC1/mTORC2 inhibitor
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000135077
+    label: HAVCR2
+  direction: increase
+  context_id: ctx_nk_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e13
+  notes: Neither rapamycin plus JR-AB2-011 together nor the other dual inhibitors AZD8055 and OSI-027 reproduced it (Figures S4 and S5), and the rise was not seen on monocytes or T cells (Figures S6 and S7), which the authors read as an mTOR-independent, NK-specific effect.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Interestingly, while single complex inhibition with rapamycin and JR‐AB2‐11 decreased TIM‐3 expression, low concentrations of Torin1 were able to upregulate TIM‐3 expression (Figure 3D).
+- claim_id: PMC13821452.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: rapamycin or JR-AB2-011
+      description: single-complex mTOR inhibition, rapamycin against mTORC1 and JR-AB2-011 against mTORC2
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000135077
+    label: HAVCR2
+  direction: decrease
+  context_id: ctx_nk_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e13
+  notes: Same panel as the Torin1 result; TIM-3 also fell at the 10 uM JR-AB2-011 concentration that overcame the viability plateau in GBM43 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Interestingly, while single complex inhibition with rapamycin and JR‐AB2‐11 decreased TIM‐3 expression, low concentrations of Torin1 were able to upregulate TIM‐3 expression (Figure 3D).
+- claim_id: PMC13821452.c17
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:84327
+      label: torin 1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viability of GBM43 cells
+  direction: decrease
+  context_id: ctx_gbm43
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated GBM43 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e14
+  notes: Of the three mTOR inhibitors Torin1 dropped viability the most but plateaued around 30 to 50 per cent, which the authors read as cytostatic; rapamycin needed longer exposure and left viability above 50 per cent. 1 uM Torin1 was chosen as the minimum effective concentration.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: Torin1 caused the most drastic decrease in GBM viability, but reached a plateau at around 30%–50%, in agreement with a possible cytostatic effect.
+- claim_id: PMC13821452.c18
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: sirolimus
+    detail: rapamycin added at the start of the NK-GBM43 co-culture
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity against GBM43 cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture without an mTOR inhibitor
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e15
+  notes: Inhibitors and NK cells were added together to expose collateral effects on the NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3G
+    quote: No statistically significant difference was detected for Torin1 and JR‐AB2‐011 at either E:T ratio, but treatment with rapamycin significantly decreased overall cytotoxicity (Figure 3G).
+- claim_id: PMC13821452.c19
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Torin1 or JR-AB2-011 added with NK cells
+      description: Torin1 or JR-AB2-011 added at the start of the NK-GBM43 co-culture at both E:T ratios
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity against GBM43 cells
+  direction: 'null'
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture without an mTOR inhibitor
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e15
+  notes: Tested at 2.5:1 and 10:1 effector to target ratios.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3G
+    quote: No statistically significant difference was detected for Torin1 and JR‐AB2‐011 at either E:T ratio, but treatment with rapamycin significantly decreased overall cytotoxicity (Figure 3G).
+- claim_id: PMC13821452.c20
+  subject:
+    kind: measured_outcome
+    label: IFN-gamma production and cytotoxicity against GBM43 cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: TIM-3 knockout NK cells under Torin1
+    description: RNP-electroporated NKTIM-3KO cells treated with 1 uM Torin1
+  direction: increase
+  context_id: ctx_cocult_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: buffer-electroporated NKTIM-3 cells treated with 1 uM Torin1
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:84327
+        label: torin 1
+      dose:
+        value: 1
+        unit: uM
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e16
+  notes: 'Entered as the Results sentence states it: the knockout cells held their IFN-gamma and killing under Torin1 while the control cells dipped. The Discussion states the opposite ordering, which is recorded as discrepancy d01.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3H,I
+    quote: Indeed, RNP (NKTIM‐3KO) cells were able to retain their production of IFN‐γ as well as cytotoxicity under Torin1 inhibition, but the EP (NKTIM‐3) cells showed a moderate decrease in their activities under similar Torin1 inhibition (Figure 3H,I).
+- claim_id: PMC13821452.c21
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:84327
+      label: torin 1
+    dose:
+      value: 1
+      unit: uM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lysis of GBM43 spheroids by NK cells
+  direction: increase
+  context_id: ctx_spheroid
+  comparison:
+    type: two_group
+    comparator:
+      label: ex vivo primed NK cells alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e17
+  notes: Overnight Torin1 followed by washout and NK addition (pre-treatment) gave the fastest drop in mCherry area, around 24 h; co-treatment was slower to clear residual fluorescence and NK cells alone lagged in the first 24 h.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C,D
+    quote: NK cells and Torin1 had additive effects against GBM43 mCherry spheroids (Figure 4C,D).
+- claim_id: PMC13821452.c22
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:84327
+      label: torin 1
+    dose:
+      value: 1
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: GBM43 spheroid area
+  direction: decrease
+  context_id: ctx_spheroid
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated GBM43-mCherry spheroids
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e17
+  notes: Torin1 alone shrank the spheroid without clearing mCherry fluorescence, matching the cytostatic reading from the 2D viability assay.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C,D
+    quote: the Torin1 alone was mostly cytostatic, only halting the growth by shrinking the spheroid, but not affecting mCherry expression, leaving most of the GBM43 cells alive
+- claim_id: PMC13821452.c23
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Torin1 with TIM-3-expressing NK cells
+      description: Torin1 20 mg/kg intraperitoneally four times a week plus 2 million buffer-electroporated NKTIM-3 cells intracranially once a week
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: intracranial GBM43 tumour burden
+  direction: decrease
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS and TIM-3 knockout NK cells with Torin1
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e18
+  notes: Bioluminescence of GBM43-luciferase tumours in NRG mice; Torin1 alone also beat PBS, and the authors read this as Torin1 crossing the blood-brain barrier.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B,D
+    quote: Either Torin1 alone or the combination of EP (NKTIM‐3) NK cells and Torin1 demonstrated superior anti‐tumour responses than those of the PBS and combination of RNP (NKTIM‐3KO) NK cell and Torin1 groups (Figure 5B,D).
+- claim_id: PMC13821452.c24
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Torin1 with TIM-3-expressing NK cells
+      description: Torin1 20 mg/kg intraperitoneally four times a week plus 2 million buffer-electroporated NKTIM-3 cells intracranially once a week
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival of GBM-bearing mice
+  direction: increase
+  context_id: ctx_xeno
+  comparison:
+    type: survival
+    comparator:
+      label: PBS, Torin1 alone, and TIM-3 knockout NK cells with Torin1
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e18
+  notes: Kaplan-Meier follow-up; the knockout NK plus Torin1 group survived no better than PBS, which the authors attribute to Torin1 sensitivity of NK cells lacking TIM-3.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: The combination of Torin1 and EP (NKTIM‐3) NK cells resulted in the highest survival of all treatment groups (Figure 5C)
+- claim_id: PMC13821452.c25
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Torin1 with or without adoptively transferred NK cells
+      description: the PBS, Torin1, EP NK plus Torin1 and RNP NK plus Torin1 regimens over the whole treatment period
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: mouse body weight
+    unit: grams
+  direction: 'null'
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      label: the PBS control group
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e19
+  notes: Reported as the toxicity readout for the regimen, with no test given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: No notable toxicities associated with treatments were recorded, as mouse weights remained stable throughout the entire treatment regimen (Figure 5E).
+- claim_id: PMC13821452.c26
+  subject:
+    kind: measured_outcome
+    label: TIM-3 and IFN-gamma staining in brain tumour tissue
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumours treated with TIM-3-expressing NK cells
+    description: brain tumours from mice given Torin1 with buffer-electroporated NKTIM-3 cells
+  direction: increase
+  context_id: ctx_xeno_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours treated with TIM-3 knockout NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13821452.e20
+  notes: Immunofluorescence intensity; the authors read the lower signal after knockout as possibly fewer infiltrating NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: Finally, staining of mouse tissues post‐adoptive transfer and Torin1 combination therapy shower a higher expression of TIM‐3 and IFN‐γ in tumours treated with TIM‐3+ NK cells (Figure 5F).
+- claim_id: PMC13821452.c27
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000135077
+      label: HAVCR2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: anti-tumour function of ex vivo primed NK cells
+  direction: decrease
+  context_id: ctx_cocult_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells keeping TIM-3 expression
+  significance: not_reported
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13821452.e08
+  - PMC13821452.e09
+  - PMC13821452.e18
+  supported_by_claims:
+  - PMC13821452.c09
+  - PMC13821452.c10
+  - PMC13821452.c23
+  notes: The authors' reading across the knockout cytotoxicity, signalling and xenograft results. It sits against the Results sentence for Figure 3H,I, which reports the knockout cells holding function under Torin1 (discrepancy d01).
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: In this regard, loss of TIM‐3 functionally impaired NK cell responses.
+discrepancies:
+- discrepancy_id: PMC13821452.d01
+  kind: within_paper
+  statements:
+  - quote: Indeed, RNP (NKTIM‐3KO) cells were able to retain their production of IFN‐γ as well as cytotoxicity under Torin1 inhibition, but the EP (NKTIM‐3) cells showed a moderate decrease in their activities under similar Torin1 inhibition (Figure 3H,I).
+    locator:
+      section: Results
+      figure_or_table: Figure 3H,I
+  - quote: In agreement with this hypothesis, TIM‐3+ NK cells were able to lyse more GBM cells as well as sustain activation under Torin1 treatment, otherwise inhibitory to WT NK cell function.
+    locator:
+      section: Discussion
+  claim_ids:
+  - PMC13821452.c20
+  - PMC13821452.c27

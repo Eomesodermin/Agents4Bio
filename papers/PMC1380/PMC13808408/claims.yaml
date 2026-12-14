@@ -1286,6 +1286,7 @@ claims:
   object:
     kind: protein
     label: Akt
+    id: FPLX:AKT
   direction: increase
   context_id: ctx_df1
   conditions:
@@ -1526,6 +1527,7 @@ claims:
   object:
     kind: protein
     label: Akt
+    id: FPLX:AKT
   direction: decrease
   context_id: ctx_df1
   conditions:
@@ -1570,6 +1572,7 @@ claims:
   object:
     kind: protein
     label: Akt
+    id: FPLX:AKT
   direction: decrease
   context_id: ctx_df1
   conditions:

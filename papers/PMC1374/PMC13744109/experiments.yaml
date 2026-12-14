@@ -165,6 +165,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -185,6 +186,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -208,6 +210,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -231,6 +234,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -251,6 +255,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -271,6 +276,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -291,6 +297,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -311,6 +318,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -334,6 +342,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -411,6 +420,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     detail: rEno-WT and truncation variants
     delivery:
       mode: in_culture
@@ -429,6 +439,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     detail: rEno-WT and rEno-delta-H2
     delivery:
       mode: in_culture
@@ -483,6 +494,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     detail: rEno-WT or rEno-delta-H2 with or without FLAG-HSP90AA1 overexpression
     delivery:
       mode: in_culture
@@ -501,6 +513,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -521,6 +534,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -577,6 +591,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -625,6 +640,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -645,6 +661,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     delivery:
       mode: in_culture
 - experiment_id: e32
@@ -662,6 +679,7 @@ experiments:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     delivery:
       mode: in_culture
 - experiment_id: e33

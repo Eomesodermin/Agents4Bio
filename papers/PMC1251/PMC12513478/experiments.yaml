@@ -66,6 +66,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: lung
+    id: UBERON:0002048
   cell_type: []
   model_system: animal_in_vivo
   sex: male
@@ -77,6 +78,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: lung
+    id: UBERON:0002048
   cell_type: []
   model_system: human_in_vivo
   sex: mixed
@@ -90,6 +92,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: lung
+    id: UBERON:0002048
   cell_type: []
   model_system: human_in_vivo
   sex: mixed

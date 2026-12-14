@@ -1,0 +1,297 @@
+schema_version: "0.4"
+paper_id: PMC13754671
+models: []
+contexts:
+- context_id: ctx_bm_bulk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  strain_or_population: newly diagnosed MDS and secondary MDS-AML patients at a single Chinese hospital
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_bm_flow
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  strain_or_population: healthy donors, newly diagnosed MDS patients and newly diagnosed AML patients, 20 per group
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_mds_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  strain_or_population: SKM-1 and KG-1 myeloid leukaemia cell lines used as MDS cell models
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_cocult
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  strain_or_population: NK-92 effector cells co-cultured with SKM-1 target cells at an effector to target ratio of 1 to 4
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+experiments:
+- experiment_id: PMC13754671.e01
+  locator: Figures 1A, 1B
+  assay: UNRESOLVED:NanoString nCounter targeted RNA expression profiling
+  design: case_control
+  context_id: ctx_bm_bulk
+  reported_n: 6
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13754671.e02
+  locator: Figures 1C, 1D
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_bm_flow
+  reported_n: 60
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: Supplementary Data Table S1
+- experiment_id: PMC13754671.e03
+  locator: Figures 2A, 2B, 2C
+  assay: UNRESOLVED:EdU incorporation proliferation assay by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_mds_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000017427
+      label: IGF1
+    dose:
+      value: 100
+      unit: ng/mL
+    time:
+      value: 48
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13754671.e04
+  locator: Figures 2A, 2B, 2C
+  assay: UNRESOLVED:EdU incorporation proliferation assay by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_mds_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    detail: OSI-906, selective dual inhibitor of IGF-1R and the insulin receptor, added after exogenous IGF-1
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13754671.e05
+  locator: Figures 2D, 2E, 2F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mds_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    detail: OSI-906 at 1 uM for 48 h, apoptosis read by annexin V and propidium iodide staining
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13754671.e06
+  locator: Figures 3A, 3C
+  assay: UNRESOLVED:TUNEL staining for DNA strand breaks
+  design: controlled_laboratory_experiment
+  context_id: ctx_mds_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13754671.e07
+  locator: Figures 3B, 3D
+  assay: OBI:0302736
+  design: controlled_laboratory_experiment
+  context_id: ctx_mds_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    detail: OSI-906 at 1 uM for 48 h, mean comet tail length scored for at least 50 cells per group
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13754671.e08
+  locator: Figures 3E, 3F
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_mds_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13754671.e09
+  locator: Figures 3G, 3H
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mds_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13754671.e10
+  locator: Figures 4B, 4C, 4D, 4E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    detail: OSI-906 at 1 uM added to the co-culture for 72 h, so it acted on both the NK-92 and the SKM-1 cells
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13754671.e11
+  locator: Figures 4F, 4G
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    detail: OSI-906 at 1 uM added to the co-culture for 72 h, SKM-1 apoptosis read by annexin V and PI in the CD117-positive gate
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

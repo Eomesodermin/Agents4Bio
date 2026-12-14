@@ -1,0 +1,433 @@
+schema_version: '0.4'
+paper_id: PMC13748613
+claims:
+- claim_id: PMC13748613.c01
+  subject:
+    kind: other
+    label: peptide-N-glycosidase F (PNGase F) treatment
+    description: enzymatic removal of N-linked glycans from CRC cell lysates
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: apparent molecular weight of CD155 on immunoblot
+    measures:
+      kind: protein
+      label: CD155
+      id: ENSG00000073008
+  direction: decrease
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated lysates
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: Treatment of HT29 and RKO cells with peptide-N-glycosidase F (PNGase F), which removes nearly all N-linked glycans, resulted in a complete shift of CD155 from ~70 kDa to ~45 kDa in both cell lines (Fig.
+- claim_id: PMC13748613.c02
+  subject:
+    kind: measured_outcome
+    label: apparent molecular weight of CD155 on immunoblot
+    measures:
+      kind: protein
+      label: CD155
+      id: ENSG00000073008
+  predicate: differs_between
+  object:
+    kind: other
+    label: CRC cells reconstituted with the 7NQ or 8NQ CD155 glycosylation-site mutant
+    description: seven or eight predicted N-glycosylation asparagines substituted with glutamine
+  direction: decrease
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: cells reconstituted with wild-type CD155
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E
+    quote: Both 7NQ- and 8NQ-reconstituted cells exhibited a marked decrease in the apparent molecular weight of CD155 compared with WT, consistent with substantial loss of glycosylation (Fig.
+- claim_id: PMC13748613.c03
+  subject:
+    kind: measured_outcome
+    label: CD155 protein remaining after cycloheximide treatment
+    measures:
+      kind: protein
+      label: CD155
+      id: ENSG00000073008
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD155-8NQ glycosylation-mutant CRC cells
+    description: cells reconstituted with the eight-site asparagine-to-glutamine CD155 mutant
+  direction: decrease
+  context_id: ctx_line
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 24
+      unit: h
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e03
+  notes: Loss of glycosylation accelerated CD155 turnover in both RKO and HT29 cells.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: However, the reduction was more pronounced in CD155-8NQ cells, indicating that loss of glycosylation accelerates CD155 protein turnover (Fig.
+- claim_id: PMC13748613.c04
+  subject:
+    kind: measured_outcome
+    label: plasma membrane localization of CD155 by confocal microscopy
+    measures:
+      kind: protein
+      label: CD155
+      id: ENSG00000073008
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD155-8NQ glycosylation-mutant CRC cells
+    description: cells reconstituted with the eight-site asparagine-to-glutamine CD155 mutant
+  direction: decrease
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: cells reconstituted with wild-type CD155
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e04
+  notes: Mutant CD155 signal redistributed to intracellular compartments.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: In contrast, CD155-8NQ mutant cells exhibited a marked reduction in plasma membrane localization, with its signal predominantly redistributed to intracellular compartments (Fig.
+- claim_id: PMC13748613.c05
+  subject:
+    kind: other
+    label: tunicamycin treatment
+    description: pharmacological inhibition of N-linked glycosylation in CD155-wild-type CRC cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell-surface CD155 abundance
+    measures:
+      kind: protein
+      label: CD155
+      id: ENSG00000073008
+  direction: decrease
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated CD155-wild-type cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: Moreover, treatment of CD155-WT cells with Tunicamycin (TM), an inhibitor of N-linked glycosylation, led to a marked decrease in CD155 surface abundance (Fig.
+- claim_id: PMC13748613.c06
+  subject:
+    kind: measured_outcome
+    label: recombinant TIGIT and CD96 binding to the tumour cell surface
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD155-8NQ glycosylation-mutant CRC cells
+    description: cells reconstituted with the eight-site asparagine-to-glutamine CD155 mutant
+  direction: decrease
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: cells reconstituted with wild-type CD155
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e06
+  notes: Binding on mutant cells fell to the level seen in CD155-knockout cells.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: In contrast, TIGIT and CD96 binding to CD155-8NQ cells was reduced and was comparable to that observed in CD155-KO cells (Fig.
+- claim_id: PMC13748613.c07
+  subject:
+    kind: measured_outcome
+    label: apoptosis of tumour cells co-cultured with NK-92MI cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD155-8NQ and CD155-knockout tumour cells
+    description: glycosylation-site mutant or CRISPR knockout of CD155 in RKO and HT29 cells
+  direction: increase
+  context_id: ctx_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: CD155-wild-type tumour cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e07
+  notes: IL-2, IFN-gamma and TNF-alpha in the co-culture supernatant were likewise higher than with wild-type CD155.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: CD155-8NQ and CD155-KO tumor cells exhibited comparable levels of apoptosis, both of which were significantly higher than those observed in CD155-WT cells (Fig.
+- claim_id: PMC13748613.c08
+  subject:
+    kind: measured_outcome
+    label: subcutaneous tumour growth in NK-92MI-treated NSG mice
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD155-knockout or CD155-8NQ HT29 xenografts
+    description: HT29 tumours lacking CD155 or carrying the eight-site glycosylation mutant
+  direction: decrease
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      label: CD155-wild-type HT29 xenografts
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3H
+    quote: In the presence of NK cells, tumors derived from CD155-KO and CD155-8NQ cells grew substantially more slowly than CD155-WT tumors (Fig.
+- claim_id: PMC13748613.c09
+  subject:
+    kind: other
+    label: NGI-1 treatment
+    description: pharmacological inhibition of oligosaccharyltransferase (STT3A) activity with NGI-1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD155 protein abundance and apparent molecular weight
+    measures:
+      kind: protein
+      label: CD155
+      id: ENSG00000073008
+  direction: decrease
+  context_id: ctx_line
+  comparison:
+    type: dose_response
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e09
+  notes: Surface CD155 was likewise markedly reduced by NGI-1.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: In CD155-WT RKO and HT29 tumor cells, NGI-1 treatment led to a dose-dependent decrease in both molecular weight and protein abundance of CD155 (Fig.
+- claim_id: PMC13748613.c10
+  subject:
+    kind: other
+    label: NGI-1 treatment
+    description: pharmacological inhibition of oligosaccharyltransferase (STT3A) activity with NGI-1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: apoptosis of CD155-wild-type tumour cells co-cultured with NK-92MI cells
+  direction: increase
+  context_id: ctx_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated CD155-wild-type cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e10
+  notes: IL-2, IFN-gamma and TNF-alpha in the supernatant rose in parallel.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: Functionally, NGI-1-treated CD155-WT tumor cells exhibited increased apoptosis upon co-culture with NK-92MI cells compared with untreated controls (Fig.
+- claim_id: PMC13748613.c11
+  subject:
+    kind: other
+    label: NGI-1 treatment
+    description: pharmacological inhibition of oligosaccharyltransferase (STT3A) activity with NGI-1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: subcutaneous HT29 tumour growth
+  direction: decrease
+  context_id: ctx_xeno
+  conditions:
+  - role: with
+    entity:
+      kind: other
+      label: intravenous NK-92MI cell infusion
+      description: adoptive transfer of NK-92MI cells into tumour-bearing NSG mice
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated mice given NK-92MI cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e11
+  notes: NGI-1 alone did not significantly affect tumour growth.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4H
+    quote: However, in the presence of NK cells, NGI-1 administration markedly delayed tumor progression compared with the control group (Fig.
+- claim_id: PMC13748613.c12
+  subject:
+    kind: protein
+    label: CD155
+    id: ENSG00000073008
+  predicate: differs_between
+  object:
+    kind: disease
+    label: colorectal cancer
+    id: MONDO:0005575
+  direction: increase
+  context_id: ctx_patient
+  comparison:
+    type: two_group
+    comparator:
+      label: paired adjacent non-malignant tissue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e12
+  notes: STT3A staining was likewise higher in tumour than in paired normal tissue (n = 80 patients).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: Immunohistochemistry (IHC) analysis indicated that the protein expression levels of both CD155 and STT3A were significantly higher in tumor tissues than in adjacent normal tissues (Fig.
+- claim_id: PMC13748613.c13
+  subject:
+    kind: protein
+    label: CD155
+    id: ENSG00000073008
+  predicate: positively_associated_with
+  object:
+    kind: protein
+    label: STT3A
+    id: ENSG00000134910
+  direction: increase
+  context_id: ctx_patient
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e12
+  notes: Staining indices of the two proteins correlated across 80 CRC specimens; both were also higher in stage III-IV than stage I-II disease.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D
+    quote: Additionally, CD155 expression was positively associated with STT3A expression in tumor tissues (Fig.
+- claim_id: PMC13748613.c14
+  subject:
+    kind: gene_set
+    label: concurrent high CD155 and STT3A expression
+    defined_as: CRC patients with high immunohistochemical staining for both CD155 and STT3A
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+    id: EFO:0000638
+  direction: decrease
+  context_id: ctx_patient
+  comparison:
+    type: survival
+    comparator:
+      label: patients with high expression of either marker alone or low expression of both
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13748613.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5F
+    quote: Moreover, patients with concurrent high expression of both CD155 and STT3A had significantly worse overall survival than patients with high expression of either marker alone or low expression of both markers (Fig.
+- claim_id: PMC13748613.c15
+  subject:
+    kind: gene
+    label: STT3A
+    id: ENSG00000134910
+  predicate: modifies
+  object:
+    kind: gene
+    label: PVR
+    id: ENSG00000073008
+  direction: not_stated
+  context_id: ctx_patient
+  claim_type: open_question
+  asserted_strength: descriptive
+  author_certainty: speculated
+  backed_by:
+  - PMC13748613.e12
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: The impact of STT3A-mediated glycosylation on sCD155 secretion and stability remains an open question.
+  notes: The authors ask whether STT3A-mediated glycosylation shapes the secretion and stability of soluble CD155.
