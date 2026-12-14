@@ -1,0 +1,484 @@
+schema_version: '0.4'
+paper_id: PMC13350024
+claims:
+- claim_id: PMC13350024.c01
+  subject:
+    kind: rna
+    id: ENSG00000125384
+    label: PTGER2
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_wt
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e01
+  notes: PTGER2 transcript was more abundant and PTGER4 less abundant than the NK marker NCAM1 relative to GAPDH, while PTGER1 and PTGER3 were undetectable by qPCR in twelve donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: HSPC-NK cells showed higher expression of PTGER2, and lower expression of PTGER4, compared to the common NK cell marker NCAM1 (Figure 1A), whereas PTGER1 and PTGER3 expression was undetectable by qPCR, validating the phenotype previously reported in other human NK cell sources (35).
+- claim_id: PMC13350024.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:15551
+      label: prostaglandin E2
+    dose:
+      value: 100
+      unit: nM
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma and TNF secretion by IL-15-stimulated NK cells
+  direction: decrease
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-15-stimulated HSPC-NK cells without prostaglandin E2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e02
+  reported_stats:
+    stars: 2
+  notes: Paired Wilcoxon tests on nine donors for IFN-gamma and eight for TNF; viability was not compromised, and in a dose titration 25 nM was already enough to cut IFN-gamma.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B, Figure 1C
+    quote: Importantly, PGE2 decreased secretion of IFNγ and TNF without compromising HSPC-NK cell viability (Figures 1B, C; Supplementary Figures 1C-E).
+- claim_id: PMC13350024.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:15551
+      label: prostaglandin E2
+    time:
+      value: 6
+      unit: days
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proliferation of IL-15-stimulated NK cells
+  direction: decrease
+  context_id: ctx_wt
+  comparison:
+    type: dose_response
+    dose:
+      min: 100
+      max: 1000
+      unit: nM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e03
+  notes: Proliferation was read as the fold loss of the eFluor450 dye signal over six days in eight donors, tested at 100 nM and 1 micromolar by one-way ANOVA with Dunnett correction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D, Figure 1E
+    quote: In addition, we observed a significant decrease in the proliferative capacity of HSPC-NK cells with increased concentrations of PGE2 after six days (Figures 1D, E).
+- claim_id: PMC13350024.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:15551
+      label: prostaglandin E2
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 40
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: killing of K562 target cells
+  direction: decrease
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: the same co-culture without prostaglandin E2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e04
+  notes: Paired t-test; NK cell numbers in the co-culture did not differ detectably, so the loss of killing is not explained by fewer effectors. The figure legend gives no donor number for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: Furthermore, addition of PGE2 significantly decreased HSPC-NK cytotoxic activity against K562 after 40h with no detectable differences in HSPC-NK cell numbers (Figure 1F, Supplementary Figure 1F).
+- claim_id: PMC13350024.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: combined EP2 and EP4 antagonists
+      description: the EP2 antagonist AH6809 together with the EP4 antagonist L-161982
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma and TNF production on tumour co-culture
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: prostaglandin E2 alone
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:15551
+        label: prostaglandin E2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e05
+  notes: Four hour co-cultures with K562 and SKOV-3 in five donors; the authors describe the rescue as almost complete. Degranulation measured as surface CD107a did not differ between prostaglandin E2-treated and untreated cells in the same panels.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: Furthermore, blocking of both EP2 and EP4 resulted in almost complete rescue of cytokine production in PGE2-suppressed HSPC-NK cells.
+- claim_id: PMC13350024.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: combined EP2 and EP4 antagonists
+      description: the EP2 antagonist AH6809 together with the EP4 antagonist L-161982 over four days of culture
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: proliferation of prostaglandin E2-treated NK cells
+  direction: 'null'
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: prostaglandin E2 alone
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:15551
+        label: prostaglandin E2
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e06
+  notes: Six donors over four days; the authors read this as competitive inhibitors being unable to hold off prostaglandin E2 for long, and report that DMSO alone did not impair proliferation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C, Figure 2D
+    quote: However, EP2 and EP4 blockade could not rescue their proliferative capacity after 4 days in culture (Figures 2C, D).
+- claim_id: PMC13350024.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:15551
+      label: prostaglandin E2
+    dose:
+      value: 100
+      unit: nM
+    time:
+      value: 24
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: IFN-gamma and TNF production by NK cells
+  direction: 'null'
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated cells of the same dual-knockout product
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e07
+  notes: In the same experiment prostaglandin E2 did reduce IFN-gamma and TNF in wild-type cells, and single EP2 or EP4 knockout gave only partial rescue; three donors, two-way ANOVA with Sidak correction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D, Figure 3E, Figure 3F
+    quote: Functional assessment of the WT and KO HSPC-NK cells showed that while PGE2-treatment reduced IFNγ and TNF production in WT HSPC-NK, functionality of EP2/EP4 KO HSPC-NK cells was not significantly affected by PGE2 (Figures 3D-F).
+- claim_id: PMC13350024.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000171522
+      label: PTGER4
+    detail: CRISPR-Cas9 knockout of the EP4 receptor, about 72 per cent indels
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proliferation under prostaglandin E2
+  direction: increase
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type non-edited HSPC-NK cells given the same prostaglandin E2
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000125384
+        label: PTGER2
+      detail: CRISPR-Cas9 knockout of the EP2 receptor, about 81 per cent indels
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:15551
+        label: prostaglandin E2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e08
+  notes: Only the double knockout recovered proliferation and expansion to the level of cells never exposed to prostaglandin E2; single EP2 or EP4 knockout improved it but did not restore it. Three donors over six days at 100 nM and 1 micromolar.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3G, Figure 3H
+    quote: However, only double EP2/EP4 KO HSPC-NK cells showed full rescue in proliferative capacity as compared to samples not treated with PGE2.
+- claim_id: PMC13350024.c09
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000164136
+      label: IL15
+    detail: IL-15 tethered to membrane-bound IL-15 receptor alpha, delivered by retroviral transduction
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell survival over six days without added cytokine
+  direction: increase
+  context_id: ctx_til15
+  comparison:
+    type: two_group
+    comparator:
+      label: GFP-transduced HSPC-NK cells in the same cytokine-free medium
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e09
+  notes: Six donors; the authors state that only the tethered IL-15 cells survived six days without cytokine supplementation, and that knocking out EP2 and EP4 on top of this further protected proliferation against prostaglandin E2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Importantly, only tIL15-transduced HSPC-NK cells survived in vitro for up to 6 days without any cytokine supplementation (Figure 4B; Supplementary Figure 8B).
+- claim_id: PMC13350024.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: culture without exogenous IL-15
+      description: six days of culture with no cytokine supplementation, with or without prostaglandin E2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of tethered IL-15-expressing NK cells
+  direction: increase
+  context_id: ctx_til15
+  comparison:
+    type: two_group
+    comparator:
+      label: GFP-transduced HSPC-NK cells in the same medium
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e10
+  magnitude: from 11 to 14 per cent before plating up to an average of 80 to 85 per cent
+  notes: GFP-transduced cells were not selected this way, and prostaglandin E2 did not significantly change the enrichment. The enriched cells showed mild upregulation of LAG-3, PD-1 and TIGIT but not TIM-3, and cells with the brightest tethered IL-15 proliferated most.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C, Figure 4D
+    quote: In addition, although no significant changes in transgene expression were observed upon IL-15 stimulation after six days, tIL15-transduced cells, but not GFP-transduced counterparts, were positively selected when cultured in cytokine-deprived medium, increasing in frequency from 11-14% before plating to 80-85% average percentage (Figures 4C, D).
+- claim_id: PMC13350024.c11
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000164136
+      label: IL15
+    detail: IL-15 tethered to membrane-bound IL-15 receptor alpha, delivered by retroviral transduction
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: polyfunctional CD107a-positive IFN-gamma and TNF NK cells
+  direction: increase
+  context_id: ctx_ko_til15
+  comparison:
+    type: two_group
+    comparator:
+      label: singly engineered and wild-type GFP HSPC-NK cells under the same prostaglandin E2
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000125384
+        label: PTGER2
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000171522
+        label: PTGER4
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:15551
+        label: prostaglandin E2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e11
+  notes: Four hour co-cultures with K562, SKOV-3, MCF-7 and A375 after 20 hours of prostaglandin E2 without cytokine, in two donor products and three replicates each; the authors read the gain over either single modification as synergy.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A, Figure 5B, Figure 5C, Figure 5D, Figure 5E, Figure 5F, Figure 5G, Figure 5H
+    quote: In addition, the combination of both EP2/EP4 KO with tIL15 engineering excelled HSPC-NK cells' polyfunctionality in presence of PGE2 against all tumor models compared to single tIL15 or EP2/EP4 KO engineered cells and WT GFP HSPC-NK (Figures 5A-H).
+- claim_id: PMC13350024.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000171522
+      label: PTGER4
+    detail: CRISPR-Cas9 knockout of the EP4 receptor, about 72 per cent indels
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: killing of four tumour cell lines
+  direction: increase
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type GFP HSPC-NK cells under the same prostaglandin E2
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000125384
+        label: PTGER2
+      detail: CRISPR-Cas9 knockout of the EP2 receptor, about 81 per cent indels
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:15551
+        label: prostaglandin E2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e12
+  notes: Forty hour killing at a 0.5 to 1 effector-to-target ratio in cytokine-free medium with 1 micromolar prostaglandin E2. Adding tethered IL-15 on top of the knockout did not improve killing over the knockout alone, which the authors read as the cytotoxic gain being driven by the knockout.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5I, Figure 5J, Figure 5K, Figure 5L, Figure 5M, Figure 5N, Figure 5O, Figure 5P
+    quote: Importantly, EP2/EP4 KO GFP HSPC-NK cells showed enhanced killing capacity against all target cells under PGE2 treatment compared to WT GFP counterparts (Figures 5I-P).
+- claim_id: PMC13350024.c13
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000164136
+      label: IL15
+    detail: IL-15 tethered to membrane-bound IL-15 receptor alpha in otherwise wild-type HSPC-NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: killing of four tumour cell lines
+  direction: increase
+  context_id: ctx_til15
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type GFP HSPC-NK cells under the same prostaglandin E2
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:15551
+        label: prostaglandin E2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13350024.e13
+  notes: Without prostaglandin E2 the same tethered IL-15 cells killed as well as, and up to 40 per cent better than, the GFP controls.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5I, Figure 5J, Figure 5K, Figure 5L, Figure 5M, Figure 5N, Figure 5O, Figure 5P
+    quote: Similarly, all targets were killed more efficiently by WT tIL15 HSPC-NK cells compared to WT GFP HSPC-NK cells when treated with PGE2 (Figures 5I-P), indicating that tIL15 stimulation improves HSPC-NK cells' antitumor functionality in the presence of this immunosuppressive lipid mediator.
