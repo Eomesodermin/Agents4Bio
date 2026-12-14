@@ -1,0 +1,411 @@
+schema_version: '0.4'
+paper_id: PMC13703405
+claims:
+- claim_id: PMC13703405.c01
+  subject:
+    kind: measured_outcome
+    label: number of NK-92 MI cells in co-culture
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: MDA-MB-468
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: MCF-7 breast cancer cells with wild-type TP53
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e01
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: about 3-fold lower at an effector to target ratio of 1:0.5 and about 4-fold lower at 1:1
+  notes: Imaging flow cytometry of CFSE-labelled NK-92 MI cells after 48 h of co-culture under 0.2 uM doxorubicin. MCF-7 cells raised NK numbers relative to non-tumorigenic MCF-10A cells, while the TP53 R273H line MDA-MB-468 lowered them.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1a-d
+    quote: In contrast, increasing numbers of MDA-MB-468 cells consistently decreased the numbers of NK cells, by approximately 3-fold (−8% vs.
+- claim_id: PMC13703405.c02
+  subject:
+    kind: protein
+    id: ENSG00000111537
+    label: IFNG
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: MDA-MB-468
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: co-cultures with MCF-7 or MCF-10A cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e02
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: IFN-gamma released into the co-culture medium, measured by ELISA; levels rose with MCF-10A or MCF-7 target numbers in a dose-response pattern and fell with MDA-MB-468 targets.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: Figure 1d), significantly decreased IFN-γ levels in media co-cultured with NK cells, compared to MCF-7 or MCF-10A (Figure 1e).
+- claim_id: PMC13703405.c03
+  subject:
+    kind: measured_outcome
+    label: specific killing of tumour organoids by NK-92 MI cells
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: MDA-MB-468
+  direction: decrease
+  context_id: ctx_organoid
+  comparison:
+    type: two_group
+    comparator:
+      label: MCF-7 tumour organoids
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e03
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: dead organoid counts 1-fold to 11-fold lower than MCF-7 organoids across the four effector to target ratios
+  notes: Propidium iodide signal in organoids after 72 h of co-culture. Killing of MCF-7 organoids rose with the number of NK cells added, while killing of MDA-MB-468 organoids did not.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2b,c
+    quote: In contrast, cytotoxic activities of NK cells significantly decrease, rather than increase in co-cultures with MDA-MB-468 cells (Figure 2b,c).
+- claim_id: PMC13703405.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: neplanocin A
+    dose:
+      value: 100
+      unit: nM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of NK-92 MI cells in co-culture
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: MDA-MB-468 cells treated with doxorubicin alone
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e04
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: about 4-fold at an effector to target ratio of 1:0.5 (7.3% against 1.7%) and about 5-fold at 1:1 (20.5% against 3.8%)
+  notes: Neplanocin A inhibits S-adenosylhomocysteine hydrolase and is used here as an m6A methylation inhibitor; comparison against the Dox-only co-culture of Figure 1d.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3a-c
+    quote: Interestingly, NPC with Dox treatments of MDA-MB-468 cells substantially increased the numbers of NK cells, by approximately 4-fold (7.3% vs.
+- claim_id: PMC13703405.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: neplanocin A
+    dose:
+      value: 100
+      unit: nM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFNG
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: MDA-MB-468 cells treated with doxorubicin alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e05
+  notes: IFN-gamma in the co-culture medium by ELISA. The authors also report that these levels were significantly higher than in MCF-7 or MCF-10A co-cultures (p < 0.001).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: Consequently, reactivated NK cells produced and then released large amounts of IFN-γ into the media when co-cultured with MDA-MB-468 cancer cells treated with NPC and Dox (Figure 3d).
+- claim_id: PMC13703405.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: neplanocin A
+    dose:
+      value: 100
+      unit: nM
+    time:
+      value: 72
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific killing of tumour organoids by NK-92 MI cells
+  direction: increase
+  context_id: ctx_organoid
+  comparison:
+    type: two_group
+    comparator:
+      label: MDA-MB-468 organoids treated with doxorubicin alone
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e06
+  magnitude: dead organoid counts about 5-fold, 10-fold and 13-fold higher at effector to target ratios of 2.5:1, 5:1 and 10:1
+  notes: No p value is given for this comparison in the text; the authors call it significant. Figure 4c reports neplanocin A viability IC50 values of about 0.5 uM in MCF-7 and 1.3 uM in MDA-MB-468 cells, so the killing gain is not a direct drug effect on viability at 100 nM.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: Furthermore, cytotoxic activities of NK cells significantly increased in NK co-cultured with MDA-MB-468 cells treated with NPC (Figure 2b and Figure 4b).
+- claim_id: PMC13703405.c07
+  subject:
+    kind: measured_outcome
+    label: m6A methylation of total RNA
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: MDA-MB-468
+  direction: increase
+  context_id: ctx_cancer
+  comparison:
+    type: two_group
+    comparator:
+      label: MCF-7 cells with wild-type TP53 codon 273
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e07
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: 0.09% against 0.04% of total RNA, about 2-fold
+  notes: ELISA of m6A in total RNA from cells exposed to doxorubicin. The authors read the difference as methylation of the mutant codon 273 CAU.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5a
+    quote: With quantitative analysis with ELISA of cells exposed to Dox, we found that the m6A-RNA in MDA-MB-468 cells that carrying p53R273H (-Cm6AU-) is approximately 2-fold higher than (0.09% vs.
+- claim_id: PMC13703405.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: neplanocin A
+    dose:
+      label: nanomolar range
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: m6A methylation of total RNA
+  direction: decrease
+  context_id: ctx_cancer
+  comparison:
+    type: dose_response
+    dose:
+      label: nanomolar range
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e07
+  magnitude: half-maximal inhibition at 68 nM in MDA-MB-468 cells against 106 nM in MCF-7 cells
+  notes: Dose-response measured in doxorubicin-exposed cells; the same figure shows NK-92 MI cells keep NKG2D receptor expression under doxorubicin with or without neplanocin A (Figure 5b).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5a
+    quote: NPC treatments at nanomole-range significantly reduced the m6A levels in dose-response manner, particularly for MDA-MB-468 cells exposed to Dox and the IC50 values is 68 nM, compared with 106 nM in MCF-7 cells (Figure 5a).
+- claim_id: PMC13703405.c09
+  subject:
+    kind: protein
+    id: ENSG00000111981
+    label: ULBP1
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: MDA-MB-468
+  direction: decrease
+  context_id: ctx_cancer
+  comparison:
+    type: two_group
+    comparator:
+      label: MCF-7 cells with wild-type TP53
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e08
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: about 17-fold lower by band densitometry (0.03 against 0.5)
+  notes: Western blot normalised to GAPDH. The same blots show MICA and MICB about 3-fold lower (0.2 against 0.6, p < 0.001), lower phosphorylated p53 despite higher total p53, and lower CCAR2 and Bax.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6a,b
+    quote: Consistence with CCAR2 and Bax, the levels of MICA/B and ULBP1 of MDA-MB-468 cells are substantial lower, by approximately 3-fold (0.2 vs.
+- claim_id: PMC13703405.c10
+  subject:
+    kind: protein
+    id: ENSG00000204520
+    label: MICA
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: MDA-MB-468
+  direction: decrease
+  context_id: ctx_cancer
+  comparison:
+    type: two_group
+    comparator:
+      label: MCF-7 cells with wild-type TP53
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e08
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: about 3-fold lower by band densitometry (0.2 against 0.6)
+  notes: The antibody used recognises MICA and MICB together, so the claim cannot separate the two ligands.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6a,b
+    quote: Consistence with CCAR2 and Bax, the levels of MICA/B and ULBP1 of MDA-MB-468 cells are substantial lower, by approximately 3-fold (0.2 vs.
+- claim_id: PMC13703405.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: neplanocin A
+    dose:
+      value: 100
+      unit: nM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000111981
+    label: ULBP1
+  direction: increase
+  context_id: ctx_cancer
+  comparison:
+    type: two_group
+    comparator:
+      label: MDA-MB-468 cells treated with doxorubicin alone
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e08
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: about 20-fold by band densitometry (0.03 against 0.6)
+  notes: Neplanocin A also raised phosphorylated p53 about 2-fold, Bax about 2-fold and CCAR2 about 6-fold in the same cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6a,b
+    quote: The levels of NKG2D ligands, including MICA/B and ULBP1, are increased by approximately 2-fold (0.2 vs.
+- claim_id: PMC13703405.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: neplanocin A
+    dose:
+      value: 100
+      unit: nM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000204520
+    label: MICA
+  direction: increase
+  context_id: ctx_cancer
+  comparison:
+    type: two_group
+    comparator:
+      label: MDA-MB-468 cells treated with doxorubicin alone
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13703405.e08
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: about 2-fold by band densitometry (0.2 against 0.4)
+  notes: Detected with the same MICA and MICB antibody, so the two ligands are not separated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6a,b
+    quote: The levels of NKG2D ligands, including MICA/B and ULBP1, are increased by approximately 2-fold (0.2 vs.
