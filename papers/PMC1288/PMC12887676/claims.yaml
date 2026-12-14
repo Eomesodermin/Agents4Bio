@@ -1,0 +1,456 @@
+schema_version: '0.4'
+paper_id: PMC12887676
+claims:
+- claim_id: PMC12887676.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: third mRNA COVID-19 vaccine dose
+      description: a third dose of BNT162b2 or mRNA-1273 given as a booster to people with multiple sclerosis
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: anti-Spike IgG titre
+  direction: increase
+  context_id: ctx_ocre
+  comparison:
+    type: two_group
+    comparator:
+      label: the same participants before the third dose
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e01
+  reported_stats:
+    p_value: 0.0096
+  magnitude: median AUC 7.149 before against 160.5 after
+  notes: Paired samples from 31 infection-naive ocrelizumab-treated participants; seroconversion rose from 32% to 52% in the same group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: A concordant increase was observed in the median titre of anti‐Spike (S‐) IgG (in‐house ELISA; AUC 7.149 vs 160.5, P = 0.0096), but not S‐IgM nor S‐IgA (Figure 1b).
+- claim_id: PMC12887676.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: third mRNA COVID-19 vaccine dose
+      description: a third dose of BNT162b2 or mRNA-1273 given as a booster to people with multiple sclerosis
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: anti-Spike IgM and IgA titres
+  direction: 'null'
+  context_id: ctx_ocre
+  comparison:
+    type: two_group
+    comparator:
+      label: the same participants before the third dose
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e01
+  notes: One grouped null for the two isotypes, which the text reports together without separate statistics.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: A concordant increase was observed in the median titre of anti‐Spike (S‐) IgG (in‐house ELISA; AUC 7.149 vs 160.5, P = 0.0096), but not S‐IgM nor S‐IgA (Figure 1b).
+- claim_id: PMC12887676.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: third mRNA COVID-19 vaccine dose
+      description: a third dose of BNT162b2 or mRNA-1273 given as a booster to people with multiple sclerosis
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Spike-specific IFN-gamma spot-forming units
+  direction: increase
+  context_id: ctx_ocre
+  comparison:
+    type: two_group
+    comparator:
+      label: the same participants before the third dose
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e02
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+    numerator: 24
+    denominator: 31
+  magnitude: median 1046 rising to 1903 spot-forming units per million PBMCs
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: The third vaccine dose improved T‐cell responses in 24/31 individuals (77%), with the median frequency increasing from 1046 to 1903 spot‐forming units (SFU) per 106 peripheral blood mononuclear cells (P < 0.0001, Figure 1c).
+- claim_id: PMC12887676.c04
+  subject:
+    kind: measured_outcome
+    label: Spike-specific IFN-gamma T cell response
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: anti-Spike antibody response
+  direction: 'null'
+  context_id: ctx_ocre
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e03
+  notes: Spearman correlation across the vaccine response measures; the authors read this as T-cell and antibody immunity being uncoupled under B-cell depletion.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: IFN‐γ T‐cell response did not significantly correlate with measures of antibody response (Figure 1d).
+- claim_id: PMC12887676.c05
+  subject:
+    kind: measured_outcome
+    label: seroconversion of anti-RBD immunoglobulin
+  predicate: differs_between
+  object:
+    kind: other
+    label: pwMS receiving ocrelizumab
+    description: people with relapsing-remitting multiple sclerosis on the B-cell-depleting anti-CD20 antibody ocrelizumab
+  direction: decrease
+  context_id: ctx_ocre
+  comparison:
+    type: two_group
+    comparator:
+      label: pwMS receiving natalizumab
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e04
+  reported_stats:
+    p_value: 0.0067
+  magnitude: 52% of ocrelizumab-treated against 100% of natalizumab-treated participants
+  notes: Fisher's exact test; the natalizumab group was sampled a median of 166 days after vaccination against 28 days for the ocrelizumab group, which would if anything favour the ocrelizumab group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1h
+    quote: 'Relative to the natalizumab cohort, pwMS receiving ocrelizumab demonstrated reduced seroconversion of RBD‐Ig (52% vs 100%, P = 0.0067; Figure 1h), and significantly lower rates of effective neutralisation of SARS‐CoV‐2 ancestral (26% vs 100%, P < 0.0001; Figure 1i) and omicron BA.5 (13% vs 70%, P = 0.0004; Figure 1j) variants, despite a longer median time from vaccination to sample collection for the natalizumab group (median: 28 vs 166 days).'
+- claim_id: PMC12887676.c06
+  subject:
+    kind: measured_outcome
+    label: effective neutralisation of omicron BA.5
+  predicate: differs_between
+  object:
+    kind: other
+    label: pwMS receiving ocrelizumab
+    description: people with relapsing-remitting multiple sclerosis on the B-cell-depleting anti-CD20 antibody ocrelizumab
+  direction: decrease
+  context_id: ctx_ocre
+  comparison:
+    type: two_group
+    comparator:
+      label: pwMS receiving natalizumab
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e04
+  reported_stats:
+    p_value: 0.0004
+  magnitude: 13% against 70% of participants reaching the threshold
+  notes: Ancestral virus neutralisation went the same way, 26% against 100%, with P below 0.0001.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1j
+    quote: 'Relative to the natalizumab cohort, pwMS receiving ocrelizumab demonstrated reduced seroconversion of RBD‐Ig (52% vs 100%, P = 0.0067; Figure 1h), and significantly lower rates of effective neutralisation of SARS‐CoV‐2 ancestral (26% vs 100%, P < 0.0001; Figure 1i) and omicron BA.5 (13% vs 70%, P = 0.0004; Figure 1j) variants, despite a longer median time from vaccination to sample collection for the natalizumab group (median: 28 vs 166 days).'
+- claim_id: PMC12887676.c07
+  subject:
+    kind: measured_outcome
+    label: days since the last ocrelizumab infusion
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: anti-Spike IgG titre
+  direction: 'null'
+  context_id: ctx_ocre
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e05
+  reported_stats:
+    p_value: 0.2277
+  magnitude: Spearman rho 0.1523
+  notes: This null is the paper's motivation for looking at immune phenotype instead of infusion timing.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1k
+    quote: Notably, time between ocrelizumab infusion and vaccination did not predict, nor correlate with, S‐IgG response to vaccination (r s = 0.1523, P = 0.2277; Figure 1k).
+- claim_id: PMC12887676.c08
+  subject:
+    kind: measured_outcome
+    label: CD19-positive B cells as a percentage of lymphocytes
+  predicate: differs_between
+  object:
+    kind: other
+    label: pwMS receiving ocrelizumab
+    description: people with relapsing-remitting multiple sclerosis on the B-cell-depleting anti-CD20 antibody ocrelizumab
+  direction: decrease
+  context_id: ctx_ocre
+  comparison:
+    type: two_group
+    comparator:
+      label: pwMS receiving natalizumab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e06
+  notes: Mann-Whitney with a two-stage step-up correction across 101 phenotype parameters at a 1% false discovery rate; CD20+ and CD19+CD20+ B cells moved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2d, Figure 2e
+    quote: As expected, pwMS on ocrelizumab demonstrated reductions in CD19+, CD20+ and CD19+CD20+ B cells as a proportion of lymphocytes (Figure 2b-e).
+- claim_id: PMC12887676.c09
+  subject:
+    kind: measured_outcome
+    label: days since the last ocrelizumab infusion
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: CD19-positive B cells as a percentage of lymphocytes
+  direction: 'null'
+  context_id: ctx_ocre
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2f
+    quote: However, B‐cell frequency did not correlate with time since ocrelizumab infusion (Figure 2f).
+- claim_id: PMC12887676.c10
+  subject:
+    kind: measured_outcome
+    label: CD20-positive CD8 T cells as a percentage of CD8 T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: pwMS receiving ocrelizumab
+    description: people with relapsing-remitting multiple sclerosis on the B-cell-depleting anti-CD20 antibody ocrelizumab
+  direction: decrease
+  context_id: ctx_ocre
+  comparison:
+    type: two_group
+    comparator:
+      label: pwMS receiving natalizumab
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e08
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: 9.7-fold reduction, geometric mean 4.9% against 0.50%
+  notes: CD20+ CD4 T cells fell 4.2-fold in the same comparison; these were the largest differences of all 101 parameters.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2h
+    quote: 'CD20+CD4+ and CD20+CD8+ T cells, which have been implicated in the pathogenesis of MS, 14 , 17 , 18 represented the greatest difference between groups, with a 4.2‐fold reduction in the proportion of CD4+ T cells (geometric mean: 1.0% vs 0.24%, P < 0.0001) and a 9.7‐fold reduction in the proportion of CD8+ T cells (4.9% vs 0.50%, P < 0.0001) expressing CD20 in the ocrelizumab group (Figure 2g and h).'
+- claim_id: PMC12887676.c11
+  subject:
+    kind: measured_outcome
+    label: CD38-positive cells among CD4 CD27-positive T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: pwMS receiving ocrelizumab
+    description: people with relapsing-remitting multiple sclerosis on the B-cell-depleting anti-CD20 antibody ocrelizumab
+  direction: increase
+  context_id: ctx_ocre
+  comparison:
+    type: two_group
+    comparator:
+      label: pwMS receiving natalizumab
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e09
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: 68% against 52%
+  notes: CD8 CD27-positive T cells moved the same way, 34% against 19%; these populations were stable across the pre- and post-vaccination samples.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2j
+    quote: Expression of the activation marker CD38 was increased in both CD4+CD27+ (52% vs 68%, P < 0.0001) and CD8+CD27+ (19% vs 34%, P < 0.0001) T cells in the ocrelizumab group (Figure 2j and k).
+- claim_id: PMC12887676.c12
+  subject:
+    kind: measured_outcome
+    label: CD8-positive cells among CD56-bright CD16-negative NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: pwMS receiving ocrelizumab
+    description: people with relapsing-remitting multiple sclerosis on the B-cell-depleting anti-CD20 antibody ocrelizumab
+  direction: increase
+  context_id: ctx_ocre
+  comparison:
+    type: two_group
+    comparator:
+      label: pwMS receiving natalizumab
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e10
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: 21.3% against 9.2%
+  notes: The same comparison in CD56-dim CD16-positive NK cells gave 46% against 32% with P = 0.0284.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2l
+    quote: 19 CD8+ NK cells were elevated in the ocrelizumab group as a percentage of both CD56brightCD16− immunomodulatory (9.2% vs 21.3%, P < 0.0001) and CD56dimCD16+ conventional NK cells (32% vs 46%, P = 0.0284; Figure 2l and m).
+- claim_id: PMC12887676.c13
+  subject:
+    kind: measured_outcome
+    label: CD56-bright NK cells as a percentage of NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: participants who failed to neutralise or seroconvert
+    description: ocrelizumab-treated participants who did not reach effective ancestral virus neutralisation or seroconvert after the third dose
+  direction: increase
+  context_id: ctx_ocre
+  comparison:
+    type: two_group
+    comparator:
+      label: participants who neutralised or seroconverted
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e12
+  notes: Measured before vaccination, so the frequency precedes the response it tracks; the same held when expressed as a percentage of lymphocytes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3d, Figure 3e
+    quote: CD16−CD56bright NK cells at the time of vaccination (both as a proportion of NK cells and as a proportion of lymphocytes) were elevated in individuals who failed to neutralise ancestral virus or seroconvert (Figure 3d and e; Supplementary figure 7A,B), and strongly negatively correlated with anti‐Spike IgG titre (Figure 3f, Supplementary figure 7C).
+- claim_id: PMC12887676.c14
+  subject:
+    kind: measured_outcome
+    label: CD56-bright NK cells as a percentage of NK cells
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: anti-Spike IgG titre
+  direction: decrease
+  context_id: ctx_ocre
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e13
+  notes: Spearman correlation in the ocrelizumab group; neither this population nor B cells correlated with anti-Spike IgG in the natalizumab group, so the relationship appears specific to B-cell depletion.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: CD16−CD56bright NK cells at the time of vaccination (both as a proportion of NK cells and as a proportion of lymphocytes) were elevated in individuals who failed to neutralise ancestral virus or seroconvert (Figure 3d and e; Supplementary figure 7A,B), and strongly negatively correlated with anti‐Spike IgG titre (Figure 3f, Supplementary figure 7C).
+- claim_id: PMC12887676.c15
+  subject:
+    kind: measured_outcome
+    label: CD20-positive CD19-positive B cells as a percentage of lymphocytes
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: anti-Spike IgG titre
+  direction: increase
+  context_id: ctx_ocre
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12887676.e13
+  notes: Participants with at least 0.4% CD3-negative CD20-positive B cells before vaccination all reached effective ancestral neutralisation, matching a previously proposed reconstitution threshold.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: 20 B‐cell (CD20+CD19+) frequency at the time of vaccination was significantly greater in those who seroconverted (Figure 3e) and correlated strongly with anti‐Spike IgG titre post‐vaccination (Figure 3f).
+- claim_id: PMC12887676.c16
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: penalised LASSO logistic model of neutralisation response
+  task:
+    label: predicting effective neutralisation of ancestral SARS-CoV-2 after a third dose
+  comparison_outcome: standalone
+  metrics:
+  - name: mean cross-validation AUROC
+    higher_is_better: true
+    method_value: 0.88
+  significance: not_reported
+  evaluation_split: cross_validation
+  context_id: ctx_ocre
+  backed_by:
+  - PMC12887676.e11
+  is_authors_own_method: true
+  dataset_count: 1
+  notes: Two predictors were selected from 101 phenotype parameters, pre-vaccination CD56-bright NK cells (odds ratio 0.51 per standard deviation) and CD3-negative CD20-positive B cells (1.06 per standard deviation), in 33 participants; the same two were selected when the model was refitted on the 29 pre-vaccination non-responders, again with AUROC 0.88, but the odds ratios shifted to 0.98 and 1.41, and there is no external validation cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3b, Figure 3c
+    quote: 'In a penalised multivariate logistic regression model, CD3−CD20+ B cells (% of lymphocytes) and, unexpectedly, CD56bright NK cells (% of total NK cells) were selected as predictors of effective neutralisation of ancestral SARS‐CoV‐2 by pwMS receiving ocrelizumab with a mean cross‐validation area under the receiver operator characteristic (AUROC) curve of 0.88 (CD56bright NK cells: OR per +1 SD = 0.51; CD3−CD20+ B cells: OR per +1 SD = 1.06; Figure 3b; Supplementary table 2).'
