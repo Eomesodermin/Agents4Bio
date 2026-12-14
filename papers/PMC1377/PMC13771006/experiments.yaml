@@ -1,0 +1,251 @@
+schema_version: "0.4"
+paper_id: "PMC13771006"
+models:
+- model_id: m_cdx
+  taxon: "NCBITaxon:10090"
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: human SRSF2 P95H-Flag transgene
+      description: "lentivirally delivered Flag-tagged human SRSF2 carrying the P95H substitution, expressed in IL-3-independent BA/F3 cells that already carry KRAS G12C"
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_ki
+  taxon: "NCBITaxon:10090"
+  perturbations:
+  - action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: "heterozygous P95H knock-in, CRISPR-generated floxed allele activated in haematopoietic cells"
+  delivery:
+    mode: conditional
+    driver:
+      label: Vav1-Cre
+      cell_type:
+      - kind: cell_type
+        id: "CL:0000037"
+        label: hematopoietic stem cell
+  models_disease: []
+contexts:
+- context_id: ctx_cdx
+  taxon: "NCBITaxon:10090"
+  model_id: m_cdx
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: "NSG host mice engrafted with BA/F3 cells"
+  disease_state: null
+- context_id: ctx_cdx_tissue
+  taxon: "NCBITaxon:10090"
+  model_id: m_cdx
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002106"
+    label: spleen
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: "NSG host mice engrafted with BA/F3 cells"
+  disease_state: null
+- context_id: ctx_baf3
+  taxon: "NCBITaxon:10090"
+  model_id: m_cdx
+  anatomy: []
+  cell_type: []
+  model_system: animal_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  cell_line:
+    kind: cell_line
+    id: "CVCL_0161"
+    label: BA/F3
+  disease_state: null
+- context_id: ctx_ki_blood
+  taxon: "NCBITaxon:10090"
+  model_id: m_ki
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_ki_bm
+  taxon: "NCBITaxon:10090"
+  model_id: m_ki
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002371"
+    label: bone marrow
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC13771006.e01
+  locator: "Fig. 1B, Fig. 1C"
+  assay: "OBI:0000854"
+  design: controlled_laboratory_experiment
+  context_id: ctx_baf3
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13771006.e02
+  locator: "Fig. 1D"
+  assay: "UNRESOLVED:peripheral blood cell count"
+  design: controlled_laboratory_experiment
+  context_id: ctx_cdx
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13771006.e03
+  locator: "Fig. 1E"
+  assay: "UNRESOLVED:multiplex serum cytokine assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_cdx
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13771006.e04
+  locator: "Fig. 1F, Fig. 1G"
+  assay: "UNRESOLVED:haematoxylin and eosin histology"
+  design: controlled_laboratory_experiment
+  context_id: ctx_cdx_tissue
+  reported_n: "not reported"
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13771006.e05
+  locator: "Fig. 2E"
+  assay: "UNRESOLVED:peripheral blood cell count"
+  design: controlled_laboratory_experiment
+  context_id: ctx_ki_blood
+  reported_n: 17
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13771006.e06
+  locator: "Fig. 2C, Fig. 2D"
+  assay: "OBI:0000854"
+  design: controlled_laboratory_experiment
+  context_id: ctx_ki_bm
+  reported_n: "not reported"
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "OMIX MIX016279"
+- experiment_id: PMC13771006.e07
+  locator: "Fig. 3C, Fig. 3D"
+  assay: "EFO:0008896"
+  design: controlled_laboratory_experiment
+  context_id: ctx_ki_bm
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "OMIX MIX016279"
+  datasets:
+  - dataset_id: "MIX016279"
+    repository: "OMIX"
+    use: deposited
+    described_as: "bulk RNA-seq of bone marrow cells from wild-type and Srsf2 P95H/WT knock-in mice"
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13771006.e08
+  locator: "Fig. 4G"
+  assay: "EFO:0008913"
+  design: controlled_laboratory_experiment
+  context_id: ctx_ki_bm
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "OMIX MIX016255"
+  datasets:
+  - dataset_id: "MIX016255"
+    repository: "OMIX"
+    use: deposited
+    described_as: "single-cell RNA-seq of lineage-negative bone marrow cells from wild-type and Srsf2 P95H/WT knock-in mice, 40,561 cells"
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13771006.e09
+  locator: "Fig. 4E, Fig. 4F"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_ki_bm
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13771006.e10
+  locator: "Fig. 5D-5H"
+  assay: "EFO:0008913"
+  design: controlled_laboratory_experiment
+  context_id: ctx_ki_bm
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "OMIX MIX016255"
+- experiment_id: PMC13771006.e11
+  locator: "Fig. 6D-6F"
+  assay: "EFO:0008913"
+  design: controlled_laboratory_experiment
+  context_id: ctx_ki_bm
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "OMIX MIX016255"
+- experiment_id: PMC13771006.e12
+  locator: "Fig. 7D-7I"
+  assay: "EFO:0008913"
+  design: controlled_laboratory_experiment
+  context_id: ctx_ki_bm
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "OMIX MIX016255"
+- experiment_id: PMC13771006.e13
+  locator: "Fig. 7J"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_ki_bm
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13771006.e14
+  locator: "Fig. 7M"
+  assay: "UNRESOLVED:reverse transcription PCR splice isoform detection"
+  design: controlled_laboratory_experiment
+  context_id: ctx_ki_bm
+  reported_n: "not reported"
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
