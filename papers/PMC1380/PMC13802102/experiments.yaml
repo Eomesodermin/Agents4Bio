@@ -1,0 +1,94 @@
+schema_version: "0.4"
+paper_id: PMC13802102
+models: []
+contexts:
+- context_id: ctx_patients
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005575
+    label: colorectal cancer
+experiments:
+- experiment_id: PMC13802102.e01
+  locator: Figure 2
+  assay: OBI:0000916
+  design: randomised_controlled_trial
+  context_id: ctx_patients
+  reported_n: 14
+  reported_unit: patient
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: immune-protective anaesthetic strategy
+      description: epidural local anaesthetic with paracetamol, dexmedetomidine and propofol, against a conventional strategy of opioids and sevoflurane
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: available from the authors on request
+- experiment_id: PMC13802102.e02
+  locator: Figure 3B, Figure 3C
+  assay: OBI:0000916
+  design: randomised_controlled_trial
+  context_id: ctx_patients
+  reported_n: 14
+  reported_unit: patient
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: conventional anaesthetic strategy
+      description: intraoperative and postoperative opioid analgesia with sevoflurane anaesthesia
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: available from the authors on request
+- experiment_id: PMC13802102.e03
+  locator: Figure 4A, Figure 4B
+  assay: OBI:0000916
+  design: randomised_controlled_trial
+  context_id: ctx_patients
+  reported_n: 14
+  reported_unit: patient
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: conventional anaesthetic strategy
+      description: intraoperative and postoperative opioid analgesia with sevoflurane anaesthesia
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: available from the authors on request
+- experiment_id: PMC13802102.e04
+  locator: Figure 5
+  assay: OBI:0000916
+  design: randomised_controlled_trial
+  context_id: ctx_patients
+  reported_n: 14
+  reported_unit: patient
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: conventional anaesthetic strategy
+      description: intraoperative and postoperative opioid analgesia with sevoflurane anaesthesia
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: available from the authors on request
