@@ -613,6 +613,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell migration
+    id: GO:0016477
   direction: 'null'
   context_id: ctx_ht1080
   comparison:
@@ -643,6 +644,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell migration
+    id: GO:0016477
   direction: 'null'
   context_id: ctx_ht1080
   comparison:
@@ -673,6 +675,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell migration
+    id: GO:0016477
   direction: 'null'
   context_id: ctx_hct116
   comparison:
@@ -703,6 +706,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell migration
+    id: GO:0016477
   direction: 'null'
   context_id: ctx_hct116
   comparison:

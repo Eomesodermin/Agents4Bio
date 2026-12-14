@@ -149,7 +149,7 @@ def _write_review(
     return out
 
 
-def _make_data_table(tmp_path: Path, table_id: str) -> dict[str, Any]:
+def _make_data_table(tmp_path: Path, table_id: str, *, claim_id: str | None = None) -> dict[str, Any]:
     tsv = tmp_path / f"{table_id}.tsv"
     tsv.write_text("gene\tlog2FoldChange\tlfcSE\tpvalue\tpadj\nFAKEGENE1\t1.5\t0.2\t1e-5\t1e-4\n", encoding="utf-8")
     spec = {
@@ -183,7 +183,25 @@ def _make_data_table(tmp_path: Path, table_id: str) -> dict[str, Any]:
         "row_filters": {"drop_blank_feature": True, "duplicate_feature_policy": "error"},
         "low_mapping_reason": None,
     }
-    return ingest_table(spec, tsv, feature_map=DATA_FEATURES)
+    ce = None
+    if claim_id:
+        ce = [{
+            "claim_id": claim_id,
+            "link_type": "same_experiment",
+            "variable_match": "exact",
+            "context_match": "exact",
+            "modality_match": "same",
+            "feature_id": "MGI:0000001",
+            "feature_label": "FAKEGENE1",
+            "effect_metric": "log2FC",
+            "effect_value": 1.5,
+            "se": 0.2,
+            "p_value": 1e-5,
+            "p_adjust": 1e-4,
+            "direction_agreement": "agrees",
+            "source_row_index": 1,
+        }]
+    return ingest_table(spec, tsv, claim_evidence=ce, feature_map=DATA_FEATURES)
 
 
 from conftest import write_data_entry
@@ -241,7 +259,16 @@ def _write_receipt(paper_dir: Path, login: str, uid: int, rows: list[dict[str, A
 def test_review_points_including_reviewer_with_no_papers(
     tmp_path: Path, views: Path, reg: Registry
 ) -> None:
-    assert site.POINT_WEIGHTS == {"paper": 10, "claim": 1, "review": 5, "rerun": 8}
+    assert site.POINT_WEIGHTS == {
+        "paper": 5,
+        "paper_full_coverage": 5,
+        "claim": 1,
+        "data_yaml": 15,
+        "dataset_spec": 30,
+        "review": 5,
+        "sample_sheet_audit": 10,
+        "rerun": 1,
+    }
 
     papers_root = tmp_path / "papers"
     p1 = _write_v03_entry(papers_root, "PMC0000101", 3, contributor="Fake-Author", reg=reg)
@@ -259,14 +286,25 @@ def test_review_points_including_reviewer_with_no_papers(
     pts = json.loads((exp_dir / "points.json").read_text(encoding="utf-8"))
     contribs = json.loads((exp_dir / "contributors.json").read_text(encoding="utf-8"))
 
-    assert pts["weights"] == {"paper": 10, "claim": 1, "review": 5, "rerun": 8}
+    assert pts["weights"] == {
+        "paper": 5,
+        "paper_full_coverage": 5,
+        "claim": 1,
+        "data_yaml": 15,
+        "dataset_spec": 30,
+        "review": 5,
+        "sample_sheet_audit": 10,
+        "rerun": 1,
+    }
+    assert pts["claim_divisor"] == 20
     assert pts["counts"] == {
         "contributors": 3,
         "papers": 3,
+        "full_coverage_papers": 0,
         "claims": 9,
         "reviews": 3,
         "reruns": 0,
-        "points": 54,
+        "points": 30,
         "entries_left_out": 0,
     }
     assert exp_summary["points"]["reviews"] == 3
@@ -276,24 +314,27 @@ def test_review_points_including_reviewer_with_no_papers(
         "contributor": "Fake-Author",
         "contributor_label": "Fake-Author",
         "papers": 2,
+        "full_coverage_papers": 0,
         "claims": 5,
         "reviews": 0,
         "reruns": 0,
-        "points": 25,
+        "points": 10,
     }
     assert by_row["fake-both"] == {
         "contributor": "fake-both",
         "contributor_label": "fake-both",
         "papers": 1,
+        "full_coverage_papers": 0,
         "claims": 4,
         "reviews": 1,
         "reruns": 0,
-        "points": 19,
+        "points": 10,
     }
     assert by_row["Fake-Rev-Only"] == {
         "contributor": "Fake-Rev-Only",
         "contributor_label": "Fake-Rev-Only",
         "papers": 0,
+        "full_coverage_papers": 0,
         "claims": 0,
         "reviews": 2,
         "reruns": 0,
@@ -306,7 +347,7 @@ def test_review_points_including_reviewer_with_no_papers(
     assert by_prof["Fake-Rev-Only"]["points"] == 10
     assert by_prof["Fake-Rev-Only"]["entries"] == []
     assert by_prof["fake-both"]["reviews"] == 1
-    assert by_prof["fake-both"]["points"] == 19
+    assert by_prof["fake-both"]["points"] == 10
 
     site_dir = tmp_path / "site"
     build_summary = web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT)
@@ -314,7 +355,8 @@ def test_review_points_including_reviewer_with_no_papers(
 
     points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
     assert "Each review counts for 5 points, or 0 if it missed its planted check." in points_html
-    assert "Each data rerun receipt counts for 8 points." in points_html
+    assert "Each mechanical Stage-1 data rerun receipt counts for 1 point (compute credit)." in points_html
+    assert "<th>Data tables</th>" in points_html
     assert "<th>Reviews</th>" in points_html
     assert "<th>Reruns</th>" in points_html
     assert "Fake-Rev-Only" in points_html
@@ -620,42 +662,48 @@ def test_rerun_receipt_points_go_to_the_rerunner_not_the_data_contributor(
     tmp_path: Path, views: Path, reg: Registry
 ) -> None:
     papers_root = tmp_path / "papers"
-    t1 = _make_data_table(tmp_path, "T1")
+    t1_p1 = _make_data_table(tmp_path, "T1", claim_id="PMC0000601.c01")
+    t1_p2 = _make_data_table(tmp_path, "T1", claim_id="PMC0000602.c01")
     p1 = _write_v03_entry(papers_root, "PMC0000601", 2, contributor="fake-data-owner", reg=reg)
     p2 = _write_v03_entry(papers_root, "PMC0000602", 2, contributor="fake-data-owner", reg=reg)
-    _write_data_yaml(p1, [t1], login="fake-data-owner", uid=8001)
-    _write_data_yaml(p2, [t1], login="fake-data-owner", uid=8001)
-    _write_receipt(p1, "Fake-Rerunner", 8002, [_receipt_row(t1, "agree")])
-    _write_receipt(p2, "fake-rerunner", 8002, [_receipt_row(t1, "disagree")])
-    _write_receipt(p2, "fake-other", 8003, [_receipt_row(t1, "agree")])
+    _write_data_yaml(p1, [t1_p1], login="fake-data-owner", uid=8001)
+    _write_data_yaml(p2, [t1_p2], login="fake-data-owner", uid=8001)
+    _write_receipt(p1, "Fake-Rerunner", 8002, [_receipt_row(t1_p1, "agree")])
+    _write_receipt(p2, "fake-rerunner", 8002, [_receipt_row(t1_p2, "disagree")])
+    _write_receipt(p2, "fake-other", 8003, [_receipt_row(t1_p2, "agree")])
 
     site_dir, pts, by_prof = _build_pages(tmp_path, papers_root, views, reg)
 
-    assert pts["weights"]["rerun"] == 8
+    assert pts["weights"]["rerun"] == 1
+    assert pts["weights"]["data_yaml"] == 15
     assert pts["counts"]["reruns"] == 3
+    assert pts["counts"]["data_yamls"] == 2
     by_row = {r["contributor"]: r for r in pts["rows"]}
     assert by_row["Fake-Rerunner"] == {
         "contributor": "Fake-Rerunner",
         "contributor_label": "Fake-Rerunner",
         "papers": 0,
+        "full_coverage_papers": 0,
         "claims": 0,
         "reviews": 0,
         "reruns": 2,
-        "points": 16,
+        "points": 2,
     }
-    assert by_row["fake-other"]["reruns"] == 1 and by_row["fake-other"]["points"] == 8
+    assert by_row["fake-other"]["reruns"] == 1 and by_row["fake-other"]["points"] == 1
     assert by_row["fake-data-owner"]["reruns"] == 0
-    assert by_row["fake-data-owner"]["points"] == 2 * (10 + 2)
+    assert by_row["fake-data-owner"]["data_yamls"] == 2
+    assert by_row["fake-data-owner"]["points"] == 2 * (5 + 15)
     assert by_prof["Fake-Rerunner"]["reruns"] == 2
     assert by_prof["Fake-Rerunner"]["papers"] == 0
-    assert by_prof["Fake-Rerunner"]["points"] == 16
+    assert by_prof["Fake-Rerunner"]["points"] == 2
     assert by_prof["fake-data-owner"]["reruns"] == 0
+    assert by_prof["fake-data-owner"]["data_yamls"] == 2
 
     points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
     assert "<th>Reruns</th>" in points_html
     assert "3 reruns" in points_html
     page = (site_dir / "contributors" / "fake-rerunner" / "index.html").read_text(encoding="utf-8")
-    assert "0 papers, 0 claims, 2 reruns, 16 points" in page
+    assert "0 papers, 0 claims, 2 reruns, 2 points" in page
 
 
 def test_self_receipt_and_bad_receipt_stop_the_build(tmp_path: Path, views: Path, reg: Registry) -> None:
@@ -967,13 +1015,14 @@ def test_failing_data_yaml_is_named_and_left_out_without_stopping_the_export(
     tmp_path: Path, views: Path, reg: Registry, capsys: pytest.CaptureFixture[str]
 ) -> None:
     papers_root = tmp_path / "papers"
-    t1 = _make_data_table(tmp_path, "T1")
+    t1_good = _make_data_table(tmp_path, "T1", claim_id="PMC0000171.c01")
+    t1_bad = _make_data_table(tmp_path, "T1", claim_id="PMC0000172.c01")
     good = _write_v03_entry(papers_root, "PMC0000171", 2, contributor="fake-good-owner", reg=reg)
-    _write_data_yaml(good, [t1], login="fake-good-owner", uid=9701)
-    _write_receipt(good, "fake-rerunner", 9703, [_receipt_row(t1, "agree")])
+    _write_data_yaml(good, [t1_good], login="fake-good-owner", uid=9701)
+    _write_receipt(good, "fake-rerunner", 9703, [_receipt_row(t1_good, "agree")])
     bad = _write_v03_entry(papers_root, "PMC0000172", 2, contributor="fake-bad-owner", reg=reg)
-    data_path = _write_data_yaml(bad, [t1], login="fake-bad-owner", uid=9702)
-    _write_receipt(bad, "fake-other-rerunner", 9704, [_receipt_row(t1, "agree")])
+    data_path = _write_data_yaml(bad, [t1_bad], login="fake-bad-owner", uid=9702)
+    _write_receipt(bad, "fake-other-rerunner", 9704, [_receipt_row(t1_bad, "agree")])
     doc = yaml.safe_load(data_path.read_text(encoding="utf-8"))
     doc["tables"][0]["output_fingerprint"]["top_unclaimed_sha256"] = "f" * 64
     data_path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
@@ -991,7 +1040,9 @@ def test_failing_data_yaml_is_named_and_left_out_without_stopping_the_export(
     contribs = json.loads((exp_dir / "contributors.json").read_text(encoding="utf-8"))
     by_row = {r["contributor"]: r for r in pts["rows"]}
     by_prof = {c["contributor"]: c for c in contribs["contributors"]}
-    assert by_row["fake-rerunner"]["reruns"] == 1
+    assert by_row["fake-rerunner"]["reruns"] == 1 and by_row["fake-rerunner"]["points"] == 1
+    assert by_row["fake-good-owner"]["data_yamls"] == 1 and by_row["fake-good-owner"]["points"] == 5 + 15
+    assert "data_yamls" not in by_row["fake-bad-owner"] and by_row["fake-bad-owner"]["points"] == 5
     assert by_row["fake-bad-paper-rev"]["reviews"] == 1
     assert "fake-other-rerunner" not in by_row
     assert by_prof["fake-good-owner"]["data_checked"] == 1

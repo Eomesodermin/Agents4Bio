@@ -329,6 +329,7 @@ claims:
   object:
     kind: protein
     label: AMPK
+    id: FPLX:AMPK
     form:
       modifications:
       - type: phosphorylation
@@ -439,6 +440,7 @@ claims:
   object:
     kind: cellular_component
     label: lysosome
+    id: GO:0005764
   direction: present
   context_id: ctx1
   claim_type: qualitative_result

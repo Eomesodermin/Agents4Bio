@@ -65,7 +65,7 @@ contexts:
     model_system: human_cell_line
     sex: not_reported
     age_or_stage: not_reported
-    cell_line: {kind: cell_line, label: NK-92MI}
+    cell_line: {kind: cell_line, label: NK-92MI, id: CVCL_3755}
 experiments:
   - experiment_id: PMC13664779.e01
     locator: "Figure 1B, Figure 1C"

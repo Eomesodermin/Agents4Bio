@@ -51,10 +51,25 @@ EXPECTED_COMMAND_GROUPS: dict[str, tuple[str, ...]] = {
         "model-dataset",
         "run-dataset",
         "fetch-dataset-member",
+        "count-tools",
         "route-c-fetch",
         "check-route-c",
+        "check-sample-sheet-audit",
     ),
-    "check": ("check-paper", "sentence-locator", "sentence-hash", "make-verify", "compare-blind", "handback-summary", "ground-claims"),
+    "check": (
+        "check-paper",
+        "sentence-locator",
+        "sentence-hash",
+        "make-verify",
+        "compare-blind",
+        "handback-summary",
+        "ground-claims",
+        "blind-pass",
+        "check-blind-pass",
+        "cut-paper",
+        "check-unit",
+        "check-units",
+    ),
     "compiler": (
         "compile",
         "question-view",
@@ -80,7 +95,7 @@ EXPECTED_COMMAND_GROUPS: dict[str, tuple[str, ...]] = {
     ),
     "registry": ("fetch-registry-index", "build-registry-release", "fetch-taxonomy"),
     "playbook": ("playbook",),
-    "term_proposals": ("suggest-term",),
+    "term_proposals": ("suggest-term", "triage-intake"),
 }
 
 # Pinned verbatim against origin/main (a83f8d78) before splitting src/a4b/cli.py.
@@ -133,6 +148,7 @@ PINNED_COMMAND_ORDER: tuple[str, ...] = (
 
 APPENDED_MODULE_COMMANDS: tuple[str, ...] = (
     "fetch-dataset-member",
+    "count-tools",
     "route-c-fetch",
     "check-route-c",
     "sentence-hash",
@@ -217,6 +233,7 @@ PINNED_HELP_EXPECTATIONS: dict[str, tuple[int, tuple[str, ...]]] = {
         0,
         ("--dataset-dir", "--input-dir", "--local-name", "--url", "--member", "--out", "--sha256", "--max-bytes"),
     ),
+    "count-tools": (0, ("--datasets-root", "--json")),
     "route-c-fetch": (
         0,
         ("dataset_dir", "--input-dir", "--tables-dir", "--out-dir", "--resource-path", "--max-bytes", "--timeout", "--json"),
@@ -254,11 +271,18 @@ def test_cli_module_decomposition_and_packaging() -> None:
 
     assert seen_cmds == set(ALL_EXPECTED_COMMAND_ORDER) | {
         "ground-claims",
+        "cut-paper",
+        "check-unit",
+        "check-units",
         "freeze-quests",
         "confirm-sample",
         "confirm-template",
         "check-confirmation",
         "confirm-claim",
+        "triage-intake",
+        "check-sample-sheet-audit",
+        "blind-pass",
+        "check-blind-pass",
     }
     assert set(cli._COMMANDS) == seen_cmds
 
@@ -446,24 +470,59 @@ def test_cli_facade_delattr_propagates_and_restores(monkeypatch: pytest.MonkeyPa
 def test_cli_help_and_unknown_dispatch(capsys: pytest.CaptureFixture[str]) -> None:
     extra_commands = (
         "ground-claims",
+        "blind-pass",
+        "check-blind-pass",
+        "cut-paper",
+        "check-unit",
+        "check-units",
         "freeze-quests",
         "confirm-sample",
         "confirm-template",
         "check-confirmation",
         "confirm-claim",
+        "check-sample-sheet-audit",
+        "triage-intake",
     )
     extra_help = {
         "ground-claims": (0, ("paper_dir", "--text-cache", "--sentences", "--claims", "--out", "--dry-run", "--json")),
+        "cut-paper": (0, ("paper_dir", "--triage", "--out", "--merge-existing", "--dry-run", "--validate-only", "--paper-rel", "--json")),
+        "check-unit": (0, ("paper_dir", "--unit", "--units-file", "--triage-file", "--text", "--no-fetch", "--verify-licence", "--update-status", "--json")),
+        "check-units": (0, ("paper_dir", "--units-file", "--triage-file", "--text", "--fetch", "--no-fetch", "--verify-licence", "--allow-open-units", "--no-verify-done", "--json")),
         "freeze-quests": (0, ("--papers-root", "--quests-file", "--completions-file", "--cache-dir", "--json")),
         "confirm-sample": (0, ("paper", "--reviewer-id", "--papers-root")),
         "confirm-template": (0, ("paper", "--reviewer", "--reviewer-id", "--model", "--papers-root")),
         "check-confirmation": (0, ("confirmation_file", "--contributor-id", "--json")),
         "confirm-claim": (0, ("paper", "--claim-id", "--reviewer", "--reviewer-id", "--model", "--sentence", "--sentence-stdin", "--sentence-sha256", "--short-anchor", "--status", "--note", "--section", "--contributor-id", "--papers-root", "--json")),
+        "triage-intake": (0, ("--issues-json", "--repo", "--map-sqlite", "--prs-json", "--include-needs-owner-prs", "--format", "--markdown-out", "--json-out", "--open-or-update-summary")),
+        "check-sample-sheet-audit": (0, ("audit_file", "--paper-dir", "--samples", "--datasets-dir", "--dataset-author", "--allow-fail-verdict", "--json")),
+        "blind-pass": (0, ("paper", "--blind-author", "--blind-author-id", "--model", "--agent", "--from-claims", "--contributor-id", "--papers-root", "--dry-run", "--json")),
+        "check-blind-pass": (0, ("blind_pass_file", "--contributor-id", "--json")),
     }
-    expected_order = ALL_EXPECTED_COMMAND_ORDER + extra_commands
+    expected_order = PINNED_COMMAND_ORDER + (
+        "fetch-dataset-member",
+        "count-tools",
+        "route-c-fetch",
+        "check-route-c",
+        "check-sample-sheet-audit",
+        "sentence-hash",
+        "handback-summary",
+        "ground-claims",
+        "blind-pass",
+        "check-blind-pass",
+        "cut-paper",
+        "check-unit",
+        "check-units",
+        "freeze-quests",
+        "confirm-sample",
+        "confirm-template",
+        "check-confirmation",
+        "confirm-claim",
+        "triage-intake",
+    )
     all_help = {**PINNED_HELP_EXPECTATIONS, **extra_help}
     assert cli._COMMAND_ORDER == PINNED_COMMAND_ORDER
     assert set(PINNED_HELP_EXPECTATIONS) == set(ALL_EXPECTED_COMMAND_ORDER)
+    assert set(expected_order) == set(ALL_EXPECTED_COMMAND_ORDER) | set(extra_commands)
 
     parser = cli._build_parser()
     sub_actions = [a for a in parser._actions if hasattr(a, "choices") and isinstance(a.choices, dict)]
@@ -520,8 +579,28 @@ def test_cli_subprocess_entrypoint_and_exit_codes() -> None:
     top = run_cli("--help")
     assert top.returncode == 0, top.stderr
     assert "{" + ",".join(
-        ALL_EXPECTED_COMMAND_ORDER
-        + ("ground-claims", "freeze-quests", "confirm-sample", "confirm-template", "check-confirmation", "confirm-claim")
+        PINNED_COMMAND_ORDER
+        + (
+            "fetch-dataset-member",
+            "count-tools",
+            "route-c-fetch",
+            "check-route-c",
+            "check-sample-sheet-audit",
+            "sentence-hash",
+            "handback-summary",
+            "ground-claims",
+            "blind-pass",
+            "check-blind-pass",
+            "cut-paper",
+            "check-unit",
+            "check-units",
+            "freeze-quests",
+            "confirm-sample",
+            "confirm-template",
+            "check-confirmation",
+            "confirm-claim",
+            "triage-intake",
+        )
     ) + "}" in top.stdout
 
     nxt = run_cli("next", "--help")
