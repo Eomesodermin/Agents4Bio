@@ -1,0 +1,384 @@
+schema_version: '0.4'
+paper_id: PMC13313507
+claims:
+- claim_id: PMC13313507.c01
+  subject:
+    kind: measured_outcome
+    label: frequency of CD56bright NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: the same donors at convalescence, 12 months after treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e01
+  notes: CD56dim frequency fell instead, and proliferating Ki67+ NK cells averaged 42 percent during acute malaria against
+    3.2 percent at convalescence.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: The frequency of CD56bright NK cells was significantly increased during acute malaria compared with convalescence,
+      while the frequency of CD56dim cells was reduced (Figure 1B).
+- claim_id: PMC13313507.c02
+  subject:
+    kind: measured_outcome
+    label: CD56bright NK cells expressing perforin and granzyme B
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: the same donors at convalescence, 12 months after treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e01
+  notes: FcRgamma and NKG2A also rose while PLZF and NKG2C fell; CD56dim cells gained FcRgamma, NKG2A and granzyme B, and
+    CD8 and CD57 were instead higher at convalescence.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 1E-1L
+    quote: Investigating changes in protein levels, significantly more CD56bright NK cells expressed FcRγ, NKG2A, perforin,
+      and granzyme B and less PLZF and NKG2C during acute malaria compared with convalescence (Figure 1, E-L).
+- claim_id: PMC13313507.c03
+  subject:
+    kind: measured_outcome
+    label: NK cell killing of A498 target cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_patient_nk
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e02
+  notes: Acute NK cells killed fastest and most, convalescent least, with granzyme B killing over half of events and executed
+    faster in acute cells; contact types did not differ.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 2B-2K
+    quote: NK cells from the acute phase exhibited the highest cytotoxicity, while convalescent NK cells showed the lowest
+      (Figure 2B, Supplemental Figure 4B, and Supplemental Figure 3D).
+- claim_id: PMC13313507.c04
+  subject:
+    kind: rna
+    id: ENSG00000100453
+    label: GZMB
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: the same donors 12 months after treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e03
+  notes: GZMA rose in every subset too, PRF1 in proliferating and CD56dimCD16+ cells, GZMH modestly in CD56bright cells, while
+    the death ligands FASLG and TNFSF10 did not change.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 3F and 3G
+    quote: All NK cell subsets showed significantly elevated GZMA and GZMB expression during acute malaria compared with 12
+      months after treatment, while PRF1 was increased in proliferating and CD56dimCD16+ cells.
+- claim_id: PMC13313507.c05
+  subject:
+    kind: measured_outcome
+    label: plasma granzyme A, B and H levels
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: the same donors 12 months after treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e04
+  notes: Granzyme B rose most and all three stayed higher at day 10; plasma IL-12, IL-15 and IL-18 and general inflammatory
+    markers also peaked during acute malaria.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 4A and 4B
+    quote: All 3 granzymes were significantly elevated during acute malaria and remained higher at day 10 after treatment
+      compared with 12 months (Figure 4A).
+- claim_id: PMC13313507.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: recombinant IL-15
+      description: recombinant IL-15 added to purified NK cells from healthy donors
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: intracellular perforin and granzyme B in NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_healthy_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e05
+  notes: IL-12 worked on CD56bright cells only, IL-1beta and IL-18 alone did nothing, and IL-12 with IL-15 raised granzyme
+    B synergistically in both subsets.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 5B and 5C
+    quote: Stimulation with IL-15 significantly increased both perforin and granzyme B in both subsets.
+- claim_id: PMC13313507.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: recombinant TGF-beta
+      description: TGF-beta added to NK cells cultured with IL-15, with or without a blocking antibody
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: intracellular perforin and granzyme B in NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_healthy_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells cultured with IL-15 alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e05
+  notes: Blocking TGF-beta partly restored both molecules, so the suppression is attributed to TGF-beta itself.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 5F and 5G
+    quote: TGF-β significantly reduced perforin and granzyme B levels in both NK subsets, while blockade of TGF-β partly restored
+      cytotoxic molecule expression (Figure 5, F and G, and Supplemental Figure 5, E and F).
+- claim_id: PMC13313507.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IgG-depleted acute malaria plasma
+      description: 20 percent pooled acute-phase plasma with IgG removed, compared with convalescent plasma
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: perforin in CD56bright CD16- NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_healthy_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: IgG-depleted convalescent plasma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e06
+  notes: Granzyme B did not move and CD56dim cells did not respond; with added IL-12 and IL-15 the gain was smaller in acute
+    than convalescent plasma, which the authors read as inhibitory factors in acute plasma.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 6A-6D
+    quote: When cultured with IgG-depleted acute plasma, CD56brightCD16- NK cells showed significantly increased perforin
+      expression compared with those cultured with convalescent plasma, while granzyme B levels remained unchanged (Figure
+      6A and Supplemental Figure 7A).
+- claim_id: PMC13313507.c09
+  subject:
+    kind: measured_outcome
+    label: plasma inhibitory mediators and soluble cytokine receptors
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e07
+  notes: TGF-beta, soluble IL-2RA, IL-2RB, IL-12RB1, IL-18R1 and IL-18BP all rose during acute malaria while IL-18RAP did
+    not; positive and negative immune-regulatory gene ontology pathways were enriched together.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7G
+    quote: All except IL-18RAP were significantly elevated during acute malaria, with several remaining elevated at day 10.
+- claim_id: PMC13313507.c10
+  subject:
+    kind: measured_outcome
+    label: time to granzyme B-mediated target cell death
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: decrease
+  context_id: ctx_patient_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells from the same donors at convalescence
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e02
+  notes: Death receptor-mediated killing showed no such difference, and the acute to convalescent killing ratio peaked 1 to
+    2 hours in with a 4- to 15-fold difference.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 2G and 2I
+    quote: Importantly, acute NK cells executed granzyme B-mediated killing significantly faster than convalescent NK cells
+      (Figure 2I and Supplemental Figure 4G), while no difference was observed for death receptor-mediated killing.
+- claim_id: PMC13313507.c11
+  subject:
+    kind: measured_outcome
+    label: proportion of proliferating NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: multi_level
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e03
+  notes: The proliferating cluster contracted after treatment while CD56dimCD16+ cells expanded from the acute time point
+    to day 10, which mirrors the flow cytometry data.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Temporal analysis revealed that proliferating NK cells were enriched during acute malaria and contracted thereafter,
+      while CD56dimCD16+ NK cells expanded from acute to day 10, mirroring flow cytometry data (Figure 3D).
+- claim_id: PMC13313507.c12
+  subject:
+    kind: protein
+    id: ENSG00000150782
+    label: IL18
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: frequency of NK cell subsets during acute malaria
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13313507.e04
+  notes: IL-18 tracked CD56-CD16+, CD56bright and CD56dimCD16+ cells and IL-27 tracked CD56dimCD16- cells, while CD56- NK
+    cells correlated negatively with most inflammatory mediators.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Using Spearman correlations between relative protein levels and NK cell subset frequencies (Supplemental Figure
+      2), we found that IL-18 and IL-27 were positively associated with multiple NK subsets during acute malaria.
