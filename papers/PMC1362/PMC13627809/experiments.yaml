@@ -1,0 +1,119 @@
+schema_version: "0.4"
+paper_id: "PMC13627809"
+models: []
+contexts:
+- context_id: ctx_blood
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  strain_or_population: "Swedish Twin Registry participants, 17 female and 10 male, aged 32 to 58"
+  disease_state: healthy
+experiments:
+- experiment_id: PMC13627809.e01
+  locator: "Fig. 1"
+  assay: "UNRESOLVED:State-Trait Anxiety Inventory state scale"
+  design: non_randomised_intervention
+  context_id: ctx_blood
+  reported_n: 27
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: "simulated job interview before a two-person panel followed by an unprepared mental arithmetic task"
+    delivery:
+      mode: not_stated
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: "Supplementary Tables S1-S3"
+- experiment_id: PMC13627809.e02
+  locator: "Fig. 2A"
+  assay: "UNRESOLVED:electrochemiluminescence immunoassay"
+  design: non_randomised_intervention
+  context_id: ctx_blood
+  reported_n: 27
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: "simulated job interview before a two-person panel followed by an unprepared mental arithmetic task"
+    delivery:
+      mode: not_stated
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: "Supplementary Tables S1-S3"
+- experiment_id: PMC13627809.e03
+  locator: "Fig. 2B-2E"
+  assay: "UNRESOLVED:complete blood count"
+  design: non_randomised_intervention
+  context_id: ctx_blood
+  reported_n: 27
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: "simulated job interview before a two-person panel followed by an unprepared mental arithmetic task"
+    delivery:
+      mode: not_stated
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: "Supplementary Tables S1-S3"
+- experiment_id: PMC13627809.e04
+  locator: "Table 1, Fig. 3"
+  assay: "EFO:0008896"
+  design: non_randomised_intervention
+  context_id: ctx_blood
+  reported_n: 27
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: "simulated job interview before a two-person panel followed by an unprepared mental arithmetic task"
+    delivery:
+      mode: not_stated
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: "Supplementary Tables S4-S5"
+- experiment_id: PMC13627809.e05
+  locator: "Fig. 4"
+  assay: "UNRESOLVED:gene set enrichment analysis"
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 54
+  reported_unit: not_reported
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: "Supplementary Table S6"
+- experiment_id: PMC13627809.e06
+  locator: "Fig. 5"
+  assay: "UNRESOLVED:transcription factor enrichment analysis"
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 54
+  reported_unit: not_reported
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: "Supplementary Table S7"
+- experiment_id: PMC13627809.e07
+  locator: "Fig. 6"
+  assay: "UNRESOLVED:protein-protein interaction network analysis"
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 54
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
