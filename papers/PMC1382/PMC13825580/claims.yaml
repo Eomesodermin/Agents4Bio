@@ -1,0 +1,403 @@
+schema_version: '0.4'
+paper_id: PMC13825580
+claims:
+- claim_id: PMC13825580.c01
+  subject:
+    kind: measured_outcome
+    label: percentage of cells annotated as NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: breast tumour tissue
+    description: the 45 non-normal samples of the discovery atlas, which the authors call tumour
+  direction: increase
+  context_id: ctx_sc_breast
+  comparison:
+    type: two_group
+    comparator:
+      label: normal breast tissue
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13825580.e01
+  reported_stats:
+    read_from_figure: false
+  magnitude: 4.24 percent of tumour against 0.478 percent of normal cells, an 8.9-fold enrichment
+  notes: The authors warn in the same paragraph that this is abundance and not functional competence, and that the 20.5 to
+    1 raw count ratio also reflects the 2.3-fold larger tumour compartment. No statistical test is reported for the enrichment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1d, Fig. 2c
+    quote: 'NK cells were enriched in tumor: 4.24% of tumor versus 0.478% of normal cells, an 8.9-fold enrichment (9304 versus
+      454 raw counts, a 20.5:1 ratio that also reflects the 2.3-fold larger tumor compartment).'
+- claim_id: PMC13825580.c02
+  subject:
+    kind: rna
+    label: TRPV2
+    id: ENSG00000187688
+  predicate: differs_between
+  object:
+    kind: other
+    label: macrophages of the breast cancer atlas
+    description: the macrophage compartment of the discovery single-cell atlas, 1770 TRPV2 counts
+  direction: increase
+  context_id: ctx_sc_breast
+  comparison:
+    type: two_group
+    comparator:
+      label: natural killer cells
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13825580.e02
+  reported_stats:
+    ci:
+      low: 17.1
+      high: 24.5
+      level: 95
+  magnitude: NK expression share 20.5 percent
+  notes: The highest NK expression share of any of the 19 ECS genes, and still below the prespecified 30 percent NK-dominant
+    threshold; the gene is macrophage-dominated. The CI is the group-bootstrap interval on the NK share.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3a, Fig. 5c
+    quote: Twelve genes had sufficient read support for a precise estimate (21-264 NK counts; donor-level 95% intervals all
+      below 30%); none had NK as its most-expressing cell type, and the highest NK expression share was 20.5% for TRPV2 (group-bootstrap
+      95% confidence interval (CI), 17.1-24.5), a macrophage-dominated gene.
+- claim_id: PMC13825580.c03
+  subject:
+    kind: rna
+    label: CNR2
+    id: ENSG00000188822
+  predicate: differs_between
+  object:
+    kind: other
+    label: B-lineage cells of the breast cancer atlas
+    description: 'the atlas Plasma compartment, which the authors show is B-lineage rather than purely plasma cells: 5088
+      of 13,141 cells were B-like and carried 84 percent of its CNR2 counts'
+  direction: increase
+  context_id: ctx_sc_breast
+  comparison:
+    type: two_group
+    comparator:
+      label: natural killer cells
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13825580.e02
+  reported_stats:
+    ci:
+      low: 9.7
+      high: 28.4
+      level: 95
+  magnitude: NK expression share 17.7 percent against a dominant-compartment share of 56.9 percent
+  notes: Measurable but non-dominant NK expression, classed ambiguous; the authors note a bulk CNR2 transcript could come
+    from B-lineage, NK or T cells in any proportion.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3a
+    quote: Among genes with sufficient read support, CNR2 showed measurable but non-dominant NK expression (17.7%; class ambiguous,
+      Table 1) and was dominated by the atlas Plasma compartment.
+- claim_id: PMC13825580.c04
+  subject:
+    kind: rna
+    label: CNR1
+    id: ENSG00000118432
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  direction: absent
+  context_id: ctx_sc_breast
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13825580.e02
+  reported_stats:
+    numerator: 0
+    denominator: 46
+  notes: Zero counts across the 46 NK pseudobulks, with a 95 percent upper bound of 1.4 percent of the myofibroblast level,
+    which the authors treat as informative absence rather than a detection floor; CNR1 was myofibroblast-dominated (share
+    0.53).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3a
+    quote: CB1/CNR1 was not detected in the NK compartment (0 counts) but showed myofibroblast-dominated expression (249 counts,
+      share 0.53, 95% CI 0.36-0.64); ALOX12 (5 endothelial counts) is nominal.
+- claim_id: PMC13825580.c05
+  subject:
+    kind: rna
+    label: CNR2
+    id: ENSG00000188822
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: breast tumour tissue
+    description: the 45 non-normal samples of the discovery atlas, which the authors call tumour
+  direction: 'null'
+  context_id: ctx_sc_breast
+  comparison:
+    type: two_group
+    comparator:
+      label: normal NK pseudobulks
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13825580.e03
+  reported_stats:
+    p_value: 0.13
+  notes: CNR2 was detected in 14 of 35 tumour and no normal NK pseudobulks, but normal pseudobulks are an order of magnitude
+    shallower, and at the observed tumour level only 1.6 normal pseudobulks would be expected to show any count, so the absence
+    is compatible with identical expression. DESeq2 found no ECS gene significantly induced; the authors call this an assay
+    limit, not a demonstration of absence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3b
+    quote: At the observed tumor level only 1.6 and 1.0 normal pseudobulks would be expected to show any count, so observing
+      none is compatible with identical expression (p = 0.13, 0.32), and rarefying tumor pseudobulks to normal depth removes
+      the contrast (Fisher p = 1).
+- claim_id: PMC13825580.c06
+  subject:
+    kind: measured_outcome
+    label: NK_strict 8-gene signature score
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of breast cancer patients
+  direction: increase
+  context_id: ctx_bulk_breast
+  comparison:
+    type: survival
+    adjusted_for:
+    - kind: other
+      label: Model 3 clinical covariates
+      description: per-cohort clinical covariates of the authors' Model 3, including stage or grade and node status
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13825580.e04
+  reported_stats:
+    ci:
+      low: 0.8
+      high: 0.924
+      level: 95
+    p_value: 3.8e-05
+  magnitude: pooled hazard ratio 0.859 per 1 SD increase
+  notes: Fixed-effect pooling of three bulk cohorts, I2 = 0 percent; TCGA was individually non-significant. The authors state
+    plainly that this does not establish NK specificity and that the panel is NK-enriched rather than NK-exclusive.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: In Model 3, NK_strict was associated with lower mortality in the pooled estimate and in two of three cohorts (Fig.
+- claim_id: PMC13825580.c07
+  subject:
+    kind: measured_outcome
+    label: NK_strict 8-gene signature score
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of breast cancer patients
+  direction: increase
+  context_id: ctx_bulk_breast
+  comparison:
+    type: survival
+    adjusted_for:
+    - kind: other
+      label: 21-gene CD8 T cell panel score
+      description: bulk CD8 T cell signature score, jointly modelled with NK_strict in Model 3
+  significance: nominal
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13825580.e05
+  reported_stats:
+    ci:
+      low: 0.714
+      high: 0.969
+      level: 95
+    p_value: 0.018
+  magnitude: pooled hazard ratio 0.831 per 1 SD increase
+  notes: The authors stress that NK_strict and the CD8 panel are strongly collinear (rho 0.87 to 0.94, VIF 5.1 to 8.3), so
+    the coefficient split is unstable; the pooled estimate is carried by METABRIC (71 percent of weight) with SCAN-B and TCGA
+    individually null. They read it as NK_strict being at least as informative as CD8, not independent of it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5a
+    quote: With that caveat, NK_strict remained nominally significant after adjustment for CD8 (pooled HR 0.831, 95% CI 0.714-0.969,
+      p = 0.018) and CYT (0.828, 0.710-0.964, p = 0.015), whereas CD8 and CYT did not (HR 1.046, p = 0.54; 1.044, p = 0.55),
+      showing NK_strict is at least as informative as the CD8 panel, not independent of it.
+- claim_id: PMC13825580.c08
+  subject:
+    kind: rna
+    label: CNR2
+    id: ENSG00000188822
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: NK_strict signature score
+  direction: increase
+  context_id: ctx_bulk_breast
+  comparison:
+    type: continuous
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13825580.e06
+  magnitude: raw Spearman rho 0.74 in TCGA and SCAN-B
+  notes: Raw, unadjusted correlation; it was only 0.12 in METABRIC on the HT-12 array.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5b
+    quote: For CNR2, raw ρ was 0.74 in TCGA and SCAN-B but 0.12 in METABRIC; after full adjustment, partial ρ fell to 0.06,
+      0.10, and − 0.01 respectively, and GPR55 (SCAN-B only) from 0.70 to 0.02.
+- claim_id: PMC13825580.c09
+  subject:
+    kind: rna
+    label: CNR2
+    id: ENSG00000188822
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: NK_strict signature score
+  direction: 'null'
+  context_id: ctx_bulk_breast
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: immune composition signature scores
+      description: the authors' full multivariable adjustment set of immune score, CD8, interferon-gamma and TIL signature
+        scores
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13825580.e06
+  magnitude: partial Spearman rho 0.06 in TCGA, 0.10 in SCAN-B and -0.01 in METABRIC
+  notes: Entered separately from the raw correlation. No gene quantifiable in at least two cohorts kept an absolute partial
+    rho of 0.20 in two. The authors note residual confounding and over-adjustment cannot be distinguished, and that fraction-adjusted
+    estimates retained part of the correlation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5b
+    quote: For CNR2, raw ρ was 0.74 in TCGA and SCAN-B but 0.12 in METABRIC; after full adjustment, partial ρ fell to 0.06,
+      0.10, and − 0.01 respectively, and GPR55 (SCAN-B only) from 0.70 to 0.02.
+- claim_id: PMC13825580.c10
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: strict NK identification pipeline
+  task:
+    label: identification of NK cells in a breast tumour single-cell atlas
+  comparison_outcome: standalone
+  metrics:
+  - name: AUROC
+    higher_is_better: true
+    method_value: 0.986
+  - name: Jaccard index
+    higher_is_better: true
+    method_value: 0.62
+  significance: not_tested
+  evaluation_split: held_out_external
+  is_authors_own_method: true
+  context_id: ctx_sc_breast
+  backed_by:
+  - PMC13825580.e07
+  rests_on: both
+  notes: Scored against the combined NK and NKT reference annotation of the validation atlas; the figure legend states the
+    ROC path is illustrative and was not computed from the validation scores, so only the reported AUROC and Jaccard values
+    carry evidence.
+  locator:
+    section: Results
+    figure_or_table: Fig. 6b
+    quote: 6a), comparing the NK score with the authors' combined NK and NKT reference with AUROC = 0.986 (Jaccard 0.620;
+      Fig.
+- claim_id: PMC13825580.c11
+  subject:
+    kind: measured_outcome
+    label: ECS gene expression centroids in the discovery atlas
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: ECS gene expression centroids in the validation atlas
+  direction: increase
+  context_id: ctx_sc_breast
+  comparison:
+    type: continuous
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13825580.e08
+  reported_stats:
+    ci:
+      low: 0.51
+      high: 0.95
+      level: 95
+  magnitude: Spearman rho 0.83 across 15 genes
+  notes: For NK_cytotoxic cells; NK_proliferating agreed at rho 0.81 but NK CD16+ did not (rho 0.02) on only 66 discovery
+    cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6c
+    quote: Per-subtype ECS centroids correlated across cohorts for NK_cytotoxic (ρ = 0.83 on the 15 genes with non-zero expression
+      in both atlases, 95% bootstrap CI 0.51-0.95; ρ = 0.80 on the nine-gene preliminary subset; Fig.
+- claim_id: PMC13825580.c12
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: other
+    label: cells excluded by the strict NK pipeline
+    description: the 414 of 1624 cells labelled NK by Wu et al. that the strict pipeline rejected
+  direction: decrease
+  context_id: ctx_sc_breast
+  comparison:
+    type: two_group
+    comparator:
+      label: retained strict NK cells
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13825580.e09
+  magnitude: NKG7 detected in 56 percent of excluded cells against 94 percent of retained cells
+  notes: Reported with KLRF1 (4 against 30 percent) as evidence of weak NK identity; the excluded cells carried T cell or
+    ILC3-like programs. No figure in the article shows this, so the claim rests on the text and Table S17c.
+  rests_on: text
+  locator:
+    section: Results
+    quote: Compared with retained cells, they had weak NK identity (KLRF1 4% versus 30% of cells, NKG7 56% versus 94%) and
+      carried T cell (CD3D 30% versus 3%) or ILC3/LTi-like (KIT 13% versus 1%) programs, without a CD56-bright or tissue-resident
+      profile (Table S17c).
