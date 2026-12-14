@@ -2855,6 +2855,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   predicate: enriched_in
   direction: increase
   asserted_strength: associational
@@ -3103,6 +3104,7 @@ claims:
   object:
     kind: pathway_or_process
     label: regulation of gene expression
+    id: GO:0010468
   predicate: enriched_in
   direction: increase
   asserted_strength: associational
@@ -3134,6 +3136,7 @@ claims:
   object:
     kind: pathway_or_process
     label: regulation of RNA biosynthetic process
+    id: GO:2001141
   predicate: enriched_in
   direction: increase
   asserted_strength: associational

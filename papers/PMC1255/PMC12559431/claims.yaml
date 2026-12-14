@@ -1,0 +1,776 @@
+schema_version: '0.4'
+paper_id: PMC12559431
+claims:
+- claim_id: PMC12559431.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody
+      description: 200 micrograms of anti-NK1.1 antibody given intravenously 24 h before tumour cell inoculation
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung metastatic load by bioluminescence at day 14
+  direction: increase
+  context_id: ctx_met_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: mice whose NK cells were depleted 24 h or 7 days after tumour cell injection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: We observed an increased metastatic burden only when NK cells were depleted before tumor cell inoculation and not
+      thereafter, confirming the previously described role of NK cells in metastatic seeding but not metastatic outgrowth
+      (Fig.
+- claim_id: PMC12559431.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody
+      description: 200 micrograms of anti-NK1.1 antibody given intravenously 24 h before tumour cell injection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung tumour cell bioluminescence in the first hours
+  direction: increase
+  context_id: ctx_met_wt
+  comparison:
+    type: time_course
+    time:
+      min: 0.5
+      max: 72
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  notes: Without depletion the luciferase signal in the lung had already fallen by 6 h; depletion held the signal up across
+    the timepoints measured.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: Importantly, this process was dependent on NK cells, since NK cell depletion prevented lung metastatic clearance
+      at the time points analyzed (Fig.
+- claim_id: PMC12559431.c03
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: localizes_to
+  object:
+    kind: anatomy
+    id: UBERON:0000102
+    label: lung vasculature
+  direction: present
+  context_id: ctx_lung_naive
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  - e05
+  notes: Intravascular CD45 labelling put nearly all steady-state lung NK cells inside the vasculature, confirmed by immunofluorescence
+    against VE-cadherin in Ncr1Cre reporter mice.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E, 1F, 1H
+    quote: In steady-state conditions, we found that nearly all NK cells were located intravascularly (Fig.
+- claim_id: PMC12559431.c04
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: intravenous PyMT-B6 tumour cell inoculation
+      description: 5 x 10^5 PyMT-B6 tumour cells injected intravenously 6 h, 24 h or 72 h before the endpoint
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of intravascular NK cells in the lung
+  direction: 'null'
+  context_id: ctx_met_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: lungs of mice not injected with tumour cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1G
+    quote: Interestingly, NK cells remained associated to the vasculature upon inoculation of PyMT-B6 tumor cells and did
+      not abandon this anatomical location during the timeframe of metastatic clearance (Fig.
+- claim_id: PMC12559431.c05
+  subject:
+    kind: measured_outcome
+    label: frequency of differentiated CD11bhighCD27low NK cells
+  predicate: differs_between
+  object:
+    kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  direction: increase
+  context_id: ctx_lung_naive
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells from blood and spleen
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A, 2B
+    quote: We found that intravascular lung NK cells display a more differentiated phenotype (CD11bhighCD27low) in comparison
+      to blood or splenic NK cells, which feature more of the less differentiated CD27high subsets (Fig.
+- claim_id: PMC12559431.c06
+  subject:
+    kind: protein
+    id: ENSMUSG00000052336
+    label: Cx3cr1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_lung_naive
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  notes: Differentiated lung NK cells carried high KLRG1, granzyme B and CX3CR1 and low CXCR3; only CX3CR1 is entered here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C, 2D
+    quote: In agreement with previous reports24, differentiated lung NK cells express high levels of KLRG1, GzmB and CX3CR1,
+      but low levels of CXCR3 (Fig.
+- claim_id: PMC12559431.c07
+  subject:
+    kind: measured_outcome
+    label: ratio of transferred CD11bhigh to CD27high NK cells
+  predicate: differs_between
+  object:
+    kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  direction: increase
+  context_id: ctx_rag2_naive
+  comparison:
+    type: two_group
+    comparator:
+      label: blood and spleen of the same recipients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  notes: Twelve hours after a 1 to 1 co-transfer the lung was occupied mainly by CD11bhigh NK cells while blood and spleen
+    kept the 1 to 1 ratio, and no conversion of CD27high cells was seen in that window.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2F, 2G, 2H
+    quote: Strikingly, within the 12 h timeframe, the lung vasculature was preferentially occupied by differentiated CD11bhigh
+      NK cells, while blood and spleen maintained a 1:1 ratio of CD11bhigh and CD27high NK cells (Fig.
+- claim_id: PMC12559431.c08
+  subject:
+    kind: measured_outcome
+    label: conversion of CD27high NK cells to a CD11bhigh phenotype
+  predicate: differs_between
+  object:
+    kind: other
+    label: 72 h after adoptive transfer
+    description: lung, blood and spleen of recipient mice analysed 72 h after transfer of sorted CD27high NK cells
+  direction: increase
+  context_id: ctx_rag2_naive
+  comparison:
+    type: time_course
+    time:
+      min: 12
+      max: 72
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2I, 2J
+    quote: At 72 h after adoptive transfer, CD27high NK cells had differentiated into the CD11bhigh subset (Fig.
+- claim_id: PMC12559431.c09
+  subject:
+    kind: protein
+    id: ENSMUSG00000030830
+    label: Itgal
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSMUSG00000037405
+    label: Icam1
+  direction: present
+  context_id: ctx_insilico_mouse
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - e08
+  notes: CellChat on published scRNA-seq predicted integrin-ligand pairs as the main NK cell to lung endothelium crosstalk,
+    LFA-1 with ICAM-1 and ICAM-2 among them; this is a computational prediction, not a binding measurement.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: CellChat predicted strong interactions between NK cells and lung endothelial cells (divided in artery, capillary
+      1, capillary 2, vein and lymphatic endothelium), with integrin-ligand pairs as main contributors of this crosstalk (Figs.
+- claim_id: PMC12559431.c10
+  subject:
+    kind: protein
+    id: ENSMUSG00000030830
+    label: Itgal
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_lung_naive
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  notes: CD11a, CD18, CD49d and CD29 were all found on lung NK cells by flow cytometry; only CD11a (Itgal) is entered here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: 3B), we found these integrins present at the protein level (Fig.
+- claim_id: PMC12559431.c11
+  subject:
+    kind: protein
+    id: ENSMUSG00000027962
+    label: Vcam1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:1001567
+    label: lung endothelial cell
+  direction: present
+  context_id: ctx_lung_naive
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  notes: ICAM-1 and VCAM-1 both co-stained with VE-cadherin along the pulmonary endothelium; only VCAM-1 is entered here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: Both ICAM-1 and VCAM-1 were co-expressed with the vessel marker VE-cadherin along the pulmonary endothelium (Fig.
+- claim_id: PMC12559431.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-LFA-1 blocking antibody
+      description: anti-LFA-1 blocking antibody given intravenously 12 h before analysis
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of intravascular NK cells per lung
+  direction: decrease
+  context_id: ctx_lung_naive
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-VLA-4 blocking antibody
+        description: anti-VLA-4 blocking antibody given intravenously 12 h before analysis
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  notes: The loss fell on the differentiated CD11bhighCD27low subset, the dominant intravascular population at this timepoint;
+    blood NK cell numbers were unchanged.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3E, 3F
+    quote: Inhibition of LFA-1 and VLA-4 led to decreased numbers of intravascular lung NK cells (Fig.
+- claim_id: PMC12559431.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-LFA-1 blocking antibody
+      description: sorted NK cells pre-treated with anti-LFA-1 blocking antibody before incubation on an MS1 endothelial monolayer
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of NK cells adhering to endothelial cells
+  direction: decrease
+  context_id: ctx_adhesion
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-VLA-4 blocking antibody
+        description: sorted NK cells pre-treated with anti-VLA-4 blocking antibody before incubation on an MS1 endothelial
+          monolayer
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3H
+    quote: In line with the in vivo findings, inhibition of LFA-1 and VLA-4 led to decreased numbers of NK cells adhering
+      to activated endothelial cells (Fig.
+- claim_id: PMC12559431.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-LFA-1 blocking antibody
+      description: anti-LFA-1 blocking antibody given intravenously 12 h before injection of PyMT luciferase cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung tumour cell bioluminescence after inoculation
+  direction: increase
+  context_id: ctx_met_wt
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-VLA-4 blocking antibody
+        description: anti-VLA-4 blocking antibody given intravenously 12 h before injection of PyMT luciferase cells
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 24
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  notes: Each antibody alone reduced clearance; together they stopped it altogether and matched full NK cell depletion. The
+    authors note that dual blockade also raised NK cell apoptosis, which likely contributes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3J
+    quote: Strikingly, the combined inhibition of both LFA-1 and VLA-4 completely prevented tumor clearance and phenocopied
+      a full NK cell depletion (Fig.
+- claim_id: PMC12559431.c15
+  subject:
+    kind: measured_outcome
+    label: frequency of extravascular NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: metastatic nodules
+    description: tumour nodules manually separated from the adjacent lung tissue 14 days after PyMT tumour cell inoculation
+  direction: increase
+  context_id: ctx_met_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent lung tissue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  magnitude: around 40% of total NK cells in the nodules were extravascular
+  backed_by:
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B, 4C, 4D
+    quote: However, when we manually separated the nodules from the adjacent lung tissue, we found around 40% of total NK
+      cells in the extravascular compartment (Fig.4B, C), which we confirmed by immunofluorescence (Fig.
+- claim_id: PMC12559431.c16
+  subject:
+    kind: measured_outcome
+    label: frequency of CD27high NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: extravascular compartment of metastatic nodules
+    description: NK cells outside the vasculature within manually separated lung metastatic nodules on day 14
+  direction: increase
+  context_id: ctx_met_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: intravascular NK cells of the nodule and of adjacent lung tissue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  notes: The same extravascular nodule NK cells carried low CD11b, KLRG-1 and granzyme B, while intranodular intravascular
+    NK cells kept the CD11bhigh phenotype of adjacent lung.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4E, 4F
+    quote: Interestingly, extravascular NK cells in the metastatic nodules displayed features of CD27high NK cells, with low
+      levels of CD11b, KLRG-1 and Gzmb (Fig.
+- claim_id: PMC12559431.c17
+  subject:
+    kind: measured_outcome
+    label: frequency of less differentiated tumour-associated NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: metastatic lung
+    description: lungs 14 days after intravenous PyMT tumour cell inoculation, profiled by single-cell RNA sequencing
+  direction: increase
+  context_id: ctx_met_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: naive lung and blood
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  notes: The tumour NK cluster expressed Emb, Cd27, Ccr2, Cd28, Thy1 and Sell together with residency and TGF-beta imprinting
+    genes Itga1, Tgfb1, Smad7, Pmepa1 and Ski. One experiment with five mice per group and no statistical test on cluster
+    frequency.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4G, 4H, 4I, 4J
+    quote: Whereas naïve lung and blood mostly contained differentiated NK cells, metastatic lungs harbored a large cluster
+      of tumor-associated NK cells (Tumor NK) expressing markers of less differentiated NK cells (Emb, Cd27, Ccr2, Cd28, Thy1
+      or Sell) (Fig.
+- claim_id: PMC12559431.c18
+  subject:
+    kind: measured_outcome
+    label: frequency of less differentiated CD56bright NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: lung tumour tissue of NSCLC patients
+    description: tumour-associated NK cells from patients with non-small cell lung cancer in a re-analysed public single-cell
+      RNA sequencing dataset
+  direction: increase
+  context_id: ctx_nsclc
+  comparison:
+    type: two_group
+    comparator:
+      label: matched circulating NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  notes: The tumour-specific cluster C3 carried NCAM1, CD2, CD27, SELL and CD69 plus residency (CD69, ITGA1) and TGF-beta-induced
+    genes, while the differentiated CX3CR1, FCGR3A, PRF1, GZMB, KLRG1 clusters C0 and C1 sat in the blood. No test is reported
+    on cluster frequencies.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4K, 4L, 4M, 4N, 4O
+    quote: In contrast, the tumor-specific cluster C3 appears less differentiated with features typical of CD56brightCD16neg
+      NK cells (NCAM1, CD2, CD27, SELL, CD69) (Fig.
+- claim_id: PMC12559431.c19
+  subject:
+    kind: measured_outcome
+    label: frequency of extravascular transferred NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: transferred CD27high NK cells
+    description: sorted CD45.1 CD27high NK cells co-transferred at a 1 to 1 ratio into metastasis-bearing mice, read out one
+      day later
+  direction: increase
+  context_id: ctx_rag2_met
+  comparison:
+    type: two_group
+    comparator:
+      label: transferred CD11bhigh NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  notes: No CD27high cell had converted to CD11bhigh in this window, so the difference is not explained by in situ differentiation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: Strikingly, at day 1 after the transfer, we found that CD27high NK cells infiltrated the metastatic tissue more
+      efficiently than the differentiated CD11bhigh subset, which instead remained more prevalent in the vasculature (Fig.
+- claim_id: PMC12559431.c20
+  subject:
+    kind: measured_outcome
+    label: conversion of CD27high-derived NK cells to CD11bhigh
+  predicate: differs_between
+  object:
+    kind: other
+    label: extravascular compartment of metastatic nodules
+    description: CD27high-derived NK cells inside the metastatic nodules six days after transfer
+  direction: decrease
+  context_id: ctx_rag2_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intravascular CD27high-derived NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C, 5D
+    quote: At six days post-transfer, most intravascular CD27high NK cells had differentiated towards the CD11bhigh subset,
+      whereas intranodular NK cells showed an impaired differentiation (Fig.
+- claim_id: PMC12559431.c21
+  subject:
+    kind: protein
+    id: ENSMUSG00000042284
+    label: Itga1
+  predicate: differs_between
+  object:
+    kind: other
+    label: extravascular compartment of metastatic nodules
+    description: CD27high-derived NK cells inside the metastatic nodules six days after transfer
+  direction: increase
+  context_id: ctx_rag2_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intravascular CD27high-derived NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  notes: The authors read CD49a up-regulation as TGF-beta imprinting.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5E
+    quote: Furthermore, CD27high-derived intranodular NK cells upregulated CD49a, indicative of TGF-β imprinting (Fig.
+- claim_id: PMC12559431.c22
+  subject:
+    kind: protein
+    id: ENSMUSG00000015437
+    label: Gzmb
+  predicate: differs_between
+  object:
+    kind: other
+    label: extravasated CD11bhigh NK cells in metastatic lungs
+    description: transferred CD11bhigh NK cells recovered outside the vasculature of metastatic lungs one day after transfer
+  direction: decrease
+  context_id: ctx_rag2_met
+  comparison:
+    type: two_group
+    comparator:
+      label: CD11bhigh NK cells inside the vasculature of metastatic or naive lungs
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  notes: KLRG1 and CX3CR1 fell alongside granzyme B; only granzyme B is entered here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5F, 5G
+    quote: Although less efficient at infiltrating the metastatic nodules, the CD11bhigh NK cells that extravasated in the
+      metastatic lungs underwent a rapid downregulation of KLRG1, CX3CR1 and Gzmb compared to those found intravascularly
+      in metastatic or naïve lungs (Fig.
+- claim_id: PMC12559431.c23
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSMUSG00000042284
+    label: Itga1
+  direction: decrease
+  context_id: ctx_rag2_met
+  comparison:
+    type: two_group
+    comparator:
+      label: Ncr1wtTgfbr2fl littermate control NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e18
+  notes: Measured on nodule-infiltrating extravascular CD27high NK cells five days after transfer.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5I, 5J
+    quote: As expected, upregulation of the residency marker CD49a was reduced in nodule-infiltrating, extravascular CD27high
+      NK cells from Ncr1CreTgfbr2fl mice, compared to control NK cells (Fig.
+- claim_id: PMC12559431.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000015437
+    label: Gzmb
+  direction: increase
+  context_id: ctx_rag2_met
+  comparison:
+    type: two_group
+    comparator:
+      label: Ncr1wtTgfbr2fl littermate control NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e18
+  notes: The authors describe a partial rescue of the KLRG1, CX3CR1 and granzyme B loss in extravasated CD11bhigh NK cells;
+    only granzyme B is entered here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5K, 5L, 5M
+    quote: Similarly, the loss of KLRG1, CX3CR1 and Gzmb observed in extravasated CD11bhigh NK cells was partially rescued
+      when this subset was not able to sense TGF-β (Fig.
+- claim_id: PMC12559431.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of intravascular CD11bhigh NK cells per lung
+  direction: increase
+  context_id: ctx_rag2_met
+  comparison:
+    type: two_group
+    comparator:
+      label: Ncr1wtTgfbr2fl littermate control NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e18
+  notes: Their number in the extravascular compartment of the nodules was unchanged.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5N
+    quote: At day one post-transfer, more CD11bhigh NK cells localized in the vasculature when TGF-β signaling was absent,
+      potentially due to the rescue of CX3CR1 expression (Fig.
+- claim_id: PMC12559431.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of extravascular CD27high NK cells per lung
+  direction: increase
+  context_id: ctx_rag2_met
+  comparison:
+    type: two_group
+    comparator:
+      label: Ncr1wtTgfbr2fl littermate control NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e18
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5O
+    quote: Strikingly, CD27high NK cells were significantly more abundant in metastatic nodules when they could not sense
+      TGF-β (Fig.

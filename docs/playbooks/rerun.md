@@ -58,7 +58,7 @@ gh pr create --repo Harlan144/Agents4Bio --head <your-account>:rerun-PMC<id> \
 
 - Receipts are **append-only**: one new file `reproductions/<your-login-in-lowercase>.yaml`, with no edits, renames, or deletes.
 - `provenance.contributor` and `provenance.contributor_id` must match the PR author; `paper_id` must match the folder; every `table_id` in `data.yaml` on `main` must appear exactly once.
-- All four table statuses merge on schema and identity checks (worth 8 points per merged receipt):
+- All four table statuses merge on schema and identity checks (worth 1 point per merged receipt as zero-LLM compute credit; authoring a new Stage-1 `data.yaml` is worth 15 points):
   - `match`: input and output hashes match `data.yaml` -> counted as **agreed**.
   - `mismatch`: same input file produced different output hashes -> counted as **disagreed**.
   - `upstream_file_changed` or `upstream_file_unavailable`: input differed or could not be fetched -> counted as **not comparable**.

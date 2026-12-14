@@ -80,6 +80,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx1
   claim_type: qualitative_result
@@ -185,6 +186,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: decrease
   context_id: ctx1
   claim_type: qualitative_result
@@ -299,6 +301,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx1
   claim_type: quantitative_result
@@ -841,6 +844,7 @@ claims:
   object:
     kind: protein
     label: AMPK
+    id: FPLX:AMPK
     form:
       modifications:
       - type: phosphorylation
@@ -930,6 +934,7 @@ claims:
   object:
     kind: protein
     label: AMPK
+    id: FPLX:AMPK
     form:
       modifications:
       - type: phosphorylation
@@ -976,6 +981,7 @@ claims:
   object:
     kind: protein
     label: AMPK
+    id: FPLX:AMPK
     form:
       modifications:
       - type: phosphorylation
@@ -1022,6 +1028,7 @@ claims:
   object:
     kind: protein
     label: AMPK
+    id: FPLX:AMPK
     form:
       modifications:
       - type: phosphorylation
@@ -1147,6 +1154,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: decrease
   context_id: ctx1
   claim_type: quantitative_result
@@ -1269,6 +1277,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx1
   claim_type: quantitative_result

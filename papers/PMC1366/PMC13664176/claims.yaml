@@ -55,6 +55,7 @@ claims:
   subject:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   predicate: negatively_associated_with
   object:
     kind: protein
@@ -84,6 +85,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_pc_human
   claim_type: qualitative_result
@@ -103,6 +105,7 @@ claims:
   subject:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   predicate: negatively_associated_with
   object:
     kind: protein
@@ -133,6 +136,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_luad_human
   claim_type: qualitative_result
@@ -478,6 +482,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_bxpc3
   claim_type: qualitative_result
@@ -513,6 +518,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_cfpac1
   claim_type: qualitative_result
@@ -637,6 +643,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_bxpc3
   claim_type: qualitative_result
@@ -669,6 +676,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_cfpac1
   claim_type: qualitative_result
@@ -701,6 +709,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_aspc1
   claim_type: qualitative_result

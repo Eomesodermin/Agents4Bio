@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC10512627"
+kind: research
+pmid: "37730635"
+pmcid: "PMC10512627"
+doi: "10.1186/s13073-023-01222-2"
+title: "Integrated study of systemic and local airway transcriptomes in asthma reveals causal mediation of systemic effects by airway key drivers"
+year: 2023
+journal: "Genome Medicine"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

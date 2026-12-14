@@ -1,0 +1,452 @@
+schema_version: '0.4'
+paper_id: PMC12417149
+claims:
+- claim_id: PMC12417149.c01
+  subject:
+    kind: measured_outcome
+    label: frequency of HLA-A*01:01
+  predicate: differs_between
+  object:
+    kind: other
+    label: European Caucasian population
+    description: HLA allele frequencies for European Caucasians retrieved from the National Marrow Donor Program database
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: Chinese pediatric cohort
+      description: the 189 donor-recipient pairs genotyped in this study
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: The frequency of A*01:01, A*03:01, B*07:02, B*44:02, C*05:01, and C*04:01 among the Caucasian population was significantly higher than in the Chinese cohort.
+- claim_id: PMC12417149.c02
+  subject:
+    kind: measured_outcome
+    label: frequency of HLA-B*46:01
+  predicate: differs_between
+  object:
+    kind: other
+    label: Chinese pediatric cohort
+    description: the 189 donor-recipient pairs genotyped in this study
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: European Caucasian population
+      description: HLA allele frequencies for European Caucasians retrieved from the National Marrow Donor Program database
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: In contrast, A*33:03, A*02:07, B*46:01, B*13:01, C*08:01, and C*01:02 were more common in the Chinese cohort.
+- claim_id: PMC12417149.c03
+  subject:
+    kind: measured_outcome
+    label: 5-year cumulative incidence of relapse
+  predicate: differs_between
+  object:
+    kind: other
+    label: predicted KIR3DL2-A3/A11 NK cell alloreactivity
+    description: donor carries KIR3DL2 together with its HLA-A3/A11 ligand, so the educational model predicts alloreactive donor NK cells
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: absence of predicted KIR3DL2-A3/A11 NK cell alloreactivity
+      description: the KIR3DL2-A3/A11 educational model predicts no alloreactivity
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  reported_stats:
+    p_value: 0.012
+  magnitude: 0.091 (95% CI 0.004-0.347) with predicted alloreactivity versus 0.318 (95% CI 0.236-0.403) without
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The 5-year cumulative incidence of relapse (CIR) for patients classified as Non-ALLO based on KIR3DL2-A3/A11 interactions was significantly higher (0.318; 95% CI, 0.236-0.403) compared with those classified as ALLO (0.091; 95% CI, 0.004-0.347) (p = 0.012) ( Table 2 ).
+- claim_id: PMC12417149.c04
+  subject:
+    kind: measured_outcome
+    label: risk of relapse
+  predicate: differs_between
+  object:
+    kind: other
+    label: predicted KIR3DL2-A3/A11 NK cell alloreactivity
+    description: donor carries KIR3DL2 together with its HLA-A3/A11 ligand, so the educational model predicts alloreactive donor NK cells
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: survival
+    comparator:
+      kind: other
+      label: absence of predicted KIR3DL2-A3/A11 NK cell alloreactivity
+      description: the KIR3DL2-A3/A11 educational model predicts no alloreactivity
+    adjusted_for:
+    - kind: other
+      label: donor age
+      description: age of the haploidentical donor at transplantation
+    - kind: other
+      label: donor sex
+      description: donor sex, female versus male
+    - kind: other
+      label: patient disease type
+      description: underlying haematological diagnosis of the recipient
+    - kind: other
+      label: HLA matching within donor-recipient pairs
+      description: degree of HLA matching between donor and recipient
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 0.0489
+    ci:
+      low: 0.019
+      high: 0.991
+      level: 95
+  magnitude: adjusted hazard ratio 0.136, an 86.4% reduction in relapse risk
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: The influence of the KIR3DL2-A3/A11 combination on relapse risk remained significant after adjusting for clinical factors, with an 86.4% reduction in relapse risk for patients with negative A3/A11 receiving both KIR3DL2+ and A3/A11+ grafts (adjusted HR, 0.136; p = 0.0489) ( Table 4 , Figure 2 ).
+  notes: The authors state the reduction applies to recipients negative for A3/A11 who received grafts positive for both KIR3DL2 and A3/A11.
+- claim_id: PMC12417149.c05
+  subject:
+    kind: measured_outcome
+    label: risk of death from any cause
+  predicate: differs_between
+  object:
+    kind: other
+    label: predicted Synthesis-iKIR NK cell alloreactivity
+    description: at least one of the four inhibitory KIR-ligand educational models predicts alloreactivity
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: survival
+    comparator:
+      kind: other
+      label: absence of predicted Synthesis-iKIR alloreactivity
+      description: none of the four inhibitory KIR-ligand educational models predicts alloreactivity
+    adjusted_for:
+    - kind: other
+      label: donor age
+      description: age of the haploidentical donor at transplantation
+    - kind: other
+      label: donor sex
+      description: donor sex, female versus male
+    - kind: other
+      label: patient disease type
+      description: underlying haematological diagnosis of the recipient
+    - kind: other
+      label: HLA matching within donor-recipient pairs
+      description: degree of HLA matching between donor and recipient
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 0.0106
+    ci:
+      low: 0.122
+      high: 0.763
+      level: 95
+  magnitude: adjusted hazard ratio 0.305 for overall survival
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Synthesis-iKIR, alone or in conjunction with KIR2DS1, had a significant independent effect on OS, with a clinical factor-adjusted HR of 0.305 (95% CI, 0.122-0.763; p < 0.005) and 0.316 (95% CI, 0.137-0.728; p < 0.005), respectively ( Table 4 , Figure 2 ).
+  notes: P-value taken from Table 4 (1.06x10-2); the Results text reports it as p < 0.005.
+- claim_id: PMC12417149.c06
+  subject:
+    kind: measured_outcome
+    label: risk of death from any cause
+  predicate: differs_between
+  object:
+    kind: other
+    label: predicted combined iKIR and KIR2DS1 NK cell alloreactivity
+    description: any of the four inhibitory KIR-ligand models or the KIR2DS1-C2 model predicts alloreactivity
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: survival
+    comparator:
+      kind: other
+      label: absence of predicted combined iKIR and KIR2DS1 alloreactivity
+      description: neither the inhibitory KIR-ligand models nor the KIR2DS1-C2 model predicts alloreactivity
+    adjusted_for:
+    - kind: other
+      label: donor age
+      description: age of the haploidentical donor at transplantation
+    - kind: other
+      label: donor sex
+      description: donor sex, female versus male
+    - kind: other
+      label: patient disease type
+      description: underlying haematological diagnosis of the recipient
+    - kind: other
+      label: HLA matching within donor-recipient pairs
+      description: degree of HLA matching between donor and recipient
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 0.00679
+    ci:
+      low: 0.137
+      high: 0.728
+      level: 95
+  magnitude: adjusted hazard ratio 0.316 for overall survival
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Synthesis-iKIR, alone or in conjunction with KIR2DS1, had a significant independent effect on OS, with a clinical factor-adjusted HR of 0.305 (95% CI, 0.122-0.763; p < 0.005) and 0.316 (95% CI, 0.137-0.728; p < 0.005), respectively ( Table 4 , Figure 2 ).
+- claim_id: PMC12417149.c07
+  subject:
+    kind: measured_outcome
+    label: 5-year cumulative incidence of relapse
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: predicted KIR2DS1-C2 activating NK cell alloreactivity
+    description: donor carries activating KIR2DS1 educated by its HLA-C2 ligand
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: absence of predicted KIR2DS1-C2 alloreactivity
+      description: the KIR2DS1-C2 educational model predicts no alloreactivity
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  reported_stats:
+    p_value: 0.495
+  magnitude: 0.352 (95% CI 0.179-0.530) with predicted KIR2DS1-C2 alloreactivity versus 0.274 (95% CI 0.190-0.365) without
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: In terms of KIR2DS1-C2 educational interactions, patients exhibiting activating KIR-HLA interactions had a higher 5-year CIR (0.352; 95% CI, 0.179-0.530; n = 36) compared with those without predicted alloreactivity (0.274; 95% CI, 0.190-0.365; n = 151), although this difference did not reach statistical significance (p = 0.495) ( Table 2 ).
+- claim_id: PMC12417149.c08
+  subject:
+    kind: measured_outcome
+    label: 5-year cumulative incidence of relapse
+  predicate: differs_between
+  object:
+    kind: other
+    label: donor-recipient KIR2DL1 allele mismatch
+    description: allele-level mismatch of KIR2DL1 between donor and recipient, assessed in HLA-C2-positive recipients
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: donor-recipient KIR2DL1 allele match
+      description: no allele-level KIR2DL1 mismatch between donor and recipient
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  reported_stats:
+    p_value: 0.023
+  magnitude: 0.482 (95% CI 0.223-0.702) with mismatch versus 0.275 (95% CI 0.138-0.430) with match
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Among patients with the C2+ antigen, the presence of KIR2DL1 allele mismatches within donor-recipient pairs was strongly associated with an elevated risk of relapse (CIR, 0.482; 95% CI, 0.223-0.702; p = 0.023).
+- claim_id: PMC12417149.c09
+  subject:
+    kind: measured_outcome
+    label: 5-year cumulative incidence of relapse
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: donor KIR3DL1 allotype and recipient HLA-Bw4 inhibition strength
+    description: patients stratified into strong-inhibiting and weak or non-inhibiting KIR3DL1/HLA-Bw4 combinations, further split by donor KIR2DS1 status
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: The CIR curves for the four groups were almost superimposable ( Figure 3 ), and further analysis indicated no statistically significant differences in OS among these groups.
+- claim_id: PMC12417149.c10
+  subject:
+    kind: measured_outcome
+    label: 5-year cumulative incidence of relapse
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: donor centromeric or telomeric Bx KIR haplotype motif
+    description: graft from a donor carrying a centromeric or telomeric group B KIR haplotype motif
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: donor centromeric or telomeric AA KIR haplotype motif
+      description: graft from a donor homozygous for the group A KIR haplotype motif
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  reported_stats:
+    p_at_most: 0.05
+  magnitude: p > 0.05 for both centromeric and telomeric motif comparisons
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: However, our analysis did not reveal a significant trend toward a lower CIR for patients with Tel- or Cen-Bx grafts compared with Cen- or Tel-AA donors (p > 0.05) ( Table 2 ).
+- claim_id: PMC12417149.c11
+  subject:
+    kind: measured_outcome
+    label: 5-year cumulative incidence of relapse
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: donor KIR B content score in the preferred group
+    description: donor classified as better or best by the KIR B content score
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: donor KIR B content score in the neutral group
+      description: donor classified as neutral by the KIR B content score
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: This comparison also revealed no statistically significant differences between the two groups with respect to OS and CIR (p > 0.05) ( Table 2 ).
+- claim_id: PMC12417149.c12
+  subject:
+    kind: measured_outcome
+    label: 5-year cumulative incidence of relapse
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: donor ct-KIR score
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Utilizing data on KIR haplotypes, we further explored additive models; however, neither the ct-KIR nor the weighted inhibitory score exhibited any significant correlation with CIR or OS ( Table 2 ).
+- claim_id: PMC12417149.c13
+  subject:
+    kind: measured_outcome
+    label: risk of relapse
+  predicate: differs_between
+  object:
+    kind: other
+    label: non-remission disease status at transplantation
+    description: recipient not in complete remission at the time of haploidentical transplantation
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: survival
+    comparator:
+      kind: other
+      label: complete remission at transplantation
+      description: recipient in first or second complete remission at the time of transplantation
+    adjusted_for:
+    - kind: other
+      label: donor age
+      description: age of the haploidentical donor at transplantation
+    - kind: other
+      label: donor sex
+      description: donor sex, female versus male
+    - kind: other
+      label: patient disease type
+      description: underlying haematological diagnosis of the recipient
+    - kind: other
+      label: HLA matching within donor-recipient pairs
+      description: degree of HLA matching between donor and recipient
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 0.0002
+    ci:
+      low: 1.756
+      high: 6.396
+      level: 95
+  magnitude: adjusted hazard ratio 3.351 for relapse
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: As anticipated, the disease state at the time of transplantation emerged as an independent prognostic factor ( Table 4 ).

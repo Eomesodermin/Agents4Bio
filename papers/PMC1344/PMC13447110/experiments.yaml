@@ -16,7 +16,7 @@ contexts:
     model_system: animal_cell_line
     sex: not_reported
     age_or_stage: not_reported
-    cell_line: {kind: cell_line, label: MNK-3}
+    cell_line: {kind: cell_line, label: MNK-3, id: CVCL_IZ72}
 experiments:
   - experiment_id: PMC13447110.e01
     locator: "Figure 1h"

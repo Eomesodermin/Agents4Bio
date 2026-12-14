@@ -134,6 +134,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: DLD-1
+    id: CVCL_0248
   disease_state:
     kind: disease
     id: MONDO:0005575
@@ -148,6 +149,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
   disease_state: null
 - context_id: ctx_lines
   taxon: NCBITaxon:9606
@@ -201,6 +203,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: DLD-1
+    id: CVCL_0248
   model_id: m_xeno_sc
   disease_state:
     kind: disease
