@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13589088"
+kind: research
+pmid: "42763524"
+pmcid: "PMC13589088"
+doi: "10.1016/j.gendis.2026.102167"
+title: "Single-cell sequencing-guided discovery of narciclasine as a dual VCAM-1/ICAM-1 inhibitor for atherosclerosis management"
+year: 2027
+journal: "Genes & Diseases"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
