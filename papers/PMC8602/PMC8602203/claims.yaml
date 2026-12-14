@@ -1,0 +1,343 @@
+schema_version: '0.4'
+paper_id: PMC8602203
+claims:
+- claim_id: PMC8602203.c01
+  subject:
+    kind: measured_outcome
+    label: MElightcyan module eigengene expression
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: tolerance of epilepsy patients to carbamazepine
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC8602203.e01
+  magnitude: module-trait correlation -0.27
+  notes: Module-trait correlation from WGCNA on 141 samples; the heatmap cell carries a p value that the text does not quote, so significance is recorded as not reported. A correlation of -0.27 is weak, and the authors nonetheless take this module forward as the source of candidate resistance genes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: It was found that the MElightcyan module had the highest correlation with CBZ-tolerance traits (module-trait relationships = −0.27 and −0.12, respectively) and VPA-tolerance traits (module-trait relationships = −0.27 and 0.2, respectively) of cases.
+- claim_id: PMC8602203.c02
+  subject:
+    kind: measured_outcome
+    label: MEyellow module eigengene expression
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: tolerance of epilepsy patients to phenytoin
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC8602203.e01
+  magnitude: module-trait correlation -0.19
+  notes: Weaker still than the lightcyan module, and called the highest association for phenytoin among 27 modules, which is a selection over many comparisons with no correction reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: The MEyellow module (module-trait relationships = −0.19 and −0.12, respectively) was found to have the highest association with the PHT-tolerance status of the case (Figure 2).
+- claim_id: PMC8602203.c03
+  subject:
+    kind: measured_outcome
+    label: expression of the 17 selected resistance genes in whole blood
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005027
+    label: epilepsy
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8602203.e03
+  reported_stats:
+    read_from_figure: true
+  notes: Figure 4A box plots, 91 patients against 50 healthy subjects, with stars from * to **** and no per-gene value in the text. The direction is given in the sentence as generally lower in cases. The genes were selected on this same dataset, so the difference is not an independent validation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: The 17 resistance genes were significantly different in control and case samples; i.e., compared with the control group, their expression in case samples was generally lower (Figure 4A).
+- claim_id: PMC8602203.m01
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: three-class support vector machine classifier of antiepileptic drug tolerance
+  task:
+    label: classifying tolerance to carbamazepine, phenytoin and valproate
+  comparison_outcome: standalone
+  metrics:
+  - name: area under the ROC curve, carbamazepine against phenytoin
+    higher_is_better: true
+    method_value: 1.0
+  - name: area under the ROC curve, carbamazepine against valproate
+    higher_is_better: true
+    method_value: 1.0
+  - name: area under the ROC curve, phenytoin against valproate
+    higher_is_better: true
+    method_value: 1.0
+  significance: not_tested
+  evaluation_split: authors_own_data
+  is_authors_own_method: true
+  context_id: ctx_blood
+  backed_by:
+  - PMC8602203.e04
+  notes: All three pairwise AUCs are exactly 1.000. The 17 genes were selected by LASSO and SVM-RFE on these same 24 drug-treated patients and the model was then evaluated on them, with no held-out set and no external cohort, so a perfect AUC is what that procedure produces and is not evidence of clinical usefulness. The authors' own reading, that the genes may be clinically useful, is not entered as a claim.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: The results demonstrated that the three-class classification SVM model could distinguish the patient's tolerance to the three drugs (all AUC = 1.000), indicating that the resistance genes may be clinically useful (Figure 4B).
+- claim_id: PMC8602203.c04
+  subject:
+    kind: measured_outcome
+    label: cryptogenic epilepsy type
+  predicate: differs_between
+  object:
+    kind: other
+    label: the three drug-tolerance subgroups
+    description: patients grouped by tolerance to carbamazepine, phenytoin or valproate, n = 9, 6 and 9
+  direction: not_stated
+  context_id: ctx_blood
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8602203.e05
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: 'Figure 4D: cryptogenic epilepsy in 77.8 percent of the carbamazepine group, 100 percent of the phenytoin group and 11.1 percent of the valproate group. With 24 patients across three groups this is a very small table, and the direction across three groups is not summarised by the authors, so none is asserted.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C, Figure 4D
+    quote: Subgroup analysis of clinical characteristics showed that the cryptogenic epilepsy type was characterized by significant differences (Figures 4C,D).
+- claim_id: PMC8602203.c05
+  subject:
+    kind: measured_outcome
+    label: patient sex
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: the three drug-tolerance subgroups
+    description: patients grouped by tolerance to carbamazepine, phenytoin or valproate, n = 9, 6 and 9
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8602203.e05
+  reported_stats:
+    p_value: 0.254
+  notes: Age was also null at p = 0.892, as was idiopathic epilepsy type. Entered because the authors report these as tested and negative, not as unmentioned. With 24 patients the test has very little power, so this is an uninformative null rather than evidence of no association.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Other clinical characteristics like gender, age, and idiopathic epilepsy type had no statistical significance.
+- claim_id: PMC8602203.c06
+  subject:
+    kind: rna
+    id: ENSG00000141293
+    label: SKAP1
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    id: ENSG00000188322
+    label: SBK1
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8602203.e06
+  magnitude: Pearson r = 0.88
+  notes: The strongest pair of the 17 by 17 correlation matrix; NCALD correlates with SKAP1 at the same value. No p value or interval is given. Co-expression among genes picked from one co-expression module is expected rather than informative.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Studies have shown that all resistance genes have a strong positive correlation; as shown in Figure 5A, SKAP1 has the highest correlation with SBK1 and NCALD (r = 0.88).
+- claim_id: PMC8602203.c07
+  subject:
+    kind: rna
+    label: LOC645157
+  predicate: not_associated_with
+  object:
+    kind: rna
+    id: ENSG00000186654
+    label: PRR5
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC8602203.e06
+  magnitude: Pearson r = 0.13
+  notes: Entered because it contradicts the sentence immediately before it, which says all 17 resistance genes have a strong positive correlation. The authors call r = 0.13 not considerable. No test accompanies either statement. LOC645157 has no Ensembl identifier in the registry and carries none.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: For example, the correlation between LOC645157 and PRR5/S1PR5 (r = 0.13 and r = 0.18, respectively) and the correlation between GPR56 and LOC441154 were not considerable (r = 0.18).
+- claim_id: PMC8602203.c08
+  subject:
+    kind: measured_outcome
+    label: number of interaction partners in the STRING network
+  predicate: differs_between
+  object:
+    kind: other
+    label: the six central network proteins
+    description: the proteins the authors place at the centre of the 23-protein network, named in the abstract as CD247, CTSW, IL2RB, MATK, NKG7 and PRF1
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the remaining network proteins
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC8602203.e07
+  notes: Network topology from STRING at a confidence cut-off of 0.15, which is very permissive; no degree value or test is reported. The abstract calls these six resistance genes, which conflicts with the Results, where the 17 resistance genes are a different list; that conflict is recorded as a discrepancy. The authors' further reading, that CD247, PRF1, NKG7, KLRD1 and CD274 form a closed loop that promotes resistance, is a network picture rather than a measurement and is not entered.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: The results showed that 6 of the 17 resistance genes were at the center of the network, indicating that they were associated with a higher number of genes.
+- claim_id: PMC8602203.c09
+  subject:
+    kind: gene_set
+    label: selected resistance genes and tolerance module genes
+    defined_as: the 72 candidate genes from the two key WGCNA modules together with the 17 genes selected by LASSO and SVM-RFE
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Th1 and Th2 activation pathway
+  direction: present
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the Ingenuity knowledge base background
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8602203.e08
+  reported_stats:
+    p_value:
+      value: 1.95e-06
+      relation: below
+  notes: Highest-ranked of 27 pathways at a threshold of minus log p above 1.3; the reported minus log p of 5.71 corresponds to a p of about 1.95e-06, which is what is recorded. No adjustment across the 27 pathways is reported. This is the paper's only link to T cell biology and it is a pathway name from a commercial knowledge base, not a measurement in any cell.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: The "Th1 and Th2 activation pathway" was the highest-ranking signaling pathway with a −log (p-value) of 5.71.
+- claim_id: PMC8602203.c10
+  subject:
+    kind: gene_set
+    label: selected resistance genes and tolerance module genes
+    defined_as: the 72 candidate genes from the two key WGCNA modules together with the 17 genes selected by LASSO and SVM-RFE
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: CREB signaling in neurons
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the Ingenuity knowledge base background
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - PMC8602203.e08
+  magnitude: activation Z-score -2
+  notes: A Z-score of -2 is the predicted direction of the pathway, not an enrichment p value, and the authors state that no pathway reached a Z-score above 2 for activation. The conclusion that PRKCH and S1PR5 cause resistance through CREB signalling rests entirely on this single Z-score with no experiment anywhere in the paper, so the claim is entered as speculated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: Although none of the detected signaling pathways had a Z-score > 2 (significant activation), one of the enriched signaling pathways, "CREB signaling in neurons," had a Z-score = −2.
+- claim_id: PMC8602203.c11
+  subject:
+    kind: protein
+    id: ENSG00000020633
+    label: RUNX3
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSG00000180739
+    label: S1PR5
+  direction: present
+  context_id: ctx_blood
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: speculated
+  backed_by:
+  - PMC8602203.e08
+  notes: An indirect interaction drawn by Ingenuity Pathway Analysis through Akt, from its curated literature base rather than from any measurement in this study. Entered as speculated for that reason; the paper spells the second partner both S1PR5 and PPR5 in the same sentence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: Among them, we found that RUNX3 could directly interact with S1PR5 and PPR5 by acting on Akt.
+discrepancies:
+- discrepancy_id: PMC8602203.d01
+  kind: within_paper
+  statements:
+  - quote: The PPI showed that there are six resistance genes (CD247, CTSW, IL2RB, MATK, NKG7, and PRF1) that may play a central role in the resistance of epilepsy patients.
+    locator:
+      section: Abstract
+  - quote: Collectively, we obtained a total of 11 CBZ-resistant genes, 4 PHT-resistant genes, and 5 VPA-resistant genes (Supplementary Table S5).
+    locator:
+      section: Results
+  claim_ids:
+  - PMC8602203.c08

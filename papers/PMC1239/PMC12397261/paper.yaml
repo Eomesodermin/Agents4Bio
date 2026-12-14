@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12397261"
+kind: research
+pmid: "40883442"
+pmcid: "PMC12397261"
+doi: "10.1038/s41598-025-17858-6"
+title: "Inhibiting the DNA damage repair of HNSCC cells in combination with normo-fractionated radiotherapy influences clonogenicity, senescence and expression of NK cell activation markers"
+year: 2025
+journal: "Scientific Reports"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

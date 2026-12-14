@@ -1,0 +1,86 @@
+schema_version: '0.4'
+paper_id: PMC12391620
+models: []
+contexts:
+- context_id: ctx1
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: healthy blood donors
+  disease_state: healthy
+experiments:
+- experiment_id: e01
+  locator: Figure 1
+  assay: UNRESOLVED:negative pressure droplet microfluidic cell encapsulation
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e02
+  locator: Figure 2A
+  assay: UNRESOLVED:time-lapse fluorescence microscopy of cell-laden droplets
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 1100
+  reported_unit: event
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e03
+  locator: Figure 2C,D
+  assay: UNRESOLVED:time-lapse fluorescence microscopy of cell-laden droplets
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 5000
+  reported_unit: event
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: co-encapsulation with K562 target cells
+      description: a single primary NK cell co-encapsulated in one droplet with two to four K562 target cells for up to 8 h
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e04
+  locator: Figure 3C
+  assay: UNRESOLVED:image-based dielectrophoretic droplet sorting
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: not reported
+  reported_unit: event
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e05
+  locator: Figure 4B,C
+  assay: UNRESOLVED:image-based dielectrophoretic droplet sorting
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: not reported
+  reported_unit: event
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: co-encapsulation with K562 target cells for 6 h
+      description: NK cells co-encapsulated with several K562 target cells and incubated 6 h before image-based sorting on apoptosis stain
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

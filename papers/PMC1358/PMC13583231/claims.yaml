@@ -131,6 +131,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tissue
   claim_type: quantitative_result
@@ -159,6 +160,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tcga
   claim_type: quantitative_result
@@ -955,6 +957,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_xeno
@@ -2897,6 +2900,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_xeno
@@ -3111,6 +3115,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_xeno
@@ -3244,6 +3249,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tcga
   claim_type: quantitative_result
@@ -3466,6 +3472,7 @@ claims:
   object:
     kind: cellular_component
     label: nuclear speck
+    id: GO:0016607
   direction: present
   context_id: ctx_huh7
   claim_type: qualitative_result
@@ -5817,6 +5824,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_xeno

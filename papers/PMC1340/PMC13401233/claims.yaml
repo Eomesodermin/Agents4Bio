@@ -339,6 +339,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of F2 offspring
   direction: increase
@@ -406,6 +407,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of F2 offspring
   direction: 'null'
@@ -451,6 +453,7 @@ claims:
 - claim_id: PMC13401233.c09
   subject:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of F2 offspring
   predicate: differs_between
@@ -507,6 +510,7 @@ claims:
 - claim_id: PMC13401233.c10
   subject:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of F2 offspring
   predicate: differs_between
@@ -571,6 +575,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of F2 offspring
   direction: 'null'
@@ -625,6 +630,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of F2 offspring
   direction: increase

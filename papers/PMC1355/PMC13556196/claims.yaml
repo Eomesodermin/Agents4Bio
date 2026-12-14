@@ -4268,6 +4268,7 @@ claims:
     measures:
       kind: cellular_component
       label: autophagosome
+      id: GO:0005776
   direction: increase
   context_id: ctx_marc
   comparison:
@@ -4299,6 +4300,7 @@ claims:
     measures:
       kind: cellular_component
       label: autophagosome
+      id: GO:0005776
   direction: increase
   context_id: ctx_marc
   comparison:

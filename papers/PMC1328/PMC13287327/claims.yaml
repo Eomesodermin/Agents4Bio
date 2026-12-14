@@ -16,6 +16,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: gram
   direction: 'null'
   context_id: ctx_vivo_tissue
@@ -49,6 +50,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: gram
   direction: 'null'
   context_id: ctx_vivo_tissue

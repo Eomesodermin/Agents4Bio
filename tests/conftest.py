@@ -524,3 +524,66 @@ def build_kan129_site(
     if with_specimens:
         web_build.build_single_file_specimens(exp_dir, spec_dir, repo_root=REPO_ROOT, site_url=site_url)
     return base, exp_dir, site_dir, spec_dir
+
+
+@pytest.fixture(scope="session")
+def real_corpus_site_bundle(
+    tmp_path_factory: pytest.TempPathFactory,
+    session_reg: "Registry",
+) -> dict[str, Any]:
+    """Session-scoped read-only real-corpus export, map SQLite release, and static site build.
+
+    Shared across read-only real-corpus tests so the full papers/ corpus is parsed and exported
+    once per worker session (with release_dir passed inline to reuse in-memory v02_entries).
+    Tests MUST treat the returned directories as strictly read-only.
+    """
+    if not (REPO_ROOT / "papers").is_dir() or not (REPO_ROOT / "imports" / "open_targets_open_core").is_dir():
+        pytest.skip("real corpus papers/ or imports/open_targets_open_core/ not present")
+    if not (REPO_ROOT / "registry" / "build" / "registry_v1.sqlite").is_file():
+        pytest.skip("registry_v1.sqlite not present")
+
+    from a4b import compiler as a4b_compiler
+    from a4b import diseases as a4b_diseases
+    from a4b.site import export_site_data
+
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    import web.build as web_build
+
+    base = tmp_path_factory.mktemp("real_corpus_site_bundle")
+    views_real = base / "views"
+    exp_dir = base / "export"
+    rel_dir = base / "release"
+    site_dir = base / "site"
+
+    folders = a4b_diseases.load_disease_folders(REPO_ROOT)
+    curies = a4b_diseases.load_disease_curies(REPO_ROOT)
+    src_dirs = [REPO_ROOT / "imports" / "open_targets_open_core" / d for d in folders]
+    a4b_compiler.materialize_open_core_views(src_dirs, views_real)
+
+    summary = export_site_data(
+        curies,
+        REPO_ROOT / "papers",
+        views_real,
+        exp_dir,
+        reg=session_reg,
+        release_dir=rel_dir,
+        repo_root=REPO_ROOT,
+    )
+    built_at = str((summary.get("map_release") or {}).get("built_at") or "2026-12-08T12:00:00Z")
+    web_build.build_first_slice(
+        exp_dir,
+        site_dir,
+        repo_root=REPO_ROOT,
+        built_at=built_at,
+        site_url="https://agents4bio.com",
+        papers_root=REPO_ROOT / "papers",
+    )
+    return {
+        "views_dir": views_real,
+        "exp_dir": exp_dir,
+        "rel_dir": rel_dir,
+        "site_dir": site_dir,
+        "built_at": built_at,
+        "summary": summary,
+    }

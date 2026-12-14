@@ -97,6 +97,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx1
   claim_type: quantitative_result
@@ -287,6 +288,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx2
   claim_type: quantitative_result
@@ -320,6 +322,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx3
   claim_type: quantitative_result
@@ -779,6 +782,7 @@ claims:
   object:
     kind: cellular_component
     label: nuclear speck
+    id: GO:0016607
   direction: present
   context_id: ctx3
   claim_type: qualitative_result
@@ -859,6 +863,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx3
   claim_type: qualitative_result
@@ -883,6 +888,7 @@ claims:
   object:
     kind: cellular_component
     label: cytosol
+    id: GO:0005829
   direction: present
   context_id: ctx3
   claim_type: qualitative_result

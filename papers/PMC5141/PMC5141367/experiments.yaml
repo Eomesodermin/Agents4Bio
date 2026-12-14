@@ -118,6 +118,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: B16-F1
+    id: CVCL_0158
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: not_reported

@@ -1,0 +1,123 @@
+schema_version: '0.4'
+paper_id: PMC12979378
+models: []
+contexts:
+- context_id: ctx_pbmc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:2000001
+    label: peripheral blood mononuclear cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0003865
+    label: acral lentiginous melanoma
+- context_id: ctx_tcell
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000084
+    label: T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0003865
+    label: acral lentiginous melanoma
+- context_id: ctx_cd8
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0003865
+    label: acral lentiginous melanoma
+experiments:
+- experiment_id: PMC12979378.e01
+  locator: Figure 1A, Figure 1B, Figure 1C, Figure 1D, Figure 1E
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_pbmc
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: OMIX011531
+  datasets:
+  - dataset_id: OMIX011531
+    repository: NGDC OMIX
+    use: deposited
+    described_as: single-cell RNA sequencing of PBMCs from eight acral melanoma patients across untreated, treated without irAEs and treated with irAEs groups
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC12979378.e02
+  locator: Figure 2A, Figure 2B, Figure 2C, Figure 2D, Figure 2E, Figure 2F, Figure 2G, Figure 2H
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_tcell
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: OMIX011531
+- experiment_id: PMC12979378.e03
+  locator: Figure 3A, Figure 3B, Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_tcell
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: OMIX011531
+- experiment_id: PMC12979378.e04
+  locator: Figure 4A, Figure 4B, Figure 4C, Figure 4D, Figure 4E, Figure 4F
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_cd8
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: OMIX011531
+- experiment_id: PMC12979378.e05
+  locator: Figure 5A, Figure 5B, Figure 5C, Figure 5D, Figure 5E, Figure 5F
+  assay: UNRESOLVED:pseudotime trajectory and branch expression analysis
+  design: in_silico_reanalysis
+  context_id: ctx_cd8
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: OMIX011531
+- experiment_id: PMC12979378.e06
+  locator: Figure 1F
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_tcell
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: OMIX011531

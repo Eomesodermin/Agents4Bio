@@ -43,6 +43,7 @@ claims:
   object:
     kind: measured_outcome
     label: tooth root length
+    id: OBA:0002705
     measures:
       kind: anatomy
       label: tooth root

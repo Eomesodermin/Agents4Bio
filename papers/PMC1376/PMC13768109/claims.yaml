@@ -643,6 +643,7 @@ claims:
   object:
     kind: pathway_or_process
     label: cell differentiation
+    id: GO:0030154
   direction: increase
   context_id: ctx_vko_spleen
   comparison:
@@ -669,6 +670,7 @@ claims:
   object:
     kind: pathway_or_process
     label: cell activation
+    id: GO:0001775
   direction: increase
   context_id: ctx_vko_spleen
   comparison:
@@ -695,6 +697,7 @@ claims:
   object:
     kind: pathway_or_process
     label: cytokine production
+    id: GO:0001816
   direction: increase
   context_id: ctx_vko_spleen
   comparison:
@@ -721,6 +724,7 @@ claims:
   object:
     kind: pathway_or_process
     label: negative regulation of natural killer cell mediated cytotoxicity
+    id: GO:0045953
   direction: increase
   context_id: ctx_vko_spleen
   comparison:
@@ -1112,6 +1116,7 @@ claims:
   object:
     kind: pathway_or_process
     label: glycolysis
+    id: R-HSA-70171
   direction: decrease
   context_id: ctx_vko_spleen
   comparison:
@@ -1138,6 +1143,7 @@ claims:
   object:
     kind: pathway_or_process
     label: fatty acid metabolism
+    id: R-HSA-8978868
   direction: decrease
   context_id: ctx_vko_spleen
   comparison:
@@ -1526,6 +1532,7 @@ claims:
   object:
     kind: pathway_or_process
     label: glutathione transport
+    id: GO:0034635
   direction: increase
   context_id: ctx_vko_spleen
   comparison:
@@ -1883,6 +1890,7 @@ claims:
   object:
     kind: pathway_or_process
     label: regulation of DNA replication
+    id: GO:0006275
   direction: increase
   context_id: ctx_vko_spleen
   comparison:
@@ -2216,6 +2224,7 @@ claims:
   object:
     kind: pathway_or_process
     label: AIM2 inflammasome complex assembly
+    id: GO:0140970
   direction: increase
   context_id: ctx_vko_spleen
   comparison:

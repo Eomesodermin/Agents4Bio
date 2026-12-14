@@ -206,7 +206,7 @@ refuse:
     file: claims
     path: [claims, 1, object, id]
     set: "CHEBI:9168"
-    error: ["claims.yaml: $.claims[1].object.id", "gene, rna and protein take a registry gene identifier (the kind says which was read)"]
+    error: ["claims.yaml: $.claims[1].object.id", "gene and rna take a registry gene identifier; protein also takes a FamPlex family or Complex Portal complex identifier"]
   - rule: a disease takes a MONDO identifier (claims)
     file: claims
     path: [claims, 11, subject, id]
@@ -229,9 +229,9 @@ refuse:
     error: ["claims.yaml: $.claims[7].object.id", "a pathway_or_process takes an active GO biological process identifier (obsolete GO:0007568/0007569/0010149 are refused)"]
   - rule: kinds with no identifier source have no id
     file: claims
-    path: [claims, 0, object, id]
+    path: [claims, 6, subject, entity, id]
     set: "EFO:0000001"
-    error: ["claims.yaml: $.claims[0].object.id", "no identifier source exists for this kind yet; it is entered unresolved, without an id"]
+    error: ["claims.yaml: $.claims[6].subject.entity.id", "no identifier source exists for this kind yet; it is entered unresolved, without an id"]
   - rule: an unresolved gene set has its definition
     file: claims
     path: [claims, 7, subject, defined_as]
@@ -292,11 +292,11 @@ refuse:
     path: [claims, 4, subject, entity, description]
     delete: true
     error: ["claims.yaml: $.claims[4].subject.entity", "a participant of kind other needs a short description"]
-  - rule: a cellular component has no identifier source yet
+  - rule: a cellular component takes a GO cellular component identifier
     file: claims
     path: [claims, 10, object, id]
-    set: "GO:0005634"
-    error: ["claims.yaml: $.claims[10].object.id", "no identifier source exists for this kind yet; it is entered unresolved, without an id"]
+    set: "MP:0001262"
+    error: ["claims.yaml: $.claims[10].object.id", "a cellular component takes a GO cellular component identifier"]
   - rule: a gene set always has a short label
     file: claims
     path: [claims, 7, subject, label]
@@ -375,7 +375,7 @@ refuse:
     file: claims
     path: [claims, 2, subject, entity]
     set: {kind: gene, label: fixture gene}
-    error: ["claims.yaml: $.claims[2].subject.entity.kind", "a treatment applies an agent or exposure, not a gene, disease, phenotype or outcome"]
+    error: ["claims.yaml: $.claims[2].subject.entity.kind", "a treatment applies an agent or exposure, not a gene, disease, phenotype, concept or outcome"]
   - rule: a mutation the experimenter made carries a detail
     file: claims
     path: [claims, 0, subject, action]

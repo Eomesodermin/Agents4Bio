@@ -1,0 +1,62 @@
+schema_version: "0.4"
+paper_id: "PMC13585170"
+models: []
+contexts:
+- context_id: ctx_met
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0003691"
+    label: epidural space
+  - kind: anatomy
+    id: "UBERON:0002240"
+    label: spinal cord
+  cell_type: []
+  model_system: human_in_vivo
+  sex: female
+  age_or_stage: 61 years
+  disease_state:
+    kind: disease
+    id: "MONDO:0007254"
+    label: breast cancer
+experiments:
+- experiment_id: PMC13585170.e01
+  locator: "Figure 2A, Figure 2B, Figure 2C"
+  assay: "EFO:0008913"
+  design: cross_sectional
+  context_id: ctx_met
+  reported_n: 1
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13585170.e02
+  locator: "Figure 2D, Figure 2E, Figure 2F, Figure 2G, Figure 2H"
+  assay: "EFO:0008913"
+  design: cross_sectional
+  context_id: ctx_met
+  reported_n: 1
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13585170.e03
+  locator: "Figure 3A, Figure 3B, Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G"
+  assay: "EFO:0008913"
+  design: cross_sectional
+  context_id: ctx_met
+  reported_n: 1
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13585170.e04
+  locator: Figure 3H
+  assay: "UNRESOLVED:Seurat AddModuleScore signature scoring"
+  design: cross_sectional
+  context_id: ctx_met
+  reported_n: 1
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

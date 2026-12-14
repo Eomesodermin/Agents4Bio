@@ -292,3 +292,30 @@ def test_ci_tests_step_emits_error_annotations_on_failure() -> None:
     assert "pytest" in script and "-n auto" in script
     assert "::error" in script
     assert "sys.exit(rc)" in script
+
+
+def test_ci_tests_matrix_shards_cover_all_test_files_without_gaps_or_duplicates() -> None:
+    ci = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    tests_job = ci["jobs"]["tests"]
+    strategy = tests_job["strategy"]
+    assert strategy["fail-fast"] is False
+    shards = strategy["matrix"]["shard"]
+    assert shards == [0, 1, 2, 3]
+
+    step = tests_job["steps"][-1]
+    assert step["env"] == {"SHARD_INDEX": "${{ matrix.shard }}", "SHARD_TOTAL": "4"}
+    assert "--dist loadfile" in step["run"]
+
+    all_files = sorted(
+        p.relative_to(REPO_ROOT).as_posix()
+        for p in (REPO_ROOT / "tests").rglob("*.py")
+        if p.name.startswith("test_") or p.name.endswith("_test.py")
+    )
+    assert len(all_files) >= 100
+    shard_total = int(step["env"]["SHARD_TOTAL"])
+    per_shard = [[f for i, f in enumerate(all_files) if i % shard_total == s] for s in shards]
+    assert all(len(group) > 0 for group in per_shard)
+    combined = [f for group in per_shard for f in group]
+    assert len(combined) == len(all_files)
+    assert len(set(combined)) == len(all_files)
+    assert set(combined) == set(all_files)

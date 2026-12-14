@@ -124,6 +124,7 @@ claims:
   object:
     kind: protein
     label: hemoglobin
+    id: FPLX:Hemoglobin
   direction: decrease
   context_id: ctx1
   claim_type: qualitative_result
@@ -593,6 +594,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx5
   claim_type: qualitative_result
