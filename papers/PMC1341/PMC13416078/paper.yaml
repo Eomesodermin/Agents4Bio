@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13416078"
+kind: research
+pmid: "42521715"
+pmcid: "PMC13416078"
+doi: "10.1038/s41598-026-63238-z"
+title: "Distinct NK cell dynamics in SARIFA positive colorectal cancer patients indicate persistent patient-intrinsic immune signatures after tumor resection"
+year: 2026
+journal: "Scientific Reports"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
