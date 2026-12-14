@@ -1,0 +1,176 @@
+schema_version: '0.4'
+paper_id: PMC13425591
+models: []
+contexts:
+- context_id: ctx_sc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  strain_or_population: pooled PBMC from 3 healthy control and 2 shrimp allergic donors at Texas Children's Hospital
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_sc_gdt
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: gamma-delta T cell
+    id: CL:0000798
+  model_system: human_primary_ex_vivo
+  strain_or_population: gamma-delta T cells, 482 cells in total, from pooled PBMC of 3 healthy control and 2 shrimp allergic donors
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_flow
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  strain_or_population: PBMC from individual shrimp allergic and healthy control donors analysed by flow cytometry
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC13425591.e01
+  locator: Figure 1B, Figure 2A
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_sc
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13425591.e02
+  locator: Figure 2C
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_sc
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13425591.e03
+  locator: Figure 3B, Figure 3C
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_sc_gdt
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13425591.e04
+  locator: Figure 5B, Figure 5E, Figure 5F
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_sc_gdt
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13425591.e05
+  locator: Figure 5C
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_sc_gdt
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: shrimp tropomyosin
+      description: natural purified shrimp tropomyosin allergen applied at 1 microgram per millilitre for 24 h
+    dose:
+      value: 1
+      unit: microgram per millilitre
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13425591.e06
+  locator: Figure 6D, Figure 6E
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_sc_gdt
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13425591.e07
+  locator: Figure 4D, Figure 4E, Figure 4F
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_sc
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: shrimp tropomyosin
+      description: natural purified shrimp tropomyosin allergen applied at 1 microgram per millilitre for 24 h
+    dose:
+      value: 1
+      unit: microgram per millilitre
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13425591.e08
+  locator: Figure 7
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_sc_gdt
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13425591.e09
+  locator: Figure 4A, Figure 4B, Figure 4C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_flow
+  reported_n: 15
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: shrimp tropomyosin
+      description: natural purified shrimp tropomyosin allergen applied at 1 microgram per millilitre for 24 h
+    dose:
+      value: 1
+      unit: microgram per millilitre
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
