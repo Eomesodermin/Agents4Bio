@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13384930"
+kind: research
+pmid: "42483169"
+pmcid: "PMC13384930"
+doi: "10.3389/fimmu.2026.1855521"
+title: "CD244 overexpression indicates NK cell dysfunction and tumor progression in diffuse large B-cell lymphoma"
+year: 2026
+journal: "Frontiers in immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
