@@ -1,0 +1,356 @@
+schema_version: "0.4"
+paper_id: PMC13334858
+models: []
+contexts:
+- context_id: ctx_mouse
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  strain_or_population: C57BL/6J
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0021117
+    label: lung neoplasm
+- context_id: ctx_nk92
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NK-92
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_cellfree
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: cell_free
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC13334858.e01
+  locator: Figures 1F and 1G
+  assay: UNRESOLVED:subcutaneous tumour growth measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse
+  reported_n: 9
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Bacteroides intestinalis
+      description: live Bacteroides intestinalis given by daily oral gavage at 5x10^8 CFU after antibiotic depletion of the gut microbiota
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e02
+  locator: Figures 2A and 2B
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Bacteroides intestinalis
+      description: live Bacteroides intestinalis given by daily oral gavage before single-cell RNA sequencing of tumour-infiltrating CD45+ cells
+    delivery:
+      mode: systemic
+  datasets:
+  - dataset_id: PRJNA1295121
+    repository: BioProject
+    use: deposited
+    described_as: single-cell RNA sequencing of tumour-infiltrating immune cells
+    source_kind: repository
+    locatable: true
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1295121
+- experiment_id: PMC13334858.e03
+  locator: Figures 2H-2L
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse
+  reported_n: 8
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Bacteroides intestinalis
+      description: live Bacteroides intestinalis by oral gavage, compared with Paraprevotella clara or PBS
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e04
+  locator: Figures 2Q and 2R
+  assay: UNRESOLVED:subcutaneous tumour growth measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse
+  reported_n: 8
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody
+      description: NK-cell neutralising antibody given intraperitoneally before and during Bacteroides intestinalis gavage
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e05
+  locator: Figure 3F
+  assay: UNRESOLVED:quantitative reverse transcription PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Bacteroides intestinalis outer membrane vesicles
+      description: outer membrane vesicles purified from Bacteroides intestinalis, 50 ug/mL for 24 h
+    dose:
+      value: 50
+      unit: ug/mL
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e06
+  locator: Figures 3H-3K
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Bacteroides intestinalis outer membrane vesicles
+      description: 40 ug outer membrane vesicles given every other day after LLC1 implantation
+    dose:
+      value: 40
+      unit: ug
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e07
+  locator: Figure 3O
+  assay: UNRESOLVED:quantitative reverse transcription PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16393
+      label: sphingosine
+    time:
+      value: 12
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e08
+  locator: Figure 3Q
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16393
+      label: sphingosine
+    dose:
+      value: 5
+      unit: uM
+    time:
+      value: 12
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e09
+  locator: Figures 4A-4F
+  assay: UNRESOLVED:subcutaneous tumour growth measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse
+  reported_n: 9
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16393
+      label: sphingosine
+    dose:
+      value: 10
+      unit: mg/kg
+    detail: intraperitoneal injection every other day after tumour implantation
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e10
+  locator: Figures 4I-4Q
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: maraviroc or CCL4 neutralising antibody
+      description: CCR5 antagonist maraviroc (10 mg/kg) or CCL4 neutralising antibody (1 mg/kg) given with sphingosine
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e11
+  locator: Figure 5H
+  assay: OBI:0000923
+  design: controlled_laboratory_experiment
+  context_id: ctx_cellfree
+  reported_n: "not reported"
+  reported_unit: not_reported
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16393
+      label: sphingosine
+    detail: serial dilutions of 60 to 7.9 uM passed over immobilised ATP5F1A
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e12
+  locator: Figures 5J and 5K
+  assay: UNRESOLVED:ATP synthase activity and intracellular ATP measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16393
+      label: sphingosine
+    time:
+      value: 9
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e13
+  locator: Figure 5L
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000152234
+      label: ATP5F1A
+    detail: lentiviral knockdown of ATP5F1A in NK-92 cells stimulated with sphingosine
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e14
+  locator: Figures 6A-6C
+  assay: UNRESOLVED:oxygen consumption rate and mitochondrial membrane potential measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 6
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16393
+      label: sphingosine
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13334858.e15
+  locator: Figures 6D and 6E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 6
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:25675
+      label: oligomycin
+    dose:
+      value: 2
+      unit: uM
+    detail: 2 h pretreatment before sphingosine stimulation
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
