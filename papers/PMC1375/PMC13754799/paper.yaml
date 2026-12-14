@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13754799"
+kind: research
+pmid: "43015307"
+pmcid: "PMC13754799"
+doi: "10.1038/s41419-026-09182-2"
+title: "NCAM1 potentiates small cell lung cancer stemness and resistance to NK cell-mediated cytotoxicity"
+year: 2026
+journal: "Cell Death & Disease"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
