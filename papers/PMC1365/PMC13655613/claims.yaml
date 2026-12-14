@@ -1,0 +1,956 @@
+schema_version: "0.4"
+paper_id: PMC13655613
+claims:
+- claim_id: PMC13655613.c01
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000204592
+    label: HLA-E
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: dose_response
+    comparator:
+      label: DMSO control
+    dose:
+      min: 50
+      max: 2000
+      unit: nM
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e01
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: "56 to 73 per cent of DMSO control at 2000 nM"
+  notes: Surface HLA-E fell to 56 to 73 per cent of the DMSO control at 2000 nM across MM.1S (P < 0.01), U266 (P < 0.0001) and L363 (P < 0.05); the p value recorded here is the weakest of the three.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1a, Fig. 1b, Fig. 1c
+    quote: HLA-E expression was consistently down-regulated by selinexor to 56-73% of the control at 2000 nM (P < 0.01, MM.1S; P < 0.0001, U266; and P < 0.05, L363) (Fig.
+- claim_id: PMC13655613.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: total HLA class I surface expression
+  direction: "null"
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO control
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e01
+  notes: The selectivity control for the HLA-E effect, measured in the same flow cytometry panels.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1a, Fig. 1b, Fig. 1c
+    quote: In accordance with our previous findings [18, 19], there was no significant change in total HLA class I expression on selinexor-treated cells.
+- claim_id: PMC13655613.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000204592
+    label: HLA-E
+  direction: decrease
+  context_id: ctx_primary
+  comparison:
+    type: dose_response
+    comparator:
+      label: DMSO control
+    dose:
+      min: 50
+      max: 2000
+      unit: nM
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e02
+  magnitude: "mean 70 per cent of control at 2000 nM"
+  notes: Primary myeloma cells from the bone marrow of four patients, three with smouldering myeloma and one with multiple myeloma; the text gives no p value for this panel and the authors note the magnitude varied between donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1d, Fig. 1e
+    quote: In addition, selinexor consistently reduced surface HLA-E expression on primary myeloma cells isolated from the bone marrow (Supplementary Figure S4) of four patients in a concentration-dependent manner to mean of 70% of the control level at 2000 nM (Fig.
+- claim_id: PMC13655613.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD107a degranulation of NKG2A-positive NK cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated MM.1S target cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e03
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Significant at 50 and 500 nM selinexor on the MM.1S target cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1f
+    quote: Activation of NKG2A+ NK cells increased against selinexor-treated MM.1S cells (P < 0.05 at 50 and 500 nM) (Fig.
+- claim_id: PMC13655613.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CD107a degranulation of NKG2A-negative NK cells
+  direction: "null"
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated MM.1S target cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e03
+  notes: The receptor-specificity control in the same assay; the authors read the contrast with NKG2A-positive cells as evidence that the benefit runs through reduced NKG2A inhibition.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1f
+    quote: Furthermore, NKG2A− NK cells did not significantly increase activity in the presence of selinexor (Fig.
+- claim_id: PMC13655613.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell-specific lysis of myeloma cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated myeloma target cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e04
+  - PMC13655613.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Holds for MM.1S (n = 9 donors) and L363 (n = 7 donors) target cells with NK cells cultured overnight in IL-15, at a 2:1 effector to target ratio.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1g, Fig. 1h
+    quote: In accordance with enhanced NK cell activation, selinexor pre-treatment increased NK cell-specific lysis of MM.1S cells (Supplementary Figure S5 and Fig.
+- claim_id: PMC13655613.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000082898
+    label: XPO1
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated MM.1S cells
+    dose:
+      min: 0
+      max: 2000
+      unit: nM
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e06
+  notes: Immunoblot of MM.1S cells, representative of two repeats, with XPO1 band intensity normalised to beta-actin; no statistics are reported for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1i
+    quote: Finally, the degradation of XPO1 following selinexor treatment was confirmed by immunoblotting (Fig.
+- claim_id: PMC13655613.c08
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL6
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSG00000204592
+    label: HLA-E
+  direction: "null"
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated DMSO control cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e07
+  notes: Tested in U266 and L363 cells at 10 ng/ml IL-6 for 24 hours; the authors contrast this with a published report of IL-6 raising HLA-E on senescent fibroblasts.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2a, Fig. 2b, Fig. 2c, Fig. 2d
+    quote: In both cell lines, IL-6 did not cause significant up-regulation of HLA-E (Fig.
+- claim_id: PMC13655613.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    dose:
+      value: 500
+      unit: nM
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000204592
+    label: HLA-E
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO control in the presence of IL-6
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000136244
+        label: IL6
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e07
+  notes: U266 and L363 cells, four independent experiments each.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2a, Fig. 2b, Fig. 2c, Fig. 2d
+    quote: However, treatment with selinexor effectively reduced surface HLA-E expression even in the presence of IL-6 (Fig.
+- claim_id: PMC13655613.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell-specific lysis of L363 myeloma cells
+    unit: percent
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO control in the presence of IL-6
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000136244
+        label: IL6
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e08
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: "22.0 per cent specific lysis against 8.3 per cent for DMSO"
+  notes: IL-2 expanded NK cells at a 1:1 effector to target ratio, four donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2e
+    quote: In accordance with this, selinexor enhanced NK cell-specific lysis of MM cells in the presence of IL-6 from 8.3 to 22.0% compared to the DMSO control (P < 0.05, Fig.
+- claim_id: PMC13655613.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    dose:
+      value: 500
+      unit: nM
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSG00000168610
+    label: STAT3
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  direction: "null"
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO control with IL-6
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e09
+  notes: Immunoblot representative of four independent experiments; ruxolitinib at 2 uM served as the positive control and abolished IL-6-induced STAT3 phosphorylation, so the IL-6 effect on HLA-E is not routed through selinexor acting on STAT3.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2f
+    quote: 2f); however, there was no change in pSTAT3 levels by selinexor (Fig.
+- claim_id: PMC13655613.c12
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+    dose:
+      value: 10
+      unit: ng/ml
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000204592
+    label: HLA-E
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e10
+  notes: Measured after 24 hours in L363 and U266 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3a, Fig. 3b
+    quote: Treatment with 10 ng/ml IFNγ significantly increased HLA-E expression on both L363 (Supplementary Figure S7, Fig.
+- claim_id: PMC13655613.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000204592
+    label: HLA-E
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: dose_response
+    comparator:
+      label: DMSO control with or without IFN-gamma
+    dose:
+      min: 50
+      max: 2000
+      unit: nM
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000111537
+        label: IFNG
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: P < 0.01 for untreated and P < 0.05 for IFN-gamma-treated L363 cells, P < 0.01 for IFN-gamma-treated U266 cells; total HLA class I stayed stable in the same panels.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3a, Fig. 3b
+    quote: 3b) cells following 24 hours of culture, whereas selinexor decreased HLA-E expression on both IFNγ-treated and untreated cells in a concentration-dependent manner (P < 0.01 untreated and P < 0.05 IFNγ-treated L363 cells; P < 0.01 IFNγ-treated U266 cells).
+- claim_id: PMC13655613.c14
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000204592
+    label: HLA-E
+  direction: decrease
+  context_id: ctx_primary
+  comparison:
+    type: dose_response
+    comparator:
+      label: IFN-gamma alone
+    dose:
+      min: 50
+      max: 2000
+      unit: nM
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000111537
+        label: IFNG
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e11
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Primary myeloma cells from four patients; P < 0.05 at 50 nM, P < 0.01 at 500 nM and P < 0.001 at 2000 nM. IFN-gamma alone raised HLA-E on these cells with P < 0.0001.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3c
+    quote: Similarly, IFNγ increased expression of HLA-E on the surface of primary myeloma cells from bone marrow aspirates (P < 0.0001), and selinexor down-regulated IFNγ-induced HLA-E expression (P < 0.05 50 nM, P < 0.01 500 nM, and P < 0.001 2000 nM selinexor) (Fig.
+- claim_id: PMC13655613.c15
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell-mediated lysis of L363 myeloma cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: IFN-gamma alone
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000111537
+        label: IFNG
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e12
+  notes: IFN-gamma by itself lowered lysis; the panel is described as representative of three donors and no p value is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3d
+    quote: In accordance with this, IFNγ reduced NK cell-mediated lysis of L363 MM cells, and this was overcome by selinexor (Fig.
+- claim_id: PMC13655613.c16
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    dose:
+      value: 500
+      unit: nM
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000115415
+    label: STAT1
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: IFN-gamma with DMSO control
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000111537
+        label: IFNG
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e13
+  notes: Immunoblot representative of two independent experiments; total STAT1 fell as well, and ruxolitinib also blocked STAT1 phosphorylation. The authors tie this to XPO1-dependent STAT1 trafficking.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3e
+    quote: 3e), consistent with induction of STAT1 signalling by IFNγ [17] and selinexor reduced pSTAT1 and tSTAT1 expression in the presence of IFNγ (Fig.
+- claim_id: PMC13655613.c17
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    dose:
+      value: 2
+      unit: uM
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000204592
+    label: HLA-E
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: IFN-gamma with DMSO control
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000111537
+        label: IFNG
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e14
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  notes: Flow cytometry of L363 cells; the JAK1/2 inhibitor reproduced the selinexor effect on IFN-gamma-induced HLA-E.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3f
+    quote: In addition to selinexor, ruxolitinib also prevented the increase in HLA-E expression on L363 MM cells induced by IFNγ (P < 0.01, Fig.
+- claim_id: PMC13655613.c18
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:52646
+      label: leptomycin B
+    dose:
+      value: 50
+      unit: nM
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000204592
+    label: HLA-E
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO control in IFN-gamma-treated L363 cells
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000111537
+        label: IFNG
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e15
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Leptomycin B blocks XPO1 function without degrading it, which the immunoblot in Fig. 4a confirms, and it lowered HLA-E to the same level as selinexor while leaving total HLA class I untouched.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4a, Fig. 4b
+    quote: LMB significantly reduced HLA-E expression in IFNγ-treated L363 cells to levels equivalent to selinexor (Fig.
+- claim_id: PMC13655613.c19
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:52646
+      label: leptomycin B
+    dose:
+      value: 50
+      unit: nM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD107a degranulation of NKG2A-positive NK cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated L363 target cells with IFN-gamma
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e16
+  notes: IFN-gamma suppressed NKG2A-positive NK cell degranulation against L363 cells and leptomycin B restored it; four donors, 5:1 effector to target ratio, no p value quoted in the text for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4c, Fig. 4d
+    quote: We also confirmed inhibition of NKG2A+ NK cell activation with IFNγ, and this was recovered by LMB (Fig.
+- claim_id: PMC13655613.c20
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell-specific lysis of L363 myeloma cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: daratumumab alone or selinexor alone
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: daratumumab
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e17
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Antibody-dependent cellular cytotoxicity against IFN-gamma-treated L363 cells, five donors; P < 0.01 against daratumumab alone and P < 0.05 against selinexor alone.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5a, Fig. 5b
+    quote: The combination of selinexor and daratumumab led to significantly increased NK-specific lysis of MM cells compared to treatment with either daratumumab (P < 0.01) or selinexor (P < 0.05) individually (Fig.
+- claim_id: PMC13655613.c21
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: elotuzumab-induced NK cell-specific lysis of L363 cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: elotuzumab alone or selinexor alone
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: elotuzumab
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e18
+  notes: Six donors, 100 ug/ml elotuzumab on IFN-gamma-treated L363 cells; the text states the enhancement without quoting a p value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5c
+    quote: In addition, selinexor enhanced NK cell-specific lysis induced by elotuzumab in the presence of IFNγ compared to single agent-treatments (Fig.
+- claim_id: PMC13655613.c22
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: supernatant from myeloma and NK cell co-culture
+      description: supernatant from L363 and IL-2 expanded NK cell co-cultures, with or without daratumumab, applied to fresh L363 cells
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000204592
+    label: HLA-E
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated L363 control cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e19
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Six donors; HLA-E rose further when the co-culture had included daratumumab, which the authors read as an NK-derived IFN-gamma feedback loop.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5e
+    quote: Application of co-culture supernatants significantly up-regulated HLA-E expression compared to the untreated control, and this was further increased when the co-culture included daratumumab (P < 0.05, Fig.
+- claim_id: PMC13655613.c23
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    dose:
+      value: 500
+      unit: nM
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000204592
+    label: HLA-E
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO control given the same co-culture supernatant
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: supernatant from myeloma and NK cell co-culture
+        description: supernatant from L363 and IL-2 expanded NK cell co-cultures applied to fresh L363 cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e19
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5e
+    quote: Selinexor down-regulated HLA-E expression induced by co-culture supernatants (P < 0.01, Fig.
+- claim_id: PMC13655613.c24
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: given 24 hours before daratumumab rather than at the same time
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell-specific lysis of L363 cells with daratumumab
+    unit: fold change
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: selinexor given simultaneously with daratumumab
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13655613.e20
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: "fold change 1.44 for pre-treatment against 0.80 for simultaneous"
+  notes: Six donors; 24 hour pre-treatment was the only schedule that lifted lysis above the untreated control, and the pre-treatment plus simultaneous arm did not.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5f, Fig. 5g
+    quote: Pre-treatment was also shown to increase NK cell-specific lysis compared with simultaneous delivery (fold change, 1.44 vs 0.80, P < 0.05, Fig.
+- claim_id: PMC13655613.c25
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: sensitivity of myeloma cells to NK cell cytotoxicity
+  direction: increase
+  context_id: ctx_cocult
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13655613.e01
+  - PMC13655613.e03
+  - PMC13655613.e04
+  - PMC13655613.e17
+  supported_by_claims:
+  - PMC13655613.c01
+  - PMC13655613.c04
+  - PMC13655613.c06
+  - PMC13655613.c20
+  notes: The authors present this as a model consistent with their data and say the relative contribution of the NKG2A:HLA-E route in vivo still has to be established; NK function was not tested against primary myeloma cells and no NKG2A blocking antibody was used.
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: Together, these findings are consistent with a model in which selinexor enhances the sensitivity of MM cells to NK cell-mediated cytotoxicity through effects on the NKG2A:HLA-E checkpoint axis, although further studies will be required to establish the relative contribution of this mechanism in vivo.
