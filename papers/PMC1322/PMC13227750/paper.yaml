@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13227750"
+kind: research
+pmid: "42216063"
+pmcid: "PMC13227750"
+doi: "10.1186/s12987-026-00824-3"
+title: "Natural killer cells and regulatory T cells in aneurysmal subarachnoid hemorrhage in peripheral blood and cerebrospinal fluid - a pilot study"
+year: 2026
+journal: "Fluids and Barriers of the CNS"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
