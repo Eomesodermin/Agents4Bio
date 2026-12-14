@@ -1,0 +1,177 @@
+schema_version: "0.4"
+paper_id: PMC13824445
+models:
+- model_id: m_ampka_nk_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity: {kind: gene, id: ENSMUSG00000050697, label: Prkaa1}
+    detail: NKp46iCre-driven deletion of floxed Prkaa1 in NK cells
+  - action: knockout
+    entity: {kind: gene, id: ENSMUSG00000028518, label: Prkaa2}
+    detail: NKp46iCre-driven deletion of floxed Prkaa2 in NK cells
+  delivery: {mode: conditional, driver: {label: "NKp46iCre (Ncr1 knock-in Cre)", cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]}}
+  models_disease: []
+contexts:
+- context_id: ctx_fast_invivo
+  taxon: NCBITaxon:10090
+  anatomy: [{kind: anatomy, id: UBERON:0002106, label: spleen}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_ko_nk_ex
+  taxon: NCBITaxon:10090
+  model_id: m_ampka_nk_ko
+  anatomy: [{kind: anatomy, id: UBERON:0002106, label: spleen}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_wt_nk_ex
+  taxon: NCBITaxon:10090
+  anatomy: [{kind: anatomy, id: UBERON:0002106, label: spleen}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_mcmv_transfer
+  taxon: NCBITaxon:10090
+  model_id: m_ampka_nk_ko
+  anatomy:
+  - {kind: anatomy, id: UBERON:0002106, label: spleen}
+  - {kind: anatomy, id: UBERON:0002107, label: liver}
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:1013495, label: "cytomegalovirus infection, non-human animal"}
+experiments:
+- experiment_id: PMC13824445.e01
+  locator: Fig. 1C, Fig. 1D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_fast_invivo
+  variable:
+    action: other
+    entity: {kind: exposure, label: food deprivation with free access to water}
+    time: {min: 12, max: 15, unit: hours}
+    delivery: {mode: systemic}
+  reported_n: not reported
+  reported_unit: animal
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e02
+  locator: Fig. 2A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_ex
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e03
+  locator: Fig. 2C, Fig. 2D, Fig. 2E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_ex
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e04
+  locator: Fig. 2F
+  assay: UNRESOLVED:Seahorse extracellular flux analysis of OCR and ECAR
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_ex
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e05
+  locator: Fig. 3A, Fig. 3B, Fig. 3C
+  assay: UNRESOLVED:SCENITH translation-inhibition metabolic profiling by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_ex
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e06
+  locator: Fig. 3F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_ex
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e07
+  locator: Fig. 4A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_ex
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e08
+  locator: Fig. 5A, Fig. 5B, Fig. 5C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_nk_ex
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: SBI-0206965}
+    detail: AMPK inhibitor added for 24 h with 100 U/ml rhIL-2
+    time: {value: 24, unit: hours}
+    delivery: {mode: in_culture}
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e09
+  locator: Fig. 6A, Fig. 6B, Fig. 6C
+  assay: EFO:0008896
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_ex
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: deposited_accession, accession_or_file: PRJNA1321491}
+  datasets:
+  - {dataset_id: PRJNA1321491, repository: SRA, use: deposited, described_as: raw RNA sequencing data of sorted Cre- and Cre+ NK cells, source_kind: repository, locatable: true}
+- experiment_id: PMC13824445.e10
+  locator: Fig. 6D
+  assay: UNRESOLVED:colorimetric hexokinase and phosphofructokinase activity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_ex
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e11
+  locator: Fig. 7A, Fig. 7B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_ex
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e12
+  locator: Fig. 7C, Fig. 7D, Fig. 7E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_ex
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e13
+  locator: Fig. 8B, Fig. 8C, Fig. 8D, Fig. 8E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mcmv_transfer
+  reported_n: 4
+  reported_unit: animal
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13824445.e14
+  locator: Fig. 8F, Fig. 8G, Fig. 8H
+  assay: UNRESOLVED:plaque assay for MCMV titre in liver
+  design: controlled_laboratory_experiment
+  context_id: ctx_mcmv_transfer
+  reported_n: 4
+  reported_unit: animal
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
