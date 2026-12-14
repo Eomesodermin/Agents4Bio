@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13690738"
+kind: research
+pmid: "42918755"
+pmcid: "PMC13690738"
+doi: "10.1038/s41419-026-09069-2"
+title: "METTL14-mediated m6A methylation orchestrates early NK cell development by maintaining metabolic fitness"
+year: 2026
+journal: "Cell Death & Disease"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
