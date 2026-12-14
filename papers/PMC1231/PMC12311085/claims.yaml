@@ -1,0 +1,458 @@
+schema_version: '0.4'
+paper_id: PMC12311085
+claims:
+- claim_id: PMC12311085.c01
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell infiltration into tumour spheroids
+  direction: increase
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e01
+  - PMC12311085.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1B
+    quote: Real-time imaging showed a significantly higher NK cell infiltration in pVHL compared with 786-O spheroids (Fig. 1A and S1G), which was confirmed by flow cytometry analyses with a mean 1.7-fold increased NK cell infiltration in pVHL tumors (Fig. 1B).
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+  notes: Flow cytometry gave a mean 1.7-fold rise in infiltration; Opal immunostaining of spheroid sections at 48 h agreed (Fig. 1C, Fig. 1D). NK cells were enumerated as CD45-positive cells, over 94 per cent of which were CD56-positive.
+- claim_id: PMC12311085.c02
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of CD49a and CD69 double-positive NK cells
+  direction: increase
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: Compared with 786-O spheroids, pVHL spheroids were enriched for tissue resident markers CD49a and CD69 double-positive NK cells (Fig. 2A).
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+- claim_id: PMC12311085.c03
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of CD57+ NKG2A- NKp46+ mature NK cells
+  direction: increase
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: Furthermore, a higher frequency of mature CD57 + /NKG2A-/NKp46 + NK cells was observed in pVHL compared to 786-O spheroids (Fig. 2B).
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+- claim_id: PMC12311085.c04
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000188389
+    label: PDCD1
+  direction: decrease
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: With regard to immune checkpoint receptors, the frequency of NKG2A and PD-1-positive NK cells was reduced in pVHL spheroids compared to 786-O spheroids.
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+  notes: NKG2A-positive frequency fell in the same panel, and LAG-3 and TIM-3 levels on infiltrating NK cells were significantly lower in pVHL spheroids.
+- claim_id: PMC12311085.c05
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000148773
+    label: MKI67
+  direction: decrease
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: Functionally, pVHL-infiltrating NK cells displayed a significantly reduced proliferation, but increased CD107, IFNγ, TNFα, granzyme B, and perforin levels compared to 786-O infiltrating NK cells (Fig. 2D).
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+  notes: Proliferation was read as the frequency of Ki67-positive tumour-infiltrating NK cells at 48 h.
+- claim_id: PMC12311085.c06
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD107a, IFN-gamma, TNF-alpha, granzyme B and perforin in NK cells
+  direction: increase
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: Functionally, pVHL-infiltrating NK cells displayed a significantly reduced proliferation, but increased CD107, IFNγ, TNFα, granzyme B, and perforin levels compared to 786-O infiltrating NK cells (Fig. 2D).
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+  notes: 'Readouts were taken at different times in the same panel: CD107a at 6 to 8 h, granzyme B, perforin and IFN-gamma at 24 h, with 3 to 9 donors per marker.'
+- claim_id: PMC12311085.c07
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viable GFP-positive tumour cells in spheroids
+  direction: decrease
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: Flow cytometry analyses further confirmed the elimination of pVHL spheroids, whereas 47.6 ± 6.0% 786-O spheroids remained alive (Fig. 3C).
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+  notes: Spheroids cultured without NK cells stayed above 94 per cent viable; real-time imaging of GFP area over 7 days showed the same split (Fig. 3A, Fig. 3B).
+- claim_id: PMC12311085.c08
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: caspase-3/7-positive and dead tumour spheroids
+  direction: increase
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D, Fig. 3E
+    quote: In addition, significantly higher frequencies of caspase-3/7 and dead pVHL tumor spheroids were observed upon culture with NK cells (Fig. 3D and E).
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+- claim_id: PMC12311085.c09
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of tumour cells in kidney hybrid organoids
+  direction: increase
+  context_id: ctx_organoid
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3F, Fig. 3G
+    quote: Similar to the spheroid model, NK cells efficiently killed pVHL tumors, whereas 786-O tumor organoids remained alive.
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+  notes: Imaging only, with no statistics reported for this panel. NK cells also entered tumour-free kidney organoids without destroying them.
+- claim_id: PMC12311085.c10
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000164932
+    label: CTHRC1
+  direction: decrease
+  context_id: ctx_spheroid
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: Several proteins known to play a role in the progression of ccRCC including dipeptidyl-peptidase 4 lymphocyte cell surface protein CD26 (DPP4) [23], collagen type VI alpha 3 chain (COL63) [24, 25], oxidation resistance 1 (OXR1) [26], superoxide dismutase 2 (SOD2) [27], and collagen triple helix repeat containing 1 (CTHRC1) [28, 29] were expressed at significantly higher levels in 786-O spheroids compared to pVHL spheroids.
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+  notes: Quantitative LC-MS/MS of spheroids cultured alone. Table 1 gives log fold changes of -2.20 for CTHRC1, -1.81 for SOD2, -1.74 for OXR1, -1.46 for COL6A3 and -1 for DPP4 in pVHL relative to 786-O.
+- claim_id: PMC12311085.c11
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000196754
+    label: S100A2
+  direction: increase
+  context_id: ctx_spheroid
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: In contrast, the immunomodulating protein S100 calcium-binding protein A2 (S100A2) [30, 31] was significantly higher expressed in pVHL spheroids (Figs. S3A, S4A and Table 1).
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+  notes: Log fold change 1.29 in pVHL relative to 786-O; syntaxin-5 was the other protein raised in pVHL in Table 1.
+- claim_id: PMC12311085.c12
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: hypoxic status of spheroids and infiltrating NK cells
+  direction: decrease
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A, Fig. 4B
+    quote: When cultured with NK cells, both pVHL spheroids and pVHL-infiltrating NK cells showed reduced hypoxia status compared with 786-O spheroids and 786-O-infiltrating NK cells (Fig. 4A and B).
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+- claim_id: PMC12311085.c13
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: restoration of wild-type VHL in VHL-mutated 786-O ccRCC cells (pVHL)
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000100644
+    label: HIF1A
+  direction: decrease
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: Furthermore, pVHL-infiltrating NK cells showed lower expression of HIF1α compared with 786-O infiltrating NK cells (Fig. 4C).
+  comparison:
+    type: two_group
+    comparator:
+      label: VHL-mutated parental 786-O spheroids
+  notes: Frequency of HIF-1alpha-positive tumour-infiltrating NK cells, 11 donors.
+- claim_id: PMC12311085.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: KC7F2
+      description: small-molecule HIF-1alpha inhibitor given to NK cells at 20 uM for 48 h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell infiltration into tumour spheroids
+  direction: increase
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D
+    quote: Upon inhibition of HIF1α in NK cells, increased NK cell infiltration was observed in 786-O, but not in pVHL spheroids (Fig. 4D).
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells on 786-O spheroids
+  notes: KC7F2 was given to the NK cells and washed out before co-culture; infiltration into pVHL spheroids did not change. Blocking MHC class I, ICAM-1, COX-2, IL-10 or IL-8 had no effect on infiltration into 786-O spheroids (Supplementary Figure S6).
+  conditions:
+  - role: only_in
+    entity:
+      kind: cell_line
+      label: VHL-mutated 786-O spheroids
+- claim_id: PMC12311085.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PT2385
+      description: small-molecule HIF-2alpha inhibitor added to tumour cells at 10 uM during spheroid formation
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell infiltration into tumour spheroids
+  direction: increase
+  context_id: ctx_cocult
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12311085.e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4E
+    quote: Upon inhibition of HIF2α in spheroid cultures, NK cell infiltration was significantly higher into 786-O tumors compared with pVHL spheroids (Fig. 4E).
+  comparison:
+    type: two_group
+    comparator:
+      label: PT2385-treated pVHL spheroids
+  notes: PT2385 was added to the tumour cells during spheroid formation; spheroid viability stayed above 90 per cent at 10 uM.
