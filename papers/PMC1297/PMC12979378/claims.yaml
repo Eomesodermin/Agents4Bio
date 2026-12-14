@@ -1,0 +1,496 @@
+schema_version: '0.4'
+paper_id: PMC12979378
+claims:
+- claim_id: PMC12979378.c01
+  subject:
+    kind: measured_outcome
+    label: CD8 T cell frequency among PBMCs
+  predicate: differs_between
+  object:
+    kind: other
+    label: irAE group
+    description: anti-PD-1 treated acral melanoma patients who developed immune-related adverse events, n = 2
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e01
+  notes: Described as a substantial alteration, with the same direction against the treated group without irAEs. No p value is given for this panel. Two patients with irAEs, three treated without and three untreated, so the group sizes are 2, 3 and 3; proportions were compared with Mann-Whitney tests.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: 'We observed substantial alterations in the immune cell landscape: there was a decrease in the frequency of CD4 T cells and an increase in CD8 T cells in the AE group compared to both the NAE group and the UNT group (Figure 1C).'
+- claim_id: PMC12979378.c02
+  subject:
+    kind: measured_outcome
+    label: CD4 T cell frequency among PBMCs
+  predicate: differs_between
+  object:
+    kind: other
+    label: irAE group
+    description: anti-PD-1 treated acral melanoma patients who developed immune-related adverse events, n = 2
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e01
+  notes: The mirror of c01 in the same sentence; normalised to total T cells the CD4 fraction was lowest in the irAE group and highest untreated, with the no-irAE group intermediate. Two patients with irAEs, three treated without and three untreated, so the group sizes are 2, 3 and 3; proportions were compared with Mann-Whitney tests.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: 'We observed substantial alterations in the immune cell landscape: there was a decrease in the frequency of CD4 T cells and an increase in CD8 T cells in the AE group compared to both the NAE group and the UNT group (Figure 1C).'
+- claim_id: PMC12979378.c03
+  subject:
+    kind: measured_outcome
+    label: NK cell frequency among PBMCs
+  predicate: differs_between
+  object:
+    kind: other
+    label: treated group without irAEs
+    description: anti-PD-1 treated acral melanoma patients without immune-related adverse events, n = 3
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with irAEs and untreated patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e01
+  notes: 'The NK result of the paper: NK cells were higher in the treated group that did NOT develop irAEs, higher than both the irAE group and untreated patients. No statistic is given, and with three patients in that group this is a descriptive difference, not a tested one. The paper does not follow the NK compartment up anywhere else. Two patients with irAEs, three treated without and three untreated, so the group sizes are 2, 3 and 3; proportions were compared with Mann-Whitney tests.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Notably, the NAE group exhibited a higher frequency of NK cells and a lower frequency of monocytes than either the AE group or the UNT group (Figure 1C).
+- claim_id: PMC12979378.c04
+  subject:
+    kind: measured_outcome
+    label: monocyte frequency among PBMCs
+  predicate: differs_between
+  object:
+    kind: other
+    label: treated group without irAEs
+    description: anti-PD-1 treated acral melanoma patients without immune-related adverse events, n = 3
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with irAEs and untreated patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e01
+  notes: Reported in the same sentence as the NK difference and in the opposite direction. Two patients with irAEs, three treated without and three untreated, so the group sizes are 2, 3 and 3; proportions were compared with Mann-Whitney tests.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Notably, the NAE group exhibited a higher frequency of NK cells and a lower frequency of monocytes than either the AE group or the UNT group (Figure 1C).
+- claim_id: PMC12979378.c05
+  subject:
+    kind: measured_outcome
+    label: B cell frequency among PBMCs
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: irAE group
+    description: anti-PD-1 treated acral melanoma patients who developed immune-related adverse events, n = 2
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the other two patient groups
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e01
+  notes: Reported as comparable across all three groups, worth keeping as the stated negative alongside the cell types that did shift. No statistic is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Meanwhile, the frequency of DC was slightly higher in AE group, whereas the frequency of B cells remained comparable across all groups (Figure 1C).
+- claim_id: PMC12979378.c06
+  subject:
+    kind: rna
+    id: ENSG00000188389
+    label: PDCD1
+  predicate: differs_between
+  object:
+    kind: other
+    label: anti-PD-1 treated patients
+    description: both treated groups of acral melanoma patients, with and without irAEs, taken together
+  direction: decrease
+  context_id: ctx_tcell
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e06
+  notes: Dot plot of average expression and percent expressed in T cells. Reduced PD-1 transcript after anti-PD-1 therapy is expected and the authors read it as evidence the drug engaged its target; no statistic accompanies the dot plot.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: A dot plot analysis revealed a decreased expression of PDCD1 (PD-1) and an increased expression of CTLA4, TIGIT, LAG3, HAVCR2 (TIM-3), and the transcriptional factor TOX in T cells post-treatment compared to the UNT group (Figure 1F).
+- claim_id: PMC12979378.c07
+  subject:
+    kind: rna
+    id: ENSG00000198846
+    label: TOX
+  predicate: differs_between
+  object:
+    kind: other
+    label: anti-PD-1 treated patients
+    description: both treated groups of acral melanoma patients, with and without irAEs, taken together
+  direction: increase
+  context_id: ctx_tcell
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e06
+  notes: Reported with CTLA4, TIGIT, LAG3 and HAVCR2, which the authors read as compensatory checkpoint regulation. Those four are not entered separately. No statistic is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: A dot plot analysis revealed a decreased expression of PDCD1 (PD-1) and an increased expression of CTLA4, TIGIT, LAG3, HAVCR2 (TIM-3), and the transcriptional factor TOX in T cells post-treatment compared to the UNT group (Figure 1F).
+- claim_id: PMC12979378.c08
+  subject:
+    kind: measured_outcome
+    label: proliferating T cell frequency among T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: irAE group
+    description: anti-PD-1 treated acral melanoma patients who developed immune-related adverse events, n = 2
+  direction: increase
+  context_id: ctx_tcell
+  comparison:
+    type: two_group
+    comparator:
+      label: treated patients without irAEs
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e02
+  notes: The authors call a dedicated proliferating T cell population a distinctive feature of the irAE group. No p value is reported for this panel. Two patients with irAEs, three treated without and three untreated, so the group sizes are 2, 3 and 3; proportions were compared with Mann-Whitney tests.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: Consistently, the frequency of proliferating T cells was increased in the AE group compared to NAE group (Figure 2F).
+- claim_id: PMC12979378.c09
+  subject:
+    kind: measured_outcome
+    label: cytotoxic CD8 T_3 frequency among T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: irAE group
+    description: anti-PD-1 treated acral melanoma patients who developed immune-related adverse events, n = 2
+  direction: increase
+  context_id: ctx_tcell
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated patients and treated patients without irAEs
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e02
+  notes: Entered as not significant because the very next sentence states plainly that these changes did not reach statistical significance, which the authors attribute to the sample size. The summary paragraph of that section and the abstract nevertheless present the elevation as a finding, so the direction is the authors' reading of an untested difference. Two patients with irAEs, three treated without and three untreated, so the group sizes are 2, 3 and 3; proportions were compared with Mann-Whitney tests.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D, Figure 2E
+    quote: Following anti-PD-1 therapy, the frequency of CD4 T_2 and CD8 T_2 cells decreased, while the frequency of CD8 T_3 cells increased in the AE group compared to both the untreated and NAE groups (Figures 2D, E).
+- claim_id: PMC12979378.c10
+  subject:
+    kind: measured_outcome
+    label: regulatory T cell frequency among T cells
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: irAE group
+    description: anti-PD-1 treated acral melanoma patients who developed immune-related adverse events, n = 2
+  direction: 'null'
+  context_id: ctx_tcell
+  comparison:
+    type: two_group
+    comparator:
+      label: the other two patient groups
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e02
+  notes: Tregs and the naive CD4_1 cluster were both reported unchanged across all three groups. A stated negative in a paper about immune-related toxicity, where a Treg deficit would have been the obvious expectation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D, Figure 2F
+    quote: Additionally, the frequencies of CD4_1 cells and Treg cells remained unchanged across all groups (Figures 2D, F).
+- claim_id: PMC12979378.c11
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD8 T_3 cytotoxic cluster
+    description: terminally differentiated cytotoxic CD8 T cell cluster of circulating T cells, marked by CX3CR1
+  direction: increase
+  context_id: ctx_tcell
+  comparison:
+    type: two_group
+    comparator:
+      label: the other ten T cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e03
+  notes: NKG7 is one of six cytotoxic markers enriched in the terminal effector CD8 cluster, with GNLY, FGFBP2, GZMH, GZMB and CX3CR1. The authors note the same markers appear in the GZMK+ CD8 T_2 cluster at lower levels, so this is a gradient rather than an on-off difference. Top-10 marker heatmap from FindAllMarkers; no per-gene value is printed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: The CD8 T_3 cluster demonstrated enrichment of cytotoxic T cell markers, including GNLY, FGFBP2, GZMH, GZMB, NKG7, and CX3CR1, indicating a terminally differentiated cytotoxic phenotype.
+- claim_id: PMC12979378.c12
+  subject:
+    kind: rna
+    id: ENSG00000113088
+    label: GZMK
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD8 T_2 transitional cluster
+    description: GZMK-positive effector-memory-like transitional CD8 T cell cluster of circulating T cells
+  direction: increase
+  context_id: ctx_tcell
+  comparison:
+    type: two_group
+    comparator:
+      label: the other ten T cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e03
+  notes: GZMK with CCL4, CCL5, DUSP2 and CD160 marks the transitional cluster that the paper's central ratio is built on.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: Notably, CD8 T_2 cluster was marked by GZMK, CCL4, CCL5, DUSP2, and CD160, indicating a effector memory phenotype.
+- claim_id: PMC12979378.c13
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity GSVA signature score
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD8 T_3 cytotoxic cluster
+    description: terminally differentiated cytotoxic CD8 T cell cluster of circulating T cells, marked by CX3CR1
+  direction: increase
+  context_id: ctx_tcell
+  comparison:
+    type: two_group
+    comparator:
+      label: the other T cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e03
+  notes: Both CD8 T_2 and CD8 T_3 scored above the other clusters, with CD8 T_3 highest. Violin and dot plots of GSVA scores with no test reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B, Figure 3C
+    quote: Both CD8 T_2 and CD8 T_3 clusters displayed elevated cytotoxic scores compared to other clusters, with CD8 T_3 exhibiting the highest scores (Figures 3B, C).
+- claim_id: PMC12979378.c14
+  subject:
+    kind: measured_outcome
+    label: exhaustion GSVA signature score
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: CD8 T_3 cytotoxic cluster
+    description: terminally differentiated cytotoxic CD8 T cell cluster of circulating T cells, marked by CX3CR1
+  direction: 'null'
+  context_id: ctx_tcell
+  comparison:
+    type: two_group
+    comparator:
+      label: the CD8 T_2 transitional cluster
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e03
+  notes: 'A stated negative that matters for interpretation: the two CD8 states differ in cytotoxicity and in GZMK-transitional score but not in exhaustion, so the cytotoxic cluster is not simply a more exhausted one.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Notably, the exhaustion score was similar between CD8 T_2 and CD8 T_3.
+- claim_id: PMC12979378.c15
+  subject:
+    kind: measured_outcome
+    label: transitional to cytotoxic CD8 T cell ratio
+  predicate: differs_between
+  object:
+    kind: other
+    label: irAE group
+    description: anti-PD-1 treated acral melanoma patients who developed immune-related adverse events, n = 2
+  direction: decrease
+  context_id: ctx_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated patients
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e04
+  notes: The paper's headline result, worded as considerably decreased. Figure 2E reports the same ratio for the CD8 T_2 to CD8 T_3 comparison and explicitly as not statistically significant, and the parallel frequency shifts in Figure 4D are stated not to reach significance either, so this is entered as not significant. The title of this section calls the ratio a hallmark of irAEs, which two irAE patients cannot establish. Two patients with irAEs, three treated without and three untreated, so the group sizes are 2, 3 and 3; proportions were compared with Mann-Whitney tests.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Additionally, the ratio of transitional-to-cytotoxic T cells was considerably decreased in the AE group compared to the UNT group (Figure 4D).
+- claim_id: PMC12979378.c16
+  subject:
+    kind: gene_set
+    label: genes upregulated in CD8 T cells of the irAE group
+    defined_as: genes differentially expressed in CD8 T cells of the irAE group against the untreated and no-irAE groups
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0001906
+    label: cell killing
+  direction: present
+  context_id: ctx_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e04
+  notes: GO biological process enrichment on the group-level CD8 DEGs; the untreated and no-irAE groups were enriched instead for metabolic and cell-activation terms. Described as significantly enriched with no value printed. Derived from two irAE patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4F
+    quote: Further GO analysis showed that the AE group was specifically enriched in cell-killing-associated pathways, while the UNT and NAE groups were more associated with metabolic and cell-activation pathways (Figure 4F).
+- claim_id: PMC12979378.c17
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: cytotoxic branch of the CD8 trajectory
+    description: the pseudotime branch running from naive CD8 T cells to terminal cytotoxic CD8 T cells
+  direction: increase
+  context_id: ctx_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: the transitional branch
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e05
+  notes: 'BEAM branch expression analysis: NKG7 with GZMB, GNLY, PRF1 and FGFBP2 marks the cytotoxic fate. This is a pseudotime ordering of cells from a cross-sectional cohort, so it describes a gradient across cell states and not a differentiation path followed over time; the authors present it as a trajectory. No statistic is printed.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: Conversely, the trajectory toward cytotoxic CD8 T cells was characterized by enrichment of genes such as NKG7, GZMB, GNLY, PRF1, and FGFBP2 (Figure 5F), which are well-known for their roles in cell-mediated cytotoxicity.
+- claim_id: PMC12979378.c18
+  subject:
+    kind: rna
+    id: ENSG00000113088
+    label: GZMK
+  predicate: differs_between
+  object:
+    kind: other
+    label: transitional branch of the CD8 trajectory
+    description: the pseudotime branch running from naive CD8 T cells to GZMK-positive transitional CD8 T cells
+  direction: increase
+  context_id: ctx_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: the cytotoxic branch
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12979378.e05
+  notes: The opposite branch of the same BEAM analysis, with MALAT1, NEAT1, SYNE2, CMC1 and SH2D1A. Same pseudotime caveat as c17.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: The cell fate toward transitional CD8 T cells was characterized by enrichment of genes such as MALAT1, NEAT1, SYNE2, CMC1, SH2D1A, and GZMK (Figure 5F), suggests a state of cellular preparation for a functional shift.
