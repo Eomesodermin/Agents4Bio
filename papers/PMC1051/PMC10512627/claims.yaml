@@ -1,230 +1,432 @@
-schema_version: "0.4"
-paper_id: "PMC10512627"
+schema_version: '0.4'
+paper_id: PMC10512627
 claims:
-  - claim_id: PMC10512627.c01
-    subject: {kind: measured_outcome, label: "FEV1/FVC ratio", unit: percent}
-    predicate: differs_between
-    object: {kind: disease, label: asthma, id: "MONDO:0004979"}
-    direction: decrease
-    context_id: ctx_pbmc
-    comparison: {type: two_group, comparator: {label: "participants without asthma"}}
-    significance: significant
-    claim_type: quantitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e01]
-    reported_stats: {p_value: {value: 0.0000000001, relation: below}}
-    magnitude: "79.7 against 87.6"
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Table 1", sentence_id: 111}
-    notes: "Participants with asthma were also younger and more often Black or Latino, and all three were used as covariates in the expression models that follow."
-  - claim_id: PMC10512627.c02
-    subject: {kind: gene_set, label: "PBMC asthma genes", defined_as: "PBMC transcripts associated with asthma at FDR 0.05 or below in the discovery set and with the same direction of effect in the independent test set"}
-    predicate: enriched_in
-    object: {kind: pathway_or_process, label: "natural killer cell mediated cytotoxicity", id: "GO:0042267"}
-    direction: present
-    context_id: ctx_pbmc
-    comparison: {type: two_group, comparator: {label: "the remaining PBMC co-expression modules"}}
-    significance: significant
-    claim_type: quantitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e03]
-    reported_stats: {p_adjust: 6.47e-32}
-    magnitude: "fold enrichment 4.5"
-    rests_on: text
-    locator: {section: Results, figure_or_table: "Fig. 2", sentence_id: 174}
-    notes: "The most strongly enriched of nine PBMC co-expression modules that carried asthma genes; module names come from GO analysis of each module's gene set in DAVID."
-  - claim_id: PMC10512627.c03
-    subject: {kind: gene_set, label: "PBMC asthma genes", defined_as: "PBMC transcripts associated with asthma at FDR 0.05 or below in the discovery set and with the same direction of effect in the independent test set"}
-    predicate: enriched_in
-    object: {kind: gene_set, label: "interleukin production PBMC co-expression module", defined_as: "the weighted gene co-expression network module named for interleukin production by GO analysis"}
-    direction: present
-    context_id: ctx_pbmc
-    comparison: {type: two_group, comparator: {label: "the remaining PBMC co-expression modules"}}
-    significance: significant
-    claim_type: quantitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e03]
-    reported_stats: {p_adjust: 1.01e-15}
-    magnitude: "fold enrichment 2.0"
-    rests_on: text
-    locator: {section: Results, figure_or_table: "Fig. 2", sentence_id: 174}
-    notes: "Entered as a module rather than a GO process because interleukin production has no registry term. Seven further enriched modules represented cellular maintenance and are not entered."
-  - claim_id: PMC10512627.c04
-    subject: {kind: gene_set, label: "Th2 cell differentiation regulation causal path genes", defined_as: "genes lying in causal paths for the Th2 cell differentiation regulation gene ontology process"}
-    predicate: enriched_in
-    object: {kind: gene_set, label: "interleukin production PBMC co-expression module", defined_as: "the weighted gene co-expression network module named for interleukin production by GO analysis"}
-    direction: present
-    context_id: ctx_pbmc
-    comparison: {type: two_group, comparator: {label: "the remaining PBMC co-expression modules"}}
-    significance: significant
-    claim_type: quantitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e03]
-    reported_stats: {p_value: 7.24e-23}
-    magnitude: "enrichment score 19.0"
-    rests_on: text
-    locator: {section: Results, figure_or_table: "Fig. 2", sentence_id: 177}
-  - claim_id: PMC10512627.c05
-    subject: {kind: gene, label: NKG7, id: ENSG00000105374}
-    predicate: associated_with
-    object: {kind: disease, label: asthma, id: "MONDO:0004979"}
-    direction: not_stated
-    context_id: ctx_pbmc
-    comparison: {type: two_group, comparator: {label: "participants without asthma"}}
-    significance: significant
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e02, e04]
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 2, Fig. 3A", sentence_id: 185}
-    notes: "NKG7 is a validated PBMC asthma gene and a validated key driver of the NK cell-mediated cytotoxicity module, meaning it was identified by key driver analysis in both the discovery and the independent test network. The direction of the asthma association is not stated in the text, so it is left not_stated rather than guessed from the volcano plot."
-  - claim_id: PMC10512627.c06
-    subject: {kind: gene, label: PRF1, id: ENSG00000180644}
-    predicate: associated_with
-    object: {kind: disease, label: asthma, id: "MONDO:0004979"}
-    direction: not_stated
-    context_id: ctx_pbmc
-    comparison: {type: two_group, comparator: {label: "participants without asthma"}}
-    significance: significant
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e02, e04]
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 2, Fig. 3A", sentence_id: 185}
-    notes: "The second validated key driver of the NK cell module carried into the mediation analysis, alongside NKG7."
-  - claim_id: PMC10512627.c07
-    subject: {kind: gene, label: CTSS, id: ENSG00000163131}
-    predicate: associated_with
-    object: {kind: disease, label: asthma, id: "MONDO:0004979"}
-    direction: not_stated
-    context_id: ctx_pbmc
-    comparison: {type: two_group, comparator: {label: "participants without asthma"}}
-    significance: significant
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e02, e05]
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 4A", sentence_id: 185}
-    notes: "One of the four validated key drivers of the interleukin production module, with CAPZA2, ATP6AP2 and RAB3D."
-  - claim_id: PMC10512627.c08
-    subject: {kind: measured_outcome, label: "myeloid, mast and plasma cell fractions in nasal samples"}
-    predicate: not_associated_with
-    object: {kind: disease, label: asthma, id: "MONDO:0004979"}
-    direction: "null"
-    context_id: ctx_nasal
-    comparison: {type: two_group, comparator: {label: "participants without asthma"}}
-    significance: not_significant
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e06]
-    rests_on: text
-    locator: {section: Results, figure_or_table: "Additional file 1: Table S11", sentence_id: 236}
-    notes: "CIBERSORTx deconvolution against a nasal single-cell reference; adding these fractions as covariates left the nasal asthma gene list essentially unchanged, which is the authors' control against cell composition driving the nasal signal."
-  - claim_id: PMC10512627.c09
-    subject: {kind: measured_outcome, label: "tricarboxylic acid cycle nasal module eigengene"}
-    predicate: associated_with
-    object: {kind: disease, label: asthma, id: "MONDO:0004979"}
-    direction: not_stated
-    context_id: ctx_nasal
-    comparison: {type: two_group, comparator: {label: "participants without asthma"}}
-    significance: significant
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e07]
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Additional file 2: Fig. S1", sentence_id: 241}
-    notes: "Two of eight nasal modules enriched for nasal asthma genes had eigengenes associated with asthma at FDR 0.05 or below; the TCA module had the largest effect and lowest FDR and was taken forward, the metabolic pathways module was treated as cellular maintenance. The exact FDR is not given in the text."
-  - claim_id: PMC10512627.c10
-    subject: {kind: gene, label: G3BP1, id: ENSG00000145907}
-    predicate: associated_with
-    object: {kind: disease, label: asthma, id: "MONDO:0004979"}
-    direction: not_stated
-    context_id: ctx_nasal
-    comparison: {type: two_group, comparator: {label: "participants without asthma"}}
-    significance: significant
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e08]
-    rests_on: text
-    locator: {section: Results, figure_or_table: "Additional file 1: Table S12", sentence_id: 245}
-    notes: "G3BP1 and PATJ (reported as INADL) are validated nasal key drivers of the TCA module and are themselves nasal asthma genes."
-  - claim_id: PMC10512627.c11
-    subject: {kind: gene, label: PATJ, id: ENSG00000132849}
-    predicate: associated_with
-    object: {kind: disease, label: asthma, id: "MONDO:0004979"}
-    direction: not_stated
-    context_id: ctx_nasal
-    comparison: {type: two_group, comparator: {label: "participants without asthma"}}
-    significance: significant
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e08]
-    rests_on: text
-    locator: {section: Results, figure_or_table: "Additional file 1: Table S12", sentence_id: 245}
-    notes: "The paper names this gene INADL, which the registry resolves to PATJ."
-  - claim_id: PMC10512627.c12
-    subject: {kind: gene, label: G3BP1, id: ENSG00000145907}
-    predicate: mediates
-    object: {kind: disease, label: asthma, id: "MONDO:0004979"}
-    direction: not_stated
-    context_id: ctx_nasal
-    conditions:
-      - role: via
-        entity: {kind: gene, label: NKG7, id: ENSG00000105374}
-    comparison: {type: two_group, comparator: {label: "the direct effect of the PBMC key driver on asthma"}}
-    significance: significant
-    claim_type: quantitative_result
-    asserted_strength: causal
-    author_certainty: suggested
-    backed_by: [e09]
-    reported_stats: {p_adjust_at_most: 0.01}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 5", sentence_id: 249}
-    notes: "Nasal key drivers G3BP1 and PATJ mediate the association between the NK cell module PBMC key drivers NKG7 and PRF1 and asthma, FDR 0.0076 to 0.01 across the models, confirmed by permutation with one million iterations. Causality here is inferred from structural equation models on cross-sectional data, not from any intervention, so the strength is causal but the certainty is suggested."
-  - claim_id: PMC10512627.c13
-    subject: {kind: gene, label: CTSS, id: ENSG00000163131}
-    predicate: mediates
-    object: {kind: disease, label: asthma, id: "MONDO:0004979"}
-    direction: not_stated
-    context_id: ctx_nasal
-    conditions:
-      - role: via
-        entity: {kind: gene, label: G3BP1, id: ENSG00000145907}
-    comparison: {type: two_group, comparator: {label: "the direct effect of the PBMC key driver on asthma"}}
-    significance: not_significant
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e09]
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 5", sentence_id: 251}
-    notes: "The reported absence of mediation for the interleukin module key drivers, which is what makes the NK cell module result specific rather than general."
-  - claim_id: PMC10512627.c14
-    subject: {kind: gene, label: NKG7, id: ENSG00000105374}
-    predicate: mediates
-    object: {kind: disease, label: asthma, id: "MONDO:0004979"}
-    direction: not_stated
-    context_id: ctx_pbmc
-    conditions:
-      - role: via
-        entity: {kind: gene, label: G3BP1, id: ENSG00000145907}
-    comparison: {type: two_group, comparator: {label: "the direct effect of the nasal key driver on asthma"}}
-    significance: not_significant
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e09]
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 5", sentence_id: 251}
-    notes: "The converse model was tested and found non-significant, so the mediation runs from blood key driver through airway key driver to asthma and not the other way round. Permutation testing confirmed the asymmetry."
+- claim_id: PMC10512627.c01
+  subject:
+    kind: measured_outcome
+    label: FEV1/FVC ratio
+    unit: percent
+  predicate: differs_between
+  object:
+    kind: disease
+    label: asthma
+    id: MONDO:0004979
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without asthma
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  reported_stats:
+    p_value:
+      value: 1.0e-10
+      relation: below
+  magnitude: 79.7 against 87.6
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: Those with asthma were younger, more likely to be Black or Latino, and had lower ACT scores, FEV1%, and FEV1/FVC values.
+  notes: Participants with asthma were also younger and more often Black or Latino, and all three were used as covariates in the expression models that follow.
+- claim_id: PMC10512627.c02
+  subject:
+    kind: gene_set
+    label: PBMC asthma genes
+    defined_as: PBMC transcripts associated with asthma at FDR 0.05 or below in the discovery set and with the same direction of effect in the independent test set
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: natural killer cell mediated cytotoxicity
+    id: GO:0042267
+  direction: present
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the remaining PBMC co-expression modules
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_adjust: 6.47e-32
+  magnitude: fold enrichment 4.5
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: Gene Ontology (GO) enrichment analyses revealed that the modules most strongly enriched for PBMC asthma genes (ranked by effect size and then lowest FDR) were the modules for "NK cell-mediated cytotoxicity" (fold enrichment = 4.5, FDR = 6.47 × 10−32) and "interleukin production" (fold enrichment = 2.0, FDR = 1.01 × 10−15).
+  notes: The most strongly enriched of nine PBMC co-expression modules that carried asthma genes; module names come from GO analysis of each module's gene set in DAVID.
+- claim_id: PMC10512627.c03
+  subject:
+    kind: gene_set
+    label: PBMC asthma genes
+    defined_as: PBMC transcripts associated with asthma at FDR 0.05 or below in the discovery set and with the same direction of effect in the independent test set
+  predicate: enriched_in
+  object:
+    kind: gene_set
+    label: interleukin production PBMC co-expression module
+    defined_as: the weighted gene co-expression network module named for interleukin production by GO analysis
+  direction: present
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the remaining PBMC co-expression modules
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_adjust: 1.01e-15
+  magnitude: fold enrichment 2.0
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: Gene Ontology (GO) enrichment analyses revealed that the modules most strongly enriched for PBMC asthma genes (ranked by effect size and then lowest FDR) were the modules for "NK cell-mediated cytotoxicity" (fold enrichment = 4.5, FDR = 6.47 × 10−32) and "interleukin production" (fold enrichment = 2.0, FDR = 1.01 × 10−15).
+  notes: Entered as a module rather than a GO process because interleukin production has no registry term. Seven further enriched modules represented cellular maintenance and are not entered.
+- claim_id: PMC10512627.c04
+  subject:
+    kind: gene_set
+    label: Th2 cell differentiation regulation causal path genes
+    defined_as: genes lying in causal paths for the Th2 cell differentiation regulation gene ontology process
+  predicate: enriched_in
+  object:
+    kind: gene_set
+    label: interleukin production PBMC co-expression module
+    defined_as: the weighted gene co-expression network module named for interleukin production by GO analysis
+  direction: present
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the remaining PBMC co-expression modules
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 7.24e-23
+  magnitude: enrichment score 19.0
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: Notably, genes in causal paths for Th2 cell differentiation regulation gene ontology process were enriched in the interleukin PBMC asthma module (enrichment score 19.0, Fisher's exact p value = 7.24e − 23).
+- claim_id: PMC10512627.c05
+  subject:
+    kind: gene
+    label: NKG7
+    id: ENSG00000105374
+  predicate: associated_with
+  object:
+    kind: disease
+    label: asthma
+    id: MONDO:0004979
+  direction: not_stated
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without asthma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2, Fig. 3A
+    quote: The PBMC key drivers for the NK cell module are shown in Fig.
+  notes: NKG7 is a validated PBMC asthma gene and a validated key driver of the NK cell-mediated cytotoxicity module, meaning it was identified by key driver analysis in both the discovery and the independent test network. The direction of the asthma association is not stated in the text, so it is left not_stated rather than guessed from the volcano plot.
+- claim_id: PMC10512627.c06
+  subject:
+    kind: gene
+    label: PRF1
+    id: ENSG00000180644
+  predicate: associated_with
+  object:
+    kind: disease
+    label: asthma
+    id: MONDO:0004979
+  direction: not_stated
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without asthma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2, Fig. 3A
+    quote: The PBMC key drivers for the NK cell module are shown in Fig.
+  notes: The second validated key driver of the NK cell module carried into the mediation analysis, alongside NKG7.
+- claim_id: PMC10512627.c07
+  subject:
+    kind: gene
+    label: CTSS
+    id: ENSG00000163131
+  predicate: associated_with
+  object:
+    kind: disease
+    label: asthma
+    id: MONDO:0004979
+  direction: not_stated
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without asthma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: The PBMC key drivers for the NK cell module are shown in Fig.
+  notes: One of the four validated key drivers of the interleukin production module, with CAPZA2, ATP6AP2 and RAB3D.
+- claim_id: PMC10512627.c08
+  subject:
+    kind: measured_outcome
+    label: myeloid, mast and plasma cell fractions in nasal samples
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: asthma
+    id: MONDO:0004979
+  direction: 'null'
+  context_id: ctx_nasal
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without asthma
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: 'Additional file 1: Table S11'
+    quote: 'To explore how immune cells in the nasal samples might influence the nasal asthma genes identified, we performed cellular deconvolution [29] and found small cell fractions of myeloid, mast cells, and plasma cells in the nasal samples that did not differ between subjects with and without asthma (Additional file 1: Table S11).'
+  notes: CIBERSORTx deconvolution against a nasal single-cell reference; adding these fractions as covariates left the nasal asthma gene list essentially unchanged, which is the authors' control against cell composition driving the nasal signal.
+- claim_id: PMC10512627.c09
+  subject:
+    kind: measured_outcome
+    label: tricarboxylic acid cycle nasal module eigengene
+  predicate: associated_with
+  object:
+    kind: disease
+    label: asthma
+    id: MONDO:0004979
+  direction: not_stated
+  context_id: ctx_nasal
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without asthma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: 'Additional file 2: Fig. S1'
+    quote: 'The TCA module eigenvalue was associated with asthma with greatest effect size and lowest FDR (Additional file 2: Fig.'
+  notes: Two of eight nasal modules enriched for nasal asthma genes had eigengenes associated with asthma at FDR 0.05 or below; the TCA module had the largest effect and lowest FDR and was taken forward, the metabolic pathways module was treated as cellular maintenance. The exact FDR is not given in the text.
+- claim_id: PMC10512627.c10
+  subject:
+    kind: gene
+    label: G3BP1
+    id: ENSG00000145907
+  predicate: associated_with
+  object:
+    kind: disease
+    label: asthma
+    id: MONDO:0004979
+  direction: not_stated
+  context_id: ctx_nasal
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without asthma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: 'Additional file 1: Table S12'
+    quote: 'Key drivers identified for the TCA nasal asthma module in the discovery set (Additional file 1: Table S12) that were also validated in the test set were considered "nasal key drivers." These nasal key drivers included G3BP1 and INADL, two members of the TCA module that were also nasal asthma genes themselves (Additional file 1: Table S10).'
+  notes: G3BP1 and PATJ (reported as INADL) are validated nasal key drivers of the TCA module and are themselves nasal asthma genes.
+- claim_id: PMC10512627.c11
+  subject:
+    kind: gene
+    label: PATJ
+    id: ENSG00000132849
+  predicate: associated_with
+  object:
+    kind: disease
+    label: asthma
+    id: MONDO:0004979
+  direction: not_stated
+  context_id: ctx_nasal
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without asthma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: 'Additional file 1: Table S12'
+    quote: 'Key drivers identified for the TCA nasal asthma module in the discovery set (Additional file 1: Table S12) that were also validated in the test set were considered "nasal key drivers." These nasal key drivers included G3BP1 and INADL, two members of the TCA module that were also nasal asthma genes themselves (Additional file 1: Table S10).'
+  notes: The paper names this gene INADL, which the registry resolves to PATJ.
+- claim_id: PMC10512627.c12
+  subject:
+    kind: gene
+    label: G3BP1
+    id: ENSG00000145907
+  predicate: mediates
+  object:
+    kind: disease
+    label: asthma
+    id: MONDO:0004979
+  direction: present
+  context_id: ctx_nasal
+  conditions:
+  - role: via
+    entity:
+      kind: gene
+      label: NKG7
+      id: ENSG00000105374
+  comparison:
+    type: two_group
+    comparator:
+      label: the direct effect of the PBMC key driver on asthma
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e09
+  - e10
+  reported_stats:
+    p_adjust_at_most: 0.01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5
+    quote: These causal mediation models revealed that the nasal key drivers of asthma significantly mediate the association between PBMC key drivers in the NK cell module (PRF1 and NKG7) and asthma (FDR = 0.0076 to 0.01) (Fig.
+  notes: Nasal key drivers G3BP1 and PATJ mediate the association between the NK cell module PBMC key drivers NKG7 and PRF1 and asthma, FDR 0.0076 to 0.01 across the models, confirmed by permutation with one million iterations. The authors describe this as causal mediation, but it rests on structural equation models over cross-sectional data with no intervention, so the claim is entered as associational.
+- claim_id: PMC10512627.c13
+  subject:
+    kind: gene
+    label: CTSS
+    id: ENSG00000163131
+  predicate: mediates
+  object:
+    kind: disease
+    label: asthma
+    id: MONDO:0004979
+  direction: 'null'
+  context_id: ctx_nasal
+  conditions:
+  - role: via
+    entity:
+      kind: gene
+      label: G3BP1
+      id: ENSG00000145907
+  comparison:
+    type: two_group
+    comparator:
+      label: the direct effect of the PBMC key driver on asthma
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5
+    quote: No causal mediation was observed in the interleukin module, and there was no statistically significant finding for the converse of PBMC key drivers mediating associations between nasal key drivers and asthma.
+  notes: The reported absence of mediation for the interleukin module key drivers, which is what makes the NK cell module result specific rather than general.
+- claim_id: PMC10512627.c14
+  subject:
+    kind: gene
+    label: NKG7
+    id: ENSG00000105374
+  predicate: mediates
+  object:
+    kind: disease
+    label: asthma
+    id: MONDO:0004979
+  direction: 'null'
+  context_id: ctx_pbmc
+  conditions:
+  - role: via
+    entity:
+      kind: gene
+      label: G3BP1
+      id: ENSG00000145907
+  comparison:
+    type: two_group
+    comparator:
+      label: the direct effect of the nasal key driver on asthma
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5
+    quote: No causal mediation was observed in the interleukin module, and there was no statistically significant finding for the converse of PBMC key drivers mediating associations between nasal key drivers and asthma.
+  notes: The converse model was tested and found non-significant, so the mediation runs from blood key driver through airway key driver to asthma and not the other way round. Permutation testing confirmed the asymmetry.
