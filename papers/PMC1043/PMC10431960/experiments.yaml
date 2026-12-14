@@ -1,0 +1,128 @@
+schema_version: "0.4"
+paper_id: "PMC10431960"
+models: []
+contexts:
+- context_id: ctx_apc
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000145"
+    label: professional antigen presenting cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_bcell
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000788"
+    label: naive B cell
+  - kind: cell_type
+    id: "CL:0000787"
+    label: memory B cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_tcell
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000084"
+    label: T cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_nkt
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000814"
+    label: mature NK T cell
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_pbmc_qpcr
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC10431960.e01
+  locator: "Figure 2A, Figure 2B, Figure 2C, Figure 2D, Supplementary Figure 2"
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_apc
+  reported_n: 6
+  reported_unit: participant
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10431960.e02
+  locator: "Figure 3A, Figure 3B, Figure 3C, Figure 3D"
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_bcell
+  reported_n: 6
+  reported_unit: participant
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10431960.e03
+  locator: "Figure 4A, Figure 4B, Figure 4C, Figure 4D, Figure 4E"
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_tcell
+  reported_n: 6
+  reported_unit: participant
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10431960.e04
+  locator: "Figure 5A, Figure 5B, Figure 5C, Figure 5D, Figure 5E"
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_nkt
+  reported_n: 6
+  reported_unit: participant
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10431960.e05
+  locator: "Figure 6"
+  assay: "OBI:0000893"
+  design: case_control
+  context_id: ctx_pbmc_qpcr
+  reported_n: 36
+  reported_unit: participant
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

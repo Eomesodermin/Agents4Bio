@@ -1,0 +1,553 @@
+schema_version: '0.4'
+paper_id: PMC10431960
+claims:
+- claim_id: PMC10431960.c01
+  subject:
+    kind: measured_outcome
+    label: UCell expression score of HLA class II genes in antigen-presenting cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: decrease
+  context_id: ctx_apc
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e01
+  reported_stats:
+    read_from_figure: true
+  notes: Figure 2B shows stars from * to **** per antigen-presenting cell type with no value in the text. The test is a Wilcoxon or Student's test across individual cells from three donors per group, so the p value counts cells rather than people; with three donors a side the true unit of replication is the donor and the reported significance is inflated by pseudoreplication. The entry records the authors' test as reported and does not treat it as donor-level evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: We further found that the expression score for HLA-II molecules in the various APCs was significantly lower in the NR group than in the HR group ( Figure 2B ).
+- claim_id: PMC10431960.c02
+  subject:
+    kind: measured_outcome
+    label: UCell expression score of HLA class I genes in antigen-presenting cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: decrease
+  context_id: ctx_apc
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e01
+  reported_stats:
+    read_from_figure: true
+  notes: Plasmacytoid dendritic cells are the stated exception and show no significant difference, which the claim's direction does not cover; that exception is part of the result and is recorded here rather than dropped. The test is a Wilcoxon or Student's test across individual cells from three donors per group, so the p value counts cells rather than people; with three donors a side the true unit of replication is the donor and the reported significance is inflated by pseudoreplication. The entry records the authors' test as reported and does not treat it as donor-level evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Except for pDCs, the expression score of HLA-I molecules in the APCs was also significantly lower in non-responders than in high responders ( Figure 2C ).
+- claim_id: PMC10431960.c03
+  subject:
+    kind: rna
+    id: ENSG00000234745
+    label: HLA-B
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: decrease
+  context_id: ctx_apc
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e01
+  notes: Reported for CD14+ monocytes, CD16+ monocytes and plasmacytoid dendritic cells only, not for all antigen-presenting cells; HLA-DRB5 is reported as down in several types in the same sentence. Differential expression used an adjusted p below 0.05 with an average log2 fold change above 0.25, both per cell. The panel cited is supplementary. The test is a Wilcoxon or Student's test across individual cells from three donors per group, so the p value counts cells rather than people; with three donors a side the true unit of replication is the donor and the reported significance is inflated by pseudoreplication. The entry records the authors' test as reported and does not treat it as donor-level evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2
+    quote: Differential analysis indicated that, in the NR group, the expression level of HLA-DRB5 was markedly downregulated in several APCs, while HLA-B was significantly underexpressed in CD14+ monocytes, CD16+ monocytes, and pDCs relative to the HR group ( Supplementary Figure 2 ; Supplementary Table 3 ).
+- claim_id: PMC10431960.c04
+  subject:
+    kind: gene_set
+    label: genes downregulated in antigen-presenting cells of non-responders
+    defined_as: genes with adjusted p below 0.05 and average log2 fold change below -0.25 in each antigen-presenting cell type of the non-responder group
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0019882
+    label: antigen processing and presentation
+  direction: present
+  context_id: ctx_apc
+  comparison:
+    type: two_group
+    comparator:
+      label: the KEGG pathway background
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e01
+  notes: KEGG over-representation of the downregulated gene list; no p value is quoted in the text and the figure shows the terms the authors highlight in red. The enrichment is largely driven by the HLA genes that define the two score claims above, so it is not independent of them.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Kyoto Encyclopedia of Genes and Genomes (KEGG) pathway enrichment analysis showed that the downregulated genes in the various APCs of the NR group were significantly enriched in the antigen processing and presentation pathway ( Figure 2D ).
+- claim_id: PMC10431960.c05
+  subject:
+    kind: measured_outcome
+    label: number of differentially expressed genes between non-responders and high responders
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000788
+    label: naive B cell
+  direction: increase
+  context_id: ctx_bcell
+  comparison:
+    type: two_group
+    comparator:
+      label: memory B cells
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e02
+  magnitude: 155 of 3,925 captured genes, 3.95 percent, against 72 of 3,479, 2.17 percent
+  notes: 'A count of significant genes, not a test: no statistic compares the two counts, and the number of differentially expressed genes depends on how many cells of each type were captured, which the paper does not hold constant. Entered as descriptive for that reason.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: A total of 155 DEGs were identified in the naive B cell subset, accounting for 3.95% (155/3,925) of the total number of captured genes; this number was higher than that detected in the memory B cell subset, in which 72 DEGs were identified, accounting for 2.17% (72/3479) of the total number of captured genes ( Figure 3A ; Supplementary Table 4 ).
+- claim_id: PMC10431960.c06
+  subject:
+    kind: measured_outcome
+    label: UCell expression score of MAPK pathway genes in naive and memory B cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: decrease
+  context_id: ctx_bcell
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e02
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: The 17 MAPK genes scored were chosen by the authors from GSEA and the literature rather than from a pathway database definition, so the score is a custom set. The test is a Wilcoxon or Student's test across individual cells from three donors per group, so the p value counts cells rather than people; with three donors a side the true unit of replication is the donor and the reported significance is inflated by pseudoreplication. The entry records the authors' test as reported and does not treat it as donor-level evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Furthermore, the MAPK pathway scores of the naive B cell and memory B cell subsets were lower in the NR group than in the HR group, with the lowest score being observed in the NR-derived naive B cell subset ( Figure 3C ; Supplementary Figure 3C ).
+- claim_id: PMC10431960.c07
+  subject:
+    kind: rna
+    id: ENSG00000095585
+    label: BLNK
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: decrease
+  context_id: ctx_bcell
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e02
+  notes: One of a list the authors give for naive B cells (BLNK, BLK, IL4R, SCIMP, NFKBIA, JUN, JUND and others); entered singly because the list is open-ended. The figure it comes from is a KEGG diagram with the downregulated genes shaded, so no fold change or p value accompanies the individual gene. The test is a Wilcoxon or Student's test across individual cells from three donors per group, so the p value counts cells rather than people; with three donors a side the true unit of replication is the donor and the reported significance is inflated by pseudoreplication. The entry records the authors' test as reported and does not treat it as donor-level evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Additionally, we found that several molecules (BLNK, BLK, IL4R, SCIMP, NFKBIA, JUN, and JUND, among others) that act downstream of the B cell and IL4R receptor signaling pathways and participate in Ca2+, MAPK, and NF-κB signaling were downregulated in the naive B cell subset in the NR group ( Figure 3D ; Supplementary Figure 3D ).
+- claim_id: PMC10431960.c08
+  subject:
+    kind: measured_outcome
+    label: number of differentially expressed genes shared by all seven T cell subsets
+  predicate: occurs_in
+  object:
+    kind: cell_type
+    id: CL:0000084
+    label: T cell
+  direction: present
+  context_id: ctx_tcell
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e03
+  magnitude: 12 shared genes, nine down and three up in non-responders
+  notes: A count from the upset plot, entered because the paper builds its T cell story on these shared genes; the authors' further reading of the protein network, that TXNIP, JUN and FOSB act in calcium responses and oxidative phosphorylation, is annotation from Gene Ontology rather than a measurement here and is not entered.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A, Figure 4B
+    quote: Meanwhile, 12 DEGs were common to all the T cell subsets, including nine that were downregulated and three that were upregulated ( Figures 4A, B ).
+- claim_id: PMC10431960.c09
+  subject:
+    kind: gene_set
+    label: genes downregulated in CD8+ effector memory, CD4+ effector and CD8+ effector T cells of non-responders
+    defined_as: genes with adjusted p below 0.05 and average log2 fold change below -0.25 in those three T cell subsets of the non-responder group
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0001775
+    label: cell activation
+  direction: present
+  context_id: ctx_tcell
+  comparison:
+    type: two_group
+    comparator:
+      label: the Gene Ontology background
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e03
+  notes: Calcium ion response, interferon gamma and oxidative phosphorylation terms were highlighted alongside it. No p value is quoted in the text; the figure marks the terms of interest in red, which is a selection by the authors from a longer list.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: The results showed that all the downregulated genes in these T cell subsets from the NR group were involved in biological processes associated with immune cell activity, including cell activation, calcium ion reaction, interferon-γ, and oxidative phosphorylation.
+- claim_id: PMC10431960.c10
+  subject:
+    kind: measured_outcome
+    label: UCell cell activity score of CD8+ effector memory, CD4+ effector and CD8+ effector T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: decrease
+  context_id: ctx_tcell
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e03
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: The 33 cell activity genes are an author-assembled set from a Gene Ontology biological process category, and several of them (JUN, B2M, HLA-A, HLA-E) also appear in the gene lists behind the other score claims, so the T cell, B cell and antigen-presenting cell score results are not independent of one another. The test is a Wilcoxon or Student's test across individual cells from three donors per group, so the p value counts cells rather than people; with three donors a side the true unit of replication is the donor and the reported significance is inflated by pseudoreplication. The entry records the authors' test as reported and does not treat it as donor-level evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E
+    quote: Finally, all the cell activity scores of the three T cell subsets were significantly lower in the NR group than in the HR group ( Figure 4E ).
+- claim_id: PMC10431960.c11
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: increase
+  context_id: ctx_nkt
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e04
+  reported_stats:
+    read_from_figure: true
+  notes: Reported for the CD3-high CD16-low KLRG1-high NKT subset only, not for NK cells or for other NKT subsets, and the violin plot gives no fold change or p value in the text; the panel legend states a Wilcoxon rank-sum test and says the nine genes shown reached significance. The test is a Wilcoxon or Student's test across individual cells from three donors per group, so the p value counts cells rather than people; with three donors a side the true unit of replication is the donor and the reported significance is inflated by pseudoreplication. The entry records the authors' test as reported and does not treat it as donor-level evidence. NKG7 is measured here rather than used as a signature member, so this is a result about the gene; it is also one of the ten genes making up the cytotoxicity score in the next claim, so that score is not independent confirmation of it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: Notably, we found that the relative expression levels of cytotoxicity-associated markers (such as GNLY, NKG7, GZMB, GZMM, KLRC1, KLRD1, PRF1, CST7, and CTSW) in the CD3highCD16lowKLRG1high NKT cell subset were higher in the NR group than in the HR group ( Figure 5C ).
+- claim_id: PMC10431960.c12
+  subject:
+    kind: rna
+    id: ENSG00000115523
+    label: GNLY
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: increase
+  context_id: ctx_nkt
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e04
+  reported_stats:
+    read_from_figure: true
+  notes: Reported for the CD3-high CD16-low KLRG1-high NKT subset only, not for NK cells or for other NKT subsets, and the violin plot gives no fold change or p value in the text; the panel legend states a Wilcoxon rank-sum test and says the nine genes shown reached significance. The test is a Wilcoxon or Student's test across individual cells from three donors per group, so the p value counts cells rather than people; with three donors a side the true unit of replication is the donor and the reported significance is inflated by pseudoreplication. The entry records the authors' test as reported and does not treat it as donor-level evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: Notably, we found that the relative expression levels of cytotoxicity-associated markers (such as GNLY, NKG7, GZMB, GZMM, KLRC1, KLRD1, PRF1, CST7, and CTSW) in the CD3highCD16lowKLRG1high NKT cell subset were higher in the NR group than in the HR group ( Figure 5C ).
+- claim_id: PMC10431960.c13
+  subject:
+    kind: rna
+    id: ENSG00000180644
+    label: PRF1
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: increase
+  context_id: ctx_nkt
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e04
+  reported_stats:
+    read_from_figure: true
+  notes: Reported for the CD3-high CD16-low KLRG1-high NKT subset only, not for NK cells or for other NKT subsets, and the violin plot gives no fold change or p value in the text; the panel legend states a Wilcoxon rank-sum test and says the nine genes shown reached significance. The test is a Wilcoxon or Student's test across individual cells from three donors per group, so the p value counts cells rather than people; with three donors a side the true unit of replication is the donor and the reported significance is inflated by pseudoreplication. The entry records the authors' test as reported and does not treat it as donor-level evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: Notably, we found that the relative expression levels of cytotoxicity-associated markers (such as GNLY, NKG7, GZMB, GZMM, KLRC1, KLRD1, PRF1, CST7, and CTSW) in the CD3highCD16lowKLRG1high NKT cell subset were higher in the NR group than in the HR group ( Figure 5C ).
+- claim_id: PMC10431960.c14
+  subject:
+    kind: measured_outcome
+    label: UCell cytotoxicity score of CD3-high CD16-low KLRG1-high NKT cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: increase
+  context_id: ctx_nkt
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e04
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: The score is built from ten genes the authors chose, NKG7, CCL4, CST7, PRF1, GZMA, GNLY, GZMH, KLRB1, KLRD1 and CTSW, so it is a summary of the same measurements as the gene-level claims rather than a separate line of evidence. The test is a Wilcoxon or Student's test across individual cells from three donors per group, so the p value counts cells rather than people; with three donors a side the true unit of replication is the donor and the reported significance is inflated by pseudoreplication. The entry records the authors' test as reported and does not treat it as donor-level evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Additionally, the cytotoxicity scores of the cluster from the NR group were significantly higher than those in the HR group ( Figure 5D ).
+- claim_id: PMC10431960.c15
+  subject:
+    kind: gene_set
+    label: genes upregulated in CD3-high CD16-low KLRG1-high NKT cells of non-responders
+    defined_as: genes with adjusted p below 0.05 and average log2 fold change above 0.25 in that NKT subset of the non-responder group
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0001906
+    label: cell killing
+  direction: present
+  context_id: ctx_nkt
+  comparison:
+    type: two_group
+    comparator:
+      label: the Gene Ontology and KEGG background
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e04
+  notes: Natural killer cell mediated cytotoxicity was highlighted alongside it. Driven by the same granule genes as the claims above. No p value is quoted and the terms shown are the ones the authors marked in red.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: Furthermore, we observed that the upregulated DEGs in the NR group were involved in biological processes such as cell killing and NK cell-mediated cytotoxicity ( Figure 5E ).
+- claim_id: PMC10431960.c16
+  subject:
+    kind: measured_outcome
+    label: proportion of each NK and NKT cell subset among NK and NKT cells
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: 'null'
+  context_id: ctx_nkt
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e04
+  notes: 'Entered because it bounds the cytotoxicity result: the transcriptional difference in the KLRG1-high NKT subset is not accompanied by any change in how large that subset is. The same null holds for all 17 cell types in Figure 1 at p above 0.05. With three donors a side this null is weakly powered and is not evidence of no difference.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 5A, Supplementary Figure 5B
+    quote: No difference in the proportion of each subset was observed between the NR and HR groups ( Supplementary Figure 5A, B ).
+- claim_id: PMC10431960.c17
+  subject:
+    kind: rna
+    id: ENSG00000177606
+    label: JUN
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: decrease
+  context_id: ctx_pbmc_qpcr
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e05
+  reported_stats:
+    read_from_figure: true
+  notes: 'The one donor-level result in the paper: RT-qPCR on whole PBMCs from 6 non-responders and 30 high responders with a Mann-Whitney U test, so the unit here is the person, not the cell. Stars in Figure 6 run from * to ***, with no value in the text and no adjustment across the three genes. The measurement is bulk PBMC, so it cannot say which cell type the change is in, and the three genes were picked because they were already down in the single-cell data, which makes this a confirmation of direction rather than an independent test.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6
+    quote: Consistent with the sequencing results, the RT-qPCR analysis showed that these three genes were significantly downregulated in the NR group compared with the HR group ( Figure 6 ).
+- claim_id: PMC10431960.c18
+  subject:
+    kind: rna
+    id: ENSG00000234745
+    label: HLA-B
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: decrease
+  context_id: ctx_pbmc_qpcr
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e05
+  reported_stats:
+    read_from_figure: true
+  notes: 'The one donor-level result in the paper: RT-qPCR on whole PBMCs from 6 non-responders and 30 high responders with a Mann-Whitney U test, so the unit here is the person, not the cell. Stars in Figure 6 run from * to ***, with no value in the text and no adjustment across the three genes. The measurement is bulk PBMC, so it cannot say which cell type the change is in, and the three genes were picked because they were already down in the single-cell data, which makes this a confirmation of direction rather than an independent test.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6
+    quote: Consistent with the sequencing results, the RT-qPCR analysis showed that these three genes were significantly downregulated in the NR group compared with the HR group ( Figure 6 ).
+- claim_id: PMC10431960.c19
+  subject:
+    kind: rna
+    id: ENSG00000265972
+    label: TXNIP
+  predicate: differs_between
+  object:
+    kind: other
+    label: hepatitis B vaccine non-responders
+    description: volunteers whose serum hepatitis B surface antibody was below 10 mIU/ml one month after the third vaccine dose
+  direction: decrease
+  context_id: ctx_pbmc_qpcr
+  comparison:
+    type: two_group
+    comparator:
+      label: high responders, with a surface antibody titre at or above 1,000 mIU/ml
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10431960.e05
+  reported_stats:
+    read_from_figure: true
+  notes: 'The one donor-level result in the paper: RT-qPCR on whole PBMCs from 6 non-responders and 30 high responders with a Mann-Whitney U test, so the unit here is the person, not the cell. Stars in Figure 6 run from * to ***, with no value in the text and no adjustment across the three genes. The measurement is bulk PBMC, so it cannot say which cell type the change is in, and the three genes were picked because they were already down in the single-cell data, which makes this a confirmation of direction rather than an independent test.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6
+    quote: Consistent with the sequencing results, the RT-qPCR analysis showed that these three genes were significantly downregulated in the NR group compared with the HR group ( Figure 6 ).
