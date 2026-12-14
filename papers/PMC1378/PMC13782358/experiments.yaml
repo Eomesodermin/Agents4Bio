@@ -7,7 +7,7 @@ contexts:
   anatomy: [{kind: anatomy, id: UBERON:0001255, label: urinary bladder}]
   cell_type: []
   model_system: animal_cell_line
-  cell_line: {kind: cell_line, label: MBT-2}
+  cell_line: {kind: cell_line, id: CVCL_4660, label: MBT-2}
   sex: not_reported
   age_or_stage: established cell line
   disease_state: {kind: disease, label: urothelial carcinoma, id: MONDO:0040679}

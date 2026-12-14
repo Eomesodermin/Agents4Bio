@@ -28,15 +28,15 @@ if _SCRIPTS_DIR not in sys.path:
 from _paper_gate.telemetry import RateLimitTracker, flush_tracker_outputs  # noqa: E402
 
 DEFAULT_REPO = "Harlan144/Agents4Bio"
-DEFAULT_MAX_DISPATCHES_ACTIVE = 1
-DEFAULT_MAX_DISPATCHES_IDLE = 2
-MAX_CONCURRENT_GATES_PER_AUTHOR = 2
-SWEEP_MIN_INTERVAL_S = 300
-SWEEP_INTERVAL_PER_PR_S = 30
-SWEEP_MAX_INTERVAL_S = 1800
+DEFAULT_MAX_DISPATCHES_ACTIVE = 4
+DEFAULT_MAX_DISPATCHES_IDLE = 8
+MAX_CONCURRENT_GATES_PER_AUTHOR = 4
+SWEEP_MIN_INTERVAL_S = 120
+SWEEP_INTERVAL_PER_PR_S = 5
+SWEEP_MAX_INTERVAL_S = 300
 SWEEP_RUNS_PER_PAGE = 100
 SWEEP_WORKFLOW_FILE = "paper_gate_sweep.yml"
-GATE_JOB_TIMEOUT_S = 25 * 60
+GATE_JOB_TIMEOUT_S = 30 * 60
 TIMED_OUT_MIN_DURATION_S = GATE_JOB_TIMEOUT_S - 60
 MAX_RERUNS_PER_KEY = 2
 MAX_RERUNS_PER_SHA = 5
@@ -62,6 +62,7 @@ RETRY_STATUS_REASONS = {
 }
 NO_AUTHOR_KEY = "none"
 QUEUED_LABEL = "gate-queued"
+NEEDS_OWNER_LABEL = "needs-owner"
 STATE_VERSION = 1
 MAX_STATE_BYTES = 10 * 1024 * 1024
 CACHEABLE_OUTCOMES = frozenset({"up_to_date", "waiting_403", "tooling"})
@@ -288,9 +289,11 @@ class SweepGitHubAPI:
         token: str | None = None,
         base_url: str = "https://api.github.com",
         tracker: RateLimitTracker | None = None,
+        read_token: str | None = None,
     ) -> None:
         self.repo = validate_repo(repo)
         self.token = token
+        self.read_token = read_token or token
         self.base_url = base_url.rstrip("/")
         self.tracker = tracker if tracker is not None else RateLimitTracker(job_name="sweep")
         self._paper_id: str | None = None
@@ -312,8 +315,11 @@ class SweepGitHubAPI:
             "X-GitHub-Api-Version": "2022-11-28",
             "User-Agent": "Python-urllib/3",
         }
-        if self.token:
-            headers["Authorization"] = f"Bearer {self.token}"
+        is_read = method.upper() in ("GET", "HEAD")
+        auth_token = self.read_token if is_read else self.token
+        separate_write_token = (not is_read) and bool(self.read_token) and (self.read_token != self.token)
+        if auth_token:
+            headers["Authorization"] = f"Bearer {auth_token}"
         data = None
         if body is not None:
             data = json.dumps(body).encode("utf-8")
@@ -323,7 +329,7 @@ class SweepGitHubAPI:
             with urllib.request.urlopen(req, timeout=API_TIMEOUT_S) as resp:
                 self.tracker.record_http_call(
                     method,
-                    resp.headers,
+                    None if separate_write_token else resp.headers,
                     status_code=resp.status,
                     paper_id=self._paper_id,
                 )
@@ -334,7 +340,7 @@ class SweepGitHubAPI:
         except urllib.error.HTTPError as exc:
             self.tracker.record_http_call(
                 method,
-                exc.headers,
+                None if separate_write_token else exc.headers,
                 status_code=exc.code,
                 paper_id=self._paper_id,
             )
@@ -591,12 +597,46 @@ def _last_dispatch(dispatch_runs: list[dict[str, Any]]) -> tuple[dict[int, datet
 
 
 def sweep_interval_s(open_non_draft_prs: int) -> int:
-    """Minimum gap between sweeps: grows with the open PR count so sweep API spend stays bounded, capped at the cron period."""
+    """Minimum gap between sweeps: grows with active open PR count (excluding warm-cached needs-owner) so sweep API spend stays bounded, capped at 300 s."""
     return min(SWEEP_MAX_INTERVAL_S, max(SWEEP_MIN_INTERVAL_S, SWEEP_INTERVAL_PER_PR_S * open_non_draft_prs))
 
 
 def count_open_non_draft(prs: list[dict[str, Any]]) -> int:
     return sum(1 for pr in prs if isinstance(pr, dict) and pr.get("state") == "open" and not pr.get("draft"))
+
+
+def _has_needs_owner_label(pr: dict[str, Any]) -> bool:
+    return any(name.casefold() == NEEDS_OWNER_LABEL for name in _pr_labels(pr))
+
+
+def _is_warm_cached_needs_owner_pr(pr: dict[str, Any], prs_state: dict[str, dict[str, Any]]) -> bool:
+    if not _has_needs_owner_label(pr) or not prs_state:
+        return False
+    pr_number = pr.get("number")
+    if isinstance(pr_number, bool) or not isinstance(pr_number, int) or pr_number <= 0:
+        return False
+    base = pr.get("base")
+    if isinstance(base, dict) and base.get("ref") not in (None, "main"):
+        return False
+    head_sha = (pr.get("head") or {}).get("sha")
+    if not isinstance(head_sha, str) or not SHA_RE.fullmatch(head_sha):
+        return False
+    body_hash = compute_body_hash(pr.get("body"))
+    labels = _pr_labels(pr)
+    return _cached_skip_reason(prs_state, pr_number, head_sha, body_hash, labels) is not None
+
+
+def count_sweep_backoff_prs(prs: list[dict[str, Any]], state: dict[str, Any] | None = None) -> int:
+    """Count open non-draft PRs the sweep will read (excluding warm-cached `needs-owner` PRs)."""
+    prs_state = _normalize_sweep_state(state)["prs"] if state is not None else {}
+    return sum(
+        1
+        for pr in prs
+        if isinstance(pr, dict)
+        and pr.get("state") == "open"
+        and not pr.get("draft")
+        and not _is_warm_cached_needs_owner_pr(pr, prs_state)
+    )
 
 
 def seconds_until_next_sweep(
@@ -1068,18 +1108,23 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     token = os.environ.get("GITHUB_TOKEN")
+    read_token = os.environ.get("GITHUB_READ_TOKEN") or None
     api: Any = None
     state_path = Path(args.state_file) if args.state_file else None
     state = load_sweep_state(state_path) if state_path is not None else None
     try:
-        api = SweepGitHubAPI(args.repo, token=token)
+        api = (
+            SweepGitHubAPI(args.repo, token=token, read_token=read_token)
+            if read_token
+            else SweepGitHubAPI(args.repo, token=token)
+        )
         prs = api.list_open_prs()
         run_id = os.environ.get("GITHUB_RUN_ID")
         if run_id:
             waited = wait_for_min_interval(
                 api, validate_positive_int(run_id, "GITHUB_RUN_ID"),
                 sleep=time.sleep, now_fn=lambda: datetime.now(timezone.utc),
-                min_interval_s=sweep_interval_s(count_open_non_draft(prs)),
+                min_interval_s=sweep_interval_s(count_sweep_backoff_prs(prs, state)),
             )
             if waited > 0:
                 prs = api.list_open_prs()

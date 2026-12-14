@@ -266,6 +266,335 @@ def quote_permitted(licence: Any, access_status: Any = "open_access_reuse") -> b
     return access_status == "open_access_reuse" and reuse_licence(licence) is not None
 
 
+_SAFE_CONCEPT_PAPER_DIR_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+
+
+def resolve_claim_quote(
+    paper: dict[str, Any] | None,
+    claim: dict[str, Any] | None,
+    *,
+    licence: Any = None,
+    require_licence: bool = False,
+    quote_text: Any = None,
+) -> tuple[str | None, str | None]:
+    """Fail-closed quote gate shared by `claims_map`, `/map/`, and `/concepts/`.
+
+    Returns `(quote, quote_withheld)`. Never permits a quote unless:
+    - neither `paper` nor `claim` marks `quote_withheld`
+    - the paper is not retracted (`retracted` / `paper_retracted`)
+    - the claim is not disputed (`verification_status` / `claim_verification_status`)
+    - paper `access_status == "open_access_reuse"` and claim `access_status` (if present) is `"open_access_reuse"`
+    - when `require_licence` or a licence value is present, `quote_permitted(licence, access_status)` is True
+    - the quote text is non-empty after stripping
+    """
+    p = paper if isinstance(paper, dict) else {}
+    c = claim if isinstance(claim, dict) else {}
+    existing_withheld = c.get("quote_withheld") or p.get("quote_withheld")
+    if isinstance(existing_withheld, str) and existing_withheld.strip():
+        return None, existing_withheld.strip()
+    if existing_withheld:
+        return None, "withheld by quote gate"
+
+    if quote_text is not None:
+        raw_q = quote_text
+    else:
+        raw_q = c.get("quote")
+        if not isinstance(raw_q, str) or not raw_q.strip():
+            loc = c.get("locator")
+            raw_q = loc.get("quote") if isinstance(loc, dict) else None
+    clean_q = raw_q.strip() if isinstance(raw_q, str) else ""
+    if not clean_q:
+        return None, None
+
+    if p.get("retracted") is True or p.get("paper_retracted") is True or c.get("paper_retracted") is True:
+        return None, "the paper has been retracted"
+    if c.get("verification_status") == "disputed" or c.get("claim_verification_status") == "disputed":
+        return None, "the claim is disputed"
+
+    p_status = p.get("access_status")
+    c_status = c.get("access_status")
+    lic_val = licence if licence is not None else (p.get("license") if "license" in p else p.get("licence"))
+    lic_txt = lic_val.strip() if isinstance(lic_val, str) and lic_val.strip() else "not recorded"
+    if p_status != "open_access_reuse":
+        if p_status in ("free_to_read_no_reuse", "closed_access"):
+            return None, f"the paper's access status ({p_status}) does not permit reuse of its text"
+        return None, f"the paper's licence ({lic_txt}) does not permit reuse of its text"
+    if c_status is not None and c_status != "open_access_reuse":
+        return None, f"the claim's access status ({c_status}) does not permit reuse of its text"
+    if require_licence or lic_val is not None:
+        if not quote_permitted(lic_val, p_status):
+            return None, f"the paper's licence ({lic_txt}) does not permit reuse of its text"
+    return clean_q, None
+
+
+def can_render_claim_quote(paper: dict[str, Any] | None, claim: dict[str, Any] | None) -> bool:
+    """Fail-closed check: only render verbatim quotes on non-withheld `open_access_reuse` claims."""
+    q, withheld = resolve_claim_quote(paper, claim)
+    return q is not None and not withheld
+
+
+def _check_safe_paper_dir(papers_root: Path, resolved_root: Path, candidate: Path) -> Path | None:
+    rel = candidate.relative_to(papers_root)
+    cur = papers_root
+    for part in rel.parts:
+        cur = cur / part
+        if cur.is_symlink():
+            raise ValueError(f"paper entry path must not use symbolic links: {cur}")
+    if not candidate.exists():
+        return None
+    if not candidate.is_dir():
+        raise ValueError(f"paper entry path is not a directory: {candidate}")
+    res = candidate.resolve()
+    if not res.is_relative_to(resolved_root) or res == resolved_root:
+        raise ValueError(f"paper entry directory escapes papers_root: {candidate}")
+    pyaml = candidate / "paper.yaml"
+    if pyaml.is_symlink():
+        raise ValueError(f"paper.yaml must not be a symbolic link: {pyaml}")
+    if not pyaml.is_file():
+        return None
+    return candidate
+
+
+def _locate_concept_paper_dirs(
+    papers_root: Path,
+    paper_ids: set[str],
+    *,
+    unreadable_out: list[dict[str, str]] | None = None,
+) -> dict[str, Path]:
+    resolved_root = papers_root.resolve()
+    found: dict[str, Path] = {}
+    remaining: set[str] = set()
+    for pid in sorted(paper_ids):
+        if not _SAFE_CONCEPT_PAPER_DIR_RE.fullmatch(pid):
+            raise ValueError(f"unsafe paper_id {pid!r}")
+        candidates = [papers_root / pid]
+        if len(pid) >= 7:
+            candidates.append(papers_root / pid[:7] / pid)
+        hit: Path | None = None
+        for cand in candidates:
+            hit = _check_safe_paper_dir(papers_root, resolved_root, cand)
+            if hit is not None:
+                break
+        if hit is not None:
+            found[pid] = hit
+        else:
+            remaining.add(pid)
+    if remaining:
+        for pyaml in sorted(papers_root.rglob("paper.yaml")):
+            pdir = pyaml.parent
+            if not pdir.is_relative_to(papers_root):
+                continue
+            rel = pdir.relative_to(papers_root)
+            if any(part == ".git" for part in rel.parts):
+                continue
+            cur = papers_root
+            symlinked = False
+            for part in (*rel.parts, "paper.yaml"):
+                cur = cur / part
+                if cur.is_symlink():
+                    symlinked = True
+                    break
+            if symlinked:
+                if pdir.name in remaining:
+                    raise ValueError(f"paper.yaml path must not use symbolic links: {cur}")
+                continue
+            if not pdir.resolve().is_relative_to(resolved_root):
+                continue
+            try:
+                raw_paper = read_regular_file(pyaml, max_bytes=4 * 1024 * 1024)
+                pdoc = safe_yaml_load(raw_paper.decode("utf-8"))
+            except (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError, RecursionError):
+                if pdir.name in remaining and unreadable_out is not None:
+                    unreadable_out.append({"paper_id": pdir.name, "file": "paper.yaml", "reason": "unreadable_yaml"})
+                continue
+            if not isinstance(pdoc, dict):
+                continue
+            pid_val = str(pdoc.get("paper_id") or "").strip()
+            if pid_val in remaining:
+                if pid_val in found:
+                    raise ValueError(f"{papers_root}: paper_id {pid_val} is carried by more than one entry folder")
+                found[pid_val] = pdir
+                remaining.discard(pid_val)
+    return found
+
+
+def index_concept_paper_supporting_claims(
+    papers_root: Path | None,
+    paper_ids: set[str],
+    *,
+    claims_map: dict[str, Any] | None = None,
+    repo_root: Path | None = None,
+    unreadable_out: list[dict[str, str]] | None = None,
+) -> dict[str, dict[str, dict[str, Any]]]:
+    """Index per-paper claims and `supported_by_claims` through centralized quote and status gating."""
+    if papers_root is None or not paper_ids:
+        return {}
+    papers_path = Path(papers_root)
+    for pid in sorted(paper_ids):
+        if not _SAFE_CONCEPT_PAPER_DIR_RE.fullmatch(pid):
+            raise ValueError(f"unsafe paper_id {pid!r}")
+    if papers_path.is_symlink():
+        raise ValueError(f"papers_root must not be a symbolic link: {papers_path}")
+    if not papers_path.exists() or not papers_path.is_dir():
+        return {}
+
+    cm_paper_by_id: dict[str, dict[str, Any]] = {}
+    cm_claims_by_id: dict[tuple[str, str], dict[str, Any]] = {}
+    for lk in (claims_map or {}).get("links") or []:
+        for pap in lk.get("papers") or []:
+            pid_k = str(pap.get("paper_id") or "").strip()
+            if not pid_k:
+                continue
+            cm_paper_by_id.setdefault(pid_k, pap)
+            for cm_cl in pap.get("claims") or []:
+                cid_k = str(cm_cl.get("claim_id") or "").strip()
+                if cid_k:
+                    cm_claims_by_id[(pid_k, cid_k)] = cm_cl
+
+    found_dirs = _locate_concept_paper_dirs(papers_path, paper_ids, unreadable_out=unreadable_out)
+    parsed_docs: dict[str, tuple[dict[str, Any], list[dict[str, Any]], Path]] = {}
+    entries_for_status: list[dict[str, Any]] = []
+    for pid, pdir in sorted(found_dirs.items()):
+        claims_path = pdir / "claims.yaml"
+        paper_path = pdir / "paper.yaml"
+        if claims_path.is_symlink():
+            raise ValueError(f"claims.yaml must not be a symbolic link: {claims_path}")
+        if not claims_path.is_file():
+            if unreadable_out is not None:
+                unreadable_out.append({"paper_id": pid, "file": "claims.yaml", "reason": "missing_file"})
+            continue
+        try:
+            paper_raw = read_regular_file(paper_path, max_bytes=4 * 1024 * 1024)
+            paper_doc = safe_yaml_load(paper_raw.decode("utf-8")) or {}
+        except (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError, RecursionError):
+            if unreadable_out is not None:
+                unreadable_out.append({"paper_id": pid, "file": "paper.yaml", "reason": "unreadable_yaml"})
+            continue
+        try:
+            claims_raw = read_regular_file(claims_path, max_bytes=16 * 1024 * 1024)
+            claims_doc = safe_yaml_load(claims_raw.decode("utf-8")) or {}
+        except (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError, RecursionError):
+            if unreadable_out is not None:
+                unreadable_out.append({"paper_id": pid, "file": "claims.yaml", "reason": "unreadable_yaml"})
+            continue
+        if not isinstance(paper_doc, dict) or not isinstance(claims_doc, dict):
+            if unreadable_out is not None:
+                unreadable_out.append({"paper_id": pid, "file": "claims.yaml", "reason": "invalid_structure"})
+            continue
+        if str(paper_doc.get("paper_id") or "").strip() not in ("", pid):
+            if unreadable_out is not None:
+                unreadable_out.append({"paper_id": pid, "file": "paper.yaml", "reason": "paper_id_mismatch"})
+            continue
+        raw_claims = [cl for cl in (claims_doc.get("claims") or []) if isinstance(cl, dict)]
+        parsed_docs[pid] = (paper_doc, raw_claims, pdir)
+        entries_for_status.append({
+            "paper_id": pid,
+            "dir": pdir,
+            "paper": paper_doc,
+            "claims": raw_claims,
+        })
+
+    claim_statuses: dict[str, str] = {}
+    if entries_for_status:
+        has_reviews = any((pdir / "reviews").is_dir() or (pdir / "confirmations").is_dir() for _, _, pdir in parsed_docs.values())
+        tv_dir = (
+            Path(repo_root) / "trusted_verifications"
+            if repo_root is not None and (Path(repo_root) / "trusted_verifications").is_dir()
+            else None
+        )
+        if has_reviews or tv_dir is not None:
+            claim_statuses = resolve_papers_verification_statuses(
+                papers_path,
+                entries_for_status,
+                verifications_dir=tv_dir,
+                repo_root=repo_root,
+                only_dirs={pdir for _, _, pdir in parsed_docs.values()},
+                access_statuses={
+                    pid: str(pdoc.get("access_status") or "")
+                    for pid, (pdoc, _, _) in parsed_docs.items()
+                },
+            )
+
+    out: dict[str, dict[str, dict[str, Any]]] = {}
+    for pid, (paper_doc, raw_claims, _) in parsed_docs.items():
+        licence = paper_doc.get("license")
+        cm_pap = cm_paper_by_id.get(pid, {})
+        merged_paper = dict(paper_doc)
+        if cm_pap.get("access_status") is not None and cm_pap.get("access_status") != "open_access_reuse":
+            merged_paper["access_status"] = cm_pap.get("access_status")
+        if cm_pap.get("retracted") is True or cm_pap.get("paper_retracted") is True:
+            merged_paper["retracted"] = True
+
+        per_claim: dict[str, dict[str, Any]] = {}
+        for cl in raw_claims:
+            cid = str(cl.get("claim_id") or "").strip()
+            if not cid:
+                continue
+            q_cid = qualified_id(pid, cid)
+            cm_cl = cm_claims_by_id.get((pid, q_cid)) or cm_claims_by_id.get((pid, cid)) or {}
+            v_status = (
+                claim_statuses.get(q_cid)
+                or claim_statuses.get(cid)
+                or cm_cl.get("verification_status")
+                or cl.get("verification_status")
+                or DEFAULT_VERIFICATION_STATUS
+            )
+            if cl.get("verification_status") == "disputed" or cm_cl.get("verification_status") == "disputed":
+                v_status = "disputed"
+
+            loc = cl.get("locator") if isinstance(cl.get("locator"), dict) else {}
+            raw_quote = str(loc.get("quote") or "").strip() if isinstance(loc, dict) else ""
+            sec = str(loc.get("section") or "").strip() if isinstance(loc, dict) else ""
+            fig = str(loc.get("figure_or_table") or "").strip() if isinstance(loc, dict) else ""
+            merged_claim = dict(cl)
+            merged_claim["verification_status"] = v_status
+            if not merged_claim.get("quote_withheld") and cm_cl.get("quote_withheld"):
+                merged_claim["quote_withheld"] = cm_cl["quote_withheld"]
+            if cm_cl.get("access_status") is not None and cm_cl.get("access_status") != "open_access_reuse":
+                merged_claim["access_status"] = cm_cl["access_status"]
+            if cm_cl.get("paper_retracted") is True:
+                merged_claim["paper_retracted"] = True
+
+            gated_quote, withheld_reason = resolve_claim_quote(
+                merged_paper,
+                merged_claim,
+                licence=licence,
+                require_licence=True,
+                quote_text=raw_quote,
+            )
+
+            subj = cl.get("subject") if isinstance(cl.get("subject"), dict) else {}
+            obj = cl.get("object") if isinstance(cl.get("object"), dict) else {}
+            subj_lbl = str(subj.get("label") or subj.get("id") or "").strip()
+            obj_lbl = str(obj.get("label") or obj.get("id") or "").strip()
+            pred = str(cl.get("predicate") or "").strip().replace("_", " ")
+            summary = " ".join(part for part in (subj_lbl, pred, obj_lbl) if part)
+            sup_raw = cl.get("supported_by_claims")
+            sup_ids = [str(x).strip() for x in sup_raw if str(x).strip()] if isinstance(sup_raw, list) else []
+            can_q = gated_quote is not None and not withheld_reason
+            rec: dict[str, Any] = {
+                "claim_id": cid,
+                "claim_type": str(cl.get("claim_type") or "").strip(),
+                "summary": summary or cid,
+                "section": sec,
+                "figure_or_table": fig,
+                "supported_by_claims": sup_ids,
+                "verification_status": v_status,
+                "paper_retracted": bool(merged_paper.get("retracted") is True or merged_claim.get("paper_retracted") is True),
+                "can_quote": can_q,
+            }
+            if withheld_reason:
+                rec["quote_withheld"] = withheld_reason
+            elif can_q and gated_quote is not None:
+                rec["quote"] = gated_quote
+            per_claim[cid] = rec
+            if q_cid != cid and q_cid not in per_claim:
+                per_claim[q_cid] = rec
+        if per_claim:
+            out[pid] = per_claim
+    return out
+
+
 def drug_name(name: Any) -> str:
     if not isinstance(name, str) or not name:
         return "no name given"
@@ -2412,13 +2741,11 @@ def _claim_map_extras(r: dict[str, Any]) -> dict[str, Any]:
         extra["locator"] = r["locator"]
     if isinstance(r.get("reported_stats"), dict) and r["reported_stats"]:
         extra["reported_stats"] = r["reported_stats"]
-    if r.get("quote_withheld"):
-        extra["quote_withheld"] = str(r["quote_withheld"])
-    elif isinstance(r.get("quote"), str) and r["quote"].strip():
-        if r.get("access_status") == "open_access_reuse":
-            extra["quote"] = r["quote"]
-        else:
-            extra["quote_withheld"] = "the paper's licence (not recorded) does not permit reuse of its text"
+    q, withheld = resolve_claim_quote(r, r)
+    if withheld:
+        extra["quote_withheld"] = withheld
+    elif q:
+        extra["quote"] = q
     return extra
 
 
@@ -2445,7 +2772,7 @@ def claims_map(
     their directions agree or conflict) are emitted separately in `two_paper_edges` and never merged into imported
     Open Targets/KB edge lists."""
     association = set(fixed_list("association_predicates"))
-    nodes, by_link, edge_finding_papers = group_claim_links(rows, reg)
+    nodes, by_link, edge_finding_papers = group_claim_links(rows, reg, resolve_concept_labels=True)
     family_labels = {**PREDICATES, **FAMILIES}
     parsed_authors_cache: dict[str, list[dict[str, Any]]] = {}
     links = []
@@ -2464,6 +2791,7 @@ def claims_map(
 
         finding_claims = [r for r in claims if r.get("claim_type") != "open_question"]
         open_question_claims = [r for r in claims if r.get("claim_type") == "open_question"]
+        is_conceptual = nodes[source]["kind"] == "concept" or nodes[target]["kind"] == "concept"
         finding_pids = {r["paper_id"] for r in finding_claims}
         promotable_findings = [
             r for r in finding_claims
@@ -2471,6 +2799,17 @@ def claims_map(
         ]
         ind_eval = evaluate_group_independence(promotable_findings)
         best_rule = ind_eval["best_agreeing_rule"]
+        if is_conceptual:
+            promotable_results = [
+                r for r in promotable_findings if r.get("claim_type") in ("quantitative_result", "qualitative_result")
+            ]
+            tp_ind_eval = evaluate_group_independence(promotable_results)
+            tp_findings = promotable_results
+            edge_rule = tp_ind_eval["best_agreeing_rule"]
+        else:
+            tp_ind_eval = ind_eval
+            tp_findings = promotable_findings
+            edge_rule = best_rule
         has_named_dataset = ind_eval["any_named_dataset"] or any(
             (json.loads(r["named_dataset_ids"]) if isinstance(r.get("named_dataset_ids"), str) else r.get("named_dataset_ids"))
             for r in finding_claims
@@ -2498,7 +2837,7 @@ def claims_map(
                 "later_papers_with_claims": len(later_pids),
             }
         tp_edge: dict[str, Any] | None = None
-        if len(promotable_findings) >= 2 and ind_eval["has_independent_pair"]:
+        if len(tp_findings) >= 2 and tp_ind_eval["has_independent_pair"]:
             tp_edge = build_two_paper_edge_record(
                 key=key,
                 source=source,
@@ -2507,8 +2846,8 @@ def claims_map(
                 family=family,
                 directed=family not in association,
                 signature_obj=sig_obj,
-                finding_claims=promotable_findings,
-                ind_eval=ind_eval,
+                finding_claims=tp_findings,
+                ind_eval=tp_ind_eval,
                 years=years,
                 authors_by_paper=authors_by_paper,
                 recomputed_by_claim=recomputed_by_claim,
@@ -2517,11 +2856,12 @@ def claims_map(
             )
             two_paper_edges.append(tp_edge)
 
+        link_author_pids = sorted(finding_pids) if finding_pids else pids
         shared_authors = (
             tp_edge["shared_authors"]
-            if tp_edge is not None
+            if tp_edge is not None and tp_edge["paper_ids"] == link_author_pids
             else compute_shared_authors(
-                sorted(finding_pids) if finding_pids else pids,
+                link_author_pids,
                 authors_by_paper,
                 _parsed_cache=parsed_authors_cache,
             )
@@ -2565,7 +2905,10 @@ def claims_map(
                 } for r in by_paper[pid]],
             } for pid in pids],
             "directions": directions, "directions_agree": len(directions) == 1,
-            "independence_rule": rule, "status": "edge" if best_rule is not None else "claim",
+            "independence_rule": rule, "status": "edge" if edge_rule is not None else "claim",
+            **({"is_conceptual": True,
+                "conceptual_tier": "operationalized_edge" if edge_rule is not None else "conceptual_backing"}
+               if is_conceptual else {}),
             **({"shared_authors": shared_authors} if shared_authors else {}),
             **({"recomputed_support": recomp_summary} if recomp_summary["n_records"] > 0 else {}),
             **open_question_extra,
@@ -2612,7 +2955,6 @@ def _entry_claims_map_rows(
     is_ret = paper_doc.get("retracted") is True
     access_status = paper_doc.get("access_status")
     licence = paper_doc.get("license")
-    can_quote = quote_permitted(licence, access_status)
     contexts = entry.get("contexts") or {}
     claims_by_id = {item["claim_id"]: item for item in entry["claims"]}
     rows: list[dict[str, Any]] = []
@@ -2641,14 +2983,17 @@ def _entry_claims_map_rows(
                     r["locator"] = loc_out
                 raw_quote = loc.get("quote")
                 if isinstance(raw_quote, str) and raw_quote.strip():
-                    if can_quote:
-                        r["quote"] = raw_quote.strip()
-                    else:
-                        r["quote_withheld"] = (
-                            "the paper's licence ("
-                            + (licence if isinstance(licence, str) else "not recorded")
-                            + ") does not permit reuse of its text"
-                        )
+                    q, withheld = resolve_claim_quote(
+                        paper_doc,
+                        r,
+                        licence=licence,
+                        require_licence=True,
+                        quote_text=raw_quote,
+                    )
+                    if q is not None and not withheld:
+                        r["quote"] = q
+                    elif withheld:
+                        r["quote_withheld"] = withheld
             stats = _clean_reported_stats(normal.get("reported_stats") or stored.get("reported_stats"))
             if stats is not None:
                 r["reported_stats"] = stats
@@ -3665,7 +4010,7 @@ def disease_data(disease_ids: list[str], papers_root: str | Path, views_dir: str
             for e in loaded["v02_entries"]
             if e["paper"].get("authors")
         }
-        tp_nodes_raw, _, _ = _group_links(tp_rows, reg)
+        tp_nodes_raw, _, _ = _group_links(tp_rows, reg, resolve_concept_labels=True)
         precomp_nodes = {nid: {k: v for k, v in n.items() if k not in ("claims", "papers")} for nid, n in tp_nodes_raw.items()}
         precomp_tp = _build_tp(
             tp_rows,

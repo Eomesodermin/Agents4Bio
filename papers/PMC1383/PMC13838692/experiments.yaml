@@ -183,6 +183,7 @@ contexts:
   age_or_stage: not_reported
   cell_line:
     kind: cell_line
+    id: CVCL_0030
     label: HeLa
 - context_id: ctx9
   taxon: NCBITaxon:10090
@@ -193,6 +194,7 @@ contexts:
   age_or_stage: not_reported
   cell_line:
     kind: cell_line
+    id: CVCL_D899
     label: HEI-OC1
 experiments:
 - experiment_id: e01

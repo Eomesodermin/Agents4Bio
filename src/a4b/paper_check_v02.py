@@ -854,7 +854,7 @@ def _format_problems(
         checked_entry = upgrade_v03_to_v04(checked_entry)
     try:
         problems = (
-            validate_entry_docs(checked_entry, strict_unresolved=True)
+            validate_entry_docs(checked_entry, strict_unresolved=not allow_older_v02)
             or _submission_problems(checked_entry)
             + _identifier_problems(checked_entry["paper"])
             + _licence_problems(checked_entry["paper"])

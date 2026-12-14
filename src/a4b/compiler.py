@@ -48,7 +48,7 @@ from a4b.claim_identity import (  # noqa: F401
     explain_claim_equivalence,
     within_entry_possible_duplicates,
 )
-from a4b.data_tables import stage1_claim_evidence_for_dirs
+from a4b.data_tables import stage1_tables_and_observations_for_dirs
 from a4b.imports import (
     AGGREGATOR, LAYERS, REQUIRED, SCHEMAS, SOURCE_TIERS, STRICTNESS, load_licence_table, normalise_curie,
     prepare_out_dir, read_regular_file, read_table, strictest, write_bytes_new,
@@ -78,7 +78,8 @@ CONTRAST_COLUMNS = [
 ]
 SPECIFICITY_STRATA_COLUMNS = [
     "modality", "species", "n_valid_m1_contrasts", "n_independent_groups", "min_contrasts_required",
-    "prior_source", "is_placeholder", "n_observations", "n_generic_responder_rows",
+    "prior_source", "is_placeholder", "n_observations", "n_measured_observations",
+    "n_placeholder_observations", "n_generic_responder_rows",
 ]
 LINK_COLUMNS = [
     "paper_id", "claim_id", "verification_status", "contrast_id", "link_status", "link_type",
@@ -109,6 +110,22 @@ TWO_PAPER_EDGE_COLUMNS = [
     "n_independent_papers", "paper_ids_json", "papers_json", "directions_json", "directions_agree",
     "direction_status", "direction_counts_json", "independence_rule", "shared_authors_json",
     "recomputed_supported", "recomputed_status", "recomputed_support_json",
+]
+STAGE1_AUTHOR_TABLE_COLUMNS = [
+    "paper_id", "table_id", "stage", "evidence_tier", "context_id", "experiment_id",
+    "taxon", "feature_namespace", "source_kind", "source_uri", "verification_status",
+    "effect_metric", "has_effect_value", "has_z_score", "has_stat_value",
+    "has_p_value", "has_p_adjust", "is_signed_summary", "columns_json",
+    "emitted_rows", "mapped_feature_rows", "mapping_rate", "output_sha256",
+    "n_claim_evidence", "n_top_unclaimed",
+]
+STAGE1_AUTHOR_OBS_COLUMNS = [
+    "paper_id", "table_id", "stage", "evidence_tier", "row_kind", "claim_id", "rank",
+    "feature_id", "feature_label", "context_id", "experiment_id", "taxon",
+    "effect_metric", "effect_value", "se", "p_value", "p_adjust",
+    "z_score", "stat_value", "stat_metric", "is_signed_summary",
+    "direction_agreement", "link_type", "variable_match", "context_match",
+    "modality_match", "source_row_index", "stage1_verification_status", "verification_status",
 ]
 
 
@@ -811,6 +828,42 @@ def _build_contrast_groups(
     return {cid: find(cid) for cid in cids}
 
 
+def _obs_is_placeholder_mask(obs_df: pd.DataFrame) -> pd.Series:
+    """Return boolean Series identifying rows backed by unmeasured or placeholder priors."""
+    if "prior_source" in obs_df.columns:
+        fallback = obs_df["prior_source"].fillna("placeholder").astype(str) != "empirical_contrasts"
+    else:
+        fallback = pd.Series(True, index=obs_df.index, dtype=bool)
+    if "specificity_is_placeholder" in obs_df.columns:
+        col = obs_df["specificity_is_placeholder"]
+        return col.where(col.notna(), fallback).astype(bool)
+    return fallback
+
+
+def sort_observations_by_specificity(obs_df: pd.DataFrame) -> pd.DataFrame:
+    """Rank observations so measured empirical hits always precede unmeasured placeholder hits."""
+    if obs_df.empty:
+        return obs_df.copy()
+    ranked = obs_df.copy()
+    ranked["_placeholder_tier"] = _obs_is_placeholder_mask(ranked).astype(int)
+    ranked["_score_rank"] = pd.to_numeric(
+        ranked["specificity_score"] if "specificity_score" in ranked.columns else np.nan,
+        errors="coerce",
+    )
+    sort_cols = ["_placeholder_tier", "_score_rank"]
+    ascending = [True, False]
+    if "q_value" in ranked.columns:
+        ranked["_q_rank"] = pd.to_numeric(ranked["q_value"], errors="coerce")
+        sort_cols.append("_q_rank")
+        ascending.append(True)
+    for tie_col in ("contrast_id", "feature_id"):
+        if tie_col in ranked.columns:
+            sort_cols.append(tie_col)
+            ascending.append(True)
+    ranked = ranked.sort_values(sort_cols, ascending=ascending, kind="mergesort", na_position="last")
+    return ranked.drop(columns=[c for c in ("_placeholder_tier", "_score_rank", "_q_rank") if c in ranked.columns])
+
+
 def compute_specificity_score(z_stat: np.ndarray | float, prior: np.ndarray | float) -> np.ndarray | float:
     """Compute the non-negative prior-weighted specificity score (NOT a z-score).
 
@@ -958,6 +1011,7 @@ def _score_observations_specificity(
     out["specificity_prior"] = prior_vals.astype(np.float32)
     out["prior_source"] = prior_sources
     out["specificity_is_placeholder"] = is_placeholders
+    out["specificity_tier"] = np.where(is_placeholders, "unmeasured_placeholder", "measured")
     out["specificity_score"] = np.asarray(
         compute_specificity_score(out["z_stat"].to_numpy(dtype=float), prior_vals),
         dtype=np.float32,
@@ -972,6 +1026,7 @@ def _score_observations_specificity(
         status_grp = mapped_grp if not mapped_grp.empty else grp
         unique_sources = sorted(set(status_grp["prior_source"].astype(str)))
         src = unique_sources[0] if len(unique_sources) == 1 else "mixed"
+        n_placeholder_obs = int(grp["specificity_is_placeholder"].sum())
         strata_rows.append({
             "modality": str(mod),
             "species": str(sp),
@@ -981,6 +1036,8 @@ def _score_observations_specificity(
             "prior_source": src,
             "is_placeholder": bool(status_grp["specificity_is_placeholder"].any()),
             "n_observations": int(len(grp)),
+            "n_measured_observations": int(len(grp) - n_placeholder_obs),
+            "n_placeholder_observations": n_placeholder_obs,
             "n_generic_responder_rows": int(grp["is_generic_responder"].sum()),
         })
 
@@ -1185,9 +1242,23 @@ def compile_map(
 
                 contrast_provenance[cid_str] = format_route_c_provenance_label(man["route_c"])
 
-    stage1_excluded: list[dict[str, str]] = []
-    recomputed_by_claim = stage1_claim_evidence_for_dirs(
-        paper_dirs_v02, repo_root=root, excluded_out=stage1_excluded, claim_statuses=claim_statuses
+    stage1_dirs: set[Path] = set(paper_dirs_v02)
+    for r in content_roots:
+        papers_dir = r / "papers"
+        if not papers_dir.is_dir():
+            continue
+        for d_yaml in papers_dir.rglob("data.yaml"):
+            stage1_dirs.add(d_yaml.parent)
+        for shard in papers_dir.iterdir():
+            if shard.is_symlink():
+                stage1_dirs.add(shard)
+            elif shard.is_dir():
+                for pdir in shard.iterdir():
+                    if (pdir / "data.yaml").is_symlink() or (pdir / "data.yaml").exists() or (pdir.is_symlink() and pdir.name.startswith("PMC")):
+                        stage1_dirs.add(pdir)
+
+    stage1_table_rows, stage1_obs_rows, recomputed_by_claim, stage1_excluded = stage1_tables_and_observations_for_dirs(
+        stage1_dirs, repo_root=root, claim_statuses=claim_statuses, strict=True
     )
     for lk in links:
         if lk["paper_id"] in retracted_papers:
@@ -1274,6 +1345,24 @@ def compile_map(
         pd.DataFrame(specificity_strata, columns=SPECIFICITY_STRATA_COLUMNS).to_sql(
             "specificity_strata", conn, index=False
         )
+        pd.DataFrame(stage1_table_rows, columns=STAGE1_AUTHOR_TABLE_COLUMNS).to_sql(
+            "stage1_author_tables", conn, index=False
+        )
+        pd.DataFrame(stage1_obs_rows, columns=STAGE1_AUTHOR_OBS_COLUMNS).to_sql(
+            "stage1_author_observations",
+            conn,
+            index=False,
+            dtype={
+                "effect_value": "NUMERIC",
+                "se": "NUMERIC",
+                "p_value": "NUMERIC",
+                "p_adjust": "NUMERIC",
+                "z_score": "NUMERIC",
+                "stat_value": "NUMERIC",
+                "rank": "INTEGER",
+                "source_row_index": "INTEGER",
+            },
+        )
         if not obs_df.empty:
             obs_df.to_sql("observations", conn, index=False)
     finally:
@@ -1342,6 +1431,8 @@ def compile_map(
         "n_observations": len(obs_df),
         "n_m1_rows_excluded_normalization_uncertain": n_uncertain_excluded,
         "specificity_metric": "specificity_score",
+        "specificity_ranking": "measured_before_placeholder",
+        "specificity_placeholder_prior": DEFAULT_PLACEHOLDER_PRIOR,
         "specificity_min_contrasts": MIN_EMPIRICAL_PRIOR_CONTRASTS,
         "specificity_strata": specificity_strata,
         "link_reproduction_counts": repro_counts,
@@ -1358,6 +1449,8 @@ def compile_map(
             1 for e in two_paper_edges if e["shared_authors"]
         ),
         "n_stage1_data_exclusions": len(stage1_excluded),
+        "n_stage1_tables": len(stage1_table_rows),
+        "n_stage1_author_observations": len(stage1_obs_rows),
         "normalisation_report": str(report_path),
         "normalisation": {k: normalisation[k] for k in ("n_claims_read", "n_claims_normalised", "normalised",
                                                         "not_normalised")},
@@ -1380,6 +1473,10 @@ def render_question_view(db_path: str | Path, target_feature_id: str | None = No
             conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone()
         )
         obs_df = pd.read_sql_query("SELECT * FROM observations", conn) if has_obs else pd.DataFrame()
+        has_s1_obs = bool(
+            conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='stage1_author_observations'").fetchone()
+        )
+        s1_obs_df = pd.read_sql_query("SELECT * FROM stage1_author_observations", conn) if has_s1_obs else pd.DataFrame()
         ents_df = pd.read_sql_query("SELECT * FROM entities", conn).set_index("id")
     finally:
         conn.close()
@@ -1592,6 +1689,40 @@ def render_question_view(db_path: str | Path, target_feature_id: str | None = No
         lines.append("  Links:")
         lines.extend(link_groups["retracted"] or ["    (none)"])
 
+    if not s1_obs_df.empty:
+        s1_scoped = s1_obs_df[s1_obs_df["feature_id"] == target_feature_id] if target_feature_id else s1_obs_df
+        if not s1_scoped.empty:
+            lines.append("\nSTAGE-1 AUTHOR SUMMARY TABLES (author_table_only / author_summary; not Stage-2 replicate-recomputed):")
+            for _, row in s1_scoped.iterrows():
+                fid = str(row["feature_id"])
+                flabel = str(row["feature_label"]) if pd.notna(row["feature_label"]) else fid
+                parts: list[str] = []
+                if pd.notna(row["effect_value"]):
+                    em = str(row["effect_metric"]) if pd.notna(row["effect_metric"]) else "effect"
+                    parts.append(f"{em}={float(row['effect_value']):.3g}")
+                else:
+                    parts.append("effect_value=NA")
+                if pd.notna(row["z_score"]):
+                    parts.append(f"z_score={float(row['z_score']):.3g}")
+                if pd.notna(row["stat_value"]):
+                    sm = str(row["stat_metric"]) if pd.notna(row["stat_metric"]) else "stat"
+                    parts.append(f"{sm}={float(row['stat_value']):.3g}")
+                if pd.notna(row["p_value"]):
+                    parts.append(f"p={float(row['p_value']):.3g}")
+                if pd.notna(row["p_adjust"]):
+                    parts.append(f"padj={float(row['p_adjust']):.3g}")
+                dir_txt = (
+                    f"direction_agreement={row['direction_agreement']}"
+                    if bool(row["is_signed_summary"]) and pd.notna(row["direction_agreement"])
+                    else "unsigned (no direction)"
+                )
+                cid_txt = f"claim={row['claim_id']}" if pd.notna(row["claim_id"]) else f"unclaimed_rank={int(row['rank'])}"
+                lines.append(
+                    f"  - [{row['stage']}/{row['evidence_tier']}; {row['row_kind']}; {row['verification_status']}] "
+                    f"{row['paper_id']}/{row['table_id']} {flabel} ({fid}) {cid_txt}: "
+                    f"{', '.join(parts)} | {dir_txt}"
+                )
+
     lines.append("\n3. MEASURED IN DATASET & ABSENT FROM EXTRACTED CLAIMS (FDR q < 0.05):")
     claimed_ids = set(claims_df["object_id"])
     if obs_df.empty:
@@ -1606,22 +1737,42 @@ def render_question_view(db_path: str | Path, target_feature_id: str | None = No
     if withheld.any():
         lines.append(f"  ({int(withheld.sum())} q < 0.05 hits withheld: their contrasts are {LARGE_SHIFT_STATUS})")
     m1_obs = m1_obs[~withheld]
-    m1_obs = m1_obs.sort_values("specificity_score", ascending=False)
-    for _, row in m1_obs.head(10).iterrows():
-        fid = row["feature_id"]
-        fname = ents_df.loc[fid, "name"] if fid in ents_df.index else fid
-        tag = "GENERIC_RESPONDER_FLAGGED" if row["is_generic_responder"] else "UNMENTIONED_IN_SOURCE_PAPER"
-        prior_src = str(row["prior_source"]) if "prior_source" in row.index and pd.notna(row["prior_source"]) else "placeholder"
-        is_placeholder = (
-            bool(row["specificity_is_placeholder"])
-            if "specificity_is_placeholder" in row.index and pd.notna(row["specificity_is_placeholder"])
-            else prior_src != "empirical_contrasts"
-        )
-        prior_label = f"PLACEHOLDER_PRIOR:{prior_src}" if is_placeholder else f"prior={prior_src}"
-        lines.append(
-            f"  - {fname} ({fid}) in {row['contrast_id']}: effect={row['effect']:.2f}±{row['std_error']:.2f}, "
-            f"q={row['q_value']:.3g}, specificity_score={row['specificity_score']:.2f} [{tag}; {prior_label}]"
-        )
+    m1_obs = sort_observations_by_specificity(m1_obs)
+    top_obs = m1_obs.head(10)
+    if not top_obs.empty:
+        top_is_placeholder = _obs_is_placeholder_mask(top_obs)
+        measured_top = top_obs[~top_is_placeholder]
+        placeholder_top = top_obs[top_is_placeholder]
+
+        def _append_hit_lines(subset: pd.DataFrame, *, is_placeholder: bool) -> None:
+            for _, row in subset.iterrows():
+                fid = row["feature_id"]
+                fname = ents_df.loc[fid, "name"] if fid in ents_df.index else fid
+                tag = "GENERIC_RESPONDER_FLAGGED" if row["is_generic_responder"] else "UNMENTIONED_IN_SOURCE_PAPER"
+                prior_src = (
+                    str(row["prior_source"])
+                    if "prior_source" in row.index and pd.notna(row["prior_source"])
+                    else "placeholder"
+                )
+                prior_label = (
+                    f"PLACEHOLDER_PRIOR:{prior_src}; unmeasured placeholder"
+                    if is_placeholder
+                    else f"prior={prior_src}"
+                )
+                lines.append(
+                    f"  - {fname} ({fid}) in {row['contrast_id']}: effect={row['effect']:.2f}±{row['std_error']:.2f}, "
+                    f"q={row['q_value']:.3g}, specificity_score={row['specificity_score']:.2f} [{tag}; {prior_label}]"
+                )
+
+        if not measured_top.empty:
+            lines.append("  Measured empirical-prior hits (ranked first):")
+            _append_hit_lines(measured_top, is_placeholder=False)
+        if not placeholder_top.empty:
+            lines.append("  Unmeasured placeholder-prior hits (unmeasured placeholder; ranked after measured hits):")
+            _append_hit_lines(placeholder_top, is_placeholder=True)
+        omitted_placeholders = int(_obs_is_placeholder_mask(m1_obs.iloc[len(top_obs):]).sum())
+        if omitted_placeholders > 0:
+            lines.append(f"  ({omitted_placeholders} unmeasured-placeholder q < 0.05 hits ranked below top 10)")
 
     if target_feature_id and target_feature_id in ents_df.index:
         ent_type = ents_df.loc[target_feature_id, "type"]

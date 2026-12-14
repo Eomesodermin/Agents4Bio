@@ -180,7 +180,10 @@ def test_plant_ontology_anatomy_and_curie_scoping(reg: Registry) -> None:
     bad_kind = _valid_v04_entry()
     bad_kind["claims"]["claims"][1]["object"] = {"kind": "gene", "id": "PO:0025034", "label": "leaf"}
     errs_kind = validate_entry_docs(bad_kind, reg=reg)
-    assert any("gene, rna and protein take a registry gene identifier" in e for e in errs_kind), errs_kind
+    assert any(
+        "gene and rna take a registry gene identifier; protein also takes a FamPlex family or Complex Portal complex identifier" in e
+        for e in errs_kind
+    ), errs_kind
 
 
 # ------------------------------------------------------------------ #185: WormBase Anatomy (WBbt)

@@ -1524,6 +1524,7 @@ def _evaluate_and_merge_one(
     owner_login: str | None,
     max_external_race_retries: int,
     strict_base_match: bool,
+    repro_merged_by_author: dict[int, int] | None = None,
 ) -> tuple[str, dict[str, Any] | None, str | None]:
     """Evaluate readiness and squash-merge one PR sequentially.
 
@@ -1673,6 +1674,15 @@ def _evaluate_and_merge_one(
         head_doi = v.doi.lower() if v.doi else None
         cls_folder = ""
 
+        pr_user = pr.get("user") if isinstance(pr.get("user"), dict) else {}
+        pr_author_id = pr_user.get("id")
+        valid_author_id = isinstance(pr_author_id, int) and not isinstance(pr_author_id, bool)
+        extra_repro = (
+            0
+            if (refresh_main or repro_merged_by_author is None or not valid_author_id)
+            else repro_merged_by_author.get(pr_author_id, 0)
+        )
+
         if verify_repo and repo_root is not None:
             try:
                 set_checked_claims(v.checked_claims)
@@ -1687,6 +1697,7 @@ def _evaluate_and_merge_one(
                     allow_local_remote=allow_local_remote,
                     owner_login=owner_login,
                     refresh_main=False,
+                    extra_repro_count=extra_repro,
                 )
             except GateError as exc:
                 if isinstance(exc, GitHubHTTPError) and exc.rate_limited:
@@ -1791,6 +1802,8 @@ def _evaluate_and_merge_one(
         }
         merged_sink.append(merged_entry)
         merged_prs.add(v.pr_number)
+        if cls_mode == "reproduction_add" and repro_merged_by_author is not None and valid_author_id:
+            repro_merged_by_author[pr_author_id] = repro_merged_by_author.get(pr_author_id, 0) + 1
         if live_base_sha is not None:
             batch_transitions[live_base_sha] = {
                 "next_base": merge_sha,
@@ -1931,6 +1944,7 @@ def run_merge_worker(
 
         merged_prs: set[int] = set()
         batch_transitions: dict[str, dict[str, Any]] = {}
+        repro_merged_by_author: dict[int, int] = {}
 
         for rec in ordered:
             try:
@@ -1954,6 +1968,7 @@ def run_merge_worker(
                     owner_login=owner_login,
                     max_external_race_retries=max_external_race_retries,
                     strict_base_match=strict_base_match,
+                    repro_merged_by_author=repro_merged_by_author,
                 )
             except GateError as exc:
                 safe_err = _sanitize_merge_detail(str(exc))
@@ -1980,11 +1995,23 @@ def run_merge_worker(
                     pages_dispatched = True
                 except GateError as exc:
                     print(f"::warning::Pages dispatch failed after merge batch: {_sanitize_merge_detail(str(exc))}", file=sys.stderr)
-            paper_ids = [
-                m["pmcid"]
-                for m in merged
-                if m.get("pmcid") and m.get("mode") in ("new", "new_with_data", "edit")
-            ]
+            paper_ids: list[str] = []
+            seen_tv_ids: set[str] = set()
+            for m in merged:
+                if m.get("mode") not in ("new", "new_with_data", "edit", "batch"):
+                    continue
+                raw_mids = m.get("merged_pmcids")
+                cands: list[str] = []
+                if isinstance(raw_mids, (list, tuple)):
+                    cands.extend(str(x) for x in raw_mids if x)
+                elif isinstance(raw_mids, str) and raw_mids.strip():
+                    cands.extend(x.strip() for x in re.split(r"[\s,]+", raw_mids.strip()) if x.strip())
+                elif m.get("pmcid"):
+                    cands.append(str(m["pmcid"]))
+                for pid in cands:
+                    if PMCID_RE.fullmatch(pid) and pid not in seen_tv_ids:
+                        seen_tv_ids.add(pid)
+                        paper_ids.append(pid)
             if paper_ids and hasattr(api, "dispatch_trusted_verifications"):
                 try:
                     api.dispatch_trusted_verifications(
@@ -1996,6 +2023,9 @@ def run_merge_worker(
                         f"::warning::Trusted verifications dispatch failed after merge batch: {_sanitize_merge_detail(str(exc))}",
                         file=sys.stderr,
                     )
+        tracker = getattr(api, "tracker", None)
+        if tracker is not None and hasattr(tracker, "set_batch_telemetry"):
+            tracker.set_batch_telemetry(batch_size=len(ordered), merged_count=len(merged))
         if hasattr(api, "set_paper_context"):
             api.set_paper_context(None)
 

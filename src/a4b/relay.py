@@ -34,6 +34,85 @@ UNSUPPORTED_FACT_MAX_CHARS: dict[str, int] = {
     "sample_url": 512,
 }
 
+RELAY_STAGES: tuple[str, ...] = (
+    "EXTRACT",
+    "SCOUT",
+    "ADAPTER_DRAFT",
+    "ADAPTER_RUN",
+    "VERIFY",
+    "AUDIT",
+)
+
+UNIT_KIND_TO_RELAY_STAGE: dict[str, str] = {
+    "triage": "SCOUT",
+    "claims_slice": "EXTRACT",
+    "supp_claims_slice": "EXTRACT",
+    "citations": "EXTRACT",
+    "author_table": "EXTRACT",
+    "dataset_reanalysis": "ADAPTER_DRAFT",
+    "auxiliary_data": "SCOUT",
+    "paper_check": "VERIFY",
+}
+
+BLOCKER_HEADINGS: tuple[str, ...] = (
+    "no_route_for_data",
+    "no_reader_for_file",
+    "no_scale_fits",
+    "unresolved_identifier",
+    "uncovered_rule",
+    "unfixable_check_failure",
+    "model_declined_paper",
+)
+
+BLOCKER_HEADING_TEXT: dict[str, str] = {
+    "no_route_for_data": "no route for this kind of data",
+    "no_reader_for_file": "no reader for this file",
+    "no_scale_fits": "no scale fits",
+    "unresolved_identifier": "an identifier that will not resolve",
+    "uncovered_rule": "a rule that does not cover the case",
+    "unfixable_check_failure": "a check that fails for a reason the agent cannot fix",
+    "model_declined_paper": "the model declined the paper",
+}
+
+BLOCKER_TO_RELAY_OUTCOME: dict[str, str | None] = {
+    "no_route_for_data": "DATA_NOT_DEPOSITED",
+    "no_reader_for_file": UNSUPPORTED_FORMAT_OUTCOME,
+    "no_scale_fits": UNSUPPORTED_FORMAT_OUTCOME,
+    "unresolved_identifier": None,
+    "uncovered_rule": "REPLICATES_UNIDENTIFIABLE",
+    "unfixable_check_failure": "NEEDS_HPC_EXECUTION",
+    "model_declined_paper": None,
+}
+
+BLOCKER_TO_DESK_REASON: dict[str, str | None] = {
+    "no_route_for_data": "other",
+    "no_reader_for_file": "other",
+    "no_scale_fits": "other",
+    "unresolved_identifier": None,
+    "uncovered_rule": "other",
+    "unfixable_check_failure": "other",
+    "model_declined_paper": "declined",
+}
+
+
+def relay_stage_for_unit_kind(kind: str) -> str:
+    """Return the canonical relay_note stage for a work-unit kind."""
+    if kind not in UNIT_KIND_TO_RELAY_STAGE:
+        raise ValueError(f"Unknown unit kind: {kind!r}")
+    return UNIT_KIND_TO_RELAY_STAGE[kind]
+
+
+def relay_mapping_for_blocker(blocker: str) -> dict[str, str | None]:
+    """Return PROCEDURE heading, relay_note outcome, and desk release reason for a canonical blocker."""
+    if blocker not in BLOCKER_HEADING_TEXT:
+        raise ValueError(f"Unknown blocker heading: {blocker!r}")
+    return {
+        "blocker": blocker,
+        "procedure_heading": BLOCKER_HEADING_TEXT[blocker],
+        "relay_outcome": BLOCKER_TO_RELAY_OUTCOME[blocker],
+        "desk_release_reason": BLOCKER_TO_DESK_REASON[blocker],
+    }
+
 
 def _is_ip_literal(host: str) -> bool:
     try:

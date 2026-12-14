@@ -58,6 +58,8 @@ jobs:
     outputs:
       proceed: ${{ steps.preflight.outputs.proceed }}
     steps:
+      - name: Record gate job start epoch
+        run: echo "JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
@@ -123,6 +125,8 @@ jobs:
       proceed: ${{ steps.pushbound.outputs.proceed }}
       skip_queue: ${{ steps.pushbound.outputs.skip_queue }}
     steps:
+      - name: Record gate job start epoch
+        run: echo "JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: main
@@ -201,7 +205,7 @@ jobs:
         startsWith(github.event.comment.body, 'a4b-approve ')) ||
        github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     permissions:
       contents: read
       pull-requests: read
@@ -213,9 +217,13 @@ jobs:
       verdict: ${{ steps.check.outputs.verdict }}
       checked_sha: ${{ steps.check.outputs.checked_sha }}
       pmcid: ${{ steps.check.outputs.pmcid }}
+      pmcids: ${{ steps.check.outputs.pmcids }}
+      pass_pmcids: ${{ steps.check.outputs.pass_pmcids }}
       claims_hash: ${{ steps.check.outputs.claims_hash }}
       summary_b64: ${{ steps.check.outputs.summary_b64 }}
     steps:
+      - name: Record gate job start epoch
+        run: echo "JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
@@ -279,6 +287,9 @@ jobs:
           if [ -n "$COMMENT_ID" ]; then
             args+=(--comment-id "$COMMENT_ID")
           fi
+          if [ -n "${JOB_START_EPOCH:-}" ]; then
+            args+=(--job-start-epoch "$JOB_START_EPOCH")
+          fi
           python -I scripts/ci_paper_gate.py check "${args[@]}"
       - name: Upload paper gate verdict artifact
         if: ${{ !cancelled() && steps.check.outputs.verdict != '' && steps.check.outputs.verdict != 'tooling' }}
@@ -319,6 +330,8 @@ jobs:
       contents: read
       pull-requests: write
     steps:
+      - name: Record gate job start epoch
+        run: echo "JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
@@ -390,6 +403,8 @@ jobs:
       group: paper-gate-queue-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
       cancel-in-progress: false
     steps:
+      - name: Record gate job start epoch
+        run: echo "JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: main

@@ -1069,6 +1069,7 @@ def test_gate_new_with_data_suggest_and_real_staged_check_paper_with_completenes
     (repo / "scripts").mkdir()
     (repo / "scripts" / "check_path_leaks.py").write_text("# stub\n", encoding="utf-8")
     (repo / "imports" / "open_targets_open_core" / "MONDO_0001734").mkdir(parents=True)
+    (repo / "imports" / "open_targets_open_core" / "MONDO_0001734" / ".gitkeep").write_text("", encoding="utf-8")
     (repo / "imports" / "open_targets_open_core" / "diseases.txt").write_text("MONDO_0001734\n", encoding="utf-8")
     subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True)
     subprocess.run(["git", "-C", str(repo), "commit", "-qm", "init"], check=True)

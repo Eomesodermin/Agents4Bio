@@ -40,9 +40,13 @@ def _add_suggest_term(sub: argparse._SubParsersAction) -> argparse.ArgumentParse
         default=None,
         help=(
             "Proposal type (synonym_or_alias_for_existing_id, new_ontology_term, "
-            "species_gene_table, map_inclusion_or_tier2_alias, protein_family_or_group)"
+            "new_concept_card, species_gene_table, map_inclusion_or_tier2_alias, protein_family_or_group)"
         ),
     )
+    p_st.add_argument("--short-definition", default=None, help="Candidate 20-600 char definition for new_concept_card")
+    p_st.add_argument("--source-id", default=None, help="Published DOI, PMCID, or PMID for new_concept_card")
+    p_st.add_argument("--source-citation", default=None, help="Published bibliographic citation for new_concept_card")
+    p_st.add_argument("--source-year", type=int, default=None, help="Publication year for new_concept_card source")
     p_st.add_argument(
         "--candidate-id",
         "--candidate-curie",
@@ -161,6 +165,10 @@ def _run_suggest_term(args: argparse.Namespace) -> int:
             force_reopen=args.force_reopen,
             offline_force=args.offline_force,
             use_cache=not args.no_cache,
+            short_definition=args.short_definition,
+            source_id=args.source_id,
+            source_citation=args.source_citation,
+            source_year=args.source_year,
         )
         assert_json_no_leaks(result, "suggest-term stdout")
     except (TermProposalError, SubmitError) as exc:

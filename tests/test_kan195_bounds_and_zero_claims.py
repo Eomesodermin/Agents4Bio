@@ -46,6 +46,7 @@ def _load_valid() -> dict[str, Any]:
     docs["experiments"]["paper_id"] = PMCID
     docs["claims"]["paper_id"] = PMCID
     docs["claims"]["citations"] = []
+    docs["claims"]["claims"][2]["object"]["id"] = "EFO:0000638"
     return docs
 
 

@@ -54,7 +54,18 @@ EXPECTED_COMMAND_GROUPS: dict[str, tuple[str, ...]] = {
         "route-c-fetch",
         "check-route-c",
     ),
-    "check": ("check-paper", "sentence-locator", "sentence-hash", "make-verify", "compare-blind", "handback-summary", "ground-claims"),
+    "check": (
+        "check-paper",
+        "sentence-locator",
+        "sentence-hash",
+        "make-verify",
+        "compare-blind",
+        "handback-summary",
+        "ground-claims",
+        "cut-paper",
+        "check-unit",
+        "check-units",
+    ),
     "compiler": (
         "compile",
         "question-view",
@@ -254,6 +265,9 @@ def test_cli_module_decomposition_and_packaging() -> None:
 
     assert seen_cmds == set(ALL_EXPECTED_COMMAND_ORDER) | {
         "ground-claims",
+        "cut-paper",
+        "check-unit",
+        "check-units",
         "freeze-quests",
         "confirm-sample",
         "confirm-template",
@@ -446,6 +460,9 @@ def test_cli_facade_delattr_propagates_and_restores(monkeypatch: pytest.MonkeyPa
 def test_cli_help_and_unknown_dispatch(capsys: pytest.CaptureFixture[str]) -> None:
     extra_commands = (
         "ground-claims",
+        "cut-paper",
+        "check-unit",
+        "check-units",
         "freeze-quests",
         "confirm-sample",
         "confirm-template",
@@ -454,6 +471,9 @@ def test_cli_help_and_unknown_dispatch(capsys: pytest.CaptureFixture[str]) -> No
     )
     extra_help = {
         "ground-claims": (0, ("paper_dir", "--text-cache", "--sentences", "--claims", "--out", "--dry-run", "--json")),
+        "cut-paper": (0, ("paper_dir", "--triage", "--out", "--merge-existing", "--dry-run", "--validate-only", "--paper-rel", "--json")),
+        "check-unit": (0, ("paper_dir", "--unit", "--units-file", "--triage-file", "--text", "--no-fetch", "--verify-licence", "--update-status", "--json")),
+        "check-units": (0, ("paper_dir", "--units-file", "--triage-file", "--text", "--fetch", "--no-fetch", "--verify-licence", "--allow-open-units", "--no-verify-done", "--json")),
         "freeze-quests": (0, ("--papers-root", "--quests-file", "--completions-file", "--cache-dir", "--json")),
         "confirm-sample": (0, ("paper", "--reviewer-id", "--papers-root")),
         "confirm-template": (0, ("paper", "--reviewer", "--reviewer-id", "--model", "--papers-root")),
@@ -521,7 +541,17 @@ def test_cli_subprocess_entrypoint_and_exit_codes() -> None:
     assert top.returncode == 0, top.stderr
     assert "{" + ",".join(
         ALL_EXPECTED_COMMAND_ORDER
-        + ("ground-claims", "freeze-quests", "confirm-sample", "confirm-template", "check-confirmation", "confirm-claim")
+        + (
+            "ground-claims",
+            "cut-paper",
+            "check-unit",
+            "check-units",
+            "freeze-quests",
+            "confirm-sample",
+            "confirm-template",
+            "check-confirmation",
+            "confirm-claim",
+        )
     ) + "}" in top.stdout
 
     nxt = run_cli("next", "--help")

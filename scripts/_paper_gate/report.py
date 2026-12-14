@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import math
+import re
 import sys
 from typing import Any
 
@@ -12,6 +13,7 @@ from _paper_gate.common import (
     APP_BOT_LOGIN,
     BACKTICK_RUN_RE,
     BODY_HASH_RE,
+    BOT_PR_NUMBER_RE,
     GATE_LABELS,
     GITHUB_ACTIONS_BOT_ID,
     GITHUB_ACTIONS_BOT_LOGIN,
@@ -21,11 +23,17 @@ from _paper_gate.common import (
     MAX_INT_TEXT,
     MENTION_RE,
     MERGE_STATUS_403,
+    MERGE_STATUS_ALREADY,
     MERGE_STATUS_DUP,
+    MERGE_STATUS_PARTIAL,
     MERGE_STATUS_STALE,
+    NEED_OWNER_SUBTYPES,
+    PAPER_VERDICTS,
+    PMCID_RE,
     RETRY_STATUSES,
     SHA_RE,
     STICKY_MARKER,
+    VALID_VERDICTS,
     _parse_iso_utc,
     _sanitize_merge_detail,
     decode_summary,
@@ -115,9 +123,357 @@ def _format_completeness_summary(comp: Any) -> str | None:
     return line + "."
 
 
+_TABLE_TOKEN_RE = re.compile(r"[^A-Za-z0-9_.-]+")
+_FOOTER_MODE_RE = re.compile(r"^[a-z_]+$")
+
+
+def _parse_pmcid_set(raw: Any) -> set[str]:
+    if isinstance(raw, str):
+        tokens = [tok.strip() for tok in re.split(r"[\s,]+", raw.strip()) if tok.strip()]
+    elif isinstance(raw, (list, tuple, set)):
+        tokens = [str(tok).strip() for tok in raw if str(tok).strip()]
+    else:
+        return set()
+    return {tok for tok in tokens if PMCID_RE.fullmatch(tok)}
+
+
+def _safe_table_token(raw: Any, *, allowed: tuple[str, ...] | None = None, fallback: str = "-") -> str:
+    if allowed is not None:
+        return raw if isinstance(raw, str) and raw in allowed else fallback
+    if not isinstance(raw, str):
+        return fallback
+    cleaned = _TABLE_TOKEN_RE.sub("_", raw.strip()).strip("_")
+    return cleaned[:48] if cleaned else fallback
+
+
+def _format_batch_completeness_note(comp: Any) -> str | None:
+    if not isinstance(comp, dict) or comp.get("status") != "checked":
+        return None
+    n_claims = _coerce_summary_int(comp.get("n_claims"))
+    n_figs = _coerce_summary_int(comp.get("n_figures"))
+    n_tables = _coerce_summary_int(comp.get("n_tables"))
+    word_count = _coerce_summary_int(comp.get("word_count"))
+    return f"{n_claims} claims, {n_figs} figs, {n_tables} tables (~{word_count:,} words)"
+
+
+def _format_batch_notes(
+    r_verdict: str,
+    r_subtype: str | None,
+    r_comp: Any,
+    *,
+    is_merged: bool,
+    is_dropped: bool,
+    stale_checker: bool,
+    bot_pr_number: int | None,
+    merge_sha: str | None,
+) -> str:
+    """Format the Markdown table Notes cell strictly from the fixed static vocabulary."""
+    if stale_checker and r_verdict == "pass":
+        return "stale checker on main; queued for re-gate"
+    if is_dropped:
+        return "dropped at merge re-verify (see details below)"
+    if r_verdict == "already_merged":
+        return "already merged on main"
+    if r_verdict == "fail":
+        return "validation failed (see details below)"
+    if r_verdict == "not_checked":
+        return "transient fetch/timeout; queued for auto-retry"
+    if r_verdict == "need_owner":
+        safe_sub = _safe_table_token(r_subtype, allowed=NEED_OWNER_SUBTYPES, fallback="owner_flag")
+        return f"{safe_sub} (see details below)"
+    comp_note = _format_batch_completeness_note(r_comp)
+    if is_merged:
+        if bot_pr_number is not None and merge_sha:
+            m_note = f"merged (PR #{bot_pr_number}, `{merge_sha[:12]}`)"
+        elif merge_sha:
+            m_note = f"merged (`{merge_sha[:12]}`)"
+        else:
+            m_note = "merged"
+        return f"{m_note}; {comp_note}" if comp_note else m_note
+    return comp_note if comp_note else "passed checks"
+
+
+def _render_batch_sticky_comment(verdict: str, checked_sha: str, summary: dict[str, Any]) -> str:
+    raw_results = summary.get("results")
+    results_list = sorted(
+        [r for r in raw_results if isinstance(r, dict)],
+        key=lambda r: (str(r.get("pmcid") or ""), str(r.get("folder") or "")),
+    )
+    mode = str(summary.get("mode") or "batch")
+    footer_mode = mode if _FOOTER_MODE_RE.fullmatch(mode) else "batch"
+    raw_body_hash = summary.get("body_hash")
+    body_hash = raw_body_hash if isinstance(raw_body_hash, str) and BODY_HASH_RE.fullmatch(raw_body_hash) else None
+    merged = summary.get("merged") is True
+    merge_403 = summary.get("merge_403") is True
+    worker_status = summary.get("worker_status")
+    behind_main = summary.get("behind_main") is True or worker_status == "behind_main"
+    stale_checker = summary.get("stale_checker") is True
+    stale_base = summary.get("stale_base") is True or worker_status == "stale_base"
+    no_passed_verdict = summary.get("no_passed_verdict") is True or worker_status == "no_passed_verdict"
+    stale_main_sha = summary.get("stale_main_sha")
+    pr_number = summary.get("pr_number")
+    pr_arg = str(pr_number) if isinstance(pr_number, int) and not isinstance(pr_number, bool) and pr_number > 0 else "<pr-number>"
+
+    dropped_set = _parse_pmcid_set(summary.get("dropped_pmcids"))
+    merged_set = _parse_pmcid_set(summary.get("merged_pmcids"))
+    if not merged_set and verdict == "merge" and merged:
+        merged_set = {
+            str(r.get("pmcid"))
+            for r in results_list
+            if isinstance(r.get("pmcid"), str) and PMCID_RE.fullmatch(r["pmcid"]) and r.get("verdict") == "pass" and r["pmcid"] not in dropped_set
+        }
+
+    raw_bot_pr = summary.get("bot_pr_number")
+    bot_pr_num: int | None = None
+    if isinstance(raw_bot_pr, int) and not isinstance(raw_bot_pr, bool) and 1 <= raw_bot_pr <= 999_999_999:
+        bot_pr_num = raw_bot_pr
+    elif isinstance(raw_bot_pr, str) and BOT_PR_NUMBER_RE.fullmatch(raw_bot_pr) and raw_bot_pr != "":
+        bot_pr_num = int(raw_bot_pr)
+
+    raw_merge_sha = summary.get("merge_sha")
+    merge_sha = raw_merge_sha if isinstance(raw_merge_sha, str) and SHA_RE.fullmatch(raw_merge_sha) else None
+
+    dropped_reasons_map = summary.get("dropped_reasons") if isinstance(summary.get("dropped_reasons"), dict) else {}
+
+    n_total = len(results_list)
+    n_pass = 0
+    n_fail = 0
+    n_nc = 0
+    n_owner = 0
+    n_am = 0
+    n_merged = 0
+    n_dropped = 0
+    any_unmerged_not_checked = False
+
+    table_rows: list[str] = [
+        "| Paper | Type | Verdict | Notes |",
+        "|---|---|---|---|",
+    ]
+    detail_items: list[tuple[str, str, list[str]]] = []
+
+    for r in results_list:
+        raw_pmcid = r.get("pmcid")
+        safe_pmcid = raw_pmcid if isinstance(raw_pmcid, str) and PMCID_RE.fullmatch(raw_pmcid) else _safe_table_token(r.get("folder"), fallback="unknown")
+        safe_kind = _safe_table_token(r.get("kind"), fallback="entry")
+        r_verdict = _safe_table_token(r.get("verdict"), allowed=PAPER_VERDICTS, fallback="fail")
+        r_subtype = r.get("subtype") if isinstance(r.get("subtype"), str) else None
+        is_dropped = safe_pmcid in dropped_set
+        is_merged = (safe_pmcid in merged_set) and not is_dropped
+
+        if r_verdict == "pass":
+            n_pass += 1
+        elif r_verdict == "fail":
+            n_fail += 1
+        elif r_verdict == "not_checked":
+            n_nc += 1
+            if not is_merged:
+                any_unmerged_not_checked = True
+        elif r_verdict == "need_owner":
+            n_owner += 1
+        elif r_verdict == "already_merged":
+            n_am += 1
+        if is_merged:
+            n_merged += 1
+        if is_dropped:
+            n_dropped += 1
+
+        notes = _format_batch_notes(
+            r_verdict,
+            r_subtype,
+            r.get("completeness"),
+            is_merged=is_merged,
+            is_dropped=is_dropped,
+            stale_checker=stale_checker,
+            bot_pr_number=bot_pr_num,
+            merge_sha=merge_sha,
+        )
+        table_rows.append(f"| `{safe_pmcid}` | `{safe_kind}` | `{r_verdict}` | {notes} |")
+
+        if r_verdict != "pass" or is_dropped:
+            row_reasons = [str(x) for x in (r.get("reasons") or []) if str(x)]
+            if is_dropped and safe_pmcid in dropped_reasons_map:
+                extra_dr = dropped_reasons_map[safe_pmcid]
+                if isinstance(extra_dr, list):
+                    row_reasons.extend(str(x) for x in extra_dr if str(x))
+                elif isinstance(extra_dr, str) and extra_dr:
+                    row_reasons.append(extra_dr)
+            if row_reasons:
+                detail_items.append((safe_pmcid, "dropped" if is_dropped else r_verdict, row_reasons))
+
+    if n_total == 0:
+        headline = f"**Batch paper gate: {verdict}** (`{checked_sha[:12]}`)."
+    else:
+        summary_bits: list[str] = []
+        if n_am == n_total:
+            summary_bits.append(f"{n_total}/{n_total} already merged")
+        elif n_merged > 0:
+            if n_dropped == 0 and n_merged == n_pass:
+                summary_bits.append(f"{n_pass}/{n_total} passed (merged)")
+            else:
+                summary_bits.append(f"{n_pass}/{n_total} passed ({n_merged} merged)")
+        else:
+            summary_bits.append(f"{n_pass}/{n_total} passed")
+        if n_dropped > 0:
+            summary_bits.append(f"{n_dropped} dropped at merge")
+        if n_fail > 0:
+            summary_bits.append(f"{n_fail} failed")
+        if n_nc > 0:
+            summary_bits.append(f"{n_nc} not checked")
+        if n_owner > 0:
+            summary_bits.append(f"{n_owner} needs owner")
+        if n_am > 0 and n_am != n_total:
+            summary_bits.append(f"{n_am} already merged")
+        headline = f"**Batch paper gate: {', '.join(summary_bits)}** (`{checked_sha[:12]}`)."
+
+    prefix_parts = [STICKY_MARKER, headline]
+    if n_total > 0:
+        prefix_parts.append("\n".join(table_rows))
+
+    suffix_parts: list[str] = []
+    if summary.get("post_merge_failed"):
+        suffix_parts.append("Note: post-merge verification reported a failure; see details below.")
+    if merge_403:
+        suffix_parts.append(
+            f"To update this branch with `main`, run `gh pr update-branch {pr_arg}` or press **Update branch** "
+            "on GitHub; the paper gate will re-run automatically once updated. "
+            "(HTTP 403 on merge is commonly caused by a fork branch behind `main` across workflow changes, "
+            "though 403 can also have other causes such as branch protection or permissions.)"
+        )
+    elif behind_main:
+        suffix_parts.append(
+            f"This branch is behind `main`. Run `gh pr update-branch {pr_arg}` or press **Update branch** "
+            "on GitHub; the paper gate will re-run automatically once updated."
+        )
+    if stale_checker or stale_base or no_passed_verdict:
+        if stale_checker:
+            suffix_parts.append(
+                "Main updated in checker, schema, or workflow files since this pull request was checked; "
+                "a fresh paper gate check is queued automatically."
+            )
+        elif stale_base:
+            suffix_parts.append(
+                "Main updated in an overlapping paper or path (or this branch fell behind main) since this pull request "
+                "was checked; a fresh paper gate check is queued automatically."
+            )
+        else:
+            suffix_parts.append(
+                "No usable paper gate verdict artifact was found for this commit (e.g., expired or outside the run window); "
+                "a fresh paper gate check is queued automatically."
+            )
+        if isinstance(stale_main_sha, str) and SHA_RE.fullmatch(stale_main_sha):
+            suffix_parts.append(f"<!-- a4b-stale-main: {stale_main_sha} -->")
+    if any_unmerged_not_checked or summary.get("not_checked"):
+        suffix_parts.append(
+            "If Europe PMC was temporarily unavailable or a check timed out, the gate retries automatically "
+            "(up to 2 retries per 24 hours; retries reset after 24 hours), or close and reopen this pull request to re-run now."
+        )
+    elif summary.get("retry_status") in RETRY_STATUSES and not merge_403:
+        suffix_parts.append(
+            "The merge step did not finish for a reason outside this pull request, such as another merge landing first. "
+            "The gate retries automatically (up to 2 retries per 24 hours); no action is needed."
+        )
+    if summary.get("pages_dispatch_failed"):
+        suffix_parts.append("Note: automatic site rebuild dispatch failed; the scheduled rebuild will pick up this entry.")
+
+    footer_bits = [f"mode: {footer_mode}", f"sha: {checked_sha}"]
+    if body_hash:
+        footer_bits.append(f"body: {body_hash}")
+    retry_status = "not_checked" if (any_unmerged_not_checked or summary.get("not_checked")) else summary.get("retry_status")
+    if merge_403:
+        footer_bits.append(f"status: {MERGE_STATUS_403}")
+    elif behind_main:
+        footer_bits.append("status: behind_main")
+    elif stale_checker:
+        footer_bits.append(f"status: {MERGE_STATUS_STALE}")
+    elif stale_base:
+        footer_bits.append("status: stale_base")
+    elif no_passed_verdict:
+        footer_bits.append("status: no_passed_verdict")
+    elif retry_status in RETRY_STATUSES:
+        footer_bits.append(f"status: {retry_status}")
+    elif isinstance(worker_status, str) and worker_status in ("merge_conflict", "verification_failed", MERGE_STATUS_DUP):
+        footer_bits.append(f"status: {worker_status}")
+    footer = "_" + " · ".join(footer_bits) + "_"
+    suffix_parts.append(footer)
+
+    top_reasons = [str(r) for r in (summary.get("reasons") or []) if str(r)]
+    if len(results_list) == 1 and detail_items:
+        r0_reasons = set(detail_items[0][2])
+        top_reasons = [r for r in top_reasons if r not in r0_reasons]
+    if top_reasons:
+        safe_pr_verdict = _safe_table_token(verdict, allowed=VALID_VERDICTS, fallback="fail")
+        detail_items.append(("PR", safe_pr_verdict, top_reasons))
+
+    prefix_text = "\n\n".join(prefix_parts)
+    suffix_text = "\n\n".join(suffix_parts)
+    detail_blocks: list[str] = []
+
+    if detail_items:
+        remaining = MAX_COMMENT_CHARS - len(prefix_text) - len(suffix_text) - 8
+        n_items = len(detail_items)
+        if remaining > 0 and n_items > 0:
+            per_paper_budget = max(400, remaining // n_items)
+            if per_paper_budget * n_items > remaining:
+                per_paper_budget = max(1, remaining // n_items)
+            trunc_marker = "\n...(truncated)"
+            for d_pmcid, d_verdict, d_reasons in detail_items:
+                heading = f"**`{d_pmcid}` ({d_verdict}):**"
+                raw_text = "\n".join(f"- {_break_mentions(r)}" for r in d_reasons)
+                candidate = raw_text
+                fence = _safe_fence(candidate)
+                wrapper_len = len(heading) + 1 + len(fence) + len("text\n") + 1 + len(fence) + 2
+                text_budget = per_paper_budget - wrapper_len
+                if text_budget <= 0 or len(candidate) > text_budget:
+                    min_wrapper = len(heading) + 1 + 3 + len("text\n") + 1 + 3 + 2
+                    hi = min(len(raw_text), max(0, per_paper_budget - min_wrapper))
+                    while hi > 0:
+                        if hi < len(raw_text):
+                            candidate = (
+                                raw_text[: hi - len(trunc_marker)] + trunc_marker
+                                if hi > len(trunc_marker)
+                                else raw_text[:hi]
+                            )
+                        else:
+                            candidate = raw_text
+                        fence = _safe_fence(candidate)
+                        wrapper_len = len(heading) + 1 + len(fence) + len("text\n") + 1 + len(fence) + 2
+                        text_budget = per_paper_budget - wrapper_len
+                        if text_budget > 0 and len(candidate) <= text_budget:
+                            break
+                        if text_budget > 0:
+                            hi = min(hi - 1, text_budget)
+                        else:
+                            hi //= 2
+                    else:
+                        text_budget = 0
+                if text_budget > 0:
+                    detail_blocks.append(f"{heading}\n{fence}text\n{candidate}\n{fence}")
+                else:
+                    detail_blocks.append(f"{heading} ...(truncated)")
+
+    parts = [prefix_text, *detail_blocks, suffix_text]
+    body = "\n\n".join(parts)
+    if len(body) > MAX_COMMENT_CHARS:
+        keep = max(0, MAX_COMMENT_CHARS - len(footer) - len("\n\n...(truncated)\n\n"))
+        body = body[:keep] + "\n\n...(truncated)\n\n" + footer
+    return body
+
+
 def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: dict[str, Any]) -> str:
     """Render a hardened sticky comment with safe fencing, broken @-mentions, and anchored footer."""
     mode = summary.get("mode") or "entry"
+    raw_results = summary.get("results")
+    results_list = [r for r in raw_results if isinstance(r, dict)] if isinstance(raw_results, list) else []
+    is_batch = (
+        mode == "batch"
+        or verdict == "partial_merge"
+        or len(results_list) > 1
+        or bool(summary.get("merged_pmcids"))
+        or bool(summary.get("dropped_pmcids"))
+    )
+    if is_batch:
+        return _render_batch_sticky_comment(verdict, checked_sha, summary)
+
     reasons = [str(r) for r in (summary.get("reasons") or [])]
     merged = summary.get("merged") is True
     raw_body_hash = summary.get("body_hash")
@@ -372,37 +728,74 @@ def run_report(
     merge_status: str = "",
     merge_detail: str = "",
     pages_dispatched: str = "",
+    merged_pmcids: str = "",
+    dropped_pmcids: str = "",
+    bot_pr_number: str = "",
+    merge_sha: str = "",
 ) -> None:
     """Update labels and sticky comment for the checked head SHA."""
     validate_output_token("verdict", verdict)
     validate_sha(checked_sha)
     if pmcid:
         validate_pmcid(pmcid)
+    if merged_pmcids:
+        validate_output_token("merged_pmcids", merged_pmcids)
+    if dropped_pmcids:
+        validate_output_token("dropped_pmcids", dropped_pmcids)
+    if bot_pr_number:
+        validate_output_token("bot_pr_number", bot_pr_number)
+    if merge_sha:
+        validate_output_token("merge_sha", merge_sha)
     if verdict == "tooling":
         return
+
+    summary = decode_summary(summary_b64)
+    summary.setdefault("pr_number", pr_number)
+    if merged_pmcids:
+        summary["merged_pmcids"] = merged_pmcids
+    if dropped_pmcids:
+        summary["dropped_pmcids"] = dropped_pmcids
+    if bot_pr_number:
+        summary["bot_pr_number"] = int(bot_pr_number)
+    if merge_sha:
+        summary["merge_sha"] = merge_sha
+
+    raw_results = summary.get("results")
+    results_list = [r for r in raw_results if isinstance(r, dict)] if isinstance(raw_results, list) else []
+    batch_size = _coerce_summary_int(summary.get("batch_size"), 0)
+    if batch_size <= 0 and results_list:
+        batch_size = len(results_list)
+    if batch_size <= 0 and pmcid:
+        batch_size = 1
 
     if hasattr(api, "set_paper_context"):
         api.set_paper_context(pmcid or f"PR#{pr_number}")
     tracker = getattr(api, "tracker", None)
     if tracker is not None:
-        tracker.set_papers_count(1 if pmcid else 0)
+        tracker.set_papers_count(batch_size)
 
     pr = api.get_pr(pr_number)
     current_head = (pr.get("head") or {}).get("sha")
     if pr.get("state") == "open" and current_head != checked_sha:
         return
 
-    summary = decode_summary(summary_b64)
-    summary.setdefault("pr_number", pr_number)
     effective_verdict = verdict
     pr_is_merged = bool(pr.get("merged") or pr.get("merged_at"))
-    if verdict == "merge":
+    is_batch = (
+        summary.get("mode") == "batch"
+        or verdict == "partial_merge"
+        or len(results_list) > 1
+        or bool(summary.get("merged_pmcids"))
+        or bool(summary.get("dropped_pmcids"))
+    )
+
+    if verdict in ("merge", "partial_merge"):
         if merge_result == "success":
             summary["merged"] = True
             if pages_dispatched == "false":
                 summary["pages_dispatch_failed"] = True
         elif merge_result and merge_result != "skipped":
-            if pr_is_merged:
+            if pr_is_merged or merge_status in (MERGE_STATUS_PARTIAL, MERGE_STATUS_ALREADY):
                 summary["merged"] = True
                 summary["post_merge_failed"] = True
                 if merge_status == MERGE_STATUS_DUP:
@@ -421,26 +814,82 @@ def run_report(
                     f"merge returned HTTP 403; sync with main (`gh pr update-branch {pr_number}` or press Update branch) "
                     "and note 403 can also have other causes"
                 )
+            elif merge_status == MERGE_STATUS_STALE:
+                effective_verdict = "fail"
+                summary["stale_checker"] = True
             else:
                 effective_verdict = "fail"
                 summary["retry_status"] = "merge_cancelled" if merge_result == "cancelled" else "merge_failed"
                 summary.setdefault("reasons", []).append(f"merge job did not succeed (result={merge_result})")
 
-    desired_label: str | None = {
-        "merge": "checked",
-        "suggest": "suggestion",
-        "flag": "needs-owner",
-        "fail": None,
-    }[effective_verdict]
-    if pr_is_merged and merge_status == MERGE_STATUS_DUP:
-        desired_label = "needs-owner"
+    merged_set = _parse_pmcid_set(summary.get("merged_pmcids"))
+    dropped_set = _parse_pmcid_set(summary.get("dropped_pmcids"))
+    if not merged_set and effective_verdict == "merge" and summary.get("merged") is True and not is_batch:
+        if pmcid:
+            merged_set = {pmcid}
+    if not merged_set and effective_verdict == "merge" and merge_result == "success" and results_list:
+        merged_set = {
+            str(r.get("pmcid"))
+            for r in results_list
+            if isinstance(r.get("pmcid"), str) and PMCID_RE.fullmatch(r["pmcid"]) and r.get("verdict") == "pass" and r["pmcid"] not in dropped_set
+        }
+
+    if tracker is not None and hasattr(tracker, "set_batch_telemetry"):
+        tracker.set_batch_telemetry(batch_size=batch_size, merged_count=len(merged_set))
+
+    desired_labels: set[str]
+    if not is_batch and effective_verdict != "partial_merge":
+        single_label = {
+            "merge": "checked",
+            "suggest": "suggestion",
+            "flag": "needs-owner",
+            "fail": None,
+        }[effective_verdict]
+        if pr_is_merged and merge_status == MERGE_STATUS_DUP:
+            single_label = "needs-owner"
+        desired_labels = {single_label} if single_label else set()
+    else:
+        any_unmerged_need_owner = any(
+            r.get("verdict") == "need_owner" and r.get("pmcid") not in merged_set
+            for r in results_list
+        )
+        non_am_pmcids = {
+            str(r.get("pmcid"))
+            for r in results_list
+            if r.get("verdict") != "already_merged" and r.get("pmcid")
+        }
+        if merge_result != "" or merged_set or dropped_set:
+            if merged_set and non_am_pmcids.issubset(merged_set) and merge_status != MERGE_STATUS_DUP:
+                desired_labels = {"checked"}
+            elif merged_set:
+                desired_labels = {"partial-merge"}
+                if any_unmerged_need_owner or merge_status == MERGE_STATUS_DUP:
+                    desired_labels.add("needs-owner")
+            elif merge_status == MERGE_STATUS_ALREADY and not non_am_pmcids:
+                desired_labels = {"checked"}
+            else:
+                desired_labels = {"needs-owner"} if (any_unmerged_need_owner or merge_status == MERGE_STATUS_DUP) else set()
+        else:
+            if effective_verdict == "merge":
+                desired_labels = {"checked"}
+            elif effective_verdict == "partial_merge":
+                desired_labels = {"partial-merge"}
+                if any_unmerged_need_owner:
+                    desired_labels.add("needs-owner")
+            elif effective_verdict == "suggest":
+                desired_labels = {"suggestion"}
+            elif effective_verdict == "flag":
+                desired_labels = {"needs-owner"}
+            else:
+                desired_labels = {"needs-owner"} if any_unmerged_need_owner else set()
 
     existing_labels = set(api.list_issue_labels(pr_number))
     for lb in GATE_LABELS:
-        if lb in existing_labels and lb != desired_label:
+        if lb in existing_labels and lb not in desired_labels:
             api.remove_label(pr_number, lb)
-    if desired_label and desired_label not in existing_labels:
-        api.add_labels(pr_number, [desired_label])
+    to_add = [lb for lb in GATE_LABELS if lb in desired_labels and lb not in existing_labels]
+    if to_add:
+        api.add_labels(pr_number, to_add)
 
     comment_body = render_sticky_comment(effective_verdict, pmcid, checked_sha, summary)
     total = pr.get("comments")

@@ -1973,16 +1973,9 @@ def _claim_direction_text(cl: dict[str, Any], *, directed: bool) -> str:
 
 def _can_render_claim_quote(paper: dict[str, Any], cl: dict[str, Any]) -> bool:
     """Fail-closed check: only render verbatim quotes on verified `open_access_reuse` claims without `quote_withheld`."""
-    if cl.get("quote_withheld"):
-        return False
-    p_status = paper.get("access_status")
-    if p_status != "open_access_reuse":
-        return False
-    c_status = cl.get("access_status")
-    if c_status is not None and c_status != "open_access_reuse":
-        return False
-    q = cl.get("quote")
-    return isinstance(q, str) and bool(q.strip())
+    from a4b.site import can_render_claim_quote
+
+    return can_render_claim_quote(paper, cl)
 
 
 def _fmt_stat_scalar(val: Any) -> str | None:
@@ -3748,6 +3741,25 @@ def _load_disease_pages_module(repo_root: Path) -> Any:
     return mod
 
 
+def _load_concept_pages_module(repo_root: Path) -> Any:
+    """Load `web/concept_pages.py` cleanly by file path without mutating `sys.path`."""
+    mod_path = repo_root / "web" / "concept_pages.py"
+    if mod_path.is_symlink() or not mod_path.is_file():
+        raise FileNotFoundError(f"required concept pages builder missing: {mod_path}")
+    mod_key = hashlib.sha256(str(mod_path.resolve()).encode("utf-8")).hexdigest()[:12]
+    mod_name = f"_a4b_web_concept_pages_{mod_key}"
+    cached = sys.modules.get(mod_name)
+    if cached is not None:
+        return cached
+    spec = importlib.util.spec_from_file_location(mod_name, mod_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"unable to load {mod_path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def _render_claims_map_network_stage(
     cm: dict[str, Any],
     nodes_by_id: dict[str, dict[str, Any]],
@@ -4237,6 +4249,14 @@ def _render_claims_map_body(
 
         has_oq = int(lk.get("open_question_count") or 0) > 0
         oq_meta_html = '<span class="obs-tag">Open question</span> &middot; ' if has_oq else ""
+        conceptual_badge_html = ""
+        if lk.get("is_conceptual"):
+            ct_lbl = (
+                "Operationalized concept"
+                if lk.get("conceptual_tier") == "operationalized_edge"
+                else "Theory / Interpretation"
+            )
+            conceptual_badge_html = f'<span class="obs-tag">{ct_lbl}</span> &middot; '
         oq_detail_html = (
             f'<div class="muted">Later papers with claims on this edge: {int(lk.get("later_papers_with_claims") or 0):,}</div>'
             if has_oq
@@ -4266,7 +4286,7 @@ def _render_claims_map_body(
             f"{variant_html}"
             f"</span>"
             f'<span class="claim-link-meta">'
-            f"{status_html} &middot; {oq_meta_html}{undirected_meta_html}{dir_summary}"
+            f"{status_html} &middot; {conceptual_badge_html}{oq_meta_html}{undirected_meta_html}{dir_summary}"
             f' &middot; <span>{lk["n_papers"]} {_plural(lk["n_papers"], "paper")}, {lk["n_claims"]} {_plural(lk["n_claims"], "claim")}</span>'
             f"</span>"
             f"</summary>"
@@ -4823,6 +4843,7 @@ def _render_shell(
             papers_href = "home.html#explore"
             desk_href = "home.html#explore"
             map_href = "claims_map.html"
+            concepts_href = "claims_map.html"
             quests_href = "home.html#quests"
             wt_href = "#walkthrough"
             points_href = "home.html#contributors"
@@ -4836,6 +4857,7 @@ def _render_shell(
             papers_href = "home.html#explore"
             desk_href = "home.html#explore"
             map_href = "#top"
+            concepts_href = "#top"
             quests_href = "home.html#quests"
             wt_href = "walkthrough.html"
             points_href = "home.html#contributors"
@@ -4849,6 +4871,7 @@ def _render_shell(
             papers_href = "#explore"
             desk_href = "#explore"
             map_href = "claims_map.html"
+            concepts_href = "claims_map.html"
             quests_href = "#quests"
             wt_href = "#walkthrough"
             points_href = "#contributors"
@@ -4871,6 +4894,7 @@ def _render_shell(
         papers_href = f"{prefix}papers/index.html"
         desk_href = f"{prefix}desk/index.html"
         map_href = f"{prefix}map/index.html"
+        concepts_href = f"{prefix}concepts/index.html"
         quests_href = f"{prefix}quests/index.html"
         wt_href = f"{prefix}walkthrough/index.html"
         points_href = f"{prefix}points/index.html"
@@ -4916,9 +4940,10 @@ def _render_shell(
       <button type="button" class="nav-menu-toggle" data-nav-menu-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Menu"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span class="nav-menu-label">Menu</span></button>
       <nav class="nav-bar" id="primary-nav" aria-label="Primary">
         <details class="nav-drop" name="nav-menu">
-          <summary class="{_drop_cls(('map', 'papers', 'desk', 'quests'))}">Map</summary>
+          <summary class="{_drop_cls(('map', 'papers', 'desk', 'quests', 'concepts'))}">Map</summary>
           <div class="nav-drop-menu">
             <a href="{e(map_href)}"{_cls("map")}><span class="nav-drop-title">Claims map</span><span class="nav-drop-sub">Interactive claim network &amp; links</span></a>
+            <a href="{e(concepts_href)}"{_cls("concepts")}><span class="nav-drop-title">Concepts</span><span class="nav-drop-sub">Accepted biological constructs &amp; theories</span></a>
             <a href="{e(papers_href)}"{_cls("papers")}><span class="nav-drop-title">Papers</span><span class="nav-drop-sub">All entered open-access papers</span></a>
             <a href="{e(desk_href)}"{_cls("desk")}><span class="nav-drop-title">Diseases</span><span class="nav-drop-sub">Observed &amp; open-core gene coverage by disease</span></a>
             <a href="{e(quests_href)}"{_cls("quests")}><span class="nav-drop-title">Missions &amp; Quests</span><span class="nav-drop-sub">Finite paper goals &amp; Completed-by walls</span></a>
@@ -8165,6 +8190,16 @@ def build_first_slice(
         if not disease_pages.SHARD_KEY_RE.fullmatch(d_rel):
             raise ValueError(f"invalid disease shard output key {d_rel!r}")
     extra_static_files.update(disease_shards)
+    concept_pages = _load_concept_pages_module(root)
+    concept_unreadable: list[dict[str, str]] = []
+    concepts_bundle = concept_pages.build_concepts_bundle(
+        root,
+        claims_map=export.get("claims_map"),
+        papers_root=resolved_papers_dir,
+        format_context_fn=_format_context_summary,
+        unreadable_out=concept_unreadable,
+    )
+    _merge_unreadable_entries(papers_meta, export, concept_unreadable)
     if export["claims_map"] is not None:
         map_mod = _load_map_network_module(root)
         graph_payload = map_mod.build_map_network_payload(export["claims_map"])
@@ -8511,6 +8546,22 @@ def build_first_slice(
             og_image_rel=og_image_rel,
             github_repo=github_repo,
         ),
+        "concepts/index.html": _render_shell(
+            "Concepts",
+            "concepts",
+            1,
+            concept_pages.render_concepts_index_hero(concepts_bundle),
+            concept_pages.render_concepts_index_body(concepts_bundle),
+            stamp,
+            with_hero_graph=False,
+            enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path="concepts/",
+            og_image_rel=og_image_rel,
+            og_title=f"Concepts | {SITE_NAME}",
+            github_repo=github_repo,
+        ),
         "join.txt": join_txt_content,
         **playbook_txt_endpoints,
         "robots.txt": _render_robots_txt(site_url),
@@ -8614,6 +8665,39 @@ def build_first_slice(
         )
         contributor_pages_count += 1
 
+    concepts_root = (out_path / "concepts").resolve()
+    concept_pages_count = 0
+    for c_item in concepts_bundle.get("entries") or []:
+        c_card = c_item["card"]
+        c_grouped = c_item["grouped"]
+        c_slug = str(c_card["slug"])
+        c_rel = f"concepts/{c_slug}/index.html"
+        c_target_dir = (out_path / "concepts" / c_slug).resolve()
+        if c_target_dir.parent != concepts_root or not concept_pages.CONCEPT_SLUG_RE.fullmatch(c_slug):
+            raise ValueError(f"unsafe concept slug {c_slug!r} for {c_card.get('concept_id')!r}")
+        c_rel_dir = f"concepts/{c_slug}/"
+        pages[c_rel] = _render_shell(
+            str(c_card["name"]),
+            "concepts",
+            2,
+            concept_pages.render_concept_detail_hero(c_card, c_grouped),
+            concept_pages.render_concept_detail_body(
+                c_card,
+                c_grouped,
+                viewer_paper_ids=viewer_paper_ids,
+            ),
+            stamp,
+            with_hero_graph=False,
+            enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path=c_rel_dir,
+            og_image_rel=og_image_rel,
+            og_title=f"{c_card['name']} ({c_card['concept_id']}) | {SITE_NAME}",
+            github_repo=github_repo,
+        )
+        concept_pages_count += 1
+
     pages["sitemap.xml"] = _render_sitemap_xml(
         [rel for rel in pages if rel.endswith(".html")],
         site_url=site_url,
@@ -8637,6 +8721,7 @@ def build_first_slice(
         "counts": export["counts"],
         "layers": export["layers"],
         "contributor_pages": contributor_pages_count,
+        "concept_pages": concept_pages_count,
     }
 
 

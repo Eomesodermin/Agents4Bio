@@ -378,7 +378,7 @@ All three are re-checked atomically against fresh `main` inside `merge` (and ser
 | `PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR` | `60` (`common.py:59`) | Counts PR workflow runs, not papers (60 runs/hr = up to `1,500` papers/hr at `N = 25`). Keep `60` until App token + turn-taking land. |
 | `DATA_RECEIPT_CAP_PER_DAY` | `5` (`common.py:54`) | **Enforce across `merged_24h + passing_batch`:** `count_receipts_by_id(repo_root, author_id)` counts only receipts already on `main`. Both `gate` and `merge` must enforce `merged_24h + passing_batch_reproductions <= 5`, passing up to `5 - merged_24h` in sorted `PMCID` order and failing any excess with `reproduction cap reached`. Raise `MAX_RECEIPTS_SCANNED` (`common.py:56`) from `500` to `5_000`. |
 | `REVIEW_SLOTS` / `REVIEW_MAX_FILES` | `2` / `20` per folder (`common.py:33-34`) | Distinct `PMCID` folders in a batch cannot collide intra-batch; cross-PR slot races are prevented by `KAN-294` serialization (hard prerequisite for `N = 25` and for batched `edit`/`review_*`/`reproduction_add`). |
-| Failure pause (`KAN-207`) | Pending build | Count whole-PR failures (or >50% failing folders in a batch PR) rather than penalizing a 24/25 passing batch for 1 bad or timed-out paper. |
+| Failure pause (`KAN-207`) | Superseded by `KAN-240` (`preflight.py`) | Account failure caps were replaced by `KAN-240` trigger-rate bounds (`preflight.py`, where `partial_merge` exits `0`). If failure-pause state is ever added, `validation.is_batch_failure_for_pause` counts whole-PR failures or `>50%` failing active folders rather than penalizing a 24/25 passing batch for 1 bad or timed-out paper. |
 
 ---
 

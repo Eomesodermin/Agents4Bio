@@ -38,7 +38,7 @@ The data are structured, not pre-formatted: lists and numbers, with each raw cod
 row carries `layer` (`open_core`, or `share_alike` in a share-alike build) and `layer_label`, so a renderer can check it
 again. Genes carry their sources as `{source, source_name, layer, licence, score}` and their linked claims with link
 grade and status; claims carry the sentence, claim type, asserted strength, author certainty, qualifiers and locator,
-and either `quote` (only when the paper's licence is CC BY or CC0) or `quote_withheld` saying why; regulation rows
+and either `quote` (only when the paper's `access_status` is `open_access_reuse`, its licence is CC BY or CC0, and it is not withheld, retracted, or disputed) or `quote_withheld` saying why; regulation rows
 carry their qualifiers; tissues and cell types keep "affected", "modelled in" and "studied, no effect found" apart
 (the disease view does not yet record "modelled in", so that list is empty and says so); drugs carry each target and
 each disease link with its source, layer and trial stages; the map carries the nodes and edges of the column diagram
@@ -120,8 +120,8 @@ for this disease yet, so the column says so, and the export has no `effect` fiel
 
 A claim is shown as a sentence built from its fields, with its qualifiers, a "not yet verified" mark, its claim type,
 asserted strength and author certainty. An interpretation, hypothesis or speculation is introduced as such, and a
-predicate that disagrees with its recorded direction is marked. The quote is shown only when the paper's licence is
-CC BY or CC0; otherwise the page gives where the claim is in the paper. Internal values reach the reader only through
+predicate that disagrees with its recorded direction is marked. The quote is shown only when the paper's `access_status` is `open_access_reuse`, its licence is
+CC BY or CC0, and the claim is not withheld, retracted, or disputed; otherwise the page gives where the claim is in the paper. Internal values reach the reader only through
 the plain-language tables in `site.py`; a value with no entry stops the build.
 
 ## Demo entries
@@ -179,7 +179,7 @@ via pull request by `.github/workflows/refresh_ot_slice.yml`, with no live Open 
 `web/build.py` writes a `.a4b_site_build` marker file into `--out-dir` and refuses to overwrite any non-empty directory
 lacking that marker, re-validates `index.json`, every `<disease>.json`, optional `claims_map.json`, and optional
 `points.json` against the export schemas and `src/a4b/open_targets_sources.tsv`, strips any verbatim `quote` fields from
-real paper entries before rendering, renders contributor points on `points/index.html` (linked from `People` in the
+real disease-page paper entries before rendering, enforces the shared open-access quote rule across `claims_map.json`, `/map/`, and `/concepts/<slug>/` (verbatim quotes appear only for non-withheld, non-retracted, non-disputed `open_access_reuse` claims with CC BY or CC0 licences, while `free_to_read_no_reuse`, `closed_access`, and withheld claims stay strictly quote-free), renders contributor points on `points/index.html` (linked from `People` in the
 navigation) and in the `#contributors` section on `Home` (showing a plain notice instead of an empty table when no
 format 0.4 entries exist), shows `Not available yet` wherever `a4b export-site-data` does not yet carry a count, check
 verdict, or open queue, keeps sign-in gated behind `enable_alpha_service=False` until the alpha submit service is live,

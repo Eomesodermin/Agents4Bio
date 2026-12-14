@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
 import sys
 import time
@@ -39,9 +40,11 @@ from _paper_gate.validation import (
     _review_main_side,
     _self_reproduction_reason,
     _validate_commits_count,
+    check_batch_receipt_cap,
     check_body_rules,
     check_paper_yaml_line_lengths,
     classify_pr_files,
+    count_receipts_by_id,
     extract_data_provenance_stdlib,
     extract_paper_ids_regex,
     fetch_and_verify_blobs,
@@ -82,6 +85,7 @@ def _verify_for_merge(
     allow_local_remote: bool = False,
     owner_login: str | None = None,
     refresh_main: bool = False,
+    extra_repro_count: int = 0,
 ) -> tuple[FileClassification, str, str, str, dict[str, str | None]]:
     """Re-verify PR, main state, ownership and approval; return (classification, title, message, clone_url, head_ids)."""
     validate_sha(checked_sha)
@@ -273,7 +277,7 @@ def _verify_for_merge(
         )
         if self_reason:
             raise GateError(f"merge refused: {self_reason}")
-        cap_problem = _receipt_cap_problem(repo_root, author_id)
+        cap_problem = _receipt_cap_problem(repo_root, author_id, extra_count=extra_repro_count)
         if cap_problem:
             raise GateError(f"merge refused: {cap_problem}")
         for rel, blob in sorted(raw_blobs.items()):
@@ -334,6 +338,25 @@ def _verify_for_merge(
     return cls, title, message, clone_url, head_ids
 
 
+def enforce_merge_batch_reproduction_cap(
+    repo_root: Path,
+    author_id: int,
+    candidates: Sequence[FileClassification],
+    *,
+    extra_count: int = 0,
+) -> tuple[list[FileClassification], dict[str, str]]:
+    """Enforce DATA_RECEIPT_CAP_PER_DAY across `merged_24h + batch_reproductions` in sorted PMCID order."""
+    repro_pmcids = [c.pmcid for c in candidates if c.kind == "reproduction_add" and c.pmcid]
+    if not repro_pmcids:
+        return list(candidates), {}
+    main_count = count_receipts_by_id(repo_root, author_id) + max(0, int(extra_count))
+    _, failed_by_pmcid = check_batch_receipt_cap(repo_root, author_id, repro_pmcids, main_count=main_count)
+    if not failed_by_pmcid:
+        return list(candidates), {}
+    kept = [c for c in candidates if not (c.kind == "reproduction_add" and c.pmcid in failed_by_pmcid)]
+    return kept, failed_by_pmcid
+
+
 def run_merge(
     api: GitHubAPI,
     repo_root: Path,
@@ -373,6 +396,8 @@ def run_merge(
             if tracker is not None:
                 tracker.rekey_paper(f"PR#{pr_number}", cls.pmcid)
                 tracker.set_papers_count(1)
+                if hasattr(tracker, "set_batch_telemetry"):
+                    tracker.set_batch_telemetry(batch_size=1)
             if hasattr(api, "set_paper_context"):
                 api.set_paper_context(cls.pmcid)
 
@@ -387,6 +412,9 @@ def run_merge(
                     f"(commonly behind main across workflow changes; update branch and re-run): {exc}",
                     file=sys.stderr,
                 )
+                tracker = getattr(api, "tracker", None)
+                if tracker is not None and hasattr(tracker, "set_batch_telemetry"):
+                    tracker.set_batch_telemetry(batch_size=1, merged_count=0)
                 return {"merged": "false", "merge_status": MERGE_STATUS_403, "pages_dispatched": "false"}
             if (
                 exc.status_code == 405
@@ -503,5 +531,8 @@ def run_merge(
                 f"::warning::Trusted verifications workflow dispatch failed after merge (scheduled reconcile will recover): {exc}",
                 file=sys.stderr,
             )
+    tracker = getattr(api, "tracker", None)
+    if tracker is not None and hasattr(tracker, "set_batch_telemetry"):
+        tracker.set_batch_telemetry(batch_size=1, merged_count=1)
     return {"merged": "true", "pages_dispatched": dispatched}
 

@@ -380,9 +380,13 @@ def _label_of(participant: dict[str, Any]) -> str:
 
 def term_of(participant: dict[str, Any]) -> str:
     """The identifier of a participant, or of the thing a perturbation acts on; UNRESOLVED:<label> without one, with
-    what a measured outcome measures (UNRESOLVED:IC50 of <drug>)."""
+    what a measured outcome measures (UNRESOLVED:IC50 of <drug> or <id> of <measured>)."""
     entity = participant["entity"] if "action" in participant else participant
-    return entity.get("id") or UNRESOLVED + _label_of(entity)
+    eid = entity.get("id")
+    if not eid:
+        return UNRESOLVED + _label_of(entity)
+    measured = entity.get("measures")
+    return f"{eid} of {term_of(measured)}" if isinstance(measured, dict) else eid
 
 
 def _view_participant(participant: dict[str, Any]) -> dict[str, Any]:

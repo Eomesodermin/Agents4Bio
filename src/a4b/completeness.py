@@ -297,10 +297,11 @@ def extract_paper_figures_and_tables(text: str) -> dict[str, Any]:
     }
 
 
-def parse_claim_fig_table_refs(figure_or_table: str | None) -> tuple[set[int], set[int]]:
-    """Parse a claim's locator.figure_or_table string into (main_figure_nums, main_table_nums)."""
+def _parse_claim_mentions(
+    figure_or_table: str | None,
+) -> tuple[set[int], set[int], set[str], set[str]]:
     if not isinstance(figure_or_table, str) or not figure_or_table.strip():
-        return set(), set()
+        return set(), set(), set(), set()
     main_figs: set[int] = set()
     main_tabs: set[int] = set()
     supp_figs: set[str] = set()
@@ -309,7 +310,19 @@ def parse_claim_fig_table_refs(figure_or_table: str | None) -> tuple[set[int], s
         norm = normalize_text(clause)
         if norm:
             _extract_mentions_from_line(norm, main_figs, main_tabs, supp_figs, supp_tabs)
+    return main_figs, main_tabs, supp_figs, supp_tabs
+
+
+def parse_claim_fig_table_refs(figure_or_table: str | None) -> tuple[set[int], set[int]]:
+    """Parse a claim's locator.figure_or_table string into (main_figure_nums, main_table_nums)."""
+    main_figs, main_tabs, _, _ = _parse_claim_mentions(figure_or_table)
     return main_figs, main_tabs
+
+
+def parse_claim_supp_figure_refs(figure_or_table: str | None) -> set[str]:
+    """Parse a claim's locator.figure_or_table string into canonical supplementary figure labels."""
+    _, _, supp_figs, _ = _parse_claim_mentions(figure_or_table)
+    return supp_figs
 
 
 def _heading_level(block: str) -> int:

@@ -2217,6 +2217,74 @@ def _prepared_execution_input_dir(ddir: Path, in_dir: Path, manifest: dict[str, 
         yield staged
 
 
+_GROUP_ID_FIELDS = ("donor_pool_id", "shared_control_group_id")
+_GROUP_ID_SEPARATORS = (":", "_", ".")
+
+
+def _has_dataset_scope_prefix(value: str, dataset_id: str) -> bool:
+    return any(value.startswith(f"{dataset_id}{sep}") and len(value) > len(dataset_id) + 1 for sep in _GROUP_ID_SEPARATORS)
+
+
+def _validate_contrast_group_ids(
+    cdoc: dict[str, Any],
+    ds_id: str,
+    label: str,
+    *,
+    check_prefix: bool = True,
+) -> list[str]:
+    """Require non-null group IDs to carry their dataset_id prefix unless an explicit cross-dataset link is declared."""
+    errors: list[str] = []
+    cross_links = cdoc.get("cross_dataset_links")
+    if cross_links is not None:
+        if not isinstance(cross_links, dict):
+            return [f"{label}: cross_dataset_links must be a mapping"]
+        unknown = sorted(set(cross_links) - set(_GROUP_ID_FIELDS))
+        if unknown:
+            errors.append(f"{label}: unknown cross_dataset_links field(s) {unknown}")
+
+    for field in _GROUP_ID_FIELDS:
+        raw_val = cdoc.get(field)
+        link_spec = cross_links.get(field) if isinstance(cross_links, dict) else None
+        if raw_val is None:
+            if link_spec is not None:
+                errors.append(f"{label}: cross_dataset_links.{field} requires a non-null {field}")
+            continue
+        if not isinstance(raw_val, str) or not raw_val.strip():
+            errors.append(f"{label}: {field} must be a non-empty string or null, got {raw_val!r}")
+            continue
+        if raw_val != raw_val.strip():
+            errors.append(f"{label}: {field} {raw_val!r} must not have leading or trailing whitespace")
+            continue
+
+        if link_spec is not None:
+            if not isinstance(link_spec, dict):
+                errors.append(f"{label}: cross_dataset_links.{field} must be a mapping")
+                continue
+            linked_raw = link_spec.get("linked_dataset_id")
+            reason_raw = link_spec.get("reason")
+            if not isinstance(linked_raw, str) or not linked_raw.strip():
+                errors.append(f"{label}: cross_dataset_links.{field}.linked_dataset_id must be a non-empty string")
+                continue
+            if not isinstance(reason_raw, str) or not reason_raw.strip():
+                errors.append(f"{label}: cross_dataset_links.{field}.reason must be a non-empty string")
+                continue
+            linked_ds = linked_raw.strip()
+            if linked_ds == ds_id:
+                errors.append(f"{label}: cross_dataset_links.{field}.linked_dataset_id cannot equal own dataset_id '{ds_id}'")
+                continue
+            if not _has_dataset_scope_prefix(raw_val, linked_ds):
+                errors.append(
+                    f"{label}: {field} '{raw_val}' with cross_dataset_links.{field}.linked_dataset_id='{linked_ds}' "
+                    f"must start with '{linked_ds}:', '{linked_ds}_', or '{linked_ds}.'"
+                )
+        elif check_prefix and not _has_dataset_scope_prefix(raw_val, ds_id):
+            errors.append(
+                f"{label}: {field} '{raw_val}' must start with own dataset_id prefix "
+                f"('{ds_id}:', '{ds_id}_', or '{ds_id}.') unless cross_dataset_links.{field} is declared"
+            )
+    return errors
+
+
 def load_dataset_docs(ddir: Path, root: Path) -> tuple[dict[str, Any], list[dict[str, Any]], list[str]]:
     """Load and schema-validate manifest.yaml and contrasts/*.yaml, and check that each contrast's dataset_id is the
     manifest's and its contrast_id is '<dataset_id>.<file name>' (the paper link check finds a contrast by splitting
@@ -2260,6 +2328,13 @@ def load_dataset_docs(ddir: Path, root: Path) -> tuple[dict[str, Any], list[dict
     if not contrast_files:
         errors.append("Dataset must define at least one named comparison in contrasts/*.yaml")
 
+    resolved_dir = ddir.resolve()
+    folder_mismatch = (
+        manifest_ok
+        and resolved_dir.parent.name == "datasets"
+        and manifest["dataset_id"] != resolved_dir.name
+    )
+
     contrast_docs: list[dict[str, Any]] = []
     for cf in contrast_files:
         cdoc, yaml_error = _read_yaml(cf, cf.name)
@@ -2273,6 +2348,9 @@ def load_dataset_docs(ddir: Path, root: Path) -> tuple[dict[str, Any], list[dict
                 contrast_errors.append(f"{cf.name}: dataset_id '{cdoc['dataset_id']}' differs from manifest.yaml dataset_id '{ds_id}'")
             if cdoc["contrast_id"] != f"{ds_id}.{cf.stem}":
                 contrast_errors.append(f"{cf.name}: contrast_id '{cdoc['contrast_id']}' must be '{ds_id}.{cf.stem}' (dataset_id, a dot, the file name)")
+            contrast_errors.extend(
+                _validate_contrast_group_ids(cdoc, ds_id, cf.name, check_prefix=not folder_mismatch)
+            )
         errors.extend(contrast_errors)
         contrast_docs.append(cdoc)
     return manifest, contrast_docs, errors
@@ -3141,6 +3219,7 @@ def check_dataset_tables(
     extended_missing: dict[str, dict[str, Any]] = {}
     for cdoc in contrast_docs:
         cid = cdoc["contrast_id"]
+        errors.extend(_validate_contrast_group_ids(cdoc, manifest["dataset_id"], f"Contrast '{cid}'"))
         if cdoc.get("variable_type") in EXTENDED_VARIABLE_TYPES:
             n_err_before = len(errors)
             validate_extended_contrast(

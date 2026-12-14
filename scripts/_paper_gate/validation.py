@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
 import re
 import sys
 import tempfile
+from types import MappingProxyType
 import unicodedata
 from typing import Any
 
@@ -15,6 +18,7 @@ from _paper_gate.common import (
     APP_BOT_ID,
     APP_BOT_LOGIN,
     APPROVE_RE,
+    BATCH_MAX_PAPERS,
     CHECKED_CLAIMS_RE,
     CONFIRMATION_AUTO_MERGE,
     CONFIRMATION_MAX_FILES,
@@ -52,6 +56,7 @@ from _paper_gate.common import (
     MAX_STRING_CHARS,
     MAX_YAML_DEPTH,
     PAPER_PATH_RE,
+    PMCID_RE,
     READ_APP_BOT_ID,
     READ_APP_BOT_LOGIN,
     REPRO_PATH_RE,
@@ -302,20 +307,25 @@ def _fresh_confirmation_count(folder_dir: Path) -> int:
     return _fresh_login_dir_count(folder_dir, "confirmations", MAX_CONFIRMATION_YAML_BYTES, "confirmation")
 
 
-def classify_pr_files(
+_FOLDER_PATH_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})/")
+_CLAIM_PMC_PREFIX_RE = re.compile(r"^(PMC[0-9]{1,12})\.")
+
+
+def _validate_pr_file_list(
     files: list[dict[str, Any]],
     changed_files_count: int,
-    repo_root: Path,
-) -> FileClassification:
-    """Classify the PR file list across core paper classes and Stage-1 data/reproduction/review classes."""
+) -> tuple[FileClassification | None, list[dict[str, Any]]]:
     if changed_files_count > MAX_PR_FILES or len(files) > MAX_PR_FILES:
-        return FileClassification("fail", reasons=[f"pull request changes more than {MAX_PR_FILES} files"])
+        return FileClassification("fail", reasons=[f"pull request changes more than {MAX_PR_FILES} files"]), []
     if not files:
-        return FileClassification("fail", reasons=["pull request has no changed files"])
+        return FileClassification("fail", reasons=["pull request has no changed files"]), []
     if len(files) != changed_files_count:
-        return FileClassification(
-            "fail",
-            reasons=[f"pull request reports {changed_files_count} changed files but API returned {len(files)}"],
+        return (
+            FileClassification(
+                "fail",
+                reasons=[f"pull request reports {changed_files_count} changed files but API returned {len(files)}"],
+            ),
+            [],
         )
 
     filenames = [str(f.get("filename") or "") for f in files]
@@ -326,30 +336,44 @@ def classify_pr_files(
         if p and (p.lstrip("./").split("/", 1)[0] == "trusted_verifications")
     ]
     if trusted_verif_paths:
-        return FileClassification(
-            "fail",
-            reasons=[
-                "pull request cannot touch trusted_verifications/: "
-                + ", ".join(list(dict.fromkeys(trusted_verif_paths))[:5])
-            ],
+        return (
+            FileClassification(
+                "fail",
+                reasons=[
+                    "pull request cannot touch trusted_verifications/: "
+                    + ", ".join(list(dict.fromkeys(trusted_verif_paths))[:5])
+                ],
+            ),
+            [],
         )
     under_papers = [p for p in filenames if p.startswith("papers/")]
     outside_papers = [p for p in filenames if not p.startswith("papers/")]
 
     if not under_papers:
-        return FileClassification("tooling", reasons=["no paths under papers/; tooling pull request"])
+        return FileClassification("tooling", reasons=["no paths under papers/; tooling pull request"]), []
     if outside_papers:
-        return FileClassification(
-            "fail",
-            reasons=[f"mixes paper entry with non-paper path(s): {', '.join(outside_papers[:5])}"],
+        return (
+            FileClassification(
+                "fail",
+                reasons=[f"mixes paper entry with non-paper path(s): {', '.join(outside_papers[:5])}"],
+            ),
+            [],
         )
+    return None, files
 
-    folders: set[tuple[str, str]] = set()
+
+def _classify_folder_files(
+    shard: str,
+    pmcid: str,
+    folder_files: list[dict[str, Any]],
+    repo_root: Path,
+) -> FileClassification:
+    rel_folder = f"papers/{shard}/{pmcid}"
     by_name: dict[str, dict[str, Any]] = {}
     statuses: set[str] = set()
     flag_reasons: list[str] = []
 
-    for f in files:
+    for f in folder_files:
         path = str(f.get("filename") or "")
         prev = f.get("previous_filename")
         status = str(f.get("status") or "")
@@ -359,11 +383,17 @@ def classify_pr_files(
             if "/reproductions/" in prev or "/confirmations/" in prev or _match_entry_path(prev) is None:
                 return FileClassification(
                     "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
                     reasons=[f"disallowed rename source path {prev!r}"],
                 )
         if "/reproductions/" in path and status in ("removed", "renamed", "modified"):
             return FileClassification(
                 "fail",
+                pmcid=pmcid,
+                shard=shard,
+                folder=rel_folder,
                 reasons=[f"reproduction file {path} cannot be {status!r}; reproductions are append-only"],
             )
 
@@ -371,23 +401,32 @@ def classify_pr_files(
         if matched is None:
             return FileClassification(
                 "fail",
+                pmcid=pmcid,
+                shard=shard,
+                folder=rel_folder,
                 reasons=[
                     f"invalid paper entry path {path!r}; expected papers/<PMCID[:7]>/<PMCID>/"
                     "{paper,experiments,claims,data}.yaml, reproductions/<lowercase_login>.yaml, "
                     "reviews/<lowercase_login>.yaml or confirmations/<lowercase_login>.yaml"
                 ],
             )
-        shard, pmcid, rel_name = matched
-        if shard != pmcid[:7]:
+        m_shard, m_pmcid, rel_name = matched
+        if m_shard != m_pmcid[:7]:
             return FileClassification(
                 "fail",
-                reasons=[f"shard {shard!r} does not match {pmcid[:7]!r} for {pmcid}"],
+                pmcid=m_pmcid,
+                shard=m_shard,
+                folder=f"papers/{m_shard}/{m_pmcid}",
+                reasons=[f"shard {m_shard!r} does not match {m_pmcid[:7]!r} for {m_pmcid}"],
             )
         if isinstance(prev, str) and prev:
             prev_matched = _match_entry_path(prev)
-            if prev_matched is None or prev_matched[:2] != (shard, pmcid):
+            if prev_matched is None or prev_matched[:2] != (m_shard, m_pmcid):
                 return FileClassification(
                     "fail",
+                    pmcid=m_pmcid,
+                    shard=m_shard,
+                    folder=f"papers/{m_shard}/{m_pmcid}",
                     reasons=[f"rename from {prev!r} to {path!r} crosses folders"],
                 )
         if status in ("removed", "renamed"):
@@ -396,18 +435,16 @@ def classify_pr_files(
             flag_reasons.append(f"review file {path} has status {status!r}; a change of that kind needs owner")
         elif rel_name.startswith("confirmations/") and status != "added":
             flag_reasons.append(f"confirmation file {path} has status {status!r}; a change of that kind needs owner")
-        folders.add((shard, pmcid))
         by_name[rel_name] = f
 
-    if len(folders) != 1:
-        return FileClassification("fail", reasons=["pull request touches more than one paper folder"])
-
-    shard, pmcid = next(iter(folders))
-    rel_folder = f"papers/{shard}/{pmcid}"
-
-    if len(files) > 1 and any(name.startswith("reviews/") and f.get("status") == "modified" for name, f in by_name.items()):
+    if len(folder_files) > 1 and any(
+        name.startswith("reviews/") and f.get("status") == "modified" for name, f in by_name.items()
+    ):
         return FileClassification(
-            "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+            "fail",
+            pmcid=pmcid,
+            shard=shard,
+            folder=rel_folder,
             reasons=["a review amendment (review_amend rule) must change that one review file and nothing else"],
         )
 
@@ -416,22 +453,34 @@ def classify_pr_files(
 
     if any(name.startswith("reproductions/") for name in by_name) and not REPRODUCTION_AUTO_MERGE:
         return FileClassification(
-            "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
+            "flag",
+            pmcid=pmcid,
+            shard=shard,
+            folder=rel_folder,
             reasons=["reproduction receipts need owner review"],
         )
     if any(name.startswith("reviews/") for name in by_name) and not REVIEW_AUTO_MERGE and statuses != {"modified"}:
         return FileClassification(
-            "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
+            "flag",
+            pmcid=pmcid,
+            shard=shard,
+            folder=rel_folder,
             reasons=["claim reviews need owner review"],
         )
     if any(name.startswith("confirmations/") for name in by_name) and not CONFIRMATION_AUTO_MERGE:
         return FileClassification(
-            "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
+            "flag",
+            pmcid=pmcid,
+            shard=shard,
+            folder=rel_folder,
             reasons=["second-reader confirmations need owner review"],
         )
     if not DATA_AUTO_MERGE and "data.yaml" in by_name:
         return FileClassification(
-            "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
+            "flag",
+            pmcid=pmcid,
+            shard=shard,
+            folder=rel_folder,
             reasons=["data files need owner review"],
         )
 
@@ -445,41 +494,72 @@ def classify_pr_files(
     if statuses == {"added"}:
         if keys == set(ENTRY_FILES):
             if folder_exists_on_main:
-                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=[f"{rel_folder} already exists on main"])
+                return FileClassification(
+                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=[f"{rel_folder} already exists on main"]
+                )
             return FileClassification("new", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
 
         if keys == set(ENTRY_FILES) | {"data.yaml"}:
             if folder_exists_on_main:
-                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=[f"{rel_folder} already exists on main"])
+                return FileClassification(
+                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=[f"{rel_folder} already exists on main"]
+                )
             return FileClassification("new_with_data", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
 
         if keys == {"data.yaml"}:
             if not core_on_main:
-                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=[f"{rel_folder} core files do not exist on main"])
+                return FileClassification(
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
+                    reasons=[f"{rel_folder} core files do not exist on main"],
+                )
             if data_exists_on_main:
-                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=[f"{rel_folder}/data.yaml already exists on main"])
+                return FileClassification(
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
+                    reasons=[f"{rel_folder}/data.yaml already exists on main"],
+                )
             return FileClassification("data_add", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
 
         if len(keys) == 1 and next(iter(keys)).startswith("reproductions/"):
             if not core_on_main or not data_path_main.is_file():
                 return FileClassification(
-                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
                     reasons=[f"{rel_folder}/data.yaml must exist on main before adding a reproduction"],
                 )
             repro_dir = folder_dir / "reproductions"
             if repro_dir.is_symlink() or (repro_dir.exists() and not repro_dir.is_dir()):
-                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=["reproductions on main must be a regular directory"])
+                return FileClassification(
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
+                    reasons=["reproductions on main must be a regular directory"],
+                )
             if repro_dir.is_dir():
                 existing = [p for p in repro_dir.iterdir() if p.name.endswith(".yaml")]
                 if len(existing) >= MAX_REPRODUCTION_FILES:
                     return FileClassification(
-                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                        "fail",
+                        pmcid=pmcid,
+                        shard=shard,
+                        folder=rel_folder,
                         reasons=[f"{rel_folder}/reproductions already has {len(existing)} files (cap {MAX_REPRODUCTION_FILES})"],
                     )
                 new_fname = Path(next(iter(keys))).name
                 if any(p.name.lower() == new_fname for p in existing):
                     return FileClassification(
-                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                        "fail",
+                        pmcid=pmcid,
+                        shard=shard,
+                        folder=rel_folder,
                         reasons=[f"{rel_folder}/reproductions/{new_fname} collides with an existing reproduction file"],
                     )
             return FileClassification("reproduction_add", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
@@ -487,29 +567,51 @@ def classify_pr_files(
         if len(keys) == 1 and next(iter(keys)).startswith("reviews/"):
             if not core_on_main:
                 return FileClassification(
-                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
                     reasons=[f"{rel_folder} core files do not exist on main; a review needs a merged paper"],
                 )
             review_dir = folder_dir / "reviews"
             if review_dir.is_symlink() or (review_dir.exists() and not review_dir.is_dir()):
-                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=["reviews on main must be a regular directory"])
+                return FileClassification(
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
+                    reasons=["reviews on main must be a regular directory"],
+                )
             if review_dir.is_dir():
                 existing = [p for p in review_dir.iterdir() if p.name.endswith(".yaml")]
                 if len(existing) >= REVIEW_MAX_FILES:
                     return FileClassification(
-                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
-                        reasons=[f"{rel_folder}/reviews already has {len(existing)} review files; no paper takes more than {REVIEW_MAX_FILES}"],
+                        "fail",
+                        pmcid=pmcid,
+                        shard=shard,
+                        folder=rel_folder,
+                        reasons=[
+                            f"{rel_folder}/reviews already has {len(existing)} review files; no paper takes more than {REVIEW_MAX_FILES}"
+                        ],
                     )
                 fresh = _fresh_review_count(folder_dir)
                 if fresh >= REVIEW_SLOTS:
                     return FileClassification(
-                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
-                        reasons=[f"{rel_folder}/reviews already has {fresh} reviews of the current claims; all {REVIEW_SLOTS} review slots are taken"],
+                        "fail",
+                        pmcid=pmcid,
+                        shard=shard,
+                        folder=rel_folder,
+                        reasons=[
+                            f"{rel_folder}/reviews already has {fresh} reviews of the current claims; all {REVIEW_SLOTS} review slots are taken"
+                        ],
                     )
                 new_fname = Path(next(iter(keys))).name
                 if any(p.name.lower() == new_fname for p in existing):
                     return FileClassification(
-                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                        "fail",
+                        pmcid=pmcid,
+                        shard=shard,
+                        folder=rel_folder,
                         reasons=[f"{rel_folder}/reviews/{new_fname} collides with an existing review file"],
                     )
             return FileClassification("review_add", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
@@ -517,29 +619,51 @@ def classify_pr_files(
         if len(keys) == 1 and next(iter(keys)).startswith("confirmations/"):
             if not core_on_main:
                 return FileClassification(
-                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
                     reasons=[f"{rel_folder} core files do not exist on main; a confirmation needs a merged paper"],
                 )
             conf_dir = folder_dir / "confirmations"
             if conf_dir.is_symlink() or (conf_dir.exists() and not conf_dir.is_dir()):
-                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=["confirmations on main must be a regular directory"])
+                return FileClassification(
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
+                    reasons=["confirmations on main must be a regular directory"],
+                )
             if conf_dir.is_dir():
                 existing = [p for p in conf_dir.iterdir() if p.name.endswith(".yaml")]
                 if len(existing) >= CONFIRMATION_MAX_FILES:
                     return FileClassification(
-                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
-                        reasons=[f"{rel_folder}/confirmations already has {len(existing)} confirmation files; no paper takes more than {CONFIRMATION_MAX_FILES}"],
+                        "fail",
+                        pmcid=pmcid,
+                        shard=shard,
+                        folder=rel_folder,
+                        reasons=[
+                            f"{rel_folder}/confirmations already has {len(existing)} confirmation files; no paper takes more than {CONFIRMATION_MAX_FILES}"
+                        ],
                     )
                 fresh = _fresh_confirmation_count(folder_dir)
                 if fresh >= CONFIRMATION_SLOTS:
                     return FileClassification(
-                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
-                        reasons=[f"{rel_folder}/confirmations already has {fresh} confirmations of the current claims; all {CONFIRMATION_SLOTS} confirmation slots are taken"],
+                        "fail",
+                        pmcid=pmcid,
+                        shard=shard,
+                        folder=rel_folder,
+                        reasons=[
+                            f"{rel_folder}/confirmations already has {fresh} confirmations of the current claims; all {CONFIRMATION_SLOTS} confirmation slots are taken"
+                        ],
                     )
                 new_fname = Path(next(iter(keys))).name
                 if any(p.name.lower() == new_fname for p in existing):
                     return FileClassification(
-                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                        "fail",
+                        pmcid=pmcid,
+                        shard=shard,
+                        folder=rel_folder,
                         reasons=[f"{rel_folder}/confirmations/{new_fname} collides with an existing confirmation file"],
                     )
             return FileClassification("confirmation_add", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
@@ -558,12 +682,18 @@ def classify_pr_files(
             review_path = folder_dir / review_rel
             if not core_on_main:
                 return FileClassification(
-                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
                     reasons=[f"{rel_folder} core files do not exist on main; a review needs a merged paper"],
                 )
             if (folder_dir / "reviews").is_symlink() or review_path.is_symlink() or not review_path.is_file():
                 return FileClassification(
-                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
                     reasons=[f"review amendment target {rel_folder}/{review_rel} is not a regular file on main"],
                 )
             return FileClassification("review_amend", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
@@ -571,12 +701,18 @@ def classify_pr_files(
         if keys == {"data.yaml"}:
             if not core_on_main or not data_path_main.is_file():
                 return FileClassification(
-                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
                     reasons=[f"data edit target {rel_folder}/data.yaml does not exist on main"],
                 )
             if (folder_dir / "reproductions").exists():
                 return FileClassification(
-                    "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    "flag",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
                     reasons=[f"{rel_folder} has reproduction receipts; a data edit needs owner review"],
                 )
             return FileClassification("data_edit", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
@@ -584,7 +720,10 @@ def classify_pr_files(
         if 1 <= len(keys) <= 3 and keys.issubset(set(ENTRY_FILES)):
             if not folder_exists_on_main:
                 return FileClassification(
-                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    "fail",
+                    pmcid=pmcid,
+                    shard=shard,
+                    folder=rel_folder,
                     reasons=[f"edit target {rel_folder} does not exist on main"],
                 )
             return FileClassification("edit", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
@@ -604,6 +743,70 @@ def classify_pr_files(
         folder=rel_folder,
         reasons=[f"unsupported file status combination: {sorted(statuses)}"],
     )
+
+
+def classify_batch_pr_files(
+    files: list[dict[str, Any]],
+    changed_files_count: int,
+    repo_root: Path,
+    *,
+    max_papers: int = BATCH_MAX_PAPERS,
+) -> tuple[FileClassification | None, list[FileClassification]]:
+    """Classify 1..max_papers touched paper folders independently; returns (global_stop_cls, per_folder_list)."""
+    early, paper_files = _validate_pr_file_list(files, changed_files_count)
+    if early is not None:
+        return early, []
+
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for f in paper_files:
+        path = str(f.get("filename") or "")
+        matched = _match_entry_path(path)
+        if matched is not None:
+            shard, pmcid, _ = matched
+        else:
+            fm = _FOLDER_PATH_RE.match(path)
+            if fm is None:
+                return (
+                    FileClassification(
+                        "fail",
+                        reasons=[
+                            f"invalid paper entry path {path!r}; expected papers/<PMCID[:7]>/<PMCID>/"
+                            "{paper,experiments,claims,data}.yaml, reproductions/<lowercase_login>.yaml, "
+                            "reviews/<lowercase_login>.yaml or confirmations/<lowercase_login>.yaml"
+                        ],
+                    ),
+                    [],
+                )
+            shard, pmcid = fm.group(1), fm.group(2)
+        grouped.setdefault((shard, pmcid), []).append(f)
+
+    if len(grouped) > max_papers:
+        msg = (
+            "pull request touches more than one paper folder"
+            if max_papers == 1
+            else f"pull request touches {len(grouped)} paper folders, above the {max_papers}-folder batch limit"
+        )
+        return FileClassification("fail", reasons=[msg]), []
+
+    results = [
+        _classify_folder_files(shard, pmcid, grouped[(shard, pmcid)], repo_root)
+        for shard, pmcid in sorted(grouped, key=lambda pair: (pair[1], pair[0]))
+    ]
+    return None, results
+
+
+def classify_pr_files(
+    files: list[dict[str, Any]],
+    changed_files_count: int,
+    repo_root: Path,
+) -> FileClassification:
+    """Classify the PR file list across core paper classes and Stage-1 data/reproduction/review classes."""
+    early, per_folder = classify_batch_pr_files(files, changed_files_count, repo_root, max_papers=1)
+    if early is not None:
+        return early
+    if len(per_folder) != 1:
+        return FileClassification("fail", reasons=["pull request touches more than one paper folder"])
+    return per_folder[0]
 
 
 def _norm_doi(value: str | None) -> str | None:
@@ -1045,6 +1248,175 @@ def _extract_paper_ids_yaml_safe(raw_text: str, label: str) -> dict[str, str | N
         return extract_paper_ids_regex(raw_text)
 
 
+@dataclass(frozen=True)
+class MainDuplicateIndex:
+    """Immutable snapshot of main-branch identifiers for O(1) per-paper duplicate checks."""
+
+    by_pmcid: Mapping[str, str]
+    by_pmid: Mapping[str, str]
+    by_doi: Mapping[str, str]
+
+
+def build_main_duplicate_index(repo_root: Path, *, use_yaml: bool = True) -> MainDuplicateIndex:
+    """Build an immutable read-only duplicate index from clean main (fresh CorpusIndex or single pass)."""
+    by_pmcid: dict[str, str] = {}
+    by_pmid: dict[str, str] = {}
+    by_doi: dict[str, str] = {}
+    papers_root = repo_root / "papers"
+    if not papers_root.is_dir():
+        return MainDuplicateIndex(MappingProxyType(by_pmcid), MappingProxyType(by_pmid), MappingProxyType(by_doi))
+
+    if use_yaml:
+        import importlib.util
+
+        if importlib.util.find_spec("a4b.gate_index") is not None:
+            from a4b.gate_index import CorpusIndex
+
+            idx = CorpusIndex.open_if_fresh(repo_root)
+            if idx is not None:
+                try:
+                    if idx._conn is not None:
+                        rows = idx._conn.execute(
+                            "SELECT rel_dir, pmcid, paper_id, folder_name, pmid, doi_norm "
+                            "FROM paper_folders ORDER BY rel_dir"
+                        ).fetchall()
+                        for rel_dir, pmcid_val, paper_id_val, folder_name_val, pmid_val, doi_val in rows:
+                            rel = str(rel_dir)
+                            for key in (pmcid_val, paper_id_val, folder_name_val):
+                                if key:
+                                    by_pmcid.setdefault(str(key), rel)
+                            if pmid_val:
+                                by_pmid.setdefault(str(pmid_val).strip(), rel)
+                            if doi_val:
+                                by_doi.setdefault(str(doi_val), rel)
+                        return MainDuplicateIndex(
+                            MappingProxyType(by_pmcid), MappingProxyType(by_pmid), MappingProxyType(by_doi)
+                        )
+                finally:
+                    idx.close()
+
+    for paper_yaml in sorted(papers_root.rglob("paper.yaml")):
+        rel_dir = paper_yaml.parent.relative_to(repo_root).as_posix()
+        raw_text = paper_yaml.read_text(encoding="utf-8", errors="replace")
+        ids = (
+            _extract_paper_ids_yaml_safe(raw_text, f"{rel_dir}/paper.yaml")
+            if use_yaml
+            else extract_paper_ids_regex(raw_text)
+        )
+        for key in (ids.get("pmcid"), ids.get("paper_id"), paper_yaml.parent.name):
+            if key:
+                by_pmcid.setdefault(key, rel_dir)
+        pmid_val = ids.get("pmid")
+        if isinstance(pmid_val, str) and pmid_val.strip():
+            by_pmid.setdefault(pmid_val.strip(), rel_dir)
+        doi_val = _norm_doi(ids.get("doi"))
+        if doi_val:
+            by_doi.setdefault(doi_val, rel_dir)
+
+    return MainDuplicateIndex(MappingProxyType(by_pmcid), MappingProxyType(by_pmid), MappingProxyType(by_doi))
+
+
+def check_duplicate_ids_against_index(
+    index: MainDuplicateIndex,
+    pmcid: str,
+    pmid: str | None,
+    doi: str | None,
+    *,
+    exclude_folder: str | None = None,
+) -> list[str]:
+    problems: list[str] = []
+    existing_pmcid = index.by_pmcid.get(pmcid)
+    if existing_pmcid and existing_pmcid != exclude_folder:
+        problems.append(f"duplicate pmcid {pmcid} already exists in {existing_pmcid}")
+    target_pmid = pmid.strip() if isinstance(pmid, str) and pmid.strip() else None
+    if target_pmid:
+        existing_pmid = index.by_pmid.get(target_pmid)
+        if existing_pmid and existing_pmid != exclude_folder:
+            problems.append(f"duplicate pmid {target_pmid} already exists in {existing_pmid}")
+    target_doi = _norm_doi(doi) if isinstance(doi, str) else None
+    if target_doi:
+        existing_doi = index.by_doi.get(target_doi)
+        if existing_doi and existing_doi != exclude_folder:
+            problems.append(f"duplicate doi {target_doi} already exists in {existing_doi}")
+    return problems
+
+
+def find_intrabatch_collisions(entries: Sequence[dict[str, Any]]) -> dict[str, list[str]]:
+    """Detect intra-batch pmid, normalized doi, and qualified_id collisions across parsed candidates.
+
+    Different papers sharing an association_key are explicitly allowed.
+    """
+    problems: dict[str, list[str]] = {}
+    by_pmid: dict[str, list[tuple[str, str]]] = {}
+    by_doi: dict[str, list[tuple[str, str]]] = {}
+    by_qid: dict[str, list[tuple[str, str]]] = {}
+
+    for entry in entries:
+        pmcid = str(entry.get("pmcid") or "")
+        folder = str(entry.get("folder") or "")
+        kind = str(entry.get("kind") or "")
+        changed = entry.get("changed_files") or set()
+        paper_doc = entry.get("paper_doc")
+        claims_doc = entry.get("claims_doc")
+
+        if isinstance(paper_doc, dict) and (kind in ("new", "new_with_data") or (kind == "edit" and "paper.yaml" in changed)):
+            raw_pmid = paper_doc.get("pmid")
+            if raw_pmid is not None and not isinstance(raw_pmid, (bool, dict, list)):
+                pmid_str = str(raw_pmid).strip()
+                if pmid_str:
+                    by_pmid.setdefault(pmid_str, []).append((pmcid, folder))
+            raw_doi = paper_doc.get("doi")
+            if isinstance(raw_doi, str):
+                norm_doi = _norm_doi(raw_doi)
+                if norm_doi:
+                    by_doi.setdefault(norm_doi, []).append((pmcid, folder))
+
+        if isinstance(claims_doc, dict) and kind in ("new", "new_with_data", "edit"):
+            for list_key in ("claims", "method_performance_claims"):
+                claim_items = claims_doc.get(list_key)
+                if not isinstance(claim_items, list):
+                    continue
+                for claim in claim_items:
+                    if not isinstance(claim, dict):
+                        continue
+                    cid = claim.get("claim_id")
+                    if not isinstance(cid, str) or not cid:
+                        continue
+                    pref = _CLAIM_PMC_PREFIX_RE.match(cid)
+                    if pref and pref.group(1) != pmcid:
+                        problems.setdefault(folder, []).append(
+                            f"claim_id {cid!r} uses another paper's prefix {pref.group(1)!r}; expected {pmcid!r}"
+                        )
+                    qid = cid if cid.startswith(f"{pmcid}.") else f"{pmcid}.{cid}"
+                    by_qid.setdefault(qid, []).append((pmcid, folder))
+
+    for pmid_val, owners in sorted(by_pmid.items()):
+        if len({folder for _, folder in owners}) > 1:
+            for pmcid, folder in owners:
+                others = sorted({p for p, f in owners if f != folder})
+                problems.setdefault(folder, []).append(
+                    f"duplicate pmid {pmid_val} within batch: shared with {', '.join(others)}"
+                )
+
+    for doi_val, owners in sorted(by_doi.items()):
+        if len({folder for _, folder in owners}) > 1:
+            for pmcid, folder in owners:
+                others = sorted({p for p, f in owners if f != folder})
+                problems.setdefault(folder, []).append(
+                    f"duplicate doi {doi_val} within batch: shared with {', '.join(others)}"
+                )
+
+    for qid_val, owners in sorted(by_qid.items()):
+        if len({folder for _, folder in owners}) > 1:
+            for pmcid, folder in owners:
+                others = sorted({p for p, f in owners if f != folder})
+                problems.setdefault(folder, []).append(
+                    f"duplicate qualified claim_id {qid_val} within batch: shared with {', '.join(others)}"
+                )
+
+    return problems
+
+
 def find_duplicate_ids_on_main(
     repo_root: Path,
     pmcid: str,
@@ -1108,6 +1480,93 @@ def parse_approval_comment(comment: dict[str, Any], expected_head_sha: str) -> t
     return True, "ok"
 
 
+_PAPERS_HEADER_RE = re.compile(r"(?i)(?<![A-Za-z])Papers(?![A-Za-z])")
+_BODY_ALLOWED_BLOCKED = (
+    "",
+    "no",
+    "none",
+    "the step, one heading from docs/join.md, and the reason.",
+)
+
+
+def _strip_html_comments_linear(text: str) -> str:
+    """Strip HTML comments (`<!-- ... -->`) in O(N) time without regex backtracking."""
+    if "<!--" not in text:
+        return text
+    out: list[str] = []
+    pos = 0
+    n = len(text)
+    while pos < n:
+        start = text.find("<!--", pos)
+        if start < 0:
+            out.append(text[pos:])
+            break
+        out.append(text[pos:start])
+        end = text.find("-->", start + 4)
+        if end < 0:
+            break
+        out.append(" ")
+        pos = end + 3
+    return "".join(out)
+
+
+def _strip_md_bold_backticks(text: str) -> str:
+    """Strip markdown bold/underline-bold and backtick wrappers for PMCID parsing."""
+    return text.replace("**", "").replace("__", "").replace("`", "")
+
+
+def _parse_papers_continuation_line(line: str) -> list[str] | None:
+    """Parse an indented continuation line under `Papers:` if it contains only PMCID tokens."""
+    if not line or line[0] not in (" ", "\t"):
+        return None
+    stripped = line.strip(" \t")
+    if not stripped or stripped[0] in ("#", "<", ">"):
+        return None
+    if stripped.startswith(("- ", "* ", "+ ")):
+        stripped = stripped[2:].lstrip(" \t")
+    if not stripped or ":" in stripped or "#" in stripped or "<" in stripped or ">" in stripped:
+        return None
+    cleaned = _strip_md_bold_backticks(stripped)
+    tokens = [tok.strip("*_") for tok in re.split(r"[\s,]+", cleaned) if tok.strip("*_")]
+    if not tokens or not all(PMCID_RE.fullmatch(tok.upper()) for tok in tokens):
+        return None
+    return [tok.upper() for tok in tokens]
+
+
+def _extract_body_paper_ids(text: str) -> tuple[list[str], bool, bool]:
+    """Extract PMCIDs from `Paper:` / `Papers:` / `Review:` lines (including indented `Papers:` continuations)."""
+    cleaned = _strip_html_comments_linear(text)
+    body_ids: list[str] = []
+    header_count = 0
+    saw_papers_plural = False
+    in_papers_continuation = False
+
+    for line in cleaned.splitlines():
+        m_paper = BODY_PAPER_RE.match(line)
+        if m_paper:
+            header_count += 1
+            header_prefix = line[: m_paper.start(1)]
+            is_papers_plural = bool(_PAPERS_HEADER_RE.search(header_prefix))
+            if is_papers_plural:
+                saw_papers_plural = True
+            body_ids.extend(
+                x.upper() for x in TITLE_PMC_RE.findall(_strip_md_bold_backticks(m_paper.group(1)))
+            )
+            in_papers_continuation = is_papers_plural
+            continue
+        if in_papers_continuation:
+            if BODY_BLOCKED_RE.match(line):
+                in_papers_continuation = False
+                continue
+            cont_ids = _parse_papers_continuation_line(line)
+            if cont_ids is not None:
+                body_ids.extend(cont_ids)
+            else:
+                in_papers_continuation = False
+
+    return body_ids, header_count > 0, (saw_papers_plural or header_count > 1)
+
+
 def check_body_rules(body: str | None, pmcid: str, title: str | None = None) -> list[str]:
     """Verify PR body is within length cap, that every PMC id on a `Paper:`/`Review:` line (markdown markers allowed)
     and in the title matches the paper the files touch (`pmcid`), and that the body has no active `Blocked:` reason.
@@ -1115,22 +1574,12 @@ def check_body_rules(body: str | None, pmcid: str, title: str | None = None) -> 
     text = body or ""
     if len(text) > MAX_PR_BODY_CHARS:
         return [f"PR body length {len(text)} exceeds {MAX_PR_BODY_CHARS}-char limit"]
-    body_ids: list[str] = []
+    body_ids, _, _ = _extract_body_paper_ids(text)
     has_blocked_reason = False
-    allowed_blocked = (
-        "",
-        "no",
-        "none",
-        "the step, one heading from docs/join.md, and the reason.",
-    )
-    for paper_line in text.splitlines():
-        m_paper = BODY_PAPER_RE.match(paper_line)
-        if m_paper:
-            body_ids.extend(x.upper() for x in TITLE_PMC_RE.findall(m_paper.group(1)))
     for raw_line in text.split("\n"):
         line = raw_line[:-1] if raw_line.endswith("\r") else raw_line
         m_blocked = BODY_BLOCKED_RE.match(line)
-        if m_blocked and m_blocked.group(1).strip(" \t").lower() not in allowed_blocked:
+        if m_blocked and m_blocked.group(1).strip(" \t").lower() not in _BODY_ALLOWED_BLOCKED:
             has_blocked_reason = True
     title_ids = [t.upper() for t in TITLE_PMC_RE.findall(title or "")]
     problems: list[str] = []
@@ -1143,6 +1592,85 @@ def check_body_rules(body: str | None, pmcid: str, title: str | None = None) -> 
     if has_blocked_reason:
         problems.append("PR body reports a `Blocked:` reason; resolve it or remove the line / set `Blocked: none`")
     return problems
+
+
+def check_batch_body_rules(
+    body: str | None,
+    title: str | None,
+    folder_pmcids: set[str],
+) -> dict[str, list[str]]:
+    """Apply PR-level and per-paper `Papers:`/`Paper:` exact-set, title, and `Blocked:` rules across a batch."""
+    if not folder_pmcids:
+        return {}
+    if len(folder_pmcids) == 1:
+        pmcid = next(iter(folder_pmcids))
+        problems = check_body_rules(body, pmcid, title)
+        return {pmcid: problems} if problems else {}
+
+    text = body or ""
+    if len(text) > MAX_PR_BODY_CHARS:
+        msg = f"PR body length {len(text)} exceeds {MAX_PR_BODY_CHARS}-char limit"
+        return {pmcid: [msg] for pmcid in folder_pmcids}
+
+    per_pmcid: dict[str, list[str]] = {}
+    pr_wide_blocks: list[str] = []
+    for raw_line in text.split("\n"):
+        line = raw_line[:-1] if raw_line.endswith("\r") else raw_line
+        m_blocked = BODY_BLOCKED_RE.match(line)
+        if not m_blocked or m_blocked.group(1).strip(" \t").lower() in _BODY_ALLOWED_BLOCKED:
+            continue
+        target_ids = [x.upper() for x in TITLE_PMC_RE.findall(line.split(":", 1)[0])]
+        if target_ids:
+            if all(pid in folder_pmcids for pid in target_ids):
+                for pid in target_ids:
+                    per_pmcid.setdefault(pid, []).append(
+                        f"PR body reports a `Blocked ({pid}):` reason; resolve it before merge"
+                    )
+            else:
+                pr_wide_blocks.append(
+                    "PR body reports an out-of-batch `Blocked (PMC...):` reason; resolve it before merge"
+                )
+        else:
+            pr_wide_blocks.append(
+                "PR body reports a `Blocked:` reason; resolve it or remove the line / set `Blocked: none`"
+            )
+
+    body_ids, _, _ = _extract_body_paper_ids(text)
+    declared_set = set(body_ids)
+    if not body_ids:
+        pr_wide_blocks.append("PR body must declare all batch PMCIDs via `Papers:` or `Paper:` lines")
+    else:
+        if len(body_ids) > 25 or len(declared_set) > 25:
+            pr_wide_blocks.append(
+                f"PR body declares {max(len(body_ids), len(declared_set))} paper entries, above the 25-paper limit"
+            )
+        extra_body = sorted(declared_set - folder_pmcids)
+        if extra_body:
+            pr_wide_blocks.append(f"PR body names {', '.join(extra_body)} which is not in the touched files")
+        missing_body = sorted(folder_pmcids - declared_set)
+        for pid in missing_body:
+            per_pmcid.setdefault(pid, []).append(f"PR body does not declare {pid} in `Papers:`/`Paper:`")
+
+    extra_title = sorted({t.upper() for t in TITLE_PMC_RE.findall(title or "") if t.upper() not in folder_pmcids})
+    if extra_title:
+        pr_wide_blocks.append(f"PR title names {', '.join(extra_title)} which is not in the touched files")
+
+    if pr_wide_blocks:
+        for pid in folder_pmcids:
+            per_pmcid.setdefault(pid, []).extend(pr_wide_blocks)
+    return per_pmcid
+
+
+def is_batch_failure_for_pause(results: Sequence[Mapping[str, Any]]) -> bool:
+    """KAN-207 batch failure-pause predicate: count whole-PR failures or >50% failing active folders."""
+    active = [r for r in results if isinstance(r, Mapping) and r.get("verdict") != "already_merged"]
+    if not active:
+        return False
+    n_fail = sum(1 for r in active if r.get("verdict") == "fail")
+    n_pass = sum(1 for r in active if r.get("verdict") == "pass")
+    if n_pass == 0 and n_fail > 0:
+        return True
+    return n_fail * 2 > len(active)
 
 
 def _validate_commits_count(pr: dict[str, Any]) -> str | None:
@@ -1308,16 +1836,184 @@ def _ls_tree_folder(
     return entries, []
 
 
-def fetch_and_verify_blobs(
-    remote_url: str,
-    pr_number: int,
+def _verify_folder_at_base_and_main(
+    bare: Path,
+    merge_base: str,
+    classification: FileClassification,
+) -> tuple[dict[str, tuple[str, str, str, int | None]], dict[str, tuple[str, str, str, int | None]], list[str]]:
+    base_tree: dict[str, tuple[str, str, str, int | None]] = {}
+    main_tree: dict[str, tuple[str, str, str, int | None]] = {}
+    api_rel_names = set(classification.files_by_name)
+
+    if classification.kind in ("new", "new_with_data"):
+        at_base = _git(bare, "rev-parse", "--verify", f"{merge_base}:{classification.folder}", check=False)
+        if at_base.returncode == 0:
+            return base_tree, main_tree, [f"{classification.folder} already exists at merge-base"]
+        at_main = _git(bare, "rev-parse", "--verify", f"refs/heads/trusted_main:{classification.folder}", check=False)
+        if at_main.returncode == 0:
+            return base_tree, main_tree, [f"{classification.folder} already exists on main"]
+        return base_tree, main_tree, []
+
+    base_tree_res, base_errs = _ls_tree_folder(bare, merge_base, classification.folder)
+    if base_errs or base_tree_res is None:
+        return base_tree, main_tree, base_errs
+    main_tree_res, main_errs = _ls_tree_folder(bare, "refs/heads/trusted_main", classification.folder)
+    if main_errs or main_tree_res is None:
+        return base_tree, main_tree, main_errs
+    base_tree = base_tree_res
+    main_tree = main_tree_res
+
+    for name in ENTRY_FILES:
+        if name not in base_tree or name not in main_tree:
+            return base_tree, main_tree, [f"{name}: missing at merge-base or main; update your branch from main"]
+
+    if classification.kind == "data_add":
+        if "data.yaml" in base_tree or "data.yaml" in main_tree:
+            return base_tree, main_tree, ["data.yaml: already exists at merge-base or main; update your branch from main"]
+    elif classification.kind in ("data_edit", "reproduction_add"):
+        if "data.yaml" not in base_tree or "data.yaml" not in main_tree:
+            return base_tree, main_tree, ["data.yaml: missing at merge-base or main; update your branch from main"]
+
+    if classification.kind == "reproduction_add":
+        new_repro_rel = next(iter(api_rel_names))
+        if any(r.lower() == new_repro_rel for r in base_tree) or any(r.lower() == new_repro_rel for r in main_tree):
+            return base_tree, main_tree, [f"{new_repro_rel}: already exists at merge-base or main; update your branch from main"]
+
+    if classification.kind == "review_add":
+        new_review_rel = next(iter(api_rel_names))
+        if any(r.lower() == new_review_rel for r in base_tree) or any(r.lower() == new_review_rel for r in main_tree):
+            return base_tree, main_tree, [f"{new_review_rel}: already exists at merge-base or main; update your branch from main"]
+
+    if classification.kind == "confirmation_add":
+        new_conf_rel = next(iter(api_rel_names))
+        if any(r.lower() == new_conf_rel for r in base_tree) or any(r.lower() == new_conf_rel for r in main_tree):
+            return base_tree, main_tree, [f"{new_conf_rel}: already exists at merge-base or main; update your branch from main"]
+
+    for rel, main_meta in main_tree.items():
+        base_meta = base_tree.get(rel)
+        if base_meta is None or base_meta[2] != main_meta[2]:
+            return base_tree, main_tree, [f"{rel}: changed on main since this branch diverged; update your branch from main"]
+    for rel in base_tree:
+        if rel not in main_tree:
+            return base_tree, main_tree, [f"{rel}: removed on main since this branch diverged; update your branch from main"]
+
+    return base_tree, main_tree, []
+
+
+def _extract_verified_folder_blobs(
+    head_bare: Path,
     head_sha: str,
     classification: FileClassification,
     repo_root: Path,
+    base_tree: dict[str, tuple[str, str, str, int | None]],
+    main_tree: dict[str, tuple[str, str, str, int | None]],
+) -> tuple[dict[str, bytes] | None, str | None, list[str]]:
+    tree_proc = _git(head_bare, "rev-parse", "--verify", f"{head_sha}:{classification.folder}", check=False)
+    tree_id: str | None = None
+    if tree_proc.returncode != 0:
+        return None, None, [f"{classification.folder}: could not resolve git tree at {head_sha}"]
+    cand_tree = tree_proc.stdout.decode("ascii", errors="replace").strip()
+    if not SHA_RE.fullmatch(cand_tree):
+        return None, None, [f"{classification.folder}: invalid git tree SHA {cand_tree!r}"]
+    tree_id = cand_tree
+
+    entries, ls_errs = _ls_tree_folder(head_bare, head_sha, classification.folder, with_sizes=True)
+    if ls_errs or entries is None:
+        return None, tree_id, ls_errs
+
+    if not set(ENTRY_FILES).issubset(entries):
+        return None, tree_id, [f"{classification.folder}: missing required core files {list(ENTRY_FILES)}"]
+
+    api_rel_names = set(classification.files_by_name)
+    if classification.kind == "new":
+        if set(entries) != set(ENTRY_FILES):
+            return None, tree_id, [f"{classification.folder}: expected exact files {list(ENTRY_FILES)}, found {sorted(entries)}"]
+    elif classification.kind == "new_with_data":
+        expected = set(ENTRY_FILES) | {"data.yaml"}
+        if set(entries) != expected:
+            return None, tree_id, [f"{classification.folder}: expected exact files {sorted(expected)}, found {sorted(entries)}"]
+    else:
+        expected_head = set(main_tree) | api_rel_names
+        if set(entries) != expected_head:
+            return None, tree_id, [f"{classification.folder}: head tree {sorted(entries)} does not match expected {sorted(expected_head)}"]
+        if classification.kind in ("data_add", "data_edit", "reproduction_add") and "data.yaml" not in entries:
+            return None, tree_id, [f"{classification.folder}: missing data.yaml"]
+
+    repro_entries = [rel for rel in entries if rel.startswith("reproductions/")]
+    if len(repro_entries) > MAX_REPRODUCTION_FILES:
+        return None, tree_id, [f"{classification.folder}: has {len(repro_entries)} reproduction files, exceeding cap of {MAX_REPRODUCTION_FILES}"]
+    if len({r.lower() for r in repro_entries}) != len(repro_entries):
+        return None, tree_id, [f"{classification.folder}: case-colliding filenames in reproductions/"]
+
+    review_entries = [rel for rel in entries if rel.startswith("reviews/")]
+    if len(review_entries) > REVIEW_MAX_FILES:
+        return None, tree_id, [f"{classification.folder}: has {len(review_entries)} review files, exceeding the cap of {REVIEW_MAX_FILES}"]
+    if classification.kind == "review_add":
+        fresh_on_main = _fresh_review_count(repo_root / classification.folder)
+        if fresh_on_main + 1 > REVIEW_SLOTS:
+            return None, tree_id, [f"{classification.folder}: has {fresh_on_main} reviews of the current claims, exceeding the {REVIEW_SLOTS} review slots"]
+    if len({r.lower() for r in review_entries}) != len(review_entries):
+        return None, tree_id, [f"{classification.folder}: case-colliding filenames in reviews/"]
+
+    conf_entries = [rel for rel in entries if rel.startswith("confirmations/")]
+    if len(conf_entries) > CONFIRMATION_MAX_FILES:
+        return None, tree_id, [f"{classification.folder}: has {len(conf_entries)} confirmation files, exceeding the cap of {CONFIRMATION_MAX_FILES}"]
+    if classification.kind == "confirmation_add":
+        fresh_on_main = _fresh_confirmation_count(repo_root / classification.folder)
+        if fresh_on_main + 1 > CONFIRMATION_SLOTS:
+            return None, tree_id, [f"{classification.folder}: has {fresh_on_main} confirmations of the current claims, exceeding the {CONFIRMATION_SLOTS} confirmation slots"]
+    if len({r.lower() for r in conf_entries}) != len(conf_entries):
+        return None, tree_id, [f"{classification.folder}: case-colliding filenames in confirmations/"]
+
+    for rel, (_, _, blob_sha, _) in sorted(entries.items()):
+        if rel in classification.files_by_name:
+            api_sha = classification.files_by_name[rel].get("sha")
+            if api_sha and api_sha != blob_sha:
+                return None, tree_id, [f"{rel}: blob SHA {blob_sha} does not match pull request API SHA {api_sha}"]
+        else:
+            if rel not in main_tree or main_tree[rel][2] != blob_sha:
+                return None, tree_id, [f"{rel}: differs from main; update your branch from main"]
+            if rel not in base_tree or base_tree[rel][2] != blob_sha:
+                return None, tree_id, [f"{rel}: differs from merge-base; update your branch from main"]
+            main_sha_proc = _git(repo_root, "rev-parse", f"HEAD:{classification.folder}/{rel}", check=False)
+            if main_sha_proc.returncode != 0:
+                return None, tree_id, [f"{rel}: could not resolve blob on main"]
+            if blob_sha != main_sha_proc.stdout.decode("ascii").strip():
+                return None, tree_id, [f"{rel}: differs from main checkout; update your branch from main"]
+
+    raw_blobs: dict[str, bytes] = {}
+    for rel, (_, _, blob_sha, _) in sorted(entries.items()):
+        max_bytes = _validate_rel_in_folder(rel) or MAX_FETCH_BLOB_BYTES
+        exists = _git(head_bare, "cat-file", "-e", blob_sha, check=False)
+        if exists.returncode != 0:
+            return None, tree_id, [f"{rel}: blob omitted by size filter (exceeds {MAX_FETCH_BLOB_BYTES} bytes)"]
+        cat = _git(head_bare, "cat-file", "blob", blob_sha, check=False)
+        if cat.returncode != 0:
+            return None, tree_id, [f"{rel}: could not read blob {blob_sha}"]
+        if len(cat.stdout) > max_bytes:
+            return None, tree_id, [f"{rel}: blob size {len(cat.stdout)} exceeds hard limit {max_bytes} bytes"]
+        raw_blobs[rel] = cat.stdout
+
+    return raw_blobs, tree_id, []
+
+
+def fetch_and_verify_batch_blobs(
+    remote_url: str,
+    pr_number: int,
+    head_sha: str,
+    classifications: Sequence[FileClassification],
+    repo_root: Path,
     *,
     allow_local_remote: bool = False,
-) -> tuple[dict[str, bytes] | None, list[str]]:
-    """Bare fetch PR head (blobless for graph/diff, then depth-1 blob-limited for folder blobs) and verify."""
+    all_api_paths: set[str] | None = None,
+) -> tuple[dict[str, dict[str, bytes]], dict[str, list[str]], dict[str, str], list[str]]:
+    """Run one blobless bare fetch + union diff check + one blob-limited fetch across classified folders."""
+    raw_blobs_by_folder: dict[str, dict[str, bytes]] = {}
+    per_folder_problems: dict[str, list[str]] = {}
+    tree_ids_by_folder: dict[str, str] = {}
+    if not classifications:
+        return raw_blobs_by_folder, per_folder_problems, tree_ids_by_folder, []
+
     with tempfile.TemporaryDirectory(prefix="a4b_bare_") as tmp:
         bare = Path(tmp) / "bare.git"
         bare.mkdir()
@@ -1335,11 +2031,11 @@ def fetch_and_verify_blobs(
         proc = _git(bare, *fetch_cmd, check=False, no_lazy_fetch=False)
         if proc.returncode != 0:
             err = proc.stderr.decode("utf-8", errors="replace").strip()
-            return None, [f"bare git fetch failed: {err[:300]}"]
+            return {}, {}, {}, [f"bare git fetch failed: {err[:300]}"]
 
         fetched_sha = _git(bare, "rev-parse", "FETCH_HEAD").stdout.decode("ascii").strip()
         if fetched_sha != head_sha:
-            return None, [f"FETCH_HEAD {fetched_sha} does not match expected head SHA {head_sha}"]
+            return {}, {}, {}, [f"FETCH_HEAD {fetched_sha} does not match expected head SHA {head_sha}"]
 
         main_fetch = _git(
             bare,
@@ -1355,88 +2051,55 @@ def fetch_and_verify_blobs(
             no_lazy_fetch=False,
         )
         if main_fetch.returncode != 0:
-            return None, ["could not load trusted main history for merge-base check"]
+            return {}, {}, {}, ["could not load trusted main history for merge-base check"]
 
         mb_proc = _git(bare, "merge-base", "--all", head_sha, "refs/heads/trusted_main", check=False)
         bases = [line.strip() for line in mb_proc.stdout.decode("ascii", errors="replace").splitlines() if line.strip()]
         if mb_proc.returncode != 0 or not bases:
             shallow = _git(repo_root, "rev-parse", "--is-shallow-repository", check=False)
             if shallow.returncode == 0 and shallow.stdout.decode("ascii", errors="replace").strip() == "true":
-                return None, ["main history unavailable (shallow checkout)"]
-            return None, ["could not determine merge-base with main; update your branch from main"]
+                return {}, {}, {}, ["main history unavailable (shallow checkout)"]
+            return {}, {}, {}, ["could not determine merge-base with main; update your branch from main"]
         if len(bases) != 1:
-            return None, ["your branch has more than one merge base with main; merge main into it"]
+            return {}, {}, {}, ["your branch has more than one merge base with main; merge main into it"]
         merge_base = bases[0]
 
         diff_proc = _git(bare, "diff", "--name-only", "-z", "--no-renames", merge_base, head_sha, check=False)
         if diff_proc.returncode != 0:
-            return None, ["could not compute changed paths from git merge-base"]
+            return {}, {}, {}, ["could not compute changed paths from git merge-base"]
         git_changed = [p for p in diff_proc.stdout.decode("utf-8", errors="surrogateescape").split("\0") if p]
-        api_paths = {str(f.get("filename") or "") for f in classification.files_by_name.values()}
-        outside_git = [p for p in git_changed if p not in api_paths]
+        union_api_paths = (
+            set(all_api_paths)
+            if all_api_paths is not None
+            else {
+                str(f.get("filename") or "")
+                for cls in classifications
+                for f in cls.files_by_name.values()
+            }
+        )
+        outside_git = [p for p in git_changed if p not in union_api_paths]
         if not git_changed or outside_git:
-            return None, [
+            return {}, {}, {}, [
                 f"git diff from merge-base touches disallowed path(s): {', '.join(outside_git[:5]) or 'none'}"
             ]
-        if set(git_changed) != api_paths:
-            return None, ["git diff from merge-base does not match pull request API file list; update your branch from main"]
+        if set(git_changed) != union_api_paths:
+            return {}, {}, {}, ["git diff from merge-base does not match pull request API file list; update your branch from main"]
 
-        api_rel_names = set(classification.files_by_name)
-        base_tree: dict[str, tuple[str, str, str, int | None]] = {}
-        main_tree: dict[str, tuple[str, str, str, int | None]] = {}
+        trees_by_folder: dict[str, tuple[dict[str, tuple[str, str, str, int | None]], dict[str, tuple[str, str, str, int | None]]]] = {}
+        active_classes: list[FileClassification] = []
+        for cls in classifications:
+            if cls.kind in ("fail", "flag", "tooling", "already_merged"):
+                continue
+            base_tree, main_tree, probs = _verify_folder_at_base_and_main(bare, merge_base, cls)
+            if probs:
+                per_folder_problems[cls.folder] = probs
+            else:
+                trees_by_folder[cls.folder] = (base_tree, main_tree)
+                active_classes.append(cls)
 
-        if classification.kind in ("new", "new_with_data"):
-            at_base = _git(bare, "rev-parse", "--verify", f"{merge_base}:{classification.folder}", check=False)
-            if at_base.returncode == 0:
-                return None, [f"{classification.folder} already exists at merge-base"]
-            at_main = _git(bare, "rev-parse", "--verify", f"refs/heads/trusted_main:{classification.folder}", check=False)
-            if at_main.returncode == 0:
-                return None, [f"{classification.folder} already exists on main"]
-        else:
-            base_tree_res, base_errs = _ls_tree_folder(bare, merge_base, classification.folder)
-            if base_errs or base_tree_res is None:
-                return None, base_errs
-            main_tree_res, main_errs = _ls_tree_folder(bare, "refs/heads/trusted_main", classification.folder)
-            if main_errs or main_tree_res is None:
-                return None, main_errs
-            base_tree = base_tree_res
-            main_tree = main_tree_res
+        if not active_classes:
+            return raw_blobs_by_folder, per_folder_problems, tree_ids_by_folder, []
 
-            for name in ENTRY_FILES:
-                if name not in base_tree or name not in main_tree:
-                    return None, [f"{name}: missing at merge-base or main; update your branch from main"]
-
-            if classification.kind == "data_add":
-                if "data.yaml" in base_tree or "data.yaml" in main_tree:
-                    return None, ["data.yaml: already exists at merge-base or main; update your branch from main"]
-            elif classification.kind in ("data_edit", "reproduction_add"):
-                if "data.yaml" not in base_tree or "data.yaml" not in main_tree:
-                    return None, ["data.yaml: missing at merge-base or main; update your branch from main"]
-
-            if classification.kind == "reproduction_add":
-                new_repro_rel = next(iter(api_rel_names))
-                if any(r.lower() == new_repro_rel for r in base_tree) or any(r.lower() == new_repro_rel for r in main_tree):
-                    return None, [f"{new_repro_rel}: already exists at merge-base or main; update your branch from main"]
-
-            if classification.kind == "review_add":
-                new_review_rel = next(iter(api_rel_names))
-                if any(r.lower() == new_review_rel for r in base_tree) or any(r.lower() == new_review_rel for r in main_tree):
-                    return None, [f"{new_review_rel}: already exists at merge-base or main; update your branch from main"]
-
-            if classification.kind == "confirmation_add":
-                new_conf_rel = next(iter(api_rel_names))
-                if any(r.lower() == new_conf_rel for r in base_tree) or any(r.lower() == new_conf_rel for r in main_tree):
-                    return None, [f"{new_conf_rel}: already exists at merge-base or main; update your branch from main"]
-
-            for rel, main_meta in main_tree.items():
-                base_meta = base_tree.get(rel)
-                if base_meta is None or base_meta[2] != main_meta[2]:
-                    return None, [f"{rel}: changed on main since this branch diverged; update your branch from main"]
-            for rel in base_tree:
-                if rel not in main_tree:
-                    return None, [f"{rel}: removed on main since this branch diverged; update your branch from main"]
-
-        # Fetch only the tip commit's blobs (bounded by depth=1 and blob:limit).
         head_bare = Path(tmp) / "head_bare.git"
         head_bare.mkdir()
         _git(head_bare, "init", "--bare", "-q")
@@ -1455,91 +2118,108 @@ def fetch_and_verify_blobs(
         )
         if head_fetch.returncode != 0:
             err = head_fetch.stderr.decode("utf-8", errors="replace").strip()
-            return None, [f"head blob fetch failed: {err[:300]}"]
+            return {}, {}, {}, [f"head blob fetch failed: {err[:300]}"]
         head_fetched_sha = _git(head_bare, "rev-parse", "FETCH_HEAD").stdout.decode("ascii").strip()
         if head_fetched_sha != head_sha:
-            return None, [f"FETCH_HEAD {head_fetched_sha} does not match expected head SHA {head_sha}"]
+            return {}, {}, {}, [f"FETCH_HEAD {head_fetched_sha} does not match expected head SHA {head_sha}"]
 
-        entries, ls_errs = _ls_tree_folder(head_bare, head_sha, classification.folder, with_sizes=True)
-        if ls_errs or entries is None:
-            return None, ls_errs
-
-        if not set(ENTRY_FILES).issubset(entries):
-            return None, [f"{classification.folder}: missing required core files {list(ENTRY_FILES)}"]
-
-        if classification.kind == "new":
-            if set(entries) != set(ENTRY_FILES):
-                return None, [f"{classification.folder}: expected exact files {list(ENTRY_FILES)}, found {sorted(entries)}"]
-        elif classification.kind == "new_with_data":
-            expected = set(ENTRY_FILES) | {"data.yaml"}
-            if set(entries) != expected:
-                return None, [f"{classification.folder}: expected exact files {sorted(expected)}, found {sorted(entries)}"]
-        else:
-            expected_head = set(main_tree) | api_rel_names
-            if set(entries) != expected_head:
-                return None, [f"{classification.folder}: head tree {sorted(entries)} does not match expected {sorted(expected_head)}"]
-            if classification.kind in ("data_add", "data_edit", "reproduction_add") and "data.yaml" not in entries:
-                return None, [f"{classification.folder}: missing data.yaml"]
-
-        repro_entries = [rel for rel in entries if rel.startswith("reproductions/")]
-        if len(repro_entries) > MAX_REPRODUCTION_FILES:
-            return None, [f"{classification.folder}: has {len(repro_entries)} reproduction files, exceeding cap of {MAX_REPRODUCTION_FILES}"]
-        if len({r.lower() for r in repro_entries}) != len(repro_entries):
-            return None, [f"{classification.folder}: case-colliding filenames in reproductions/"]
-
-        review_entries = [rel for rel in entries if rel.startswith("reviews/")]
-        if len(review_entries) > REVIEW_MAX_FILES:
-            return None, [f"{classification.folder}: has {len(review_entries)} review files, exceeding the cap of {REVIEW_MAX_FILES}"]
-        if classification.kind == "review_add":
-            fresh_on_main = _fresh_review_count(repo_root / classification.folder)
-            if fresh_on_main + 1 > REVIEW_SLOTS:
-                return None, [f"{classification.folder}: has {fresh_on_main} reviews of the current claims, exceeding the {REVIEW_SLOTS} review slots"]
-        if len({r.lower() for r in review_entries}) != len(review_entries):
-            return None, [f"{classification.folder}: case-colliding filenames in reviews/"]
-
-        conf_entries = [rel for rel in entries if rel.startswith("confirmations/")]
-        if len(conf_entries) > CONFIRMATION_MAX_FILES:
-            return None, [f"{classification.folder}: has {len(conf_entries)} confirmation files, exceeding the cap of {CONFIRMATION_MAX_FILES}"]
-        if classification.kind == "confirmation_add":
-            fresh_on_main = _fresh_confirmation_count(repo_root / classification.folder)
-            if fresh_on_main + 1 > CONFIRMATION_SLOTS:
-                return None, [f"{classification.folder}: has {fresh_on_main} confirmations of the current claims, exceeding the {CONFIRMATION_SLOTS} confirmation slots"]
-        if len({r.lower() for r in conf_entries}) != len(conf_entries):
-            return None, [f"{classification.folder}: case-colliding filenames in confirmations/"]
-
-        # Verify API blob SHAs for changed files and main/merge-base SHAs for every unchanged file
-        for rel, (_, _, blob_sha, _) in sorted(entries.items()):
-            if rel in classification.files_by_name:
-                api_sha = classification.files_by_name[rel].get("sha")
-                if api_sha and api_sha != blob_sha:
-                    return None, [f"{rel}: blob SHA {blob_sha} does not match pull request API SHA {api_sha}"]
+        for cls in active_classes:
+            base_tree, main_tree = trees_by_folder[cls.folder]
+            raw_blobs, tree_id, probs = _extract_verified_folder_blobs(
+                head_bare, head_sha, cls, repo_root, base_tree, main_tree
+            )
+            if tree_id is not None:
+                tree_ids_by_folder[cls.folder] = tree_id
+            if probs or raw_blobs is None:
+                per_folder_problems[cls.folder] = probs
             else:
-                if rel not in main_tree or main_tree[rel][2] != blob_sha:
-                    return None, [f"{rel}: differs from main; update your branch from main"]
-                if rel not in base_tree or base_tree[rel][2] != blob_sha:
-                    return None, [f"{rel}: differs from merge-base; update your branch from main"]
-                main_sha_proc = _git(repo_root, "rev-parse", f"HEAD:{classification.folder}/{rel}", check=False)
-                if main_sha_proc.returncode != 0:
-                    return None, [f"{rel}: could not resolve blob on main"]
-                if blob_sha != main_sha_proc.stdout.decode("ascii").strip():
-                    return None, [f"{rel}: differs from main checkout; update your branch from main"]
+                raw_blobs_by_folder[cls.folder] = raw_blobs
 
-        # Read blobs with lazy fetch disabled (GIT_NO_LAZY_FETCH=1)
-        raw_blobs: dict[str, bytes] = {}
-        for rel, (_, _, blob_sha, _) in sorted(entries.items()):
-            max_bytes = _validate_rel_in_folder(rel) or MAX_FETCH_BLOB_BYTES
-            exists = _git(head_bare, "cat-file", "-e", blob_sha, check=False)
-            if exists.returncode != 0:
-                return None, [f"{rel}: blob omitted by size filter (exceeds {MAX_FETCH_BLOB_BYTES} bytes)"]
-            cat = _git(head_bare, "cat-file", "blob", blob_sha, check=False)
-            if cat.returncode != 0:
-                return None, [f"{rel}: could not read blob {blob_sha}"]
-            if len(cat.stdout) > max_bytes:
-                return None, [f"{rel}: blob size {len(cat.stdout)} exceeds hard limit {max_bytes} bytes"]
-            raw_blobs[rel] = cat.stdout
+    return raw_blobs_by_folder, per_folder_problems, tree_ids_by_folder, []
 
-        return raw_blobs, []
 
+def fetch_and_verify_blobs(
+    remote_url: str,
+    pr_number: int,
+    head_sha: str,
+    classification: FileClassification,
+    repo_root: Path,
+    *,
+    allow_local_remote: bool = False,
+) -> tuple[dict[str, bytes] | None, list[str]]:
+    """Bare fetch PR head (blobless for graph/diff, then depth-1 blob-limited for folder blobs) and verify."""
+    raw_by_folder, per_folder_probs, _, global_probs = fetch_and_verify_batch_blobs(
+        remote_url,
+        pr_number,
+        head_sha,
+        [classification],
+        repo_root,
+        allow_local_remote=allow_local_remote,
+    )
+    if global_probs:
+        return None, global_probs
+    if classification.folder in per_folder_probs:
+        return None, per_folder_probs[classification.folder]
+    raw_blobs = raw_by_folder.get(classification.folder)
+    if raw_blobs is None:
+        return None, [f"missing verified blobs for {classification.folder}"]
+    return raw_blobs, []
+
+
+
+def _get_contributor_lookup_memo(
+    api: Any,
+    memo: dict[str, dict[Any, Any]] | None = None,
+) -> dict[str, dict[Any, Any]]:
+    if memo is not None:
+        memo.setdefault("commit_pulls", {})
+        memo.setdefault("prs", {})
+        memo.setdefault("commit_contributors", {})
+        return memo
+    existing = getattr(api, "_contributor_lookup_memo", None)
+    if (
+        isinstance(existing, dict)
+        and isinstance(existing.get("commit_pulls"), dict)
+        and isinstance(existing.get("prs"), dict)
+        and isinstance(existing.get("commit_contributors"), dict)
+    ):
+        return existing
+    created: dict[str, dict[Any, Any]] = {
+        "commit_pulls": {},
+        "prs": {},
+        "commit_contributors": {},
+    }
+    try:
+        setattr(api, "_contributor_lookup_memo", created)
+    except (AttributeError, TypeError):
+        pass
+    return created
+
+
+def _cached_list_commit_pulls(
+    api: GitHubAPI,
+    commit_sha: str,
+    memo: dict[str, dict[Any, Any]],
+) -> list[dict[str, Any]]:
+    pulls_cache = memo["commit_pulls"]
+    if commit_sha in pulls_cache:
+        return pulls_cache[commit_sha]
+    pulls = api.list_commit_pulls(commit_sha)
+    pulls_cache[commit_sha] = pulls
+    return pulls
+
+
+def _cached_get_pr(
+    api: GitHubAPI,
+    pr_number: int,
+    memo: dict[str, dict[Any, Any]],
+) -> dict[str, Any]:
+    prs_cache = memo["prs"]
+    if pr_number in prs_cache:
+        return prs_cache[pr_number]
+    pr_obj = api.get_pr(pr_number)
+    prs_cache[pr_number] = pr_obj
+    return pr_obj
 
 
 _BATCH_BRANCH_PREFIX = "bot/batch-merge-"
@@ -1628,42 +2308,13 @@ def _is_known_bot_or_ghost_user(user: Any) -> bool:
     return False
 
 
-def lookup_original_contributor_id(api: GitHubAPI, repo_root: Path, path_or_folder: str) -> int | None:
-    """Find the numeric GitHub user.id of the merged PR whose merge_commit_sha added target YAML on main.
-
-    The history is followed across exact renames only (`-M100%`) along first-parent `main`, so a folder move
-    is not read as the file's first add, non-first-parent branch commits are skipped, and a new file that merely
-    resembles an existing one is not read as its copy. A file added more than once (deleted and re-added) is
-    ambiguous and returns None.
-
-    When the adding commit came from a trusted batch-merge PR authored by `APP_BOT_ID` on `bot/batch-merge-*`,
-    resolve the original contributor from the unique `A4B-Contributor-Id` and `A4B-Source-PR` trailers,
-    cross-checked against `api.get_pr(orig_pr)["user"]["id"]`.
-    """
-    rel_path = path_or_folder if path_or_folder.endswith(".yaml") else f"{path_or_folder}/paper.yaml"
-    proc = _git(
-        repo_root,
-        "log",
-        "--first-parent",
-        "--follow",
-        "-M100%",
-        "--diff-filter=A",
-        "--format=%H",
-        "--",
-        rel_path,
-        check=False,
-    )
-    if proc.returncode != 0:
-        return None
-    adds = proc.stdout.decode("ascii", errors="replace").split()
-    if len(adds) != 1 or not SHA_RE.fullmatch(adds[0]):
-        return None
-    commit_sha = adds[0]
-    pulls = api.list_commit_pulls(commit_sha)
-    merged_prs = [
-        p for p in pulls
-        if isinstance(p, dict) and p.get("merged_at") and p.get("merge_commit_sha") == commit_sha
-    ]
+def _resolve_commit_contributor_id(
+    api: GitHubAPI,
+    repo_root: Path,
+    commit_sha: str,
+    merged_prs: list[dict[str, Any]],
+    lookup_memo: dict[str, dict[Any, Any]],
+) -> int | None:
     if len(merged_prs) != 1:
         return None
     pr = merged_prs[0]
@@ -1709,7 +2360,7 @@ def lookup_original_contributor_id(api: GitHubAPI, repo_root: Path, path_or_fold
         if pr.get("number") is not None and orig_pr == pr.get("number"):
             return None
         try:
-            orig_pr_obj = api.get_pr(orig_pr)
+            orig_pr_obj = _cached_get_pr(api, orig_pr, lookup_memo)
         except GitHubHTTPError as exc:
             if exc.status_code in (404, 410, 422):
                 return None
@@ -1737,6 +2388,58 @@ def lookup_original_contributor_id(api: GitHubAPI, repo_root: Path, path_or_fold
     if commit_msg is None or _has_batch_attribution_trailers(commit_msg):
         return None
     return uid
+
+
+def lookup_original_contributor_id(
+    api: GitHubAPI,
+    repo_root: Path,
+    path_or_folder: str,
+    *,
+    memo: dict[str, dict[Any, Any]] | None = None,
+) -> int | None:
+    """Find the numeric GitHub user.id of the merged PR whose merge_commit_sha added target YAML on main.
+
+    The history is followed across exact renames only (`-M100%`) along first-parent `main`, so a folder move
+    is not read as the file's first add, non-first-parent branch commits are skipped, and a new file that merely
+    resembles an existing one is not read as its copy. A file added more than once (deleted and re-added) is
+    ambiguous and returns None.
+
+    When the adding commit came from a trusted batch-merge PR authored by `APP_BOT_ID` on `bot/batch-merge-*`,
+    resolve the original contributor from the unique `A4B-Contributor-Id` and `A4B-Source-PR` trailers,
+    cross-checked against `api.get_pr(orig_pr)["user"]["id"]`.
+    """
+    rel_path = path_or_folder if path_or_folder.endswith(".yaml") else f"{path_or_folder}/paper.yaml"
+    proc = _git(
+        repo_root,
+        "log",
+        "--first-parent",
+        "--follow",
+        "-M100%",
+        "--diff-filter=A",
+        "--format=%H",
+        "--",
+        rel_path,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    adds = proc.stdout.decode("ascii", errors="replace").split()
+    if len(adds) != 1 or not SHA_RE.fullmatch(adds[0]):
+        return None
+    commit_sha = adds[0]
+    lookup_memo = _get_contributor_lookup_memo(api, memo)
+    commit_cache = lookup_memo["commit_contributors"]
+    if commit_sha in commit_cache:
+        return commit_cache[commit_sha]
+
+    pulls = _cached_list_commit_pulls(api, commit_sha, lookup_memo)
+    merged_prs = [
+        p for p in pulls
+        if isinstance(p, dict) and p.get("merged_at") and p.get("merge_commit_sha") == commit_sha
+    ]
+    resolved = _resolve_commit_contributor_id(api, repo_root, commit_sha, merged_prs, lookup_memo)
+    commit_cache[commit_sha] = resolved
+    return resolved
 
 
 
@@ -1813,13 +2516,41 @@ def count_receipts_by_id(repo_root: Path, holder_id: int) -> int:
     return count
 
 
-def _receipt_cap_problem(repo_root: Path, holder_id: int) -> str | None:
-    if count_receipts_by_id(repo_root, holder_id) >= DATA_RECEIPT_CAP_PER_DAY:
+def _receipt_cap_problem(repo_root: Path, holder_id: int, *, extra_count: int = 0) -> str | None:
+    resolved = count_receipts_by_id(repo_root, holder_id) + max(0, int(extra_count))
+    if resolved >= DATA_RECEIPT_CAP_PER_DAY:
         return (
-            f"reproduction cap reached: contributor id {holder_id} already has {DATA_RECEIPT_CAP_PER_DAY} "
+            f"reproduction cap reached: contributor id {holder_id} already has {resolved} "
             f"receipts merged in the last {DATA_RECEIPT_WINDOW_HOURS} h"
         )
     return None
+
+
+def check_batch_receipt_cap(
+    repo_root: Path,
+    holder_id: int,
+    pmcids: Sequence[str],
+    *,
+    main_count: int | None = None,
+) -> tuple[int, dict[str, str]]:
+    """Enforce DATA_RECEIPT_CAP_PER_DAY across `merged_24h + batch` in sorted PMCID order."""
+    resolved_count = count_receipts_by_id(repo_root, holder_id) if main_count is None else main_count
+    remaining = max(0, DATA_RECEIPT_CAP_PER_DAY - resolved_count)
+    ordered = sorted({str(p) for p in pmcids if p})
+    failed: dict[str, str] = {}
+    for idx, pmcid in enumerate(ordered[remaining:]):
+        if resolved_count >= DATA_RECEIPT_CAP_PER_DAY:
+            failed[pmcid] = (
+                f"reproduction cap reached: contributor id {holder_id} already has {resolved_count} "
+                f"receipts merged in the last {DATA_RECEIPT_WINDOW_HOURS} h"
+            )
+        else:
+            failed[pmcid] = (
+                f"reproduction cap reached: contributor id {holder_id} has {resolved_count} "
+                f"receipts merged in the last {DATA_RECEIPT_WINDOW_HOURS} h and {remaining + idx} "
+                f"earlier passing receipt(s) in this batch (cap {DATA_RECEIPT_CAP_PER_DAY})"
+            )
+    return resolved_count, failed
 
 
 def _top_level_scalar(raw_text: str, key: str) -> str | None:

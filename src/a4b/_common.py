@@ -2,19 +2,23 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 import csv
 import datetime
 import errno
+import fcntl
 import importlib
 from importlib import resources
 import io
 import os
 from pathlib import Path
+import random
 import re
 import stat
 import subprocess
 import tempfile
+import time
 from types import ModuleType
 from typing import Any
 
@@ -918,3 +922,58 @@ def collect_paper_first_commit_timestamps(
             if prev is None or current_ts < prev:
                 timestamps[key] = current_ts
     return timestamps, True
+
+
+EPMC_SEMAPHORE_ENV = "A4B_EPMC_SEMAPHORE_DIR"
+EPMC_MAX_CONCURRENT_ENV = "A4B_EPMC_MAX_CONCURRENT"
+DEFAULT_EPMC_MAX_CONCURRENT = 4
+
+
+def epmc_backoff_seconds(attempt: int, base_pause: float) -> float:
+    """Jittered exponential backoff in seconds for transient HTTP 429/503 responses."""
+    if base_pause <= 0:
+        return 0.0
+    return float(base_pause) * (2 ** max(0, attempt - 1)) + random.uniform(0.0, 1.0)
+
+
+@contextmanager
+def epmc_request_slot() -> Iterator[None]:
+    """Acquire one cross-process Europe PMC request slot when A4B_EPMC_SEMAPHORE_DIR is set."""
+    raw_dir = os.environ.get(EPMC_SEMAPHORE_ENV, "").strip()
+    if not raw_dir:
+        yield
+        return
+    sem_dir = Path(raw_dir)
+    if sem_dir.is_symlink() or not sem_dir.is_dir():
+        raise ValueError(f"{EPMC_SEMAPHORE_ENV} must point to an existing non-symlink directory: {raw_dir}")
+    raw_limit = os.environ.get(EPMC_MAX_CONCURRENT_ENV, "").strip()
+    try:
+        max_slots = int(raw_limit) if raw_limit else DEFAULT_EPMC_MAX_CONCURRENT
+    except ValueError:
+        max_slots = DEFAULT_EPMC_MAX_CONCURRENT
+    max_slots = max(1, min(DEFAULT_EPMC_MAX_CONCURRENT, max_slots))
+
+    acquired_fd: int | None = None
+    while acquired_fd is None:
+        for slot_idx in range(max_slots):
+            lock_path = sem_dir / f"epmc_slot_{slot_idx}.lock"
+            if lock_path.is_symlink():
+                raise ValueError(f"epmc semaphore lock path must not be a symlink: {lock_path}")
+            fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o600)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                acquired_fd = fd
+                break
+            except OSError as exc:
+                os.close(fd)
+                if exc.errno not in (errno.EACCES, errno.EAGAIN, errno.EWOULDBLOCK):
+                    raise
+        if acquired_fd is None:
+            time.sleep(random.uniform(0.02, 0.05))
+    try:
+        yield
+    finally:
+        try:
+            fcntl.flock(acquired_fd, fcntl.LOCK_UN)
+        finally:
+            os.close(acquired_fd)

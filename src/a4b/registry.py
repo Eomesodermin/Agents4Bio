@@ -37,6 +37,11 @@ from a4b._common import (
     normalise_chembl_id,
 )
 from a4b._sqlite import sqlite3
+from a4b.concepts import (
+    concept_cards_to_registry_data,
+    load_concept_cards,
+    normalize_concept_label,
+)
 import re
 import stat
 import sys
@@ -1055,10 +1060,20 @@ class Registry:
         *,
         taxonomy_db: sqlite3.Connection | None = None,
         registry_dir: Path | None = None,
+        concept_cards: list[dict[str, Any]] | None = None,
         strict_panel_refs: bool = True,
     ):
         self.version: str = data["registry_version"]
         self._seed: dict[str, dict[str, Any]] = {t["id"]: t for t in data.get("terms", [])}
+        self._concept_cards: dict[str, dict[str, Any]] = {
+            c["concept_id"]: c for c in (concept_cards or [])
+        }
+        self._proposed_concepts: list[dict[str, Any]] = [
+            c for c in (concept_cards or []) if c.get("status") == "proposed"
+        ]
+        self._deprecated_concepts: dict[str, dict[str, Any]] = {
+            c["concept_id"]: c for c in (concept_cards or []) if c.get("status") == "deprecated"
+        }
         self._db = v1
         self._taxonomy_db = taxonomy_db
         self._registry_dir: Path | None = registry_dir
@@ -1135,9 +1150,12 @@ class Registry:
             reg_dir = Path(data_dir)
             seed = reg_dir / "seed_terms.yaml"
             try:
-                default_reg_dir = find_repo_root(None) / "registry"
+                default_root = find_repo_root(None)
+                default_reg_dir = default_root / "registry"
             except FileNotFoundError:
+                default_root = None
                 default_reg_dir = None
+            root = default_root
             is_external_custom_data_dir = default_reg_dir is None or reg_dir.resolve() != default_reg_dir.resolve()
         else:
             root = find_repo_root(repo_root)
@@ -1146,6 +1164,27 @@ class Registry:
             is_external_custom_data_dir = data_dir is not None and reg_dir.resolve() != (root / "registry").resolve()
         with open(seed, "r", encoding="utf-8") as f:
             data = yaml.safe_load(f)
+        concepts_dir = (
+            Path(repo_root) / "concepts"
+            if repo_root is not None
+            else (
+                Path(data_dir).parent / "concepts"
+                if data_dir is not None and (Path(data_dir).parent / "concepts").is_dir()
+                else (root / "concepts" if root is not None else None)
+            )
+        )
+        concept_cards = (
+            load_concept_cards(concepts_dir, repo_root=root)
+            if concepts_dir is not None and concepts_dir.is_dir()
+            else []
+        )
+        if concept_cards:
+            acc_terms, acc_rels, _, _ = concept_cards_to_registry_data(concept_cards)
+            acc_by_id = {t["id"]: t for t in acc_terms}
+            base_terms = [t for t in (data.get("terms") or []) if t.get("id") not in acc_by_id]
+            existing_rels = list(data.get("relations") or [])
+            merged_rels = existing_rels + [r for r in acc_rels if r not in existing_rels]
+            data = {**data, "terms": base_terms + acc_terms, "relations": merged_rels}
         conn, digest = _open_v1(reg_dir, seed, taxonomy_dir=taxonomy_dir)
         return cls(
             data,
@@ -1153,6 +1192,7 @@ class Registry:
             digest,
             taxonomy_db=taxonomy_db,
             registry_dir=reg_dir,
+            concept_cards=concept_cards,
             strict_panel_refs=not is_external_custom_data_dir,
         )
 
@@ -1529,8 +1569,40 @@ class Registry:
 
     def term_types(self) -> list[str]:
         """The term types lookup can be restricted to, sorted. Taxa are found with lookup_taxon."""
+        extra = {"concept"} if self._proposed_concepts else set()
         return sorted(({r[0] for r in self._db.execute("SELECT DISTINCT type FROM terms")}
-                       | {t["type"] for t in self._seed.values()}) - {"taxon"})
+                       | {t["type"] for t in self._seed.values()}
+                       | extra) - {"taxon"})
+
+    def concept_cards(self, *, status: str | None = None) -> list[dict[str, Any]]:
+        """Return validated concept cards loaded from `concepts/*.yaml`, optionally filtered by status."""
+        cards = list(self._concept_cards.values())
+        if status is not None:
+            cards = [c for c in cards if c.get("status") == status]
+        return copy.deepcopy(cards)
+
+    def lookup_proposed_concepts(self, query: str) -> list[dict[str, Any]]:
+        """Return pending `proposed` concept cards matching `query` by ID, name, or synonym."""
+        q_raw = query.strip().lower()
+        q_norm = normalize_concept_label(query)
+        if not q_raw and not q_norm:
+            return []
+        hits: list[dict[str, Any]] = []
+        for card in self._proposed_concepts:
+            cid_low = card["concept_id"].lower()
+            name_low = card["name"].lower()
+            name_norm = normalize_concept_label(card["name"])
+            syn_lows = [s.lower() for s in card.get("synonyms") or ()]
+            syn_norms = [normalize_concept_label(s) for s in card.get("synonyms") or ()]
+            if (
+                q_raw in cid_low
+                or q_raw in name_low
+                or (q_norm and q_norm in name_norm)
+                or any(q_raw in sl for sl in syn_lows)
+                or any(q_norm and q_norm in sn for sn in syn_norms)
+            ):
+                hits.append(copy.deepcopy(card))
+        return hits
 
     def _normalise_lookup_kinds(self, kind: str | Iterable[str] | None) -> tuple[str, ...] | None:
         if kind is None:
@@ -1561,7 +1633,7 @@ class Registry:
             ttype = row[0] if row else ""
         if ttype == "cell_line":
             return 2
-        if ttype in _SET_TERM_TYPES:
+        if ttype in _SET_TERM_TYPES or ttype == "trait":
             return 1
         return 0
 
@@ -1586,7 +1658,7 @@ class Registry:
             tx_rank_params = [taxon]
         kind_sql = f" AND t.type IN ({','.join('?' * len(kinds))})" if kinds else ""
         tier_expr = (
-            "CASE WHEN t.type IN ('complex','protein_family','pathway_or_process','cellular_component') THEN 1 "
+            "CASE WHEN t.type IN ('complex','protein_family','pathway_or_process','cellular_component','trait') THEN 1 "
             "WHEN t.type = 'cell_line' THEN 2 ELSE 0 END"
         )
         grp_expr = "CASE WHEN t.type = 'gene' THEN t.taxon ELSE NULL END"
@@ -1729,6 +1801,12 @@ class Registry:
                            f"{f' with taxon {taxon} or no taxon' if taxon else ''}; showing {len(out_ids)}, {how}."
                            f"{more}{weaker} Raise limit{'' if taxon else ' or pass a taxon'} to see the rest.")
         out = LookupResult([self.get(tid) for tid in out_ids], notices)
+        if kind_set is None or "concept" in kind_set:
+            for pcard in self.lookup_proposed_concepts(query):
+                out.notices.append(
+                    f"Pending proposed concept card (status=proposed; omit id in claims.yaml and reuse exact canonical label "
+                    f"{pcard['name']!r}): {pcard['concept_id']}"
+                )
         if not out:
             scope = f" with taxon {taxon} or no taxon" if taxon else ""
             of_kind = f" of type {', '.join(kinds)}" if kinds else ""

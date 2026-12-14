@@ -1721,6 +1721,67 @@ sources:
     single_species_cell_lines: 167587
     hybrid_or_unspecified_taxon: 1439
     terms: 169026
+- key: oba
+  url: https://github.com/obophenotype/bio-attribute-ontology/releases/download/v2026-10-10/oba-basic.obo
+  file: oba-basic.obo
+  bytes: 15673548
+  sha256: 9f96321ef6510610521e707376ff2b5b818884961a1ca8fc5b3d5b74df7ca959
+  retrieved: '2026-12-04'
+  release: oba/releases/2026-10-10/oba-basic.owl
+  licence: CC0 1.0
+  licence_layer: open_core
+  licence_source: http://creativecommons.org/publicdomain/zero/1.0/
+  licence_checked: '2026-12-03'
+  licence_quote: obo header terms:license http://creativecommons.org/publicdomain/zero/1.0/
+  header_licence:
+  - terms:license http://creativecommons.org/publicdomain/zero/1.0/
+  subset_rule: all non-obsolete native OBA terms (oba-basic.obo); EXACT and RELATED
+    synonyms only
+  counts:
+    obsolete: 98
+    synonyms_dropped_scope_BROAD: 8
+    synonyms_dropped_scope_NARROW: 5
+    parents_is_a: 38117
+    terms: 25364
+- key: efo_traits
+  url: https://github.com/EBISPOT/efo/releases/download/v3.96.0/efo.obo
+  file: efo.obo
+  bytes: 93033845
+  sha256: 54d18da62781891804c9fb68cbbfe1a48da2f1e964a16bcb428f665b5aca0df3
+  retrieved: '2026-12-01'
+  release: http://www.ebi.ac.uk/efo/releases/v3.96.0/efo.owl
+  licence: Apache 2.0
+  licence_layer: open_core
+  licence_source: https://www.apache.org/licenses/LICENSE-2.0
+  licence_checked: '2026-12-03'
+  licence_quote: Licensed under the Apache License, Version 2.0 (obo header terms:license
+    www.apache.org/licenses/LICENSE-2.0)
+  header_licence:
+  - dc:rights "Copyright [2014] EMBL - European Bioinformatics Institute\nLicensed
+    under the Apache License, Version 2.0 (the \"License\"); you may not use this
+    file except in compliance with the License. You may obtain a copy of the License
+    at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law
+    or agreed to in writing, software distributed under the License is distributed
+    on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
+    or implied. See the License for the specific language governing permissions and
+    limitations under the\nLicense. " xsd:string
+  - terms:license "www.apache.org/licenses/LICENSE-2.0" xsd:string
+  subset_rule: EFO terms with is_a ancestor EFO:0001444 (measurement) or EFO:0000651
+    (phenotype), excluding OBI:0000070 (assay) and EFO:0000408 (disease); native prefix
+    only; obsolete terms dropped; EXACT and RELATED synonyms only, IUPAC systematic
+    names dropped
+  counts:
+    terms_with_other_prefix: 76214
+    obsolete: 4935
+    synonyms_dropped_scope_BROAD: 33
+    synonyms_dropped_scope_NARROW: 23
+    not_under_measurement_or_phenotype: 5043
+    kept_measurement: 7571
+    kept_phenotype: 262
+    excluded_assay_or_disease: 662
+    measurement_suffix_ambiguous_synonyms: 6736
+    parents_is_a: 8275
+    terms: 7833
 - key: ncbi_taxonomy
   url: https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump_archive/taxdmp_2026-12-01.zip
   file: taxdmp_2026-12-01.zip
@@ -1820,23 +1881,26 @@ gene_synonym_ambiguity:
   NCBITaxon:39947_ambiguous_synonyms: 21170
 set_terms:
   file: registry_v1_sets.jsonl.gz
-  sha256: cf178e788a4636a20d4cee36ea249d518770d9a16e2426316a92dca063e4d2af
-  bytes: 3305662
-  terms: 203282
+  sha256: 7f132471ef3b3a85a48dbcdaf87b67c4297f10a3477dec2c3da8c082fea28612
+  bytes: 4093510
+  terms: 236479
   terms_by_type:
     cell_line: 169026
     cellular_component: 4077
     complex: 2698
     pathway_or_process: 26863
     protein_family: 618
+    trait: 33197
   terms_by_source:
     cellosaurus: 169026
     complex_portal: 2533
+    efo: 7833
     famplex: 783
     go: 28051
+    oba: 25364
     reactome: 2889
   terms_by_licence_layer:
-    open_core: 203282
+    open_core: 236479
 set_members:
   file: registry_v1_set_members.tsv.gz
   sha256: 15ca2c0df19eb6977817fae4552c9afb17c5d23225288394a04abc27931a7712
@@ -1891,11 +1955,11 @@ snapshot:
     NCBITaxon:9606: 78941
 parents:
   file: registry_v1_parents.tsv.gz
-  sha256: 6474cc6a04fac7f772667c0990374ddd53f811df9c6ae3c3b428db90622050a3
-  bytes: 1233133
-  relations: 287041
+  sha256: e1db49b3c8a6d190f9005700f461d4eba4a487a82fa6a317bb596e102e178edb
+  bytes: 1384774
+  relations: 333283
   by_relation:
-    is_a: 263455
+    is_a: 309697
     part_of: 23586
 orthologs:
   file: registry_v1_orthologs.tsv.gz
@@ -2399,9 +2463,9 @@ exclusions:
   'reactome_gmt: ambiguous gene synonym shared by multiple reference genes': 128
   'wbbt: term has no name': 1
 seed_check:
-  prefix_not_loaded: 12
-  match: 72
-  subset_not_loaded: 2
+  prefix_not_loaded: 11
+  match: 74
+  subset_not_loaded: 1
 mondo_exact_synonyms:
   file: mondo_exact_synonyms.tsv.gz
   sha256: 936d43ef43930c15afc55c60b14fbdd1c01983fc528bc41902ceb0f681211302
