@@ -1,0 +1,354 @@
+schema_version: '0.4'
+paper_id: PMC13144752
+claims:
+- claim_id: PMC13144752.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Fc-modified avelumab AveFc5M
+      description: avelumab carrying five amino acid substitutions in the Fc region
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: binding EC50 for PD-L1-positive Ramos cells
+  direction: 'null'
+  context_id: ctx_ramos
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type avelumab
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13144752.e01
+  reported_stats:
+    p_value: 0.248
+    ci:
+      low: 0.54
+      high: 1.99
+      level: 95
+  magnitude: mean EC50 ratio 1.2
+  notes: The test is of the EC50 ratio against a value of one, on three independent binding curves.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1b, Figure 1c
+    quote: Both mAb had similar binding curves and the ratio of EC50 values was not significantly different (P = 0.248) from
+      1 (n = 3, mean ratio = 1.2, 95% CI = 0.54-1.99).
+- claim_id: PMC13144752.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: avelumab or AveFc5M
+      description: either PD-L1 antibody added to a 72 hour co-culture of CD16-negative PBMC with PD-L1-positive Ramos cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma release by CD16-negative PBMC
+  direction: increase
+  context_id: ctx_pbmc_ramos
+  comparison:
+    type: two_group
+    comparator:
+      label: the same co-culture without PD-L1 antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13144752.e02
+  notes: Both antibodies relieved the suppression the PD-L1-positive lymphoma cells imposed, while the CD20 antibody rituximab
+    bound Ramos strongly but did not block the axis. Two experiments, ANOVA with Holm-Sidak correction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: Both mAb specifically increased IFN‐ϒ release induced in co‐cultures of CD16Neg PBMC responders and suppressor
+      PD‐L1+ lymphoma cells (Figure 1d).
+- claim_id: PMC13144752.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Fc-modified avelumab AveFc5M
+      description: avelumab carrying five Fc substitutions that raise CD16a binding
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: EC50 for ADCC of PD-L1-positive Ramos cells
+  direction: decrease
+  context_id: ctx_nk92_ramos
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type avelumab
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13144752.e03
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+    ci:
+      low: 8.16
+      high: 10.07
+      level: 95
+  magnitude: mean EC50 ratio of 9 between avelumab and AveFc5M
+  notes: Maximal cytotoxicity was similar for both antibodies, so the gain is in potency rather than in the plateau. Effectors
+    were CD16-NK-92 cells carrying the high-affinity CD16a V/V allotype and no PD-L1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: The ratio of EC50 values (avelumab/AveFc5M) had a mean value = 9 (95% CI = 8.16-10.07, n = 3) and was significantly
+      different from one (P < 0.0001).
+- claim_id: PMC13144752.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Fc-modified avelumab AveFc5M
+      description: avelumab carrying five Fc substitutions that raise CD16a binding
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ADCC of PD-L1-positive Ramos cells
+  direction: increase
+  context_id: ctx_pbmc_ramos
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type avelumab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13144752.e04
+  notes: Unseparated PBMC effectors at a 12 to 1 ratio; both PD-L1 antibodies gave more killing than rituximab even though
+    Ramos carries more CD20 than PD-L1. Four experiments, ANOVA with Holm-Sidak correction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: 12 Despite lower expression of PD‐L1 than CD20 (Figure 1b), avelumab and AveFc5M induced higher ADCC than rituximab,
+      with AveFc5M significantly outperforming wild‐type avelumab.
+- claim_id: PMC13144752.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Fc-modified avelumab AveFc5M
+      description: avelumab carrying five Fc substitutions that raise CD16a binding
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ADCC of IFN-gamma-treated SK-MEL melanoma cells
+  direction: increase
+  context_id: ctx_pbmc_skmel
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type avelumab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13144752.e05
+  notes: Both antibodies raised killing of this melanoma line, which carries less PD-L1 than the Ramos target, and AveFc5M
+    was the stronger of the two. IL-2-activated PBMC effectors at 12 to 1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: Once again, both avelumab and AveFc5M induced significant increases in ADCC, but levels induced by AveFc5M were
+      significantly higher than those observed with avelumab.
+- claim_id: PMC13144752.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Fc-modified avelumab AveFc5M
+      description: avelumab carrying five Fc substitutions that raise CD16a binding
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: killing of PD-L1-positive MCF-7 breast cancer cells
+  direction: increase
+  context_id: ctx_nkff_mcf7
+  comparison:
+    type: two_group
+    comparator:
+      label: no antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13144752.e06
+  notes: Effectors were NK cells expanded from donors with the low-affinity CD16a F/F allotype, the setting where Fc engineering
+    is expected to matter most. Wild-type avelumab did not significantly change killing here, and background killing without
+    antibody was high.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: Although avelumab did not significantly modulate cytotoxicity, a significant increase was observed in the presence
+      of AveFc5M.
+- claim_id: PMC13144752.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Fc-modified avelumab AveFc5M with human complement
+      description: AveFc5M added to PD-L1-positive Ramos cells with human serum as the complement source
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: complement-dependent killing of Ramos cells
+  direction: increase
+  context_id: ctx_ramos
+  comparison:
+    type: two_group
+    comparator:
+      label: a control antibody with the same complement source
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13144752.e07
+  notes: Wild-type avelumab did not raise the low background killing, so complement activity is a property the Fc modifications
+    add. Rituximab, the positive control, killed more than 90 per cent. Five experiments.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: However, the addition of AveFc5M resulted in a significant increase in CDC.
+- claim_id: PMC13144752.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:30740
+      label: EGTA
+    detail: EGTA with magnesium added to the complement source, which leaves only the alternative pathway active
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: complement-dependent killing of Ramos cells
+  direction: decrease
+  context_id: ctx_ramos
+  comparison:
+    type: two_group
+    comparator:
+      label: the same complement source without EGTA
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13144752.e08
+  notes: The authors read this as the killing running through the classical pathway with no contribution from the alternative
+    pathway. Paired t-tests with Bonferroni correction on a representative experiment of two.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: The CDC induced by both AveFc5M and rituximab was inhibited by EGTA/Mg2+, confirming that CDC proceeds via the
+      classical pathway with no contribution from the alternative pathway (Figure 3b).
+- claim_id: PMC13144752.c09
+  subject:
+    kind: protein
+    id: ENSG00000120217
+    label: CD274
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_nk_expanded
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13144752.e09
+  notes: PD-L1 was uniform on NK cells expanded for 12 days on IL-2 and K562-based feeder cells. NK cells activated for only
+    16 hours carried low levels, and 55 to 86 per cent of those kept CD16.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: Indeed, expanded NK populations uniformly expressed PD‐L1 (Figure 4a).
+- claim_id: PMC13144752.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Fc-modified avelumab AveFc5M
+      description: AveFc5M added for 16 hours to expanded NK cells, which act as both effector and target
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of viable NK cells
+  direction: decrease
+  context_id: ctx_nk_expanded
+  comparison:
+    type: two_group
+    comparator:
+      label: no antibody or wild-type avelumab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13144752.e09
+  notes: This is the paper's cautionary finding, fratricide of the very effectors the antibody recruits. Wild-type avelumab
+    caused no significant change on these cells. Eight donors, two-way ANOVA with Bonferroni correction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: While the addition of avelumab did not show significant changes, AveFc5M resulted in a substantive decrease in
+      viable NK cell numbers (Figure 4b).
+- claim_id: PMC13144752.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Fc-modified avelumab AveFc5M
+      description: AveFc5M added for 4 hours to NK cells activated 16 hours with K562 cells and IL-2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell death in the absence of tumour targets
+  direction: increase
+  context_id: ctx_nk_activated
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type avelumab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13144752.e10
+  notes: On these briefly activated NK cells wild-type avelumab already caused death, and the Fc-modified antibody increased
+    it further. Four experiments, propidium iodide staining, ANOVA with Holm-Sidak correction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: While avelumab induced NK cell death, AveFc5M significantly enhanced this observation, further increasing NK cell
+      fratricide (Figure 4d).
