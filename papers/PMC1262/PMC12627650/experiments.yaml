@@ -38,6 +38,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NK-92
+    id: CVCL_2142
   sex: not_reported
   age_or_stage: not_applicable
   disease_state: null

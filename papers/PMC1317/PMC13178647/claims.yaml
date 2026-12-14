@@ -2853,6 +2853,7 @@ claims:
   object:
     kind: measured_outcome
     label: colon length
+    id: OBA:VT0010193
     unit: cm
   direction: increase
   context_id: ctx_mouse_dss
@@ -3400,6 +3401,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_hek
   significance: not_tested
@@ -3423,6 +3425,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_hek
   significance: not_tested

@@ -345,6 +345,7 @@ claims:
     measures:
       kind: measured_outcome
       label: mitochondrial membrane potential
+      id: OBA:0000105
   direction: decrease
   context_id: ctx_wt_mouse_tubule
   comparison:
@@ -386,6 +387,7 @@ claims:
     measures:
       kind: measured_outcome
       label: mitochondrial membrane potential
+      id: OBA:0000105
   direction: increase
   context_id: ctx_wt_mouse_tubule
   conditions:
@@ -438,6 +440,7 @@ claims:
     measures:
       kind: measured_outcome
       label: mitochondrial membrane potential
+      id: OBA:0000105
   direction: decrease
   context_id: ctx_wt_mouse_tubule
   conditions:

@@ -325,6 +325,7 @@ claims:
   object:
     kind: pathway_or_process
     label: natural killer cell mediated cytotoxicity
+    id: GO:0042267
   direction: present
   context_id: ctx_bm_h
   comparison:
@@ -525,6 +526,7 @@ claims:
   object:
     kind: pathway_or_process
     label: granzyme-mediated apoptotic signaling pathway
+    id: GO:0008626
   direction: present
   context_id: ctx_bm_h
   comparison:
@@ -553,6 +555,7 @@ claims:
   object:
     kind: pathway_or_process
     label: cytolysis
+    id: GO:0019835
   direction: present
   context_id: ctx_bm_h
   comparison:
@@ -1211,6 +1214,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: increase
   context_id: ctx_tcga
   comparison:
@@ -1238,6 +1242,7 @@ claims:
   object:
     kind: pathway_or_process
     label: response to cytokine
+    id: GO:0034097
   direction: present
   context_id: ctx_bm_aml
   comparison:
@@ -1294,6 +1299,7 @@ claims:
   object:
     kind: pathway_or_process
     label: natural killer cell mediated cytotoxicity
+    id: GO:0042267
   direction: present
   context_id: ctx_bm_aml
   comparison:
@@ -1350,6 +1356,7 @@ claims:
   object:
     kind: pathway_or_process
     label: exocytosis
+    id: GO:0006887
   direction: present
   context_id: ctx_bm_aml
   comparison:

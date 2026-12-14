@@ -1,0 +1,95 @@
+schema_version: "0.4"
+paper_id: "PMC9046674"
+models: []
+contexts:
+  - context_id: ctx_geo
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0000178", label: blood}
+    cell_type: []
+    model_system: human_in_vivo
+    strain_or_population: "GSE48060 whole blood microarray cohort, 26 acute myocardial infarction patients without recurrence and 21 controls"
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: {kind: disease, id: "MONDO:0004781", label: "acute myocardial infarction"}
+  - context_id: ctx_own
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0000178", label: blood}
+    cell_type: []
+    model_system: human_in_vivo
+    strain_or_population: "in-house RNA sequencing cohort, 3 ST-elevation myocardial infarction patients and 3 healthy volunteers, Kunming Medical University"
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: {kind: disease, id: "MONDO:0004781", label: "acute myocardial infarction"}
+experiments:
+  - experiment_id: PMC9046674.e01
+    locator: "Figure 1A-C, Table 1"
+    assay: "UNRESOLVED:microarray differential expression and ontology enrichment analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_geo
+    reported_n: 47
+    reported_unit: patient
+    datasets:
+      - {dataset_id: "GSE48060", repository: "GEO", use: reused, described_as: "whole blood microarray profiles of acute myocardial infarction patients and controls", source_kind: repository, locatable: true}
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE48060"}
+  - experiment_id: PMC9046674.e02
+    locator: "Figure 2A-C"
+    assay: "UNRESOLVED:computational immune cell deconvolution of bulk transcriptomes"
+    design: in_silico_reanalysis
+    context_id: ctx_geo
+    reported_n: 47
+    reported_unit: patient
+    datasets:
+      - {dataset_id: "GSE48060", repository: "GEO", use: reused, described_as: "whole blood microarray profiles of acute myocardial infarction patients and controls", source_kind: repository, locatable: true}
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE48060"}
+  - experiment_id: PMC9046674.e03
+    locator: "Figure 3A-D"
+    assay: "UNRESOLVED:weighted gene co-expression network analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_geo
+    reported_n: 47
+    reported_unit: patient
+    data_availability: {kind: supplementary_table, accession_or_file: "Supplementary Table 5"}
+  - experiment_id: PMC9046674.e04
+    locator: "Figure 4B, Figure 4C, Figure 4F"
+    assay: "UNRESOLVED:RNA sequencing differential expression analysis"
+    design: case_control
+    context_id: ctx_own
+    reported_n: 6
+    reported_unit: patient
+    data_availability: {kind: supplementary_table, accession_or_file: "Supplementary Table 6"}
+  - experiment_id: PMC9046674.e05
+    locator: "Figure 4A, Figure 4D, Figure 4E"
+    assay: "UNRESOLVED:microarray differential expression and ontology enrichment analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_geo
+    reported_n: 47
+    reported_unit: patient
+    datasets:
+      - {dataset_id: "GSE48060", repository: "GEO", use: reused, described_as: "whole blood microarray profiles of acute myocardial infarction patients and controls", source_kind: repository, locatable: true}
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE48060"}
+  - experiment_id: PMC9046674.e06
+    locator: "Figure 5A, Figure 5B"
+    assay: "UNRESOLVED:gene interaction network and immune cell correlation analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_geo
+    reported_n: 47
+    reported_unit: patient
+    data_availability: {kind: supplementary_table, accession_or_file: "Supplementary Table 7"}
+  - experiment_id: PMC9046674.e07
+    locator: "Figure 6A-H"
+    assay: "UNRESOLVED:receiver operating characteristic analysis of gene expression"
+    design: in_silico_reanalysis
+    context_id: ctx_geo
+    reported_n: 47
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE48060"}
+  - experiment_id: PMC9046674.e08
+    locator: "Figure 7A-G, Figure 8A-G"
+    assay: "UNRESOLVED:single-gene gene set enrichment analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_geo
+    reported_n: 47
+    reported_unit: patient
+    data_availability: {kind: supplementary_table, accession_or_file: "Supplementary Table 8"}

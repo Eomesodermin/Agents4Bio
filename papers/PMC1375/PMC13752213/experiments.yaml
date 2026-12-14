@@ -1,0 +1,114 @@
+schema_version: "0.4"
+paper_id: "PMC13752213"
+models: []
+contexts:
+- context_id: ctx_pbmc
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:2000001"
+    label: peripheral blood mononuclear cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_simulation
+  taxon: "NCBITaxon:9606"
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+experiments:
+- experiment_id: PMC13752213.e01
+  locator: "Figure 2"
+  assay: "EFO:0008913"
+  design: in_silico_reanalysis
+  context_id: ctx_pbmc
+  reported_n: 50143
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA817521
+  datasets:
+  - dataset_id: PRJNA817521
+    repository: NCBI BioProject
+    use: reused
+    described_as: paired single-cell transcriptome and T and B cell receptor data from COVID-19 healthcare workers and vaccinated individuals
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13752213.e02
+  locator: "Figure 3"
+  assay: "UNRESOLVED:single-cell T cell receptor repertoire sequencing"
+  design: in_silico_reanalysis
+  context_id: ctx_pbmc
+  reported_n: 29254
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA817521
+- experiment_id: PMC13752213.e03
+  locator: "Figure 4, Figure 5, Table 3"
+  assay: "EFO:0008913"
+  design: in_silico_reanalysis
+  context_id: ctx_pbmc
+  reported_n: 50143
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA817521
+- experiment_id: PMC13752213.e04
+  locator: "Figure 6"
+  assay: "UNRESOLVED:CellChat ligand-receptor communication inference"
+  design: in_silico_reanalysis
+  context_id: ctx_pbmc
+  reported_n: 24913
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA817521
+- experiment_id: PMC13752213.e05
+  locator: "Results, Platform validation and benchmarking"
+  assay: "UNRESOLVED:software benchmarking against a reference workflow"
+  design: in_silico_reanalysis
+  context_id: ctx_pbmc
+  reported_n: 50143
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA817521
+- experiment_id: PMC13752213.e06
+  locator: "Results, Platform validation and benchmarking"
+  assay: "UNRESOLVED:clonotype assignment concordance benchmarking"
+  design: in_silico_reanalysis
+  context_id: ctx_pbmc
+  reported_n: 29254
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA817521
+- experiment_id: PMC13752213.e07
+  locator: "Results, Platform validation and benchmarking"
+  assay: "UNRESOLVED:downsampling resampling stability benchmarking"
+  design: simulation
+  context_id: ctx_pbmc
+  reported_n: 10447
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13752213.e08
+  locator: "Results, Platform validation and benchmarking"
+  assay: "UNRESOLVED:simulated somatic hypermutation lineage reconstruction"
+  design: simulation
+  context_id: ctx_simulation
+  reported_n: 20
+  reported_unit: event
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

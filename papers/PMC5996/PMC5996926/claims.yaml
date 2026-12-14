@@ -949,6 +949,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell size
+    id: OBA:0000055
     measures:
       kind: cell_type
       id: CL:0000625
@@ -1679,6 +1680,7 @@ claims:
   object:
     kind: pathway_or_process
     label: fatty acid metabolism
+    id: R-HSA-8978868
   direction: increase
   context_id: ctx_cb_cd8
   comparison:
@@ -1705,6 +1707,7 @@ claims:
   object:
     kind: pathway_or_process
     label: ribosome biogenesis
+    id: GO:0042254
   direction: decrease
   context_id: ctx_cb_cd8
   comparison:
@@ -1769,6 +1772,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
     measures:
       kind: cell_type
       id: CL:0000625
@@ -1800,6 +1804,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell death
+    id: GO:0008219
     measures:
       kind: cell_type
       id: CL:0000625

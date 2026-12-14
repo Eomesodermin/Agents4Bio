@@ -1,0 +1,87 @@
+schema_version: "0.4"
+paper_id: PMC11543906
+models: []
+contexts:
+- context_id: ctx_thymus
+  taxon: NCBITaxon:9541
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type:
+  - kind: cell_type
+    id: CL:0000893
+    label: thymocyte
+  model_system: animal_primary_ex_vivo
+  strain_or_population: cynomolgus macaque (Macaca fascicularis)
+  sex: male
+  age_or_stage: 2 years old, juvenile
+  disease_state: healthy
+experiments:
+- experiment_id: PMC11543906.e01
+  locator: Fig. 1A, Fig. 1B, Fig. 1C, Fig. 1D, Fig. 1E
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_thymus
+  reported_n: 1
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE267379
+  datasets:
+  - dataset_id: GSE267379
+    repository: GEO
+    use: deposited
+    described_as: 10x Genomics single-cell RNA sequencing of total thymocytes from one juvenile cynomolgus macaque
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC11543906.e02
+  locator: Fig. 2A, Fig. 2B, Fig. 2D, Fig. 2E, Fig. 2F, Fig. 2G, Fig. 2H, Fig. 2I
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_thymus
+  reported_n: 1
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE267379
+- experiment_id: PMC11543906.e03
+  locator: Fig. 2C
+  assay: UNRESOLVED:gene ontology over-representation analysis of marker genes
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 1
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE267379
+- experiment_id: PMC11543906.e04
+  locator: Fig. 3A, Fig. 3B, Fig. 3C, Fig. 3D, Fig. 3E, Fig. 3F, Fig. 3G, Fig. 3H, Fig. 3I
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_thymus
+  reported_n: 1
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE267379
+- experiment_id: PMC11543906.e05
+  locator: Fig. 4A, Fig. 4C, Fig. 4D, Fig. 4E, Fig. 4F, Fig. 4G
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_thymus
+  reported_n: 1
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE267379
+- experiment_id: PMC11543906.e06
+  locator: Fig. 4B
+  assay: UNRESOLVED:gene ontology over-representation analysis of marker genes
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 1
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE267379

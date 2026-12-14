@@ -325,6 +325,7 @@ claims:
   object:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   direction: present
   context_id: ctx_panel
   claim_type: qualitative_result

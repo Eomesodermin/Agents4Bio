@@ -289,7 +289,7 @@ claims:
       action: overexpression
       entity: {kind: gene, id: ENSG00000126581, label: BECN1}
     predicate: increases
-    object: {kind: measured_outcome, label: mitochondrial membrane potential, unit: TMRM MFI}
+    object: {kind: measured_outcome, label: mitochondrial membrane potential, unit: TMRM MFI, id: OBA:0000105}
     direction: increase
     context_id: ctx_atg_nk
     comparison:

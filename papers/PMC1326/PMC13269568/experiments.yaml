@@ -55,7 +55,7 @@ contexts:
   anatomy: []
   cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
   model_system: human_cell_line
-  cell_line: {kind: cell_line, label: MEG-01}
+  cell_line: {kind: cell_line, label: MEG-01, id: CVCL_0425}
   sex: not_reported
   age_or_stage: not_applicable
   disease_state: null
@@ -67,7 +67,7 @@ contexts:
   - {kind: cell_type, id: CL:0000623, label: natural killer cell}
   - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
   model_system: human_cell_line
-  cell_line: {kind: cell_line, label: MEG-01}
+  cell_line: {kind: cell_line, label: MEG-01, id: CVCL_0425}
   sex: not_reported
   age_or_stage: not_applicable
   disease_state: null
