@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13004022"
+kind: research
+pmid: "41861003"
+pmcid: "PMC13004022"
+doi: "10.1126/sciadv.aea7987"
+title: "Dengue infection elicits skin tissue-resident and circulating CD8+ T cells associated with protection from hospitalization"
+year: 2026
+journal: "Science Advances"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
