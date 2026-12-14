@@ -1,0 +1,213 @@
+schema_version: '0.4'
+paper_id: PMC13571118
+models: []
+contexts:
+- context_id: ctx_pt
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection with metabolic dysfunction-associated steatotic liver disease
+- context_id: ctx_pbmc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_lx2
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type:
+  - kind: cell_type
+    id: CL:0000632
+    label: hepatic stellate cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: LX-2
+  sex: not_reported
+  age_or_stage: not reported
+  disease_state: null
+experiments:
+- experiment_id: PMC13571118.e01
+  locator: Figure 1A, Figure 1B, Figure 1C
+  assay: UNRESOLVED:transient elastography and serum fibrosis index
+  design: cross_sectional
+  context_id: ctx_pt
+  reported_n: 36
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13571118.e02
+  locator: Figure 1D, Figure 1E
+  assay: UNRESOLVED:clinical follow-up for liver-related events
+  design: prospective_cohort
+  context_id: ctx_pt
+  reported_n: 40
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13571118.e03
+  locator: Figure 2A, Figure 2B, Figure 2C, Figure 2F, Figure 2G, Figure 2H, Figure 2I
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_pt
+  reported_n: 40
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13571118.e04
+  locator: Figure 2D, Figure 2E, Figure 3A
+  assay: EFO:0008896
+  design: cross_sectional
+  context_id: ctx_pt
+  reported_n: 7
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE325645
+- experiment_id: PMC13571118.e05
+  locator: Figure 3B, Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_pt
+  reported_n: 24
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13571118.e06
+  locator: Figure 3H, Figure 3I, Figure 3J, Figure 3K
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_pt
+  reported_n: 24
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13571118.e07
+  locator: Figure 4B, Figure 4C, Figure 4D, Figure 4E, Figure 4F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:15756
+      label: palmitic acid
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13571118.e08
+  locator: Figure 5A, Figure 5B, Figure 5C, Figure 5D
+  assay: EFO:0002774
+  design: cross_sectional
+  context_id: ctx_pt
+  reported_n: 60
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: OMIX015709
+- experiment_id: PMC13571118.e09
+  locator: Figure 5F, Figure 5G, Figure 5H
+  assay: EFO:0002774
+  design: cross_sectional
+  context_id: ctx_pt
+  reported_n: 36
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: OMIX015709
+- experiment_id: PMC13571118.e10
+  locator: Figure 6B, Figure 6C, Figure 6D, Figure 6E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  reported_n: 15
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:18089
+      label: hippuric acid
+    dose:
+      min: 5
+      max: 10
+      unit: uM
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13571118.e11
+  locator: Figure 6F, Figure 6G
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  reported_n: 6
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TLR2-neutralizing antibody
+      description: neutralizing antibody against TLR2 applied before hippuric acid stimulation
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13571118.e12
+  locator: Figure 6H, Figure 6I, Figure 6J, Figure 6K
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lx2
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:18089
+      label: hippuric acid
+    dose:
+      min: 5
+      max: 10
+      unit: uM
+    delivery:
+      mode: in_culture
