@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13781301"
+kind: research
+pmid: "42747971"
+pmcid: "PMC13781301"
+doi: "10.1016/j.celrep.2026.117999"
+title: "IL-15 signaling during a critical NK cell developmental window subverts maturation and KIR acquisition"
+year: 2026
+journal: "Cell reports"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
