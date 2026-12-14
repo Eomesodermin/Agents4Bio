@@ -1,0 +1,456 @@
+schema_version: '0.4'
+paper_id: PMC13384930
+claims:
+- claim_id: PMC13384930.c01
+  subject:
+    kind: gene
+    id: ENSG00000122223
+    label: CD244
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018905
+    label: diffuse large B-cell lymphoma
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e01
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Single-cell transcriptomes from 7 patients and 4 healthy controls.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: The results revealed that CD244 expression was considerably higher in DLBCL than in healthy controls (Figure 1a) (p<0.001).
+- claim_id: PMC13384930.c02
+  subject:
+    kind: gene
+    id: ENSG00000122223
+    label: CD244
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  direction: present
+  context_id: ctx_sc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e01
+  - PMC13384930.e02
+  notes: Across 47 annotated clusters, NK cells carried the highest CD244 signal; NK cells from patients also expressed more CD244 than those from controls (Figure 1c).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: The outcome demonstrated that CD244 was highly expressed in NK cells (Figure 1b).
+- claim_id: PMC13384930.c03
+  subject:
+    kind: gene
+    id: ENSG00000122223
+    label: CD244
+  predicate: positively_associated_with
+  object:
+    kind: gene
+    id: ENSG00000117281
+    label: CD160
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e02
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: r = 0.23 across single NK cells; PDCD1, CTLA4, LAG3, TIGIT and PTGER4 correlated more weakly (r = 0.13 to 0.19).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: The correlation between CD244 and IC expression in NK cells was analyzed by scRNA-seq, and the result showed that CD244 was positively correlated with PDCD1 (r=0.16, p=0.007), CTLA4 (r=0.13, p=0.031), LAG3 (r=0.18, p=0.002), TIGIT (r=0.16, p=0.007), PTGER4 (r=0.19, p=0.001), and CD160 (r=0.23, p<0.001) (Figure 2a).
+- claim_id: PMC13384930.c04
+  subject:
+    kind: gene
+    id: ENSG00000122223
+    label: CD244
+  predicate: not_associated_with
+  object:
+    kind: gene
+    id: ENSG00000135077
+    label: HAVCR2
+  direction: 'null'
+  context_id: ctx_sc
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e02
+  reported_stats:
+    p_value: 0.9
+  notes: In the same single-cell NK correlation panel; in bulk tissue the two were positively correlated (r = 0.314).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: No significant correlation was observed between CD244 and HAVCR2 (r =-0.0075, p = 0.9).
+- claim_id: PMC13384930.c05
+  subject:
+    kind: gene
+    id: ENSG00000122223
+    label: CD244
+  predicate: positively_associated_with
+  object:
+    kind: gene
+    id: ENSG00000089692
+    label: LAG3
+  direction: increase
+  context_id: ctx_bulk
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e03
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: r = 0.674 in bulk tissue, the strongest of the checkpoint correlations; NKG7 reached r = 0.618.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: The correlations among CD244, NK cells infiltration, and IC expression were further analyzed based on RNA sequencing data of DLBCL, and the result showed that CD244 was positively correlated with NKG7 (r=0.618, p<0.001), GNLY (r=0.232, p<0.001), PDCD1 (r=0.3, p<0.001), CTLA4 (r=0.375, p<0.001), HAVCR2 (r=0.314, p<0.001), LAG3 (r=0.674, p<0.001), TIGIT (r=0.105, p=0.001), PTGER4 (r=0.283, p<0.001), and CD160 (r=0.434, p<0.001) (Figure 2b).
+- claim_id: PMC13384930.c06
+  subject:
+    kind: gene
+    id: ENSG00000198574
+    label: SH2D1B
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  direction: present
+  context_id: ctx_sc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e02
+  notes: The other CD244 adaptors SH2D1A and INPP5D sat mainly in T cell clusters and ELF3 in B cells; CD244 and SH2D1B also correlated in bulk tissue (Figure 3b).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Meanwhile, EAT2/SH2D1B was mainly expressed in NK cells.
+- claim_id: PMC13384930.c07
+  subject:
+    kind: gene
+    id: ENSG00000122223
+    label: CD244
+  predicate: positively_associated_with
+  object:
+    kind: pathway_or_process
+    id: GO:0006119
+    label: oxidative phosphorylation
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13384930.e02
+  notes: Metabolic activity scored per NK cell with scMetabolism; glycolysis, purine, pyruvate and starch metabolism went the same way, three other pathways the other way. No coefficients are given in the text.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: Further analysis showed that CD244 expression was positively correlated with Glycolysis/Gluconeogenesis, Oxidative phosphorylation, Purine metabolism, Pyruvate metabolism, and Starch and sucrose metabolism, while negatively correlated with Butanoate metabolism, Sphingolipid metabolism, and Tryptophan metabolism (Figure 4b).
+- claim_id: PMC13384930.c08
+  subject:
+    kind: gene
+    id: ENSG00000122223
+    label: CD244
+  predicate: positively_associated_with
+  object:
+    kind: pathway_or_process
+    id: GO:0032815
+    label: negative regulation of natural killer cell activation
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13384930.e02
+  notes: Gene set scores per NK cell; apoptotic signalling and programmed cell death moved with CD244 as well.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: The immune-related activities in NK cells were evaluated by GSEA, and the result showed that CD244 expression was positively correlated with Apoptotic signaling pathway, Negative regulation of adaptive immune response, Negative regulation of Natural killer cell activation, and Programmed cell death, while negatively correlated with Antigen processing and presentation endogenous lipid antigen via MHC class Ib (Figure 4c).
+- claim_id: PMC13384930.c09
+  subject:
+    kind: gene
+    id: ENSG00000122223
+    label: CD244
+  predicate: differs_between
+  object:
+    kind: other
+    label: advanced stage III/IV disease
+    description: Ann Arbor stage III or IV at diagnosis
+  direction: increase
+  context_id: ctx_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with low CD244 expression
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e04
+  reported_stats:
+    p_value: 0.002
+  notes: Age over 60 (p = 0.001) and the activated B-cell-like subtype (p < 0.001) were also more frequent in the CD244-high group.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5a
+    quote: Compared with the low CD244 group, patients within the high CD244 group were presented with a higher proportion of old age (>60 years old) (p=0.001), activated B-cell-like (ABC) subtype (p<0.001), and advanced stage (III/IV) (p=0.002).
+- claim_id: PMC13384930.c10
+  subject:
+    kind: measured_outcome
+    label: proportion of activated NK cells in the tumour microenvironment
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumours with high CD244 expression
+    description: DLBCL samples in the upper CD244 expression group
+  direction: decrease
+  context_id: ctx_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours with low CD244 expression
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e04
+  notes: CIBERSORT deconvolution; M2 macrophages went the other way, and activated dendritic cells and memory B cells fell alongside NK cells.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5b
+    quote: The results showed that compared with the low CD244 group, a higher proportion of M2 macrophages, and a lower proportion of activated NK cells, activated DC, and memory B cells were identified in the high CD244 group (Figure 5b).
+- claim_id: PMC13384930.c11
+  subject:
+    kind: measured_outcome
+    label: TIDE score predicting immune checkpoint blockade response
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumours with high CD244 expression
+    description: DLBCL samples in the upper CD244 expression group
+  direction: decrease
+  context_id: ctx_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours with low CD244 expression
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13384930.e05
+  notes: Across six independent DLBCL cohorts (GSE181063, GSE117556, GSE31312, GSE10846, GSE32918, GSE87371); a lower score is read as a higher predicted chance of response.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5c
+    quote: Compared with the CD244- low group, the CD244- high group consistently exhibited lower TIDE scores (Figure 5c), predicting a potentially higher likelihood of ICB responsiveness.
+- claim_id: PMC13384930.c12
+  subject:
+    kind: gene
+    id: ENSG00000122223
+    label: CD244
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: decrease
+  context_id: ctx_bulk
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low CD244 expression
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e07
+  reported_stats:
+    p_value: 0.029
+  notes: Log-rank tests; three public cohorts (p = 0.029, 0.033, 0.018) and the authors own cohort by protein and by transcript. In multivariable Cox analysis the hazard ratio was 1.939 (0.774-4.857) with p = 0.148.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6c, Figure 6d, Figure 6e, Figure 6f, Figure 6g
+    quote: Patients with high CD244 expression showed shorter OS than those with low CD244 expression in GSE31312 (n=470) (p=0.029) (Figure 6c), GSE87371 (n=221) (p=0.033) (Figure 6d), GSE11318 (n=200) (p=0.018) (Figure 6e), and our cohort (IHC, n=153; RT-qPCR, n=95) (p<0.05) (Figures 6f, g).
+- claim_id: PMC13384930.c13
+  subject:
+    kind: protein
+    id: ENSG00000122223
+    label: CD244
+  predicate: positively_associated_with
+  object:
+    kind: gene
+    id: ENSG00000122223
+    label: CD244
+  direction: increase
+  context_id: ctx_bulk
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e06
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Spearman correlation between immunohistochemistry counts and RT-qPCR in 95 of the 153 patients; mean CD244+ cells were 3 per high-power field.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6b
+    quote: The CD244 protein and gene expression were found to positively correlate (p<0.05) (Figure 6b).
+- claim_id: PMC13384930.c14
+  subject:
+    kind: variant
+    label: ASXL3 somatic mutation
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumours with high CD244 expression
+    description: DLBCL samples in the upper CD244 expression group
+  direction: increase
+  context_id: ctx_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours with low CD244 expression
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e08
+  reported_stats:
+    p_value: 0.006
+    numerator: 6
+    denominator: 15
+  notes: ASXL3 was the only frequently mutated gene that differed between the groups.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7c
+    quote: ASXL3 mutations were detected in 6/15 (40%) of the CD244- high group versus 0/17 (0%) of the CD244- low group (Fisher’s exact test, p = 0.006; Figure 7c), suggesting the potential role of tumor cells in the regulation of CD244 in NK cells.
+- claim_id: PMC13384930.c15
+  subject:
+    kind: gene
+    id: ENSG00000157873
+    label: TNFRSF14
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018905
+    label: diffuse large B-cell lymphoma
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells from healthy controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384930.e02
+  notes: BTLA stayed low in both groups; the malignant B-17 cluster interacted with NK cells through the BTLA-TNFRSF14 pathway (Figure 7d).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7e
+    quote: The expression of BTLA and TNFRSF14 in NK cells was analyzed by scRNA-seq, and the result showed that TNFRSF14 was overexpressed in DLBCL, while BTLA was low in DLBCL and healthy controls (Figure 7e).
+- claim_id: PMC13384930.c16
+  subject:
+    kind: gene
+    id: ENSG00000168610
+    label: STAT3
+  predicate: positively_associated_with
+  object:
+    kind: gene
+    id: ENSG00000122223
+    label: CD244
+  direction: increase
+  context_id: ctx_bulk
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13384930.e03
+  notes: STAT3 and TOX both tracked CD244 in single NK cells (Supplementary Tables 1 and 2), but TOX was expressed at much lower levels.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7f
+    quote: Further analysis of RNA sequencing data confirmed the positive correlations among CD244, TNFRSF14, and STAT3 on the histology level (Figure 7f).
