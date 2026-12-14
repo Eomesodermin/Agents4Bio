@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13169477"
+kind: research
+pmid: "42125986"
+pmcid: "PMC13169477"
+doi: "10.1002/eji.70209"
+title: "Sustained Effector Functions and Memory Accumulation of αβ T Cells in Children With Congenital Heart Disease"
+year: 2026
+journal: "European Journal of Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

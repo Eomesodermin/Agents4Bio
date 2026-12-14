@@ -1,0 +1,680 @@
+schema_version: '0.4'
+paper_id: PMC13169477
+claims:
+- claim_id: PMC13169477.c01
+  subject:
+    kind: measured_outcome
+    label: percentage of CD3+ T cells among live lymphocytes
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: decrease
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e01
+  notes: Mann-Whitney U test, 43 children with CHD after thymectomy in the first year of life against 17 age-matched controls;
+    alpha-beta, CD4 and CD8 T cells fell in the same way, while gamma-delta T cells did not. No p value is printed in the
+    text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Flow cytometric analysis (Figure S1A) showed a significant reduction of total CD3 T cells, αβ T cells, CD4 T cells,
+      and CD8 T cells among lymphocytes (Figure 1A-D), and no difference in γδ T cells among lymphocytes was observed (Figure
+      S1B).
+- claim_id: PMC13169477.c02
+  subject:
+    kind: measured_outcome
+    label: percentage of CD31+ cells among naive CD4 T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: decrease
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e01
+  notes: CD31 on naive CD4 T cells is the authors' marker of recent thymic emigrants, read as reduced thymic activity after
+    partial thymectomy.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: In addition, the measurement of CD31 expression on naive CD4 T cells, which associates with newly generated T cells,
+      depicts a significant reduction of recent thymic emigrants in CHD (Figure 1E).
+- claim_id: PMC13169477.c03
+  subject:
+    kind: measured_outcome
+    label: percentage of naive CD8 T cells among CD8 T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: decrease
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e02
+  notes: From the stacked CCR7 and CD45RA composition bars; memory subsets rose correspondingly. The sentence reports lower
+    naive frequencies without a test statistic, so this is entered as asserted without test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: Here, we observed lower frequencies of naïve CD4 and CD8 T cells (CD45RA+CCR7+) and increased memory T cells in
+      CHD as compared with age‐matched controls (Figure 1F-G).
+- claim_id: PMC13169477.c04
+  subject:
+    kind: measured_outcome
+    label: percentage of CD27- CD28- CD8 T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e02
+  notes: Loss of CD27 and CD28 is the authors' senescence-associated phenotype; CD57 on CD8 T cells rose in the same sentence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: Furthermore, we found a significant increase in double‐negative CD27 and CD28 CD8 T cells (Figure 1H) and in the
+      expression of CD57 on CD8 T cells (Figure 1I) in CHD, which is similar to the findings of Elder and colleagues on CD8
+      T cells in adult CHD [33].
+- claim_id: PMC13169477.c05
+  subject:
+    kind: measured_outcome
+    label: percentage of CD57+ CD8 T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e02
+  notes: Reported together with the CD27- CD28- increase and compared by the authors to published adult CHD findings.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1I
+    quote: Furthermore, we found a significant increase in double‐negative CD27 and CD28 CD8 T cells (Figure 1H) and in the
+      expression of CD57 on CD8 T cells (Figure 1I) in CHD, which is similar to the findings of Elder and colleagues on CD8
+      T cells in adult CHD [33].
+- claim_id: PMC13169477.c06
+  subject:
+    kind: measured_outcome
+    label: proportion of naive CD8 T cells in the single-cell atlas
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: decrease
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e03
+  reported_stats:
+    p_adjust_at_most: 0.05
+  notes: Single-cell proportion permutation test with 10,000 permutations, FDR below 0.05 and absolute log2 fold difference
+    above 0.58; the naive CD4 cluster moved the same way. Only three CHD and four control children contributed cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Moreover, we performed a single‐cell proportion test that facilitates the analysis of the difference between the
+      proportions of cells in clusters between two scRNA‐seq samples [32], and revealed a reduction of naïve CD8 and CD4 T
+      cell clusters in children with CHD (Figure 2D).
+- claim_id: PMC13169477.c07
+  subject:
+    kind: measured_outcome
+    label: proportion of effector CD8 T cells in the single-cell atlas
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e03
+  notes: Stated as the summary of the composition analysis. It is the compositional complement of the naive reduction rather
+    than an independently tested cluster, and the proportion test flagged the naive clusters, not the effector ones.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Altogether, the transcriptional analysis revealed a higher proportion of effector CD8 and CD4 T cells in children
+      with CHD.
+- claim_id: PMC13169477.c08
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e04
+  notes: Differential expression across all effector T cells, CD4 and CD8 together, with an adjusted p below 0.05 and absolute
+    log2 fold change above 0.25 as the figure's threshold; no gene-level statistic is printed for NKG7. Reported alongside
+    PRF1, GZMA, GZMK and GZMM, and separately in the per-cluster analysis of effector CD8 T cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Among the genes that are upregulated are chemokines (CCL4, CCL5) produced by activated T cells associated with
+      chemotaxis and other patho/physiological processes [43], genes associated with cytotoxicity (PRF1, GZMA, GZMK, GZMM,
+      NKG7), and S100A4, a metastasis‐promoting gene, a member of the S100 family, recently implicated in various inflammation‐associated
+      diseases.
+- claim_id: PMC13169477.c09
+  subject:
+    kind: rna
+    label: PRF1
+    id: ENSG00000180644
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e04
+  notes: Same effector T cell differential expression analysis, which identified 544 upregulated and 591 downregulated genes
+    in CHD.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Among the genes that are upregulated are chemokines (CCL4, CCL5) produced by activated T cells associated with
+      chemotaxis and other patho/physiological processes [43], genes associated with cytotoxicity (PRF1, GZMA, GZMK, GZMM,
+      NKG7), and S100A4, a metastasis‐promoting gene, a member of the S100 family, recently implicated in various inflammation‐associated
+      diseases.
+- claim_id: PMC13169477.c10
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity gene signature module score
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13169477.e04
+  notes: A 15-gene module score including NKG7, GNLY, PRF1 and the granzymes, computed across all six clusters; the authors
+    write that it suggests increased cytotoxicity, and no test accompanies the violin plot.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: A cytotoxicity module score computed in the respective six clusters suggests an overall increased cytotoxicity
+      in children with CHD (Figure 3E).
+- claim_id: PMC13169477.c11
+  subject:
+    kind: measured_outcome
+    label: proliferation gene signature module score
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13169477.e04
+  notes: Higher in naive CD4, naive CD8 and GZMK-high CD8 clusters; the authors raise homeostatic proliferation as the explanation,
+    which this dataset does not test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F
+    quote: Furthermore, a proliferation gene module score showed a higher proliferative capacity in naïve CD4, naïve CD8,
+      and GZMKhi CD8 T cells (Figure 3F), and a recent thymic emigrant score on the naïve T cells compartment showed less
+      thymic output in CHD compared with the control (Figure S4D).
+- claim_id: PMC13169477.c12
+  subject:
+    kind: measured_outcome
+    label: percentage of GZMA-producing CD4 T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e05
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: phorbol 13-acetate 12-myristate
+        id: CHEBI:37537
+  notes: Intracellular staining after 3 h of PMA and ionomycin, 24 children with CHD against 17 controls. IFN-gamma rose in
+    the same cells, while TNF-alpha did not differ.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: For CD4 T cells, there was a significant increase in GZMA and IFN‐γ production, but not for TNF‐α production, in
+      the CHD group as compared with Ctrl (Figure 4, A; Figure S5).
+- claim_id: PMC13169477.c13
+  subject:
+    kind: measured_outcome
+    label: percentage of GZMB-producing CD8 T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e05
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: phorbol 13-acetate 12-myristate
+        id: CHEBI:37537
+  notes: The only one of the four measured effector molecules that differed in CD8 T cells; GZMA, IFN-gamma and TNF-alpha
+    did not.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: For CD8 T cells, there was a particularly significant increase in GZMB production, but not GZMA, IFN‐γ, and TNF‐α
+      production, in the CHD group as compared with the Ctrl group (Figure 4B; Figure S6).
+- claim_id: PMC13169477.c14
+  subject:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_plasma
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e06
+  notes: Plasma concentration in 24 children with CHD against 16 controls, measured by bead-based immunoassay.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Higher levels of IFN‐γ in the plasma of children with CHD were observed (Figure 4C), which is considered a pro‐inflammatory
+      cytokine that directs T helper (Th)1 cell differentiation [50].
+- claim_id: PMC13169477.c15
+  subject:
+    kind: protein
+    label: TNF
+    id: ENSG00000232810
+    taxon: NCBITaxon:9606
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: 'null'
+  context_id: ctx_chd_plasma
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e06
+  notes: Plasma TNF-alpha did not differ, in contrast to IFN-gamma; unsupervised clustering of all measured cytokines showed
+    a low-grade inflammatory state in only some children with CHD.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Though we observed no significant difference in TNF‐α (Figure 4D), an unsupervised clustering approach of all the
+      measured cytokines, including MCP‐1, IL‐6, IFN‐α2, IL‐33, IL‐17A, IL‐1β, IL‐8, IL‐10, IL‐23, showed a low‐grade inflammatory
+      state in some children with CHD (Figure S7C).
+- claim_id: PMC13169477.c16
+  subject:
+    kind: rna
+    label: TIGIT
+    id: ENSG00000181847
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e07
+  notes: Average expression in the effector T cell clusters; LAG3, PDCD1 and CD160 moved the same way. The violin plots carry
+    no test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: There was higher expression of TIGIT, LAG3, PDCD1, and CD160 in CHD and no difference in the expression of HAVCR2
+      (TIM3) between CHD and Ctrl in the effector T cell clusters (Figure 5A).
+- claim_id: PMC13169477.c17
+  subject:
+    kind: rna
+    label: HAVCR2
+    id: ENSG00000135077
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: 'null'
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e07
+  notes: The one inhibitory receptor of the five with no difference between groups in the effector clusters.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: There was higher expression of TIGIT, LAG3, PDCD1, and CD160 in CHD and no difference in the expression of HAVCR2
+      (TIM3) between CHD and Ctrl in the effector T cell clusters (Figure 5A).
+- claim_id: PMC13169477.c18
+  subject:
+    kind: measured_outcome
+    label: percentage of TIGIT+ CD8 T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e08
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: phorbol 13-acetate 12-myristate
+        id: CHEBI:37537
+  notes: Surface staining after 3 h of PMA and ionomycin; the authors note that most other measured receptors showed no significant
+    difference on either CD4 or CD8 T cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Elevated expression levels of TIGIT on CD8 T cells were evident (Figure 5B).
+- claim_id: PMC13169477.c19
+  subject:
+    kind: measured_outcome
+    label: percentage of regulatory T cells among CD4 T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: decrease
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e09
+  notes: Tregs defined by CD25 and CD127 staining.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: First, the abundance of regulatory T cells defined by CD25 and CD127 was measured by flow cytometry (Figure S1A),
+      and a significant reduction in the Tregs among CD4 T cells was observed (Figure 6A).
+- claim_id: PMC13169477.c20
+  subject:
+    kind: rna
+    label: IL32
+    id: ENSG00000008517
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e10
+  notes: One of only 15 genes upregulated in CHD Tregs against 11 downregulated, at the figure's adjusted p below 0.05 and
+    absolute log2 fold change above 0.25; from three CHD and four control children.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: Interestingly, among the upregulated genes in CHD was the proinflammatory cytokine interleukin 32 (IL32), shown
+      to induce Foxp3 expression in CD4+ T cells to suppress the tumor immune response [55].
+- claim_id: PMC13169477.c21
+  subject:
+    kind: measured_outcome
+    label: percentage of CCR4+ regulatory T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: increase
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e09
+  notes: Flow cytometric confirmation of the raised CCR4 transcript in CHD Tregs.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: Additional flow cytometric analysis showed a significant increase in CCR4+Tregs (Figure 6D,E).
+- claim_id: PMC13169477.c22
+  subject:
+    kind: measured_outcome
+    label: percentage of HLA-DR+ regulatory T cells
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: congenital heart disease
+    id: MONDO:0005453
+  direction: 'null'
+  context_id: ctx_chd_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched children without congenital heart disease
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13169477.e09
+  notes: No difference between groups, with higher interindividual variability noted by the authors, despite raised HLA-DRB1
+    transcript in the single-cell data.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6F
+    quote: For HLA‐DR, there was no significant difference in HLA‐DR+ Tregs, though with higher interindividual variability
+      (Figure 6F,G).
