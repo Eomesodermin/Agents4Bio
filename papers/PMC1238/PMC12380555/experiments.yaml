@@ -1,0 +1,157 @@
+schema_version: '0.4'
+paper_id: PMC12380555
+models: []
+contexts:
+- context_id: ctx1
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adolescent
+  disease_state:
+    kind: disease
+    label: B-cell acute lymphoblastic leukemia
+    id: MONDO:0004947
+- context_id: ctx2
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adolescent
+  disease_state: healthy
+experiments:
+- experiment_id: e01
+  locator: Figure 1A
+  assay: UNRESOLVED:cardiopulmonary exercise testing
+  design: non_randomised_intervention
+  context_id: ctx1
+  reported_n: 9
+  reported_unit: patient
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: acute cycle ergometry exercise session
+      description: eight 2-min bouts of cycling at 60% of peak work rate separated by 1-min rests
+    delivery:
+      mode: not_stated
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e02
+  locator: Figure 1B,C
+  assay: OBI:0000916
+  design: non_randomised_intervention
+  context_id: ctx1
+  reported_n: 9
+  reported_unit: patient
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: acute cycle ergometry exercise session
+      description: eight 2-min bouts of cycling at 60% of peak work rate separated by 1-min rests
+    delivery:
+      mode: not_stated
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e03
+  locator: Figure 2A,B
+  assay: UNRESOLVED:in vitro NK cell cytotoxicity assay
+  design: non_randomised_intervention
+  context_id: ctx1
+  reported_n: 9
+  reported_unit: patient
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: acute cycle ergometry exercise session
+      description: eight 2-min bouts of cycling at 60% of peak work rate separated by 1-min rests
+    delivery:
+      mode: not_stated
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e04
+  locator: Figure 3
+  assay: OBI:0001177
+  design: non_randomised_intervention
+  context_id: ctx1
+  reported_n: 9
+  reported_unit: patient
+  datasets:
+  - dataset_id: GSE272928
+    repository: GEO
+    use: deposited
+    described_as: NK cell RNA-seq from children with B-cell ALL in remission and matched controls before and after acute exercise
+    source_kind: repository
+    locatable: true
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE272928
+- experiment_id: e05
+  locator: Figure 4
+  assay: OBI:0001177
+  design: non_randomised_intervention
+  context_id: ctx1
+  reported_n: 9
+  reported_unit: patient
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: acute cycle ergometry exercise session
+      description: eight 2-min bouts of cycling at 60% of peak work rate separated by 1-min rests
+    delivery:
+      mode: not_stated
+  datasets:
+  - dataset_id: GSE272928
+    repository: GEO
+    use: deposited
+    described_as: NK cell RNA-seq from children with B-cell ALL in remission and matched controls before and after acute exercise
+    source_kind: repository
+    locatable: true
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE272928
+- experiment_id: e06
+  locator: Figure 5
+  assay: OBI:0001177
+  design: non_randomised_intervention
+  context_id: ctx1
+  reported_n: 9
+  reported_unit: patient
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: acute cycle ergometry exercise session
+      description: eight 2-min bouts of cycling at 60% of peak work rate separated by 1-min rests
+    delivery:
+      mode: not_stated
+  datasets:
+  - dataset_id: GSE272928
+    repository: GEO
+    use: deposited
+    described_as: NK cell RNA-seq from children with B-cell ALL in remission and matched controls before and after acute exercise
+    source_kind: repository
+    locatable: true
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE272928

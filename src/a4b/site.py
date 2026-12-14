@@ -29,6 +29,7 @@ import re
 import shutil
 import sys
 import tempfile
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -82,6 +83,8 @@ from a4b.paper_search import reuse_licence
 from a4b.quests import (
     QUESTS_EXPORT_FILE,
     QUESTS_FILE,
+    QuestError,
+    _inspect_git_papers_dir,
     freeze_completed_quests,
     is_entered_paper_doc,
     load_quests,
@@ -91,8 +94,11 @@ from a4b.registry import Registry, find_repo_root
 from a4b.schema_v02 import ENTRY_FILES as V02_ENTRY_FILES, REGISTRY_TYPE_BY_KIND, fixed_list, qualified_id, safe_yaml_load
 from a4b.verification import (
     DEFAULT_VERIFICATION_STATUS,
+    TRUSTED_VERIFICATIONS_DIRNAME,
     VERIFICATION_LABELS,
+    load_claim_verifications,
     resolve_papers_verification_statuses,
+    resolve_verifications_dir,
 )
 
 SITE_NAME = "Agents for Biology"
@@ -3025,8 +3031,38 @@ def claims_map_input(papers_root: Path, reg: Registry) -> tuple[list[dict[str, A
 POINTS_FILE = "points.json"
 CONTRIBUTORS_FILE = "contributors.json"
 REVIEWS_FILE = "reviews.json"
-POINT_WEIGHTS = {"paper": 10, "claim": 1, "review": 5, "rerun": 8}
-MAX_CLAIM_POINTS_PER_PAPER = 100
+POINT_WEIGHTS = {
+    "paper": 5,
+    "paper_full_coverage": 5,
+    "claim": 1,
+    "data_yaml": 15,
+    "dataset_spec": 30,
+    "review": 5,
+    "sample_sheet_audit": 10,
+    "rerun": 1,
+}
+CLAIM_POINTS_DIVISOR = 20
+
+
+def activity_points(
+    kind: str,
+    count: int,
+    *,
+    weights: dict[str, int] | None = None,
+    claim_divisor: int | None = None,
+) -> int:
+    """Return points for `count` accepted items of `kind` under `POINT_WEIGHTS`."""
+    table = POINT_WEIGHTS if weights is None else weights
+    if kind not in table:
+        raise ValueError(f"unknown point weight kind {kind!r}")
+    if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+        raise ValueError(f"count must be a non-negative integer, got {count!r}")
+    if kind == "claim":
+        div = CLAIM_POINTS_DIVISOR if claim_divisor is None else claim_divisor
+        if isinstance(div, bool) or not isinstance(div, int) or div <= 0:
+            raise ValueError(f"claim_divisor must be a positive integer, got {div!r}")
+        return (count // div) * int(table[kind])
+    return count * int(table[kind])
 
 
 def _data_checks(papers_root: Path, only_dirs: set[Path]) -> tuple[set[Path], list[dict[str, str]]]:
@@ -3071,6 +3107,79 @@ def _data_checks(papers_root: Path, only_dirs: set[Path]) -> tuple[set[Path], li
     return passed, failed
 
 
+def _data_yaml_backs_scored_claim(
+    ddoc: dict[str, Any],
+    paper_id: str,
+    scored_claim_ids: set[str],
+) -> bool:
+    if not scored_claim_ids:
+        return False
+    for tbl in ddoc.get("tables") or ():
+        if not isinstance(tbl, dict):
+            continue
+        for ce in tbl.get("claim_evidence") or ():
+            if not isinstance(ce, dict):
+                continue
+            raw_cid = ce.get("claim_id")
+            if not isinstance(raw_cid, str) or not raw_cid.strip():
+                continue
+            cid = raw_cid.strip()
+            qid = qualified_id(paper_id, cid) if paper_id else cid
+            if qid in scored_claim_ids or cid in scored_claim_ids:
+                return True
+    return False
+
+
+def _data_yaml_counts_by_login(
+    papers_root: Path,
+    dirs: set[Path],
+    *,
+    scored_claim_ids_by_dir: Mapping[Path, set[str]],
+) -> dict[str, tuple[str, int]]:
+    """Count passing Stage-1 data.yaml files per casefolded provenance.contributor.
+
+    `dirs` are paper folders whose data passed `_data_checks`. Only a data.yaml on a paper with
+    at least one scored claim (`> 0`) that backs at least one scored claim counts toward points.
+    """
+    from a4b import data_tables as dt
+
+    schema = dt._load_data_schema("data.schema.json")
+    counts: dict[str, tuple[str, int]] = {}
+    resolved_root = Path(papers_root).resolve()
+    for pdir in sorted(dirs):
+        resolved_pdir = pdir.resolve()
+        if resolved_pdir.parent.parent != resolved_root:
+            continue
+        dpath = pdir / "data.yaml"
+        if not dpath.is_file():
+            continue
+        ddoc = dt._load_checked_yaml(dpath, dt.MAX_DATA_YAML_BYTES, schema, str(dpath))
+        login = _normalise_contributor_name(
+            ddoc["provenance"]["contributor"], str(dpath), field="provenance.contributor"
+        )
+        if login is None:
+            raise dt.DataTableError(f"{dpath}: provenance.contributor is empty")
+        allowed_cids = scored_claim_ids_by_dir.get(resolved_pdir, set())
+        data_pid = str(ddoc.get("paper_id") or pdir.name).strip()
+        if not _data_yaml_backs_scored_claim(ddoc, data_pid, allowed_cids):
+            continue
+        name, n = counts.get(login.casefold(), (login, 0))
+        counts[login.casefold()] = (name, n + 1)
+    return counts
+
+
+def _dataset_spec_counts_by_login(papers_root: Path, dirs: set[Path]) -> dict[str, tuple[str, int]]:
+    """Hook for KAN-310: count accepted Route B+C declarative dataset specs per casefolded login."""
+    _ = (papers_root, dirs)
+    return {}
+
+
+def _sample_sheet_audit_counts_by_login(papers_root: Path, dirs: set[Path]) -> dict[str, tuple[str, int]]:
+    """Hook for KAN-311: count independent second-agent sample-sheet audits per casefolded login."""
+    _ = (papers_root, dirs)
+    return {}
+
+
 def _rerun_counts_by_login(papers_root: Path, dirs: set[Path]) -> dict[str, tuple[str, int]]:
     """Count data rerun receipts (reproductions/<login>.yaml) per casefolded provenance.contributor.
 
@@ -3105,26 +3214,59 @@ def _rerun_counts_by_login(papers_root: Path, dirs: set[Path]) -> dict[str, tupl
 def review_and_rerun_tallies(
     papers_root: Path, entries: list[dict[str, Any]], *, only_dirs: set[Path] | None = None,
     allow_untracked_reviews: set[Path] | None = None,
+    reg: Registry | None = None,
+    repo_root: str | Path | None = None,
+    verifications_dir: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Scan reviews, rerun receipts and data checks once, for the paper folders in `entries` only.
+    """Scan reviews, rerun receipts, blind passes and data checks once, for the paper folders in `entries` only.
 
     With `only_dirs` (resolved paths), only those folders among them are scanned and checked.
 
-    Returns {"reviews": reviews.review_tally(...), "reruns": {casefolded login: (login, receipts)},
+    Returns {"reviews": reviews.review_tally(...), "data_yamls": {casefolded login: (login, data.yaml files)},
+    "dataset_specs": {casefolded login: (login, specs)}, "sample_sheet_audits": {casefolded login: (login, audits)},
+    "reruns": {casefolded login: (login, receipts)}, "blind_passes": blind_pass.scan_blind_passes(...)["contributors"],
+    "invalid_blind_passes": ..., "stale_blind_passes": ..., "unverified_blind_passes": ...,
     "data_changed_reviews": reviews counted with the data_supports check skipped, "invalid_reviews": reviews that fail validation, named and left out, "history": the claims-history cache the agreement counts reuse, "unscored_reviews": stale reviews whose reviewed claims version was not found in git history, "keep": the entry folders, "data_dirs": folders whose data passes, "data_excluded": data entries left out because data.yaml fails its check}.
     Pass the result to `contributor_points` and `contributor_profiles` so an export reads each file once.
     """
+    from a4b.blind_pass import scan_blind_passes
     from a4b.reviews import review_tally
 
     keep = {Path(e["dir"]).resolve() for e in entries if e.get("dir")}
     if only_dirs is not None:
         keep &= only_dirs
+    scored_claim_ids_by_dir: dict[Path, set[str]] = {}
+    for entry in entries:
+        raw_dir = entry.get("dir")
+        if not raw_dir:
+            continue
+        resolved_dir = Path(raw_dir).resolve()
+        if resolved_dir not in keep:
+            continue
+        _, n_scored, _ = _entry_claim_counts(entry)
+        if n_scored <= 0:
+            scored_claim_ids_by_dir.setdefault(resolved_dir, set())
+            continue
+        scored_claim_ids_by_dir.setdefault(resolved_dir, set()).update(_entry_scored_claim_ids(entry))
     data_dirs, data_excluded = _data_checks(Path(papers_root), keep)
     unscored: list[dict[str, str]] = []
     data_changed: list[dict[str, str]] = []
     invalid: list[dict[str, str]] = []
+    invalid_bp: list[dict[str, str]] = []
+    stale_bp: list[dict[str, str]] = []
+    unverified_bp: list[dict[str, str]] = []
     history: dict[Path, Any] = {}
     first_filings_out: list[Any] = []
+    bp_scan = scan_blind_passes(
+        Path(papers_root),
+        only_dirs=keep,
+        invalid_blind_passes=invalid_bp,
+        stale_blind_passes=stale_bp,
+        unverified_blind_passes=unverified_bp,
+        verifications_dir=verifications_dir,
+        reg=reg,
+        repo_root=Path(repo_root) if repo_root is not None else None,
+    )
     return {
         "reviews": review_tally(Path(papers_root), stale_reviews=unscored, only_dirs=keep,
                                 data_changed_reviews=data_changed, invalid_reviews=invalid, history_cache=history,
@@ -3133,8 +3275,17 @@ def review_and_rerun_tallies(
         "unscored_reviews": unscored,
         "data_changed_reviews": data_changed,
         "invalid_reviews": invalid,
+        "blind_passes": bp_scan["contributors"],
+        "invalid_blind_passes": invalid_bp,
+        "stale_blind_passes": stale_bp,
+        "unverified_blind_passes": unverified_bp,
         "history": history,
         "first_filings": first_filings_out[0] if first_filings_out else None,
+        "data_yamls": _data_yaml_counts_by_login(
+            Path(papers_root), data_dirs, scored_claim_ids_by_dir=scored_claim_ids_by_dir
+        ),
+        "dataset_specs": _dataset_spec_counts_by_login(Path(papers_root), keep),
+        "sample_sheet_audits": _sample_sheet_audit_counts_by_login(Path(papers_root), keep),
         "reruns": _rerun_counts_by_login(Path(papers_root), data_dirs),
         "keep": keep,
         "data_dirs": data_dirs,
@@ -3196,10 +3347,16 @@ def _warn_unscored_reviews(unscored: list[dict[str, str]]) -> None:
 
 
 def _tallies_with_warning(papers_root: Path, entries: list[dict[str, Any]]) -> dict[str, Any]:
-    """`review_and_rerun_tallies` for a caller that passed no `scan`: invalid reviews are named on stderr, not dropped silently."""
+    """`review_and_rerun_tallies` for a caller that passed no `scan`: invalid reviews/blind passes are named on stderr, not dropped silently."""
     tallies = review_and_rerun_tallies(papers_root, entries)
     tallies["invalid_reviews"][:] = _unique_by_path(tallies["invalid_reviews"])
     _warn_invalid_reviews(tallies["invalid_reviews"])
+    tallies["invalid_blind_passes"][:] = _unique_by_path(tallies["invalid_blind_passes"])
+    _warn_invalid_blind_passes(tallies["invalid_blind_passes"])
+    tallies["stale_blind_passes"][:] = _unique_by_path(tallies["stale_blind_passes"])
+    _warn_stale_blind_passes(tallies["stale_blind_passes"])
+    tallies["unverified_blind_passes"][:] = _unique_by_path(tallies["unverified_blind_passes"])
+    _warn_unverified_blind_passes(tallies["unverified_blind_passes"])
     return tallies
 
 
@@ -3238,6 +3395,33 @@ def _warn_invalid_reviews(invalid: list[dict[str, str]]) -> None:
         print(f"  - {item['path']}: {item['reason']}", file=sys.stderr)
 
 
+def _warn_invalid_blind_passes(invalid: list[dict[str, str]]) -> None:
+    if not invalid:
+        return
+    noun = "blind pass" if len(invalid) == 1 else "blind passes"
+    print(f"WARNING: left {len(invalid)} invalid {noun} out of omission counts:", file=sys.stderr)
+    for item in invalid:
+        print(f"  - {item['path']}: {item['reason']}", file=sys.stderr)
+
+
+def _warn_stale_blind_passes(stale: list[dict[str, str]]) -> None:
+    if not stale:
+        return
+    noun = "blind pass" if len(stale) == 1 else "blind passes"
+    print(f"Skipped {len(stale)} stale {noun} from omission counts.", file=sys.stderr)
+    for item in stale:
+        print(f"  - {item['path']}: {item['reason']}", file=sys.stderr)
+
+
+def _warn_unverified_blind_passes(unverified: list[dict[str, str]]) -> None:
+    if not unverified:
+        return
+    noun = "blind pass" if len(unverified) == 1 else "blind passes"
+    print(f"WARNING: left {len(unverified)} unverified/excluded {noun} out of omission counts:", file=sys.stderr)
+    for item in unverified:
+        print(f"  - {item['path']}: {item['reason']}", file=sys.stderr)
+
+
 def _unique_by_path(items: list[dict[str, str]]) -> list[dict[str, str]]:
     seen: set[str] = set()
     out = []
@@ -3261,7 +3445,7 @@ def _warn_data_excluded(data_excluded: list[dict[str, str]]) -> None:
         return
     noun = "entry" if len(data_excluded) == 1 else "entries"
     print(
-        f"WARNING: left {len(data_excluded)} data {noun} out of agreement and rerun counts because data.yaml fails its check:",
+        f"WARNING: left {len(data_excluded)} data {noun} out of agreement, data-table, and rerun counts because data.yaml fails its check:",
         file=sys.stderr,
     )
     for item in data_excluded:
@@ -3285,6 +3469,39 @@ def _is_open_question_item(c: Any) -> bool:
     return isinstance(inner, dict) and inner.get("claim_type") == "open_question"
 
 
+def _entry_paper_id(entry: dict[str, Any]) -> str:
+    paper_doc = entry.get("paper")
+    pid = entry.get("paper_id") or (paper_doc.get("paper_id") if isinstance(paper_doc, dict) else "") or ""
+    if pid:
+        return str(pid).strip()
+    raw_dir = entry.get("dir")
+    return Path(raw_dir).name if raw_dir else ""
+
+
+def _claim_item_id(c: Any) -> str | None:
+    if not isinstance(c, dict):
+        return None
+    for container in (c, c.get("stored"), c.get("normal")):
+        if isinstance(container, dict):
+            raw = container.get("claim_id") if container.get("claim_id") is not None else container.get("id")
+            if isinstance(raw, str) and raw.strip():
+                return raw.strip()
+    return None
+
+
+def _entry_scored_claim_ids(entry: dict[str, Any]) -> set[str]:
+    """Return qualified scored claim IDs (excluding open_question) for one entry."""
+    pid = _entry_paper_id(entry)
+    out: set[str] = set()
+    for c in (*entry.get("claims", ()), *(entry.get("method_performance_claims") or ())):
+        if _is_open_question_item(c):
+            continue
+        cid = _claim_item_id(c)
+        if cid:
+            out.add(qualified_id(pid, cid) if pid else cid)
+    return out
+
+
 def _entry_claim_counts(entry: dict[str, Any]) -> tuple[int, int, int]:
     """Return (total_claims, scored_finding_claims, open_question_claims) for one entry."""
     bio = entry.get("claims", [])
@@ -3293,10 +3510,77 @@ def _entry_claim_counts(entry: dict[str, Any]) -> tuple[int, int, int]:
     return n_scored + n_oq, n_scored, n_oq
 
 
-def _entry_points(n_claims: int) -> int:
-    if n_claims <= 0:
-        return 0
-    return POINT_WEIGHTS["paper"] + min(n_claims * POINT_WEIGHTS["claim"], MAX_CLAIM_POINTS_PER_PAPER)
+def _resolve_verifications_dir_for_points(
+    papers_root: Path | None,
+    *,
+    verifications_dir: str | Path | None = None,
+    repo_root: str | Path | None = None,
+) -> Path | None:
+    if papers_root is not None:
+        return resolve_verifications_dir(
+            Path(papers_root),
+            verifications_dir=verifications_dir,
+            repo_root=repo_root,
+        )
+    if verifications_dir is not None:
+        return Path(verifications_dir)
+    if repo_root is not None:
+        return Path(repo_root) / TRUSTED_VERIFICATIONS_DIRNAME
+    return None
+
+
+def _entry_full_coverage(entry: dict[str, Any], vdir: Path | None) -> bool:
+    """Return True iff `entry` has a fresh trusted completeness record with full main figure/table coverage."""
+    if vdir is None:
+        return False
+    pdir_val = entry.get("dir")
+    if not pdir_val:
+        return False
+    pdir = Path(pdir_val)
+    cpath = pdir / "claims.yaml"
+    if not cpath.is_file() or cpath.is_symlink():
+        return False
+    paper_doc = entry.get("paper")
+    paper_id = str(
+        entry.get("paper_id") or (paper_doc.get("paper_id") if isinstance(paper_doc, dict) else "") or ""
+    )
+    if not paper_id:
+        return False
+    access_status = paper_doc.get("access_status") if isinstance(paper_doc, dict) else None
+    if not isinstance(access_status, str) or not access_status:
+        ppath = pdir / "paper.yaml"
+        if ppath.is_file() and not ppath.is_symlink():
+            loaded_paper = safe_yaml_load(read_regular_file(ppath, max_bytes=1_000_000).decode("utf-8"))
+            if isinstance(loaded_paper, dict) and isinstance(loaded_paper.get("access_status"), str):
+                access_status = loaded_paper["access_status"]
+    claims_raw = read_regular_file(cpath, max_bytes=5_000_000)
+    loaded = load_claim_verifications(
+        paper_id,
+        vdir,
+        claims_raw=claims_raw,
+        access_status=access_status if isinstance(access_status, str) and access_status else None,
+    )
+    if loaded is None:
+        return False
+    comp = loaded["completeness"]
+    if not isinstance(comp, dict) or comp.get("status") != "checked":
+        return False
+    n_figures = comp.get("n_figures")
+    n_tables = comp.get("n_tables")
+    if (
+        isinstance(n_figures, bool)
+        or not isinstance(n_figures, int)
+        or isinstance(n_tables, bool)
+        or not isinstance(n_tables, int)
+    ):
+        return False
+    n_fig_tab = n_figures + n_tables
+    if n_fig_tab < 1:
+        return False
+    _, n_scored, _ = _entry_claim_counts(entry)
+    if n_scored < n_fig_tab:
+        return False
+    return comp.get("all_main_figures_tables_covered") is True
 
 
 def contributor_points(
@@ -3305,12 +3589,22 @@ def contributor_points(
     papers_root: Path | None = None,
     *,
     scan: dict[str, Any] | None = None,
+    verifications_dir: str | Path | None = None,
+    repo_root: str | Path | None = None,
 ) -> dict[str, Any]:
     """Points per contributor across validated version 0.2/0.3/0.4 entries and merged review files.
 
-    Each entry with at least one claim earns `POINT_WEIGHTS["paper"]` plus at most `MAX_CLAIM_POINTS_PER_PAPER`
-    claim points (zero-claim entries earn 0 points), while `claims` keeps the total claims entered. Each review file
-    under `papers_root` earns its `provenance.reviewer` `POINT_WEIGHTS["review"]` points flat when it caught its
+    Each entry with at least one scored claim earns `POINT_WEIGHTS["paper"]` base points, plus
+    `POINT_WEIGHTS["paper_full_coverage"]` when its fresh, hash-bound `trusted_verifications/<paper_id>.claims.json`
+    completeness record has `status == "checked"` and `all_main_figures_tables_covered is True`
+    (zero-claim entries earn 0 points), while `claims` keeps the total scored claims entered. Across ALL of a
+    contributor's accepted papers, every `CLAIM_POINTS_DIVISOR` accepted claims earns `POINT_WEIGHTS["claim"]`
+    points (`total_accepted_claims // CLAIM_POINTS_DIVISOR`, uncapped). Each passing
+    Stage-1 `data.yaml` under `papers_root` on a paper with at least one scored claim that backs at least one scored
+    claim earns its `provenance.contributor` `POINT_WEIGHTS["data_yaml"]` points.
+    Route B+C dataset specs (`POINT_WEIGHTS["dataset_spec"]`) and independent sample-sheet audits
+    (`POINT_WEIGHTS["sample_sheet_audit"]`) score through the same tally hooks. Each review file under `papers_root`
+    earns its `provenance.reviewer` `POINT_WEIGHTS["review"]` points flat when it caught its
     planted claim or when the paper had none (a missed plant earns 0). A review made stale by a later edit to
     claims.yaml is judged against the version it reviewed, recovered from git history; when that version is not found
     it earns 0 and is named in the stale list. Each rerun receipt earns
@@ -3324,61 +3618,121 @@ def contributor_points(
     """
     if entries_left_out < 0:
         raise ValueError(f"entries_left_out must be >= 0, got {entries_left_out}")
+    claim_divisor = CLAIM_POINTS_DIVISOR
+    if isinstance(claim_divisor, bool) or not isinstance(claim_divisor, int) or claim_divisor <= 0:
+        raise ValueError(f"CLAIM_POINTS_DIVISOR must be a positive integer, got {claim_divisor!r}")
     ordered = sorted(
         entries,
         key=lambda e: (e.get("paper_id") or e["paper"].get("paper_id") or "", e.get("dir") or ""),
     )
     w_paper = POINT_WEIGHTS["paper"]
+    w_full_cov = POINT_WEIGHTS["paper_full_coverage"]
     w_claim = POINT_WEIGHTS["claim"]
+    w_data_yaml = POINT_WEIGHTS["data_yaml"]
+    w_dataset_spec = POINT_WEIGHTS["dataset_spec"]
     w_review = POINT_WEIGHTS["review"]
+    w_sample_audit = POINT_WEIGHTS["sample_sheet_audit"]
     w_rerun = POINT_WEIGHTS["rerun"]
-    tallies: dict[str | None, list[int]] = {}
+    vdir = _resolve_verifications_dir_for_points(
+        Path(papers_root) if papers_root is not None else None,
+        verifications_dir=verifications_dir,
+        repo_root=repo_root,
+    )
+
+    def _blank_tally() -> dict[str, int]:
+        return {
+            "papers": 0,
+            "full_coverage_papers": 0,
+            "claims": 0,
+            "open_questions": 0,
+            "data_yamls": 0,
+            "dataset_specs": 0,
+            "reviews": 0,
+            "sample_sheet_audits": 0,
+            "reruns": 0,
+            "points": 0,
+        }
+
+    tallies: dict[str | None, dict[str, int]] = {}
     display_names: dict[str | None, str | None] = {}
     for entry in ordered:
         key = _entry_contributor_key(entry)
         group = key.casefold() if key is not None else None
         display_names.setdefault(group, key)
-        n_claims, n_scored, n_oq = _entry_claim_counts(entry)
-        cur = tallies.setdefault(group, [0, 0, 0, 0, 0, 0])
+        _, n_scored, n_oq = _entry_claim_counts(entry)
+        cur = tallies.setdefault(group, _blank_tally())
         if n_scored > 0 or n_oq == 0:
-            cur[0] += 1
-        cur[1] += n_scored
-        cur[4] += _entry_points(n_scored)
-        cur[5] += n_oq
-    if papers_root is not None:
+            cur["papers"] += 1
+        if n_scored > 0:
+            cur["claims"] += n_scored
+            cur["points"] += w_paper
+            if _entry_full_coverage(entry, vdir):
+                cur["full_coverage_papers"] += 1
+                cur["points"] += w_full_cov
+        cur["open_questions"] += n_oq
+    for cur in tallies.values():
+        cur["points"] += (cur["claims"] // claim_divisor) * w_claim
+    if papers_root is not None or scan is not None:
         tallies_ = scan if scan is not None else _tallies_with_warning(Path(papers_root), entries)
-        for group, row in tallies_["reviews"].items():
+        for group, row in tallies_.get("reviews", {}).items():
             display_names.setdefault(group, row["login"])
-            cur = tallies.setdefault(group, [0, 0, 0, 0, 0, 0])
-            cur[2] += row["reviews"]
-            cur[4] += row["reviews"] * w_review
-        for group, (rerunner, n_reruns) in tallies_["reruns"].items():
-            display_names.setdefault(group, rerunner)
-            cur = tallies.setdefault(group, [0, 0, 0, 0, 0, 0])
-            cur[3] += n_reruns
-            cur[4] += n_reruns * w_rerun
+            cur = tallies.setdefault(group, _blank_tally())
+            cur["reviews"] += row["reviews"]
+            cur["points"] += row["reviews"] * w_review
+        for scan_key, row_key, weight in (
+            ("data_yamls", "data_yamls", w_data_yaml),
+            ("dataset_specs", "dataset_specs", w_dataset_spec),
+            ("sample_sheet_audits", "sample_sheet_audits", w_sample_audit),
+            ("reruns", "reruns", w_rerun),
+        ):
+            for group, (actor, n_items) in tallies_.get(scan_key, {}).items():
+                display_names.setdefault(group, actor)
+                cur = tallies.setdefault(group, _blank_tally())
+                cur[row_key] += n_items
+                cur["points"] += n_items * weight
     rows = [
         {
             "contributor": display_names[group],
             "contributor_label": display_names[group] if display_names[group] is not None else NO_CONTRIBUTOR_LABEL,
-            "papers": n_papers,
-            "claims": n_claims,
-            **({"open_questions": n_oq} if n_oq > 0 else {}),
-            "reviews": n_reviews,
-            "reruns": n_reruns,
-            "points": n_points,
+            "papers": t["papers"],
+            "full_coverage_papers": t["full_coverage_papers"],
+            "claims": t["claims"],
+            **({"open_questions": t["open_questions"]} if t["open_questions"] > 0 else {}),
+            **({"data_yamls": t["data_yamls"]} if t["data_yamls"] > 0 else {}),
+            **({"dataset_specs": t["dataset_specs"]} if t["dataset_specs"] > 0 else {}),
+            "reviews": t["reviews"],
+            **({"sample_sheet_audits": t["sample_sheet_audits"]} if t["sample_sheet_audits"] > 0 else {}),
+            "reruns": t["reruns"],
+            "points": t["points"],
         }
-        for group, (n_papers, n_claims, n_reviews, n_reruns, n_points, n_oq) in tallies.items()
+        for group, t in tallies.items()
     ]
     rows.sort(key=lambda r: (-r["points"], r["contributor"] is None, (r["contributor"] or "").casefold()))
+    total_data_yamls = sum(r.get("data_yamls", 0) for r in rows)
+    total_dataset_specs = sum(r.get("dataset_specs", 0) for r in rows)
+    total_sample_audits = sum(r.get("sample_sheet_audits", 0) for r in rows)
     return {
         "schema_version": SCHEMA_VERSION,
-        "weights": {"paper": w_paper, "claim": w_claim, "review": w_review, "rerun": w_rerun},
+        "weights": {
+            "paper": w_paper,
+            "paper_full_coverage": w_full_cov,
+            "claim": w_claim,
+            "data_yaml": w_data_yaml,
+            "dataset_spec": w_dataset_spec,
+            "review": w_review,
+            "sample_sheet_audit": w_sample_audit,
+            "rerun": w_rerun,
+        },
+        "claim_divisor": claim_divisor,
         "counts": {
             "contributors": len(rows),
             "papers": sum(r["papers"] for r in rows),
+            "full_coverage_papers": sum(r["full_coverage_papers"] for r in rows),
             "claims": sum(r["claims"] for r in rows),
+            **({"data_yamls": total_data_yamls} if total_data_yamls > 0 else {}),
+            **({"dataset_specs": total_dataset_specs} if total_dataset_specs > 0 else {}),
             "reviews": sum(r["reviews"] for r in rows),
+            **({"sample_sheet_audits": total_sample_audits} if total_sample_audits > 0 else {}),
             "reruns": sum(r["reruns"] for r in rows),
             "points": sum(r["points"] for r in rows),
             "entries_left_out": entries_left_out,
@@ -3410,6 +3764,10 @@ def _blank_profile(contributor: str) -> dict[str, Any]:
         "data_agreed": 0,
         "data_disagreed": 0,
         "data_not_comparable": 0,
+        "blind_passes_audited": 0,
+        "claims_missed": 0,
+        "claims_total_union": 0,
+        "omission_rate": None,
         "entries": [],
     }
 
@@ -3421,18 +3779,34 @@ def contributor_profiles(
     stale_reviews: list[dict[str, str]] | None = None,
     scan: dict[str, Any] | None = None,
     disagreement: dict[str, Any] | None = None,
+    verifications_dir: str | Path | None = None,
+    repo_root: str | Path | None = None,
 ) -> dict[str, Any]:
     """Per-contributor totals, review and agreement counts, and submitted entries for contributor pages.
 
     The claim agreement counts and each reviewer's agreement with the other review come from
     `reviews.review_disagreement`, read here unless the caller passes its result as `disagreement`.
     """
+    claim_divisor = CLAIM_POINTS_DIVISOR
+    if isinstance(claim_divisor, bool) or not isinstance(claim_divisor, int) or claim_divisor <= 0:
+        raise ValueError(f"CLAIM_POINTS_DIVISOR must be a positive integer, got {claim_divisor!r}")
     ordered = sorted(
         entries,
         key=lambda e: (e.get("paper_id") or e["paper"].get("paper_id") or "", e.get("dir") or ""),
     )
     resolved_root = Path(papers_root).resolve() if papers_root is not None else None
+    vdir = _resolve_verifications_dir_for_points(
+        Path(papers_root) if papers_root is not None else None,
+        verifications_dir=verifications_dir,
+        repo_root=repo_root,
+    )
+    w_paper = POINT_WEIGHTS["paper"]
+    w_full_cov = POINT_WEIGHTS["paper_full_coverage"]
+    w_claim = POINT_WEIGHTS["claim"]
+    w_data_yaml = POINT_WEIGHTS["data_yaml"]
+    w_dataset_spec = POINT_WEIGHTS["dataset_spec"]
     w_review = POINT_WEIGHTS["review"]
+    w_sample_audit = POINT_WEIGHTS["sample_sheet_audit"]
     w_rerun = POINT_WEIGHTS["rerun"]
     groups: dict[str, dict[str, Any]] = {}
     for entry in ordered:
@@ -3446,15 +3820,23 @@ def contributor_profiles(
         title = _clean_title(raw_title) if isinstance(raw_title, str) and raw_title.strip() else "untitled paper"
         year = paper_doc.get("year") if isinstance(paper_doc.get("year"), int) else None
         n_claims, n_scored, n_oq = _entry_claim_counts(entry)
-        pts = _entry_points(n_scored)
+        full_cov = n_scored > 0 and _entry_full_coverage(entry, vdir)
+        entry_pts = (
+            w_paper + (w_full_cov if full_cov else 0) + (n_scored // claim_divisor) * w_claim
+            if n_scored > 0
+            else 0
+        )
         entry_rel = _entry_rel_path(entry.get("dir"), resolved_root)
         prof = groups.setdefault(group, _blank_profile(key))
         if n_scored > 0 or n_oq == 0:
             prof["papers"] += 1
+        if n_scored > 0:
+            prof["points"] += w_paper + (w_full_cov if full_cov else 0)
+            if full_cov:
+                prof["full_coverage_papers"] = prof.get("full_coverage_papers", 0) + 1
         prof["claims"] += n_scored
         if n_oq > 0:
             prof["open_questions"] = prof.get("open_questions", 0) + n_oq
-        prof["points"] += pts
         prof["entries"].append(
             {
                 "paper_id": pid,
@@ -3464,51 +3846,68 @@ def contributor_profiles(
                 "entry_rel": entry_rel,
                 "claims": n_scored,
                 **({"open_questions": n_oq} if n_oq > 0 else {}),
-                "points": pts,
+                "points": entry_pts,
                 "retracted": paper_doc.get("retracted") is True,
             }
         )
-    if papers_root is not None:
-        papers_path = Path(papers_root)
+    for prof in groups.values():
+        prof["points"] += (prof["claims"] // claim_divisor) * w_claim
+    if papers_root is not None or scan is not None:
+        papers_path = Path(papers_root) if papers_root is not None else None
         tallies_ = scan if scan is not None else _tallies_with_warning(papers_path, entries)
-        for group, row in tallies_["reviews"].items():
+        for group, row in tallies_.get("reviews", {}).items():
             prof = groups.setdefault(group, _blank_profile(row["login"]))
             prof["reviews"] += row["reviews"]
             prof["points"] += row["reviews"] * w_review
             prof["planted_checks"] = row["planted"]
             prof["planted_caught"] = row["caught"]
-        for group, (rerunner, n_reruns) in tallies_["reruns"].items():
-            prof = groups.setdefault(group, _blank_profile(rerunner))
-            prof["reruns"] += n_reruns
-            prof["points"] += n_reruns * w_rerun
+        for scan_key, prof_key, weight, omit_zero in (
+            ("data_yamls", "data_yamls", w_data_yaml, True),
+            ("dataset_specs", "dataset_specs", w_dataset_spec, True),
+            ("sample_sheet_audits", "sample_sheet_audits", w_sample_audit, True),
+            ("reruns", "reruns", w_rerun, False),
+        ):
+            for group, (actor, n_items) in tallies_.get(scan_key, {}).items():
+                prof = groups.setdefault(group, _blank_profile(actor))
+                if not omit_zero or n_items > 0:
+                    prof[prof_key] = prof.get(prof_key, 0) + n_items
+                prof["points"] += n_items * weight
 
-        if disagreement is None:
-            from a4b.reviews import review_disagreement
+        if papers_path is not None:
+            if disagreement is None:
+                from a4b.reviews import review_disagreement
 
-            skipped = stale_reviews if stale_reviews is not None else []
-            disagreement = review_disagreement(
-                papers_path, stale_reviews=skipped, only_dirs=tallies_["keep"],
-                invalid_reviews=tallies_.get("invalid_reviews"), history_cache=tallies_.get("history"),
-            )
-            if stale_reviews is None:
-                _warn_stale_reviews(skipped)
-        for group, counts in disagreement["contributors"].items():
-            if group in groups:
-                for field in ("checked", "agrees", "different_form", "overclaim", "conflicts",
-                              "conflicts_reviews_differ", "cannot_check"):
-                    groups[group][field] = int(counts[field])
-        for group, row in disagreement["reviewers"].items():
-            if group in groups:
-                groups[group]["review_shared_claims"] = int(row["shared"])
-                groups[group]["review_agreed_claims"] = int(row["agreed"])
+                skipped = stale_reviews if stale_reviews is not None else []
+                disagreement = review_disagreement(
+                    papers_path, stale_reviews=skipped, only_dirs=tallies_["keep"],
+                    invalid_reviews=tallies_.get("invalid_reviews"), history_cache=tallies_.get("history"),
+                )
+                if stale_reviews is None:
+                    _warn_stale_reviews(skipped)
+            for group, counts in disagreement["contributors"].items():
+                if group in groups:
+                    for field in ("checked", "agrees", "different_form", "overclaim", "conflicts",
+                                  "conflicts_reviews_differ", "cannot_check"):
+                        groups[group][field] = int(counts[field])
+            for group, row in disagreement["reviewers"].items():
+                if group in groups:
+                    groups[group]["review_shared_claims"] = int(row["shared"])
+                    groups[group]["review_agreed_claims"] = int(row["agreed"])
 
-        data_agree = _data_agreement_by_login(papers_path, tallies_["data_dirs"])
-        for group, counts in data_agree.items():
+            data_agree = _data_agreement_by_login(papers_path, tallies_["data_dirs"])
+            for group, counts in data_agree.items():
+                if group in groups:
+                    groups[group]["data_checked"] = counts["checked"]
+                    groups[group]["data_agreed"] = counts["agreed"]
+                    groups[group]["data_disagreed"] = counts["disagreed"]
+                    groups[group]["data_not_comparable"] = counts["not_comparable"]
+
+        for group, bp_row in tallies_.get("blind_passes", {}).items():
             if group in groups:
-                groups[group]["data_checked"] = counts["checked"]
-                groups[group]["data_agreed"] = counts["agreed"]
-                groups[group]["data_disagreed"] = counts["disagreed"]
-                groups[group]["data_not_comparable"] = counts["not_comparable"]
+                groups[group]["blind_passes_audited"] = int(bp_row["blind_passes_audited"])
+                groups[group]["claims_missed"] = int(bp_row["claims_missed"])
+                groups[group]["claims_total_union"] = int(bp_row["claims_total_union"])
+                groups[group]["omission_rate"] = bp_row["omission_rate"]
 
     contributors = sorted(groups.values(), key=lambda r: (-r["points"], r["contributor"].casefold()))
     return {"schema_version": SCHEMA_VERSION, "contributors": contributors}
@@ -3602,8 +4001,13 @@ def freeze_quests(
 ) -> dict[str, Any]:
     """Scan validated entries and reviews and freeze any newly completed active quests into the ledger."""
     papers_path = Path(papers_root)
+    if papers_path.is_symlink():
+        raise QuestError(f"{papers_path}: papers directory must not be a symbolic link")
     if not papers_path.is_dir():
         raise FileNotFoundError(f"papers root {papers_path} not found")
+    problem, _shallow, _prefix = _inspect_git_papers_dir(papers_path)
+    if problem is not None:
+        raise QuestError(problem)
     preloaded_papers = _refuse_demo(papers_path)
     reg = reg or Registry.load()
     loaded = _load_site_entries(papers_path, reg, preloaded_papers=preloaded_papers, cache_dir=cache_dir)
@@ -4068,7 +4472,8 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
                      corpus_index: Any = None,
                      skip_git_history: bool = False,
                      quests_path: str | Path | None = None,
-                     completions_path: str | Path | None = None) -> dict[str, Any]:
+                     completions_path: str | Path | None = None,
+                     verifications_dir: str | Path | None = None) -> dict[str, Any]:
     """Write one JSON file of site_data per disease, claims_map.json, points.json, contributors.json, reviews.json,
     exclusions.csv and index.json listing them, into out_dir. Nothing is written unless every disease passes the checks.
 
@@ -4124,6 +4529,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
     stale_reviews: list[dict[str, str]] = []
     tallies = review_and_rerun_tallies(
         papers_path, v02_entries, only_dirs=only_dirs, allow_untracked_reviews=allow_untracked_reviews,
+        reg=reg, repo_root=repo_root, verifications_dir=verifications_dir,
     )
     verdicts_by_paper: dict[str, dict[str, list[dict[str, Any]]]] = {}
     disagreement = review_disagreement(
@@ -4138,6 +4544,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
     claim_statuses = resolve_papers_verification_statuses(
         papers_path,
         loaded["view_entries"] + v02_entries,
+        verifications_dir=verifications_dir,
         repo_root=repo_root,
         only_dirs=tallies["keep"],
         history_cache=tallies["history"],
@@ -4202,9 +4609,23 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         _precomputed_two_paper=claims["two_paper_edges"],
         _precomputed_nodes={n["id"]: n for n in claims["nodes"]},
     ))
-    points = contributor_points(v02_entries, entries_left_out=0, papers_root=papers_path, scan=tallies)
-    profiles = contributor_profiles(v02_entries, papers_root=papers_path, stale_reviews=stale_reviews, scan=tallies,
-                                    disagreement=disagreement)
+    points = contributor_points(
+        v02_entries,
+        entries_left_out=0,
+        papers_root=papers_path,
+        scan=tallies,
+        verifications_dir=verifications_dir,
+        repo_root=repo_root,
+    )
+    profiles = contributor_profiles(
+        v02_entries,
+        papers_root=papers_path,
+        stale_reviews=stale_reviews,
+        scan=tallies,
+        disagreement=disagreement,
+        verifications_dir=verifications_dir,
+        repo_root=repo_root,
+    )
     reviews_doc = paper_reviews(disagreement, papers_path)
     quest_list = load_quests(quests_path or QUESTS_FILE)
     q_papers_by_id, q_reviews_by_paper = _quest_summary_inputs(
@@ -4253,6 +4674,12 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
     _warn_data_changed_reviews(tallies["data_changed_reviews"])
     tallies["invalid_reviews"][:] = _unique_by_path(tallies["invalid_reviews"])
     _warn_invalid_reviews(tallies["invalid_reviews"])
+    tallies["invalid_blind_passes"][:] = _unique_by_path(tallies["invalid_blind_passes"])
+    _warn_invalid_blind_passes(tallies["invalid_blind_passes"])
+    tallies["stale_blind_passes"][:] = _unique_by_path(tallies["stale_blind_passes"])
+    _warn_stale_blind_passes(tallies["stale_blind_passes"])
+    tallies["unverified_blind_passes"][:] = _unique_by_path(tallies["unverified_blind_passes"])
+    _warn_unverified_blind_passes(tallies["unverified_blind_passes"])
     listed = {(x["path"], x["reason"]) for x in stale_reviews}
     stale_reviews.extend(x for x in tallies["unscored_reviews"] if (x["path"], x["reason"]) not in listed)
     _write_review_exclusions_csv(
@@ -4291,6 +4718,9 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         "data_excluded": tallies["data_excluded"],
         "data_changed_reviews": tallies["data_changed_reviews"],
         "invalid_reviews": tallies["invalid_reviews"],
+        "invalid_blind_passes": tallies["invalid_blind_passes"],
+        "stale_blind_passes": tallies["stale_blind_passes"],
+        "unverified_blind_passes": tallies["unverified_blind_passes"],
         "review_exclusions_file": REVIEW_EXCLUSIONS_CSV_FILE,
     }
     if release_dir is not None:

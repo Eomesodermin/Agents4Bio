@@ -2701,7 +2701,7 @@ def test_reader_reports_ipc_schema_validation_and_stale_cleanup(
     shutil.copytree(DEMO_ROOT, repo)
     ds = repo / "datasets" / "GSE_DEMO_01"
     Registry.load(repo)
-    monkeypatch.setattr("a4b.checker.lint_adapter_ast", lambda _s: [])
+    monkeypatch.setattr("a4b.checker.lint_adapter_ast", lambda *_a, **_kw: [])
     monkeypatch.setattr("a4b.checker._undeclared_reads", lambda *a, **kw: [])
 
     base_rep = {

@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12361763"
+kind: "research"
+pmid: "40837024"
+pmcid: "PMC12361763"
+doi: "10.1016/j.rpth.2025.102977"
+title: "Natural killer cell granule protein 7 contributes to CD8+ T cell-mediated platelet apoptosis in immune thrombocytopenia"
+year: 2025
+journal: "Research and Practice in Thrombosis and Haemostasis"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

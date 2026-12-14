@@ -258,8 +258,13 @@ def test_proxy_detection_model_status_and_input_guards() -> None:
 def test_demo_claims_and_question_view_report_reproduction_status(tmp_path: Path) -> None:
     vdir = tmp_path / "vectors"
     run_dataset_models(DEMO_ROOT / "datasets" / "GSE_DEMO_01", out_dir=vdir, repo_root=DEMO_ROOT, execute_untrusted=True)
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    for name in ("registry", "schema", "examples", "datasets"):
+        (repo / name).symlink_to(REPO_ROOT / name, target_is_directory=True)
+    shutil.copytree(REPO_ROOT / "papers" / "PMC1072" / "PMC10724693", repo / "papers" / "PMC1072" / "PMC10724693")
     db = tmp_path / "a4b.sqlite"
-    summary = compile_map(vdir, db, repo_root=REPO_ROOT, include_examples=True)
+    summary = compile_map(vdir, db, repo_root=repo, include_examples=True)
     assert summary["link_reproduction_counts"]["approximate_reconstruction"] == 2
     assert summary["link_reproduction_counts"]["not_applicable"] >= 1
     assert sum(summary["link_reproduction_counts"].values()) == 6

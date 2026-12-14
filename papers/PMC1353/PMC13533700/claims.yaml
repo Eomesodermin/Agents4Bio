@@ -259,24 +259,3 @@ claims:
     locator:
       section: Results
       quote: "Analysis of this deletion with RepeatMasker revealed that its right breakpoint fell within an AluSx3 (SINE/Alu) element in the 5' UTF of the APC gene."
-  - claim_id: PMC13533700.c12
-    subject:
-      kind: gene
-      label: "APC"
-      id: "ENSG00000134982"
-    predicate: associated_with
-    object:
-      kind: pathway_or_process
-      label: "double-strand break repair"
-      id: "GO:0006302"
-    direction: not_stated
-    context_id: ctx2
-    claim_type: open_question
-    asserted_strength: associational
-    author_certainty: speculated
-    backed_by: [e04]
-    rests_on: text
-    locator:
-      section: Results
-      quote: "Overall, we conclude that while the 1 kbp region downstream of the 1B APC promoter is enriched in deletion breakpoints, the reasons for this enrichment remain to be determined."
-    notes: "Authors state that the underlying mechanism causing deletion breakpoints to cluster within the 1 kbp interval downstream of APC promoter 1B remains unknown."

@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC11543906"
+kind: research
+pmid: "39524802"
+pmcid: "PMC11543906"
+doi: "10.1016/j.heliyon.2024.e39736"
+title: "Developmental trajectory of unconventional T cells of the cynomolgus macaque thymus"
+year: 2024
+journal: "Heliyon"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
