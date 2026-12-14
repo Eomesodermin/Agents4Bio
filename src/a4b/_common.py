@@ -304,12 +304,19 @@ def read_regular_file(
     with fh_ctx as f:
         if max_bytes is None:
             return f.read()
-        data = f.read(max_bytes + 1)
-        if len(data) > max_bytes:
-            if size_error is not None:
-                raise size_error(None)
-            raise ValueError(f"{disp} exceeds maximum size of {max_bytes} bytes")
-        return data
+        chunks = bytearray()
+        remaining = max_bytes + 1
+        while remaining > 0:
+            chunk = f.read(min(1048576, remaining))
+            if not chunk:
+                break
+            chunks.extend(chunk)
+            remaining -= len(chunk)
+            if len(chunks) > max_bytes:
+                if size_error is not None:
+                    raise size_error(None)
+                raise ValueError(f"{disp} exceeds maximum size of {max_bytes} bytes")
+        return bytes(chunks)
 
 
 def sanitize_csv_cell(value: str) -> str:

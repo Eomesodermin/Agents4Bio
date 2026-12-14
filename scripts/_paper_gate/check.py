@@ -28,6 +28,8 @@ from _paper_gate.common import (
     BATCH_JOB_LIMIT_S,
     BATCH_MAX_PAPERS,
     BISECT_MAX_EXPORT_RUNS,
+    CHECK_DATASET_SPEC_MEMORY_GB,
+    CHECK_DATASET_SPEC_TIMEOUT_S,
     CHECK_PAPER_TIMEOUT_S,
     DATA_RECEIPT_CAP_PER_DAY,
     DATA_RECEIPT_WINDOW_HOURS,
@@ -48,12 +50,16 @@ from _paper_gate.common import (
     _is_ghost_user,
     compute_body_hash,
     encode_summary,
+    is_batch_merge_bot_pr,
     validate_login,
 )
 from _paper_gate.validation import (
     MainDuplicateIndex,
     _amendment_identity_problems,
     _amendment_main_side,
+    _audit_filename_parts,
+    _blind_pass_identity_problems,
+    _blind_pass_main_side,
     _check_data_provenance_matches_author,
     _claims_hash_problem,
     _confirmation_identity_problems,
@@ -64,6 +70,7 @@ from _paper_gate.validation import (
     _main_content_sha,
     _review_identity_problems,
     _review_main_side,
+    _sample_sheet_audit_main_side,
     _self_reproduction_reason,
     _validate_commits_count,
     build_main_duplicate_index,
@@ -71,15 +78,19 @@ from _paper_gate.validation import (
     check_batch_receipt_cap,
     check_body_rules,
     check_duplicate_ids_against_index,
+    check_dataset_body_rules,
     check_paper_yaml_line_lengths,
     check_soft_limits,
     claims_content_sha256,
     classify_batch_pr_files,
     classify_pr_files,
     count_receipts_by_id,
+    extract_blind_pass_identity_stdlib,
     extract_confirmation_identity_stdlib,
+    extract_experiment_dataset_ids_stdlib,
     extract_paper_ids_regex,
     extract_review_identity_stdlib,
+    extract_sample_sheet_audit_identity_stdlib,
     fetch_and_verify_batch_blobs,
     fetch_and_verify_blobs,
     find_duplicate_ids_on_main,
@@ -114,6 +125,8 @@ def _stage_env(repo_root: Path, *, extra_env: dict[str, str] | None = None) -> d
     )
     env = {k: os.environ[k] for k in allowed_env_keys if k in os.environ}
     src_dir = repo_root / "src"
+    if not src_dir.is_dir():
+        src_dir = Path(__file__).resolve().parents[2] / "src"
     if src_dir.is_dir():
         env["PYTHONPATH"] = str(src_dir)
     if extra_env:
@@ -162,6 +175,178 @@ def _run_site_build_dry_run(
     )
 
 
+def _stage_and_check_dataset(
+    repo_root: Path,
+    classification: FileClassification,
+    raw_blobs: dict[str, bytes],
+) -> tuple[dict[str, Any] | None, list[str]]:
+    """Stage declarative dataset PR files and run check_dataset_dir + parse_dataset_to_tables + run_models_from_tables + path leaks."""
+    import yaml
+    from a4b import checker as a4b_checker
+    from a4b.dataset_spec import DatasetSpecError
+    from a4b.paper_check_v02 import _NoAliasLoader
+
+    docs: dict[str, Any] = {}
+    contrasts: dict[str, Any] = {}
+    for rel, raw in sorted(raw_blobs.items()):
+        if not rel.endswith(".yaml"):
+            continue
+        try:
+            doc = yaml.load(raw.decode("utf-8"), Loader=_NoAliasLoader)
+        except Exception as exc:
+            return None, [f"{rel}: YAML parse error ({type(exc).__name__}: {exc})"]
+        if yaml_max_depth(doc) > MAX_YAML_DEPTH:
+            return None, [f"{rel}: YAML nesting depth exceeds {MAX_YAML_DEPTH}"]
+        if rel == "manifest.yaml":
+            docs["manifest"] = doc
+        elif rel == "dataset_spec.yaml":
+            docs["dataset_spec"] = doc
+        elif rel.startswith("contrasts/"):
+            contrasts[rel] = doc
+    if contrasts:
+        docs["contrasts"] = contrasts
+
+    manifest = docs.get("manifest")
+    spec = docs.get("dataset_spec")
+    if not isinstance(manifest, dict) or not isinstance(spec, dict):
+        return None, ["manifest.yaml and dataset_spec.yaml must be YAML mappings"]
+    if "parser" in manifest or "route_c" in manifest:
+        return None, ["declarative dataset manifest.yaml must not contain 'parser' or 'route_c'"]
+    if manifest.get("dataset_spec") != "dataset_spec.yaml":
+        return None, ["declarative dataset manifest.yaml must set dataset_spec: dataset_spec.yaml"]
+    if manifest.get("dataset_id") != classification.dataset_id or spec.get("dataset_id") != classification.dataset_id:
+        return None, [f"manifest.yaml and dataset_spec.yaml dataset_id must equal {classification.dataset_id!r}"]
+
+    # Verify every committed data file (samples.tsv, fixtures/*) is explicitly pinned in manifest.sources
+    sources_by_name = {
+        s.get("local_name"): s
+        for s in (manifest.get("sources") or [])
+        if isinstance(s, dict) and isinstance(s.get("local_name"), str)
+    }
+    for rel, raw in sorted(raw_blobs.items()):
+        if rel == "samples.tsv":
+            src_entry = sources_by_name.get("samples.tsv")
+            if not src_entry or src_entry.get("kind") != "contributor_sample_sheet":
+                return None, ["samples.tsv must be pinned in manifest.yaml sources with kind: contributor_sample_sheet"]
+        elif rel.startswith("fixtures/"):
+            fname = rel[len("fixtures/") :]
+            src_entry = sources_by_name.get(fname)
+            if not src_entry:
+                return None, [f"committed fixture {rel!r} is not pinned in manifest.yaml sources"]
+        else:
+            continue
+        actual_sha = hashlib.sha256(raw).hexdigest()
+        if src_entry.get("sha256") != actual_sha or src_entry.get("bytes") != len(raw):
+            return None, [f"{rel}: sha256/bytes do not match manifest.yaml sources pin"]
+
+    target_dir = repo_root / classification.folder
+    backup_dir: Path | None = None
+    with tempfile.TemporaryDirectory(prefix="a4b_ds_stage_") as stage_tmp:
+        try:
+            if target_dir.exists():
+                backup_dir = Path(stage_tmp) / "backup"
+                shutil.copytree(target_dir, backup_dir)
+                shutil.rmtree(target_dir)
+            target_dir.mkdir(parents=True, exist_ok=True)
+            for rel, raw in sorted(raw_blobs.items()):
+                dest = target_dir / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(raw)
+
+            res, _ = a4b_checker.check_dataset_dir(
+                target_dir,
+                repo_root=repo_root,
+                static_only=False,
+                timeout_seconds=CHECK_DATASET_SPEC_TIMEOUT_S,
+                max_memory_gb=CHECK_DATASET_SPEC_MEMORY_GB,
+            )
+            if not res.passed:
+                return None, res.hard_errors
+
+            tables_dir = Path(stage_tmp) / "tables"
+            model_out_dir = Path(stage_tmp) / "model_out"
+            try:
+                tables_rec = a4b_checker.parse_dataset_to_tables(
+                    target_dir,
+                    tables_dir,
+                    repo_root=repo_root,
+                    timeout_seconds=CHECK_DATASET_SPEC_TIMEOUT_S,
+                    max_memory_gb=CHECK_DATASET_SPEC_MEMORY_GB,
+                )
+                src_dir = repo_root / "src"
+                if not src_dir.is_dir():
+                    src_dir = Path(__file__).resolve().parents[2] / "src"
+                model_code = (
+                    "import json, pathlib, sys; "
+                    "sys.path.insert(0, sys.argv[1]); "
+                    "from a4b import checker, models; "
+                    "rec = models.run_models_from_tables("
+                    "sys.argv[2], sys.argv[3], sys.argv[4], checker.hash_tables(sys.argv[3]), repo_root=pathlib.Path(sys.argv[5])"
+                    "); "
+                    "print(json.dumps(rec))"
+                )
+                model_proc = subprocess.run(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-c",
+                        model_code,
+                        str(src_dir),
+                        str(target_dir),
+                        str(tables_dir),
+                        str(model_out_dir),
+                        str(repo_root),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    timeout=CHECK_PAPER_TIMEOUT_S,
+                    env=_stage_env(repo_root),
+                    cwd=str(repo_root),
+                )
+                if model_proc.returncode != 0:
+                    detail = (model_proc.stderr or model_proc.stdout or "").strip().splitlines()
+                    msg = detail[-1][:300] if detail else f"exit code {model_proc.returncode}"
+                    return None, [f"declarative dataset models failed: {msg}"]
+                receipt = json.loads(model_proc.stdout)
+            except subprocess.TimeoutExpired:
+                return None, [f"declarative dataset models timed out after {CHECK_PAPER_TIMEOUT_S}s"]
+            except (DatasetSpecError, a4b_checker.AdapterConfigError, a4b_checker.AdapterExecutionError, ValueError, OSError) as exc:
+                return None, [f"declarative dataset pipeline failed: {exc}"]
+
+            if not classification.files_by_name:
+                raise GateError("classification.files_by_name is unexpectedly empty for path leak scan")
+            written_pr_paths = [target_dir / rel for rel in sorted(classification.files_by_name)]
+            leak_script = repo_root / "scripts" / "check_path_leaks.py"
+            lp = subprocess.run(
+                [sys.executable, "-I", str(leak_script), "--json", "--fail-on-unlisted-skips", *(str(p) for p in written_pr_paths)],
+                capture_output=True,
+                text=True,
+                timeout=60,
+                env=_stage_env(repo_root),
+                cwd=str(repo_root),
+            )
+            try:
+                lp_out = json.loads(lp.stdout) if lp.stdout.strip() else {}
+            except ValueError:
+                lp_out = {}
+            if (
+                lp.returncode != 0
+                or lp_out.get("scanned_count") != len(written_pr_paths)
+                or lp_out.get("skipped_count") != 0
+                or lp_out.get("hits")
+            ):
+                return None, [
+                    f"path leak guard failed (rc={lp.returncode}, scanned={lp_out.get('scanned_count')}, "
+                    f"skipped={lp_out.get('skipped_count')}, hits={len(lp_out.get('hits') or [])})"
+                ]
+            return {"docs": docs, "tables_record": tables_rec, "receipt": receipt}, []
+        finally:
+            if target_dir.exists():
+                shutil.rmtree(target_dir)
+            if backup_dir is not None and backup_dir.exists():
+                shutil.copytree(backup_dir, target_dir)
+
+
 def _parse_folder_yaml_blobs(raw_blobs: dict[str, bytes]) -> tuple[dict[str, Any] | None, list[str]]:
     import yaml
     from a4b.paper_check_v02 import _NoAliasLoader
@@ -170,6 +355,8 @@ def _parse_folder_yaml_blobs(raw_blobs: dict[str, bytes]) -> tuple[dict[str, Any
     repro_docs: dict[str, Any] = {}
     review_docs: dict[str, Any] = {}
     conf_docs: dict[str, Any] = {}
+    ssa_docs: dict[str, Any] = {}
+    bp_docs: dict[str, Any] = {}
     for rel, raw in sorted(raw_blobs.items()):
         try:
             doc = yaml.load(raw.decode("utf-8"), Loader=_NoAliasLoader)
@@ -191,12 +378,20 @@ def _parse_folder_yaml_blobs(raw_blobs: dict[str, bytes]) -> tuple[dict[str, Any
             review_docs[rel] = doc
         elif rel.startswith("confirmations/"):
             conf_docs[rel] = doc
+        elif rel.startswith("sample_sheet_audits/"):
+            ssa_docs[rel] = doc
+        elif rel.startswith("blind_passes/"):
+            bp_docs[rel] = doc
     if repro_docs:
         docs["reproductions"] = repro_docs
     if review_docs:
         docs["reviews"] = review_docs
     if conf_docs:
         docs["confirmations"] = conf_docs
+    if ssa_docs:
+        docs["sample_sheet_audits"] = ssa_docs
+    if bp_docs:
+        docs["blind_passes"] = bp_docs
     if not isinstance(docs.get("paper"), dict):
         return None, ["paper.yaml: must be a YAML mapping"]
     return docs, []
@@ -225,7 +420,7 @@ def _stage_folder_into_root(
         if "data.yaml" in raw_blobs:
             (target_dir / "data.yaml").write_bytes(raw_blobs["data.yaml"])
         for rel, raw in sorted(raw_blobs.items()):
-            if rel.startswith(("reproductions/", "reviews/", "confirmations/")):
+            if rel.startswith(("reproductions/", "reviews/", "confirmations/", "blind_passes/", "sample_sheet_audits/")):
                 dest = target_dir / rel
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(raw)
@@ -301,11 +496,11 @@ def _run_phase1_subprocess_checks(
                 if cp_out.get("licence") not in ("checked against Europe PMC", "checked against the PMC mirror"):
                     return {"check_paper": cp_out}, [f"paper licence was not verified: {cp_out.get('licence')!r}"], False
 
-            # Stage data.yaml, reproductions/*.yaml, reviews/*.yaml and confirmations/*.yaml after check-paper
+            # Stage data.yaml, reproductions/*.yaml, reviews/*.yaml, confirmations/*.yaml and blind_passes/*.yaml after check-paper
             if "data.yaml" in raw_blobs:
                 (target_dir / "data.yaml").write_bytes(raw_blobs["data.yaml"])
             for rel, raw in sorted(raw_blobs.items()):
-                if rel.startswith(("reproductions/", "reviews/", "confirmations/")):
+                if rel.startswith(("reproductions/", "reviews/", "confirmations/", "blind_passes/", "sample_sheet_audits/")):
                     dest = target_dir / rel
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     dest.write_bytes(raw)
@@ -481,6 +676,31 @@ def _capture_main_review_and_dispute_state(
     return main_invalid, main_invalid_conf, main_disputed
 
 
+def _capture_main_blind_pass_state(
+    repo_root: Path,
+    existing_classes: Sequence[FileClassification],
+) -> dict[str, set[str]]:
+    """Capture pre-staging invalid blind pass paths per folder."""
+    main_invalid_bp: dict[str, set[str]] = {}
+    targets = [cls for cls in existing_classes if (repo_root / cls.folder).exists()]
+    if not targets:
+        return main_invalid_bp
+    from a4b.blind_pass import scan_blind_passes
+
+    for cls in targets:
+        target_dir = (repo_root / cls.folder).resolve()
+        inv_bp_items: list[dict[str, str]] = []
+        scan_blind_passes(
+            repo_root / "papers",
+            only_dirs={target_dir},
+            invalid_blind_passes=inv_bp_items,
+            stale_blind_passes=[],
+            repo_root=repo_root,
+        )
+        main_invalid_bp[cls.folder] = {_rel_item_path(item["path"], repo_root) for item in inv_bp_items}
+    return main_invalid_bp
+
+
 def _stage_and_check_entry(
     repo_root: Path,
     classification: FileClassification,
@@ -498,6 +718,7 @@ def _stage_and_check_entry(
     backup_dir: Path | None = None
     main_invalid: set[str] = set()
     main_invalid_conf: set[str] = set()
+    main_invalid_bp: set[str] = set()
     main_disputed: set[str] = set()
     with tempfile.TemporaryDirectory(prefix="a4b_stage_") as stage_tmp:
         try:
@@ -514,6 +735,9 @@ def _stage_and_check_entry(
                 main_invalid = inv_map.get(classification.folder, set())
                 main_invalid_conf = inv_conf_map.get(classification.folder, set())
                 main_disputed = disp_map.get(classification.folder, set())
+                main_invalid_bp = _capture_main_blind_pass_state(repo_root, [classification]).get(
+                    classification.folder, set()
+                )
 
             backup_dir = _stage_folder_into_root(
                 repo_root, classification.folder, raw_blobs, Path(stage_tmp), include_extras=True
@@ -521,6 +745,7 @@ def _stage_and_check_entry(
 
             # 4. Dry-run site export: view_entry + incremental export_site_data + SQLite map release build
             export_invalid: list[dict[str, str]] = []
+            export_invalid_bp: list[dict[str, str]] = []
             staged_invalid_conf: list[dict[str, str]] = []
 
             def _run_site_export_dry_run() -> None:
@@ -575,6 +800,10 @@ def _stage_and_check_entry(
                 _run_site_build_dry_run(repo_root, export_dir, dist_dir, release_dir)
                 invalid = (export_summary.get("invalid_reviews") if isinstance(export_summary, dict) else None) or []
                 export_invalid[:] = invalid
+                invalid_bp = (export_summary.get("invalid_blind_passes") if isinstance(export_summary, dict) else None) or []
+                export_invalid_bp[:] = invalid_bp
+                invalid_bp = (export_summary.get("invalid_blind_passes") if isinstance(export_summary, dict) else None) or []
+                export_invalid_bp[:] = invalid_bp
 
             run_status, run_val = _run_with_export_timeout(float(SITE_EXPORT_TIMEOUT_S), _run_site_export_dry_run)
             if run_status == "timeout":
@@ -595,6 +824,11 @@ def _stage_and_check_entry(
             ]
             if new_invalid_conf:
                 return None, [f"{Path(item['path']).name}: {item['reason']}" for item in new_invalid_conf]
+            new_invalid_bp = [
+                item for item in export_invalid_bp if _rel_item_path(item["path"], repo_root) not in main_invalid_bp
+            ]
+            if new_invalid_bp:
+                return None, [f"{Path(item['path']).name}: {item['reason']}" for item in new_invalid_bp]
             existing_invalid = [
                 f"{Path(item['path']).name}: {item['reason']}"
                 for item in export_invalid
@@ -727,6 +961,101 @@ def _amendment_content_problems(
     return _check_review_on_staged_copy(cls, raw_blobs, bound_id)
 
 
+def _cross_check_sample_sheet_audit_identity(raw_bytes: bytes, parsed_doc: Any, *, label: str) -> list[str]:
+    """Fail closed if PyYAML and the stdlib sample-sheet audit parser disagree on identity/binding fields."""
+    errs = _cross_check_data_provenance(raw_bytes, parsed_doc, label=label)
+    if errs:
+        return errs
+    py_ds = parsed_doc.get("dataset_id")
+    py_sha = parsed_doc.get("samples_sha256")
+    if type(py_ds) is not str:
+        return [f"{label} dataset_id must be a string, got {type(py_ds).__name__}"]
+    if type(py_sha) is not str:
+        return [f"{label} samples_sha256 must be a string, got {type(py_sha).__name__}"]
+    try:
+        std = extract_sample_sheet_audit_identity_stdlib(raw_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, GateError) as exc:
+        return [f"{label} stdlib parser refused YAML: {exc}"]
+    if std.get("dataset_id") != py_ds or std.get("samples_sha256") != py_sha:
+        return [
+            f"{label} dataset/hash parser mismatch between PyYAML and stdlib parser "
+            f"(PyYAML={(py_ds, py_sha)!r}, stdlib={(std.get('dataset_id'), std.get('samples_sha256'))!r})"
+        ]
+    return []
+
+
+def _sample_sheet_audit_content_problems(
+    cls: FileClassification,
+    raw_blobs: dict[str, bytes],
+    repo_root: Path,
+    author_login: str,
+    author_id: int,
+) -> tuple[list[str], list[str]]:
+    """Validate a staged sample_sheet_audits/<login>.yaml receipt and return (fail_problems, flag_reasons)."""
+    from a4b.sample_sheet_audit import SampleSheetAuditError, validate_sample_sheet_audit
+
+    ssa_rel = next(iter(cls.files_by_name))
+    datasets_dir = repo_root / "datasets"
+    datasets_root = datasets_dir if datasets_dir.is_dir() and not datasets_dir.is_symlink() else None
+    with tempfile.TemporaryDirectory(prefix="a4b_ssa_") as tmp:
+        folder = Path(tmp) / "papers" / cls.shard / cls.pmcid
+        for rel, raw in raw_blobs.items():
+            dest = folder / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(raw)
+        try:
+            doc = validate_sample_sheet_audit(
+                folder,
+                folder / ssa_rel,
+                datasets_root=None,
+                require_pass=True,
+            )
+        except SampleSheetAuditError as exc:
+            return [str(exc)], []
+
+        xcheck_errs = _cross_check_sample_sheet_audit_identity(raw_blobs[ssa_rel], doc, label=ssa_rel)
+        if xcheck_errs:
+            return xcheck_errs, []
+
+        prov = doc["provenance"]
+        id_errs = _check_data_provenance_matches_author(
+            doc.get("paper_id"),
+            prov.get("contributor"),
+            prov.get("contributor_id"),
+            label=ssa_rel,
+            expected_pmcid=cls.pmcid,
+            author_login=author_login,
+            author_id=author_id,
+        )
+        if id_errs:
+            return id_errs, []
+
+        ds_id = doc["dataset_id"]
+        exp_path = repo_root / cls.folder / "experiments.yaml"
+        if exp_path.is_file() and not exp_path.is_symlink():
+            std_exp_ids = extract_experiment_dataset_ids_stdlib(exp_path.read_text(encoding="utf-8"))
+            if ds_id not in std_exp_ids:
+                return [f"{cls.folder}/experiments.yaml does not list dataset_id {ds_id!r}"], []
+
+        ds_dir = (datasets_root / ds_id) if datasets_root is not None else None
+        has_ds_dir = ds_dir is not None and (ds_dir.is_dir() or ds_dir.is_symlink())
+        if has_ds_dir:
+            try:
+                validate_sample_sheet_audit(
+                    folder,
+                    folder / ssa_rel,
+                    datasets_root=datasets_root,
+                    require_pass=True,
+                )
+            except SampleSheetAuditError as exc:
+                return [str(exc)], []
+
+        flags: list[str] = []
+        if not has_ds_dir:
+            flags.append(f"{ssa_rel}: dataset {ds_id}/samples.tsv is not on main; owner review")
+        return [], flags
+
+
 def _cross_check_confirmation_identity(raw_bytes: bytes, parsed_doc: Any, *, label: str) -> list[str]:
     return _cross_check_reader_identity(
         raw_bytes, parsed_doc, label=label, extractor=extract_confirmation_identity_stdlib
@@ -791,6 +1120,120 @@ def _confirmation_content_problems(
     if problems:
         return problems, False
     return _check_confirmation_on_staged_copy(cls, raw_blobs, bound_id)
+
+
+def _cross_check_blind_pass_identity(raw_bytes: bytes, parsed_doc: Any, *, label: str) -> list[str]:
+    if not isinstance(parsed_doc, dict):
+        return [f"{label} must be a YAML mapping"]
+    prov = parsed_doc.get("provenance")
+    if not isinstance(prov, dict):
+        return [f"{label} must contain a provenance mapping"]
+    py = {
+        "paper_id": parsed_doc.get("paper_id"),
+        "blind_author": prov.get("blind_author"),
+        "blind_author_id": prov.get("blind_author_id"),
+        "claims_sha256": parsed_doc.get("claims_sha256"),
+        "claims_content_sha256": parsed_doc.get("claims_content_sha256"),
+    }
+    for key, want in (
+        ("paper_id", str),
+        ("blind_author", str),
+        ("blind_author_id", int),
+        ("claims_sha256", str),
+        ("claims_content_sha256", str),
+    ):
+        if type(py[key]) is not want:
+            return [f"{label} {key} must be a {want.__name__}, got {type(py[key]).__name__}"]
+    try:
+        std = extract_blind_pass_identity_stdlib(raw_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, GateError) as exc:
+        return [f"{label} stdlib parser refused YAML: {exc}"]
+    if std != py:
+        return [f"{label} identity parser mismatch between PyYAML and stdlib parser (PyYAML={py!r}, stdlib={std!r})"]
+    return []
+
+
+def _check_blind_pass_on_staged_copy(
+    cls: FileClassification, raw_blobs: dict[str, bytes], contributor_id: int | None,
+) -> tuple[list[str], bool]:
+    """Run check_blind_pass (plus text grounding / non-reuse copy check when text can be fetched). Returns (problems, not_checked)."""
+    import yaml
+    from a4b.blind_pass import check_blind_pass
+    from a4b.paper_check_v02 import _NoAliasLoader, _identity_problems, check_entry
+    from a4b.paper_text import NoFullText, PaperTextError, default_cache_dir, fetch_open_access_record
+
+    bp_rel = next(iter(cls.files_by_name))
+    with tempfile.TemporaryDirectory(prefix="a4b_bp_") as tmp:
+        folder = Path(tmp) / "papers" / cls.shard / cls.pmcid
+        for rel, raw in raw_blobs.items():
+            dest = folder / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(raw)
+        problems = check_blind_pass(folder, folder / bp_rel, contributor_id=contributor_id)
+        if problems:
+            return problems, False
+        paper_doc = yaml.load(raw_blobs["paper.yaml"].decode("utf-8"), Loader=_NoAliasLoader)
+        access = paper_doc.get("access_status") if isinstance(paper_doc, dict) else None
+        if access == "free_to_read_no_reuse":
+            cp_out = check_entry(folder, fetch=True)
+            if cp_out.get("result") == "not checked":
+                reason = cp_out.get("reason") or "the paper text could not be fetched"
+                return [f"not checked: {reason}"], True
+            if cp_out.get("result") == "refused":
+                return [
+                    f"{e.get('kind', 'ERR')}: {e.get('message', '')}"
+                    for e in (cp_out.get("errors") or [])
+                ], False
+        elif access == "open_access_reuse":
+            pmcid = (paper_doc.get("pmcid") if isinstance(paper_doc, dict) else None) or cls.pmcid
+            try:
+                record = fetch_open_access_record(pmcid, default_cache_dir())
+            except NoFullText as exc:
+                return [
+                    f"No full text is available for {pmcid} (PMC mirror or Europe PMC), so blind pass grounding cannot be verified: {exc}"
+                ], False
+            except PaperTextError as exc:
+                return [f"not checked: blind pass grounding could not be verified ({exc})"], True
+            mismatches, unverifiable = _identity_problems(paper_doc, record.ids)
+            if mismatches:
+                return mismatches, False
+            if unverifiable:
+                return [f"not checked: {unverifiable}"], True
+            problems = check_blind_pass(
+                folder,
+                folder / bp_rel,
+                contributor_id=contributor_id,
+                verify_grounding=True,
+                paper_text=record.text,
+            )
+            if problems:
+                return problems, False
+    return [], False
+
+
+def _blind_pass_content_problems(
+    cls: FileClassification, raw_blobs: dict[str, bytes], author_login: str, author_id: int, bound_id: int | None,
+) -> tuple[list[str], bool]:
+    """Parse the blind pass safely, bind its identity to the event, then validate schema/quotes/non-reuse."""
+    import yaml
+    from a4b.paper_check_v02 import _NoAliasLoader
+
+    bp_rel = next(iter(cls.files_by_name))
+    raw = raw_blobs[bp_rel]
+    try:
+        doc = yaml.load(raw.decode("utf-8"), Loader=_NoAliasLoader)
+    except Exception as exc:
+        return [f"{bp_rel}: YAML parse error ({type(exc).__name__}: {exc})"], False
+    if yaml_max_depth(doc) > MAX_YAML_DEPTH:
+        return [f"{bp_rel}: YAML nesting depth exceeds {MAX_YAML_DEPTH}"], False
+    problems = _cross_check_blind_pass_identity(raw, doc, label=bp_rel)
+    problems += _blind_pass_identity_problems(
+        raw.decode("utf-8"), label=bp_rel, pmcid=cls.pmcid, author_login=author_login,
+        author_id=author_id, claims_raw=raw_blobs["claims.yaml"],
+    )
+    if problems:
+        return problems, False
+    return _check_blind_pass_on_staged_copy(cls, raw_blobs, bound_id)
 
 
 def _check_review_on_staged_copy(
@@ -909,6 +1352,7 @@ def _run_phase1_worker_task(item: dict[str, Any]) -> dict[str, Any]:
     author_id: int = item["author_id"]
     review_bound_id: int | None = item.get("review_bound_id")
     conf_bound_id: int | None = item.get("conf_bound_id")
+    bp_bound_id: int | None = item.get("bp_bound_id")
     extra_env: dict[str, str] = item.get("worker_env") or {}
 
     work_root = _WORKER_WORKTREE if _WORKER_WORKTREE is not None else Path(item["repo_root"])
@@ -938,6 +1382,17 @@ def _run_phase1_worker_task(item: dict[str, Any]) -> dict[str, Any]:
         checked_claims_val = f"{hashlib.sha256(claims_blob).hexdigest()}:{claims_content_sha256(claims_blob)}"
     elif cls.kind == "confirmation_add":
         probs, is_nc = _confirmation_content_problems(cls, raw_blobs, author_login, author_id, conf_bound_id)
+        if probs:
+            return {
+                "folder": cls.folder,
+                "pmcid": cls.pmcid,
+                "status": "not_checked" if is_nc else "fail",
+                "reasons": probs,
+            }
+        claims_blob = raw_blobs["claims.yaml"]
+        checked_claims_val = f"{hashlib.sha256(claims_blob).hexdigest()}:{claims_content_sha256(claims_blob)}"
+    elif cls.kind == "blind_pass_add":
+        probs, is_nc = _blind_pass_content_problems(cls, raw_blobs, author_login, author_id, bp_bound_id)
         if probs:
             return {
                 "folder": cls.folder,
@@ -1182,6 +1637,7 @@ def _run_phase2_export_once(
     main_invalid_conf_by_folder: dict[str, set[str]],
     main_disputed_by_folder: dict[str, set[str]],
     timeout_s: int,
+    main_invalid_bp_by_folder: dict[str, set[str]] | None = None,
 ) -> tuple[str, dict[str, list[str]], list[str]]:
     """Stage `subset` into `phase2_root`, run incremental export dry-run under `timeout_s`, and restore."""
     from a4b.normaliser import view_entry
@@ -1200,6 +1656,7 @@ def _run_phase2_export_once(
                 backups.append((cls.folder, bdir))
 
             export_invalid: list[dict[str, str]] = []
+            export_invalid_bp: list[dict[str, str]] = []
             staged_invalid_conf: list[dict[str, str]] = []
 
             def _do_export() -> None:
@@ -1248,6 +1705,8 @@ def _run_phase2_export_once(
                 _run_site_build_dry_run(phase2_root, export_dir, dist_dir, release_dir)
                 invalid = (export_summary.get("invalid_reviews") if isinstance(export_summary, dict) else None) or []
                 export_invalid[:] = invalid
+                invalid_bp = (export_summary.get("invalid_blind_passes") if isinstance(export_summary, dict) else None) or []
+                export_invalid_bp[:] = invalid_bp
 
             run_status, run_val = _run_with_export_timeout(float(timeout_s), _do_export)
             if run_status == "timeout":
@@ -1290,6 +1749,15 @@ def _run_phase2_export_once(
                 if rel not in main_invalid_conf_by_folder.get(owner, set()):
                     folder_failures.setdefault(owner, []).append(f"{Path(item['path']).name}: {item['reason']}")
 
+            bp_main_map = main_invalid_bp_by_folder or {}
+            for item in export_invalid_bp:
+                owner = _owner_folder(item["path"])
+                if owner is None:
+                    return "ambiguous", {}, [f"{Path(item['path']).name}: {item['reason']}"]
+                rel = _rel_item_path(item["path"], resolved_root)
+                if rel not in bp_main_map.get(owner, set()):
+                    folder_failures.setdefault(owner, []).append(f"{Path(item['path']).name}: {item['reason']}")
+
             disputed_edits = [cls for cls in subset if cls.kind == "edit" and main_disputed_by_folder.get(cls.folder)]
             if disputed_edits:
                 from a4b.verification import resolve_papers_verification_statuses
@@ -1328,6 +1796,7 @@ def _run_phase2_with_bisection(
     phase2_end: float,
     max_export_runs: int = BISECT_MAX_EXPORT_RUNS,
     min_bisect_run_s: int = MIN_BISECT_RUN_S,
+    main_invalid_bp_by_folder: dict[str, set[str]] | None = None,
 ) -> tuple[dict[str, tuple[str, list[str]]], list[str]]:
     """Run Phase-2 incremental dry-run across `candidates` with dynamic timeout and capped bisection."""
     outcomes: dict[str, tuple[str, list[str]]] = {}
@@ -1381,6 +1850,7 @@ def _run_phase2_with_bisection(
             main_invalid_conf_by_folder=main_invalid_conf_by_folder,
             main_disputed_by_folder=main_disputed_by_folder,
             timeout_s=timeout_s,
+            main_invalid_bp_by_folder=main_invalid_bp_by_folder,
         )
         if status == "ok":
             existing_notes.extend(msgs)
@@ -1558,7 +2028,7 @@ def run_check(
     if hasattr(api, "set_paper_context"):
         api.set_paper_context(f"PR#{pr_number}")
     pr = api.get_pr(pr_number)
-    if pr.get("state") != "open" or pr.get("draft"):
+    if pr.get("state") != "open" or pr.get("draft") or is_batch_merge_bot_pr(pr, api.repo):
         return None
     head_sha = (pr.get("head") or {}).get("sha")
     if not isinstance(head_sha, str) or not SHA_RE.fullmatch(head_sha):
@@ -1667,6 +2137,8 @@ def run_check(
                 "claims_hash": single_claims_hash,
                 "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             }
+            if extra and extra.get("dataset_id"):
+                artifact_payload["dataset_id"] = str(extra["dataset_id"])
             verdict_out.parent.mkdir(parents=True, exist_ok=True)
             verdict_out.write_text(json.dumps(artifact_payload, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
         return out
@@ -1724,13 +2196,17 @@ def run_check(
     changed_files_count = int(pr.get("changed_files") or 0)
     files = api.list_pr_files(pr_number)
     early_cls, per_folder = classify_batch_pr_files(files, changed_files_count, repo_root, max_papers=BATCH_MAX_PAPERS)
+    tracker = getattr(api, "tracker", None)
     if early_cls is not None:
         if hasattr(api, "set_paper_context"):
             api.set_paper_context(None)
         if tracker is not None:
             tracker.per_paper.pop(f"PR#{pr_number}", None)
             tracker.set_papers_count(0)
-        return result(early_cls.kind, early_cls.pmcid, early_cls.reasons, mode=early_cls.kind)
+        return result(
+            early_cls.kind, early_cls.pmcid, early_cls.reasons,
+            mode=early_cls.kind, dataset_id=early_cls.dataset_id,
+        )
 
     per_folder = sorted(per_folder, key=lambda c: (c.pmcid, c.folder))
     is_batch_pr = len(per_folder) > 1
@@ -1738,12 +2214,13 @@ def run_check(
         return None
 
     cls0 = per_folder[0]
-    if not is_batch_pr and cls0.pmcid:
+    ctx_id = "" if is_batch_pr else (cls0.pmcid or cls0.dataset_id)
+    if ctx_id:
         if tracker is not None:
-            tracker.rekey_paper(f"PR#{pr_number}", cls0.pmcid)
+            tracker.rekey_paper(f"PR#{pr_number}", ctx_id)
             tracker.set_papers_count(1)
         if hasattr(api, "set_paper_context"):
-            api.set_paper_context(cls0.pmcid)
+            api.set_paper_context(ctx_id)
     else:
         if tracker is not None:
             tracker.set_papers_count(len(per_folder))
@@ -1751,7 +2228,97 @@ def run_check(
             api.set_paper_context(None)
 
     if not is_batch_pr and cls0.kind in ("tooling", "flag", "fail"):
-        return result(cls0.kind, cls0.pmcid, cls0.reasons, mode=cls0.kind)
+        return result(cls0.kind, cls0.pmcid, cls0.reasons, mode=cls0.kind, dataset_id=cls0.dataset_id)
+
+    if not is_batch_pr and cls0.kind in ("dataset_add", "dataset_edit"):
+        if event == "issue_comment":
+            return None
+        if cls0.kind == "dataset_edit":
+            original_contributor_id = lookup_original_contributor_id(api, repo_root, f"{cls0.folder}/manifest.yaml")
+            if original_contributor_id is None or author_id != original_contributor_id:
+                return result(
+                    "flag",
+                    "",
+                    ["dataset edit by non-owner or unknown original contributor requires owner review"],
+                    mode=cls0.kind,
+                    dataset_id=cls0.dataset_id,
+                )
+        clone_url = remote_url or f"https://github.com/{api.repo}.git"
+        raw_blobs, fetch_problems = fetch_and_verify_blobs(
+            clone_url, pr_number, head_sha, cls0, repo_root, allow_local_remote=allow_local_remote,
+        )
+        if fetch_problems or raw_blobs is None:
+            return result("fail", "", fetch_problems, mode=cls0.kind, dataset_id=cls0.dataset_id)
+
+        import gzip
+        import io
+        from a4b.dataset_spec import MAX_DECOMPRESSED_BYTES
+
+        byte_problems: list[str] = []
+        for rel, raw in sorted(raw_blobs.items()):
+            if rel.lower().endswith(".gz"):
+                out_buf = bytearray()
+                try:
+                    with gzip.GzipFile(fileobj=io.BytesIO(raw), mode="rb") as gz:
+                        while True:
+                            chunk = gz.read(65536)
+                            if not chunk:
+                                break
+                            if len(out_buf) + len(chunk) > MAX_DECOMPRESSED_BYTES:
+                                byte_problems.append(f"{rel}: decompressed size exceeds {MAX_DECOMPRESSED_BYTES} bytes")
+                                break
+                            out_buf.extend(chunk)
+                except Exception as exc:
+                    byte_problems.append(f"{rel}: invalid gzip fixture ({exc})")
+                    continue
+                if not byte_problems:
+                    byte_problems.extend(
+                        scan_raw_bytes(rel, bytes(out_buf), allow_tabs=not rel.endswith(".yaml"))
+                    )
+            else:
+                byte_problems.extend(
+                    scan_raw_bytes(rel, raw, allow_tabs=not rel.endswith(".yaml"))
+                )
+        if byte_problems:
+            return result("fail", "", byte_problems, mode=cls0.kind, dataset_id=cls0.dataset_id)
+
+        runner = stage_runner or _stage_and_check_dataset
+        stage_out, stage_problems = runner(repo_root, cls0, raw_blobs)
+        if stage_problems:
+            return result("fail", "", stage_problems, mode=cls0.kind, dataset_id=cls0.dataset_id)
+
+        docs = (stage_out or {}).get("docs") or {}
+        manifest_doc = docs.get("manifest") or {}
+        spec_doc = docs.get("dataset_spec") or {}
+        attr_problems: list[str] = []
+        for doc_name, doc in (("manifest.yaml", manifest_doc), ("dataset_spec.yaml", spec_doc)):
+            if not isinstance(doc, dict):
+                continue
+            attr = doc.get("attributed_to")
+            if isinstance(attr, str) and attr.lower() != author_login.lower():
+                attr_problems.append(f"{doc_name} attributed_to {attr!r} does not match pull request author {author_login!r}")
+            prov = doc.get("provenance")
+            if isinstance(prov, dict):
+                p_contrib = prov.get("contributor")
+                if isinstance(p_contrib, str) and p_contrib.lower() != author_login.lower():
+                    attr_problems.append(
+                        f"{doc_name} provenance.contributor {p_contrib!r} does not match pull request author {author_login!r}"
+                    )
+                p_uid = prov.get("contributor_id")
+                if p_uid is not None and (isinstance(p_uid, bool) or p_uid != author_id):
+                    attr_problems.append(
+                        f"{doc_name} provenance.contributor_id {p_uid!r} does not match pull request author id {author_id}"
+                    )
+        if attr_problems:
+            return result("fail", "", attr_problems, mode=cls0.kind, dataset_id=cls0.dataset_id)
+
+        ds_flag_reasons = (
+            check_soft_limits(raw_blobs, docs, classification=cls0)
+            + check_dataset_body_rules(pr.get("body"), cls0.dataset_id)
+        )
+        if ds_flag_reasons:
+            return result("flag", "", ds_flag_reasons, mode=cls0.kind, dataset_id=cls0.dataset_id)
+        return result("merge", "", [], mode=cls0.kind, dataset_id=cls0.dataset_id)
 
     records_by_folder: dict[str, dict[str, Any]] = {}
     tree_ids_by_folder: dict[str, str] = {}
@@ -1790,6 +2357,10 @@ def run_check(
             "main_review_flags": [],
             "conf_bound_id": None,
             "main_confirm_flags": [],
+            "main_ssa_flags": [],
+            "ssa_flag_reasons": [],
+            "bp_bound_id": None,
+            "main_bp_flags": [],
         }
         if fcls.kind == "edit":
             original_contributor_id = lookup_original_contributor_id(api, repo_root, fcls.folder)
@@ -1954,6 +2525,40 @@ def run_check(
             ctx["review_bound_id"] = review_bound_id
             ctx["main_review_flags"] = main_reasons if main_verdict == "flag" else []
 
+        if fcls.kind in ("sample_sheet_audit_add", "sample_sheet_audit_update"):
+            ssa_rel = next(iter(fcls.files_by_name))
+            file_login, _ = _audit_filename_parts(ssa_rel)
+            if file_login != author_login.lower():
+                records_by_folder[fcls.folder] = _make_result_record(
+                    fcls.pmcid,
+                    fcls.folder,
+                    fcls.kind,
+                    "fail",
+                    reasons=[f"sample-sheet audit filename {ssa_rel!r} must match pull request author {author_login.lower()!r}"],
+                )
+                continue
+        if fcls.kind == "blind_pass_add":
+            bp_rel = next(iter(fcls.files_by_name))
+            if Path(bp_rel).stem != author_login.lower():
+                records_by_folder[fcls.folder] = _make_result_record(
+                    fcls.pmcid,
+                    fcls.folder,
+                    fcls.kind,
+                    "fail",
+                    reasons=[f"blind pass filename {bp_rel!r} must match pull request author {author_login.lower()!r}"],
+                )
+                continue
+            main_verdict, main_reasons, bp_bound_id = _blind_pass_main_side(
+                api, repo_root, fcls, author_login, author_id
+            )
+            if main_verdict == "fail":
+                records_by_folder[fcls.folder] = _make_result_record(
+                    fcls.pmcid, fcls.folder, fcls.kind, "fail", reasons=main_reasons
+                )
+                continue
+            ctx["bp_bound_id"] = bp_bound_id
+            ctx["main_bp_flags"] = main_reasons if main_verdict == "flag" else []
+
         folder_ctx[fcls.folder] = ctx
         actionable.append(fcls)
 
@@ -1961,18 +2566,20 @@ def run_check(
     all_api_paths = {str(f.get("filename") or "") for f in files}
     raw_blobs_by_folder: dict[str, dict[str, bytes]] = {}
     fetched_actionable: list[FileClassification] = []
-    if actionable:
+    already_merged_classes = [c for c in per_folder if c.kind == "already_merged"]
+    verify_classes = actionable + already_merged_classes
+    if verify_classes:
         raw_blobs_by_folder, per_folder_fetch_probs, tree_ids_by_folder, global_fetch_probs = fetch_and_verify_batch_blobs(
             clone_url,
             pr_number,
             head_sha,
-            actionable,
+            verify_classes,
             repo_root,
             allow_local_remote=allow_local_remote,
             all_api_paths=all_api_paths,
         )
         if global_fetch_probs:
-            for fcls in actionable:
+            for fcls in verify_classes:
                 records_by_folder[fcls.folder] = _make_result_record(
                     fcls.pmcid,
                     fcls.folder,
@@ -1982,6 +2589,16 @@ def run_check(
                     reasons=global_fetch_probs,
                 )
         else:
+            for fcls in already_merged_classes:
+                if fcls.folder in per_folder_fetch_probs:
+                    records_by_folder[fcls.folder] = _make_result_record(
+                        fcls.pmcid,
+                        fcls.folder,
+                        fcls.kind,
+                        "fail",
+                        tree_id=tree_ids_by_folder.get(fcls.folder),
+                        reasons=per_folder_fetch_probs[fcls.folder],
+                    )
             for fcls in actionable:
                 if fcls.folder in per_folder_fetch_probs:
                     records_by_folder[fcls.folder] = _make_result_record(
@@ -2059,6 +2676,37 @@ def run_check(
                 continue
 
         ctx = folder_ctx[fcls.folder]
+        if fcls.kind in ("sample_sheet_audit_add", "sample_sheet_audit_update"):
+            ssa_problems, ssa_flag_reasons = _sample_sheet_audit_content_problems(
+                fcls, blobs, repo_root, author_login, author_id
+            )
+            if ssa_problems:
+                records_by_folder[fcls.folder] = _make_result_record(
+                    fcls.pmcid, fcls.folder, fcls.kind, "fail", tree_id=tree_id, reasons=ssa_problems
+                )
+                continue
+            ssa_rel = next(iter(fcls.files_by_name))
+            ssa_ident = extract_sample_sheet_audit_identity_stdlib(blobs[ssa_rel].decode("utf-8"))
+            main_verdict, main_reasons, _ = _sample_sheet_audit_main_side(
+                api,
+                repo_root,
+                fcls,
+                author_login,
+                author_id,
+                dataset_id=ssa_ident["dataset_id"],
+                update=(fcls.kind == "sample_sheet_audit_update"),
+            )
+            if main_verdict == "fail":
+                records_by_folder[fcls.folder] = _make_result_record(
+                    fcls.pmcid, fcls.folder, fcls.kind, "fail", tree_id=tree_id, reasons=main_reasons
+                )
+                continue
+            main_ssa_flags = main_reasons if main_verdict == "flag" else []
+            if main_ssa_flags:
+                ssa_flag_reasons = [r for r in ssa_flag_reasons if "is not on main" not in r]
+            ctx["main_ssa_flags"] = main_ssa_flags
+            ctx["ssa_flag_reasons"] = ssa_flag_reasons
+
         pre_p1_items.append(
             {
                 "cls": fcls,
@@ -2068,6 +2716,7 @@ def run_check(
                 "author_id": author_id,
                 "review_bound_id": ctx["review_bound_id"],
                 "conf_bound_id": ctx["conf_bound_id"],
+                "bp_bound_id": ctx["bp_bound_id"],
             }
         )
 
@@ -2109,6 +2758,18 @@ def run_check(
                 checked_claims.append(chash)
             elif fcls.kind == "confirmation_add":
                 probs, is_nc = _confirmation_content_problems(fcls, blobs, author_login, author_id, ctx["conf_bound_id"])
+                if probs:
+                    records_by_folder[fcls.folder] = _make_result_record(
+                        fcls.pmcid, fcls.folder, fcls.kind, "not_checked" if is_nc else "fail",
+                        tree_id=tree_id, reasons=probs,
+                    )
+                    continue
+                cblob = blobs["claims.yaml"]
+                chash = f"{hashlib.sha256(cblob).hexdigest()}:{claims_content_sha256(cblob)}"
+                claims_hash_by_folder[fcls.folder] = chash
+                checked_claims.append(chash)
+            elif fcls.kind == "blind_pass_add":
+                probs, is_nc = _blind_pass_content_problems(fcls, blobs, author_login, author_id, ctx["bp_bound_id"])
                 if probs:
                     records_by_folder[fcls.folder] = _make_result_record(
                         fcls.pmcid, fcls.folder, fcls.kind, "not_checked" if is_nc else "fail",
@@ -2186,6 +2847,7 @@ def run_check(
                 main_invalid_by_folder, main_invalid_conf_by_folder, main_disputed_by_folder = (
                     _capture_main_review_and_dispute_state(repo_root, p1_actionable)
                 )
+                main_invalid_bp_by_folder = _capture_main_blind_pass_state(repo_root, p1_actionable)
 
                 p1_results = _run_phase1_pool(
                     repo_root,
@@ -2297,6 +2959,7 @@ def run_check(
                     main_invalid_conf_by_folder=main_invalid_conf_by_folder,
                     main_disputed_by_folder=main_disputed_by_folder,
                     phase2_end=phase2_end,
+                    main_invalid_bp_by_folder=main_invalid_bp_by_folder,
                 )
         p1_candidates = p2_candidates
 
@@ -2389,6 +3052,7 @@ def run_check(
         main_data_xcheck_errs = ctx["main_data_xcheck_errs"]
         main_review_flags = ctx["main_review_flags"]
         main_confirm_flags = ctx["main_confirm_flags"]
+        main_bp_flags = ctx["main_bp_flags"]
         review_flag_reasons: list[str] = []
 
         meta_problems: list[str] = []
@@ -2634,6 +3298,9 @@ def run_check(
             + replaceable_junk_reasons
             + main_review_flags
             + main_confirm_flags
+            + ctx["main_ssa_flags"]
+            + ctx["ssa_flag_reasons"]
+            + main_bp_flags
             + review_flag_reasons
             + orphan_edit_reasons
         )

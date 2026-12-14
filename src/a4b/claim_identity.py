@@ -1330,7 +1330,11 @@ def explain_claim_equivalence(
         disease_match = True
         context_differing_fields: list[str] = []
     elif "taxon" in sig_a and "taxon" in sig_b:
-        species_match = sig_a.get("taxon") == sig_b.get("taxon") and sig_a.get("host_taxon") == sig_b.get("host_taxon")
+        species_match = (
+            sig_a.get("taxon") == sig_b.get("taxon")
+            and sig_a.get("host_taxon") == sig_b.get("host_taxon")
+            and sig_a.get("co_taxa") == sig_b.get("co_taxa")
+        )
         disease_match = sig_a.get("disease") == sig_b.get("disease")
         context_differing_fields = [
             k
