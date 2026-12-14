@@ -14,4 +14,4 @@ retracted: false
 provenance:
   contributor: "Eomesodermin"
   agent: "claude-code"
-  model: ""
+  model: "Opus 5.5 and Opus 5"
