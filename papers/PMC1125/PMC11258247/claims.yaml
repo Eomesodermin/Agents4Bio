@@ -1,257 +1,466 @@
-schema_version: "0.4"
-paper_id: "PMC11258247"
+schema_version: '0.4'
+paper_id: PMC11258247
 claims:
-  - claim_id: PMC11258247.c01
-    subject: {kind: cell_type, label: "CD3+CD4+CD45RA-CXCR5+ T cell"}
-    predicate: differs_between
-    object: {kind: anatomy, label: "palatine tonsil", id: "UBERON:0002373"}
-    direction: increase
-    context_id: ctx_sc
-    comparison: {type: two_group, comparator: {label: "peripheral blood"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: descriptive
-    author_certainty: demonstrated
-    backed_by: [e01]
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 1a, Fig. 1b", sentence_id: 97}
-    notes: "Of twelve clusters of sorted CD3+CD4+CD45RA-CXCR5+ T cells, c5 and c11 were essentially tonsil-only and c10 tonsil-dominated, so only tonsillar cells appeared in every cluster. Three tonsil donors against four blood samples, no statistics given."
-  - claim_id: PMC11258247.c02
-    subject: {kind: rna, label: NKG7, id: ENSG00000105374}
-    predicate: expressed_in
-    object: {kind: cell_type, label: "c7 killer TFH (TFK) cells"}
-    direction: present
-    context_id: ctx_sc
-    comparison: {type: multi_level, comparator: {label: "the other eleven CD4+CXCR5+ T cell clusters"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e02, e03]
-    reported_stats: {read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 1c, Fig. 2a", sentence_id: 111}
-    notes: "NKG7 is one of the transcripts that define this cluster, with CCL5, GZMA, GZMK and CST7; perforin and other granzymes were cluster-defining as well. This cluster is the reason the paper exists, and NKG7 is part of what names it cytotoxic. Read from bubble and feature plots with no per-gene statistics."
-  - claim_id: PMC11258247.c03
-    subject: {kind: rna, label: EOMES, id: ENSG00000163508}
-    predicate: expressed_in
-    object: {kind: cell_type, label: "c7 killer TFH (TFK) cells"}
-    direction: present
-    context_id: ctx_sc
-    comparison: {type: multi_level, comparator: {label: "the other eleven CD4+CXCR5+ T cell clusters"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e02, e03]
-    reported_stats: {read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 2a", sentence_id: 115}
-    notes: "With CRTAM, and with CXCR3, CX3CR1 and KLRG1, which the authors read as type 1 terminal differentiation. LITAF and PRDM1 were also well expressed alongside only moderate CXCR5 and PDCD1."
-  - claim_id: PMC11258247.c04
-    subject: {kind: protein, label: NKG7, id: ENSG00000105374}
-    predicate: expressed_in
-    object: {kind: cell_type, label: "circulating CD4+CXCR5+CD45RA- TFH cells"}
-    direction: present
-    context_id: ctx_flow_pb
-    comparison: {type: multi_level, comparator: {label: "CD8+ T cells and CD56+ NK cells stained in parallel"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e04]
-    reported_stats: {read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 2b", sentence_id: 130}
-    notes: "The paper detects NKG7 protein with an antibody raised against T-cell intracellular antigen 1 (TIA-1), stating that this antibody recognises NKG7, and labels every subsequent flow and imaging gate TIA-1 for that reason. The entry follows the paper, but a reader should know that the protein claim rests entirely on that antibody's specificity and that no NKG7-specific reagent or knockout control is shown."
-  - claim_id: PMC11258247.c05
-    subject: {kind: protein, label: EOMES, id: ENSG00000163508}
-    predicate: expressed_in
-    object: {kind: cell_type, label: "TIA-1/NKG7-positive CD4+CXCR5+ T cells"}
-    direction: present
-    context_id: ctx_flow_pb
-    comparison: {type: two_group, comparator: {label: "TIA-1-low or negative CD4+CXCR5+ T cells"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e04]
-    reported_stats: {read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 2b", sentence_id: 132}
-    notes: "All TIA-1-positive CD4+CXCR5+ T cells stained for EOMES whether or not they co-expressed granzyme B, which is the protein-level counterpart of the EOMES transcript in c7."
-  - claim_id: PMC11258247.c06
-    subject: {kind: cell_type, label: "TIA-1/NKG7-positive granzyme B-positive CD4+CXCR5+ T cells"}
-    predicate: differs_between
-    object: {kind: anatomy, label: "palatine tonsil", id: "UBERON:0002373"}
-    direction: increase
-    context_id: ctx_flow_pb
-    comparison: {type: two_group, comparator: {label: "peripheral blood"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: suggested
-    backed_by: [e05]
-    reported_stats: {read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 2c", sentence_id: 133}
-    notes: "Eight donors per tissue. The text says more prevalent in tonsils but gives no test for the tissue comparison, so this is entered as suggested with significance not reported."
-  - claim_id: PMC11258247.c07
-    subject: {kind: protein, label: CXCR3, id: ENSG00000186810}
-    predicate: expressed_in
-    object: {kind: cell_type, label: "c7 killer TFH (TFK) cells"}
-    direction: present
-    context_id: ctx_sc
-    comparison: {type: multi_level, comparator: {label: "the classical TFH clusters c5 and c9 to c11"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e06]
-    reported_stats: {read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 3a, Fig. 3b", sentence_id: 143}
-    notes: "CITEseq surface protein. CD25 was negatively correlated with c7 and PD-1 accumulated in the classical TFH clusters, so TFK cells are CXCR3-high and CCR6-low on protein as well as RNA."
-  - claim_id: PMC11258247.c08
-    subject: {kind: cell_type, label: "TIA-1/NKG7-positive PD-1-positive CXCR3-positive CD4+ T cells"}
-    predicate: differs_between
-    object: {kind: cell_type, label: "CD4+CD45RA-CXCR5+ TFH cells"}
-    direction: increase
-    context_id: ctx_flow_pb
-    comparison: {type: multi_level, comparator: {label: "CD4+CD45RA+CXCR5+/- and CD4+CD45RA-CXCR5- T cells"}}
-    significance: significant
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e07]
-    reported_stats: {stars: 2, read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 3d", sentence_id: 157}
-    notes: "Two-way ANOVA with Sidak post-hoc, five donors. TFK cells were also predominantly CD57-negative, which matters because CD57 had been proposed as the marker of weakly cytotoxic CD4+ TFH cells."
-  - claim_id: PMC11258247.c09
-    subject: {kind: measured_outcome, label: "surface CD107a on TIA-1/NKG7-positive TFH cells", unit: percent}
-    predicate: increases
-    object: {kind: other, label: "staphylococcal enterotoxin B stimulation", description: "superantigen added to whole tonsil cell cultures for four days, cross-linking MHC class II to the TCR"}
-    direction: increase
-    context_id: ctx_tonsil_culture
-    comparison: {type: two_group, comparator: {label: "unstimulated tonsil cell cultures"}}
-    significance: significant
-    claim_type: qualitative_result
-    asserted_strength: causal
-    author_certainty: demonstrated
-    backed_by: [e08]
-    reported_stats: {stars: 1, read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 4a", sentence_id: 161}
-    notes: "The one intervention in the paper and the only evidence that these cells actually degranulate rather than merely carrying granule transcripts. Four tonsil donors, Mann-Whitney. Superantigen stimulation is not antigen-specific MHC-II restricted killing, so it shows capacity to degranulate on TCR engagement, not target-specific cytotoxicity, and no killing assay is shown."
-  - claim_id: PMC11258247.c10
-    subject: {kind: cell_type, label: "c7 killer TFH (TFK) cells"}
-    predicate: decreases
-    object: {kind: other, label: "cyclosporin A tapering after allogeneic HSCT", description: "withdrawal of calcineurin inhibition in two transplant recipients sampled during and after prophylaxis"}
-    direction: decrease
-    context_id: ctx_sc
-    comparison: {type: two_group, comparator: {label: "the same donors during cyclosporin A prophylaxis"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: suggested
-    backed_by: [e09]
-    reported_stats: {read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 4b, Fig. 4d, Fig. 4e", sentence_id: 178}
-    notes: "The TFK cluster shrank while TFH1, TFH17 and TFHIFN grew, and CST7, GZMA and GZMK fell while IL7R, CCR7 and MAL rose. This is a paired observation in two transplant recipients whose immunosuppression was changing for clinical reasons, with no statistics, so it is entered as associational and suggested rather than as an effect of calcineurin release."
-  - claim_id: PMC11258247.c11
-    subject: {kind: cell_type, label: "c7 killer TFH (TFK) cells"}
-    predicate: decreases
-    object: {kind: other, label: "tetanus toxoid booster vaccination", description: "routine booster given to two healthy donors sampled before and after"}
-    direction: decrease
-    context_id: ctx_sc
-    comparison: {type: two_group, comparator: {label: "the same donors before boosting"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: suggested
-    backed_by: [e09]
-    reported_stats: {read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 4b, Fig. 4c", sentence_id: 173}
-    notes: "Boosting raised the c4 TFH17-like share at the expense of c1 TFH1, c7 TFK and c8 TFHIFN; the pseudo-bulk comparison showed only minor gene changes. Proportions are compositional, so a fall in one cluster's share need not mean fewer TFK cells in absolute terms, and this rests on one donor pair."
-  - claim_id: PMC11258247.c12
-    subject: {kind: rna, label: CXCR3, id: ENSG00000186810}
-    predicate: expressed_in
-    object: {kind: cell_type, label: "tonsillar c7 killer TFH (TFK) cells"}
-    direction: present
-    context_id: ctx_sc
-    comparison: {type: two_group, comparator: {label: "tonsillar cells of the other clusters, which lose CXCR3"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e10]
-    reported_stats: {read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 5a, Fig. 5b", sentence_id: 198}
-    notes: "Every cluster split by tissue, with tonsillar cells carrying the canonical TFH transcriptome (TOX, TOX2, BATF, CXCR5, PDCD1, CD200, ICOS, SH2D1A) and blood cells carrying SELPLG, MYC, CXCR3 or CCR6. TFK cells followed that pattern but were alone in keeping some CXCR3 in the tonsil, which fits their position outside the germinal centre."
-  - claim_id: PMC11258247.c13
-    subject: {kind: cell_type, label: "CD4+BCL-6+TIA-1/NKG7-positive TFK cells"}
-    predicate: differs_between
-    object: {kind: anatomy, label: "germinal center", id: "UBERON:0010754"}
-    direction: decrease
-    context_id: ctx_tissue
-    comparison: {type: two_group, comparator: {label: "the T-B border of the same follicles"}}
-    significance: significant
-    claim_type: quantitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e11]
-    reported_stats: {p_value: 0.006}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 6b", sentence_id: 214}
-    notes: "Thirty follicles scored, Mann-Whitney. Some images contained no TFK cells at all and the figure records those, which is the honest way to show a count this sparse. Identification again rests on the TIA-1 antibody standing in for NKG7."
-  - claim_id: PMC11258247.c14
-    subject: {kind: measured_outcome, label: "T cell receptor clonal size"}
-    predicate: differs_between
-    object: {kind: cell_type, label: "c7 killer TFH (TFK) cells"}
-    direction: increase
-    context_id: ctx_sc
-    comparison: {type: multi_level, comparator: {label: "the other eleven CD4+CXCR5+ T cell clusters"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: demonstrated
-    backed_by: [e12]
-    reported_stats: {read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 7a", sentence_id: 226}
-    notes: "The largest clones of any subset, in both tonsil and blood, and the finding behind the paper's oligoclonal in the title. One tonsil (Ton2, recurrent tonsillitis) carried a single dramatically expanded TFK clone, so a share of the clonality rests on that donor."
-  - claim_id: PMC11258247.c15
-    subject: {kind: measured_outcome, label: "T cell receptor repertoire diversity"}
-    predicate: increases
-    object: {kind: other, label: "cyclosporin A tapering after allogeneic HSCT", description: "withdrawal of calcineurin inhibition in two transplant recipients sampled during and after prophylaxis"}
-    direction: increase
-    context_id: ctx_sc
-    comparison: {type: two_group, comparator: {label: "the same donors during cyclosporin A prophylaxis"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: suggested
-    backed_by: [e13]
-    reported_stats: {read_from_figure: true}
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 7b, Fig. 7c, Fig. 7d", sentence_id: 229}
-    notes: "Diversity also rose after booster vaccination, though some clones persisted through both. Repertoire diversity depends on how many cells were captured per sample, which the figure does not normalise, and this again rests on two donor pairs."
-  - claim_id: PMC11258247.c16
-    subject: {kind: cell_type, label: "c0 progenitor TFH cells"}
-    predicate: associated_with
-    object: {kind: cell_type, label: "c7 killer TFH (TFK) cells"}
-    direction: not_stated
-    context_id: ctx_sc
-    comparison: {type: multi_level, comparator: {label: "the other CD4+CXCR5+ T cell clusters"}}
-    significance: not_reported
-    claim_type: qualitative_result
-    asserted_strength: associational
-    author_certainty: suggested
-    backed_by: [e14, e15]
-    rests_on: both
-    locator: {section: Results, figure_or_table: "Fig. 8a, Fig. 8c", sentence_id: 270}
-    notes: "TFK cells shared TCR clones with every cluster except c3 TFH17 and c6 Treg, most often with c0 proTFH in both tissues, while RNA velocity put c7 apart from the other clusters. Shared clonotypes mean a common ancestor somewhere, not a direction of travel; the authors read it as relatedness and the entry keeps it at that."
+- claim_id: PMC11258247.c01
+  subject:
+    kind: cell_type
+    label: CD3+CD4+CD45RA-CXCR5+ T cell
+  predicate: differs_between
+  object:
+    kind: anatomy
+    label: palatine tonsil
+    id: UBERON:0002373
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: peripheral blood
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1a, Fig. 1b
+    quote: 1d, Supplementary Fig.
+  notes: Of twelve clusters of sorted CD3+CD4+CD45RA-CXCR5+ T cells, c5 and c11 were essentially tonsil-only and c10 tonsil-dominated, so only tonsillar cells appeared in every cluster. Three tonsil donors against four blood samples, no statistics given.
+- claim_id: PMC11258247.c02
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: c7 killer TFH (TFK) cells
+  direction: present
+  context_id: ctx_sc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other eleven CD4+CXCR5+ T cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  - e03
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1c, Fig. 2a
+    quote: Dominant transcripts were CCL5, GZMA and GZMK, NKG7 and CST7 (Figs.
+  notes: NKG7 is one of the transcripts that define this cluster, with CCL5, GZMA, GZMK and CST7; perforin and other granzymes were cluster-defining as well. This cluster is the reason the paper exists, and NKG7 is part of what names it cytotoxic. Read from bubble and feature plots with no per-gene statistics.
+- claim_id: PMC11258247.c03
+  subject:
+    kind: rna
+    label: EOMES
+    id: ENSG00000163508
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: c7 killer TFH (TFK) cells
+  direction: present
+  context_id: ctx_sc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other eleven CD4+CXCR5+ T cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  - e03
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2a
+    quote: NKG7 (Natural Killer Cell Granule Protein 7) regulates cytotoxic granule exocytosis49, while cystatin F (encoded by CST7), expressed in NK and CD8+ T cells as well as in other CD4+ cytotoxic T cells, controls perforin and granzyme maturation50.
+  notes: With CRTAM, and with CXCR3, CX3CR1 and KLRG1, which the authors read as type 1 terminal differentiation. LITAF and PRDM1 were also well expressed alongside only moderate CXCR5 and PDCD1.
+- claim_id: PMC11258247.c04
+  subject:
+    kind: protein
+    label: NKG7
+    id: ENSG00000105374
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: circulating CD4+CXCR5+CD45RA- TFH cells
+  direction: present
+  context_id: ctx_flow_pb
+  comparison:
+    type: multi_level
+    comparator:
+      label: CD8+ T cells and CD56+ NK cells stained in parallel
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2b
+    quote: We verified co-expression of NKG7 (recognized by a monoclonal antibody against T-cell intracellular antigen 1, TIA-1) with granzyme B in a subpopulation of cTFH cells, which resembled CD8+ T and NK cells in this respect (Fig.
+  notes: The paper detects NKG7 protein with an antibody raised against T-cell intracellular antigen 1 (TIA-1), stating that this antibody recognises NKG7, and labels every subsequent flow and imaging gate TIA-1 for that reason. The entry follows the paper, but a reader should know that the protein claim rests entirely on that antibody's specificity and that no NKG7-specific reagent or knockout control is shown.
+- claim_id: PMC11258247.c05
+  subject:
+    kind: protein
+    label: EOMES
+    id: ENSG00000163508
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: TIA-1/NKG7-positive CD4+CXCR5+ T cells
+  direction: present
+  context_id: ctx_flow_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: TIA-1-low or negative CD4+CXCR5+ T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2b
+    quote: Irrespective of GZMB co-expression, all TIA-1+CD4+CXCR5+ T cells stained positive for EOMES.
+  notes: All TIA-1-positive CD4+CXCR5+ T cells stained for EOMES whether or not they co-expressed granzyme B, which is the protein-level counterpart of the EOMES transcript in c7.
+- claim_id: PMC11258247.c06
+  subject:
+    kind: cell_type
+    label: TIA-1/NKG7-positive granzyme B-positive CD4+CXCR5+ T cells
+  predicate: differs_between
+  object:
+    kind: anatomy
+    label: palatine tonsil
+    id: UBERON:0002373
+  direction: increase
+  context_id: ctx_flow_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: peripheral blood
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e05
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2c
+    quote: The appearance of CD4+CXCR5+TIA-1+GZMB+ T cells in several PB and tonsil donors validated their presence in periphery and SLOs, while being more prevalent in tonsils (Fig.
+  notes: Eight donors per tissue. The text says more prevalent in tonsils but gives no test for the tissue comparison, so this is entered as suggested with significance not reported.
+- claim_id: PMC11258247.c07
+  subject:
+    kind: protein
+    label: CXCR3
+    id: ENSG00000186810
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: c7 killer TFH (TFK) cells
+  direction: present
+  context_id: ctx_sc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the classical TFH clusters c5 and c9 to c11
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3a, Fig. 3b
+    quote: Pairwise comparison revealed low PD-1 on CD25+ cells and vice versa, a dominance of CXCR3 on TFH1 c1, TFHIFN c8 and TFK c7 cells, opposed by a high CCR6 expression on TFH17 c3 and TFH17-like c4 (Fig.
+  notes: CITEseq surface protein. CD25 was negatively correlated with c7 and PD-1 accumulated in the classical TFH clusters, so TFK cells are CXCR3-high and CCR6-low on protein as well as RNA.
+- claim_id: PMC11258247.c08
+  subject:
+    kind: cell_type
+    label: TIA-1/NKG7-positive PD-1-positive CXCR3-positive CD4+ T cells
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD4+CD45RA-CXCR5+ TFH cells
+  direction: increase
+  context_id: ctx_flow_pb
+  comparison:
+    type: multi_level
+    comparator:
+      label: CD4+CD45RA+CXCR5+/- and CD4+CD45RA-CXCR5- T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3d
+    quote: Interestingly, the frequency of TIA-1+PD-1+CXCR3+ cells was significantly higher among CD4+CD45RA-CXCR5+ TFH cells than among CD4+CD45RA+CXCR5+/- or even CD4+CD45RA-CXCR5- T cells.
+  notes: Two-way ANOVA with Sidak post-hoc, five donors. TFK cells were also predominantly CD57-negative, which matters because CD57 had been proposed as the marker of weakly cytotoxic CD4+ TFH cells.
+- claim_id: PMC11258247.c09
+  subject:
+    kind: measured_outcome
+    label: surface CD107a on TIA-1/NKG7-positive TFH cells
+    unit: percent
+  predicate: increases
+  object:
+    kind: other
+    label: staphylococcal enterotoxin B stimulation
+    description: superantigen added to whole tonsil cell cultures for four days, cross-linking MHC class II to the TCR
+  direction: increase
+  context_id: ctx_tonsil_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated tonsil cell cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4a
+    quote: Indeed, a significant fraction of TIA-1+ TFH cells, without or with still detectable GZMA, showed CD107a on their surface, indicating recent degranulation of their cytotoxic granulae58 (Fig.
+  notes: The one intervention in the paper and the only evidence that these cells actually degranulate rather than merely carrying granule transcripts. Four tonsil donors, Mann-Whitney. Superantigen stimulation is not antigen-specific MHC-II restricted killing, so it shows capacity to degranulate on TCR engagement, not target-specific cytotoxicity, and no killing assay is shown.
+- claim_id: PMC11258247.c10
+  subject:
+    kind: cell_type
+    label: c7 killer TFH (TFK) cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: samples taken after cyclosporin A tapering
+    description: the same two allogeneic HSCT recipients sampled after withdrawal of calcineurin inhibition
+  direction: decrease
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: the same donors during cyclosporin A prophylaxis
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e09
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4b, Fig. 4d, Fig. 4e
+    quote: Releasing the T cells from calcineurin inhibition allowed an enhanced proportional size of c1 TFH1, c3 TFH17 and c8 TFHIFN, while that of c7 TFK cells clearly diminished (Fig.
+  notes: The TFK cluster shrank while TFH1, TFH17 and TFHIFN grew, and CST7, GZMA and GZMK fell while IL7R, CCR7 and MAL rose. This is a paired observation in two transplant recipients whose immunosuppression was changing for clinical reasons, with no statistics, so it is entered as associational and suggested rather than as an effect of calcineurin release.
+- claim_id: PMC11258247.c11
+  subject:
+    kind: cell_type
+    label: c7 killer TFH (TFK) cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: samples taken after tetanus booster vaccination
+    description: two healthy donors sampled after a routine tetanus toxoid booster
+  direction: decrease
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: the same donors before boosting
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e09
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4b, Fig. 4c
+    quote: Booster vaccination relatively increased c4 TFH 17-like cells at the expense of c1 TFH1, c7 TFK and c8 TFHIFN (Fig.
+  notes: Boosting raised the c4 TFH17-like share at the expense of c1 TFH1, c7 TFK and c8 TFHIFN; the pseudo-bulk comparison showed only minor gene changes. Proportions are compositional, so a fall in one cluster's share need not mean fewer TFK cells in absolute terms, and this rests on one donor pair.
+- claim_id: PMC11258247.c12
+  subject:
+    kind: rna
+    label: CXCR3
+    id: ENSG00000186810
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: tonsillar c7 killer TFH (TFK) cells
+  direction: present
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: tonsillar cells of the other clusters, which lose CXCR3
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5a, Fig. 5b
+    quote: TFK cells followed the same pattern but were unique in retaining some CXCR3 in the tonsils (Fig.
+  notes: Every cluster split by tissue, with tonsillar cells carrying the canonical TFH transcriptome (TOX, TOX2, BATF, CXCR5, PDCD1, CD200, ICOS, SH2D1A) and blood cells carrying SELPLG, MYC, CXCR3 or CCR6. TFK cells followed that pattern but were alone in keeping some CXCR3 in the tonsil, which fits their position outside the germinal centre.
+- claim_id: PMC11258247.c13
+  subject:
+    kind: cell_type
+    label: killer TFH (TFK) cells
+  predicate: differs_between
+  object:
+    kind: anatomy
+    label: germinal center
+    id: UBERON:0010754
+  direction: decrease
+  context_id: ctx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      label: the T-B border of the same follicles
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  reported_stats:
+    p_value: 0.006
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6b
+    quote: While some images showed no TFK cells at all, they were overall significantly higher at the T-B border than within the follicles (Fig.
+  notes: Thirty follicles scored, Mann-Whitney. TFK cells were identified in situ as CD4-positive BCL-6-positive cells carrying the TIA-1 antibody signal, which the paper treats as NKG7. Some images contained no TFK cells at all and the figure records those, which is the honest way to show a count this sparse; identification again rests on that antibody's specificity.
+- claim_id: PMC11258247.c14
+  subject:
+    kind: measured_outcome
+    label: T cell receptor clonal size
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: c7 killer TFH (TFK) cells
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other eleven CD4+CXCR5+ T cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7a
+    quote: Analysis of the TCR repertoires revealed that TFK cells (c7) displayed by far the highest degree of clonality defined by the largest clonal size of all T-cell subsets identified (Fig.
+  notes: The largest clones of any subset, in both tonsil and blood, and the finding behind the paper's oligoclonal in the title. One tonsil (Ton2, recurrent tonsillitis) carried a single dramatically expanded TFK clone, so a share of the clonality rests on that donor.
+- claim_id: PMC11258247.c15
+  subject:
+    kind: measured_outcome
+    label: T cell receptor repertoire diversity
+  predicate: differs_between
+  object:
+    kind: other
+    label: samples taken after cyclosporin A tapering
+    description: the same two allogeneic HSCT recipients sampled after withdrawal of calcineurin inhibition
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: the same donors during cyclosporin A prophylaxis
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e13
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7b, Fig. 7c, Fig. 7d
+    quote: Remarkably, the TCR diversity increased upon booster vaccination and especially after CsA tapering in allo-HSCT recipients, although some clones persisted (Fig.
+  notes: Diversity also rose after booster vaccination, though some clones persisted through both. Repertoire diversity depends on how many cells were captured per sample, which the figure does not normalise, and this again rests on two donor pairs.
+- claim_id: PMC11258247.c16
+  subject:
+    kind: cell_type
+    label: c0 progenitor TFH cells
+  predicate: associated_with
+  object:
+    kind: cell_type
+    label: c7 killer TFH (TFK) cells
+  direction: not_stated
+  context_id: ctx_sc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other CD4+CXCR5+ T cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e14
+  - e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 8a, Fig. 8c
+    quote: C7 clones were most frequently shared with c0 proTFH in both tissue origins, followed by c8 TFHIFN in CsA1 or, remarkably, c9-11 in Ton2 (Fig.
+  notes: TFK cells shared TCR clones with every cluster except c3 TFH17 and c6 Treg, most often with c0 proTFH in both tissues, while RNA velocity put c7 apart from the other clusters. Shared clonotypes mean a common ancestor somewhere, not a direction of travel; the authors read it as relatedness and the entry keeps it at that.
