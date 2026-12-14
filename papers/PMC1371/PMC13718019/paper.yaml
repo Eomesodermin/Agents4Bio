@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13718019"
+kind: research
+pmid: "42958550"
+pmcid: "PMC13718019"
+doi: "10.1186/s40364-026-01036-5"
+title: "CD73-targeted CAR-NK cell therapy displays potent antitumor activity and translational potential in relapsed/refractory lung adenocarcinoma"
+year: 2026
+journal: "Biomarker Research"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
