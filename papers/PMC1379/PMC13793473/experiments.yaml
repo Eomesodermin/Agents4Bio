@@ -1,0 +1,470 @@
+schema_version: "0.4"
+paper_id: "PMC13793473"
+models:
+- model_id: m_trampc2_b6
+  taxon: "NCBITaxon:10090"
+  perturbations: []
+  delivery:
+    mode: site_delivered
+    site:
+    - kind: anatomy
+      id: "UBERON:0002097"
+      label: skin of body
+  models_disease:
+  - disease:
+      kind: disease
+      id: "MONDO:0005082"
+      label: prostate adenocarcinoma
+    quote: "To evaluate the antitumor efficacy of TB511 in an immunocompetent prostate cancer model, TRAMP-C2 cells were subcutaneously inoculated into C57BL/6 mice, followed by treatment with PBS or TB511."
+- model_id: m_rm1_b6
+  taxon: "NCBITaxon:10090"
+  perturbations: []
+  delivery:
+    mode: site_delivered
+    site:
+    - kind: anatomy
+      id: "UBERON:0002097"
+      label: skin of body
+  models_disease:
+  - disease:
+      kind: disease
+      id: "MONDO:0005082"
+      label: prostate adenocarcinoma
+    quote: "To determine whether the antitumor effect of TB511 could be reproduced in another syngeneic prostate cancer model, RM-1 cells were subcutaneously inoculated into C57BL/6 mice, followed by treatment with PBS or TB511."
+- model_id: m_trampc2_nsg
+  taxon: "NCBITaxon:10090"
+  perturbations: []
+  delivery:
+    mode: site_delivered
+    site:
+    - kind: anatomy
+      id: "UBERON:0002097"
+      label: skin of body
+  models_disease:
+  - disease:
+      kind: disease
+      id: "MONDO:0005082"
+      label: prostate adenocarcinoma
+    quote: "TRAMP-C2 cells were subcutaneously inoculated into NSG mice, followed by treatment with PBS or TB511."
+contexts:
+- context_id: ctx_trampc2
+  taxon: "NCBITaxon:10090"
+  model_id: m_trampc2_b6
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002367"
+    label: prostate gland
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  strain_or_population: "C57BL/6J"
+  putative_source_organ:
+  - kind: anatomy
+    id: "UBERON:0002367"
+    label: prostate gland
+  disease_state:
+    kind: disease
+    id: "MONDO:0005082"
+    label: prostate adenocarcinoma
+- context_id: ctx_rm1
+  taxon: "NCBITaxon:10090"
+  model_id: m_rm1_b6
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002367"
+    label: prostate gland
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  strain_or_population: "C57BL/6"
+  putative_source_organ:
+  - kind: anatomy
+    id: "UBERON:0002367"
+    label: prostate gland
+  disease_state:
+    kind: disease
+    id: "MONDO:0005082"
+    label: prostate adenocarcinoma
+- context_id: ctx_nsg
+  taxon: "NCBITaxon:10090"
+  model_id: m_trampc2_nsg
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002367"
+    label: prostate gland
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  strain_or_population: "NSG"
+  putative_source_organ:
+  - kind: anatomy
+    id: "UBERON:0002367"
+    label: prostate gland
+  disease_state:
+    kind: disease
+    id: "MONDO:0005082"
+    label: prostate adenocarcinoma
+- context_id: ctx_prad
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002367"
+    label: prostate gland
+  cell_type: []
+  model_system: human_in_vivo
+  sex: male
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005082"
+    label: prostate adenocarcinoma
+experiments:
+- experiment_id: PMC13793473.e01
+  locator: "Supplementary Figure 1"
+  assay: "UNRESOLVED:TIMER3.0 tumour immune deconvolution"
+  design: in_silico_reanalysis
+  context_id: ctx_prad
+  reported_n: "not reported"
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e02
+  locator: "Figure 1B, Figure 1C"
+  assay: "UNRESOLVED:subcutaneous tumour growth measurement"
+  design: controlled_laboratory_experiment
+  context_id: ctx_trampc2
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e03
+  locator: "Figure 1D"
+  assay: "UNRESOLVED:Kaplan-Meier survival analysis"
+  design: controlled_laboratory_experiment
+  context_id: ctx_trampc2
+  reported_n: 10
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e04
+  locator: "Figure 1F, Figure 1G, Figure 1H"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_trampc2
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e05
+  locator: "Figure 2B"
+  assay: "UNRESOLVED:subcutaneous tumour growth measurement"
+  design: controlled_laboratory_experiment
+  context_id: ctx_rm1
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e06
+  locator: "Figure 2C"
+  assay: "OBI:0001986"
+  design: controlled_laboratory_experiment
+  context_id: ctx_rm1
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e07
+  locator: "Figure 2D"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_rm1
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e08
+  locator: "Figure 2E"
+  assay: "UNRESOLVED:reverse transcription quantitative PCR"
+  design: controlled_laboratory_experiment
+  context_id: ctx_rm1
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e09
+  locator: "Figure 3A, Figure 3B"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_rm1
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e10
+  locator: "Figure 3C"
+  assay: "OBI:0001986"
+  design: controlled_laboratory_experiment
+  context_id: ctx_rm1
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e11
+  locator: "Figure 3D"
+  assay: "UNRESOLVED:reverse transcription quantitative PCR"
+  design: controlled_laboratory_experiment
+  context_id: ctx_rm1
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e12
+  locator: "Figure 4B, Figure 4C, Figure 4D"
+  assay: "UNRESOLVED:subcutaneous tumour growth measurement"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nsg
+  reported_n: 6
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e13
+  locator: "Figure 4E"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nsg
+  reported_n: 6
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e14
+  locator: "Figure 5A, Figure 5B"
+  assay: "UNRESOLVED:subcutaneous tumour growth measurement"
+  design: controlled_laboratory_experiment
+  context_id: ctx_trampc2
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e15
+  locator: "Figure 5C, Figure 5D"
+  assay: "OBI:0001986"
+  design: controlled_laboratory_experiment
+  context_id: ctx_trampc2
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e16
+  locator: "Figure 6A, Figure 6B, Figure 6C"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_trampc2
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13793473.e17
+  locator: "Figure 6D"
+  assay: "OBI:0001986"
+  design: controlled_laboratory_experiment
+  context_id: ctx_trampc2
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: TB511
+      description: "a peptide given intraperitoneally at 200 nmol/kg every three days from day 10 after tumour inoculation, against a PBS control"
+    dose:
+      value: 200
+      unit: nmol/kg
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
