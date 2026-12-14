@@ -1,0 +1,169 @@
+schema_version: "0.4"
+paper_id: "PMC9608858"
+claims:
+- claim_id: PMC9608858.c01
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: deep forest classifier with 216 selected features
+  task:
+    label: classification of 24 spleen and lymph node cell types
+  comparison_outcome: outperforms
+  metrics:
+  - name: Matthews correlation coefficient
+    higher_is_better: true
+    method_value: 0.868
+  - name: accuracy
+    higher_is_better: true
+    method_value: 0.881
+  significance: not_tested
+  evaluation_split: cross_validation
+  context_id: ctx_mouse_lymphoid
+  backed_by:
+  - PMC9608858.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2, Table 2
+    quote: It can be observed that when using DF as the classification algorithm, the highest level of MCC of 0.868 was obtained at the top 216 features.
+  comparator:
+    kind: method
+    label: decision tree classifier with 624 selected features
+  notes: Ten-fold cross-validation on the training set. The decision tree reached 0.611 MCC and 0.643 accuracy, random forest 0.804 and 0.819, K-nearest neighbour 0.787 and 0.799. Features were ranked by Boruta then mRMR, and the subset size was chosen by incremental feature selection on the same data, so the cross-validated figure is optimistic.
+- claim_id: PMC9608858.c02
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: deep forest classifier with 216 selected features
+  task:
+    label: classification of 24 spleen and lymph node cell types
+  comparison_outcome: standalone
+  metrics:
+  - name: Matthews correlation coefficient
+    higher_is_better: true
+    method_value: 0.542
+  - name: accuracy
+    higher_is_better: true
+    method_value: 0.586
+  significance: not_tested
+  evaluation_split: held_out_internal
+  context_id: ctx_mouse_lymphoid
+  backed_by:
+  - PMC9608858.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: In detail, the optimal DF and RF classifier yielded the most robust prediction with MCC values of 0.542 and 0.552, respectively, and the ACC values of 0.586 and 0.599, respectively.
+  notes: Second CITE-seq dataset of 13776 cells, not used in training. Performance falls a long way from the cross-validated 0.868 MCC, which the authors call acceptable; the drop is the number to carry forward from this paper.
+- claim_id: PMC9608858.c03
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: random forest classifier with 235 selected features
+  task:
+    label: classification of 24 spleen and lymph node cell types
+  comparison_outcome: equivalent
+  metrics:
+  - name: Matthews correlation coefficient
+    higher_is_better: true
+    method_value: 0.552
+    delta: 0.01
+  - name: accuracy
+    higher_is_better: true
+    method_value: 0.599
+    delta: 0.013
+  significance: not_tested
+  evaluation_split: held_out_internal
+  context_id: ctx_mouse_lymphoid
+  backed_by:
+  - PMC9608858.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: In detail, the optimal DF and RF classifier yielded the most robust prediction with MCC values of 0.542 and 0.552, respectively, and the ACC values of 0.586 and 0.599, respectively.
+  comparator:
+    kind: method
+    label: deep forest classifier with 216 selected features
+  notes: On the held-out set random forest is marginally ahead of deep forest, reversing their order on the training data. The authors report no test of this difference.
+- claim_id: PMC9608858.c04
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: K-nearest-neighbor classifier with 107 selected features
+  task:
+    label: classification of 24 spleen and lymph node cell types
+  comparison_outcome: underperforms
+  metrics:
+  - name: accuracy on spleen mature B cells
+    higher_is_better: true
+    method_value: 0.41
+  significance: not_tested
+  evaluation_split: cross_validation
+  context_id: ctx_mouse_lymphoid
+  backed_by:
+  - PMC9608858.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: For example, on the largest cell type (Spleen Mature B), the optimal KNN classifier only provided the individual accuracy of 0.410.
+  comparator:
+    kind: method
+    label: deep forest classifier with 216 selected features
+  notes: Per cell type accuracies from the training-set violin plots. K-nearest neighbour looked competitive overall but handled the largest class, spleen mature B cells, poorly, which the authors give as the reason its overall score fell.
+- claim_id: PMC9608858.c05
+  subject:
+    kind: rna
+    id: ENSMUSG00000004612
+    label: Nkg7
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: machine learning assignment of lymphoid cell type
+  direction: not_stated
+  context_id: ctx_mouse_lymphoid
+  comparison:
+    type: multi_level
+  significance: not_tested
+  claim_type: method
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC9608858.e04
+  notes: Nkg7 is ranked 15th in the mRMR feature list and is one of only two genes the authors single out, with Thy1, beside five surface proteins. This is a feature-importance ranking from the classifier, not a measurement of Nkg7 expression in any cell type; the paper supports its biological relevance by citing earlier work rather than by its own data. The authors themselves caution that a single feature is not enough, since feature interactions are unknown.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: The discussion part in section "Analysis of the quantitative features for distinguishing different cell types" shown that the surface proteins (CD4, TCRb, CD103, CD43, and CD23) and genes (Nkg7 and Thy1) have a decisive effect on different cell types.
+- claim_id: PMC9608858.c06
+  subject:
+    kind: measured_outcome
+    label: number of decision tree rules assigned to a cell type
+  predicate: differs_between
+  object:
+    kind: other
+    label: spleen mature B cells
+    description: the largest of the 24 cell types in the training dataset
+  direction: increase
+  context_id: ctx_mouse_lymphoid
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: spleen Ly6-high monocytes
+      description: the cell type assigned the fewest decision rules
+  significance: not_tested
+  claim_type: method
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9608858.e04
+  notes: From the 2675 rules of the decision tree built on the top 624 features. The rule count tracks class size, so this describes the tree rather than the biology.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: The cell type (Spleen Mature B) was assigned most rules, whereas the rules for the cell type (Spleen Ly6-high mono) were least.
