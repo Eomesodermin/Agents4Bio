@@ -88,6 +88,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
 - context_id: tr_early_ctx_abcb1
   taxon: NCBITaxon:9606
   anatomy: []
@@ -98,6 +99,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcb1
 - context_id: tr_early_ctx_abcg2
   taxon: NCBITaxon:9606
@@ -109,6 +111,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcg2
 - context_id: tr_early_ctx_abcc1
   taxon: NCBITaxon:9606
@@ -120,6 +123,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcc1
 - context_id: tr_early_ctx_abcc2
   taxon: NCBITaxon:9606
@@ -131,6 +135,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcc2
 - context_id: tr_early_ctx_abcb1_abcg2
   taxon: NCBITaxon:9606
@@ -142,6 +147,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcb1_abcg2
 - context_id: tr_early_ctx_abcc1_abcc2
   taxon: NCBITaxon:9606
@@ -153,6 +159,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcc1_abcc2
 - context_id: tr_early_ctx_expression_panel
   taxon: NCBITaxon:9606
@@ -164,6 +171,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
 - context_id: tr_mid_wt
   taxon: NCBITaxon:9606
   anatomy: []
@@ -228,6 +236,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcb1
 - context_id: tr_late_abcg2
   taxon: NCBITaxon:9606
@@ -239,6 +248,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcg2
 - context_id: tr_late_abcc1
   taxon: NCBITaxon:9606
@@ -250,6 +260,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcc1
 - context_id: tr_late_abcc2
   taxon: NCBITaxon:9606
@@ -261,6 +272,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcc2
 - context_id: tr_late_abcb1_abcg2
   taxon: NCBITaxon:9606
@@ -272,6 +284,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcb1_abcg2
 - context_id: tr_late_abcc1_abcc2
   taxon: NCBITaxon:9606
@@ -283,6 +296,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_id: tr_early_abcc1_abcc2
 experiments:
 - experiment_id: tr_early_G27.e001

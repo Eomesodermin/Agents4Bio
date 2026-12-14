@@ -3656,6 +3656,7 @@ claims:
   subject:
     kind: pathway_or_process
     label: ferroptosis
+    id: GO:0097707
   predicate: increases
   object:
     kind: disease
@@ -3693,6 +3694,7 @@ claims:
   object:
     kind: pathway_or_process
     label: ferroptosis
+    id: GO:0097707
   direction: present
   context_id: ctx_mouse_chondrocyte
   conditions:

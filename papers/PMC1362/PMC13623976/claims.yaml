@@ -121,6 +121,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tcga_gc
   claim_type: qualitative_result
@@ -147,6 +148,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_human_gc
   claim_type: qualitative_result
@@ -1187,6 +1189,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_human_gc
   claim_type: qualitative_result

@@ -367,7 +367,7 @@ def test_burst_of_14_prs_from_one_author_ends_with_every_pr_gated(monkeypatch: p
     _drain(world, first_kicks=1)
     assert all(world.comments[n] for n in world.prs)
     assert world.gate_runs == 14
-    assert world.sweeps == 14 // gate.MAX_CONCURRENT_GATES_PER_AUTHOR + 1  # K gates per sweep, then one that finds nothing
+    assert world.sweeps == -(-14 // gate.MAX_CONCURRENT_GATES_PER_AUTHOR) + 1  # K gates per sweep, then one that finds nothing
     last = _SweepAPI(world)
     assert sweep.run_sweep(last, now=world.now)["dispatched"] == []
 
@@ -626,7 +626,7 @@ K = gate.MAX_CONCURRENT_GATES_PER_AUTHOR
 
 
 def test_concurrency_constant_is_named_and_shared_by_push_path_and_sweep() -> None:
-    assert K == sweep.MAX_CONCURRENT_GATES_PER_AUTHOR == 2
+    assert K == sweep.MAX_CONCURRENT_GATES_PER_AUTHOR == 4
     assert gate.PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR == 60
 
 
@@ -760,20 +760,23 @@ def test_simultaneous_pushes_let_exactly_k_gates_start(monkeypatch: pytest.Monke
 
 
 def test_active_sweep_dispatched_gates_of_the_same_author_count_other_authors_do_not() -> None:
-    mine = [_dispatch_run(1, "id-42"), _dispatch_run(2, "id-42")]
+    mine = [_dispatch_run(i, "id-42") for i in range(1, K + 1)]
     assert _pushbound(_GatesAPI([_active(9)], mine), 9) is False
-    assert _pushbound(_GatesAPI([_active(9)], mine[:1]), 9) is True
-    assert _pushbound(_GatesAPI([_active(9)], [_dispatch_run(1, "id-7"), _dispatch_run(2, "id-7")]), 9) is True
-    done = [_dispatch_run(1, "id-42", "completed"), _dispatch_run(2, "id-42", "completed")]
+    assert _pushbound(_GatesAPI([_active(9)], mine[:-1]), 9) is True
+    others = [_dispatch_run(i, "id-7") for i in range(1, K + 1)]
+    assert _pushbound(_GatesAPI([_active(9)], others), 9) is True
+    done = [_dispatch_run(i, "id-42", "completed") for i in range(1, K + 1)]
     assert _pushbound(_GatesAPI([_active(9)], done), 9) is True
 
 
 def test_active_pushed_runs_older_than_this_one_count_newer_ones_do_not() -> None:
-    older = [_active(1, 5), _active(2, 4)]
+    older = [_active(i, 6 - i) for i in range(1, K + 1)]
     assert _pushbound(_GatesAPI(older + [_active(9, 1)]), 9) is False
-    newer = [_active(1, 0), _active(2, 0)]
+    assert _pushbound(_GatesAPI(older[:-1] + [_active(9, 1)]), 9) is True
+    newer = [_active(i, 0) for i in range(1, K + 1)]
     assert _pushbound(_GatesAPI([_active(9, 3)] + newer), 9) is True
-    assert _pushbound(_GatesAPI([_active(1, 5, "completed"), _active(2, 4, "queued"), _active(9, 1)]), 9) is True
+    mixed = [_active(1, 5, "completed")] + [_active(i, 5 - i, "queued") for i in range(2, K + 1)]
+    assert _pushbound(_GatesAPI(mixed + [_active(9, 1)]), 9) is True
 
 
 def test_rate_refusal_costs_one_call_and_a_held_push_two(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -781,7 +784,7 @@ def test_rate_refusal_costs_one_call_and_a_held_push_two(monkeypatch: pytest.Mon
     api = _GatesAPI(_runs(gate.PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR, "failure"))
     assert gate.run_pushbound(api, "mallory", author_id=42) is False
     assert api.calls == ["pushed"]
-    api = _GatesAPI([_active(1, 5), _active(2, 4), _active(9, 1)])
+    api = _GatesAPI([_active(i, 6 - i) for i in range(1, K + 1)] + [_active(9, 1)])
     assert _pushbound(api, 9) is False
     assert api.calls == ["pushed", "dispatch"]
 
@@ -806,7 +809,7 @@ def test_closed_pr_listing_is_read_only_when_a_merged_pr_could_excuse_a_run(monk
 
 
 def test_held_push_message_says_it_is_queued(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    assert _pushbound(_GatesAPI([_active(1, 5), _active(2, 4), _active(9, 1)]), 9) is False
+    assert _pushbound(_GatesAPI([_active(i, 6 - i) for i in range(1, K + 1)] + [_active(9, 1)]), 9) is False
     err = capsys.readouterr().err
     assert "queued" in err and "no action is needed" in err and str(K) in err
 
@@ -907,14 +910,20 @@ def _active_gate(n: int, event: str) -> dict[str, Any]:
 
 
 def test_sweep_gives_one_author_up_to_k_gates_in_total() -> None:
-    prs = [_sweep_pr(n) for n in (1, 2, 3, 4)]
+    prs = [_sweep_pr(n) for n in (1, 2, 3, 4, 5, 6)]
     api = _CapAPI(prs)
     out = sweep.run_sweep(api, now=T0)
-    assert api.dispatched == [1, 2] and len(out["dispatched"]) == K
-    api = _CapAPI(prs, [_active_gate(3, "pull_request_target")])
+    assert api.dispatched == [1, 2, 3, 4] and len(out["dispatched"]) == K
+    api = _CapAPI(prs, [_active_gate(5, "pull_request_target"), _active_gate(6, "workflow_dispatch")])
     sweep.run_sweep(api, now=T0, max_dispatches=5)
-    assert api.dispatched == [1]
-    api = _CapAPI(prs, [_active_gate(3, "pull_request_target"), _active_gate(4, "workflow_dispatch")])
+    assert api.dispatched == [1, 2]
+    active_cap = [
+        _active_gate(3, "pull_request_target"),
+        _active_gate(4, "workflow_dispatch"),
+        _active_gate(5, "pull_request_target"),
+        _active_gate(6, "workflow_dispatch"),
+    ]
+    api = _CapAPI(prs, active_cap)
     out = sweep.run_sweep(api, now=T0, max_dispatches=5)
     assert api.dispatched == []
     assert {"pr_number": 1, "reason": "author at concurrent gate cap"} in out["skipped"]
@@ -923,11 +932,30 @@ def test_sweep_gives_one_author_up_to_k_gates_in_total() -> None:
 def test_sweep_keeps_one_first_slot_per_author_before_a_second() -> None:
     prs = [_sweep_pr(1, 42), _sweep_pr(2, 42), _sweep_pr(3, 7)]
     api = _CapAPI(prs)
-    sweep.run_sweep(api, now=T0)
+    sweep.run_sweep(api, now=T0, max_dispatches=2)
     assert sorted(api.dispatched) == [1, 3]
     api = _CapAPI(prs)
-    sweep.run_sweep(api, now=T0, max_dispatches=3)
+    sweep.run_sweep(api, now=T0)
     assert sorted(api.dispatched) == [1, 2, 3]
+
+
+def test_sweep_burst_author_gets_four_while_pass1_serves_every_author_before_filling_to_eight() -> None:
+    prs = [_sweep_pr(n, 42) for n in range(1, 7)] + [_sweep_pr(70, 7), _sweep_pr(80, 8), _sweep_pr(90, 9)]
+    api = _CapAPI(prs)
+    out = sweep.run_sweep(api, now=T0)
+    assert out["effective_max_dispatches"] == 8
+    # Pass 1 gives every distinct waiting author 1 first slot, then Pass 2 fills author 42 up to 4.
+    assert api.dispatched == [1, 70, 80, 90, 2, 3, 4]
+    assert [s["pr_number"] for s in out["skipped"]] == [5, 6]
+    assert all(s["reason"] == "author already dispatched this sweep" for s in out["skipped"])
+
+    # Six distinct authors with 2 PRs each: Pass 1 serves all 6 authors first, Pass 2 fills remaining 2 slots up to 8.
+    multi = [_sweep_pr(10 * a + i, a) for a in range(1, 7) for i in (1, 2)]
+    api_multi = _CapAPI(multi)
+    out_multi = sweep.run_sweep(api_multi, now=T0)
+    assert api_multi.dispatched == [11, 21, 31, 41, 51, 61, 12, 22]
+    assert len(out_multi["dispatched"]) == 8
+    assert [s["pr_number"] for s in out_multi["skipped"]] == [32, 42, 52, 62]
 
 
 def test_cancelled_run_that_lasted_the_job_limit_counts_toward_the_caps() -> None:
@@ -1069,16 +1097,202 @@ def test_sweep_waits_the_full_interval_when_a_full_page_holds_no_earlier_sweep()
 
 
 @pytest.mark.parametrize(
-    ("open_prs", "interval"), [(0, 300), (1, 300), (10, 300), (11, 330), (40, 1200), (60, 1800), (61, 1800), (200, 1800)]
+    ("open_prs", "interval"),
+    [(0, 120), (1, 120), (10, 120), (24, 120), (25, 125), (40, 200), (60, 300), (61, 300), (165, 300), (200, 300)],
 )
 def test_sweep_interval_scales_with_open_prs_and_is_capped_at_the_cron_period(open_prs: int, interval: int) -> None:
     assert sweep.sweep_interval_s(open_prs) == interval
-    assert (sweep.SWEEP_MIN_INTERVAL_S, sweep.SWEEP_INTERVAL_PER_PR_S, sweep.SWEEP_MAX_INTERVAL_S) == (300, 30, 1800)
+    assert (sweep.SWEEP_MIN_INTERVAL_S, sweep.SWEEP_INTERVAL_PER_PR_S, sweep.SWEEP_MAX_INTERVAL_S) == (120, 5, 300)
 
 
 def test_open_pr_count_for_the_interval_skips_drafts_and_closed() -> None:
     prs = [_sweep_pr(1), {**_sweep_pr(2), "draft": True}, {**_sweep_pr(3), "state": "closed"}, "junk", _sweep_pr(4)]
     assert sweep.count_open_non_draft(prs) == 2  # type: ignore[arg-type]
+
+
+def _warm_sweep_state(prs: list[dict[str, Any]], *, outcome: str = "up_to_date") -> dict[str, Any]:
+    entries: dict[str, Any] = {}
+    for pr in prs:
+        if not isinstance(pr, dict) or not isinstance(pr.get("number"), int):
+            continue
+        sha = (pr.get("head") or {}).get("sha")
+        if not isinstance(sha, str):
+            continue
+        entries[str(pr["number"])] = {
+            "head_sha": sha,
+            "body_hash": sweep.compute_body_hash(pr.get("body")),
+            "labels": sweep._pr_labels(pr),
+            "outcome": outcome,
+        }
+    return {"version": sweep.STATE_VERSION, "prs": entries}
+
+
+def test_count_sweep_backoff_prs_excludes_needs_owner_and_handles_malformed_labels() -> None:
+    prs = [
+        _sweep_pr(1),  # unlabeled open non-draft -> counted
+        {**_sweep_pr(2), "labels": [{"name": "gate-queued"}]},  # gate-queued -> counted
+        {**_sweep_pr(3), "labels": [{"name": "needs-owner"}]},  # warm-cached needs-owner -> excluded
+        {**_sweep_pr(4), "labels": [{"name": "Needs-Owner"}, {"name": "gate-queued"}]},  # gate-queued -> counted (B2)
+        {**_sweep_pr(5), "draft": True, "labels": [{"name": "gate-queued"}]},  # draft -> skipped
+        {**_sweep_pr(6), "state": "closed"},  # closed -> skipped
+        {**_sweep_pr(7), "labels": None},  # malformed labels -> fail-safe counted
+        {**_sweep_pr(8), "labels": "needs-owner"},  # non-list labels -> fail-safe counted
+        {**_sweep_pr(9), "labels": [None, "needs-owner", {"name": None}, {"name": 123}, {"name": "checked"}]},  # counted
+        {**_sweep_pr(10), "labels": [{"name": "not-needs-owner"}]},  # substring only -> counted (F5)
+        {**_sweep_pr(11), "labels": [{"name": "Needs-Owner"}]},  # case-insensitive warm-cached -> excluded
+        "junk",
+    ]
+    warm = _warm_sweep_state(prs)  # type: ignore[arg-type]
+    assert sweep.count_open_non_draft(prs) == 9  # type: ignore[arg-type]
+    # Without state (cold/no cache), every open non-draft PR will be read and is counted.
+    assert sweep.count_sweep_backoff_prs(prs) == 9  # type: ignore[arg-type]
+    # With warm state, only warm-cached needs-owner PRs (#3 and #11) are excluded; #4 (gate-queued) and #10 (not-needs-owner) stay counted.
+    assert sweep.count_sweep_backoff_prs(prs, warm) == 7  # type: ignore[arg-type]
+
+
+def test_b2_needs_owner_prs_read_by_sweep_are_counted_in_backoff() -> None:
+    prs = [
+        {**_sweep_pr(1), "labels": [{"name": "needs-owner"}]},  # warm-cached -> skipped by cache, excluded
+        {**_sweep_pr(2), "labels": [{"name": "needs-owner"}]},  # body edited -> cache miss, counted
+        {**_sweep_pr(3), "labels": [{"name": "needs-owner"}, {"name": "gate-queued"}]},  # gate-queued -> cache miss, counted
+        {**_sweep_pr(4), "labels": [{"name": "needs-owner"}]},  # head SHA changed -> cache miss, counted
+        {**_sweep_pr(5), "labels": [{"name": "not-needs-owner"}]},  # substring label -> counted (kills F5)
+    ]
+    state = _warm_sweep_state(prs)
+    prs[1]["body"] = "edited description"
+    prs[3]["head"] = {"sha": "f" * 40}
+
+    read_prs: set[int] = set()
+
+    class _TrackingAPI(_CapAPI):
+        def list_issue_comments(self, n: int) -> list[dict[str, Any]]:
+            read_prs.add(n)
+            return []
+
+    sweep.run_sweep(_TrackingAPI(prs), now=T0, prs=prs, state=state)
+    assert read_prs == {2, 3, 4}
+    assert sweep.count_sweep_backoff_prs(prs, state) == 4
+    for n in read_prs:
+        assert sweep.count_sweep_backoff_prs([prs[n - 1]], state) == 1
+    assert sweep.count_sweep_backoff_prs([prs[4]], state) == 1
+    assert sweep.count_sweep_backoff_prs([prs[0]], state) == 0
+    # Without state, even PR #1 is counted because it will be read.
+    assert sweep.count_sweep_backoff_prs([prs[0]]) == 1
+
+
+def test_sweep_backoff_excludes_needs_owner_prs_end_to_end_in_main(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import json
+
+    prs = [{**_sweep_pr(n), "labels": [{"name": "needs-owner"}]} for n in range(1, 51)] + [
+        {**_sweep_pr(n), "labels": [{"name": "gate-queued"}]} for n in range(51, 56)
+    ]
+    state_file = tmp_path / "sweep_state.json"
+    state_file.write_text(json.dumps(_warm_sweep_state(prs[:50])), encoding="utf-8")
+    warm_state = sweep.load_sweep_state(state_file)
+    assert sweep.count_open_non_draft(prs) == 55
+    assert sweep.count_sweep_backoff_prs(prs, warm_state) == 5
+    assert sweep.sweep_interval_s(sweep.count_sweep_backoff_prs(prs, warm_state)) == 120
+
+    slept: list[float] = []
+
+    class API(sweep.SweepGitHubAPI):
+        def list_open_prs(self, max_pages: int = 10) -> list[dict[str, Any]]:
+            return prs
+
+        def list_sweep_runs(self, per_page: int = 100) -> list[dict[str, Any]]:
+            return [_swrun(9, 0)]
+
+    class FixedNow(datetime):
+        @classmethod
+        def now(cls, tz: Any = None) -> datetime:
+            return T0
+
+    monkeypatch.setattr(sweep, "SweepGitHubAPI", lambda repo, token=None: API(repo))
+    monkeypatch.setattr(sweep, "run_sweep", lambda api, **kw: {"errors": []})
+    monkeypatch.setattr(sweep, "datetime", FixedNow)
+    monkeypatch.setattr(sweep.time, "sleep", slept.append)
+    monkeypatch.setenv("GITHUB_RUN_ID", "55")
+    assert sweep.main(["--repo", "owner/repo", "--state-file", str(state_file)]) == 0
+    assert slept == [120.0]
+
+    # When the needs-owner PRs have no warm cache (e.g. body edited / cold state), backoff counts all 55 PRs.
+    slept.clear()
+    assert sweep.main(["--repo", "owner/repo"]) == 0
+    assert slept == [float(sweep.sweep_interval_s(55))]
+
+
+def test_sweep_api_routes_reads_to_read_token_and_dispatches_to_github_token(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import json
+
+    seen: list[tuple[str, str, str | None]] = []
+
+    class _FakeResp:
+        def __init__(self, payload: Any, headers: dict[str, str], status: int = 200) -> None:
+            self._raw = json.dumps(payload).encode("utf-8") if payload is not None else b""
+            self.headers = headers
+            self.status = status
+
+        def read(self) -> bytes:
+            return self._raw
+
+        def __enter__(self) -> "_FakeResp":
+            return self
+
+        def __exit__(self, *_a: Any) -> bool:
+            return False
+
+    def fake_urlopen(req: Any, timeout: float | None = None) -> _FakeResp:
+        method = req.get_method()
+        auth = req.headers.get("Authorization")
+        seen.append((method, req.full_url, auth))
+        if method == "GET":
+            return _FakeResp(
+                [],
+                {"X-RateLimit-Resource": "core", "X-RateLimit-Limit": "5000", "X-RateLimit-Used": "10", "X-RateLimit-Remaining": "4990", "X-RateLimit-Reset": "2000000000"},
+            )
+        return _FakeResp(
+            None,
+            {"X-RateLimit-Resource": "core", "X-RateLimit-Limit": "1000", "X-RateLimit-Used": "2", "X-RateLimit-Remaining": "998", "X-RateLimit-Reset": "2000000000"},
+            status=204,
+        )
+
+    monkeypatch.setattr(sweep.urllib.request, "urlopen", fake_urlopen)
+    api = sweep.SweepGitHubAPI("owner/repo", token="gh-write-tok", read_token="app-read-tok")
+    api.list_open_prs()
+    api.dispatch_paper_gate(7, "a" * 40)
+    assert seen[0][0] == "GET" and seen[0][2] == "Bearer app-read-tok"
+    assert seen[1][0] == "POST" and seen[1][2] == "Bearer gh-write-tok"
+
+    # Both calls are counted, while rate-limit headers track only the primary read token bucket.
+    metrics = api.tracker.to_dict()
+    assert metrics["api_calls"] == 2
+    assert metrics["http_writes"] == 1
+    assert metrics["resources"]["core"]["observations"] == 1
+    assert metrics["resources"]["core"]["last"]["limit"] == 5000
+
+    # main() passes GITHUB_READ_TOKEN when set and omits it when unset.
+    captured_apis: list[tuple[str | None, str | None]] = []
+
+    class _StubAPI:
+        def __init__(self, repo: str, token: str | None = None, read_token: str | None = None) -> None:
+            captured_apis.append((token, read_token))
+            self.tracker = None
+
+        def list_open_prs(self) -> list[dict[str, Any]]:
+            return []
+
+    monkeypatch.setattr(sweep, "SweepGitHubAPI", _StubAPI)
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
+    monkeypatch.setenv("GITHUB_TOKEN", "gh-tok")
+    monkeypatch.setenv("GITHUB_READ_TOKEN", "read-tok")
+    assert sweep.main(["--repo", "owner/repo"]) == 0
+    monkeypatch.delenv("GITHUB_READ_TOKEN")
+    assert sweep.main(["--repo", "owner/repo"]) == 0
+    assert captured_apis == [("gh-tok", "read-tok"), ("gh-tok", None)]
 
 
 def test_sweep_main_lists_prs_waits_by_their_count_then_works_on_a_fresh_listing(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1109,7 +1323,7 @@ def test_sweep_main_lists_prs_waits_by_their_count_then_works_on_a_fresh_listing
     monkeypatch.setattr(sweep.time, "sleep", lambda s: events.append(("sleep", s)))
     monkeypatch.setenv("GITHUB_RUN_ID", "55")
     assert sweep.main(["--repo", "owner/repo"]) == 0
-    assert events == ["list_prs", "list_sweep_runs", ("sleep", 1200.0), "list_prs", ("run_sweep", True)]
+    assert events == ["list_prs", "list_sweep_runs", ("sleep", 200.0), "list_prs", ("run_sweep", True)]
 
 
 def test_sweep_with_nothing_to_wait_for_lists_open_prs_once(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1206,7 +1420,7 @@ def test_pushbound_skips_the_queue_job_only_for_a_refused_push_whose_pr_already_
     assert _pushbound_cli(tmp_path, monkeypatch, over, "true") == "proceed=false\nskip_queue=true\n"
     assert _pushbound_cli(tmp_path, monkeypatch, over, "false") == "proceed=false\nskip_queue=false\n"
     assert _pushbound_cli(tmp_path, monkeypatch, [], "true") == "proceed=true\nskip_queue=false\n"
-    held = [_active(1, 5), _active(2, 4)]
+    held = [_active(i, 6 - i) for i in range(1, K + 1)]
     assert _pushbound_cli(tmp_path, monkeypatch, held, "true") == "proceed=false\nskip_queue=true\n"
 
 
@@ -1278,9 +1492,9 @@ def test_queued_comment_tells_a_reopen_at_the_rerun_cap_to_push_and_the_cap_is_r
 
 def test_join_doc_drain_times_match_the_model() -> None:
     text = " ".join((REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8").split())
-    assert "about 1 to 1.5 hours when about 25 pull requests are open" in text
-    assert "about 2.5 to 3 hours when 50 or more are open" in text
-    for other, lo, hi in ((10, 60, 90), (40, 140, 180), (100, 140, 180)):
+    assert "four at a time per author" in text
+    assert "about 15 to 25 minutes when 25 or more pull requests are open" in text
+    for other, lo, hi in ((10, 15, 25), (40, 15, 25), (100, 15, 25)):
         for gate_s in (180, 300):
             minutes = gsim.burst(14, gate_s, other_open_prs=other).drain_time_s() / 60
             assert lo <= minutes <= hi, (other, gate_s, minutes)
@@ -1288,11 +1502,15 @@ def test_join_doc_drain_times_match_the_model() -> None:
 
 def test_active_gate_of_a_closed_pr_still_counts_toward_the_authors_cap() -> None:
     prs = [_sweep_pr(n) for n in (3, 4, 5)]
-    push = {**_active_gate(1, "pull_request_target"), "actor": {"login": "u42"}}
-    dispatch = _active_gate(2, "workflow_dispatch")
-    dispatch["display_title"] = f"Paper gate #2 {'a' * 40} {'b' * 12} id-42"
-    assert sweep._active_gates_by_author([push, dispatch], sweep._author_by_pr(prs), sweep._author_by_login(prs)) == {"id-42": 2}
-    api = _CapAPI(prs, [push, dispatch])
+    pushes = [{**_active_gate(n, "pull_request_target"), "actor": {"login": "u42"}} for n in (1, 10)]
+    dispatches = []
+    for n in (2, 11):
+        d = _active_gate(n, "workflow_dispatch")
+        d["display_title"] = f"Paper gate #{n} {'a' * 40} {'b' * 12} id-42"
+        dispatches.append(d)
+    active = pushes + dispatches
+    assert sweep._active_gates_by_author(active, sweep._author_by_pr(prs), sweep._author_by_login(prs)) == {"id-42": 4}
+    api = _CapAPI(prs, active)
     out = sweep.run_sweep(api, now=T0, max_dispatches=5)
     assert api.dispatched == [] and {"pr_number": 3, "reason": "author at concurrent gate cap"} in out["skipped"]
     stranger = {**_active_gate(9, "pull_request_target"), "actor": {"login": "nobody"}}

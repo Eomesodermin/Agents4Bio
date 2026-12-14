@@ -8,7 +8,7 @@ claims:
       dose: {value: 2.4, unit: "mg/week"}
       time: {value: 104, unit: weeks}
     predicate: decreases
-    object: {kind: measured_outcome, label: body weight, unit: "%"}
+    object: {kind: measured_outcome, label: body weight, unit: "%", id: EFO:0004338}
     direction: decrease
     magnitude: "-12.6 percentage points"
     context_id: ctx_step5_obesity_104w
@@ -192,7 +192,7 @@ claims:
       dose: {value: 2.4, unit: "mg/week"}
       time: {value: 104, unit: weeks}
     predicate: decreases
-    object: {kind: measured_outcome, label: waist circumference, unit: cm}
+    object: {kind: measured_outcome, label: waist circumference, unit: cm, id: OBA:1001085}
     direction: decrease
     magnitude: "-9.2 cm"
     context_id: ctx_step5_obesity_104w
@@ -229,7 +229,7 @@ claims:
       dose: {value: 2.4, unit: "mg/week"}
       time: {value: 104, unit: weeks}
     predicate: decreases
-    object: {kind: measured_outcome, label: systolic blood pressure, unit: mmHg}
+    object: {kind: measured_outcome, label: systolic blood pressure, unit: mmHg, id: EFO:0006335}
     direction: decrease
     magnitude: "-4.2 mmHg"
     context_id: ctx_step5_obesity_104w
@@ -266,7 +266,7 @@ claims:
       dose: {value: 2.4, unit: "mg/week"}
       time: {value: 104, unit: weeks}
     predicate: decreases
-    object: {kind: measured_outcome, label: diastolic blood pressure, unit: mmHg}
+    object: {kind: measured_outcome, label: diastolic blood pressure, unit: mmHg, id: EFO:0006336}
     direction: decrease
     magnitude: "-3.7 mmHg"
     context_id: ctx_step5_obesity_104w

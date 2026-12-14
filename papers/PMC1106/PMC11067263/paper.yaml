@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC11067263"
+kind: research
+pmid: "38698468"
+pmcid: "PMC11067263"
+doi: "10.1186/s13046-024-03046-3"
+title: "CXCR6-positive circulating mucosal-associated invariant T cells can identify patients with non-small cell lung cancer responding to anti-PD-1 immunotherapy"
+year: 2024
+journal: "Journal of Experimental & Clinical Cancer Research : CR"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: Eomesodermin
+  agent: claude-code
+  model: Opus 5

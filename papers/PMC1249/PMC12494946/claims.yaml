@@ -1,0 +1,346 @@
+schema_version: '0.4'
+paper_id: PMC12494946
+claims:
+- claim_id: PMC12494946.c01
+  subject:
+    kind: rna
+    id: ENSG00000277027
+    label: RMRP
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK cells after one month of culture
+    description: NK cells from the same two donors held in culture for one month
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: freshly isolated NK cells from the same donors
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.0066
+  magnitude: 25-fold lower in cultured than in fresh NK cells
+  backed_by:
+  - e01
+  notes: Two donors only. RMRP fell furthest of the five lncRNAs tested.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1
+    quote: RMRP (25-fold change and P = 0.0066), LINC-PINT (18-fold change and P = 0.0168), and LINC00299 (12.5-fold change
+      and P = 0.0138) showed high levels of downregulation upon culturing, with RMRP showing the highest difference in gene
+      expression.
+- claim_id: PMC12494946.c02
+  subject:
+    kind: rna
+    id: ENSG00000231721
+    label: LINC-PINT
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK cells after one month of culture
+    description: NK cells from the same two donors held in culture for one month
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: freshly isolated NK cells from the same donors
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.0168
+  magnitude: 18-fold lower in cultured than in fresh NK cells
+  backed_by:
+  - e01
+  notes: LINC00299 fell 12.5-fold (P = 0.0138) and MALAT1 and GAS5 also fell; of these only LINC-PINT is entered alongside
+    RMRP.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1
+    quote: RMRP (25-fold change and P = 0.0066), LINC-PINT (18-fold change and P = 0.0168), and LINC00299 (12.5-fold change
+      and P = 0.0138) showed high levels of downregulation upon culturing, with RMRP showing the highest difference in gene
+      expression.
+- claim_id: PMC12494946.c03
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000109471
+      label: IL2
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSG00000277027
+    label: RMRP
+  direction: decrease
+  context_id: ctx_nk
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000164136
+        label: IL15
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.0007
+  magnitude: 7.5-fold lower than unstimulated cells after 24 h
+  backed_by:
+  - e02
+  notes: IL-15 is carried as a `with` condition, since the stimulation was IL-2 plus IL-15 together. Three donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: On the other hand, RMRP had a lower level of gene expression in the IL-2/IL-15 stimulated samples (7.5-fold change
+      and P = 0.0007) compared to the IL-12/IL-18 stimulated samples (fourfold change and P = 0.0095).
+- claim_id: PMC12494946.c04
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000168811
+      label: IL12A
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSG00000277027
+    label: RMRP
+  direction: decrease
+  context_id: ctx_nk
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000150782
+        label: IL18
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.0095
+  magnitude: fourfold lower than unstimulated cells after 24 h
+  backed_by:
+  - e02
+  notes: IL-18 is carried as a `with` condition, since the stimulation was IL-12 plus IL-18 together. RMRP fell further under
+    IL-2/IL-15 than under IL-12/IL-18.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: On the other hand, RMRP had a lower level of gene expression in the IL-2/IL-15 stimulated samples (7.5-fold change
+      and P = 0.0007) compared to the IL-12/IL-18 stimulated samples (fourfold change and P = 0.0095).
+- claim_id: PMC12494946.c05
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000168811
+      label: IL12A
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSG00000251562
+    label: MALAT1
+  direction: decrease
+  context_id: ctx_nk
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000150782
+        label: IL18
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.0184
+  magnitude: 3.5-fold lower than unstimulated cells after 24 h
+  backed_by:
+  - e02
+  notes: IL-18 is carried as a `with` condition. LINC00299 behaved the same way (4.6-fold, P = 0.0046) and is not entered
+    separately.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: 2, all the five lncRNAs had a significant decrease in the levels of gene expression in both IL-2/IL-15 stimulated
+      samples and IL-12/IL-18 stimulated samples.
+- claim_id: PMC12494946.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: RMRP antisense oligonucleotide gapmer
+      description: 500 nM antisense oligonucleotide gapmer against RMRP, taken up by gymnosis over 3 days
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSG00000277027
+    label: RMRP
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: untransfected NK cells and negative control gapmer NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  magnitude: about 80% knockdown
+  backed_by:
+  - e03
+  notes: Validated by QPCR in two donors; no test statistic is reported. Knockdown attempts on the other four lncRNAs failed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: When using Gymnosis (unassisted uptake), and 500 nM ASO gapmer for an incubation period of 3 days, we observed
+      a knockdown of approximately 80% knockdown (Fig.
+- claim_id: PMC12494946.c07
+  subject:
+    action: knockdown
+    entity:
+      kind: rna
+      id: ENSG00000277027
+      label: RMRP
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: degranulation and cytokine response to K562 cells
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: untransfected NK cells and negative control gapmer NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  notes: CD107a, IFN-gamma and MIP1-beta were all unchanged against both controls. The authors call the differences not substantial
+    and give no test; the panel itself is Supplementary Fig. 1, so this claim rests on the Results text.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: 'There were no substantial differences in the levels of CD107a, IFN-γ, and MIP1β for the three K562-stimulated
+      NK cell samples: normal (untransfected) NK cells, negative control NK cells, and RMRP knockdown NK cells.'
+- claim_id: PMC12494946.c08
+  subject:
+    action: knockdown
+    entity:
+      kind: rna
+      id: ENSG00000277027
+      label: RMRP
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell surface receptor expression other than PD-1
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: untransfected NK cells and negative control gapmer NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  notes: Across both spectral flow panels listed in Table 1, covering activating, inhibitory and adhesion receptors. PD-1
+    was the single exception and is entered separately. No test statistic is given for the unchanged receptors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A, 4D
+    quote: 4A,D, there was no considerable difference in the levels of all surface receptors in both panels between RMRP knockdown
+      NK cells and normal NK cells and negative control NK cells except in the level of the deactivating surface receptor
+      Programmed Death-1 (PD-1; CD279); the PD-1 level was higher in RMRP knockdown NK cells in comparison to normal NK cells
+      and negative control NK cells.
+- claim_id: PMC12494946.c09
+  subject:
+    action: knockdown
+    entity:
+      kind: rna
+      id: ENSG00000277027
+      label: RMRP
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000188389
+    label: PDCD1
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: untransfected NK cells and negative control gapmer NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  backed_by:
+  - e06
+  notes: Percentage of PD-1 positive NK cells, in four donors and at both 3 and 4 days, against untransfected and negative
+    control gapmer cells. One-way ANOVA with Tukey's post hoc test. The authors' reading, that RMRP inhibits PD-1 expression
+    and that raising RMRP might aid NK cell activation, is offered as a preliminary conclusion and a hypothesis.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B, 4C
+    quote: 4B,C, there was a significant difference (P < 0.01) in the level of PD-1 between RMRP knockdown NK cells and both
+      our controls (normal NK cells and negative control NK cells) following our two incubation periods (3 days and 4 days)
+      in all our 4 donors.
+discrepancies:
+- discrepancy_id: PMC12494946.d01
+  kind: within_paper
+  statements:
+  - quote: 2, all the five lncRNAs had a significant decrease in the levels of gene expression in both IL-2/IL-15 stimulated
+      samples and IL-12/IL-18 stimulated samples.
+    locator:
+      section: Results
+  - quote: In addition, GAS5 showed an unstable level of gene expression in both IL-2/IL-15 stimulated samples and IL-12/IL-18
+      stimulated samples with varying levels of expression between up-regulation and down-regulation.
+    locator:
+      section: Results
+  claim_ids:
+  - PMC12494946.c05

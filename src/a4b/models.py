@@ -28,15 +28,18 @@ from statsmodels.duration.survfunc import SurvfuncRight, survdiff
 from statsmodels.tools.sm_exceptions import ConvergenceWarning
 import yaml
 
+from a4b._common import read_regular_file
 from a4b._contrast_models import EXTENDED_VARIABLE_TYPES, run_extended_contrast_models
 from a4b.checker import (
     READER_EXCLUSIONS_FILE,
     SEX_KNOWN,
     UNMAPPED_FEATURES_FILE,
     _check_dataset_checkout_mismatch,
+    _check_regular_or_missing_file,
     _parse_numeric_covariate,
     check_dataset_tables,
     hash_tables,
+    is_declarative_dataset_dir,
     load_dataset_docs,
     load_dataset_tables,
     parse_dataset_to_tables,
@@ -46,7 +49,9 @@ from a4b.checker import (
     write_reader_exclusions_csv,
     write_unmapped_features_csv,
 )
+from a4b.dataset_spec import EXCLUSIONS_FILENAME, MAX_EXCLUSIONS_BYTES
 from a4b.registry import Registry, find_repo_root
+from a4b.yaml_bounds import strict_bounded_load
 from a4b.schema_validator import load_and_validate
 from a4b.sdk import pseudobulk
 
@@ -1266,7 +1271,7 @@ def run_models_from_tables(
         return tagged
 
     for cf in sorted((ddir / "contrasts").glob("*.yaml")):
-        cdoc = yaml.safe_load(cf.read_text(encoding="utf-8"))
+        cdoc = strict_bounded_load(read_regular_file(cf, label=cf.name).decode("utf-8"))
         cid = cdoc["contrast_id"]
         if cdoc.get("variable_type") == "survival":
             combined, surv_flags, cov_summary = _run_survival_contrast_models(
@@ -1471,7 +1476,28 @@ def run_models_from_tables(
         receipt["unmapped_features_file"] = UNMAPPED_FEATURES_FILE
     else:
         remove_unmapped_features_csv(out_path)
-    if info.get("reader_exclusions"):
+    is_declarative = is_declarative_dataset_dir(ddir, manifest)
+    if is_declarative and record.get("exclusions_file"):
+        excl_src = Path(tables_dir) / EXCLUSIONS_FILENAME
+        excl_bytes = read_regular_file(excl_src, max_bytes=MAX_EXCLUSIONS_BYTES, label=EXCLUSIONS_FILENAME)
+        excl_dst = out_path / EXCLUSIONS_FILENAME
+        _check_regular_or_missing_file(excl_dst, EXCLUSIONS_FILENAME)
+        fd, tmp_excl = tempfile.mkstemp(dir=out_path, prefix=f".{EXCLUSIONS_FILENAME}.")
+        try:
+            with os.fdopen(fd, "wb") as fh:
+                fh.write(excl_bytes)
+            os.chmod(tmp_excl, 0o644)
+            os.replace(tmp_excl, excl_dst)
+        except BaseException:
+            if os.path.exists(tmp_excl):
+                os.unlink(tmp_excl)
+            raise
+        info["exclusions_file"] = EXCLUSIONS_FILENAME
+        info["n_exclusions"] = int(record.get("n_exclusions", 0))
+        receipt["exclusions_file"] = EXCLUSIONS_FILENAME
+    elif is_declarative:
+        remove_reader_exclusions_csv(out_path)
+    elif info.get("reader_exclusions"):
         write_reader_exclusions_csv(out_path, manifest["dataset_id"], info["reader_exclusions"])
         info["exclusions_file"] = READER_EXCLUSIONS_FILE
     elif not is_route_c:

@@ -206,6 +206,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AC2M2
+    id: CVCL_AZ67
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: Cultured AC2M2 cells; passage and age of the biochemical preparations are not stated.
@@ -221,6 +222,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AC2M2
+    id: CVCL_AZ67
   strain_or_population: Female BALB/c Rag2-/- Il2rg-/- recipients, engrafted with GFP-positive AC2M2 WT.
     The host and donor are both mouse; the source calls this an allogeneic model. Capns1 manipulation
     is confined to the donor-cell line, and the recipient immunodeficiency is common to all arms.
@@ -241,6 +243,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AC2M2
+    id: CVCL_AZ67
   strain_or_population: Female BALB/c Rag2-/- Il2rg-/- recipients, engrafted with GFP-positive AC2M2 WT.
     The host and donor are both mouse; the source calls this an allogeneic model. Capns1 manipulation
     is confined to the donor-cell line, and the recipient immunodeficiency is common to all arms.
@@ -262,6 +265,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AC2M2
+    id: CVCL_AZ67
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: Cultured AC2M2 cells; passage and age of the biochemical preparations are not stated.
@@ -277,6 +281,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AC2M2
+    id: CVCL_AZ67
   strain_or_population: Female BALB/c Rag2-/- Il2rg-/- recipients, engrafted with GFP-positive AC2M2 Capns1
     KO. The host and donor are both mouse; the source calls this an allogeneic model. Capns1 manipulation
     is confined to the donor-cell line, and the recipient immunodeficiency is common to all arms.
@@ -297,6 +302,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AC2M2
+    id: CVCL_AZ67
   strain_or_population: Female BALB/c Rag2-/- Il2rg-/- recipients, engrafted with GFP-positive AC2M2 Capns1
     KO. The host and donor are both mouse; the source calls this an allogeneic model. Capns1 manipulation
     is confined to the donor-cell line, and the recipient immunodeficiency is common to all arms.
@@ -318,6 +324,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AC2M2
+    id: CVCL_AZ67
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: Cultured AC2M2 cells; passage and age of the biochemical preparations are not stated.
@@ -333,6 +340,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AC2M2
+    id: CVCL_AZ67
   strain_or_population: Female BALB/c Rag2-/- Il2rg-/- recipients, engrafted with GFP-positive AC2M2 Capns1
     RES. The host and donor are both mouse; the source calls this an allogeneic model. Capns1 manipulation
     is confined to the donor-cell line, and the recipient immunodeficiency is common to all arms.
@@ -353,6 +361,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AC2M2
+    id: CVCL_AZ67
   strain_or_population: Female BALB/c Rag2-/- Il2rg-/- recipients, engrafted with GFP-positive AC2M2 Capns1
     RES. The host and donor are both mouse; the source calls this an allogeneic model. Capns1 manipulation
     is confined to the donor-cell line, and the recipient immunodeficiency is common to all arms.

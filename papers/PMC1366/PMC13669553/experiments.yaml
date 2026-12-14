@@ -139,6 +139,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: STC-1
+    id: CVCL_J405
 - context_id: ctx11
   taxon: NCBITaxon:10090
   anatomy:

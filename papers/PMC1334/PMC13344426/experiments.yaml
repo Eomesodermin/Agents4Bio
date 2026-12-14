@@ -83,6 +83,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NMuMG
+    id: CVCL_0075
 - context_id: c2
   taxon: NCBITaxon:10090
   anatomy: []
@@ -93,6 +94,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: C2C12
+    id: CVCL_0188
 - context_id: dko
   taxon: NCBITaxon:10090
   anatomy: []
@@ -124,6 +126,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: 4T1
+    id: CVCL_0125
 - context_id: esc
   taxon: NCBITaxon:10090
   anatomy: []
@@ -153,6 +156,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: tcga
   taxon: NCBITaxon:9606
   anatomy: []

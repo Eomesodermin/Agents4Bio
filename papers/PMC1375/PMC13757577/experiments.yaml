@@ -45,6 +45,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: GBC-SD
+    id: CVCL_6903
   disease_state:
     kind: disease
     label: gallbladder cancer
@@ -62,6 +63,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NOZ
+    id: CVCL_3079
   disease_state:
     kind: disease
     label: gallbladder cancer

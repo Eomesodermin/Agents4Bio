@@ -155,6 +155,7 @@ claims:
   object:
     kind: protein
     label: CD69
+    id: ENSMUSG00000030156
   direction: increase
   context_id: ctx_wt_lung_pr8
   comparison:
@@ -246,6 +247,7 @@ claims:
   subject:
     kind: protein
     label: CD69
+    id: ENSMUSG00000030156
   predicate: differs_between
   object:
     kind: cell_type
@@ -696,6 +698,7 @@ claims:
   object:
     kind: protein
     label: CD69
+    id: ENSMUSG00000030156
   direction: "null"
   context_id: ctx_il12_lung_pr8
   comparison:
@@ -728,6 +731,7 @@ claims:
   object:
     kind: protein
     label: CD69
+    id: ENSMUSG00000030156
   direction: "null"
   context_id: ctx_il18_lung_pr8
   comparison:
@@ -760,6 +764,7 @@ claims:
   object:
     kind: protein
     label: CD69
+    id: ENSMUSG00000030156
   direction: "null"
   context_id: ctx_il15_lung_pr8
   comparison:
@@ -791,6 +796,7 @@ claims:
   object:
     kind: protein
     label: CD69
+    id: ENSMUSG00000030156
   direction: "null"
   context_id: ctx_ifnar_lung_pr8
   comparison:
@@ -823,6 +829,7 @@ claims:
   object:
     kind: protein
     label: CD69
+    id: ENSMUSG00000030156
   direction: "null"
   context_id: ctx_mr1_lung_pr8
   conditions:

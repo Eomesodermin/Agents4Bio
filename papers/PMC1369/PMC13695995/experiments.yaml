@@ -55,6 +55,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: BEAS-2B
+    id: CVCL_0168
   disease_state: healthy
 experiments:
 - experiment_id: e01

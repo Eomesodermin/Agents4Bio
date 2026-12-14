@@ -16,6 +16,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SK-MEL-3
+    id: CVCL_0550
   disease_state:
     kind: disease
     label: melanoma

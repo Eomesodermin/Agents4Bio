@@ -187,6 +187,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_onekr_wt
   claim_type: qualitative_result
@@ -217,6 +218,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: c_onekr_wt
   claim_type: qualitative_result
@@ -247,6 +249,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_onekr_mec7
   claim_type: qualitative_result
@@ -277,6 +280,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: c_onekr_mec7
   claim_type: qualitative_result
@@ -307,6 +311,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_onekr_double
   claim_type: qualitative_result
@@ -337,6 +342,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: c_onekr_double
   claim_type: qualitative_result
@@ -367,6 +373,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_zerokr_wt
   claim_type: qualitative_result
@@ -397,6 +404,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: c_zerokr_wt
   claim_type: qualitative_result
@@ -427,6 +435,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_zerokr_mec7
   claim_type: qualitative_result
@@ -457,6 +466,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: c_zerokr_mec7
   claim_type: qualitative_result
@@ -487,6 +497,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_zerokr_double
   claim_type: qualitative_result
@@ -517,6 +528,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: c_zerokr_double
   claim_type: qualitative_result
@@ -547,6 +559,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_twokr_wt
   claim_type: qualitative_result
@@ -577,6 +590,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: absent
   context_id: c_twokr_wt
   claim_type: qualitative_result
@@ -607,6 +621,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_twokr_mec7
   claim_type: qualitative_result
@@ -637,6 +652,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: absent
   context_id: c_twokr_mec7
   claim_type: qualitative_result
@@ -667,6 +683,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_twokr_double
   claim_type: qualitative_result
@@ -697,6 +714,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: absent
   context_id: c_twokr_double
   claim_type: qualitative_result
@@ -1448,6 +1466,7 @@ claims:
     entity:
       kind: cellular_component
       label: cytoplasm
+      id: GO:0005737
   supported_by_claims:
   - PMC13191465.c01
   - PMC13191465.c02
@@ -1511,6 +1530,7 @@ claims:
     entity:
       kind: cellular_component
       label: nucleus
+      id: GO:0005634
   backed_by:
   - neurite_mec7
   - neurite_mec7_unk276

@@ -1,0 +1,762 @@
+schema_version: '0.4'
+paper_id: PMC13003701
+claims:
+- claim_id: PMC13003701.c01
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: subcutaneous tumour volume
+  direction: increase
+  context_id: ctx_graft
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e01
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Fig. 1b to 1d in Myc-CaP grafts and Fig. 1e to 1g in RM-1 grafts, five mice per group in each. Only a p < 0.05 threshold is given, with no effect size.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1c
+    quote: Compared with the control tumors, the Mutp53 tumors in the subcutaneous grafts presented significantly increased volumes and higher endpoint weights (Fig.
+- claim_id: PMC13003701.c02
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: overall survival of tumour-bearing mice
+  direction: decrease
+  context_id: ctx_graft
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e02
+  reported_stats:
+    p_value:
+      value: 0.0156
+      relation: equal
+  notes: Fig. 1h, an independent RM-1 cohort, eight wild-type against ten mutant mice, log-rank test. No hazard ratio is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1h
+    quote: K-M analysis of an independent RM-1 cohort confirmed reduced overall survival in Mutp53-bearing mice (Fig.
+- claim_id: PMC13003701.c03
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: fibroblast fraction of the tumour microenvironment
+  direction: decrease
+  context_id: ctx_ortho
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e03
+  reported_stats:
+    p_value:
+      value: 0.0022
+      relation: equal
+  notes: Fig. 1k. Three tumours per genotype, so the test has three replicates per arm. Cell fractions are compositional, so a fall in one compartment forces rises elsewhere.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1k
+    quote: The quantification of the cell fractions revealed a significant reduction in the number of fibroblasts in the Mutp53 tumors (p = 0.0022), whereas the differences in the number of epithelial, endothelial, pericyte, monocyte/macrophage (Fig.
+- claim_id: PMC13003701.c04
+  subject:
+    kind: measured_outcome
+    label: fractions of the epithelial, endothelial, pericyte, myeloid and T/NK subsets
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: Mutp53 tumours
+    description: tumours formed by cells carrying the Trp53 p.R245Q knock-in
+  direction: 'null'
+  context_id: ctx_ortho
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e03
+  notes: Fig. 1k, grouped null for the five compartments other than fibroblasts. Three tumours per genotype gives little power, and the authors still read a modest T/NK increase from the Ro/e ratios in Fig. 1l, which is not the same as a tested difference.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1k
+    quote: The quantification of the cell fractions revealed a significant reduction in the number of fibroblasts in the Mutp53 tumors (p = 0.0022), whereas the differences in the number of epithelial, endothelial, pericyte, monocyte/macrophage (Fig.
+- claim_id: PMC13003701.c05
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: abundance of epithelial states C0 and C2
+  direction: increase
+  context_id: ctx_ortho
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e03
+  notes: Fig. 2b, two-sided Wilcoxon rank-sum test; clusters C3 to C5 moved the other way. The test is run over cells rather than the three mice per arm, so it overstates the evidence relative to the number of animals.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2b
+    quote: This analysis revealed that C0 and C2 were significantly expanded in Mutp53 tumors, whereas C3-C5 were depleted (Fig.
+- claim_id: PMC13003701.c06
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: arachidonic acid metabolism score of epithelial cells
+  direction: increase
+  context_id: ctx_ortho
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e03
+  reported_stats:
+    p_value:
+      value: 2.0e-16
+      relation: below
+  notes: Fig. 2f, scMetabolism scoring; fructose and mannose metabolism moved the same way. The p value is a per-cell Wilcoxon test across tens of thousands of cells from three mice per arm, so the extreme value reflects cell number, not replication.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2f
+    quote: In parallel, metabolic scoring (single-cell metabolism analysis, scMetabolism) revealed significantly elevated arachidonic acid and fructose/mannose metabolic activity in Mutp53 epithelial cells (Fig.
+- claim_id: PMC13003701.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: LY3522348 or glafenine
+    detail: inhibitors of fructose and arachidonic acid metabolism
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proliferation of Mutp53 prostate cancer cells
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: vehicle-treated Mutp53 cells
+      description: the same cells without inhibitor
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e04
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: Mutp53 genotype
+      description: cells carrying the Trp53 p.R245Q knock-in; wild-type p53 cells were minimally affected
+  notes: Fig. 2g CCK-8 at 72 h and Fig. 2h to 2i EdU at 48 h, ANOVA with Tukey. The selectivity for Mutp53 cells is the authors' reading of a genotype-by-treatment contrast that is not itself reported as an interaction test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2g
+    quote: LY3522348 or glafenine selectively suppressed Mutp53 cell proliferation in CCK-8 (Fig.
+- claim_id: PMC13003701.c08
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-PD-1 antibody
+    detail: PD-1 blocking antibody given systemically
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: subcutaneous tumour volume and endpoint weight
+  direction: decrease
+  context_id: ctx_graft_mut
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: untreated Mutp53 tumours
+      description: Mutp53 grafts that received no anti-PD-1
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e05
+  notes: Fig. 3b to 3d subcutaneous and Fig. 3e to 3g orthotopic, four to five mice per group, ANOVA with Tukey. The paper's wider claim, that Mutp53 tumours respond better than wild-type ones, rests on comparing these two arms rather than on a reported genotype-by-treatment interaction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3c
+    quote: In the subcutaneous model, PD-1 blockade markedly suppressed Mutp53 tumor progression, resulting in significantly reduced tumor volumes and endpoint weights relative to those of untreated controls (Fig.
+- claim_id: PMC13003701.c09
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of intratumoral CD8-positive granzyme B-positive T cells
+  direction: increase
+  context_id: ctx_graft
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e06
+  notes: Fig. 3h to 3i, flow cytometry at baseline, with a further rise after PD-1 blockade. Five mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3i
+    quote: Mechanistically, flow cytometric analysis revealed that Mutp53 tumors harbored a greater baseline proportion of CD8 + GZMB+ cytotoxic T cells, which further expanded following PD-1 blockade (Fig.
+- claim_id: PMC13003701.c10
+  subject:
+    kind: gene
+    id: ENSMUSG00000004612
+    label: Nkg7
+    taxon: NCBITaxon:10090
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD8 T cells of Mutp53 tumours
+    description: intratumoral CD8-positive T cells from Trp53 p.R245Q tumours
+  direction: increase
+  context_id: ctx_ortho
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: CD8 T cells of wild-type p53 tumours
+      description: intratumoral CD8-positive T cells from control tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e07
+  notes: Fig. 3t, single-cell expression of effector genes in intratumoral CD8 T cells; Gzmb and Slamf7 moved with it while Ifng did not. The word significantly is used but no per-gene statistic, fold change or adjustment is printed, and the comparison is over cells from three mice per genotype. The paper separately labels a CD8-positive NKG7-positive cluster as enriched in Mutp53 tumours (Fig. 3j to 3k), which is cluster membership and not entered as a claim.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3t
+    quote: In particular, the expression of key effector genes, such as Nkg7, Gzmb, and Slamf7, was significantly elevated in Mutp53 tumors compared with WTp53 tumors, whereas Ifng was not upregulated (Fig.
+- claim_id: PMC13003701.c11
+  subject:
+    kind: gene
+    id: ENSMUSG00000055170
+    label: Ifng
+    taxon: NCBITaxon:10090
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: CD8 T cells of Mutp53 tumours
+    description: intratumoral CD8-positive T cells from Trp53 p.R245Q tumours
+  direction: 'null'
+  context_id: ctx_ortho
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: CD8 T cells of wild-type p53 tumours
+      description: intratumoral CD8-positive T cells from control tumours
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e07
+  notes: Fig. 3t. This sits awkwardly with the cytotoxic programme the authors emphasise, and the immunofluorescence in Fig. 3u shows IFN-gamma protein actually reduced, which the authors themselves call paradoxical.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3t
+    quote: In particular, the expression of key effector genes, such as Nkg7, Gzmb, and Slamf7, was significantly elevated in Mutp53 tumors compared with WTp53 tumors, whereas Ifng was not upregulated (Fig.
+- claim_id: PMC13003701.c12
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytotoxic programme score of intratumoral CD8 T cells
+  direction: increase
+  context_id: ctx_ortho
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e07
+  notes: Fig. 3p to 3q, AUCell module scoring. Fig. 3l to 3o and 3r to 3s report costimulatory, exhaustion and tissue-resident signatures as comparable between genotypes, so the shift is specific to the cytotoxic module. No test statistic is given in the text for the cytotoxic panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3p
+    quote: AUCell analysis of intratumoral CD8 + T cells confirmed that cytotoxic programs were strongly upregulated in Mutp53 tumors, whereas costimulatory, exhaustion, and tissue-resident signatures were largely comparable between genotypes (Fig.
+- claim_id: PMC13003701.c13
+  subject:
+    kind: gene
+    id: ENSMUSG00000034855
+    label: Cxcl10
+    taxon: NCBITaxon:10090
+  predicate: differs_between
+  object:
+    kind: other
+    label: Mutp53 tumours
+    description: tumours formed by cells carrying the Trp53 p.R245Q knock-in
+  direction: increase
+  context_id: ctx_graft
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e08
+  notes: Fig. 4a to 4b, qRT-PCR across a panel of fifteen chemokines; Cxcl1, Cxcl2, Cxcl12, Ccl2 and Cxcl9 also rose. Testing fifteen genes without a stated correction leaves the per-gene significance uncertain, and the paper follows up only CXCL10. Protein-level confirmation by immunoblot and immunohistochemistry is in Fig. 4d to 4f.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4b
+    quote: Among these genes, Cxcl10, Cxcl1, Cxcl2, Cxcl12, Ccl2, and Cxcl9 were markedly upregulated in Mutp53 tumors (Fig.
+- claim_id: PMC13003701.c14
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: chemotaxis of CD8 T cells toward tumour cells
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 control cells
+      description: the unedited control prostate cancer cell lines
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e09
+  notes: Fig. 4g, transwell coculture, three replicates. The assay shows that Mutp53 cells attract more CD8 T cells but does not on its own show that CXCL10 is the reason; the CXCR3 blockade in Fig. 4k to 4o carries that part.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4g
+    quote: In transwell coculture assays, CD8 + T cells exhibited enhanced chemotaxis toward Mutp53-derived tumor cells (Fig.
+- claim_id: PMC13003701.c15
+  subject:
+    kind: gene
+    id: ENSG00000169245
+    label: CXCL10
+    taxon: NCBITaxon:9606
+  predicate: predicts
+  object:
+    kind: measured_outcome
+    label: response to immune checkpoint blockade
+  direction: increase
+  context_id: ctx_imvigor
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: CXCL10-low tumours
+      description: patients in the lower intratumoral CXCL10 expression group
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e10
+  notes: Fig. 4h in the IMvigor210 cohort, which is urothelial carcinoma treated with atezolizumab, not prostate cancer, so it supports the biomarker idea in a different disease rather than validating it here. No cutoff, effect size or multivariable adjustment is given. Fig. 4c reports CXCL10 correlating with interferon-gamma and antigen presentation signatures in the same cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4h
+    quote: Clinically, patients with high intratumoral CXCL10 expression presented significantly improved responses to immunotherapy (Fig.
+- claim_id: PMC13003701.c16
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AMG-487
+    detail: CXCR3 antagonist given systemically alongside anti-PD-1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: tumour growth and endpoint weight under anti-PD-1 therapy
+  direction: increase
+  context_id: ctx_graft_mut
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: anti-PD-1 alone
+      description: Mutp53 grafts treated with anti-PD-1 without AMG-487
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e11
+  notes: Fig. 4k to 4l, five mice per group; the reversal was much weaker in wild-type p53 tumours. Fig. 4m shows no change in liver or kidney serum markers, which argues against systemic toxicity as the explanation. AMG-487 blocks CXCR3 and so blocks CXCL9 and CXCL11 signalling as well as CXCL10, both of which this paper reports as upregulated, so the experiment implicates the axis rather than CXCL10 alone. Fig. 4n to 4o show the matching loss of GZMB-positive CD8 infiltration.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4k
+    quote: However, pharmacological inhibition of CXCR3 by AMG-487 substantially compromised the therapeutic efficacy of anti-PD-1 treatment, particularly in Mutp53 tumors, where tumor growth kinetics and endpoint tumor weights were largely restored toward those observed in untreated controls (Fig.
+- claim_id: PMC13003701.c17
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: siRNA targeting Trp53 in Mutp53 RM-1 tumours
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSMUSG00000034855
+    label: CXCL10
+    taxon: NCBITaxon:10090
+  direction: decrease
+  context_id: ctx_graft_mut
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: control siRNA
+      description: the same cells transfected with a non-targeting siRNA
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e12
+  notes: Fig. 5a, immunoblot. The siRNA silences Trp53 as a whole rather than the mutant allele specifically, so it shows that the protein is needed for CXCL10 and not that the p.R245Q change is what drives it. No densitometry or test is reported for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5a
+    quote: To determine how Cxcl10 is upregulated in Mutp53 tumors, we first silenced Trp53 with a siRNA and observed a marked reduction in CXCL10 expression, indicating that Mutp53 is involved in maintaining Cxcl10 mRNA transcription (Fig.
+- claim_id: PMC13003701.c18
+  subject:
+    kind: protein
+    id: ENSMUSG00000059552
+    label: p53
+    taxon: NCBITaxon:10090
+  predicate: binds
+  object:
+    kind: other
+    label: Cxcl10 promoter
+    description: the promoter-proximal region of Cxcl10 amplified by ChIP primer 2
+  direction: present
+  context_id: ctx_graft
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e13
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: Mutp53 genotype
+      description: occupancy was higher for Trp53 p.R245Q than for wild-type p53; enrichment at primer 1 was modest
+  notes: Fig. 5c to 5d, ChIP-qPCR normalised to input and expressed relative to IgG, three replicates, two-way ANOVA. JASPAR motif prediction in Fig. 5b is computational and not entered.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5d
+    quote: Consistent with its direct role, ChIP-qPCR revealed significantly greater occupancy of Mutp53 than WTp53 at the promoter segment, as determined by Primer 2 (Fig.
+- claim_id: PMC13003701.c19
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: H3K4me3 occupancy at the Cxcl10 promoter
+  direction: increase
+  context_id: ctx_graft
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e13
+  notes: Fig. 5e at primer 1 and Fig. 5f at primer 2, where H3K27me3 and H3K36me3 fell. ChIP-qPCR at two amplicons is a narrow window on the locus, and the chromatin changes are measured in tumours that already differ in CXCL10 output, so cause and consequence are not separated here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5f
+    quote: With respect to Primer 2, Mutp53 tumors presented increased H3K4me3 together with reduced H3K27me3 and H3K36me3 levels (Fig.
+- claim_id: PMC13003701.c20
+  subject:
+    kind: measured_outcome
+    label: frequency of TP53 mutation
+  predicate: differs_between
+  object:
+    kind: other
+    label: TLS-enriched prostate tumours
+    description: TCGA-PRAD tumours annotated as tertiary lymphoid structure enriched
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: TLS-noninfiltrated tumours
+      description: TCGA-PRAD tumours annotated as lacking tertiary lymphoid structures
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13003701.e14
+  magnitude: 17 percent of 107 TLS-enriched tumours versus 10 percent of 382 TLS-negative tumours
+  notes: Fig. 6a, 17 percent of 107 TLS-enriched tumours against 10 percent of 382 TLS-negative tumours. No test or confidence interval is reported for this difference, and the TLS annotation comes from a prior study.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6a
+    quote: Comparative analysis revealed that TP53 mutations were more frequent in TLS-enriched tumors than in TLS-noninfiltrated counterparts (17% vs. 10%) (Fig.
+- claim_id: PMC13003701.c21
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: density of CD3-positive, CD20-positive and PNAd-positive cells
+  direction: increase
+  context_id: ctx_graft
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e15
+  notes: Fig. 6b, multiplex immunofluorescence with multiple-testing adjustment. Each point is an image field from at least three mice, so the statistics are over fields rather than animals. The authors are explicit that fully organised tertiary lymphoid structures with germinal centres were not seen, and the densities did not change with PD-1 blockade.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6b
+    quote: Although fully organized tertiary lymphoid structures with canonical germinal center architecture were not observed, Mutp53 tumors exhibited significantly increased densities of CD3 + T cells, CD20 + B cells, and PNAd+ vascular structures compared with WTp53 tumors (Fig.
+- claim_id: PMC13003701.c22
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportions of all four cancer-associated fibroblast subpopulations
+  direction: decrease
+  context_id: ctx_ortho
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e03
+  notes: Fig. 7b to 7c, myCAF, S100a10-positive iCAF, C4b-positive iCAF and Cox5a-positive fibroblasts. No statistics are reported for this panel, and because fractions are taken within the fibroblast compartment of a shrunken compartment the subset proportions are hard to interpret on their own. The pseudotime placement of myCAF at a branching node in Fig. 7d to 7f is an inferred ordering and is not entered.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7b
+    quote: Compared with those in WTp53 tumors, the proportions of all four subpopulations in Mutp53 tumors were lower (Fig.
+- claim_id: PMC13003701.c23
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9, the murine ortholog of human TP53 p.R248Q
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: area of alpha-SMA-positive cancer-associated fibroblast regions
+  direction: decrease
+  context_id: ctx_graft
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type p53 tumours
+      description: tumours formed by the unedited control cell lines
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13003701.e15
+  notes: Fig. 7g, multiplex immunofluorescence, with CD8 T-cell infiltration rising in the same sections and CD8 cells colocalising with alpha-SMA fibroblasts in wild-type tumours. No quantification or test is given for the panel, and the spatial pattern is consistent with fibroblast exclusion of T cells without demonstrating it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7g
+    quote: At the tissue level, multiplex immunofluorescence revealed a decrease in α-SMA + CAF regions and a concurrent increase in CD8 + T-cell infiltration in Mutp53 tumors.

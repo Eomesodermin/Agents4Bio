@@ -1,0 +1,746 @@
+schema_version: '0.4'
+paper_id: PMC13536108
+claims:
+- claim_id: PMC13536108.c01
+  subject:
+    kind: measured_outcome
+    label: cytotoxic NK cluster proportion
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites NK cells
+    description: CD3-negative CD56-positive NK cells isolated from the ascites of patients with ovarian cancer
+  direction: decrease
+  context_id: ctx_nk_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor blood NK cells
+      description: CD3-negative CD56-positive NK cells isolated from the peripheral blood of healthy donors
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e01
+  notes: figure 1B, cluster proportions from six ascites and three healthy donor samples; no test is reported for the proportion comparison. The precursor cluster moved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 1B
+    quote: Cytotoxic and precursor clusters were more abundant in peripheral HD NK cells, whereas the percentage of early-like, tolerant, regulatory, and proinflammatory clusters was higher in OC-derived NK cells.
+- claim_id: PMC13536108.c02
+  subject:
+    kind: measured_outcome
+    label: tolerant NK cluster proportion
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites NK cells
+    description: CD3-negative CD56-positive NK cells isolated from the ascites of patients with ovarian cancer
+  direction: increase
+  context_id: ctx_nk_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor blood NK cells
+      description: CD3-negative CD56-positive NK cells isolated from the peripheral blood of healthy donors
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e01
+  notes: figure 1B; the early-like, regulatory and proinflammatory clusters moved the same way. Nine donors in total and no test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 1B
+    quote: Cytotoxic and precursor clusters were more abundant in peripheral HD NK cells, whereas the percentage of early-like, tolerant, regulatory, and proinflammatory clusters was higher in OC-derived NK cells.
+- claim_id: PMC13536108.c03
+  subject:
+    kind: gene_set
+    label: cytotoxic NK cluster marker genes
+    defined_as: genes differentially expressed in the cytotoxic NK cluster relative to the other clusters of the integrated dataset
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042267
+    label: natural killer cell mediated cytotoxicity
+  direction: present
+  context_id: ctx_nk_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the pathway enrichment analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e02
+  notes: figure 2B. The cluster was named cytotoxic from its markers and then found enriched for cytotoxicity pathways, so this confirms the labelling rather than adding independent evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 2B
+    quote: Cytotoxic NK cells showed significant upregulation of pathways involved in defense response, enzyme-mediated cell death, and NK cell-mediated cytotoxicity, supporting their identity as terminal effector NK cells (figure 2B).47 48 On the other side, tolerant NK cells exhibited enrichment of pathways related to chromatin organization, cellular stress response, and the target of rapamycin signaling pathway.
+- claim_id: PMC13536108.c04
+  subject:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites cytotoxic NK cells
+    description: cells of the cytotoxic NK cluster derived from ovarian cancer ascites
+  direction: decrease
+  context_id: ctx_nk_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor cytotoxic NK cells
+      description: cells of the same cluster derived from healthy donor peripheral blood
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e02
+  notes: figure 2F. NKG7 is named in a list of effector genes the authors call markedly downregulated in ascites-derived cytotoxic NK cells; the panel is a dot or heat map of average expression and no per-gene fold change, p value or adjustment is reported. Six patients against three healthy donors, and the comparison is between ascites and blood, so site as well as disease differs.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 2F
+    quote: Similarly, the OC-derived cytotoxic NK cells exhibited marked downregulation of key effector genes (figure 2F) including IL2RB, CD247, NKG7, PRF1, GZMB, killer-cell immunoglobulin-like receptors (KIRs), killer cell lectin-like receptor subfamily B member 1, natural cytotoxicity triggering receptor 1, and FCGR3A, essential genes for NK activation, cytotoxic granule release, and ADCC,56 57 59 60 reflecting impaired functionality of cytotoxic OC-NK cells.
+- claim_id: PMC13536108.c05
+  subject:
+    kind: gene_set
+    label: NK effector genes
+    defined_as: IL2RB, CD247, PRF1, GZMB, the killer immunoglobulin-like receptors, KLRB1, NCR1 and FCGR3A, the effector genes the authors list alongside NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites cytotoxic NK cells
+    description: cells of the cytotoxic NK cluster derived from ovarian cancer ascites
+  direction: decrease
+  context_id: ctx_nk_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor cytotoxic NK cells
+      description: cells of the same cluster derived from healthy donor peripheral blood
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e02
+  notes: figure 2F, the same panel as the NKG7 claim; no statistics are given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 2F
+    quote: Similarly, the OC-derived cytotoxic NK cells exhibited marked downregulation of key effector genes (figure 2F) including IL2RB, CD247, NKG7, PRF1, GZMB, killer-cell immunoglobulin-like receptors (KIRs), killer cell lectin-like receptor subfamily B member 1, natural cytotoxicity triggering receptor 1, and FCGR3A, essential genes for NK activation, cytotoxic granule release, and ADCC,56 57 59 60 reflecting impaired functionality of cytotoxic OC-NK cells.
+- claim_id: PMC13536108.c06
+  subject:
+    kind: protein
+    id: ENSG00000188389
+    label: PDCD1
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites tolerant NK cells
+    description: cells of the tolerant or immunoregulatory NK cluster derived from ovarian cancer ascites
+  direction: increase
+  context_id: ctx_nk_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor tolerant NK cells
+      description: cells of the same cluster derived from healthy donor peripheral blood
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e02
+  notes: figure 2G, transcript level despite the exhaustion-marker framing; LAG-3 moved the same way. No test reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 2G
+    quote: In addition, the tolerant OC-NK cells displayed a similar but more restricted pattern (figure 2G), characterized by elevated expression of LAG-3 and PD-1.
+- claim_id: PMC13536108.c07
+  subject:
+    kind: measured_outcome
+    label: CD56high CD16low NK subset proportion
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites NK cells
+    description: CD3-negative CD56-positive NK cells isolated from the ascites of patients with ovarian cancer
+  direction: increase
+  context_id: ctx_nk_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor blood NK cells
+      description: CD3-negative CD56-positive NK cells isolated from the peripheral blood of healthy donors
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e03
+  notes: figure 3A, subsets assigned from single-cell transcript levels of NCAM1 and FCGR3A rather than surface staining. The CD56low CD16high subset moved the other way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 3A
+    quote: This analysis revealed a substantial shift in subset distribution, with OC-derived NK cells enriched in CD56highCD16low (immunoregulatory) populations and depleted in CD56lowCD16high subsets (cytotoxic)61 (figure 3A).
+- claim_id: PMC13536108.c08
+  subject:
+    kind: measured_outcome
+    label: CD56 mean fluorescence intensity on NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites NK cells
+    description: CD3-negative CD56-positive NK cells isolated from the ascites of patients with ovarian cancer
+  direction: increase
+  context_id: ctx_nk_flow
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor blood NK cells
+      description: CD3-negative CD56-positive NK cells isolated from the peripheral blood of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e04
+  notes: figure 3C, flow cytometry, confirming the transcriptomic shift at protein level. The frequency of CD56+CD16+ NK cells fell in the same comparison (figure 3D). Group sizes are not given in the Results text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 3C
+    quote: Consistent with scRNA-seq data, NK cell frequency (CD56+CD3⁻) was slightly higher and the mean fluorescence intensity (MFI) of CD56 was significantly increased in ascites-derived NK cells (figure 3C), further supporting a phenotypic shift toward a CD56high and immunoregulatory phenotype.61 Moreover, the frequency of CD56+CD16+CD3⁻ NK cells was significantly reduced within ascitic fluid compared with HDs' blood (figure 3D), a pattern mirrored by reduced CD16 surface expression (MFI) in the ascitic NK population (figure 3D).
+- claim_id: PMC13536108.c09
+  subject:
+    kind: gene
+    id: ENSG00000100453
+    label: GZMB
+  predicate: differs_between
+  object:
+    kind: other
+    label: patient CD56low CD16high NK cells
+    description: the cytotoxic CD56low CD16high NK subset from ovarian cancer ascites
+  direction: decrease
+  context_id: ctx_nk_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor CD56low CD16high NK cells
+      description: the same subset from healthy donor peripheral blood
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e03
+  notes: figure 3E; IFNG fell with it and TNF rose modestly in the same panel. The authors call this significant but give no p value in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 3E
+    quote: Of note, the cytotoxicity-related genes (GZMB, IFNG) in CD56lowCD16high patient NK cells were significantly downregulated and TNF expression showed a modest increase (figure 3E).
+- claim_id: PMC13536108.c10
+  subject:
+    kind: protein
+    id: ENSG00000204475
+    label: NCR3
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites NK cells
+    description: CD3-negative CD56-positive NK cells isolated from the ascites of patients with ovarian cancer
+  direction: decrease
+  context_id: ctx_nk_flow
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor blood NK cells
+      description: CD3-negative CD56-positive NK cells isolated from the peripheral blood of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e04
+  notes: NKp30 surface expression by flow cytometry, figure 4B; DNAM-1 fell in the same panel and the scRNA-seq in figure 4A agreed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 4B
+    quote: The OC-NK cells demonstrated significant downregulation of the key activating receptors NKp30 and DNAM-1 compared with HD-NK cells in blood (figure 4B), whereas NKG2A was unchanged on the protein level and NKG2D was significantly upregulated in OC-NK cells (figure 4C) as described earlier.66
+- claim_id: PMC13536108.c11
+  subject:
+    kind: protein
+    id: ENSG00000150637
+    label: CD226
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites NK cells
+    description: CD3-negative CD56-positive NK cells isolated from the ascites of patients with ovarian cancer
+  direction: decrease
+  context_id: ctx_nk_flow
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor blood NK cells
+      description: CD3-negative CD56-positive NK cells isolated from the peripheral blood of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e04
+  notes: DNAM-1 surface expression, figure 4B.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 4B
+    quote: The OC-NK cells demonstrated significant downregulation of the key activating receptors NKp30 and DNAM-1 compared with HD-NK cells in blood (figure 4B), whereas NKG2A was unchanged on the protein level and NKG2D was significantly upregulated in OC-NK cells (figure 4C) as described earlier.66
+- claim_id: PMC13536108.c12
+  subject:
+    kind: protein
+    id: ENSG00000213809
+    label: KLRK1
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites NK cells
+    description: CD3-negative CD56-positive NK cells isolated from the ascites of patients with ovarian cancer
+  direction: increase
+  context_id: ctx_nk_flow
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor blood NK cells
+      description: CD3-negative CD56-positive NK cells isolated from the peripheral blood of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e04
+  notes: NKG2D surface expression, figure 4C. This runs against the scRNA-seq in figure 4A, which showed NKG2D down in ascites NK cells; the authors note NKG2A was unchanged at protein level in the same panel but down by transcript.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 4C
+    quote: The OC-NK cells demonstrated significant downregulation of the key activating receptors NKp30 and DNAM-1 compared with HD-NK cells in blood (figure 4B), whereas NKG2A was unchanged on the protein level and NKG2D was significantly upregulated in OC-NK cells (figure 4C) as described earlier.66
+- claim_id: PMC13536108.c13
+  subject:
+    kind: protein
+    id: ENSG00000188389
+    label: PDCD1
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites NK cells
+    description: CD3-negative CD56-positive NK cells isolated from the ascites of patients with ovarian cancer
+  direction: increase
+  context_id: ctx_nk_flow
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor blood NK cells
+      description: CD3-negative CD56-positive NK cells isolated from the peripheral blood of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e04
+  notes: PD-1 surface expression, figure 4E; CD69 rose in the same panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 4E
+    quote: The exhaustion-related marker PD-1, and activating marker CD69 were significantly upregulated in OC-NK cells isolated from ascitic fluid compared with peripheral blood-derived HDs-NK cells (figure 4E).
+- claim_id: PMC13536108.c14
+  subject:
+    kind: protein
+    id: ENSG00000181847
+    label: TIGIT
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites NK cells
+    description: CD3-negative CD56-positive NK cells isolated from the ascites of patients with ovarian cancer
+  direction: decrease
+  context_id: ctx_nk_flow
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor blood NK cells
+      description: CD3-negative CD56-positive NK cells isolated from the peripheral blood of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e04
+  notes: figure 4E; TIM-3 fell with it. The authors call this unexpected, since it cuts against the exhaustion reading they draw from PD-1 and LAG-3.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 4E
+    quote: Interestingly, TIGIT and TIM-3 were unexpectedly downregulated in ascites-derived OC-NK cells compared with HD-NK cells (figure 4E).
+- claim_id: PMC13536108.c15
+  subject:
+    kind: protein
+    id: ENSG00000089692
+    label: LAG3
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites NK cells
+    description: CD3-negative CD56-positive NK cells isolated from the ascites of patients with ovarian cancer
+  direction: increase
+  context_id: ctx_nk_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor blood NK cells
+      description: CD3-negative CD56-positive NK cells isolated from the peripheral blood of healthy donors
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e03
+  notes: figure 3H, transcript level by subset; LAG-3 and TIGIT were higher in the CD16high subset and PD-1 more pronounced in CD16low cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 2G
+    quote: In addition, the tolerant OC-NK cells displayed a similar but more restricted pattern (figure 2G), characterized by elevated expression of LAG-3 and PD-1.
+- claim_id: PMC13536108.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: cell-free ovarian cancer ascites
+      description: cell-free ascitic fluid from patients with ovarian cancer, added to healthy donor NK cell cultures
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD107a degranulation of NK cells
+  direction: decrease
+  context_id: ctx_nk_culture
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: media-cultured NK cells
+      description: healthy donor NK cells cultured in medium without ascites
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e06
+  notes: figure 5A, healthy donor NK cells cultured short term in cell-free patient ascites; IFNG, TNFA, NKp30 and CD69 fell in the same experiment. GZMB and DNAM-1 were unchanged here, which the authors call unexpected.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 5A
+    quote: NK cells exposed to ascites showed a marked reduction in the expression of IFNG, TNFA, CD107A, NKp30, and CD69 relative to media-cultured NK cells (figure 5A).
+- claim_id: PMC13536108.c17
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: cell-free ovarian cancer ascites
+      description: cell-free ascitic fluid from patients with ovarian cancer, added to healthy donor NK cell cultures
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000134545
+    label: KLRC1
+  direction: increase
+  context_id: ctx_nk_culture
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: media-cultured NK cells
+      description: healthy donor NK cells cultured in medium without ascites
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e06
+  notes: NKG2A, figure 5B; NKG2D fell in the same experiment. No test is reported for this panel in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 5B
+    quote: In addition, ascites-cultured NK cells displayed increased expression of NKG2A and reduced expression of NKG2D (figure 5B), consistent with an inhibitory shift in receptor balance.
+- claim_id: PMC13536108.c18
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: cell-free ovarian cancer ascites
+      description: cell-free ascitic fluid from patients with ovarian cancer, added to healthy donor NK cell cultures
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of OVCAR-4 target cells
+  direction: decrease
+  context_id: ctx_nk_culture
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: media-cultured NK cells
+      description: healthy donor NK cells cultured in medium without ascites
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e07
+  notes: figure 5C and 5D. The suppression persisted when NKp30 or DNAM-1 were blocked, which the authors read as a receptor-independent global suppression. This is the strongest functional result in the paper, since ascites is applied rather than observed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 5C
+    quote: Of note, both killing activity (figure 5C) and degranulation were diminished in the presence of ascites (figure 5D), demonstrating that ascites treatment induced a global reduction in NK cells activity independent of the activating receptors blocking such as NKp30 or DNAM-1.
+- claim_id: PMC13536108.c19
+  subject:
+    kind: measured_outcome
+    label: ILC2 frequency
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascites
+    description: ascitic fluid of patients with ovarian cancer
+  direction: increase
+  context_id: ctx_ilc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donor blood
+      description: peripheral blood of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e08
+  notes: figure 6B. ILC1 frequency fell in the same comparison. Ascites against blood again, so compartment and disease differ together.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 6B
+    quote: Compared with HDs, patients with OC displayed a significant reduction in ILC1 frequency and a marked expansion of ILC2s in ascites (figure 6B).
+- claim_id: PMC13536108.c20
+  subject:
+    kind: protein
+    id: ENSG00000092969
+    label: TGFB2
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascitic fluid
+    description: ascitic fluid from patients with ovarian cancer profiled by SOMAscan
+  direction: increase
+  context_id: ctx_fluid
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: matched patient plasma
+      description: plasma from the same patients with ovarian cancer, profiled on the same platform
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e09
+  notes: SOMAscan aptamer proteomics, figure 6C, ascites against matched plasma from the same patients. CCL22, CCL24, CCL26, PD-L1, CSF1, CXCL12, IL10, IL1RN, LAG3, galectin 9 and VEGF rose with it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 6C
+    quote: To identify potential microenvironmental drivers, SOMAscan proteomic profiling compared OC ascites with matched OC plasma.73 Ascites exhibited a strongly immunosuppressive signature (figure 6C) with elevated TGF-β 2, C-C motif chemokine ligand 22 (CCL22), CCL24, CCL26, programmed death-ligand 1 (PD-L1/CD274), colony-stimulating factor 1 (CSF1), CXCL12, IL10, IL1RN, LAG3, galectin 9, and vascular endothelial growth factor, all associated with NK cell inhibition and immune evasion (figure 6C).
+- claim_id: PMC13536108.c21
+  subject:
+    kind: protein
+    id: ENSG00000109471
+    label: IL2
+  predicate: differs_between
+  object:
+    kind: other
+    label: ovarian cancer ascitic fluid
+    description: ascitic fluid from patients with ovarian cancer profiled by SOMAscan
+  direction: decrease
+  context_id: ctx_fluid
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: matched patient plasma
+      description: plasma from the same patients with ovarian cancer, profiled on the same platform
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e09
+  notes: figure 6C, the same proteomic comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 6C
+    quote: In contrast, IL-2 levels were significantly reduced in ascitic fluid (figure 6C).
+- claim_id: PMC13536108.c22
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91108
+      label: SB 431542
+    dose:
+      value: 10
+      unit: micromolar
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000204475
+    label: NCR3
+  direction: increase
+  context_id: ctx_nk_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: cell-free ovarian cancer ascites
+        description: cell-free ascitic fluid from patients with ovarian cancer, present in the culture
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: ascites without inhibitor
+      description: healthy donor NK cells cultured in ascites with no TGF-beta receptor inhibitor
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e10
+  notes: figure 6D and 6E. The authors describe the restoration as partial, and weaker for DNAM-1 than for NKp30.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 6D
+    quote: Ascites exposure significantly reduced DNAM-1 and NKp30 expression at both transcript and protein levels, while TGF-β blockade partly restored their expression, although to a lesser extent for DNAM-1 (figure 6D,E).
+- claim_id: PMC13536108.c23
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91108
+      label: SB 431542
+    dose:
+      value: 10
+      unit: micromolar
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD107a degranulation of NK cells
+  direction: increase
+  context_id: ctx_nk_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: cell-free ovarian cancer ascites
+        description: cell-free ascitic fluid from patients with ovarian cancer, present in the culture
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: ascites without inhibitor
+      description: healthy donor NK cells cultured in ascites with no TGF-beta receptor inhibitor
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e10
+  notes: figure 6F, in both resting and cytokine-activated NK cells. SB 431542 blocks the TGF-beta type I receptor, so this implicates TGF-beta receptor signalling without showing which ascites ligand acts.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 6F
+    quote: Functionally, ascites suppressed CD107a degranulation in both resting and cytokine-activated NK cells, whereas TGF-β inhibition rescued degranulation, particularly under ascitic conditions (figure 6F).
+- claim_id: PMC13536108.c24
+  subject:
+    kind: measured_outcome
+    label: ILC2 frequency in ascites
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with progression-free survival of 12 months or less
+    description: patients with ovarian cancer and poor prognosis by progression-free survival
+  direction: increase
+  context_id: ctx_ilc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: patients with progression-free survival of 24 months or more
+      description: patients with ovarian cancer and favourable outcome
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13536108.e08
+  notes: figure 6H, with the same pattern in geometric mean fluorescence intensity. Group sizes are not given in the Results text, and the groups are the extremes of the cohort, so this is an association in a small selected comparison rather than a prognostic test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: figure 6H
+    quote: Clinically, patients with poor prognosis with PFS (≤12 months) exhibited significantly higher frequencies of total ILCs and ILC2s in ascites than patients with favorable outcomes (PFS ≥24 months) (figure 6H), a pattern also reflected by increased geometric MFI (online supplemental figure S3F).

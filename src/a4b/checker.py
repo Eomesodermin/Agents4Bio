@@ -48,7 +48,21 @@ from a4b._contrast_models import (
     select_contrast_subset,
     validate_extended_contrast,
 )
-from a4b.ast_guard import lint_adapter_ast
+from a4b.ast_guard import (
+    BASELINE_REVIEWED_PACKAGES,
+    DECLARED_ALLOWED_MODULES,
+    DECLARED_READER_SPECS,
+    DECLARED_SUBMODULE_TRANSITIONS,
+    IMPORT_ROOT_TO_REVIEWED_PKG,
+    is_param_rebound,
+    lint_adapter_ast,
+    parse_sandbox_reviewed_libraries,
+    resolve_declared_attr_chain,
+    validate_declared_reader_call,
+    validate_manifest_tools_used,
+    warn_manifest_tools_used_versions,
+)
+from a4b.yaml_bounds import strict_bounded_load
 from a4b.data_fetch import (
     DataFetchError,
     MAX_COMMITTED_SAMPLE_SHEET_BYTES,
@@ -57,8 +71,18 @@ from a4b.data_fetch import (
     validate_remote_url,
     validate_safe_relative_name,
 )
+from a4b.dataset_spec import (
+    DATASET_SPEC_FILENAME,
+    DatasetSpecError,
+    EXCLUSIONS_FILENAME,
+    execute_dataset_spec,
+    is_declarative_dataset_dir,
+    load_dataset_spec,
+    write_dataset_exclusions_csv,
+)
 from a4b.registry import Registry, find_repo_root
 from a4b.schema_validator import load_and_validate
+from a4b.yaml_bounds import bounded_load
 
 
 TECH_SUFFIX_RE = re.compile(r"([_.-](?:l|lane|rep|tech|run|lib)[0-9]+)$", re.IGNORECASE)
@@ -78,6 +102,8 @@ SDK_READER_FILE_KEYS = {
 }
 DEFAULT_ADAPTER_MEMORY_GB = 6.0
 DEFAULT_ADAPTER_WALLTIME_MINUTES = 20.0
+DEFAULT_SPEC_MEMORY_GB = 2.0
+DEFAULT_SPEC_TIMEOUT_SECONDS = 120.0
 MAX_ADAPTER_MEMORY_GB = 1024.0
 MAX_ADAPTER_WALLTIME_MINUTES = 10080.0
 MAX_ADAPTER_TIMEOUT_SECONDS = MAX_ADAPTER_WALLTIME_MINUTES * 60.0
@@ -133,6 +159,10 @@ class AdapterExecutionError(ValueError):
             "signal": self.signal_num,
             "stderr_tail": self.stderr[-2000:] if self.stderr else "",
         }
+
+
+class DeclarativeSpecExecutionError(AdapterExecutionError, DatasetSpecError):
+    """Raised when supervised execution of declarative `dataset_spec.yaml` times out, OOMs, or crashes."""
 
 
 @dataclass(frozen=True)
@@ -537,7 +567,7 @@ def _read_yaml(path: Path, label: str) -> tuple[Any, str | None]:
     """(document, None), or (None, error) when the file is not a regular UTF-8 YAML file."""
     try:
         raw = read_regular_file(path)
-        return yaml.safe_load(raw.decode("utf-8")), None
+        return strict_bounded_load(raw.decode("utf-8")), None
     except (ValueError, OSError, yaml.YAMLError, UnicodeDecodeError) as exc:
         return None, f"{label} is not readable YAML: {exc}"
 
@@ -696,7 +726,7 @@ def load_adapter_limits(
                 raise AdapterConfigError(f"Unreadable or invalid {cfg_path}: {exc}") from exc
             if raw_bytes is not None:
                 try:
-                    doc = yaml.safe_load(raw_bytes.decode("utf-8"))
+                    doc = strict_bounded_load(raw_bytes.decode("utf-8"))
                 except (UnicodeDecodeError, yaml.YAMLError) as exc:
                     raise AdapterConfigError(f"Corrupt {cfg_path}: {exc}") from exc
                 if not isinstance(doc, dict):
@@ -745,6 +775,37 @@ def load_adapter_limits(
         max_memory_gb=eff_mem_gb,
         max_walltime_minutes=eff_wall_min,
         source=source,
+    )
+
+
+def load_spec_limits(
+    repo_root: Path | None = None,
+    *,
+    timeout_seconds: float | None = None,
+    max_memory_gb: float | None = None,
+) -> AdapterLimits:
+    """Resolve wall-clock and memory limits for declarative `dataset_spec.yaml` execution."""
+    limits = load_adapter_limits(repo_root, timeout_seconds=timeout_seconds, max_memory_gb=max_memory_gb)
+    is_default_source = limits.source == "defaults" or limits.source.endswith(" (defaults)")
+    eff_timeout = (
+        min(limits.timeout_seconds, DEFAULT_SPEC_TIMEOUT_SECONDS)
+        if timeout_seconds is None and is_default_source
+        else limits.timeout_seconds
+    )
+    eff_mem_gb = (
+        min(limits.max_memory_gb, DEFAULT_SPEC_MEMORY_GB)
+        if max_memory_gb is None and is_default_source
+        else limits.max_memory_gb
+    )
+    max_memory_bytes = int(eff_mem_gb * (1024 ** 3))
+    if max_memory_bytes <= 0:
+        raise AdapterConfigError(f"Effective memory limit {eff_mem_gb} GB is too small (< 1 byte)")
+    return AdapterLimits(
+        timeout_seconds=eff_timeout,
+        max_memory_bytes=max_memory_bytes,
+        max_memory_gb=eff_mem_gb,
+        max_walltime_minutes=eff_timeout / 60.0,
+        source=limits.source,
     )
 
 
@@ -1237,70 +1298,24 @@ def _read_ipc_frame(ipc_dir: Path, filename: str, info: dict[str, Any], *, max_i
     return df
 
 
-def _execute_adapter(
-    parse_py: Path,
-    input_dir: Path,
+def _run_supervised_ipc(
     *,
-    repo_root: Path | None = None,
-    timeout_seconds: float | None = None,
-    max_memory_gb: float | None = None,
+    runner_path: Path,
+    build_runner_cmd: Any,
+    limits: AdapterLimits,
+    root: Path | None,
+    prefix: str,
     containment_info: dict[str, Any] | None = None,
-    reader_reports: list[dict[str, Any]] | None = None,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Execute `parse.py` inside a supervised `python -I` subprocess with full process-tree and memory bounds."""
-    ds_dir_raw = parse_py.parent
-    hijack_err = _check_dataset_root_hijack(ds_dir_raw)
-    if hijack_err:
-        raise AdapterExecutionError(hijack_err, kind="startup_error")
-
-    if repo_root is not None:
-        root: Path | None = Path(repo_root).resolve()
-    else:
-        try:
-            root = find_repo_root(None)
-        except FileNotFoundError:
-            root = None
-    ds_resolved = ds_dir_raw.resolve()
-    if root is not None and (root == ds_resolved or ds_resolved in root.parents):
-        raise AdapterExecutionError(
-            f"Dataset directory '{ds_resolved}' cannot act as repository root '{root}'",
-            kind="startup_error",
-        )
-    if repo_root is None:
-        mismatch_err = _check_dataset_checkout_mismatch(ds_resolved, root)
-        if mismatch_err:
-            raise AdapterExecutionError(mismatch_err, kind="startup_error")
-    limits = load_adapter_limits(root, timeout_seconds=timeout_seconds, max_memory_gb=max_memory_gb)
-
-    try:
-        read_regular_file(parse_py)
-    except FileNotFoundError as exc:
-        raise AdapterExecutionError(f"Missing adapter file: {parse_py}", kind="startup_error") from exc
-    except ValueError as exc:
-        if parse_py.is_symlink() or "is a symlink" in str(exc):
-            raise AdapterExecutionError(f"Refusing parse.py that is a symlink: {parse_py}", kind="symlink") from exc
-        raise AdapterExecutionError(f"Refusing non-regular adapter file: {parse_py}", kind="startup_error") from exc
-    except OSError as exc:
-        raise AdapterExecutionError(f"Cannot open adapter file {parse_py}: {exc}", kind="startup_error") from exc
-
-    try:
-        in_st = os.lstat(input_dir)
-    except FileNotFoundError as exc:
-        raise AdapterExecutionError(f"Missing input_dir: {input_dir}", kind="startup_error") from exc
-    except OSError as exc:
-        raise AdapterExecutionError(f"Cannot stat input_dir {input_dir}: {exc}", kind="startup_error") from exc
-    if stat.S_ISLNK(in_st.st_mode):
-        raise AdapterExecutionError(f"Refusing input_dir that is a symlink: {input_dir}", kind="symlink")
-    if not stat.S_ISDIR(in_st.st_mode):
-        raise AdapterExecutionError(f"Invalid input_dir (not a directory): {input_dir}", kind="startup_error")
-
+    error_cls: type[AdapterExecutionError] = AdapterExecutionError,
+    read_result: Any,
+) -> Any:
+    """Run an isolated `python -I` runner under `_adapter_supervisor.py` and decode IPC outputs."""
     supervisor_path = Path(__file__).resolve().with_name("_adapter_supervisor.py")
-    runner_path = Path(__file__).resolve().with_name("_adapter_runner.py")
     src_dir = Path(__file__).resolve().parents[1]
     max_fsize_bytes = max(512 * 1024 * 1024, min(limits.max_memory_bytes, 2 * 1024 ** 3))
     max_ipc_bytes = max(64 * 1024 * 1024, min(limits.max_memory_bytes // 2, 1024 ** 3))
 
-    with tempfile.TemporaryDirectory(prefix="a4b_adapter_") as tmp_root_str:
+    with tempfile.TemporaryDirectory(prefix=prefix) as tmp_root_str:
         tmp_root = Path(tmp_root_str)
         os.chmod(tmp_root, 0o700)
         sup_dir = tmp_root / "sup"
@@ -1335,16 +1350,13 @@ def _execute_adapter(
             sys.executable,
             "-I",
             str(runner_path),
-            str(src_dir),
-            str(parse_py),
-            str(input_dir),
-            str(ipc_dir),
+            *build_runner_cmd(src_dir, sup_dir, ipc_dir),
         ]
 
         prev_subreaper = _get_child_subreaper()
         subreaper_set = _set_child_subreaper(True)
         if sys.platform.startswith("linux") and not subreaper_set:
-            raise AdapterExecutionError(
+            raise error_cls(
                 "Process-tree containment unavailable: PR_SET_CHILD_SUBREAPER failed on checker",
                 kind="startup_error",
                 timeout_seconds=limits.timeout_seconds,
@@ -1429,7 +1441,7 @@ def _execute_adapter(
 
         stderr_tail = _read_bounded_tail(stderr_log_path)
         if timed_out_by_backstop:
-            raise AdapterExecutionError(
+            raise error_cls(
                 f"Adapter exceeded wall-clock timeout of {limits.timeout_seconds:g}s",
                 kind="timeout",
                 timeout_seconds=limits.timeout_seconds,
@@ -1440,7 +1452,7 @@ def _execute_adapter(
         assert sup_proc is not None
         if sup_proc.returncode != 0:
             sup_err_tail = _read_bounded_tail(sup_err_path)
-            raise AdapterExecutionError(
+            raise error_cls(
                 f"Adapter supervisor failed (exit code {sup_proc.returncode}): {sup_err_tail or 'non-zero supervisor exit'}",
                 kind="startup_error",
                 timeout_seconds=limits.timeout_seconds,
@@ -1450,7 +1462,7 @@ def _execute_adapter(
             )
 
         if leftover_pids:
-            raise AdapterExecutionError(
+            raise error_cls(
                 f"Adapter descendant processes remained alive after cleanup: {leftover_pids}",
                 kind="startup_error",
                 timeout_seconds=limits.timeout_seconds,
@@ -1459,7 +1471,7 @@ def _execute_adapter(
             )
 
         if sup_meta_too_large:
-            raise AdapterExecutionError(
+            raise error_cls(
                 f"Adapter supervisor telemetry exceeded cap of {MAX_ADAPTER_META_BYTES} bytes",
                 kind="startup_error",
                 timeout_seconds=limits.timeout_seconds,
@@ -1468,7 +1480,7 @@ def _execute_adapter(
             )
         if not sup_meta_bytes:
             sup_err_tail = _read_bounded_tail(sup_err_path)
-            raise AdapterExecutionError(
+            raise error_cls(
                 f"Adapter supervisor exited without telemetry: {sup_err_tail or 'empty supervisor pipe'}",
                 kind="startup_error",
                 timeout_seconds=limits.timeout_seconds,
@@ -1479,7 +1491,7 @@ def _execute_adapter(
         try:
             sup_meta = json.loads(sup_meta_bytes.decode("utf-8"), parse_constant=_reject_nonfinite_json_constant)
         except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as exc:
-            raise AdapterExecutionError(
+            raise error_cls(
                 f"Malformed adapter supervisor metadata: {exc}",
                 kind="startup_error",
                 timeout_seconds=limits.timeout_seconds,
@@ -1488,7 +1500,7 @@ def _execute_adapter(
             ) from exc
 
         if not isinstance(sup_meta, dict):
-            raise AdapterExecutionError(
+            raise error_cls(
                 "Malformed adapter supervisor metadata: expected JSON object",
                 kind="startup_error",
                 timeout_seconds=limits.timeout_seconds,
@@ -1516,7 +1528,7 @@ def _execute_adapter(
             or (runner_rc is not None and (isinstance(runner_rc, bool) or not isinstance(runner_rc, int)))
             or (containment_err is not None and (not isinstance(containment_err, str) or not containment_err))
         ):
-            raise AdapterExecutionError(
+            raise error_cls(
                 "Malformed adapter supervisor metadata: invalid field types",
                 kind="startup_error",
                 timeout_seconds=limits.timeout_seconds,
@@ -1525,7 +1537,7 @@ def _execute_adapter(
             )
 
         if containment_err is not None:
-            raise AdapterExecutionError(
+            raise error_cls(
                 containment_err,
                 kind="startup_error",
                 timeout_seconds=limits.timeout_seconds,
@@ -1535,7 +1547,7 @@ def _execute_adapter(
             )
 
         if timed_out_val:
-            raise AdapterExecutionError(
+            raise error_cls(
                 f"Adapter exceeded wall-clock timeout of {limits.timeout_seconds:g}s",
                 kind="timeout",
                 timeout_seconds=limits.timeout_seconds,
@@ -1544,7 +1556,7 @@ def _execute_adapter(
             )
         if tree_oom_val:
             rss_mb = tree_rss_val / (1024 * 1024)
-            raise AdapterExecutionError(
+            raise error_cls(
                 f"Adapter process tree exceeded memory limit ({limits.max_memory_gb:g} GB; observed {rss_mb:.1f} MiB)",
                 kind="oom",
                 timeout_seconds=limits.timeout_seconds,
@@ -1561,7 +1573,7 @@ def _execute_adapter(
                     meta_path, "adapter metadata meta.json", max_bytes=MAX_ADAPTER_META_BYTES
                 )
             except ValueError as exc:
-                raise AdapterExecutionError(
+                raise error_cls(
                     str(exc),
                     kind="invalid_output",
                     timeout_seconds=limits.timeout_seconds,
@@ -1572,7 +1584,7 @@ def _execute_adapter(
             try:
                 loaded_meta = json.loads(meta_bytes.decode("utf-8"), parse_constant=_reject_nonfinite_json_constant)
             except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as exc:
-                raise AdapterExecutionError(
+                raise error_cls(
                     f"Malformed adapter metadata meta.json: {exc}",
                     kind="invalid_output",
                     timeout_seconds=limits.timeout_seconds,
@@ -1581,7 +1593,7 @@ def _execute_adapter(
                     stderr=stderr_tail,
                 ) from exc
             if not isinstance(loaded_meta, dict):
-                raise AdapterExecutionError(
+                raise error_cls(
                     "Malformed adapter metadata meta.json: expected object",
                     kind="invalid_output",
                     timeout_seconds=limits.timeout_seconds,
@@ -1598,13 +1610,15 @@ def _execute_adapter(
                 err_detail = stderr_tail.strip().splitlines()[-1]
             combined_err = f"{err_detail}\n{stderr_tail}"
             err_type = meta.get("error_type")
+            if err_type == "dataset_spec" and error_cls is DeclarativeSpecExecutionError:
+                raise DatasetSpecError(err_detail or "Declarative dataset_spec.yaml failed")
             is_oom = (
                 err_type == "oom"
                 or sig_num in (signal.SIGKILL, signal.SIGABRT)
                 or any(marker in combined_err for marker in _OOM_STDERR_MARKERS)
             )
             if is_oom:
-                raise AdapterExecutionError(
+                raise error_cls(
                     f"Adapter exceeded memory limit ({limits.max_memory_gb:g} GB) or ran out of memory "
                     f"(exit code {runner_rc}): {err_detail or 'memory allocation failed'}",
                     kind="oom",
@@ -1615,7 +1629,7 @@ def _execute_adapter(
                     stderr=stderr_tail,
                 )
             if err_type == "invalid_output":
-                raise AdapterExecutionError(
+                raise error_cls(
                     err_detail or "Adapter produced invalid output",
                     kind="invalid_output",
                     timeout_seconds=limits.timeout_seconds,
@@ -1625,7 +1639,7 @@ def _execute_adapter(
                     stderr=stderr_tail,
                 )
             if err_type == "symlink":
-                raise AdapterExecutionError(
+                raise error_cls(
                     err_detail or "Adapter symlink check failed",
                     kind="symlink",
                     timeout_seconds=limits.timeout_seconds,
@@ -1634,7 +1648,7 @@ def _execute_adapter(
                     signal_num=sig_num,
                     stderr=stderr_tail,
                 )
-            raise AdapterExecutionError(
+            raise error_cls(
                 f"Adapter exited with code {runner_rc}: {err_detail or 'non-zero exit'}",
                 kind="exit_error",
                 timeout_seconds=limits.timeout_seconds,
@@ -1644,6 +1658,145 @@ def _execute_adapter(
                 stderr=stderr_tail,
             )
 
+        return read_result(ipc_dir, meta, max_ipc_bytes, runner_rc, stderr_tail)
+
+
+def _execute_dataset_spec_supervised(
+    dataset_dir: Path,
+    input_dir: Path,
+    manifest: dict[str, Any],
+    *,
+    repo_root: Path | None,
+    max_raw_bytes: int | None,
+    max_decompressed_bytes: int,
+    limits: AdapterLimits,
+) -> tuple[pd.DataFrame, pd.DataFrame, list[dict[str, str]]]:
+    """Execute declarative `dataset_spec.yaml` inside `_adapter_supervisor.py` with wall-clock and memory limits."""
+    runner_path = Path(__file__).resolve().with_name("_spec_runner.py")
+
+    def _build_cmd(src_dir: Path, sup_dir: Path, ipc_dir: Path) -> list[str]:
+        spec_input_path = sup_dir / "spec_input.json"
+        spec_input_path.write_text(
+            json.dumps(
+                {
+                    "dataset_dir": str(dataset_dir),
+                    "input_dir": str(input_dir),
+                    "manifest": manifest,
+                    "repo_root": str(repo_root) if repo_root is not None else None,
+                    "max_raw_bytes": max_raw_bytes,
+                    "max_decompressed_bytes": int(max_decompressed_bytes),
+                }
+            ),
+            encoding="utf-8",
+        )
+        return [str(src_dir), str(spec_input_path), str(ipc_dir)]
+
+    def _read_result(
+        ipc_dir: Path, meta: dict[str, Any], max_ipc_bytes: int, runner_rc: int | None, stderr_tail: str
+    ) -> tuple[pd.DataFrame, pd.DataFrame, list[dict[str, str]]]:
+        samples_info = meta.get("samples")
+        matrix_info = meta.get("matrix")
+        excl_name = meta.get("exclusions_file")
+        if not isinstance(samples_info, dict) or not isinstance(matrix_info, dict) or not isinstance(excl_name, str):
+            raise DeclarativeSpecExecutionError(
+                "Spec runner metadata missing samples/matrix/exclusions descriptors",
+                kind="invalid_output",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                returncode=runner_rc,
+                stderr=stderr_tail,
+            )
+        samples_df = _read_ipc_frame(ipc_dir, "samples.parquet", samples_info, max_ipc_bytes=max_ipc_bytes)
+        matrix_df = _read_ipc_frame(ipc_dir, "matrix.parquet", matrix_info, max_ipc_bytes=max_ipc_bytes)
+        excl_bytes = _read_untrusted_file(ipc_dir / excl_name, "spec exclusions.json", max_bytes=max_ipc_bytes)
+        exclusions = json.loads(excl_bytes.decode("utf-8"))
+        if not isinstance(exclusions, list):
+            raise DeclarativeSpecExecutionError(
+                "Spec runner exclusions.json must be a JSON list",
+                kind="invalid_output",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                returncode=runner_rc,
+                stderr=stderr_tail,
+            )
+        return samples_df, matrix_df, exclusions
+
+    return _run_supervised_ipc(
+        runner_path=runner_path,
+        build_runner_cmd=_build_cmd,
+        limits=limits,
+        root=repo_root,
+        prefix="a4b_spec_",
+        error_cls=DeclarativeSpecExecutionError,
+        read_result=_read_result,
+    )
+
+
+def _execute_adapter(
+    parse_py: Path,
+    input_dir: Path,
+    *,
+    repo_root: Path | None = None,
+    timeout_seconds: float | None = None,
+    max_memory_gb: float | None = None,
+    containment_info: dict[str, Any] | None = None,
+    reader_reports: list[dict[str, Any]] | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Execute `parse.py` inside a supervised `python -I` subprocess with full process-tree and memory bounds."""
+    ds_dir_raw = parse_py.parent
+    hijack_err = _check_dataset_root_hijack(ds_dir_raw)
+    if hijack_err:
+        raise AdapterExecutionError(hijack_err, kind="startup_error")
+
+    if repo_root is not None:
+        root: Path | None = Path(repo_root).resolve()
+    else:
+        try:
+            root = find_repo_root(None)
+        except FileNotFoundError:
+            root = None
+    ds_resolved = ds_dir_raw.resolve()
+    if root is not None and (root == ds_resolved or ds_resolved in root.parents):
+        raise AdapterExecutionError(
+            f"Dataset directory '{ds_resolved}' cannot act as repository root '{root}'",
+            kind="startup_error",
+        )
+    if repo_root is None:
+        mismatch_err = _check_dataset_checkout_mismatch(ds_resolved, root)
+        if mismatch_err:
+            raise AdapterExecutionError(mismatch_err, kind="startup_error")
+    limits = load_adapter_limits(root, timeout_seconds=timeout_seconds, max_memory_gb=max_memory_gb)
+
+    try:
+        read_regular_file(parse_py)
+    except FileNotFoundError as exc:
+        raise AdapterExecutionError(f"Missing adapter file: {parse_py}", kind="startup_error") from exc
+    except ValueError as exc:
+        if parse_py.is_symlink() or "is a symlink" in str(exc):
+            raise AdapterExecutionError(f"Refusing parse.py that is a symlink: {parse_py}", kind="symlink") from exc
+        raise AdapterExecutionError(f"Refusing non-regular adapter file: {parse_py}", kind="startup_error") from exc
+    except OSError as exc:
+        raise AdapterExecutionError(f"Cannot open adapter file {parse_py}: {exc}", kind="startup_error") from exc
+
+    try:
+        in_st = os.lstat(input_dir)
+    except FileNotFoundError as exc:
+        raise AdapterExecutionError(f"Missing input_dir: {input_dir}", kind="startup_error") from exc
+    except OSError as exc:
+        raise AdapterExecutionError(f"Cannot stat input_dir {input_dir}: {exc}", kind="startup_error") from exc
+    if stat.S_ISLNK(in_st.st_mode):
+        raise AdapterExecutionError(f"Refusing input_dir that is a symlink: {input_dir}", kind="symlink")
+    if not stat.S_ISDIR(in_st.st_mode):
+        raise AdapterExecutionError(f"Invalid input_dir (not a directory): {input_dir}", kind="startup_error")
+
+    runner_path = Path(__file__).resolve().with_name("_adapter_runner.py")
+
+    def _build_cmd(src_dir: Path, _sup_dir: Path, ipc_dir: Path) -> list[str]:
+        return [str(src_dir), str(parse_py), str(input_dir), str(ipc_dir)]
+
+    def _read_result(
+        ipc_dir: Path, meta: dict[str, Any], max_ipc_bytes: int, runner_rc: int | None, stderr_tail: str
+    ) -> tuple[pd.DataFrame, pd.DataFrame]:
         samples_info = meta.get("samples")
         matrix_info = meta.get("matrix")
         if not isinstance(samples_info, dict) or not isinstance(matrix_info, dict):
@@ -1709,6 +1862,17 @@ def _execute_adapter(
             if reader_reports is not None:
                 reader_reports.extend(loaded_reports)
         return samples_df, matrix_df
+
+    return _run_supervised_ipc(
+        runner_path=runner_path,
+        build_runner_cmd=_build_cmd,
+        limits=limits,
+        root=root,
+        prefix="a4b_adapter_",
+        containment_info=containment_info,
+        error_cls=AdapterExecutionError,
+        read_result=_read_result,
+    )
 
 
 def _detect_undeclared_technical_replicates(
@@ -1787,55 +1951,82 @@ def _detect_undeclared_technical_replicates(
     return errs, None
 
 
-def _is_rebound(fn: ast.FunctionDef, name: str) -> bool:
-    """True when `name` is assigned, deleted, imported, defined or taken as another parameter anywhere in `fn`."""
-    first = (fn.args.posonlyargs + fn.args.args)[0]
-    for n in ast.walk(fn):
-        if (
-            (isinstance(n, ast.Name) and n.id == name and isinstance(n.ctx, (ast.Store, ast.Del)))
-            or (isinstance(n, ast.arg) and n.arg == name and n is not first)
-            or (isinstance(n, (ast.ExceptHandler, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.name == name)
-            or (isinstance(n, ast.alias) and (n.asname or n.name.split(".")[0]) == name)
-            or (isinstance(n, (ast.MatchAs, ast.MatchStar)) and n.name == name)
-            or (isinstance(n, ast.MatchMapping) and n.rest == name)
-        ):
-            return True
-    return False
-
-
 def _undeclared_reads(parse_py: Path, manifest: dict[str, Any], *, source: str | None = None) -> list[str]:
-    """Every sdk reader (read_tsv, read_csv, read_excel, read_10x_*) call in parse.py is direct, without * or **, passes
-    load_dataset's own first parameter unchanged as the folder, and names as a string literal every file listed in
-    manifest sources, so each file the adapter reads through the sdk is pinned by sha256 and checked to exist without
-    running parse.py. A read_excel call also gives its sheet and cell range literally, matching a `sheets` entry of that
-    source, and `header`, when given, as the literal True or False. Other ways of reading a file are the AST lint's job,
-    not this check's."""
+    """Every sdk reader and declared library reader call in parse.py is direct, without * or **, passes
+    load_dataset's own first parameter unchanged, and names as a string literal every file listed in
+    manifest sources, so each file the adapter reads is pinned by sha256 and checked to exist without
+    running parse.py."""
     sources = {src["local_name"]: src for src in manifest.get("sources", [])}
     text = source if source is not None else read_regular_file(parse_py).decode("utf-8")
     tree = ast.parse(text)
     top_level_ids = {id(stmt) for stmt in tree.body}
+    sdk_aliases: set[str] = set()
     alias_targets: dict[str, set[str]] = {}
     alias_lines: dict[str, list[int]] = {}
+    declared_module_aliases: dict[str, str] = {}
+    declared_alias_lines: dict[str, list[int]] = {}
+    direct_declared_readers: dict[str, str] = {}
+    direct_declared_lines: dict[str, list[int]] = {}
     other_bindings: dict[str, int] = {}
     errors: list[str] = []
 
     for n in ast.walk(tree):
         if isinstance(n, ast.ImportFrom):
-            for a in n.names:
-                local = a.asname or a.name
-                if a.name in SDK_READER_PARAMS:
-                    alias_targets.setdefault(local, set()).add(a.name)
-                    alias_lines.setdefault(local, []).append(n.lineno)
-                    if id(n) not in top_level_ids:
-                        errors.append(
-                            f"Line {n.lineno}: import of a4b.sdk reader '{a.name}' must be at module top level"
-                        )
-                else:
-                    other_bindings.setdefault(local, n.lineno)
+            mod = n.module or ""
+            top = mod.split(".")[0]
+            if mod == "a4b":
+                for a in n.names:
+                    local = a.asname or a.name
+                    if a.name == "sdk":
+                        sdk_aliases.add(local)
+                    else:
+                        other_bindings.setdefault(local, n.lineno)
+            elif mod == "a4b.sdk":
+                for a in n.names:
+                    local = a.asname or a.name
+                    if a.name in SDK_READER_PARAMS:
+                        alias_targets.setdefault(local, set()).add(a.name)
+                        alias_lines.setdefault(local, []).append(n.lineno)
+                        if id(n) not in top_level_ids:
+                            errors.append(
+                                f"Line {n.lineno}: import of a4b.sdk reader '{a.name}' must be at module top level"
+                            )
+                    else:
+                        other_bindings.setdefault(local, n.lineno)
+            elif top in IMPORT_ROOT_TO_REVIEWED_PKG and IMPORT_ROOT_TO_REVIEWED_PKG[top] not in BASELINE_REVIEWED_PACKAGES:
+                for a in n.names:
+                    if a.name == "*":
+                        continue
+                    local = a.asname or a.name
+                    submod_target = DECLARED_SUBMODULE_TRANSITIONS.get((mod, a.name))
+                    canonical = f"{mod}.{a.name}"
+                    if submod_target is not None:
+                        declared_module_aliases[local] = submod_target
+                        declared_alias_lines.setdefault(local, []).append(n.lineno)
+                    elif canonical in DECLARED_READER_SPECS and a.name != "open":
+                        direct_declared_readers[local] = canonical
+                        direct_declared_lines.setdefault(local, []).append(n.lineno)
+                    else:
+                        other_bindings.setdefault(local, n.lineno)
+            else:
+                for a in n.names:
+                    if a.name != "*":
+                        other_bindings.setdefault(a.asname or a.name, n.lineno)
         elif isinstance(n, ast.Import):
             for a in n.names:
                 local = a.asname or a.name.split(".")[0]
-                other_bindings.setdefault(local, n.lineno)
+                top = a.name.split(".")[0]
+                if a.name == "a4b.sdk" and a.asname:
+                    sdk_aliases.add(a.asname)
+                elif (
+                    top in IMPORT_ROOT_TO_REVIEWED_PKG
+                    and IMPORT_ROOT_TO_REVIEWED_PKG[top] not in BASELINE_REVIEWED_PACKAGES
+                    and a.name in DECLARED_ALLOWED_MODULES
+                ):
+                    declared_module_aliases[local] = a.name if a.asname else top
+                    declared_alias_lines.setdefault(local, []).append(n.lineno)
+                else:
+                    other_bindings.setdefault(local, n.lineno)
 
     rebound_names: set[str] = set()
     for n in ast.walk(tree):
@@ -1846,10 +2037,16 @@ def _undeclared_reads(parse_py: Path, manifest: dict[str, Any], *, source: str |
         elif isinstance(n, ast.arg):
             rebound_names.add(n.arg)
 
-    aliases: dict[str, str] = {}
+    sdk_direct_readers: dict[str, str] = {}
     for local, targets in sorted(alias_targets.items()):
         lines = alias_lines[local]
-        if len(targets) > 1 or len(lines) > 1 or local in other_bindings:
+        if (
+            len(targets) > 1
+            or len(lines) > 1
+            or local in other_bindings
+            or local in declared_module_aliases
+            or local in direct_declared_readers
+        ):
             errors.append(
                 f"Line {lines[-1]}: conflicting or duplicate alias '{local}' for a4b.sdk reader ({sorted(targets)})"
             )
@@ -1857,9 +2054,23 @@ def _undeclared_reads(parse_py: Path, manifest: dict[str, Any], *, source: str |
         if local in rebound_names:
             errors.append(f"Line {lines[0]}: a4b.sdk reader alias '{local}' must not be reassigned or shadowed")
             continue
-        target = next(iter(targets))
-        if local != target:
-            aliases[local] = target
+        sdk_direct_readers[local] = next(iter(targets))
+
+    non_declared_bindings = set(other_bindings) | rebound_names | set(alias_targets) | sdk_aliases
+    safe_declared_module_aliases = {
+        local: target
+        for local, target in declared_module_aliases.items()
+        if len(declared_alias_lines.get(local, [])) == 1
+        and local not in non_declared_bindings
+        and local not in direct_declared_readers
+    }
+    safe_direct_declared_readers = {
+        local: target
+        for local, target in direct_declared_readers.items()
+        if len(direct_declared_lines.get(local, [])) == 1
+        and local not in non_declared_bindings
+        and local not in declared_module_aliases
+    }
 
     calls = {id(n.func): n for n in ast.walk(tree) if isinstance(n, ast.Call)}
     load_fn = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "load_dataset"), None)
@@ -1872,14 +2083,41 @@ def _undeclared_reads(parse_py: Path, manifest: dict[str, Any], *, source: str |
         in_load_fn = {id(n) for n in ast.walk(load_fn)}
         if load_fn.decorator_list or any(isinstance(n, ast.Name) and n.id == "load_dataset" for n in ast.walk(tree)):
             errors.append("parse.py must not decorate, call, reference or reassign load_dataset, so its folder argument stays the one given")
-        if _is_rebound(load_fn, folder):
+        if is_param_rebound(load_fn, folder):
             errors.append(f"load_dataset's parameter '{folder}' must not be reassigned, so the reads cannot leave the input folder")
     for node in ast.walk(tree):
-        if isinstance(node, ast.Attribute) and node.attr in SDK_READER_PARAMS:
+        reader: str | None = None
+        if (
+            isinstance(node, ast.Attribute)
+            and isinstance(node.value, ast.Name)
+            and node.value.id in sdk_aliases
+            and node.attr in SDK_READER_PARAMS
+        ):
             reader = node.attr
-        elif isinstance(node, ast.Name) and (node.id in SDK_READER_PARAMS or node.id in aliases):
-            reader = aliases.get(node.id, node.id)
+        elif isinstance(node, ast.Name) and node.id in sdk_direct_readers:
+            reader = sdk_direct_readers[node.id]
         else:
+            canonical_declared: str | None = None
+            if isinstance(node, ast.Attribute):
+                resolved = resolve_declared_attr_chain(node, safe_declared_module_aliases)
+                if resolved is not None and resolved[0] == "export" and resolved[1] in DECLARED_READER_SPECS:
+                    canonical_declared = resolved[1]
+            elif isinstance(node, ast.Name) and node.id in safe_direct_declared_readers:
+                canonical_declared = safe_direct_declared_readers[node.id]
+            if canonical_declared is None:
+                continue
+            call = calls.get(id(node))
+            if call is None:
+                errors.append(f"Line {node.lineno}: {canonical_declared} may only be called directly, not assigned or passed")
+                continue
+            rel_path, decl_err = validate_declared_reader_call(call, canonical_declared, folder, in_load_fn)
+            if decl_err:
+                errors.append(decl_err)
+            elif rel_path is not None and rel_path not in sources:
+                errors.append(
+                    f"Line {node.lineno}: parse.py reads '{rel_path}', which is not listed in manifest.yaml sources, "
+                    "so it is neither pinned by sha256 nor checked to exist"
+                )
             continue
         call = calls.get(id(node))
         if call is None:
@@ -2124,6 +2362,151 @@ def _validate_manifest_sources(manifest: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _validate_manifest_defects(manifest: dict[str, Any]) -> list[str]:
+    """Validate manifest.defects invariants beyond JSON Schema (non-blank strings, unique columns, bounded counts)."""
+    defects = manifest.get("defects")
+    if not defects:
+        return []
+    errors: list[str] = []
+    for idx, defect in enumerate(defects):
+        prefix = f"manifest.defects[{idx}]"
+        cols = defect.get("columns", [])
+        seen_cols: set[str] = set()
+        for c_idx, col in enumerate(cols):
+            if not isinstance(col, str) or not col.strip():
+                errors.append(f"{prefix}.columns[{c_idx}]: column name must be a non-empty string")
+            elif col in seen_cols:
+                errors.append(f"{prefix}.columns: duplicate column {col!r}")
+            else:
+                seen_cols.add(col)
+
+        evidence = defect.get("evidence")
+        if not isinstance(evidence, str) or not evidence.strip():
+            errors.append(f"{prefix}.evidence: must be a non-empty string")
+
+        affected_cells = defect.get("affected_cells")
+        if isinstance(affected_cells, bool) or not isinstance(affected_cells, int) or affected_cells < 1:
+            errors.append(f"{prefix}.affected_cells: must be an integer >= 1")
+
+        if "affected_features" in defect:
+            af = defect["affected_features"]
+            if isinstance(af, bool) or not isinstance(af, int) or af < 1:
+                errors.append(f"{prefix}.affected_features: must be an integer >= 1")
+
+        handling = defect.get("handling")
+        rec = defect.get("reconstruction")
+        if handling == "reconstructed":
+            if not isinstance(rec, dict):
+                errors.append(f"{prefix}: handling='reconstructed' requires 'reconstruction' metadata")
+                continue
+            if rec.get("value_status_label") != "reconstructed":
+                errors.append(
+                    f"{prefix}.reconstruction.value_status_label: must be 'reconstructed', got {rec.get('value_status_label')!r}"
+                )
+            method = rec.get("method")
+            if not isinstance(method, str) or not method.strip():
+                errors.append(f"{prefix}.reconstruction.method: must be a non-empty string")
+
+            t_col = rec.get("target_column")
+            t_cols = rec.get("target_columns")
+            if t_col is None and t_cols is None:
+                errors.append(f"{prefix}.reconstruction: must specify 'target_column' or 'target_columns'")
+            else:
+                targets: list[str] = []
+                if t_col is not None:
+                    if not isinstance(t_col, str) or not t_col.strip():
+                        errors.append(f"{prefix}.reconstruction.target_column: must be a non-empty string")
+                    else:
+                        targets.append(t_col)
+                if t_cols is not None:
+                    if not isinstance(t_cols, list) or not t_cols:
+                        errors.append(f"{prefix}.reconstruction.target_columns: must be a non-empty list")
+                    else:
+                        seen_t: set[str] = set()
+                        for t_idx, tc in enumerate(t_cols):
+                            if not isinstance(tc, str) or not tc.strip():
+                                errors.append(f"{prefix}.reconstruction.target_columns[{t_idx}]: must be a non-empty string")
+                            elif tc in seen_t:
+                                errors.append(f"{prefix}.reconstruction.target_columns: duplicate column {tc!r}")
+                            else:
+                                seen_t.add(tc)
+                                targets.append(tc)
+                if t_col is not None and t_cols is not None and t_col not in t_cols:
+                    errors.append(
+                        f"{prefix}.reconstruction: target_column {t_col!r} is inconsistent with target_columns {t_cols!r}"
+                    )
+                for tc in targets:
+                    if seen_cols and tc not in seen_cols:
+                        errors.append(
+                            f"{prefix}.reconstruction: target {tc!r} is not listed in defect.columns {cols!r}"
+                        )
+
+            cells_rec = rec.get("cells_reconstructed")
+            if isinstance(cells_rec, bool) or not isinstance(cells_rec, int) or cells_rec < 1:
+                errors.append(f"{prefix}.reconstruction.cells_reconstructed: must be an integer >= 1")
+            elif isinstance(affected_cells, int) and not isinstance(affected_cells, bool) and cells_rec > affected_cells:
+                errors.append(
+                    f"{prefix}.reconstruction.cells_reconstructed ({cells_rec}) exceeds affected_cells ({affected_cells})"
+                )
+
+            for opt_key in ("unrecoverable_action", "note"):
+                if opt_key in rec:
+                    opt_val = rec[opt_key]
+                    if not isinstance(opt_val, str) or not opt_val.strip():
+                        errors.append(f"{prefix}.reconstruction.{opt_key}: must be a non-empty string")
+        elif rec is not None:
+            errors.append(f"{prefix}: reconstruction metadata is only allowed when handling='reconstructed'")
+    return errors
+
+
+def _summarize_manifest_defects(manifest: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Return (structured defect summaries, soft_flags notes) for declared manifest.defects."""
+    defects = manifest.get("defects") or []
+    summaries: list[dict[str, Any]] = []
+    flags: list[str] = []
+    for idx, defect in enumerate(defects):
+        cols = list(defect["columns"])
+        entry: dict[str, Any] = {
+            "kind": defect["kind"],
+            "columns": cols,
+            "affected_cells": int(defect["affected_cells"]),
+            "handling": defect["handling"],
+            "evidence": defect["evidence"],
+        }
+        if "affected_features" in defect:
+            entry["affected_features"] = int(defect["affected_features"])
+        cols_preview = ", ".join(cols[:4]) + (f" (+{len(cols) - 4} more)" if len(cols) > 4 else "")
+        if "reconstruction" in defect:
+            rec = defect["reconstruction"]
+            rec_out: dict[str, Any] = {
+                "method": rec["method"],
+                "value_status_label": rec["value_status_label"],
+                "cells_reconstructed": int(rec["cells_reconstructed"]),
+            }
+            if "target_column" in rec:
+                rec_out["target_column"] = rec["target_column"]
+            if "target_columns" in rec:
+                rec_out["target_columns"] = list(rec["target_columns"])
+            if "unrecoverable_action" in rec:
+                rec_out["unrecoverable_action"] = rec["unrecoverable_action"]
+            if "note" in rec:
+                rec_out["note"] = rec["note"]
+            entry["reconstruction"] = rec_out
+            flags.append(
+                f"dataset_defect[{idx}]: {defect['kind']} on [{cols_preview}] "
+                f"({entry['affected_cells']} affected cells; handling=reconstructed, "
+                f"cells_reconstructed={rec_out['cells_reconstructed']}, "
+                f"value_status_label={rec_out['value_status_label']})"
+            )
+        else:
+            flags.append(
+                f"dataset_defect[{idx}]: {defect['kind']} on [{cols_preview}] "
+                f"({entry['affected_cells']} affected cells; handling={entry['handling']})"
+            )
+        summaries.append(entry)
+    return summaries, flags
+
+
 def _size_tier_cap(kind: str | None) -> int:
     if kind == "contributor_sample_sheet":
         return MAX_COMMITTED_SAMPLE_SHEET_BYTES
@@ -2217,8 +2600,76 @@ def _prepared_execution_input_dir(ddir: Path, in_dir: Path, manifest: dict[str, 
         yield staged
 
 
+_GROUP_ID_FIELDS = ("donor_pool_id", "shared_control_group_id")
+_GROUP_ID_SEPARATORS = (":", "_", ".")
+
+
+def _has_dataset_scope_prefix(value: str, dataset_id: str) -> bool:
+    return any(value.startswith(f"{dataset_id}{sep}") and len(value) > len(dataset_id) + 1 for sep in _GROUP_ID_SEPARATORS)
+
+
+def _validate_contrast_group_ids(
+    cdoc: dict[str, Any],
+    ds_id: str,
+    label: str,
+    *,
+    check_prefix: bool = True,
+) -> list[str]:
+    """Require non-null group IDs to carry their dataset_id prefix unless an explicit cross-dataset link is declared."""
+    errors: list[str] = []
+    cross_links = cdoc.get("cross_dataset_links")
+    if cross_links is not None:
+        if not isinstance(cross_links, dict):
+            return [f"{label}: cross_dataset_links must be a mapping"]
+        unknown = sorted(set(cross_links) - set(_GROUP_ID_FIELDS))
+        if unknown:
+            errors.append(f"{label}: unknown cross_dataset_links field(s) {unknown}")
+
+    for field in _GROUP_ID_FIELDS:
+        raw_val = cdoc.get(field)
+        link_spec = cross_links.get(field) if isinstance(cross_links, dict) else None
+        if raw_val is None:
+            if link_spec is not None:
+                errors.append(f"{label}: cross_dataset_links.{field} requires a non-null {field}")
+            continue
+        if not isinstance(raw_val, str) or not raw_val.strip():
+            errors.append(f"{label}: {field} must be a non-empty string or null, got {raw_val!r}")
+            continue
+        if raw_val != raw_val.strip():
+            errors.append(f"{label}: {field} {raw_val!r} must not have leading or trailing whitespace")
+            continue
+
+        if link_spec is not None:
+            if not isinstance(link_spec, dict):
+                errors.append(f"{label}: cross_dataset_links.{field} must be a mapping")
+                continue
+            linked_raw = link_spec.get("linked_dataset_id")
+            reason_raw = link_spec.get("reason")
+            if not isinstance(linked_raw, str) or not linked_raw.strip():
+                errors.append(f"{label}: cross_dataset_links.{field}.linked_dataset_id must be a non-empty string")
+                continue
+            if not isinstance(reason_raw, str) or not reason_raw.strip():
+                errors.append(f"{label}: cross_dataset_links.{field}.reason must be a non-empty string")
+                continue
+            linked_ds = linked_raw.strip()
+            if linked_ds == ds_id:
+                errors.append(f"{label}: cross_dataset_links.{field}.linked_dataset_id cannot equal own dataset_id '{ds_id}'")
+                continue
+            if not _has_dataset_scope_prefix(raw_val, linked_ds):
+                errors.append(
+                    f"{label}: {field} '{raw_val}' with cross_dataset_links.{field}.linked_dataset_id='{linked_ds}' "
+                    f"must start with '{linked_ds}:', '{linked_ds}_', or '{linked_ds}.'"
+                )
+        elif check_prefix and not _has_dataset_scope_prefix(raw_val, ds_id):
+            errors.append(
+                f"{label}: {field} '{raw_val}' must start with own dataset_id prefix "
+                f"('{ds_id}:', '{ds_id}_', or '{ds_id}.') unless cross_dataset_links.{field} is declared"
+            )
+    return errors
+
+
 def load_dataset_docs(ddir: Path, root: Path) -> tuple[dict[str, Any], list[dict[str, Any]], list[str]]:
-    """Load and schema-validate manifest.yaml and contrasts/*.yaml, and check that each contrast's dataset_id is the
+    """Load and schema-validate manifest.yaml, optional dataset_spec.yaml, and contrasts/*.yaml, and check that each contrast's dataset_id is the
     manifest's and its contrast_id is '<dataset_id>.<file name>' (the paper link check finds a contrast by splitting
     its ID on the first dot). Returns (manifest, contrasts, errors)."""
     errors: list[str] = []
@@ -2226,17 +2677,28 @@ def load_dataset_docs(ddir: Path, root: Path) -> tuple[dict[str, Any], list[dict
     if hijack_err:
         errors.append(hijack_err)
     manifest, yaml_error = _read_yaml(ddir / "manifest.yaml", "manifest.yaml")
+    spec_file_present = (ddir / DATASET_SPEC_FILENAME).exists() or (ddir / DATASET_SPEC_FILENAME).is_symlink()
+    parse_file_present = (ddir / "parse.py").exists() or (ddir / "parse.py").is_symlink()
     if yaml_error:
         errors.append(yaml_error)
     else:
+        if isinstance(manifest, dict):
+            has_spec = "dataset_spec" in manifest or spec_file_present
+            if has_spec and ("parser" in manifest or parse_file_present):
+                errors.append(
+                    f"{DATASET_SPEC_FILENAME} and parse.py/parser are mutually exclusive; remove parse.py and manifest.parser"
+                )
+            if has_spec and "route_c" in manifest:
+                errors.append(f"{DATASET_SPEC_FILENAME} and route_c are mutually exclusive")
         for serr in load_and_validate(manifest, "dataset_manifest.schema.json", root):
             errors.append(f"SCHEMA[manifest.yaml]: {serr}")
         if not errors:
             has_route_c = "route_c" in manifest
             has_parser = "parser" in manifest
+            is_declarative = is_declarative_dataset_dir(ddir, manifest if isinstance(manifest, dict) else None)
             if has_route_c and has_parser:
                 errors.append("SCHEMA[manifest.yaml]: manifest must not declare 'parser' when 'route_c' is present")
-            elif not has_route_c and not has_parser:
+            elif not has_route_c and not is_declarative and not has_parser:
                 errors.append("SCHEMA[manifest.yaml]: missing required property 'parser'")
             if not has_route_c and (not isinstance(manifest.get("sources"), list) or not manifest["sources"]):
                 errors.append("SCHEMA[manifest.yaml]: missing required property 'sources'")
@@ -2253,12 +2715,24 @@ def load_dataset_docs(ddir: Path, root: Path) -> tuple[dict[str, Any], list[dict
                     errors.append(f"ROUTE_C[manifest.yaml]: {exc}")
             if manifest.get("sources"):
                 errors.extend(_validate_manifest_sources(manifest))
+            errors.extend(_validate_manifest_defects(manifest))
+            errors.extend(validate_manifest_tools_used(manifest))
+        if not errors and is_declarative_dataset_dir(ddir, manifest if isinstance(manifest, dict) else None):
+            _, spec_errors = load_dataset_spec(ddir, manifest, root)
+            errors.extend(spec_errors)
     manifest_ok = not errors
 
     contrasts_dir = ddir / "contrasts"
     contrast_files = sorted(contrasts_dir.glob("*.yaml")) if contrasts_dir.exists() else []
     if not contrast_files:
         errors.append("Dataset must define at least one named comparison in contrasts/*.yaml")
+
+    resolved_dir = ddir.resolve()
+    folder_mismatch = (
+        manifest_ok
+        and resolved_dir.parent.name == "datasets"
+        and manifest["dataset_id"] != resolved_dir.name
+    )
 
     contrast_docs: list[dict[str, Any]] = []
     for cf in contrast_files:
@@ -2273,127 +2747,27 @@ def load_dataset_docs(ddir: Path, root: Path) -> tuple[dict[str, Any], list[dict
                 contrast_errors.append(f"{cf.name}: dataset_id '{cdoc['dataset_id']}' differs from manifest.yaml dataset_id '{ds_id}'")
             if cdoc["contrast_id"] != f"{ds_id}.{cf.stem}":
                 contrast_errors.append(f"{cf.name}: contrast_id '{cdoc['contrast_id']}' must be '{ds_id}.{cf.stem}' (dataset_id, a dot, the file name)")
+            contrast_errors.extend(
+                _validate_contrast_group_ids(cdoc, ds_id, cf.name, check_prefix=not folder_mismatch)
+            )
         errors.extend(contrast_errors)
         contrast_docs.append(cdoc)
     return manifest, contrast_docs, errors
 
 
-def check_dataset_dir(
-    dataset_dir: str | Path,
-    input_dir: str | Path | None = None,
-    repo_root: Path | None = None,
-    execute_untrusted: bool = False,
-    static_only: bool = False,
-    timeout_seconds: float | None = None,
-    max_memory_gb: float | None = None,
-    out_dir: str | Path | None = None,
-    resource_path: str | Path | None = None,
+def _verify_manifest_sources_on_disk(
+    ddir: Path,
+    in_dir: Path,
+    manifest: dict[str, Any],
     *,
-    extract_route_c: bool = True,
-) -> tuple[CheckResult, tuple[pd.DataFrame, pd.DataFrame] | None]:
-    """Run Layer-0 Schema + AST lint + Layer-3 SHA256 checks, and (only when `execute_untrusted=True`
-    inside a container or explicit author opt-in, or on trusted Route C connectors when `extract_route_c=True`)
-    run Layers 4-6 checks.
-    """
-    def _fail_early(result: CheckResult) -> tuple[CheckResult, None]:
-        if out_dir is not None and execute_untrusted:
-            remove_reader_exclusions_csv(out_dir)
-        return result, None
-
-    raw_ddir = Path(dataset_dir)
-    raw_in_dir = Path(input_dir) if input_dir is not None else (raw_ddir / "fixtures")
-    if raw_ddir.is_symlink():
-        return _fail_early(CheckResult(False, [f"Refusing dataset_dir that is a symlink: {raw_ddir}"]))
-    hijack_err = _check_dataset_root_hijack(raw_ddir)
-    if hijack_err:
-        return _fail_early(CheckResult(False, [hijack_err]))
-    if raw_in_dir.is_symlink():
-        return _fail_early(CheckResult(False, [f"Refusing input_dir that is a symlink: {raw_in_dir}"]))
-    if (raw_ddir / "parse.py").is_symlink():
-        return _fail_early(CheckResult(False, [f"Refusing parse.py that is a symlink: {raw_ddir / 'parse.py'}"]))
-    if input_dir is not None and raw_in_dir.exists() and not raw_in_dir.is_dir():
-        return _fail_early(CheckResult(False, [f"input_dir is not a directory: {raw_in_dir}"]))
-
-    ddir = raw_ddir.resolve()
-    in_dir = raw_in_dir.resolve()
-    root = find_repo_root(repo_root) if repo_root is not None else find_repo_root(None)
-    if root == ddir or ddir in root.parents:
-        return _fail_early(CheckResult(False, [f"Dataset directory '{ddir}' cannot act as repository root '{root}'"]))
-    if repo_root is None:
-        mismatch_err = _check_dataset_checkout_mismatch(ddir, root)
-        if mismatch_err:
-            return _fail_early(CheckResult(False, [mismatch_err]))
-    limits = load_adapter_limits(root, timeout_seconds=timeout_seconds, max_memory_gb=max_memory_gb)
-    reg = Registry.load(root)
-
-    flags: list[str] = []
-    not_run: list[str] = []
-    unresolved: list[str] = []
-
-    manifest_path = ddir / "manifest.yaml"
-    parse_py = ddir / "parse.py"
-    if not manifest_path.exists() or manifest_path.is_symlink():
-        return _fail_early(CheckResult(False, ["Missing manifest.yaml or parse.py"]))
-
-    manifest, contrast_docs, errors = load_dataset_docs(ddir, root)
-    is_route_c = isinstance(manifest, dict) and "route_c" in manifest
-    if not is_route_c and not parse_py.exists():
-        return _fail_early(CheckResult(False, ["Missing manifest.yaml or parse.py"]))
-
-    # Inside a repository's datasets/ folder the folder name is the ID that links use to find the dataset
-    if ddir.parent.name != "datasets":
-        _not_run(
-            not_run, flags, "dataset_id_folder_check",
-            f"manifest.yaml dataset_id was not compared with the folder name because '{ddir.name}' is not inside a folder named 'datasets'",
-        )
-    elif not errors and manifest["dataset_id"] != ddir.name:
-        errors.append(f"manifest.yaml dataset_id '{manifest['dataset_id']}' differs from its folder name '{ddir.name}'")
-
-    if is_route_c:
-        for path_label, raw_p in (("dataset_dir", raw_ddir), ("input_dir", raw_in_dir)):
-            try:
-                assert_no_symlink_components(raw_p)
-            except ValueError as exc:
-                errors.append(f"ROUTE_C[{path_label}]: {exc}")
-        if parse_py.exists() or parse_py.is_symlink():
-            errors.append("ROUTE_C: Route C dataset must not contain parse.py (untrusted contributor code is forbidden)")
-        if not errors:
-            from a4b.route_c import RouteCError, _load_samples_tsv
-
-            rc_spec = manifest["route_c"]
-            try:
-                _load_samples_tsv(
-                    ddir,
-                    rc_spec.get("samples_file", "samples.tsv"),
-                    provider=rc_spec["provider"],
-                    sample_id_column=rc_spec.get("sample_id_column"),
-                )
-            except (RouteCError, OSError, ValueError) as exc:
-                errors.append(f"ROUTE_C[samples]: {exc}")
-    else:
-        # Stage 1: AST hygiene check
-        try:
-            parse_source = read_regular_file(parse_py).decode("utf-8")
-        except FileNotFoundError:
-            return _fail_early(CheckResult(False, ["Missing manifest.yaml or parse.py"]))
-        except UnicodeDecodeError as exc:
-            errors.append(f"ADAPTER_INPUT: parse.py is not UTF-8 text: {exc}")
-        except (ValueError, OSError) as exc:
-            errors.append(f"ADAPTER_INPUT: cannot read parse.py: {exc}")
-        else:
-            for ae in lint_adapter_ast(parse_source):
-                errors.append(f"AST_HYGIENE: {ae}")
-            if not errors:
-                for re_err in _undeclared_reads(parse_py, manifest, source=parse_source):
-                    errors.append(f"ADAPTER_INPUT: {re_err}")
-
-    if errors:
-        return _fail_early(CheckResult(False, errors, flags, not_run=not_run))
-
-    _check_id_or_unresolved(reg, manifest["taxon"], "manifest.taxon", errors, unresolved, {"taxon"})
-    _check_id_or_unresolved(reg, manifest["modality"], "manifest.modality", errors, unresolved, {"assay"})
-
-    # Layer 3: Pinned file SHA-256 checksums and staging tiers
+    static_only: bool,
+    execute_untrusted: bool,
+    input_dir_explicit: bool,
+    errors: list[str],
+    flags: list[str],
+    not_run: list[str],
+) -> None:
+    """Layer 3: Pinned file SHA-256 checksums and staging tiers."""
     for src in manifest.get("sources", []):
         lname = src["local_name"]
         kind = src.get("kind")
@@ -2440,16 +2814,9 @@ def check_dataset_dir(
 
         fpath = in_dir / lname
         if not fpath.exists():
-            if kind is None and static_only and not execute_untrusted and input_dir is None:
-                _not_run(
-                    not_run,
-                    flags,
-                    f"source_sha256[{lname}]",
-                    "file not present or not readable, checksum not verified",
-                )
-            elif fpath.is_symlink():
+            if fpath.is_symlink() and not (static_only and not execute_untrusted and not input_dir_explicit):
                 errors.append(f"Refusing symlink for source '{lname}': {fpath}")
-            elif static_only and not execute_untrusted and input_dir is None:
+            elif static_only and not execute_untrusted and not input_dir_explicit:
                 _not_run(
                     not_run,
                     flags,
@@ -2469,6 +2836,150 @@ def check_dataset_dir(
             label=lname,
             errors=errors,
         )
+
+def check_dataset_dir(
+    dataset_dir: str | Path,
+    input_dir: str | Path | None = None,
+    repo_root: Path | None = None,
+    execute_untrusted: bool = False,
+    static_only: bool = False,
+    timeout_seconds: float | None = None,
+    max_memory_gb: float | None = None,
+    out_dir: str | Path | None = None,
+    resource_path: str | Path | None = None,
+    *,
+    extract_route_c: bool = True,
+) -> tuple[CheckResult, tuple[pd.DataFrame, pd.DataFrame] | None]:
+    """Run Layer-0 Schema + AST lint + Layer-3 SHA256 checks, and execute declarative `dataset_spec.yaml`,
+    extract trusted Route C connectors (when `extract_route_c=True`), or (when `execute_untrusted=True` inside
+    a container or explicit author opt-in) execute `parse.py` for Layers 4-6 checks.
+    """
+    def _fail_early(result: CheckResult) -> tuple[CheckResult, None]:
+        if out_dir is not None and execute_untrusted:
+            remove_reader_exclusions_csv(out_dir)
+        return result, None
+
+    raw_ddir = Path(dataset_dir)
+    raw_in_dir = Path(input_dir) if input_dir is not None else (raw_ddir / "fixtures")
+    if raw_ddir.is_symlink():
+        return _fail_early(CheckResult(False, [f"Refusing dataset_dir that is a symlink: {raw_ddir}"]))
+    hijack_err = _check_dataset_root_hijack(raw_ddir)
+    if hijack_err:
+        return _fail_early(CheckResult(False, [hijack_err]))
+    if raw_in_dir.is_symlink():
+        return _fail_early(CheckResult(False, [f"Refusing input_dir that is a symlink: {raw_in_dir}"]))
+    if (raw_ddir / "parse.py").is_symlink():
+        return _fail_early(CheckResult(False, [f"Refusing parse.py that is a symlink: {raw_ddir / 'parse.py'}"]))
+    if (raw_ddir / DATASET_SPEC_FILENAME).is_symlink():
+        return _fail_early(
+            CheckResult(False, [f"Refusing {DATASET_SPEC_FILENAME} that is a symlink: {raw_ddir / DATASET_SPEC_FILENAME}"])
+        )
+    if input_dir is not None and raw_in_dir.exists() and not raw_in_dir.is_dir():
+        return _fail_early(CheckResult(False, [f"input_dir is not a directory: {raw_in_dir}"]))
+
+    ddir = raw_ddir.resolve()
+    in_dir = raw_in_dir.resolve()
+    root = find_repo_root(repo_root) if repo_root is not None else find_repo_root(None)
+    if root == ddir or ddir in root.parents:
+        return _fail_early(CheckResult(False, [f"Dataset directory '{ddir}' cannot act as repository root '{root}'"]))
+    if repo_root is None:
+        mismatch_err = _check_dataset_checkout_mismatch(ddir, root)
+        if mismatch_err:
+            return _fail_early(CheckResult(False, [mismatch_err]))
+    limits = load_adapter_limits(root, timeout_seconds=timeout_seconds, max_memory_gb=max_memory_gb)
+    reg = Registry.load(root)
+
+    flags: list[str] = []
+    not_run: list[str] = []
+    unresolved: list[str] = []
+
+    manifest_path = ddir / "manifest.yaml"
+    parse_py = ddir / "parse.py"
+    if not manifest_path.exists() or manifest_path.is_symlink():
+        return _fail_early(CheckResult(False, ["Missing manifest.yaml or parse.py"]))
+
+    manifest, contrast_docs, errors = load_dataset_docs(ddir, root)
+    is_route_c = isinstance(manifest, dict) and "route_c" in manifest
+    is_declarative = is_declarative_dataset_dir(ddir, manifest if isinstance(manifest, dict) else None)
+    if not is_route_c and not is_declarative and not parse_py.exists():
+        return _fail_early(CheckResult(False, errors or ["Missing manifest.yaml or parse.py"]))
+
+    # Inside a repository's datasets/ folder the folder name is the ID that links use to find the dataset
+    if ddir.parent.name != "datasets":
+        _not_run(
+            not_run, flags, "dataset_id_folder_check",
+            f"manifest.yaml dataset_id was not compared with the folder name because '{ddir.name}' is not inside a folder named 'datasets'",
+        )
+    elif not errors and manifest["dataset_id"] != ddir.name:
+        errors.append(f"manifest.yaml dataset_id '{manifest['dataset_id']}' differs from its folder name '{ddir.name}'")
+
+    if is_route_c:
+        for path_label, raw_p in (("dataset_dir", raw_ddir), ("input_dir", raw_in_dir)):
+            try:
+                assert_no_symlink_components(raw_p)
+            except ValueError as exc:
+                errors.append(f"ROUTE_C[{path_label}]: {exc}")
+        if parse_py.exists() or parse_py.is_symlink():
+            errors.append("ROUTE_C: Route C dataset must not contain parse.py (untrusted contributor code is forbidden)")
+        if not errors:
+            from a4b.route_c import RouteCError, _load_samples_tsv
+
+            rc_spec = manifest["route_c"]
+            try:
+                _load_samples_tsv(
+                    ddir,
+                    rc_spec.get("samples_file", "samples.tsv"),
+                    provider=rc_spec["provider"],
+                    sample_id_column=rc_spec.get("sample_id_column"),
+                )
+            except (RouteCError, OSError, ValueError) as exc:
+                errors.append(f"ROUTE_C[samples]: {exc}")
+    elif not is_declarative:
+        # Stage 1: AST hygiene check
+        try:
+            parse_source = read_regular_file(parse_py).decode("utf-8")
+        except FileNotFoundError:
+            return _fail_early(CheckResult(False, ["Missing manifest.yaml or parse.py"]))
+        except UnicodeDecodeError as exc:
+            errors.append(f"ADAPTER_INPUT: parse.py is not UTF-8 text: {exc}")
+        except (ValueError, OSError) as exc:
+            errors.append(f"ADAPTER_INPUT: cannot read parse.py: {exc}")
+        else:
+            tools_used = manifest.get("tools_used") if isinstance(manifest, dict) else None
+            for ae in lint_adapter_ast(parse_source, tools_used=tools_used):
+                errors.append(f"AST_HYGIENE: {ae}")
+            if isinstance(manifest, dict) and manifest.get("tools_used") and not errors:
+                sandbox_def = root / "hpc" / "a4b_sandbox.def"
+                if sandbox_def.exists() or sandbox_def.is_symlink():
+                    try:
+                        sandbox_pins = parse_sandbox_reviewed_libraries(sandbox_def)
+                    except (ValueError, OSError, UnicodeDecodeError) as exc:
+                        errors.append(f"SANDBOX_DEF: {exc}")
+                    else:
+                        flags.extend(warn_manifest_tools_used_versions(manifest, sandbox_pins))
+                else:
+                    _not_run(not_run, flags, "tools_used_version_check", f"sandbox definition not found at {sandbox_def}")
+            if not errors:
+                for re_err in _undeclared_reads(parse_py, manifest, source=parse_source):
+                    errors.append(f"ADAPTER_INPUT: {re_err}")
+
+    if errors:
+        return _fail_early(CheckResult(False, errors, flags, not_run=not_run))
+
+    _check_id_or_unresolved(reg, manifest["taxon"], "manifest.taxon", errors, unresolved, {"taxon"})
+    _check_id_or_unresolved(reg, manifest["modality"], "manifest.modality", errors, unresolved, {"assay"})
+
+    _verify_manifest_sources_on_disk(
+        ddir,
+        in_dir,
+        manifest,
+        static_only=static_only,
+        execute_untrusted=execute_untrusted and not is_declarative and not is_route_c,
+        input_dir_explicit=input_dir is not None,
+        errors=errors,
+        flags=flags,
+        not_run=not_run,
+    )
 
     if is_route_c:
         if not errors and (static_only or not extract_route_c):
@@ -2551,27 +3062,95 @@ def check_dataset_dir(
                 remove_unmapped_features_csv(out_path)
         return res, tables
 
-    if errors or not execute_untrusted:
-        mode = "static_only" if not execute_untrusted else "failed_pre_exec"
+    should_execute = (not static_only) if is_declarative else execute_untrusted
+    if errors or not should_execute:
+        mode = "static_only" if not should_execute else "failed_pre_exec"
         if out_dir is not None and execute_untrusted:
             remove_reader_exclusions_csv(out_dir)
         _report_unresolved(unresolved, not_run, flags)
-        if not execute_untrusted:
+        defect_summary, defect_flags = _summarize_manifest_defects(manifest)
+        flags.extend(defect_flags)
+        if not should_execute:
             _not_run(
                 not_run, flags, "adapter_execution",
-                "parse.py was not executed (static check only), so the Layer 4-6 checks did not run: scale, species, "
+                f"{DATASET_SPEC_FILENAME if is_declarative else 'parse.py'} was not executed (static check only), so the Layer 4-6 checks did not run: scale, species, "
                 "sex markers, perturbation targets, positive controls, technical replicates and design",
             )
+        info_out: dict[str, Any] = {"mode": mode, "root": str(root), "limits_source": limits.source}
+        if is_declarative:
+            info_out["dataset_mode"] = "declarative"
+        if defect_summary:
+            info_out["n_defects"] = len(defect_summary)
+            info_out["defects"] = defect_summary
         return (
             CheckResult(
                 len(errors) == 0,
                 errors,
                 flags,
-                {"mode": mode, "root": str(root), "limits_source": limits.source},
+                info_out,
                 not_run,
             ),
             None,
         )
+
+    if is_declarative:
+        spec_limits = load_spec_limits(root, timeout_seconds=timeout_seconds, max_memory_gb=max_memory_gb)
+        try:
+            with _prepared_execution_input_dir(ddir, in_dir, manifest) as exec_in_dir:
+                samples_df, matrix_df, exclusions = execute_dataset_spec(
+                    ddir,
+                    exec_in_dir,
+                    manifest,
+                    repo_root=root,
+                    timeout_seconds=spec_limits.timeout_seconds,
+                    max_memory_gb=spec_limits.max_memory_gb,
+                )
+        except AdapterExecutionError as exc:
+            return (
+                CheckResult(
+                    False,
+                    [f"Declarative {DATASET_SPEC_FILENAME} failed: {exc}"],
+                    flags,
+                    {
+                        "mode": "failed_exec",
+                        "dataset_mode": "declarative",
+                        "root": str(root),
+                        "limits_source": spec_limits.source,
+                        "adapter_error": exc.to_dict(),
+                    },
+                    not_run,
+                ),
+                None,
+            )
+        except (DatasetSpecError, ValueError, OSError) as exc:
+            return (
+                CheckResult(
+                    False,
+                    [f"Declarative {DATASET_SPEC_FILENAME} failed: {exc}"],
+                    flags,
+                    {"mode": "failed_exec", "dataset_mode": "declarative", "root": str(root), "limits_source": spec_limits.source},
+                    not_run,
+                ),
+                None,
+            )
+        res, tables = check_dataset_tables(manifest, contrast_docs, samples_df, matrix_df, reg)
+        res.info["root"] = str(root)
+        res.info["limits_source"] = spec_limits.source
+        res.info["dataset_mode"] = "declarative"
+        res.info["n_exclusions"] = len(exclusions)
+        res.not_run[:0] = not_run
+        res.soft_flags[:0] = flags
+        if out_dir is not None:
+            out_path = _check_regular_target_dir(out_dir)
+            if res.passed:
+                write_dataset_exclusions_csv(out_path, manifest["dataset_id"], exclusions)
+                res.info["exclusions_file"] = EXCLUSIONS_FILENAME
+            if res.passed and res.info.get("n_unmapped_features", 0) > 0:
+                write_unmapped_features_csv(out_path, manifest["dataset_id"], res.info["unmapped_features"])
+                res.info["unmapped_features_file"] = UNMAPPED_FEATURES_FILE
+            else:
+                remove_unmapped_features_csv(out_path)
+        return res, tables
 
     # Stage 2: Sandboxed / explicitly authorized execution of parse.py
     reader_reports: list[dict[str, Any]] = []
@@ -3141,6 +3720,7 @@ def check_dataset_tables(
     extended_missing: dict[str, dict[str, Any]] = {}
     for cdoc in contrast_docs:
         cid = cdoc["contrast_id"]
+        errors.extend(_validate_contrast_group_ids(cdoc, manifest["dataset_id"], f"Contrast '{cid}'"))
         if cdoc.get("variable_type") in EXTENDED_VARIABLE_TYPES:
             n_err_before = len(errors)
             validate_extended_contrast(
@@ -3295,6 +3875,9 @@ def check_dataset_tables(
         manifest, contrast_docs, samples_df, matrix_df, errors, flags, contrast_covariates
     )
 
+    defect_summary, defect_flags = _summarize_manifest_defects(manifest)
+    flags.extend(defect_flags)
+
     info: dict[str, Any] = {
         "mode": "executed",
         "n_samples": len(samples_df),
@@ -3303,6 +3886,9 @@ def check_dataset_tables(
         "n_contrasts": len(contrast_docs),
         "sample_contrast_covariates": contrast_covariates,
     }
+    if defect_summary:
+        info["n_defects"] = len(defect_summary)
+        info["defects"] = defect_summary
     if survival_contrasts:
         info["survival_contrasts"] = survival_contrasts
     if extended_missing:
@@ -3987,8 +4573,10 @@ def parse_dataset_to_tables(
     max_bytes: int = MAX_STAGED_FILE_BYTES,
     timeout: float = 60.0,
 ) -> dict[str, Any]:
-    """Step 1: extract Route C datasets directly via trusted connectors, or (only with `execute_untrusted=True`)
-    run contributor `parse.py`, and write samples.parquet, matrix.parquet, and tables_record.json to `tables_dir`."""
+    """Step 1: extract Route C datasets directly via trusted connectors, execute declarative `dataset_spec.yaml`
+    deterministically without needing `execute_untrusted`, or (only with `execute_untrusted=True`) run contributor
+    `parse.py`, and write samples.parquet, matrix.parquet, and tables_record.json (plus `exclusions.csv` when
+    applicable) to `tables_dir`."""
     raw_ddir = Path(dataset_dir)
     raw_in_dir = Path(input_dir) if input_dir is not None else (raw_ddir / "fixtures")
     if raw_ddir.is_symlink():
@@ -4000,6 +4588,10 @@ def parse_dataset_to_tables(
         raise AdapterExecutionError(f"Refusing input_dir that is a symlink: {raw_in_dir}", kind="symlink")
     if (raw_ddir / "parse.py").is_symlink():
         raise AdapterExecutionError(f"Refusing parse.py that is a symlink: {raw_ddir / 'parse.py'}", kind="symlink")
+    if (raw_ddir / DATASET_SPEC_FILENAME).is_symlink():
+        raise AdapterExecutionError(
+            f"Refusing {DATASET_SPEC_FILENAME} that is a symlink: {raw_ddir / DATASET_SPEC_FILENAME}", kind="symlink"
+        )
 
     ddir = raw_ddir.resolve()
     in_dir = raw_in_dir.resolve()
@@ -4022,10 +4614,11 @@ def parse_dataset_to_tables(
         manifest_raw = read_regular_file(
             manifest_path, max_bytes=MAX_COMMITTED_SAMPLE_SHEET_BYTES, label="manifest.yaml"
         )
-        manifest_pre = yaml.safe_load(manifest_raw.decode("utf-8"))
+        manifest_pre = strict_bounded_load(manifest_raw.decode("utf-8"))
     is_route_c = isinstance(manifest_pre, dict) and "route_c" in manifest_pre
+    is_declarative = is_declarative_dataset_dir(ddir, manifest_pre if isinstance(manifest_pre, dict) else None)
 
-    if not is_route_c and not execute_untrusted:
+    if not is_route_c and not is_declarative and not execute_untrusted:
         raise PermissionError(
             "Refusing to execute contributor parse.py directly on host. "
             "Run inside Apptainer (--inside-container / hpc/slurm_worker.sh) or pass execute_untrusted=True (--i-wrote-this-adapter)."
@@ -4036,7 +4629,7 @@ def parse_dataset_to_tables(
         input_dir=input_dir,
         repo_root=root,
         execute_untrusted=False,
-        static_only=False,
+        static_only=is_declarative,
         timeout_seconds=timeout_seconds,
         max_memory_gb=max_memory_gb,
         resource_path=resource_path,
@@ -4053,6 +4646,7 @@ def parse_dataset_to_tables(
 
     reader_reports: list[dict[str, Any]] = []
     provenance: dict[str, Any] | None = None
+    exclusions: list[dict[str, str]] | None = None
     if is_route_c:
         from a4b.route_c import extract_route_c_dataset
 
@@ -4066,8 +4660,40 @@ def parse_dataset_to_tables(
             max_bytes=max_bytes,
             timeout=timeout,
         )
+    elif is_declarative:
+        manifest_pre = strict_bounded_load(
+            read_regular_file(ddir / "manifest.yaml", max_bytes=MAX_COMMITTED_SAMPLE_SHEET_BYTES, label="manifest.yaml").decode("utf-8")
+        )
+        src_errors: list[str] = []
+        _verify_manifest_sources_on_disk(
+            ddir,
+            in_dir,
+            manifest_pre,
+            static_only=False,
+            execute_untrusted=False,
+            input_dir_explicit=input_dir is not None,
+            errors=src_errors,
+            flags=[],
+            not_run=[],
+        )
+        if src_errors:
+            _cleanup_stale_tables_exclusions()
+            raise ValueError(f"Dataset failed source verification: {src_errors}")
+        try:
+            with _prepared_execution_input_dir(ddir, in_dir, manifest_pre) as exec_in_dir:
+                samples_df, matrix_df, exclusions = execute_dataset_spec(
+                    ddir,
+                    exec_in_dir,
+                    manifest_pre,
+                    repo_root=root,
+                    timeout_seconds=timeout_seconds,
+                    max_memory_gb=max_memory_gb,
+                )
+        except BaseException:
+            _cleanup_stale_tables_exclusions()
+            raise
     else:
-        manifest_pre = yaml.safe_load(read_regular_file(ddir / "manifest.yaml").decode("utf-8"))
+        manifest_pre = strict_bounded_load(read_regular_file(ddir / "manifest.yaml").decode("utf-8"))
         try:
             with _prepared_execution_input_dir(ddir, in_dir, manifest_pre) as exec_in_dir:
                 samples_df, matrix_df = _execute_adapter(
@@ -4098,7 +4724,7 @@ def parse_dataset_to_tables(
     matrix_out = matrix_df.rename_axis(MATRIX_INDEX_COLUMN).reset_index()
     pq.write_table(pa.Table.from_pandas(matrix_out, preserve_index=False), out / MATRIX_TABLE_NAME, compression="zstd")
 
-    manifest = yaml.safe_load(read_regular_file(ddir / "manifest.yaml").decode("utf-8"))
+    manifest = strict_bounded_load(read_regular_file(ddir / "manifest.yaml").decode("utf-8"))
     reg = Registry.load(root)
     unmapped_features = [
         fid for raw_fid in matrix_df.index
@@ -4110,6 +4736,7 @@ def parse_dataset_to_tables(
         "record_version": TABLES_RECORD_VERSION,
         "dataset_id": manifest["dataset_id"],
         "manifest_sha256": _sha256_file(ddir / "manifest.yaml"),
+        "dataset_mode": "declarative" if is_declarative else "adapter",
         "files": {
             SAMPLES_TABLE_NAME: {
                 "sha256": _sha256_file(out / SAMPLES_TABLE_NAME),
@@ -4123,6 +4750,10 @@ def parse_dataset_to_tables(
             },
         },
     }
+    if exclusions is not None:
+        write_dataset_exclusions_csv(out, manifest["dataset_id"], exclusions)
+        record["exclusions_file"] = EXCLUSIONS_FILENAME
+        record["n_exclusions"] = len(exclusions)
     if provenance is not None:
         record["route"] = "route_c"
         record["prequantified_source"] = provenance["prequantified_source"]
@@ -4146,7 +4777,7 @@ def parse_dataset_to_tables(
         record["reader_exclusions"] = reader_exclusions
         record["n_reader_exclusions"] = len(reader_exclusions)
         record["exclusions_file"] = READER_EXCLUSIONS_FILE
-    elif not is_route_c:
+    elif not is_route_c and not is_declarative:
         remove_reader_exclusions_csv(out)
     (out / TABLES_RECORD_NAME).write_text(json.dumps(record, indent=2), encoding="utf-8")
     return record

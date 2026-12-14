@@ -18,6 +18,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: LX-2
+    id: CVCL_5792
 - context_id: ctx2
   taxon: NCBITaxon:10090
   anatomy:

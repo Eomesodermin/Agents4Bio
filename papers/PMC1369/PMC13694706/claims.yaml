@@ -209,6 +209,7 @@ claims:
   object:
     kind: measured_outcome
     label: resting membrane potential
+    id: OBA:0000134
   direction: increase
   context_id: ctx_male_acc_slice
   claim_type: quantitative_result
@@ -1150,6 +1151,7 @@ claims:
   object:
     kind: measured_outcome
     label: resting membrane potential
+    id: OBA:0000134
   direction: decrease
   context_id: ctx_male_acc_slice_cfa
   claim_type: quantitative_result
@@ -1345,6 +1347,7 @@ claims:
   object:
     kind: protein
     label: AMPK
+    id: FPLX:AMPK
     form:
       modifications:
       - type: phosphorylation
