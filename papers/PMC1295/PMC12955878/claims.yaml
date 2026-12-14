@@ -1,0 +1,398 @@
+schema_version: '0.4'
+paper_id: PMC12955878
+claims:
+- claim_id: PMC12955878.c01
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: HiST
+  task:
+    label: prediction of tumour-containing spots from HE-stained histology images
+  comparison_outcome: standalone
+  metrics:
+  - name: AUROC in breast cancer
+    higher_is_better: true
+    method_value: 0.96
+  - name: AUROC in kidney renal clear cell carcinoma
+    higher_is_better: true
+    method_value: 0.8
+  significance: not_tested
+  evaluation_split: authors_own_data
+  is_authors_own_method: true
+  context_id: ctx_pan_tumour
+  backed_by:
+  - PMC12955878.e01
+  rests_on: both
+  notes: ROC on the 102 training slides of five cancer types, against Cottrazm-defined tumour spots as ground truth; the authors
+    report median accuracy above 0.80 and median F1 above 0.60. Panel e shows pathologist-checked TCGA images but reports
+    no metric, so it is not entered.
+  locator:
+    section: Results
+    figure_or_table: Figure 2b, Figure 2c
+    quote: Receiver operating characteristic (ROC) curves demonstrated HiST predictive accuracy across five cancer types,
+      with area under the curve (AUC) values ranging from 0.80 in KIRC to 0.96 in BRCA (Figure 2b; Figure S2).
+- claim_id: PMC12955878.c02
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: HiST
+  task:
+    label: reconstruction of spatial gene expression from HE-stained histology images
+  comparison_outcome: outperforms
+  comparator:
+    kind: method
+    label: EGNv2
+  metrics:
+  - name: mean Pearson r in breast cancer
+    higher_is_better: true
+    method_value: 0.83
+  - name: mean Pearson r in colorectal cancer
+    higher_is_better: true
+    method_value: 0.62
+  - name: mean Pearson r in hepatocellular carcinoma
+    higher_is_better: true
+    method_value: 0.63
+  - name: mean Pearson r in kidney renal clear cell carcinoma
+    higher_is_better: true
+    method_value: 0.68
+  - name: mean Pearson r in ovarian cancer
+    higher_is_better: true
+    method_value: 0.79
+  significance: not_tested
+  evaluation_split: cross_validation
+  is_authors_own_method: true
+  dataset_count: 5
+  context_id: ctx_pan_tumour
+  backed_by:
+  - PMC12955878.e02
+  rests_on: both
+  notes: Leave-one-out cross-validation against six published models; the second-ranked model EGNv2 reached 0.41, 0.34, 0.29,
+    0.19 and 0.22 in the same five cancers. All values are the authors' own benchmarking of their own method.
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: HiST consistently outperformed existing models, achieving mean Rp values of 0.83 ± 0.04 in BRCA, 0.62 ± 0.04 in
+      CRC, 0.63 ± 0.06 in HCC, 0.68 ± 0.09 in KIRC, and 0.79 ± 0.07 in OV, with the 95% confidence interval calculated using
+      Student's t‐test.
+- claim_id: PMC12955878.c03
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: HiST
+  task:
+    label: prediction of ACTB spatial expression in a colorectal cancer section
+  comparison_outcome: outperforms
+  comparator:
+    kind: method
+    label: EGNv2
+  metrics:
+  - name: mean Pearson r
+    higher_is_better: true
+    method_value: 0.96
+  - name: improvement in mean Pearson r over EGNv2
+    higher_is_better: true
+    method_value: 0.56
+  significance: not_tested
+  evaluation_split: cross_validation
+  is_authors_own_method: true
+  dataset_count: 1
+  context_id: ctx_pan_tumour
+  backed_by:
+  - PMC12955878.e03
+  rests_on: both
+  notes: Single-gene example; EGNv2, IGI-DL, HisToGene, THItoGene and ST-Net reached 0.40, 0.29, 0.16, -0.02 and 0.04.
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: Taking the dysregulated gene ACTB [34] in CRC as an example, the mean Rp between HiST‐predicted ACTB spatial expression
+      and ground truth from the ST dataset reached 0.96 ± 0.03, whereas EGNv2, IGI‐DL, HisToGene, THItoGene, and ST‐Net achieved
+      only 0.40 ± 0.08, 0.29 ± 0.07, 0.16 ± 0.06, ‐0.02 ± 0.05 and 0.04 ± 0.05, respectively (Figure 3b).
+- claim_id: PMC12955878.c04
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: HiST
+  task:
+    label: prediction of bulk RNA-seq expression from whole-slide images
+  comparison_outcome: standalone
+  metrics:
+  - name: fraction of patients with Pearson r above 0.2
+    higher_is_better: true
+    method_value: 0.978
+  - name: mean Pearson r in colon adenocarcinoma
+    higher_is_better: true
+    method_value: 0.76
+  - name: mean Pearson r in liver hepatocellular carcinoma
+    higher_is_better: true
+    method_value: 0.67
+  significance: not_tested
+  evaluation_split: held_out_external
+  is_authors_own_method: true
+  context_id: ctx_pan_tumour
+  backed_by:
+  - PMC12955878.e04
+  rests_on: both
+  notes: HiST spatial predictions averaged across each slide into pseudo-RNA-seq and compared with TCGA bulk RNA-seq across
+    2,268 patients of five cancer types.
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: Across all samples, 97.80% of patients had a Pearson correlation coefficient (Rp ) > 0.2, while 92.22% of patients
+      had a Spearman correlation coefficient (Rs ) > 0.2 (Figure 3d).
+- claim_id: PMC12955878.c05
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: HiST
+  task:
+    label: prediction of overall survival from HE-stained histology images
+  comparison_outcome: outperforms
+  comparator:
+    kind: method
+    label: Swin Transformer image features
+  metrics:
+  - name: mean C-index in colon adenocarcinoma
+    higher_is_better: true
+    method_value: 0.74
+  - name: mean C-index in breast cancer
+    higher_is_better: true
+    method_value: 0.78
+  significance: not_tested
+  evaluation_split: cross_validation
+  is_authors_own_method: true
+  dataset_count: 5
+  context_id: ctx_pan_tumour
+  backed_by:
+  - PMC12955878.e09
+  rests_on: both
+  notes: Against survival models built on the same images' Swin Transformer features (C-index 0.62 in COAD) and ResNet50 features
+    (0.60), which is the comparison the authors use to argue that the reconstructed molecular features add information over
+    morphology alone.
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: For instance, in the TCGA‐COAD cohort, the HiST‐based survival model achieved an average concordance index (C‐index)
+      of 0.74 in 5‐fold cross‐validation, significantly exceeding the performance of models using Swin Transformer (C‐index
+      = 0.62) and ResNet50 (C‐index = 0.60).
+- claim_id: PMC12955878.c09
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: HiST
+  task:
+    label: prediction of immune checkpoint blockade response in hepatocellular carcinoma
+  comparison_outcome: standalone
+  metrics:
+  - name: accuracy
+    higher_is_better: true
+    method_value: 0.79
+  - name: precision
+    higher_is_better: true
+    method_value: 0.85
+  - name: recall
+    higher_is_better: true
+    method_value: 0.79
+  - name: F1 score
+    higher_is_better: true
+    method_value: 0.81
+  significance: not_tested
+  evaluation_split: cross_validation
+  is_authors_own_method: true
+  context_id: ctx_hcc_ici
+  backed_by:
+  - PMC12955878.e10
+  rests_on: both
+  notes: Five-fold cross-validation in a single in-house cohort of 29 responders and 102 non-responders, so this is internal
+    performance in the authors' own data rather than external validation.
+  locator:
+    section: Results
+    figure_or_table: Figure 5a
+    quote: A 5‐fold cross‐validation was performed to assess HiST's ability to predict immunotherapy response, achieving an
+      average accuracy of 0.79, precision of 0.85, recall of 0.79, and F1 score of 0.81 (Figure 5a).
+- claim_id: PMC12955878.c06
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of liver hepatocellular carcinoma patients
+  direction: increase
+  context_id: ctx_lihc
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low NKG7 expression
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12955878.e05
+  reported_stats:
+    p_value: 0.0034
+  notes: Kaplan-Meier analysis with a log-rank test on TCGA-LIHC bulk RNA-seq expression, split at the mean; the p value is
+    printed in the panel, not in the text. The authors introduce NKG7 as a marker of NK cell activity, but this is a bulk
+    expression association and the study measures no NK cell function.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3e
+    quote: Using TCGA‐LIHC clinical data and HiST‐predicted pseudo‐RNA‐seq expression, survival analysis demonstrated that
+      higher NKG7 expression in LIHC patients was associated with better prognosis, consistent with survival analysis results
+      based on RNA‐seq data (Figure 3e).
+- claim_id: PMC12955878.c07
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of liver hepatocellular carcinoma patients
+  direction: increase
+  context_id: ctx_lihc
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low predicted NKG7 expression
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12955878.e06
+  reported_stats:
+    p_value: 0.035
+  notes: The same survival split computed from HiST-predicted pseudo-RNA-seq NKG7 expression rather than measured RNA-seq,
+    entered separately because it is a different measurement of the same gene. It reproduces the direction of the RNA-seq
+    result with a weaker p value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3e
+    quote: Using TCGA‐LIHC clinical data and HiST‐predicted pseudo‐RNA‐seq expression, survival analysis demonstrated that
+      higher NKG7 expression in LIHC patients was associated with better prognosis, consistent with survival analysis results
+      based on RNA‐seq data (Figure 3e).
+- claim_id: PMC12955878.c08
+  subject:
+    kind: measured_outcome
+    label: copy number variation score
+  predicate: differs_between
+  object:
+    kind: other
+    label: HiST-derived spatial gene expression clusters
+    description: the three subclusters C0, C1 and C2 obtained by unsupervised clustering of HiST-predicted spatial expression
+      inside the tumour region of one colorectal cancer section
+  direction: not_stated
+  context_id: ctx_pan_tumour
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12955878.e07
+  notes: Two-sided Wilcoxon tests between clusters, with the CNV score computed from the ground-truth spatial transcriptomes.
+    A single section, which the authors call a proof of concept; the text gives no direction per cluster.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3i
+    quote: Spatial distribution of CNV scores was highly consistent with the spatial domains identified through unsupervised
+      clustering of HiST‐predicted ST profiles (Figure 3h,i).
+- claim_id: PMC12955878.c10
+  subject:
+    kind: measured_outcome
+    label: overall survival of patients across five TCGA cancer types
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with a high HiST risk score
+    description: patients whose HiST-derived risk score exceeded the cohort median in each cross-validation fold
+  direction: decrease
+  context_id: ctx_pan_tumour
+  comparison:
+    type: survival
+    comparator:
+      label: patients with a low HiST risk score
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12955878.e08
+  reported_stats:
+    p_at_most: 0.05
+  notes: Log-rank tests in every fold of five-fold cross-validation across BRCA, COAD, LIHC, KIRC and OV; per-fold p values
+    printed in the panel run from 4.9e-06 to 0.048. The risk score combines predicted expression with clinical variables,
+    so it is not a molecular measurement on its own.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: Across all five cancer types, patients classified as high‐risk (risk scores exceeding the median) showed significantly
+      shorter overall survival compared to those in the low‐risk group (p < 0.05, log‐rank test; Figure 4a).
+- claim_id: PMC12955878.c11
+  subject:
+    kind: rna
+    label: TMSB10
+    id: ENSG00000034510
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumour regions of immunotherapy responders
+    description: tumour regions of hepatocellular carcinoma patients classified as responders to immune checkpoint blockade
+  direction: increase
+  context_id: ctx_hcc_ici
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour regions of non-responders
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12955878.e11
+  notes: From spatially differential expression between responders and non-responders; HiST-predicted TMSB10 expression correlated
+    with the measured spatial expression at r = 0.95 in responders and 0.88 in non-responders. No p value is given in the
+    text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: Further analysis of individual genes associated with immunotherapy efficacy revealed that thymosin beta‐10 (TMSB10)
+      was significantly enriched in the tumor regions of responders compared to non‐responders.
+- claim_id: PMC12955878.c12
+  subject:
+    kind: rna
+    label: FGA
+    id: ENSG00000171560
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumour regions of immunotherapy non-responders
+    description: tumour regions of hepatocellular carcinoma patients classified as non-responders to immune checkpoint blockade
+  direction: increase
+  context_id: ctx_hcc_ici
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour regions of responders
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12955878.e11
+  notes: The mirror finding to TMSB10; HiST-predicted FGA expression matched the measured spatial expression at r = 0.96 in
+    non-responders and 0.93 in responders.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5f
+    quote: Similarly, the fibrinogen alpha chain (FGA) was significantly enriched in the tumor regions of non‐responders compared
+      to responders.
