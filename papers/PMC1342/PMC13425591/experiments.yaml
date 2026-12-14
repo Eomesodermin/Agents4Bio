@@ -117,10 +117,34 @@ experiments:
     kind: not_deposited
     accession_or_file: null
 - experiment_id: PMC13425591.e07
-  locator: Figure 4D, Figure 4E, Figure 4F
+  locator: Figure 4D
   assay: EFO:0008913
   design: controlled_laboratory_experiment
   context_id: ctx_sc
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: shrimp tropomyosin
+      description: natural purified shrimp tropomyosin allergen applied at 1 microgram per millilitre for 24 h
+    dose:
+      value: 1
+      unit: microgram per millilitre
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13425591.e10
+  locator: Figure 4E, Figure 4F
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_sc_gdt
   reported_n: 5
   reported_unit: donor
   data_availability:

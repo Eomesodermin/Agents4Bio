@@ -26,11 +26,14 @@ claims:
     p_value:
       value: 4.37e-09
       relation: equal
-  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
+  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell
+    Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
   rests_on: both
   locator:
     section: Results
-    quote: 'There was a higher frequency of γδ T cells (p = 4.37E‐09) and lower frequency of memory/intermediate B cells (p = 5.07E‐09) in shrimp allergy (SA) patient unstimulated PBMCs compared to controls (Figure 2A and Supporting Information S1: Table S1).'
+    quote: 'There was a higher frequency of γδ T cells (p = 4.37E‐09) and lower frequency of memory/intermediate B cells (p
+      = 5.07E‐09) in shrimp allergy (SA) patient unstimulated PBMCs compared to controls (Figure 2A and Supporting Information
+      S1: Table S1).'
     figure_or_table: Figure 2A
 - claim_id: PMC13425591.c02
   subject:
@@ -57,11 +60,14 @@ claims:
     p_value:
       value: 5.07e-09
       relation: equal
-  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
+  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell
+    Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
   rests_on: both
   locator:
     section: Results
-    quote: 'There was a higher frequency of γδ T cells (p = 4.37E‐09) and lower frequency of memory/intermediate B cells (p = 5.07E‐09) in shrimp allergy (SA) patient unstimulated PBMCs compared to controls (Figure 2A and Supporting Information S1: Table S1).'
+    quote: 'There was a higher frequency of γδ T cells (p = 4.37E‐09) and lower frequency of memory/intermediate B cells (p
+      = 5.07E‐09) in shrimp allergy (SA) patient unstimulated PBMCs compared to controls (Figure 2A and Supporting Information
+      S1: Table S1).'
     figure_or_table: Figure 2A
 - claim_id: PMC13425591.c03
   subject:
@@ -81,11 +87,13 @@ claims:
   author_certainty: demonstrated
   backed_by:
   - PMC13425591.e02
-  notes: NKG7 is among the top marker genes the heatmap shares between gamma-delta T cells, NK cells and CD8-positive T cells. The panel shows shared marker expression, not a tested difference.
+  notes: NKG7 is among the top marker genes the heatmap shares between gamma-delta T cells, NK cells and CD8-positive T cells.
+    The panel shows shared marker expression, not a tested difference.
   rests_on: both
   locator:
     section: Results
-    quote: The heatmap reveals common genes shared between γδ T cells, NK and CD8+ cells, (GZMH, CCL4, CCL5, CCL4L2, GNLY, and NKG7) (Figure 2C.) showing that γδ T cells transcriptionally have a phenotype similar to NK and CD8+ cells.
+    quote: The heatmap reveals common genes shared between γδ T cells, NK and CD8+ cells, (GZMH, CCL4, CCL5, CCL4L2, GNLY,
+      and NKG7) (Figure 2C.) showing that γδ T cells transcriptionally have a phenotype similar to NK and CD8+ cells.
     figure_or_table: Figure 2C
 - claim_id: PMC13425591.c04
   subject:
@@ -109,11 +117,14 @@ claims:
   backed_by:
   - PMC13425591.e03
   magnitude: 54% of unstimulated cluster 2 cells from shrimp allergic donors against 3% from healthy controls
-  notes: Proportions of 178 cells pooled from 5 donors, with no test reported. The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
+  notes: Proportions of 178 cells pooled from 5 donors, with no test reported. The single-cell libraries pool 3 healthy and
+    2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so
+    they test cells rather than donors. The unit of replication is 5 donors.
   rests_on: both
   locator:
     section: Results
-    quote: 'T cell proportions were as follows in cluster 2: unstimulated SA, 54%; stimulated SA, 39%; unstimulated HC, 3%; and 4% in stimulated HC.'
+    quote: 'T cell proportions were as follows in cluster 2: unstimulated SA, 54%; stimulated SA, 39%; unstimulated HC, 3%;
+      and 4% in stimulated HC.'
     figure_or_table: Figure 3B
 - claim_id: PMC13425591.c05
   subject:
@@ -137,11 +148,13 @@ claims:
   author_certainty: demonstrated
   backed_by:
   - PMC13425591.e03
-  notes: The text cites Figure 4B for this cluster-1 enrichment and Figure 3C for the panel that shows it; no statistic is given.
+  notes: The text cites Figure 4B for this cluster-1 enrichment and Figure 3C for the panel that shows it; no statistic is
+    given.
   rests_on: both
   locator:
     section: Results
-    quote: Cluster 1 was enriched for cells expressing TRDV2 and TRGV9 (Figure 4B), whereas cluster 2 was enriched for cells expressing TRDV1 and 3 and TRGV 3, 4, and 5 shown by scRNAseq (Figure 3C).
+    quote: Cluster 1 was enriched for cells expressing TRDV2 and TRGV9 (Figure 4B), whereas cluster 2 was enriched for cells
+      expressing TRDV1 and 3 and TRGV 3, 4, and 5 shown by scRNAseq (Figure 3C).
     figure_or_table: Figure 3C
 - claim_id: PMC13425591.c06
   subject:
@@ -167,12 +180,14 @@ claims:
   - PMC13425591.e04
   reported_stats:
     p_adjust: 0.005
-  notes: Unstimulated comparison; the stimulated comparison gave an adjusted p of 0.007. The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
-  rests_on: both
+  notes: Unstimulated comparison; the stimulated comparison gave an adjusted p of 0.007. The single-cell libraries pool 3
+    healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction,
+    so they test cells rather than donors. The unit of replication is 5 donors.
+  rests_on: text
   locator:
     section: Results
-    quote: We observed IL7/TSLP‐IL7R signaling pathways in γδ T cells, downregulation of IL7R gene transcripts in SA compared to HC samples (p adj = 0.005), and SA‐stimulated compared to HC stimulated (p adj = 0.007) (Figure 5B).
-    figure_or_table: Figure 5B
+    quote: We observed IL7/TSLP‐IL7R signaling pathways in γδ T cells, downregulation of IL7R gene transcripts in SA compared
+      to HC samples (p adj = 0.005), and SA‐stimulated compared to HC stimulated (p adj = 0.007) (Figure 5B).
 - claim_id: PMC13425591.c07
   subject:
     kind: rna
@@ -196,11 +211,10 @@ claims:
   backed_by:
   - PMC13425591.e04
   notes: Baseline comparison; the text gives no adjusted p value for this gene.
-  rests_on: both
+  rests_on: text
   locator:
     section: Results
     quote: We found upregulated gene expression of PPP1R14B in SA as compared to HC in baseline (Figure 5B).
-    figure_or_table: Figure 5B
 - claim_id: PMC13425591.c08
   subject:
     kind: rna
@@ -225,12 +239,15 @@ claims:
   - PMC13425591.e04
   reported_stats:
     p_adjust: 0.0002
-  notes: Unstimulated shrimp allergic against unstimulated healthy control gamma-delta T cells, within the upregulated lymphocyte-mediated cytotoxicity term. The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
-  rests_on: both
+  notes: Unstimulated shrimp allergic against unstimulated healthy control gamma-delta T cells, within the upregulated lymphocyte-mediated
+    cytotoxicity term. The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come
+    from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication
+    is 5 donors.
+  rests_on: text
   locator:
     section: Results
-    quote: This upregulation included increased expression of TGF‐ β 1 (padj = 9.8 × 10−6) and NKG7 (padj = 0.0002) (Figure 5E).
-    figure_or_table: Figure 5E
+    quote: This upregulation included increased expression of TGF‐ β 1 (padj = 9.8 × 10−6) and NKG7 (padj = 0.0002) (Figure
+      5E).
 - claim_id: PMC13425591.c09
   subject:
     kind: rna
@@ -255,12 +272,13 @@ claims:
   - PMC13425591.e04
   reported_stats:
     p_adjust: 9.8e-06
-  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
-  rests_on: both
+  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell
+    Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
+  rests_on: text
   locator:
     section: Results
-    quote: This upregulation included increased expression of TGF‐ β 1 (padj = 9.8 × 10−6) and NKG7 (padj = 0.0002) (Figure 5E).
-    figure_or_table: Figure 5E
+    quote: This upregulation included increased expression of TGF‐ β 1 (padj = 9.8 × 10−6) and NKG7 (padj = 0.0002) (Figure
+      5E).
 - claim_id: PMC13425591.c10
   subject:
     kind: rna
@@ -287,8 +305,6 @@ claims:
       time:
         value: 24
         unit: hours
-      delivery:
-        mode: in_culture
   comparison:
     type: two_group
     comparator:
@@ -299,12 +315,15 @@ claims:
   author_certainty: demonstrated
   backed_by:
   - PMC13425591.e04
-  notes: Tropomyosin-stimulated shrimp allergic against tropomyosin-stimulated healthy control gamma-delta T cells. The text states significance without giving the adjusted p value for this comparison. The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
-  rests_on: both
+  notes: Tropomyosin-stimulated shrimp allergic against tropomyosin-stimulated healthy control gamma-delta T cells. The text
+    states significance without giving the adjusted p value for this comparison. The single-cell libraries pool 3 healthy
+    and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction,
+    so they test cells rather than donors. The unit of replication is 5 donors.
+  rests_on: text
   locator:
     section: Results
-    quote: Even when comparing SA stimulated to HC stimulated γδ T cells, TGF‐ β 1 and NKG7 were significantly upregulated (Figure 5F).
-    figure_or_table: Figure 5F
+    quote: Even when comparing SA stimulated to HC stimulated γδ T cells, TGF‐ β 1 and NKG7 were significantly upregulated
+      (Figure 5F).
 - claim_id: PMC13425591.c11
   subject:
     kind: rna
@@ -329,11 +348,14 @@ claims:
   - PMC13425591.e06
   reported_stats:
     p_adjust: 3.13e-48
-  notes: Cluster 2 is the subcluster most enriched in shrimp allergic donors. The adjusted p value is a per-cell Wilcoxon statistic over 178 cluster-2 cells pooled from 5 donors, so it reflects cell numbers rather than donor-level replication.
+  notes: Cluster 2 is the subcluster most enriched in shrimp allergic donors. The adjusted p value is a per-cell Wilcoxon
+    statistic over 178 cluster-2 cells pooled from 5 donors, so it reflects cell numbers rather than donor-level replication.
   rests_on: both
   locator:
     section: Results
-    quote: Cluster 2, the most enriched in SA, showed a higher gene expression of natural killer cell granule protein 7 (NKG7) padj = 3.13 × 10−48, granzyme B (GZMB) (padj = 3.08 × 10−54), and FCGR3A, also known as CD16a, (padj = 9.27 × 10−33), respectively) (Figure 6D).
+    quote: Cluster 2, the most enriched in SA, showed a higher gene expression of natural killer cell granule protein 7 (NKG7)
+      padj = 3.13 × 10−48, granzyme B (GZMB) (padj = 3.08 × 10−54), and FCGR3A, also known as CD16a, (padj = 9.27 × 10−33),
+      respectively) (Figure 6D).
     figure_or_table: Figure 6D
 - claim_id: PMC13425591.c12
   subject:
@@ -359,11 +381,14 @@ claims:
   - PMC13425591.e06
   reported_stats:
     p_adjust: 3.08e-54
-  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
+  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell
+    Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
   rests_on: both
   locator:
     section: Results
-    quote: Cluster 2, the most enriched in SA, showed a higher gene expression of natural killer cell granule protein 7 (NKG7) padj = 3.13 × 10−48, granzyme B (GZMB) (padj = 3.08 × 10−54), and FCGR3A, also known as CD16a, (padj = 9.27 × 10−33), respectively) (Figure 6D).
+    quote: Cluster 2, the most enriched in SA, showed a higher gene expression of natural killer cell granule protein 7 (NKG7)
+      padj = 3.13 × 10−48, granzyme B (GZMB) (padj = 3.08 × 10−54), and FCGR3A, also known as CD16a, (padj = 9.27 × 10−33),
+      respectively) (Figure 6D).
     figure_or_table: Figure 6D
 - claim_id: PMC13425591.c13
   subject:
@@ -389,11 +414,14 @@ claims:
   - PMC13425591.e06
   reported_stats:
     p_adjust: 9.27e-33
-  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
+  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell
+    Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
   rests_on: both
   locator:
     section: Results
-    quote: Cluster 2, the most enriched in SA, showed a higher gene expression of natural killer cell granule protein 7 (NKG7) padj = 3.13 × 10−48, granzyme B (GZMB) (padj = 3.08 × 10−54), and FCGR3A, also known as CD16a, (padj = 9.27 × 10−33), respectively) (Figure 6D).
+    quote: Cluster 2, the most enriched in SA, showed a higher gene expression of natural killer cell granule protein 7 (NKG7)
+      padj = 3.13 × 10−48, granzyme B (GZMB) (padj = 3.08 × 10−54), and FCGR3A, also known as CD16a, (padj = 9.27 × 10−33),
+      respectively) (Figure 6D).
     figure_or_table: Figure 6D
 - claim_id: PMC13425591.c14
   subject:
@@ -419,7 +447,8 @@ claims:
   - PMC13425591.e06
   reported_stats:
     p_adjust: 4.69e-30
-  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
+  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell
+    Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
   rests_on: both
   locator:
     section: Results
@@ -449,12 +478,15 @@ claims:
   - PMC13425591.e05
   reported_stats:
     p_value: 0.0002
-  notes: Within the cytokine-mediated and myeloid differentiation terms, which carried an adjusted p of 0.0004. The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
-  rests_on: both
+  notes: Within the cytokine-mediated and myeloid differentiation terms, which carried an adjusted p of 0.0004. The single-cell
+    libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with
+    Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
+  rests_on: text
   locator:
     section: Results
-    quote: EnrichR s showed upregulation of cytokine‐mediated and myeloid differentiation signaling pathways (padj = 0.0004) in γδ T cells from HC cells in response to TM stimulation including expression of IRF7 and NFkBA1 (p = 0.0002 and p = 0.0003, respectively) (Figure 5C).
-    figure_or_table: Figure 5C
+    quote: EnrichR s showed upregulation of cytokine‐mediated and myeloid differentiation signaling pathways (padj = 0.0004)
+      in γδ T cells from HC cells in response to TM stimulation including expression of IRF7 and NFkBA1 (p = 0.0002 and p
+      = 0.0003, respectively) (Figure 5C).
 - claim_id: PMC13425591.c16
   subject:
     kind: rna
@@ -481,8 +513,6 @@ claims:
       time:
         value: 24
         unit: hours
-      delivery:
-        mode: in_culture
   comparison:
     type: two_group
     comparator:
@@ -495,11 +525,14 @@ claims:
   - PMC13425591.e07
   reported_stats:
     p_adjust: 1.6e-09
-  notes: Whole PBMC. The authors state the same comparison was not significant within gamma-delta T cells. The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
+  notes: Whole PBMC. The authors state the same comparison was not significant within gamma-delta T cells. The single-cell
+    libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with
+    Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
   rests_on: both
   locator:
     section: Results
-    quote: We found higher gene expression of IL‐10RA in the SA‐stimulated versus HC‐stimulated PBMCs (padj = 1.6 × 10−9) (Figure 4D)
+    quote: We found higher gene expression of IL‐10RA in the SA‐stimulated versus HC‐stimulated PBMCs (padj = 1.6 × 10−9)
+      (Figure 4D)
     figure_or_table: Figure 4D
 - claim_id: PMC13425591.c17
   subject:
@@ -527,8 +560,6 @@ claims:
       time:
         value: 24
         unit: hours
-      delivery:
-        mode: in_culture
   comparison:
     type: two_group
     comparator:
@@ -538,14 +569,16 @@ claims:
   asserted_strength: associational
   author_certainty: demonstrated
   backed_by:
-  - PMC13425591.e07
+  - PMC13425591.e10
   reported_stats:
     p_adjust: 0.0004
-  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
+  notes: The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell
+    Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
   rests_on: both
   locator:
     section: Results
-    quote: In γδ T cells, there was an upregulation of TGF‐β1 (padj = 0.0004) in SA versus HC in response to TM stimulation (Figure 4E)
+    quote: In γδ T cells, there was an upregulation of TGF‐β1 (padj = 0.0004) in SA versus HC in response to TM stimulation
+      (Figure 4E)
     figure_or_table: Figure 4E
 - claim_id: PMC13425591.c18
   subject:
@@ -569,11 +602,15 @@ claims:
   author_certainty: demonstrated
   backed_by:
   - PMC13425591.e08
-  notes: Read off the adjusted-p volcano plots; the text names the direction without a per-gene statistic. NKG7 is reported in the same direction in the same panel. The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors. The unit of replication is 5 donors.
+  notes: Read off the adjusted-p volcano plots; the text names the direction without a per-gene statistic. NKG7 is reported
+    in the same direction in the same panel. The single-cell libraries pool 3 healthy and 2 shrimp allergic donors, and the
+    adjusted p values come from a per-cell Wilcoxon test with Bonferroni correction, so they test cells rather than donors.
+    The unit of replication is 5 donors.
   rests_on: both
   locator:
     section: Results
-    quote: We also determined GO pathways using FDR that are significant in the adjusted p‐value volcano plots in Figure 7 which show downregulation of IL‐7R, and upregulation of NKG7 and GZMH in SA versus HC.
+    quote: We also determined GO pathways using FDR that are significant in the adjusted p‐value volcano plots in Figure 7
+      which show downregulation of IL‐7R, and upregulation of NKG7 and GZMH in SA versus HC.
     figure_or_table: Figure 7
 - claim_id: PMC13425591.c19
   subject:
@@ -597,11 +634,14 @@ claims:
   backed_by:
   - PMC13425591.e09
   magnitude: 2.23% in shrimp allergy against 0.65% in healthy controls, unstimulated
-  notes: Flow cytometry. No test statistic is given for this comparison in the text, and the number of donors behind the panel is stated inconsistently between the Methods and the Figure 4 legend.
+  notes: Flow cytometry. No test statistic is given for this comparison in the text, and the number of donors behind the panel
+    is stated inconsistently between the Methods and the Figure 4 legend.
   rests_on: both
   locator:
     section: Results
-    quote: There was an increased proportion of CD8+ γδ TCRhigh T cells within the γδ T‐cell population in SA compared to HC (2.23% in SA vs 0.65% in HC in unstimulated γδ T cells and 2.56% in SA vs 0.71% in HC in stimulated γδ T cells) (Figure 4A).
+    quote: There was an increased proportion of CD8+ γδ TCRhigh T cells within the γδ T‐cell population in SA compared to
+      HC (2.23% in SA vs 0.65% in HC in unstimulated γδ T cells and 2.56% in SA vs 0.71% in HC in stimulated γδ T cells) (Figure
+      4A).
     figure_or_table: Figure 4A
 - claim_id: PMC13425591.c20
   subject:
@@ -624,20 +664,24 @@ claims:
   author_certainty: demonstrated
   backed_by:
   - PMC13425591.e09
-  notes: Gated from CD3-positive T cells; healthy controls were relatively enriched for V-delta-1-positive cells. No statistic is given.
+  notes: Gated from CD3-positive T cells; healthy controls were relatively enriched for V-delta-1-positive cells. No statistic
+    is given.
   rests_on: both
   locator:
     section: Results
-    quote: SA samples showed a higher proportion of Vδ2+ cells within the γδ T‐cell population (gated from CD3+ T cells) compared to HC, whereas HC samples were relatively enriched for Vδ1+ cells.
+    quote: SA samples showed a higher proportion of Vδ2+ cells within the γδ T‐cell population (gated from CD3+ T cells) compared
+      to HC, whereas HC samples were relatively enriched for Vδ1+ cells.
     figure_or_table: Figure 4C
 discrepancies:
 - discrepancy_id: PMC13425591.d01
   kind: within_paper
   statements:
-  - quote: Total PBMCs from individual SA (n = 7) and HC (n = 8) were recovered overnight and stimulated with TM (1 μg/mL) for 24 h following by blocking and staining different cell surface markers.
+  - quote: Total PBMCs from individual SA (n = 7) and HC (n = 8) were recovered overnight and stimulated with TM (1 μg/mL)
+      for 24 h following by blocking and staining different cell surface markers.
     locator:
       section: Materials and Methods
-  - quote: Increased γδ TCRhigh and TCRlow T cell populations in shrimp allergic patients from the pooled HC (n = 3) and SA (n = 2) after TM stimulation.
+  - quote: Increased γδ TCRhigh and TCRlow T cell populations in shrimp allergic patients from the pooled HC (n = 3) and SA
+      (n = 2) after TM stimulation.
     locator:
       section: Results
       figure_or_table: Figure 4
