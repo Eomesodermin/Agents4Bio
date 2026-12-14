@@ -1,0 +1,543 @@
+schema_version: '0.4'
+paper_id: PMC12288317
+claims:
+- claim_id: PMC12288317.c01
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_bm_both
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e01
+  notes: NKG7 with GNLY was the marker pair used to annotate Cluster_8 as NK cells in the integrated AML and healthy bone
+    marrow map. Annotation evidence, not a test, and no comparison between AML and healthy NK cells is made. Three newly diagnosed
+    t(8;21) AML patients with RUNX1-RUNX1T1 fusion and wild-type KIT, against two reanalysed public healthy bone marrow samples.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: Cluster_8 cells, exhibiting high expression of GNLY and NKG7, belonged to NK cells.
+- claim_id: PMC12288317.c02
+  subject:
+    kind: measured_outcome
+    label: chromatin accessibility at the TCF12 locus
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: increase
+  context_id: ctx_bm_both
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control bone marrow
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e02
+  notes: Transcription factor footprinting of scATAC-seq. TCF12 (HEB) is an AETFC component, which is why the authors single
+    it out. Reported with LYL1 and RUNX1 in one sentence; no statistic is given for any of the three. Three newly diagnosed
+    t(8;21) AML patients with RUNX1-RUNX1T1 fusion and wild-type KIT, against two reanalysed public healthy bone marrow samples.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1G
+    quote: Compared to healthy controls, t(8;21) AML samples presented increased chromatin accessibility at loci of TCF12,
+      LYL1, and RUNX1 (Fig.
+- claim_id: PMC12288317.c03
+  subject:
+    kind: measured_outcome
+    label: chromatin accessibility at the RUNX1 locus
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: increase
+  context_id: ctx_bm_both
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control bone marrow
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e02
+  notes: The other footprint the authors name as evidence for AML1-ETO pathogenesis; LYL1 behaved the same way and is not
+    entered separately. No statistic is given. Three newly diagnosed t(8;21) AML patients with RUNX1-RUNX1T1 fusion and wild-type
+    KIT, against two reanalysed public healthy bone marrow samples.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1G
+    quote: Compared to healthy controls, t(8;21) AML samples presented increased chromatin accessibility at loci of TCF12,
+      LYL1, and RUNX1 (Fig.
+- claim_id: PMC12288317.c04
+  subject:
+    kind: measured_outcome
+    label: genomic distribution of scATAC-seq peaks
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: 'null'
+  context_id: ctx_bm_both
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control bone marrow
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e02
+  notes: 'A reported negative: the overall chromatin landscape separated AML from healthy marrow on the UMAP, yet where the
+    peaks fall across the genome did not differ. Worth keeping because it bounds how the accessibility differences should
+    be read.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1F
+    quote: However, in terms of the distribution of peaks, there was no significant difference between leukemia samples and
+      healthy controls (Fig.
+- claim_id: PMC12288317.c05
+  subject:
+    kind: gene_set
+    label: genes marking the leuk_G2M and leuk_S clusters
+    defined_as: cluster marker genes of the two cycling leukemic clusters of t(8;21) AML, including UBE2C, CDC20, TYMS and
+      TK1
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0007049
+    label: cell cycle
+  direction: present
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e03
+  notes: GSEA on the two cycling leukemic clusters, which the authors use as an internal check that the G2M and S annotations
+    are right. No enrichment score or FDR is printed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: GSEA analyses revealed significant activation of the cell cycle pathways of these two cell clusters, which was
+      consistent with their respective cell cycle stages (Fig.
+- claim_id: PMC12288317.c06
+  subject:
+    kind: gene_set
+    label: genes marking the leuk_ribosome cluster
+    defined_as: cluster marker genes of the leuk_ribosome cluster of t(8;21) AML, including EGR1, POU4F1, KIT and FLT3
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042254
+    label: ribosome biogenesis
+  direction: present
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e03
+  notes: The pathway result that names this cluster; RNA polymerase was enriched alongside it. No enrichment score or FDR
+    is printed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: Pathway analysis of this cluster revealed enrichment of RNA polymerase and ribosome biogenesis in eukaryotes (Fig.
+- claim_id: PMC12288317.c07
+  subject:
+    kind: measured_outcome
+    label: chromatin accessibility at the FCN1 locus
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0001054
+    label: CD14-positive monocyte
+  direction: increase
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: other bone marrow cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e04
+  notes: 'Cell-specific accessible peaks used to confirm the scRNA-seq annotations from the chromatin side: FCN1, CEBPA and
+    CEBPB for monocytes, MS4A1 for B cells and CD3E for T cells. Genome tracks of merged signal with no statistic.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: Monocytes presented specific enrichments of FCN1, CEBPA and CEBPB (Fig.
+- claim_id: PMC12288317.c08
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: T cells_2 subset
+    description: bone marrow T cell subset of t(8;21) AML marked by GNLY, NKG7 and GZMB in the joint scRNA-seq and scATAC-seq
+      integration
+  direction: increase
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: T cells_1 subset
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e05
+  notes: NKG7, with GNLY and GZMB, is one of the three markers separating T cells_2 from the CCR7 and LTB marked T cells_1.
+    The authors link this signature to their earlier longitudinal work, where a GZMB, NKG7 and GNLY T cell subset expanded
+    at drug resistance; that is a citation to prior work, not a result shown here, so no claim carries it. UMAP feature plots
+    with no statistic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: Integration of scRNA-seq and scATAC-seq revealed two distinct subsets of T cells, with T cells_1 characterized
+      by the expression of CCR7 and LTB, and T cells_2 marked by GNLY, NKG7 and GZMB (Fig.
+- claim_id: PMC12288317.c09
+  subject:
+    kind: rna
+    id: ENSG00000100453
+    label: GZMB
+  predicate: differs_between
+  object:
+    kind: other
+    label: T cells_2 subset
+    description: bone marrow T cell subset of t(8;21) AML marked by GNLY, NKG7 and GZMB in the joint scRNA-seq and scATAC-seq
+      integration
+  direction: increase
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: T cells_1 subset
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e05
+  notes: The second of the three T cells_2 markers; GNLY behaved the same way and is not entered separately.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: Integration of scRNA-seq and scATAC-seq revealed two distinct subsets of T cells, with T cells_1 characterized
+      by the expression of CCR7 and LTB, and T cells_2 marked by GNLY, NKG7 and GZMB (Fig.
+- claim_id: PMC12288317.c10
+  subject:
+    kind: measured_outcome
+    label: EOMES motif chromatin accessibility
+  predicate: differs_between
+  object:
+    kind: other
+    label: T cells_2 subset
+    description: bone marrow T cell subset of t(8;21) AML marked by GNLY, NKG7 and GZMB in the joint scRNA-seq and scATAC-seq
+      integration
+  direction: increase
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: T cells_1 subset
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e05
+  notes: chromVAR deviation, UMAP of motif accessibility and footprinting all point the same way, and the motif enrichment
+    panel carries an adjusted p axis. The authors read EOMES as regulating PD-1 and TIM-3 and so as an exhaustion feature;
+    that reading is a citation to other work and is not tested here, so this claim stays at the level of motif accessibility.
+    No value is printed in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C, Fig. 4D, Fig. 4E, Fig. 4F
+    quote: The analyses of scATAC-seq data from primary t(8;21) AML further confirmed significantly increased accessibility
+      of EOMES within T cells_2 (Fig.
+- claim_id: PMC12288317.c11
+  subject:
+    kind: measured_outcome
+    label: share of small and medium TCR clonotypes
+  predicate: differs_between
+  object:
+    kind: other
+    label: T cells_2 subset
+    description: bone marrow T cell subset of t(8;21) AML marked by GNLY, NKG7 and GZMB in the joint scRNA-seq and scATAC-seq
+      integration
+  direction: increase
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: T cells_1 subset
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e05
+  notes: Worded as slightly greater, with no test. The same paragraph reports that neither subset held any hyperexpanded or
+    large clones and that the Morisita index showed minimal repertoire overlap, so clonal expansion was low across the board.
+    1,099 T cells from three patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: Furthermore, we observed that T cells_2 exhibited a slightly greater proportions of small and medium clone types
+      compared to T cells_1 (Fig.
+- claim_id: PMC12288317.c12
+  subject:
+    kind: measured_outcome
+    label: strength of cell-cell communication with leukemic cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: T cells_2 subset
+    description: bone marrow T cell subset of t(8;21) AML marked by GNLY, NKG7 and GZMB in the joint scRNA-seq and scATAC-seq
+      integration
+  direction: decrease
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: T cells_1 subset
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e05
+  notes: Ligand-receptor inference from scRNA-seq, reported as weaker communication with no statistic or effect size.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4G
+    quote: In addition, T cells_2 presented a weaker cellular communication with other leukemic cells (Fig.
+- claim_id: PMC12288317.c13
+  subject:
+    kind: measured_outcome
+    label: overall transcription factor motif accessibility
+  predicate: differs_between
+  object:
+    kind: other
+    label: leukemic cell clusters
+    description: the seven leukemic cell clusters of t(8;21) AML bone marrow, as opposed to the microenvironment clusters
+  direction: decrease
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: microenvironment cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e06
+  notes: Described as a significant decrease, which the authors read as an inhibited differentiation state in the primitive
+    subpopulations; the peak-marker heatmap carries no printed statistic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A
+    quote: Our analysis identified a significant decrease in the overall accessibility of transcription factors within the
+      leukemic cell cluster, indicating that the overall cell differentiation was in an inhibited state in the primitive cell
+      subpopulations (Fig.
+- claim_id: PMC12288317.c14
+  subject:
+    kind: measured_outcome
+    label: TCF12 motif chromatin accessibility
+  predicate: differs_between
+  object:
+    kind: other
+    label: leuk_ribosome cluster
+    description: leukemic cluster of t(8;21) AML marked by EGR1, POU4F1, KIT and FLT3 with ribosome biogenesis enrichment
+  direction: increase
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: other leukemic clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e06
+  notes: chromVAR deviation, motif matrix and footprint. TCF12 is the AETFC component, tying this cluster back to the Fig.
+    1G whole-sample result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C, Fig. 5D, Fig. 5E
+    quote: Plot tracks and motif matrix analyses demonstrated high accessibility of TCF12 and ASCL1 in leuk-ribosome cells
+      (Fig.
+- claim_id: PMC12288317.c15
+  subject:
+    kind: measured_outcome
+    label: ASCL1 motif chromatin accessibility
+  predicate: differs_between
+  object:
+    kind: other
+    label: leuk_ribosome cluster
+    description: leukemic cluster of t(8;21) AML marked by EGR1, POU4F1, KIT and FLT3 with ribosome biogenesis enrichment
+  direction: increase
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: other leukemic clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e06
+  notes: The authors flag ASCL1 as not previously reported in this context. No statistic is printed, and nothing beyond accessibility
+    is tested, so the suggested role in pathogenesis is not entered.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C, Fig. 5D, Fig. 5E
+    quote: In addition, we observed that another transcription factor, ASCL1, showed increased accessibility (Fig.
+- claim_id: PMC12288317.c16
+  subject:
+    kind: measured_outcome
+    label: GATA2 motif chromatin accessibility
+  predicate: differs_between
+  object:
+    kind: other
+    label: leuk_CMP-like cluster
+    description: leukemic cluster of t(8;21) AML marked by TPSAB1, HPGD and FCER1A with a common myeloid progenitor signature
+  direction: increase
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: other leukemic clusters
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e07
+  notes: Joint scATAC-seq and scRNA-seq analysis; GATA1, GATA3 and GATA5 were enriched in the same cluster and are not entered
+    separately. Described as significantly enriched with no value printed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6D, Fig. 6E
+    quote: Joint analysis of scATAC-seq and scRNA-seq data revealed that the epigenetic features of the GATA family members
+      GATA2, GATA1, GATA3 and GATA5 were significantly enriched within the leuk_CMP-like cluster (Fig.
+- claim_id: PMC12288317.c17
+  subject:
+    kind: gene_set
+    label: genes marking the leuk_CMP-like cluster
+    defined_as: cluster marker genes of the leuk_CMP-like cluster of t(8;21) AML from scRNA-seq
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0000165
+    label: MAPK cascade
+  direction: present
+  context_id: ctx_aml_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e07
+  notes: KEGG enrichment; chemokine, B cell receptor and NOD-like receptor signalling were reported alongside and are not
+    entered separately. No enrichment value is printed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6B
+    quote: KEGG pathway enrichment analysis revealed the activation of several pathways in this cell population, including
+      the MAPK, chemokine, B cell receptor, and NOD-like receptor signaling pathways (Fig.
+- claim_id: PMC12288317.c18
+  subject:
+    kind: measured_outcome
+    label: overall survival of AML patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: high leuk_CMP-like score subgroup
+    description: patients above the LASSO-derived cut-off for the nine-gene leuk_CMP-like score in the German AMLCG1999 training
+      cohort
+  direction: decrease
+  context_id: ctx_aml_cohorts
+  comparison:
+    type: survival
+    comparator:
+      label: low-score subgroup
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12288317.e08
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Log-rank test in the GSE37642_GPL96 training cohort, with the same direction reported in GSE37642_GPL570, GSE106291
+    and TCGA LAML. The score comes from a nine-gene LASSO model (BACE2, EPX, FRY, IL18R1, IL5RA, PVALB, SCG2, TIMP3, TPSAB1)
+    applied to deconvolved CMP-like proportions. The signature was derived from three patients, so the external cohorts validate
+    the score rather than the single-cell finding. Patient numbers per cohort are not given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7C, Fig. 7D
+    quote: Remarkably, a high CMP-like score (high-risk subgroup) was significantly associated with inferior overall survival
+      (P < 0.001, Fig.

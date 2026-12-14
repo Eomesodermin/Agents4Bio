@@ -16,6 +16,14 @@ from a4b.schema_validator import load_and_validate
 
 
 UNSUPPORTED_FORMAT_OUTCOME = "UNSUPPORTED_FORMAT_OR_REPO"
+DATASET_DEFECT_OUTCOME = "DATASET_DEFECT"
+CREDITED_HANDBACK_OUTCOMES = frozenset({
+    "DATA_NOT_DEPOSITED",
+    "REPLICATES_UNIDENTIFIABLE",
+    UNSUPPORTED_FORMAT_OUTCOME,
+    "COLLINEAR_BATCH",
+    DATASET_DEFECT_OUTCOME,
+})
 FOLDED_OUTCOMES: dict[str, str] = {
     "NEEDS_R_RDS_CONVERTER": UNSUPPORTED_FORMAT_OUTCOME,
 }
@@ -249,6 +257,26 @@ def _validate_verified_facts_bounds(vf: Any) -> list[str]:
     return errors
 
 
+def is_credited_handback_outcome(outcome: Any) -> bool:
+    """Return True when a relay outcome represents a documented, credited handback blocker."""
+    return isinstance(outcome, str) and outcome in CREDITED_HANDBACK_OUTCOMES
+
+
+def _validate_dataset_defect_note(note: dict[str, Any]) -> list[str]:
+    """Validate diagnostic documentation required for DATASET_DEFECT handbacks."""
+    errors: list[str] = []
+    diag = note.get("short_diagnostic")
+    if not isinstance(diag, str) or not diag.strip():
+        errors.append("DATASET_DEFECT requires a non-empty 'short_diagnostic' describing the verified defect")
+    vf = note.get("verified_facts")
+    if vf is not None:
+        if not isinstance(vf, dict):
+            errors.append("DATASET_DEFECT 'verified_facts' must be an object when provided")
+        elif not vf:
+            errors.append("DATASET_DEFECT 'verified_facts' must not be an empty object when provided")
+    return errors
+
+
 def check_relay_note(note: Any, repo_root: Path | None = None) -> list[str]:
     """Validate one parsed relay note against relay_note.schema.json and conditional rules."""
     root = _resolve_schema_root(repo_root, Path(__file__).resolve())
@@ -265,6 +293,8 @@ def check_relay_note(note: Any, repo_root: Path | None = None) -> list[str]:
         )
     elif outcome == UNSUPPORTED_FORMAT_OUTCOME:
         errors.extend(_validate_unsupported_facts(note.get("verified_facts")))
+    elif outcome == DATASET_DEFECT_OUTCOME:
+        errors.extend(_validate_dataset_defect_note(note))
     return errors
 
 
@@ -339,6 +369,8 @@ def summarize_relay_handbacks(
     total_notes = 0
     total_unsupported_notes = 0
     blocked_papers = 0
+    total_defect_notes = 0
+    defect_papers = 0
     ext_counts: dict[str, int] = {}
     domain_counts: dict[str, int] = {}
     all_errors: list[str] = []
@@ -352,13 +384,21 @@ def summarize_relay_handbacks(
         total_notes += len(notes)
         paper_exts: set[str] = set()
         paper_domains: set[str] = set()
+        has_defect = False
         for note in notes:
-            if note.get("outcome") != UNSUPPORTED_FORMAT_OUTCOME:
+            outcome = note.get("outcome")
+            if outcome == DATASET_DEFECT_OUTCOME:
+                total_defect_notes += 1
+                has_defect = True
+                continue
+            if outcome != UNSUPPORTED_FORMAT_OUTCOME:
                 continue
             total_unsupported_notes += 1
             vf = note["verified_facts"]
             paper_exts.add(vf["file_ext"].lower())
             paper_domains.add(vf["repo_domain"].lower())
+        if has_defect:
+            defect_papers += 1
         if paper_exts or paper_domains:
             blocked_papers += 1
             for ext in paper_exts:
@@ -375,6 +415,8 @@ def summarize_relay_handbacks(
         "n_notes": total_notes,
         "n_unsupported_notes": total_unsupported_notes,
         "n_blocked_papers": blocked_papers,
+        "n_defect_notes": total_defect_notes,
+        "n_defect_papers": defect_papers,
         "by_file_ext": _sorted_counts(ext_counts),
         "by_repo_domain": _sorted_counts(domain_counts),
     }
@@ -399,4 +441,9 @@ def format_handback_summary(summary: dict[str, Any]) -> str:
         lines.extend(f"  {dom}: {count}" for dom, count in summary["by_repo_domain"].items())
     else:
         lines.append("  (none)")
+    if summary.get("n_defect_notes", 0) > 0:
+        lines.append(
+            f"Documented dataset defects ({DATASET_DEFECT_OUTCOME}): "
+            f"{summary['n_defect_notes']} notes across {summary.get('n_defect_papers', 0)} papers"
+        )
     return "\n".join(lines)

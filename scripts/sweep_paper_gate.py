@@ -472,6 +472,15 @@ class SweepGitHubAPI:
         )
         return _validate_runs_payload(data, "sweep workflow runs")
 
+    def get_main_sha(self) -> str | None:
+        """Return the current 40-hex SHA of refs/heads/main."""
+        _, data = self.request("GET", f"/repos/{self.repo}/git/ref/heads/main")
+        obj = data.get("object") if isinstance(data, dict) else None
+        sha = obj.get("sha") if isinstance(obj, dict) else None
+        if isinstance(sha, str) and SHA_RE.fullmatch(sha):
+            return sha
+        return None
+
     def dispatch_paper_gate(
         self,
         pr_number: int,
@@ -514,6 +523,8 @@ def _pr_run_guard(
     max_reruns_per_key: int = MAX_RERUNS_PER_KEY,
     max_reruns_per_sha: int = MAX_RERUNS_PER_SHA,
     window_hours: int = CAP_WINDOW_HOURS,
+    ignore_rerun_caps: bool = False,
+    stale_dispatch_credit: int = 0,
 ) -> str | None:
     """Return skip reason if an active run exists or either 24h rerun cap was reached."""
     for run in active_runs + dispatch_runs:
@@ -522,6 +533,9 @@ def _pr_run_guard(
         parsed = parse_run_title(run)
         if parsed is not None and parsed[0] == pr_number:
             return "gate run already active"
+
+    if ignore_rerun_caps:
+        return None
 
     cutoff = now - timedelta(hours=window_hours)
     key_count = 0
@@ -545,6 +559,10 @@ def _pr_run_guard(
         sha_count += 1
         if run_body_hash is None or run_body_hash == body_hash:
             key_count += 1
+
+    credit = max(0, stale_dispatch_credit)
+    key_count = max(0, key_count - credit)
+    sha_count = max(0, sha_count - credit)
 
     if key_count >= max_reruns_per_key:
         return f"rerun cap reached for (pr, sha, body) ({key_count}/{max_reruns_per_key} in {window_hours}h)"
@@ -723,6 +741,28 @@ def _pr_labels(pr: dict[str, Any]) -> list[str]:
     return sorted(names)
 
 
+def _is_batch_merge_bot_pr(pr: Any, repo: str | None) -> bool:
+    """Return True if PR is a same-repo Design B batch-merge PR opened by APP_BOT_ID."""
+    if not isinstance(pr, dict) or not isinstance(repo, str) or not repo:
+        return False
+    user = pr.get("user")
+    head = pr.get("head")
+    if not isinstance(user, dict) or not isinstance(head, dict):
+        return False
+    head_repo = head.get("repo")
+    head_ref = head.get("ref")
+    uid = user.get("id")
+    return (
+        isinstance(head_repo, dict)
+        and head_repo.get("full_name") == repo
+        and isinstance(head_ref, str)
+        and head_ref.startswith("bot/batch-merge-")
+        and not isinstance(uid, bool)
+        and uid == APP_BOT_ID
+        and user.get("type") == "Bot"
+    )
+
+
 def _empty_sweep_state() -> dict[str, Any]:
     return {"version": STATE_VERSION, "prs": {}}
 
@@ -761,7 +801,33 @@ def _normalize_sweep_state(raw: Any) -> dict[str, Any]:
             "labels": sorted(set(labels)),
             "outcome": outcome,
         }
-    return {"version": STATE_VERSION, "prs": clean_prs}
+    out: dict[str, Any] = {"version": STATE_VERSION, "prs": clean_prs}
+    raw_stale = raw.get("stale_main")
+    if isinstance(raw_stale, dict):
+        clean_stale: dict[str, dict[str, Any]] = {}
+        for key, entry in raw_stale.items():
+            if not isinstance(key, str) or not (key.isascii() and key.isdigit()) or int(key) <= 0:
+                continue
+            if not isinstance(entry, dict):
+                continue
+            head_sha = entry.get("head_sha")
+            last_main = entry.get("last_stale_main_sha")
+            if not isinstance(head_sha, str) or not SHA_RE.fullmatch(head_sha):
+                continue
+            if not isinstance(last_main, str) or not SHA_RE.fullmatch(last_main):
+                continue
+            ts_list = [
+                ts for ts in (entry.get("stale_dispatch_timestamps") or [])
+                if isinstance(ts, str) and parse_iso8601(ts) is not None
+            ][-20:]
+            clean_stale[str(int(key))] = {
+                "head_sha": head_sha,
+                "last_stale_main_sha": last_main,
+                "stale_dispatch_timestamps": ts_list,
+            }
+        if clean_stale:
+            out["stale_main"] = clean_stale
+    return out
 
 
 def load_sweep_state(path: Path) -> dict[str, Any]:
@@ -859,6 +925,7 @@ def run_sweep(
     working_state = _empty_sweep_state() if state is None else _normalize_sweep_state(state)
     initial_snapshot = json.dumps(working_state, sort_keys=True, separators=(",", ":"))
     prs_state: dict[str, dict[str, Any]] = working_state["prs"]
+    stale_main_state: dict[str, dict[str, Any]] = dict(working_state.get("stale_main") or {})
 
     dispatched: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
@@ -892,6 +959,12 @@ def run_sweep(
             if valid_number:
                 prs_state.pop(str(pr_number), None)
             skipped.append({"pr_number": pr_number, "reason": "base is not main"})
+            continue
+        if _is_batch_merge_bot_pr(pr, getattr(api, "repo", None)):
+            if valid_number:
+                prs_state.pop(str(pr_number), None)
+                stale_main_state.pop(str(pr_number), None)
+            skipped.append({"pr_number": pr_number, "reason": "bot batch merge PR"})
             continue
         if not valid_number:
             skipped.append({"pr_number": pr_number, "reason": "invalid PR number"})
@@ -962,6 +1035,14 @@ def run_sweep(
         for key in list(prs_state):
             if int(key) not in open_pr_numbers:
                 del prs_state[key]
+        for key in list(stale_main_state):
+            if int(key) not in open_pr_numbers:
+                del stale_main_state[key]
+
+    if stale_main_state:
+        working_state["stale_main"] = stale_main_state
+    else:
+        working_state.pop("stale_main", None)
 
     final_snapshot = json.dumps(working_state, sort_keys=True, separators=(",", ":"))
     state_changed = (not dry_run) and (final_snapshot != initial_snapshot)
@@ -970,6 +1051,25 @@ def run_sweep(
         state.update(working_state)
 
     if candidates:
+        current_main_sha: str | None = None
+        if any(c["reason"] == "checker stale on main" for c in candidates):
+            try:
+                if hasattr(api, "get_main_sha"):
+                    cand_sha = api.get_main_sha()
+                    if isinstance(cand_sha, str) and SHA_RE.fullmatch(cand_sha):
+                        current_main_sha = cand_sha
+                elif hasattr(api, "get_ref"):
+                    ref_obj = (api.get_ref("heads/main") or {}).get("object") or {}
+                    cand_sha = ref_obj.get("sha")
+                    if isinstance(cand_sha, str) and SHA_RE.fullmatch(cand_sha):
+                        current_main_sha = cand_sha
+                else:
+                    cand_sha = getattr(api, "main_sha", None)
+                    if isinstance(cand_sha, str) and SHA_RE.fullmatch(cand_sha):
+                        current_main_sha = cand_sha
+            except SweepError as exc:
+                print(f"::warning::could not resolve current main SHA for stale_checker cap: {exc}", file=sys.stderr)
+
         try:
             active_runs = _ensure_runs_list(api.list_active_workflow_runs(), "active workflow runs")
         except ActiveRunCapReached as exc:
@@ -1023,6 +1123,24 @@ def run_sweep(
             finally:
                 if hasattr(api, "set_paper_context"):
                     api.set_paper_context(None)
+            if cand["reason"] == "checker stale on main" and not dry_run:
+                pr_key = str(cand["pr_number"])
+                prev_stale = stale_main_state.get(pr_key)
+                prev_ts = (
+                    list(prev_stale.get("stale_dispatch_timestamps") or [])
+                    if isinstance(prev_stale, dict) and prev_stale.get("head_sha") == cand["head_sha"]
+                    else []
+                )
+                recent_ts = [
+                    ts for ts in prev_ts
+                    if (parsed_ts := parse_iso8601(ts)) is not None and parsed_ts >= cutoff
+                ]
+                recent_ts.append(current_time.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+                stale_main_state[pr_key] = {
+                    "head_sha": cand["head_sha"],
+                    "last_stale_main_sha": current_main_sha or ("0" * 40),
+                    "stale_dispatch_timestamps": recent_ts[-20:],
+                }
             author = cand["author_key"]
             dispatched_by_author[author] = dispatched_by_author.get(author, 0) + 1
             dispatched.append(
@@ -1041,6 +1159,26 @@ def run_sweep(
             return active_by_author.get(author, 0) + dispatched_by_author.get(author, 0)
 
         for cand in candidates:
+            is_stale_cand = cand["reason"] == "checker stale on main"
+            stale_entry = stale_main_state.get(str(cand["pr_number"]))
+            stale_credit = 0
+            if isinstance(stale_entry, dict) and stale_entry.get("head_sha") == cand["head_sha"]:
+                if is_stale_cand:
+                    if current_main_sha is None or stale_entry.get("last_stale_main_sha") == current_main_sha:
+                        skipped.append(
+                            {
+                                "pr_number": cand["pr_number"],
+                                "reason": f"stale_checker already re-gated for main {(current_main_sha or stale_entry['last_stale_main_sha'])[:12]}",
+                            }
+                        )
+                        continue
+                else:
+                    stale_credit = sum(
+                        1
+                        for ts in (stale_entry.get("stale_dispatch_timestamps") or [])
+                        if (parsed_ts := parse_iso8601(ts)) is not None and parsed_ts >= cutoff
+                    )
+
             guard_reason = _pr_run_guard(
                 cand["pr_number"],
                 cand["head_sha"],
@@ -1051,6 +1189,8 @@ def run_sweep(
                 max_reruns_per_key=max_reruns_per_key,
                 max_reruns_per_sha=max_reruns_per_sha,
                 window_hours=window_hours,
+                ignore_rerun_caps=is_stale_cand,
+                stale_dispatch_credit=stale_credit,
             )
             if guard_reason is not None:
                 skipped.append({"pr_number": cand["pr_number"], "reason": guard_reason})
@@ -1080,6 +1220,16 @@ def run_sweep(
                 continue
             if _dispatch(cand):
                 skipped.remove({"pr_number": cand["pr_number"], "reason": "author already dispatched this sweep"})
+
+        if stale_main_state:
+            working_state["stale_main"] = stale_main_state
+        else:
+            working_state.pop("stale_main", None)
+        final_snapshot = json.dumps(working_state, sort_keys=True, separators=(",", ":"))
+        state_changed = (not dry_run) and (final_snapshot != initial_snapshot)
+        if state is not None and not dry_run:
+            state.clear()
+            state.update(working_state)
 
     return {
         "inspected": len(prs),

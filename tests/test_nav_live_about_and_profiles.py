@@ -359,7 +359,7 @@ def test_contributor_profiles_avatars_awards_milestones_and_timeline(
     assert years == ["2026", "2025", "2024", "2023", "2021"]
     assert "width:100.0%;" in timeline_sec
     assert "width:50.0%;" in timeline_sec
-    assert "+50 pts" in timeline_sec
+    assert "+7 pts" in timeline_sec
 
     # dryrun_bot must NOT get a GitHub profile link
     dryrun_html = (site_dir / "contributors" / "dryrun_bot" / "index.html").read_text(encoding="utf-8")
@@ -431,6 +431,7 @@ def test_maintainer_excluded_from_leaderboard_but_profile_kept(
             "contributor": "Harlan144",
             "contributor_label": "Harlan144",
             "papers": 0,
+            "full_coverage_papers": 0,
             "claims": 0,
             "reviews": 200,
             "reruns": 0,

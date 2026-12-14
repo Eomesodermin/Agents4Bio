@@ -1,0 +1,174 @@
+schema_version: "0.4"
+paper_id: "PMC8357742"
+claims:
+- claim_id: PMC8357742.c01
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0006502
+    label: acute respiratory distress syndrome
+  direction: not_stated
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: patients with sepsis alone
+      description: 86 blood samples from patients with sepsis who did not develop acute respiratory distress syndrome
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8357742.e01
+  - PMC8357742.e02
+  - PMC8357742.e03
+  notes: 'NKG7 is one of five genes differentially expressed in both GSE32707 and GSE66890 between sepsis with and without acute respiratory distress syndrome, with SPTA1, FGL2, RGS2 and IFI27. Entered with direction not_stated on purpose: the paper never says which way NKG7 moves, in the text, the figure legends or the discussion, and the two datasets differ in the balance of up- and down-regulated genes (48 up and 194 down in GSE32707, 65 up and 37 down in GSE66890), so the direction cannot be inferred. No per-gene fold change or p value is given either.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Moreover, five genes including NKG7, SPTA1, FGL2, RGS2, and IFI27 exhibited notable difference between the sepsis-induced ARDS group and the control group with sepsis alone in two datasets (Figure 1E), suggesting that these five genes might be key genes that led to sepsis patients complicated with ARDS.
+- claim_id: PMC8357742.c02
+  subject:
+    kind: gene_set
+    label: genes differentially expressed in GSE32707
+    defined_as: the 242 genes differentially expressed between sepsis-induced acute respiratory distress syndrome and sepsis alone in GSE32707
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042110
+    label: T cell activation
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: all annotated genes
+      description: the genome background of the over-representation test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8357742.e04
+  reported_stats:
+    threshold_p: 0.05
+  notes: One of 274 significantly enriched biological process terms the authors name, alongside immune response and neutrophil activation; the T cell receptor signalling pathway was among the 24 enriched KEGG pathways. Only the shared p below 0.05 threshold is given in the text, with per-term values in Supplementary Table S2. Over-representation of a 242-gene list at an unadjusted threshold, so this is weak evidence on its own.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: For GSE32707 dataset, there were 274 significantly enriched biological process (BP) terms including immune response, neutrophil activation and T cell activation (p < 0.05), 78 significantly enriched cellular component (CC) terms including cell-substrate adherens junction, cell-cell junction and receptor complex (p < 0.05), 49 significantly enriched molecular function (MF) terms including cadherin binding, cell adhesion molecule binding and cadherin binding (p < 0.05), and 24 significantly enriched KEGG pathways including Epstein-Barr virus infection, T cell receptor signaling pathway and antigen processing and presentation (p < 0.05).
+- claim_id: PMC8357742.c03
+  subject:
+    kind: gene_set
+    label: genes differentially expressed in GSE66890
+    defined_as: the 102 genes differentially expressed between sepsis-induced acute respiratory distress syndrome and sepsis alone in GSE66890
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0043312
+    label: neutrophil degranulation
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: all annotated genes
+      description: the genome background of the over-representation test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8357742.e05
+  reported_stats:
+    threshold_p: 0.05
+  notes: The second dataset returns a neutrophil rather than a lymphocyte signature, with neutrophil mediated immunity and DNA packaging alongside. The two datasets shared 80 gene ontology terms and only one KEGG pathway, hematopoietic cell lineage, so the functional agreement between them is limited.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: For GSE66890 dataset, there were 370 significantly enriched BP terms including neutrophil degranulation/activation, neutrophil mediated immunity and DNA packaging (p < 0.05), 62 significantly enriched CC terms including secretory granule lumen and cytoplasmic vesicle lumen (p < 0.05), 22 significantly enriched MF terms including protein heterodimerization activity, cadherin binding and actin filament binding (p < 0.05), and seven significantly enriched KEGG pathways including systemic lupus erythematosus, phagosome and hematopoietic cell lineage (p < 0.05).
+- claim_id: PMC8357742.c04
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: five-gene multivariate logistic regression model
+  task:
+    label: distinguishing sepsis-induced ARDS from sepsis alone
+  comparison_outcome: outperforms
+  comparator:
+    kind: method
+    label: five-gene support vector machine model
+  metrics:
+  - name: mean area under the ROC curve
+    higher_is_better: true
+    method_value: 0.7743
+    delta: 0.0787
+  significance: not_tested
+  evaluation_split: cross_validation
+  context_id: ctx_blood
+  backed_by:
+  - PMC8357742.e06
+  notes: 'Five-fold cross-validation on NKG7, SPTA1, FGL2, RGS2 and IFI27 after batch correction across the two datasets. Per-fold AUCs ranged from 0.7143 to 0.8131 for logistic regression and from 0.6373 to 0.7623 for the support vector machine, whose mean was 0.6956. No test of the difference is reported, no confidence interval, and no held-out cohort: the genes were selected from the same two datasets, so this is not independent validation of the signature.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B, Figure 3C
+    quote: The results indicated that the AUCs of the 5-fold cross-validation were 0.8131, 0.7304, 0.7837, 0.7143, and 0.83, respectively, and the average AUC was 0.7743.
+- claim_id: PMC8357742.c05
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: five-gene support vector machine model
+  task:
+    label: distinguishing sepsis-induced ARDS from sepsis alone
+  comparison_outcome: standalone
+  metrics:
+  - name: mean area under the ROC curve
+    higher_is_better: true
+    method_value: 0.6956
+  significance: not_tested
+  evaluation_split: cross_validation
+  context_id: ctx_blood
+  backed_by:
+  - PMC8357742.e06
+  notes: Gene expression as continuous predictors and ARDS status as the response. The mean AUC near 0.70 is modest for a diagnostic signature, and the authors still describe both models as efficient discriminators.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: The AUCs were 0.7623, 0.6373, 0.7206, 0.6495, and 0.7083, respectively, and the average AUC was 0.6956.
+- claim_id: PMC8357742.c06
+  subject:
+    kind: measured_outcome
+    label: pairwise correlation among the five signature genes
+  predicate: not_associated_with
+  object:
+    kind: gene_set
+    label: five-gene diagnostic signature
+    defined_as: NKG7, SPTA1, FGL2, RGS2 and IFI27, the genes differentially expressed in both datasets
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8357742.e06
+  notes: The authors report the pairwise correlations as too weak to justify dropping any gene, and give no coefficients in the text. This is why all five genes enter both models.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: The pairings of these five genes were too weakly correlated to be removed.

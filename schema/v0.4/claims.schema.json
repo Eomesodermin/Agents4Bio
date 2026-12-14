@@ -400,7 +400,7 @@
           "type": "string",
           "maxLength": 100,
           "pattern": "^NCBITaxon:[0-9]+$",
-          "description": "The species of a gene, RNA or protein, given when its context has a host_taxon or when expressing a foreign-species transgene/gene outside its context species. Any NCBI Taxonomy identifier is accepted.",
+          "description": "The species of a gene, RNA or protein, given when its context has a host_taxon, a declared co-organism (co_taxa or organism perturbation), or a foreign-species overexpression transgene. Any NCBI Taxonomy identifier is accepted.",
           "$ref": "#/$defs/one_line"
         }
       },
