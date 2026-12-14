@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13602807"
+kind: research
+pmid: "42781928"
+pmcid: "PMC13602807"
+doi: "10.1155/jimr/2373331"
+title: "Mesenchymal Stem Cells Ameliorate Acute‐on‐Chronic Liver Failure Associated With Expansion of Immunoregulatory Hepatic NKp46+DX5− NK Cells"
+year: 2026
+journal: "Journal of Immunology Research"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
