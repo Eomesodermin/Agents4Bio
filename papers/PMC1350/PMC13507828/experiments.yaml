@@ -49,6 +49,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: ARPE-19
+    id: CVCL_0145
   model_system: human_cell_line
   sex: male
   age_or_stage: cell line from a 19-year-old male donor

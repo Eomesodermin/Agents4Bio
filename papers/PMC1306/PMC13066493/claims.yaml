@@ -209,6 +209,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
     unit: '%'
   direction: increase
   context_id: ctx1

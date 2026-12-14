@@ -127,14 +127,14 @@ def test_refuses_omitted_id_on_primary_name_only_within_kind_and_taxon(reg: Regi
     errs_assay = validate_entry_docs(docs_assay, REPO_ROOT, reg=reg, strict_unresolved=True)
     assert len(errs_assay) == 1 and "OBI:0002119" in errs_assay[0], errs_assay
 
-    # Synonym-only match 'AKT' (synonym of AKT1/AKT2/AKT3) MUST remain allowed without id
+    # Synonym-only match 'p53' (synonym of TP53) MUST remain allowed without id
     docs_syn = _load_valid_docs()
-    docs_syn["claims"]["claims"][0]["object"] = {"kind": "protein", "label": "AKT"}
+    docs_syn["claims"]["claims"][0]["object"] = {"kind": "protein", "label": "p53"}
     assert validate_entry_docs(docs_syn, REPO_ROOT, reg=reg, strict_unresolved=True) == []
 
-    # Complex label 'mTORC1' (synonym-only hit for genes like RHEB) MUST NOT be forced to a gene
+    # Complex label 'v-ATPase' (synonym-only hit for genes like Atp6v0d2) MUST NOT be forced to a gene
     docs_complex = _load_valid_docs()
-    docs_complex["claims"]["claims"][0]["object"] = {"kind": "complex", "label": "mTORC1"}
+    docs_complex["claims"]["claims"][0]["object"] = {"kind": "complex", "label": "v-ATPase"}
     assert validate_entry_docs(docs_complex, REPO_ROOT, reg=reg, strict_unresolved=True) == []
 
     # Cross-taxon non-match: human TP53 symbol in mouse (where primary is Trp53) is not forced
@@ -360,7 +360,7 @@ def test_other_entity_prose_description_remains_allowed(reg: Registry) -> None:
 @pytest.mark.parametrize(
     "kind,good_label",
     [
-        ("complex", "mTORC1"),
+        ("complex", "custom signaling complex"),
         ("complex", "v-ATPase"),
         ("complex", "ARE binding complex"),
         ("complex", "WAS protein complex"),
@@ -472,7 +472,7 @@ def test_check_entry_and_cli_report_unresolved_term_counts_and_keep_v01_frozen(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     docs = _load_valid_docs()
-    docs["claims"]["claims"][0]["object"] = {"kind": "complex", "label": "mTORC1"}
+    docs["claims"]["claims"][0]["object"] = {"kind": "complex", "label": "custom complex"}
     entry_dir, txt_file = _write_entry(tmp_path, docs, "counted")
 
     out = check_entry(entry_dir, txt_file)
@@ -481,12 +481,12 @@ def test_check_entry_and_cli_report_unresolved_term_counts_and_keep_v01_frozen(
     assert out["total_term_count"] == out["unresolved_term_count"] + out["resolved_term_count"]
     expected_share = round(out["unresolved_term_count"] / out["total_term_count"], 4)
     assert out["unresolved_term_share"] == expected_share
-    assert "complex:mTORC1" in out["unresolved_terms"]
+    assert "complex:custom complex" in out["unresolved_terms"]
     assert "assay:fixture assay" in out["unresolved_terms"]
 
     # Switching the assay from UNRESOLVED: to a resolved OBI id shifts 1 count from unresolved to resolved
     docs_res_assay = _load_valid_docs()
-    docs_res_assay["claims"]["claims"][0]["object"] = {"kind": "complex", "label": "mTORC1"}
+    docs_res_assay["claims"]["claims"][0]["object"] = {"kind": "complex", "label": "custom complex"}
     docs_res_assay["experiments"]["experiments"][0]["assay"] = "OBI:0002119"
     res_dir, res_txt = _write_entry(tmp_path, docs_res_assay, "counted_res_assay")
     out_res = check_entry(res_dir, res_txt)
@@ -1388,9 +1388,13 @@ def test_kan116_legacy_exclusions_file_valid_and_disjoint_from_private_papers() 
         "PMC11474080",
         "PMC13255847",
         "PMC13562413",
+        "PMC13701923",
         "PMC13719796",
         "PMC13799533",
         "PMC13831616",
+        "PMC4041451",
+        "PMC5522034",
+        "PMC5730846",
         "PMC5752196",
         "PMC6523994",
         "PMC9396789",
@@ -1634,3 +1638,31 @@ def test_trusted_verifications_preserves_untouched_legacy_excluded_paper(
     assert rep_fixed["written_count"] == 1
     assert rep_fixed["papers"][0]["outcome"] == "written"
     assert art_legacy.is_file()
+
+
+@pytest.mark.parametrize(
+    "kind,label,expected_id",
+    [
+        ("cell_line", "HeLa", "CVCL_0030"),
+        ("cellular_component", "nucleus", "GO:0005634"),
+        ("measured_outcome", "body weight", "EFO:0004338"),
+        ("complex", "mTORC1", "FPLX:mTORC1"),
+        ("protein", "AKT", "FPLX:AKT"),
+    ],
+)
+def test_strict_unresolved_refuses_primary_names_across_unlocked_types(
+    reg: Registry, kind: str, label: str, expected_id: str
+) -> None:
+    docs = _load_valid_docs()
+    docs["claims"]["claims"][0]["object"] = {"kind": kind, "label": label}
+    errs = validate_entry_docs(docs, REPO_ROOT, reg=reg, strict_unresolved=True)
+    assert len(errs) == 1 and expected_id in errs[0], errs
+
+    docs_other = _load_valid_docs()
+    docs_other["claims"]["claims"][0]["object"] = {
+        "kind": "other",
+        "label": label,
+        "description": f"entity matching {label}",
+    }
+    errs_other = validate_entry_docs(docs_other, REPO_ROOT, reg=reg, strict_unresolved=True)
+    assert len(errs_other) == 1 and expected_id in errs_other[0], errs_other

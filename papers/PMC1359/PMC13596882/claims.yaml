@@ -57,6 +57,7 @@ claims:
   subject:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   predicate: localizes_to
   object:
     kind: cellular_component

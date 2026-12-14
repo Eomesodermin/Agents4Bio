@@ -16,6 +16,7 @@ claims:
     measures:
       kind: anatomy
       label: shoot system
+      id: PO:0009006
   predicate: differs_between
   object:
     kind: other
@@ -68,6 +69,7 @@ claims:
     measures:
       kind: anatomy
       label: shoot system
+      id: PO:0009006
   predicate: differs_between
   object:
     kind: phenotype
@@ -126,6 +128,7 @@ claims:
     measures:
       kind: anatomy
       label: shoot system
+      id: PO:0009006
   direction: present
   comparison:
     type: multi_level

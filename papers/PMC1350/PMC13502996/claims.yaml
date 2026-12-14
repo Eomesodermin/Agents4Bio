@@ -100,6 +100,7 @@ claims:
   object:
     kind: measured_outcome
     label: resting membrane potential
+    id: OBA:0000134
   direction: 'null'
   context_id: ctx_2
   comparison:

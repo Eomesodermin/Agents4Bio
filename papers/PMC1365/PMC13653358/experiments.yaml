@@ -41,6 +41,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HT22
+    id: CVCL_0321
 - context_id: ctx4
   taxon: NCBITaxon:10090
   anatomy:

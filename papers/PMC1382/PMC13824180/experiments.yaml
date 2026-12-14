@@ -66,6 +66,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SW620
+    id: CVCL_0547
   sex: not_reported
   age_or_stage: cultured cell line
   disease_state:
@@ -97,6 +98,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SW620
+    id: CVCL_0547
   sex: male
   age_or_stage: mice 4 to 6 weeks old at grafting, followed for four weeks
   disease_state:

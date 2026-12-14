@@ -32,7 +32,7 @@ import urllib.request
 import yaml
 
 from a4b import catalogue, quests
-from a4b._common import read_regular_file
+from a4b._common import epmc_request_slot, read_regular_file
 
 SETS_FILE = Path(str(resources.files("a4b").joinpath("priority_sets.yaml")))
 REUSE_LICENCES = ("cc0", "cc by")
@@ -419,12 +419,14 @@ def _page(query: str, cursor: str, size: int) -> dict:
          "sort": SORT})
     try:
         try:
-            body = _get(url)
+            with epmc_request_slot():
+                body = _get(url)
         except urllib.error.HTTPError:
             raise
         except (OSError, http.client.HTTPException):
             # One slow or dropped answer must not lose a whole run; an HTTP error status is not retried.
-            body = _get(url)
+            with epmc_request_slot():
+                body = _get(url)
         payload = json.loads(body)
     except (OSError, http.client.HTTPException) as e:
         raise SearchError(f"Europe PMC could not be reached: {type(e).__name__}: {e}") from e

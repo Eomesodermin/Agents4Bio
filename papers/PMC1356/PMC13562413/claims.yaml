@@ -3443,6 +3443,7 @@ claims:
   predicate: localizes_to
   object:
     kind: cellular_component
+    id: GO:0005634
     label: nucleus
   direction: increase
   context_id: ctx_mouse_liver
@@ -3479,6 +3480,7 @@ claims:
   predicate: localizes_to
   object:
     kind: cellular_component
+    id: GO:0005634
     label: nucleus
   direction: increase
   context_id: ctx_mouse_liver

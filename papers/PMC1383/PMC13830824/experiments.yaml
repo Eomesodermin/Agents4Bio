@@ -108,6 +108,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AML12
+    id: CVCL_0140
 - context_id: aml12_pa
   taxon: NCBITaxon:10090
   anatomy: []
@@ -118,6 +119,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AML12
+    id: CVCL_0140
   strain_or_population: Palmitate-treated AML12
 - context_id: mito_cells
   taxon: NCBITaxon:10090
@@ -274,7 +276,7 @@ experiments:
       mode: systemic
 - experiment_id: M26.e007
   locator: Figure 1E
-  assay: UNRESOLVED:Immunohistochemistry
+  assay: OBI:0001986
   design: controlled_laboratory_experiment
   context_id: hfd
   reported_n: not_reported
@@ -290,7 +292,7 @@ experiments:
       mode: systemic
 - experiment_id: M26.e008
   locator: Figure 1E
-  assay: UNRESOLVED:Immunohistochemistry
+  assay: OBI:0001986
   design: controlled_laboratory_experiment
   context_id: den_hfd
   reported_n: not_reported
@@ -324,7 +326,7 @@ experiments:
     kind: not_deposited
 - experiment_id: M26.e011
   locator: Figure 1E
-  assay: UNRESOLVED:Immunohistochemistry
+  assay: OBI:0001986
   design: cross_sectional
   context_id: human_mash
   reported_n: not_reported
@@ -333,7 +335,7 @@ experiments:
     kind: not_deposited
 - experiment_id: M26.e012
   locator: Figure 1E
-  assay: UNRESOLVED:Immunohistochemistry
+  assay: OBI:0001986
   design: cross_sectional
   context_id: human_hcc
   reported_n: not_reported
@@ -376,7 +378,7 @@ experiments:
       mode: systemic
 - experiment_id: M26.e015
   locator: Figure 2D
-  assay: UNRESOLVED:Glucose tolerance test
+  assay: OBI:0000721
   design: controlled_laboratory_experiment
   context_id: hfd
   reported_n: not_reported
@@ -856,6 +858,7 @@ experiments:
     entity:
       kind: chemical
       label: CCCP
+      id: CHEBI:3259
     delivery:
       mode: in_culture
 - experiment_id: M26.e044
@@ -889,6 +892,7 @@ experiments:
     entity:
       kind: chemical
       label: CCCP
+      id: CHEBI:3259
     delivery:
       mode: in_culture
 - experiment_id: M26.e046

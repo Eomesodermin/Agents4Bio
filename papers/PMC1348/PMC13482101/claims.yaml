@@ -567,6 +567,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell volume
+    id: OBA:0000056
     unit: um^3
   direction: decrease
   context_id: ctx_fb_clone
@@ -602,6 +603,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell volume
+    id: OBA:0000056
     unit: um^3
   direction: increase
   context_id: ctx_fb
@@ -634,6 +636,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleolus
+    id: GO:0005730
   direction: present
   context_id: ctx_fb
   significance: not_tested

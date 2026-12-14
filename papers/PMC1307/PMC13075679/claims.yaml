@@ -67,6 +67,7 @@ claims:
   subject:
     kind: measured_outcome
     label: tumor size
+    id: EFO:0004134
     unit: cm
   predicate: differs_between
   object:
@@ -157,6 +158,7 @@ claims:
   subject:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   predicate: negatively_associated_with
   object:
     kind: protein
@@ -217,6 +219,7 @@ claims:
   subject:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   predicate: negatively_associated_with
   object:
     kind: protein

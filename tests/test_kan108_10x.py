@@ -6,6 +6,7 @@ import builtins
 import csv
 import gzip
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -2700,7 +2701,7 @@ def test_reader_reports_ipc_schema_validation_and_stale_cleanup(
     shutil.copytree(DEMO_ROOT, repo)
     ds = repo / "datasets" / "GSE_DEMO_01"
     Registry.load(repo)
-    monkeypatch.setattr("a4b.checker.lint_adapter_ast", lambda _s: [])
+    monkeypatch.setattr("a4b.checker.lint_adapter_ast", lambda *_a, **_kw: [])
     monkeypatch.setattr("a4b.checker._undeclared_reads", lambda *a, **kw: [])
 
     base_rep = {
@@ -2899,3 +2900,82 @@ def test_check_dataset_dir_early_failures_clean_stale_exclusions_csv(tmp_path: P
     res_static, _ = check_dataset_dir(ds, repo_root=repo, execute_untrusted=False, out_dir=out_dir)
     assert res_static.passed
     assert stale.exists()
+
+
+@pytest.mark.parametrize(
+    ("field", "body_lines", "declared_nnz", "limit_mb", "expected_sum", "expected_error"),
+    [
+        # Blank-line flood exceeds streaming budget via per-line overhead
+        ("integer", b"1 1 3\n" + b"\n" * 1200, 1, 0.05, None, MemoryError),
+        # Blank lines within budget succeed
+        ("integer", b"1 1 3\n" + b"\n" * 1500, 1, 0.25, 3.0, None),
+        # Dense short integer entries flush cleanly in bounded chunks
+        ("integer", b"1 1 1\n" * 3000, 3000, 0.25, 3000.0, None),
+        # Dense short real entries (slow path) flush cleanly in bounded chunks
+        ("real", b"1 1 0.5\n" * 2500, 2500, 0.25, 1250.0, None),
+        # Long padded entry lines within budget succeed
+        ("integer", (b" " * 20_000 + b"1 1 2\n") * 2, 2, 0.25, 4.0, None),
+        # Long padded entry lines exceeding body budget fail loudly
+        ("integer", (b" " * 20_000 + b"1 1 2\n") * 15, 15, 0.25, None, MemoryError),
+    ],
+)
+def test_mtx_chunk_buffer_byte_and_line_bounds(
+    tmp_path: Path,
+    field: str,
+    body_lines: bytes,
+    declared_nnz: int,
+    limit_mb: float,
+    expected_sum: float | None,
+    expected_error: type[Exception] | None,
+) -> None:
+    (tmp_path / "f.tsv.gz").write_bytes(gzip.compress(b"FAKE_G1\tN1\tGene Expression\nFAKE_G2\tN2\tGene Expression\n"))
+    (tmp_path / "b.tsv.gz").write_bytes(gzip.compress(b"C1\nC2\n"))
+    hdr = f"%%MatrixMarket matrix coordinate {field} general\n2 2 {declared_nnz}\n".encode("ascii")
+    (tmp_path / "m.mtx.gz").write_bytes(gzip.compress(hdr + body_lines))
+
+    if expected_error is not None:
+        with pytest.raises(expected_error, match="Decompressed MatrixMarket body size"):
+            sdk.read_10x_mtx_pseudobulk(str(tmp_path), "m.mtx.gz", "f.tsv.gz", "b.tsv.gz", max_memory_mb=limit_mb)
+        with pytest.raises(expected_error, match="Decompressed MatrixMarket body size"):
+            sdk.read_10x_mtx_sparse(str(tmp_path), "m.mtx.gz", "f.tsv.gz", "b.tsv.gz", max_memory_mb=limit_mb)
+    else:
+        pb = sdk.read_10x_mtx_pseudobulk(str(tmp_path), "m.mtx.gz", "f.tsv.gz", "b.tsv.gz", max_memory_mb=limit_mb)
+        assert float(pb.sum()) == pytest.approx(expected_sum)
+        sp_res = sdk.read_10x_mtx_sparse(str(tmp_path), "m.mtx.gz", "f.tsv.gz", "b.tsv.gz", max_memory_mb=limit_mb)
+        assert float(sp_res["matrix"].sum()) == pytest.approx(expected_sum)
+
+
+def test_mtx_stream_chunk_line_cap_and_error_lineno() -> None:
+    chunk_sizes: list[int] = []
+    body = b"1 1 1\n" * 100
+    _tenx._stream_mtx_entries(
+        io.BytesIO(body),
+        "dense.mtx",
+        "integer",
+        2,
+        2,
+        100,
+        2,
+        lambda r, c, v: chunk_sizes.append(int(r.size)),
+        max_line_bytes=8192,
+        max_body_overhead_bytes=4096,
+    )
+    assert sum(chunk_sizes) == 100
+    assert len(chunk_sizes) >= 6
+    assert max(chunk_sizes) <= 1024 // (6 + _tenx._MTX_LINE_OVERHEAD_BYTES)
+
+    # Line numbering stays exact across a pre-append chunk flush
+    bad_body = b"1 1 1\n" * 15 + b"1 1 bad\n"
+    with pytest.raises(ValueError, match="line 18"):
+        _tenx._stream_mtx_entries(
+            io.BytesIO(bad_body),
+            "bad.mtx",
+            "integer",
+            2,
+            2,
+            16,
+            2,
+            lambda r, c, v: None,
+            max_line_bytes=8192,
+            max_body_overhead_bytes=4096,
+        )

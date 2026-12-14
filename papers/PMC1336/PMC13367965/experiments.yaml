@@ -119,6 +119,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293
+    id: CVCL_0045
 - context_id: ctx_hek293t
   taxon: NCBITaxon:9606
   anatomy: []
@@ -129,6 +130,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: ctx_huh7
   taxon: NCBITaxon:9606
   anatomy:
