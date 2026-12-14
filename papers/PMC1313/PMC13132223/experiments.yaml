@@ -1,0 +1,227 @@
+schema_version: "0.4"
+paper_id: "PMC13132223"
+models: []
+contexts:
+- context_id: ctx_multiorgan
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002107"
+    label: liver
+  - kind: anatomy
+    id: "UBERON:0002113"
+    label: kidney
+  - kind: anatomy
+    id: "UBERON:0000948"
+    label: heart
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: "MONDO:1010185"
+    label: transplant rejection
+- context_id: ctx_liver
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002107"
+    label: liver
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: "MONDO:1010185"
+    label: transplant rejection
+- context_id: ctx_kidney
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002113"
+    label: kidney
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: "MONDO:1010185"
+    label: transplant rejection
+- context_id: ctx_heart
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000948"
+    label: heart
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: "MONDO:1010185"
+    label: transplant rejection
+- context_id: ctx_lung
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002048"
+    label: lung
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: "MONDO:1010185"
+    label: transplant rejection
+experiments:
+- experiment_id: PMC13132223.e01
+  locator: "Fig 2"
+  assay: "EFO:0002768"
+  design: in_silico_reanalysis
+  context_id: ctx_multiorgan
+  reported_n: 672
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSE145780, GSE192444, GSE272655"
+  datasets:
+  - dataset_id: "GSE145780"
+    repository: "GEO"
+    use: reused
+    described_as: "liver transplant biopsy microarray dataset, 235 samples"
+    source_kind: repository
+    locatable: true
+  - dataset_id: "GSE192444"
+    repository: "GEO"
+    use: reused
+    described_as: "kidney transplant biopsy microarray dataset, 300 samples"
+    source_kind: repository
+    locatable: true
+  - dataset_id: "GSE272655"
+    repository: "GEO"
+    use: reused
+    described_as: "heart transplant biopsy microarray dataset, 137 samples"
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13132223.e02
+  locator: "Fig 3"
+  assay: "UNRESOLVED:gene set pathway enrichment analysis"
+  design: in_silico_reanalysis
+  context_id: ctx_multiorgan
+  reported_n: 672
+  reported_unit: patient
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: "Table S2 in S1 File"
+- experiment_id: PMC13132223.e03
+  locator: "Fig 4"
+  assay: "EFO:0002768"
+  design: cross_sectional
+  context_id: ctx_liver
+  reported_n: 235
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSE145780"
+- experiment_id: PMC13132223.e04
+  locator: "Fig 4"
+  assay: "EFO:0002768"
+  design: cross_sectional
+  context_id: ctx_kidney
+  reported_n: 300
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSE192444"
+- experiment_id: PMC13132223.e05
+  locator: "Fig 4"
+  assay: "EFO:0002768"
+  design: cross_sectional
+  context_id: ctx_heart
+  reported_n: 137
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSE272655"
+- experiment_id: PMC13132223.e06
+  locator: "Fig 5A"
+  assay: "UNRESOLVED:machine learning feature importance analysis"
+  design: in_silico_reanalysis
+  context_id: ctx_multiorgan
+  reported_n: 672
+  reported_unit: patient
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: "Table S4 in S1 File"
+- experiment_id: PMC13132223.e07
+  locator: "Fig 5C"
+  assay: "EFO:0002768"
+  design: cross_sectional
+  context_id: ctx_liver
+  reported_n: 235
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSE145780"
+- experiment_id: PMC13132223.e08
+  locator: "Fig 5D"
+  assay: "EFO:0002768"
+  design: cross_sectional
+  context_id: ctx_kidney
+  reported_n: 300
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSE192444"
+- experiment_id: PMC13132223.e09
+  locator: "Fig 5E"
+  assay: "EFO:0002768"
+  design: cross_sectional
+  context_id: ctx_heart
+  reported_n: 137
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSE272655"
+- experiment_id: PMC13132223.e10
+  locator: "Table 2"
+  assay: "UNRESOLVED:supervised machine learning classification"
+  design: in_silico_reanalysis
+  context_id: ctx_multiorgan
+  reported_n: 672
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSE145780, GSE192444, GSE272655"
+- experiment_id: PMC13132223.e11
+  locator: "Fig 6"
+  assay: "EFO:0002768"
+  design: cross_sectional
+  context_id: ctx_lung
+  reported_n: 243
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSE125004"
+  datasets:
+  - dataset_id: "GSE125004"
+    repository: "GEO"
+    use: reused
+    described_as: "independent lung transplant biopsy microarray validation dataset, 243 samples"
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13132223.e12
+  locator: "Table 2"
+  assay: "UNRESOLVED:supervised machine learning classification"
+  design: in_silico_reanalysis
+  context_id: ctx_heart
+  reported_n: 137
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSE272655"
