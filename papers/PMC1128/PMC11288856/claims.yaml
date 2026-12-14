@@ -1,0 +1,412 @@
+schema_version: '0.4'
+paper_id: PMC11288856
+claims:
+- claim_id: PMC11288856.c01
+  subject:
+    kind: rna
+    id: ENSG00000135077
+    label: HAVCR2
+  predicate: differs_between
+  object:
+    kind: other
+    label: the CD34+CD117dim%-High subgroup
+    description: t(8;21) AML patients above the cohort median of 45.5 percent CD34+CD117dim cells within the CD34+ population at diagnosis
+  direction: increase
+  context_id: ctx_bm_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: the CD34+CD117dim%-Low subgroup
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11288856.e01
+  reported_stats:
+    read_from_figure: true
+  notes: Entered from the heatmap in Figure 1, where significance is shown as a star at p < 0.05 from a two-sided Wilcoxon rank-sum test with no correction across the 79 checkpoint genes tested, and no fold change is given. The split at the median proportion of CD34+CD117dim cells is a split of these same 62 patients. The measurement is bulk bone marrow RNA, so the gene cannot be assigned to T cells; the authors' reading of these genes as T cell exhaustion is an interpretation that the data do not separate from a change in cell composition.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: Notably, the CD34+CD117dim%-High subgroup expressed high levels of immune checkpoint inhibitors, including HAVCR2 (encoding the TIM-3 protein) and TIGIT (encoding the immunoglobin protein), which were known to be associated with immune exhaustion ( Figure 1 ; Supplementary Figure S3 ).
+- claim_id: PMC11288856.c02
+  subject:
+    kind: rna
+    id: ENSG00000181847
+    label: TIGIT
+  predicate: differs_between
+  object:
+    kind: other
+    label: the CD34+CD117dim%-High subgroup
+    description: t(8;21) AML patients above the cohort median of 45.5 percent CD34+CD117dim cells within the CD34+ population at diagnosis
+  direction: increase
+  context_id: ctx_bm_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: the CD34+CD117dim%-Low subgroup
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11288856.e01
+  reported_stats:
+    read_from_figure: true
+  notes: Entered from the heatmap in Figure 1, where significance is shown as a star at p < 0.05 from a two-sided Wilcoxon rank-sum test with no correction across the 79 checkpoint genes tested, and no fold change is given. The split at the median proportion of CD34+CD117dim cells is a split of these same 62 patients. The measurement is bulk bone marrow RNA, so the gene cannot be assigned to T cells; the authors' reading of these genes as T cell exhaustion is an interpretation that the data do not separate from a change in cell composition.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: Notably, the CD34+CD117dim%-High subgroup expressed high levels of immune checkpoint inhibitors, including HAVCR2 (encoding the TIM-3 protein) and TIGIT (encoding the immunoglobin protein), which were known to be associated with immune exhaustion ( Figure 1 ; Supplementary Figure S3 ).
+- claim_id: PMC11288856.c03
+  subject:
+    kind: rna
+    id: ENSG00000079385
+    label: CEACAM1
+  predicate: differs_between
+  object:
+    kind: other
+    label: the CD34+CD117dim%-High subgroup
+    description: t(8;21) AML patients above the cohort median of 45.5 percent CD34+CD117dim cells within the CD34+ population at diagnosis
+  direction: decrease
+  context_id: ctx_bm_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: the CD34+CD117dim%-Low subgroup
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11288856.e01
+  reported_stats:
+    read_from_figure: true
+  notes: 'Entered in the opposite direction to the exhaustion genes, since it cuts against the paper''s summary that the high subgroup is uniformly immunosuppressed. The paper spells the gene CEACM1 in this sentence; it is read as CEACAM1. TNFRSF9 moves the same way. Same limits as the other checkpoint claims: bulk RNA, a median split of the same 62 patients, stars only.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: On the other hand, CEACM1 and TNFRSF9 were more highly expressed in the CD34+CD117dim%-Low subgroup ( Supplementary Figure S3 ).
+- claim_id: PMC11288856.c04
+  subject:
+    kind: gene_set
+    label: genes highly expressed in T cell cluster_2
+    defined_as: genes with average log2 fold change above 1.0 and p below 0.05 in cluster_2 against the other T cells of the single-cell dataset
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0002443
+    label: leukocyte mediated immunity
+  direction: present
+  context_id: ctx_bm_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: the other T cell clusters
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11288856.e02
+  notes: Gene Ontology biological process enrichment with Benjamini-Hochberg adjustment; the adjusted p is plotted in Figure 3A and not quoted in the text, so no value is recorded. Cell killing was enriched alongside it. The genes defining the cluster, GZMB, NKG7, PRF1 and GNLY, are cluster markers rather than measured comparisons, so they are not entered as claims; the enrichment is what the paper tests.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: Leukocyte-mediated immunity and cell killing were enriched in cluster_2 T cells.
+- claim_id: PMC11288856.c05
+  subject:
+    kind: gene_set
+    label: genes highly expressed in T cell cluster_0
+    defined_as: genes overexpressed in cluster_0 against the average of the other cells in the single-cell dataset
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042110
+    label: T cell activation
+  direction: present
+  context_id: ctx_bm_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: the other T cell clusters
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11288856.e02
+  notes: Regulation of cell adhesion was enriched alongside it. Cluster_0's top markers are LYZ, CLEC11A, MGST1 and IFITM3, which are myeloid rather than T cell genes, so this cluster's identity as T cells rests on the SingleR annotation and may include ambient myeloid signal; that caveat belongs with the claim.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: GO enrichment analysis showed that cluster 0 was enriched in the regulation of cell adhesion and T cell activation ( Figure 3A ).
+- claim_id: PMC11288856.c06
+  subject:
+    kind: measured_outcome
+    label: proportion of cluster_2 cytotoxic T cells among T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: the post-relapse drug-resistant disease stage
+    description: the sample taken after relapse, when idarubicin with cytarabine plus dasatinib had failed to achieve complete remission
+  direction: increase
+  context_id: ctx_bm_sc
+  comparison:
+    type: multi_level
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC11288856.e03
+  notes: This is the paper's central longitudinal observation and it comes from three samples of a single patient, AML-016, with no test, no value in the text and no replicate patient; the n of 1 is the limiting fact and the claim is entered as suggested for that reason. The authors go further in the same sentence, writing that the number of T cells contributed to drug resistance; nothing in the paper manipulates these cells, so no causal claim is entered.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B, Figure 3C
+    quote: Specifically, cluster_2 T cells made up a low percentage of cells at disease onset and relapse, while in samples from patients who presented resistance to cytarabine treatment, cluster_2 T cells exhibited marked expansion, which may suggest that this T subtype reflected treatment failure and that the number of T cells contributed to drug resistance ( Figure 3C ).
+- claim_id: PMC11288856.c07
+  subject:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  predicate: differs_between
+  object:
+    kind: other
+    label: the high-14TGS subgroup
+    description: AML patients above the median score of the 14 T-cell-related gene signature within the training cohort (German AMLCG 1999, GSE37642_GPL96)
+  direction: decrease
+  context_id: ctx_aml_cohorts
+  comparison:
+    type: two_group
+    comparator:
+      label: the low-14TGS subgroup
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11288856.e04
+  magnitude: median overall survival 0.658 years against 3.181 years
+  notes: Log-rank test on a split at the median signature score of that same cohort, so the cut-off is not a fixed, pre-specified threshold and the groups are each half of the cohort by construction. No hazard ratio or confidence interval is reported, and no adjustment for age, karyotype or European LeukemiaNet risk is made, so this is an unadjusted association rather than independent prognostic value. This is the cohort the 14 genes were selected in, by univariate Cox then LASSO then multivariate Cox, so the separation here is fitted rather than tested and the quoted sentence carries no p value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: In the training cohort, the high-14TGS subgroup had inferior outcomes, with a median OS time of 0.658 years vs.
+- claim_id: PMC11288856.c08
+  subject:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  predicate: differs_between
+  object:
+    kind: other
+    label: the high-14TGS subgroup
+    description: AML patients above the median score of the 14 T-cell-related gene signature within validation cohort 1 (GSE37642_GPL570)
+  direction: decrease
+  context_id: ctx_aml_cohorts
+  comparison:
+    type: two_group
+    comparator:
+      label: the low-14TGS subgroup
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11288856.e05
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: median overall survival 0.866 years against 2.236 years
+  notes: Log-rank test on a split at the median signature score of that same cohort, so the cut-off is not a fixed, pre-specified threshold and the groups are each half of the cohort by construction. No hazard ratio or confidence interval is reported, and no adjustment for age, karyotype or European LeukemiaNet risk is made, so this is an unadjusted association rather than independent prognostic value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: In validation cohort_1 (GSE37642_GPL570), the median OS times in the high and low subgroups were 0.866 years and 2.236 years, respectively (log rank test, p < 0.001) ( Figure 5B ).
+- claim_id: PMC11288856.c09
+  subject:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  predicate: differs_between
+  object:
+    kind: other
+    label: the high-14TGS subgroup
+    description: AML patients above the median score of the 14 T-cell-related gene signature within validation cohort 2 (GSE106291)
+  direction: decrease
+  context_id: ctx_aml_cohorts
+  comparison:
+    type: two_group
+    comparator:
+      label: the low-14TGS subgroup
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11288856.e06
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: median overall survival 1.20 years against 4.19 years
+  notes: Log-rank test on a split at the median signature score of that same cohort, so the cut-off is not a fixed, pre-specified threshold and the groups are each half of the cohort by construction. No hazard ratio or confidence interval is reported, and no adjustment for age, karyotype or European LeukemiaNet risk is made, so this is an unadjusted association rather than independent prognostic value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: In validation cohort_2 (GSE106291), the median OS times in the high and low subgroups were 1.20 years and 4.19 years (log rank test, p < 0.001), respectively.
+- claim_id: PMC11288856.c10
+  subject:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  predicate: differs_between
+  object:
+    kind: other
+    label: the high-14TGS subgroup
+    description: AML patients above the median score of the 14 T-cell-related gene signature within validation cohort 3 (TCGA LAML)
+  direction: decrease
+  context_id: ctx_aml_cohorts
+  comparison:
+    type: two_group
+    comparator:
+      label: the low-14TGS subgroup
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11288856.e07
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: median overall survival 0.838 years against 2.589 years
+  notes: Log-rank test on a split at the median signature score of that same cohort, so the cut-off is not a fixed, pre-specified threshold and the groups are each half of the cohort by construction. No hazard ratio or confidence interval is reported, and no adjustment for age, karyotype or European LeukemiaNet risk is made, so this is an unadjusted association rather than independent prognostic value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: In validation cohort_3 (TCGA), the median OS times in the high and low subgroups were 0.838 years and 2.589 years (log rank test, p < 0.001), respectively.
+- claim_id: PMC11288856.c11
+  subject:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  predicate: differs_between
+  object:
+    kind: other
+    label: the high-14TGS subgroup
+    description: AML patients above the median score of the 14 T-cell-related gene signature within validation cohort 4 (Beat AML)
+  direction: decrease
+  context_id: ctx_aml_cohorts
+  comparison:
+    type: two_group
+    comparator:
+      label: the low-14TGS subgroup
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11288856.e08
+  reported_stats:
+    p_value: 0.001
+  magnitude: median overall survival 1.06 years against 2.38 years
+  notes: Log-rank test on a split at the median signature score of that same cohort, so the cut-off is not a fixed, pre-specified threshold and the groups are each half of the cohort by construction. No hazard ratio or confidence interval is reported, and no adjustment for age, karyotype or European LeukemiaNet risk is made, so this is an unadjusted association rather than independent prognostic value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: In validation cohort-4 (Beat AML), the median OS times in the high and low subgroups were 1.06 years and 2.38 years (log rank test, p = 0.001), respectively.
+- claim_id: PMC11288856.m01
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: 14TGS, a 14-gene T-cell signature risk score
+  task:
+    label: predicting overall survival of AML patients from bulk expression data
+  comparison_outcome: standalone
+  metrics:
+  - name: time-dependent AUC for 1-year overall survival, training cohort
+    higher_is_better: true
+    method_value: 0.726
+  - name: time-dependent AUC for 3-year overall survival, training cohort
+    higher_is_better: true
+    method_value: 0.814
+  - name: time-dependent AUC for 5-year overall survival, training cohort
+    higher_is_better: true
+    method_value: 0.808
+  significance: not_tested
+  evaluation_split: authors_own_data
+  is_authors_own_method: true
+  context_id: ctx_aml_cohorts
+  backed_by:
+  - PMC11288856.e04
+  notes: The signature's 14 genes were selected in this same GSE37642_GPL96 cohort, so these AUCs describe the fit, not performance on unseen data; the external numbers in m02 are the ones that carry weight. No confidence intervals are reported for any AUC.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: The area under the curve (AUC) values of the ROC curves for the prediction of 1-year, 3-year and 5-year OS were 0.726, 0.814 and 0.808, respectively ( Figure 5A ).
+- claim_id: PMC11288856.m02
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: 14TGS, a 14-gene T-cell signature risk score
+  task:
+    label: predicting overall survival of AML patients in independent cohorts
+  comparison_outcome: standalone
+  metrics:
+  - name: time-dependent AUC for 1-year overall survival, GSE37642_GPL570
+    higher_is_better: true
+    method_value: 0.62
+  - name: time-dependent AUC for 1-year overall survival, GSE106291
+    higher_is_better: true
+    method_value: 0.618
+  - name: time-dependent AUC for 1-year overall survival, TCGA LAML
+    higher_is_better: true
+    method_value: 0.653
+  - name: time-dependent AUC for 1-year overall survival, Beat AML
+    higher_is_better: true
+    method_value: 0.678
+  - name: time-dependent AUC for 3-year overall survival, GSE37642_GPL570
+    higher_is_better: true
+    method_value: 0.68
+  - name: time-dependent AUC for 3-year overall survival, GSE106291
+    higher_is_better: true
+    method_value: 0.639
+  - name: time-dependent AUC for 3-year overall survival, TCGA LAML
+    higher_is_better: true
+    method_value: 0.683
+  - name: time-dependent AUC for 3-year overall survival, Beat AML
+    higher_is_better: true
+    method_value: 0.74
+  significance: not_tested
+  evaluation_split: held_out_external
+  dataset_count: 4
+  is_authors_own_method: true
+  context_id: ctx_aml_cohorts
+  backed_by:
+  - PMC11288856.e05
+  - PMC11288856.e06
+  - PMC11288856.e07
+  - PMC11288856.e08
+  notes: Four external cohorts, 726 patients in total, on two platforms. The 1-year AUCs of 0.62 to 0.678 are modest and well below the 0.726 of the training cohort, which is the expected drop when a signature leaves the data it was fitted in. For TCGA and Beat AML the third value is the 3-year AUC where the array cohorts report a 5-year AUC; the names say which. The paper's closing sentence, that all the AUC values support the prognostic value of the model, is the authors' reading and is not entered as a claim. No comparison against European LeukemiaNet risk or any existing signature is made, so nothing is claimed about added value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B, Figure 5C, Figure 6A, Figure 6B
+    quote: The AUCs for predicting 1-year, 3-year and 5-year OS were 0.62, 0.68 and 0.748, respectively ( Figure 5B ).

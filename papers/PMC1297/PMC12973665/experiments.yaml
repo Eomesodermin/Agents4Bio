@@ -1,0 +1,79 @@
+schema_version: "0.4"
+paper_id: PMC12973665
+models: []
+contexts:
+- context_id: ctx_pbmc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:2000001
+    label: peripheral blood mononuclear cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC12973665.e01
+  locator: Fig. 1b, Fig. 1c, Fig. 1d, Fig. 1e, Fig. 1f
+  assay: EFO:0008913
+  design: case_control
+  context_id: ctx_pbmc
+  reported_n: 9
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12973665.e02
+  locator: Fig. 2a, Fig. 2b, Fig. 2c, Fig. 2d, Fig. 2e, Fig. 2f
+  assay: EFO:0008913
+  design: case_control
+  context_id: ctx_pbmc
+  reported_n: 9
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12973665.e03
+  locator: Fig. 3a, Fig. 3b, Fig. 3c, Fig. 3d, Fig. 3e, Fig. 3f
+  assay: EFO:0008913
+  design: case_control
+  context_id: ctx_pbmc
+  reported_n: 9
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12973665.e04
+  locator: Fig. 4a, Fig. 4b, Fig. 4c, Fig. 4d, Fig. 4e
+  assay: UNRESOLVED:pseudotime trajectory inference from single-cell data
+  design: in_silico_reanalysis
+  context_id: ctx_pbmc
+  reported_n: 6
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12973665.e05
+  locator: Fig. 5a, Fig. 5b, Fig. 5c, Fig. 5d, Fig. 5e
+  assay: UNRESOLVED:ligand receptor cell communication inference
+  design: in_silico_reanalysis
+  context_id: ctx_pbmc
+  reported_n: 9
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12973665.e06
+  locator: Fig. 6a, Fig. 6b, Fig. 6c, Fig. 6d, Fig. 6e, Fig. 6f, Fig. 6g, Fig. 6h
+  assay: EFO:0008913
+  design: case_control
+  context_id: ctx_pbmc
+  reported_n: 9
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

@@ -1,0 +1,216 @@
+schema_version: "0.4"
+paper_id: PMC12730462
+models: []
+contexts:
+- context_id: ctx_cocult
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0000148
+    label: melanocyte
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: WM-115, WM-278, WM-1366 and WM-3248 melanoma lines with primary donor NK cells
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_mel
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000148
+    label: melanocyte
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: WM-115, WM-278, WM-1366 and WM-3248 vertical growth phase melanoma lines
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+experiments:
+- experiment_id: PMC12730462.e01
+  locator: Figure 1
+  assay: UNRESOLVED:calcein release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12730462.e02
+  locator: Figure 2
+  assay: UNRESOLVED:calcein release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: blocking anti-TRAIL antibody
+      description: anti-TRAIL monoclonal antibody clone 2E5 at 100 ng/mL on NK cells for 1 hour before co-culture, compared with anti-FAS blocking of the targets and concanavalin A on the NK cells
+    dose:
+      value: 100
+      unit: ng/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12730462.e03
+  locator: Figure 3
+  assay: UNRESOLVED:calcein release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000121858
+      label: TNFSF10
+    detail: siRNA knockdown of TRAIL in NK cells, against non-target siRNA
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12730462.e04
+  locator: Figure 4A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mel
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12730462.e05
+  locator: Figure 4B
+  assay: UNRESOLVED:calcein release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_mel
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: recombinant human TRAIL
+      description: soluble recombinant human TRAIL at 0 to 2 micrograms per mL for 24 hours
+    dose:
+      min: 0
+      max: 2000
+      unit: ng/mL
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12730462.e06
+  locator: Figure 5
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mel
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12730462.e07
+  locator: Figure 6A
+  assay: UNRESOLVED:calcein release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: nivolumab
+      description: anti-PD-1 antibody preincubated with the NK cells for 1 hour before co-culture
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12730462.e08
+  locator: Figure 6B
+  assay: UNRESOLVED:calcein release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000120217
+      label: CD274
+    detail: siRNA knockdown of PD-L1 in WM-1366 and WM-3248 melanoma cells, against scrambled siRNA
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12730462.e09
+  locator: Figure 7A
+  assay: UNRESOLVED:calcein release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: interferon beta
+      description: recombinant human IFN-beta at 1000 U/mL on both NK and melanoma cells for 24 hours before co-culture
+    dose:
+      value: 1000
+      unit: U/mL
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12730462.e10
+  locator: Figure 7B
+  assay: UNRESOLVED:calcein release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: nivolumab on IFN-beta pretreated cells
+      description: anti-PD-1 antibody on IFN-beta activated NK cells co-cultured with IFN-beta pretreated melanoma cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

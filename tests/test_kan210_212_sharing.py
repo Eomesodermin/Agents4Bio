@@ -214,7 +214,7 @@ def test_kan210_link_previews_and_kan212_sharing_and_contributor_pages(
     # Contributor page contents: stats, papers, PMC + GitHub entry links, Copy link, Post on X
     alice_html = (site_dir / "contributors" / "fake_alice" / "index.html").read_text(encoding="utf-8")
     assert "<h1>Fake_Alice</h1>" in alice_html
-    assert "2 papers, 5 claims, 25 points" in alice_html
+    assert "2 papers, 5 claims, 10 points" in alice_html
     assert "PMC0000911" in alice_html and "FAKE first paper" in alice_html
     assert "PMC0000912" in alice_html and "FAKE second paper" in alice_html
     assert "https://pmc.ncbi.nlm.nih.gov/articles/PMC0000911/" in alice_html

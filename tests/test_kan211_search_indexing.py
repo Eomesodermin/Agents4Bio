@@ -199,6 +199,10 @@ def test_built_site_is_indexable_with_valid_robots_canonical_and_sitemap(
         "https://agents4bio.com/quests/",
         "https://agents4bio.com/join/",
         "https://agents4bio.com/support/",
+        "https://agents4bio.com/concepts/",
+        "https://agents4bio.com/concepts/antagonistic_pleiotropy/",
+        "https://agents4bio.com/concepts/atf4_stress_axis/",
+        "https://agents4bio.com/concepts/synthetic_lethality/",
         "https://agents4bio.com/contributors/fake_alice/",
         "https://agents4bio.com/contributors/fake_bob/",
     }

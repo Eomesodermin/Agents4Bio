@@ -1,0 +1,447 @@
+schema_version: '0.4'
+paper_id: PMC11337020
+claims:
+- claim_id: PMC11337020.c01
+  subject:
+    kind: measured_outcome
+    label: proportion of malignant T cells among lesional T cells
+  predicate: occurs_in
+  object:
+    kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  direction: present
+  context_id: ctx_mf_lesion
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e01
+  notes: 'The malignant clone made up 47 to 98 percent of lesional T cells, high in every patient but widely variable. Clone
+    identity was assigned from paired TCR sequencing: the most frequent clonotype per sample was taken to be malignant, an
+    assumption rather than an independent measurement. Patient 7''s clone carried a non-productive TCR. Seven patients, after
+    12 biopsies were reduced to 9 by viability and CD3 thresholds and 2 further exclusions; unit of replication is the patient.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: The proportion of the malignant MF cells was high in all patients, but varied substantially, ranging from 47% to
+      98% ( Figure 2D ).
+- claim_id: PMC11337020.c02
+  subject:
+    kind: rna
+    id: ENSG00000168610
+    label: STAT3
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000084
+    label: T cell
+  direction: present
+  context_id: ctx_mf_lesion
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e02
+  notes: Of ten established CTCL markers examined (CD4, IL2RA, JAK3, STAT3, STAT5A, TOX, SELPLG, CCR4, CCR10, CXCR3), STAT3
+    was the only one detectable in the malignant clone of all seven samples. Feature plots of normalised expression, no test.
+    Absence of the others at scRNA-seq depth is a detection limit, not evidence they are not expressed. Seven patients, after
+    12 biopsies were reduced to 9 by viability and CD3 thresholds and 2 further exclusions; unit of replication is the patient.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Specifically, we examined the expression of CD4, IL2RA, JAK3, STAT3, STAT5A, TOX, SELPLG, CCR4, CCR10 and CXCR3,
+      and found that only STAT3 mRNA was expressed in levels that could be reliably detected by scRNAseq in the malignant
+      T-cell clones of all MF samples.
+- claim_id: PMC11337020.c03
+  subject:
+    kind: rna
+    id: ENSG00000198846
+    label: TOX
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000084
+    label: T cell
+  direction: present
+  context_id: ctx_mf_lesion
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e02
+  notes: Detected in the malignant clones of 6 of 7 patients, as was CXCR3; SELPLG and CCR10 were expressed in most lesions
+    to variable degrees. Counts of patients, not a statistic. Seven patients, after 12 biopsies were reduced to 9 by viability
+    and CD3 thresholds and 2 further exclusions; unit of replication is the patient.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Nevertheless, the transcription factor TOX and the chemokine receptor CXCR3 were detected in the malignant clones
+      of 6 of 7 patients ( Figure 2E ); genes associated with skin homing or retention, SELPLG (coding for CD162, aka CLA)
+      and CCR10 were also expressed in most lesions, but to variable degrees.
+- claim_id: PMC11337020.c04
+  subject:
+    kind: rna
+    id: ENSG00000100453
+    label: GZMB
+  predicate: differs_between
+  object:
+    kind: other
+    label: malignant mycosis fungoides T-cell clone
+    description: the dominant TCR clonotype of each lesion, taken by the authors as the malignant T-cell clone
+  direction: increase
+  context_id: ctx_mf_lesion
+  comparison:
+    type: two_group
+    comparator:
+      label: the polyclonal reactive T-cell infiltrate of the same lesion
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e02
+  notes: 'Wilcoxon rank sum test on the pooled data of all patients, logFC above 0.25 and adjusted p below 0.05. The authors
+    call it surprising that the most discriminative malignant signature was cytolytic: GZMB, CTSW and GNLY. Pooling across
+    patients with 47 to 98 percent malignant fractions weights the comparison toward the patients with the most malignant
+    cells, which the authors address by repeating it per patient in Figure 2G. No fold change is printed per gene. Seven patients,
+    after 12 biopsies were reduced to 9 by viability and CD3 thresholds and 2 further exclusions; unit of replication is the
+    patient.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: Surprisingly, the most discriminative gene expression signature for malignant T cells was related to the mechanism
+      or regulation of T-cell cytolytic activity such as GZMB (granzyme B), CTSW (cathepsin W, lymphopain) and GNLY (granulysin)
+      ( Figure 2F ).
+- claim_id: PMC11337020.c05
+  subject:
+    kind: rna
+    id: ENSG00000115523
+    label: GNLY
+  predicate: differs_between
+  object:
+    kind: other
+    label: malignant mycosis fungoides T-cell clone
+    description: the dominant TCR clonotype of each lesion, taken by the authors as the malignant T-cell clone
+  direction: increase
+  context_id: ctx_mf_lesion
+  comparison:
+    type: two_group
+    comparator:
+      label: the polyclonal reactive T-cell infiltrate of the same lesion
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e02
+  notes: Same volcano and same thresholds as c04, the third member of the cytolytic trio with CTSW. LGALS1, CD9, KRT81 and
+    KRT86 were also higher in malignant cells and are not entered separately. Seven patients, after 12 biopsies were reduced
+    to 9 by viability and CD3 thresholds and 2 further exclusions; unit of replication is the patient.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: Surprisingly, the most discriminative gene expression signature for malignant T cells was related to the mechanism
+      or regulation of T-cell cytolytic activity such as GZMB (granzyme B), CTSW (cathepsin W, lymphopain) and GNLY (granulysin)
+      ( Figure 2F ).
+- claim_id: PMC11337020.c06
+  subject:
+    kind: rna
+    id: ENSG00000168685
+    label: IL7R
+  predicate: differs_between
+  object:
+    kind: other
+    label: malignant mycosis fungoides T-cell clone
+    description: the dominant TCR clonotype of each lesion, taken by the authors as the malignant T-cell clone
+  direction: decrease
+  context_id: ctx_mf_lesion
+  comparison:
+    type: two_group
+    comparator:
+      label: the polyclonal reactive T-cell infiltrate of the same lesion
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e02
+  notes: Higher in the benign infiltrating T cells, with CD27 and SELL as the other memory-associated genes and KLF2 and KLF3
+    as transcription factors. Same volcano and thresholds as c04. Seven patients, after 12 biopsies were reduced to 9 by viability
+    and CD3 thresholds and 2 further exclusions; unit of replication is the patient.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: Genes with a higher mRNA expression in the benign T cells infiltrating MF lesions were members of the Krüppel-like
+      family of transcription factors KLF2 and KLF3, as well as genes associated with T-cell memory function, including IL7R,
+      CD27 and SELL (CD62L).
+- claim_id: PMC11337020.c07
+  subject:
+    kind: rna
+    id: ENSG00000156127
+    label: BATF
+  predicate: differs_between
+  object:
+    kind: other
+    label: malignant mycosis fungoides T-cell clone
+    description: the dominant TCR clonotype of each lesion, taken by the authors as the malignant T-cell clone
+  direction: increase
+  context_id: ctx_mf_lesion
+  comparison:
+    type: two_group
+    comparator:
+      label: the polyclonal reactive T-cell infiltrate of the same lesion
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e02
+  notes: 'The per-patient analysis, run to avoid the pooling bias of Figure 2F: twelve genes were upregulated in malignant
+    cells in four or more of the seven lesions. BATF is one, with IL32, MIF, CD9, ENO1, KDSR, S100A4, S100A6 and the galectins;
+    those are not entered separately. The paper''s interpretations of what these genes do, including interaction with myeloid
+    cells via NCR3, are citations to other work and are not tested here. Seven patients, after 12 biopsies were reduced to
+    9 by viability and CD3 thresholds and 2 further exclusions; unit of replication is the patient.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2G
+    quote: Twelve genes were differentially expressed and upregulated in the malignant cells present in four or more lesions
+      ( Figure 2G ).
+- claim_id: PMC11337020.c08
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000084
+    label: T cell
+  direction: present
+  context_id: ctx_mf_lesion
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e03
+  notes: NKG7, with GZMA and GNLY, marks the malignant T cells of patients 3, 4 and 7 specifically; patient 7's cells additionally
+    expressed GZMB and PRF1. This is the paper's inter-patient heterogeneity result, so the claim is deliberately that NKG7
+    is expressed in the malignant clones of some patients and not others, not that it is a feature of mycosis fungoides. Feature
+    plots of normalised expression from a top-10 differential gene heatmap between patients, with no statistic and no comparison
+    against the reactive infiltrate. Seven patients, after 12 biopsies were reduced to 9 by viability and CD3 thresholds and
+    2 further exclusions; unit of replication is the patient.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B, Figure 3C
+    quote: In contrast, malignant T cells of patients 3, 4 and 7 express genes associated with the regulation or execution
+      of cytolytic activity such as GZMA, GNLY and NKG7 ( Figure 3C ); in patient 7, MF cells also strongly express GZMB and
+      PRF1 mRNA.
+- claim_id: PMC11337020.c09
+  subject:
+    kind: rna
+    id: ENSG00000126353
+    label: CCR7
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000084
+    label: T cell
+  direction: present
+  context_id: ctx_mf_lesion
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e03
+  notes: 'The opposite pole of the same heterogeneity: patients 1, 2, 5 and 6 had malignant clones with a memory or naive
+    phenotype expressing IL7R, CCR7 and CD27, with CXCL13 in patients 1, 2 and 5 and IL4 and IL13 in patient 6. Together with
+    c08 this splits the seven patients into a cytolytic and a memory group, four against three, from three to four patients
+    per group. Seven patients, after 12 biopsies were reduced to 9 by viability and CD3 thresholds and 2 further exclusions;
+    unit of replication is the patient.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B, Figure 3C
+    quote: In detail, MF cells of patient 1, 2, 5 and 6 possess a transcriptomic phenotype characteristic for memory/naïve
+      T cells characterized by expression of IL7R, CCR7 and CD27 ( Figure 3C ).
+- claim_id: PMC11337020.c10
+  subject:
+    kind: rna
+    id: ENSG00000135077
+    label: HAVCR2
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000084
+    label: T cell
+  direction: present
+  context_id: ctx_mf_lesion
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e03
+  notes: 'Exhaustion markers were also heterogeneous between patients: HAVCR2 was expressed only in patient 7''s malignant
+    cells, LAG3, PDCD1 and CTLA4 only reached a high fraction of expressing cells in patient 5, and TIGIT was detectable in
+    about half the patients. Dot plot of percent expressing and relative intensity, no test. The prior literature reporting
+    high exhaustion-marker expression in CTCL is cited, not reproduced here. Seven patients, after 12 biopsies were reduced
+    to 9 by viability and CD3 thresholds and 2 further exclusions; unit of replication is the patient.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: For LAG3, PDCD1 and CTLA4, only patient 5 had a high number of expressing cells in the cutaneous MF lesion, whereas
+      HAVCR2 was only expressed in cells from patient 7 ( Figure 3D ).
+- claim_id: PMC11337020.c11
+  subject:
+    kind: measured_outcome
+    label: number of transcriptomic clusters within the malignant T-cell population
+  predicate: occurs_in
+  object:
+    kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  direction: present
+  context_id: ctx_mf_lesion
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e04
+  notes: Intra-patient heterogeneity read from Louvain cluster counts per patient. The authors themselves caution that the
+    cluster count depends on how many malignant cells were sequenced, and excluded patients 3 and 5 from the velocity correlation
+    for that reason, which is why this experiment records five patients rather than seven.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: The heterogeneity of MF cells within a patient is also reflected by the number of clusters identified by shared-nearest-neighbor
+      clustering ( Figure 4A ) (8).
+- claim_id: PMC11337020.c12
+  subject:
+    kind: measured_outcome
+    label: median RNA velocity transition distance
+  predicate: occurs_in
+  object:
+    kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  direction: present
+  context_id: ctx_mf_lesion
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e04
+  notes: 'Velocyto-derived median transition distance and interquartile range differed widely between patients: patient 4''s
+    transcriptionally diverse clone was comparatively static while patient 2''s less diverse clone was dynamic. Presented
+    as an example in the text, with no test and no correlation statistic between diversity and velocity, so the claim stays
+    at the level of between-patient variation.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B, Figure 4C
+    quote: These visualizations demonstrate that, for example, the highly diverse malignant T-cell population in patient 4
+      appears to be transcriptionally rather static, whereas the less diverse MF cell population in patient 2 shows considerable
+      transcriptional dynamics.
+- claim_id: PMC11337020.c13
+  subject:
+    kind: measured_outcome
+    label: inferred copy number variation profile
+  predicate: occurs_in
+  object:
+    kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  direction: present
+  context_id: ctx_mf_lesion
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e05
+  notes: Each malignant clone carried an individual CNV pattern, inferred with inferCNV using the autologous reactive T cells
+    as the normal reference. Inference from transcriptome data, not genomic sequencing, so these are predicted rather than
+    measured copy number changes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: This analysis demonstrated that each malignant T-cell clone possessed an individual CNV pattern, which confirms
+      the previous reports ( Figure 5A ).
+- claim_id: PMC11337020.c14
+  subject:
+    kind: measured_outcome
+    label: copy number gain on chromosome 1p
+  predicate: occurs_in
+  object:
+    kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  direction: present
+  context_id: ctx_mf_lesion
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11337020.e05
+  notes: Amplification of 1p, spanning ENO1 and TNFRSF1B, in 5 of 7 patients, with chromosome 6 deletions covering MHC class
+    I and II loci in 4 of 7. The 10q and 17p deletions characteristic of leukemic disease appeared in only one patient each.
+    Patient counts, no statistic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Amplifications were frequently found on chromosome 1p (ENO1, TNFRSF1B; n=5); deletions on chromosome 6 (MHCI and
+      MHCII, n=4).
+- claim_id: PMC11337020.c15
+  subject:
+    kind: other
+    label: longer disease duration and more prior lines of therapy
+    description: the per-patient treatment histories sketched in Figure 1, including ionizing radiation
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: number of inferred copy number changes
+  direction: increase
+  context_id: ctx_mf_lesion
+  comparison:
+    type: continuous
+  significance: asserted_without_test
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC11337020.e05
+  supported_by_claims:
+  - PMC11337020.c13
+  - PMC11337020.c14
+  notes: Drawn from two patients, 5 and 6, whose long-standing and heavily treated disease showed more inferred genetic change.
+    No correlation was computed across the seven patients and the direction of causation is untestable in a cross-sectional
+    cohort, so this is entered as interpretation with no test. This is the only claim that draws on Figure 1, which otherwise
+    sketches each patient's therapy history.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Of note, we observed more genetic changes in patients whose long-standing MF was treated with multiple therapies,
+      e.g., patients 5 and 6; this suggests that the duration of the disease and the number of therapies, especially ionizing
+      radiation, may result in more genetic changes ( Figure 1 ).

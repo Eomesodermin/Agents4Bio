@@ -307,3 +307,19 @@ set_sources:
     licence_url: https://ftp.expasy.org/databases/cellosaurus/README
     licence_checked: '2026-12-03'
     licence_quote: 'we have chosen to apply the Creative Commons Attribution 4.0 International (CC BY 4.0) license to Cellosaurus (https://creativecommons.org/licenses/by/4.0/)'
+  oba:
+    url: https://github.com/obophenotype/bio-attribute-ontology/releases/download/v2026-10-10/oba-basic.obo
+    release: v2026-10-10
+    licence: CC0 1.0
+    licence_layer: open_core
+    licence_url: http://creativecommons.org/publicdomain/zero/1.0/
+    licence_checked: '2026-12-03'
+    licence_quote: 'obo header terms:license http://creativecommons.org/publicdomain/zero/1.0/'
+  efo_traits:
+    url: https://github.com/EBISPOT/efo/releases/download/v3.96.0/efo.obo
+    release: v3.96.0
+    licence: Apache 2.0
+    licence_layer: open_core
+    licence_url: https://www.apache.org/licenses/LICENSE-2.0
+    licence_checked: '2026-12-03'
+    licence_quote: 'Licensed under the Apache License, Version 2.0 (obo header terms:license www.apache.org/licenses/LICENSE-2.0)'

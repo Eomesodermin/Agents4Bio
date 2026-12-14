@@ -26,6 +26,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HT22
+    id: CVCL_0321
 - context_id: ctx3
   taxon: NCBITaxon:9606
   anatomy: []
@@ -36,6 +37,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 experiments:
 - experiment_id: e01
   locator: Figure 1A

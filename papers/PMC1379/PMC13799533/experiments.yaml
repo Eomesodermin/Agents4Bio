@@ -102,6 +102,7 @@ contexts:
   host_taxon: NCBITaxon:10090
   cell_line:
     kind: cell_line
+    id: CVCL_0032
     label: SiHa
   disease_state:
     kind: disease
@@ -122,6 +123,7 @@ contexts:
   host_taxon: NCBITaxon:10090
   cell_line:
     kind: cell_line
+    id: CVCL_0032
     label: SiHa
   disease_state:
     kind: disease

@@ -40,6 +40,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: IPEC-J2
+    id: CVCL_2246
 - context_id: ctx2
   taxon: NCBITaxon:9823
   anatomy:
@@ -74,6 +75,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: IPEC-J2
+    id: CVCL_2246
 - context_id: ctx4
   taxon: NCBITaxon:9823
   anatomy: []

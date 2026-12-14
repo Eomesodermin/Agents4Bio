@@ -2632,3 +2632,349 @@ def test_git_replay_cache_isolation_symlinks_deletions_and_v02_immutability(
     assert derived["q-c11"]["completed_by"] == [{"contributor": "fake_second", "papers": 1, "reviews": 0}]
     assert derived["q-c14"]["completed_at"] == "2025-11-02"
     assert derived["q-c14"]["completed_by"] == [{"contributor": "fake_c12", "papers": 1, "reviews": 0}]
+
+
+def test_quest_git_checks_fail_closed_on_shallow_clone_and_missing_papers(
+    tmp_path: Path, synth_reg: Registry
+) -> None:
+    repo = tmp_path / "full_repo"
+    papers_root = repo / "papers"
+    papers_root.mkdir(parents=True)
+    (repo / "schema").symlink_to(REPO_ROOT / "schema")
+
+    def _git(*args: str, date_iso: str | None = None, cwd: Path | None = None) -> str:
+        env = dict(os.environ)
+        if date_iso is not None:
+            env["GIT_AUTHOR_DATE"] = date_iso
+            env["GIT_COMMITTER_DATE"] = date_iso
+        res = subprocess.run(
+            ["git", "-C", str(cwd or repo), *args],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
+        )
+        assert res.returncode == 0, res.stderr
+        return res.stdout.strip()
+
+    _git("init", "-b", "main")
+    _git("config", "user.name", "Test User")
+    _git("config", "user.email", "user@example.org")
+
+    q_target = _valid_quest(slug="git-q", goal_count=2, pmcids=["PMC9730001", "PMC9730002"])
+    manifest_path = repo / "src" / "a4b" / "quests.yaml"
+    ledger_path = repo / "src" / "a4b" / "quest_completions.yaml"
+    manifest_path.parent.mkdir(parents=True)
+    _write_quest_manifest(manifest_path, {"quests": [q_target]})
+    ledger_path.write_text("{}\n", encoding="utf-8")
+
+    _write_v04_entry(papers_root, "PMC9730001", contributor="fake_ann")
+    _git("add", ".")
+    _git("commit", "-m", "Add first target", date_iso="2025-11-02T12:00:00Z")
+
+    _write_v04_entry(papers_root, "PMC9730002", contributor="fake_ben")
+    _git("add", ".")
+    _git("commit", "-m", "Reach goal", date_iso="2025-11-05T12:00:00Z")
+    goal_sha = _git("rev-parse", "HEAD")
+
+    (repo / "README.md").write_text("note\n", encoding="utf-8")
+    _git("add", "README.md")
+    _git("commit", "-m", "Follow-up commit", date_iso="2025-11-07T12:00:00Z")
+    head_sha = _git("rev-parse", "HEAD")
+
+    # Control: full clone passes cleanly and rejects a forged completion wall
+    verify_quest_immutability_against_git_ref(repo, goal_sha, reg=synth_reg)
+    forged_wall = [{"contributor": "fake_forger", "papers": 2, "reviews": 0}]
+    forged_doc = {
+        "git-q": {
+            "completed_at": "2025-11-05",
+            "goal_count": 2,
+            "pmcids": ["PMC9730001", "PMC9730002"],
+            "completed_by": forged_wall,
+        }
+    }
+
+    # Shallow clone (--depth 2) must fail closed across all immutability and non-HEAD git checks
+    shallow = tmp_path / "shallow_repo"
+    _git("clone", "--depth", "2", f"file://{repo}", str(shallow), cwd=tmp_path)
+    if not (shallow / "schema").exists() and not (shallow / "schema").is_symlink():
+        (shallow / "schema").symlink_to(REPO_ROOT / "schema")
+    (shallow / "src" / "a4b" / "quest_completions.yaml").write_text(
+        yaml.safe_dump(forged_doc, sort_keys=False), encoding="utf-8"
+    )
+    with pytest.raises(QuestError, match="shallow git clone"):
+        verify_quest_immutability_against_git_ref(shallow, "HEAD~1", reg=synth_reg)
+    with pytest.raises(QuestError, match="shallow git clone"):
+        verify_quest_immutability(
+            [q_target],
+            [q_target],
+            {},
+            {},
+            base_papers_root=shallow / "papers",
+            base_rev="HEAD~1",
+            reg=synth_reg,
+        )
+    with pytest.raises(QuestError, match="shallow git clone"):
+        verify_quest_immutability(
+            [q_target],
+            [q_target],
+            {},
+            {},
+            base_papers_root=shallow / "papers",
+            base_rev="HEAD",
+            reg=synth_reg,
+        )
+    with pytest.raises(QuestError, match="shallow git clone"):
+        verify_quest_immutability(
+            [q_target],
+            [q_target],
+            {},
+            forged_doc,
+            head_papers_root=shallow / "papers",
+            reg=synth_reg,
+        )
+    with pytest.raises(QuestError, match="shallow git clone"):
+        verify_quest_immutability(
+            [q_target],
+            [q_target],
+            {},
+            {},
+            head_papers_root=shallow / "papers",
+            reg=synth_reg,
+        )
+    with pytest.raises(QuestError, match="shallow git clone"):
+        quests._check_frozen_record_against_git(
+            "git-q",
+            forged_doc["git-q"],
+            q_target,
+            shallow / "papers",
+            excluded_contributors=None,
+            reg=synth_reg,
+            repo_root=shallow,
+        )
+    with pytest.raises(QuestError, match="shallow git clone"):
+        derive_quest_completions_from_git([q_target], shallow / "papers", reg=synth_reg, rev="HEAD~1")
+
+    shallow_ledger = tmp_path / "shallow_freeze_ledger.yaml"
+    shallow_ledger.write_text("{}\n", encoding="utf-8")
+    with pytest.raises(QuestError, match="shallow git clone"):
+        freeze_completed_quests(
+            [q_target],
+            papers_by_id={
+                "PMC9730001": {"paper_id": "PMC9730001", "title": "T1", "contributor": "fake_ann"},
+                "PMC9730002": {"paper_id": "PMC9730002", "title": "T2", "contributor": "fake_ben"},
+            },
+            completions_path=shallow_ledger,
+            completed_at="2025-11-05",
+            papers_root=shallow / "papers",
+            reg=synth_reg,
+        )
+
+    # Missing papers/ directory in a full clone must also fail closed instead of skipping git checks
+    ledger_path.write_text(yaml.safe_dump(forged_doc, sort_keys=False), encoding="utf-8")
+    _git("mv", "papers", "papers_moved")
+    with pytest.raises(QuestError, match="papers directory not found"):
+        verify_quest_immutability_against_git_ref(repo, head_sha, reg=synth_reg)
+    with pytest.raises(QuestError, match="papers directory not found"):
+        verify_quest_immutability(
+            [q_target],
+            [q_target],
+            {},
+            {},
+            base_papers_root=papers_root,
+            base_rev=head_sha,
+            reg=synth_reg,
+        )
+    with pytest.raises(QuestError, match="papers directory not found"):
+        verify_quest_immutability(
+            [q_target],
+            [q_target],
+            {},
+            forged_doc,
+            head_papers_root=papers_root,
+            reg=synth_reg,
+        )
+    missing_ledger = tmp_path / "missing_freeze_ledger.yaml"
+    missing_ledger.write_text("{}\n", encoding="utf-8")
+    with pytest.raises(QuestError, match="papers directory not found"):
+        freeze_completed_quests(
+            [q_target],
+            papers_by_id={
+                "PMC9730001": {"paper_id": "PMC9730001", "title": "T1", "contributor": "fake_ann"},
+                "PMC9730002": {"paper_id": "PMC9730002", "title": "T2", "contributor": "fake_ben"},
+            },
+            completions_path=missing_ledger,
+            completed_at="2025-11-05",
+            papers_root=papers_root,
+            reg=synth_reg,
+        )
+
+    # Symlinked papers/ directory must also be refused
+    papers_root.symlink_to(repo / "papers_moved")
+    with pytest.raises(QuestError, match="symbolic link"):
+        verify_quest_immutability_against_git_ref(repo, head_sha, reg=synth_reg)
+
+
+def test_quest_git_checks_refuse_symlink_papers_and_unexpected_shallow_status(
+    tmp_path: Path,
+    synth_reg: Registry,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    def _git(cwd: Path, *args: str, date_iso: str | None = None) -> str:
+        env = dict(os.environ)
+        if date_iso is not None:
+            env["GIT_AUTHOR_DATE"] = date_iso
+            env["GIT_COMMITTER_DATE"] = date_iso
+        res = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, env=env, check=False)
+        assert res.returncode == 0, res.stderr
+        return res.stdout.strip()
+
+    def _init_repo(name: str, *, with_papers: bool = True) -> tuple[Path, Path, str]:
+        r = tmp_path / name
+        p = r / "papers"
+        p.mkdir(parents=True)
+        (r / "schema").symlink_to(REPO_ROOT / "schema")
+        _git(r, "init", "-b", "main")
+        _git(r, "config", "user.name", "Test User")
+        _git(r, "config", "user.email", "user@example.org")
+        (r / "src" / "a4b").mkdir(parents=True)
+        q = _valid_quest(slug="git-q", goal_count=2, pmcids=["PMC9740001", "PMC9740002"])
+        _write_quest_manifest(r / "src" / "a4b" / "quests.yaml", {"quests": [q]})
+        (r / "src" / "a4b" / "quest_completions.yaml").write_text("{}\n", encoding="utf-8")
+        if with_papers:
+            _write_v04_entry(p, "PMC9740001", contributor="fake_ann")
+            _git(r, "add", ".")
+            _git(r, "commit", "-m", "p1", date_iso="2025-11-02T12:00:00Z")
+            _write_v04_entry(p, "PMC9740002", contributor="fake_ben")
+            _git(r, "add", ".")
+            _git(r, "commit", "-m", "p2", date_iso="2025-11-05T12:00:00Z")
+        return r, p, _git(r, "rev-parse", "HEAD") if with_papers else ""
+
+    q_target = _valid_quest(slug="git-q", goal_count=2, pmcids=["PMC9740001", "PMC9740002"])
+    papers_by_id = {
+        "PMC9740001": {"paper_id": "PMC9740001", "title": "T1", "contributor": "fake_ann"},
+        "PMC9740002": {"paper_id": "PMC9740002", "title": "T2", "contributor": "fake_ben"},
+    }
+    forged_doc = {
+        "git-q": {
+            "completed_at": "2025-11-05",
+            "goal_count": 2,
+            "pmcids": ["PMC9740001", "PMC9740002"],
+            "completed_by": [{"contributor": "fake_forger", "papers": 2, "reviews": 0}],
+        }
+    }
+
+    # 1. Unexpected --is-shallow-repository output must fail closed everywhere (no silent skip or pass)
+    full_repo, full_papers, goal_sha = _init_repo("unexpected_shallow")
+    orig_git_stdout = quests._git_stdout
+    for bad_payload in (b"maybe\npapers/\n", b""):
+        with monkeypatch.context() as mp:
+            mp.setattr(
+                quests,
+                "_git_stdout",
+                lambda where, *args, _raw=bad_payload: _raw
+                if args[:2] == ("rev-parse", "--is-shallow-repository")
+                else orig_git_stdout(where, *args),
+            )
+            prob = quests._git_history_problem(full_papers)
+            assert prob is not None and "unexpected git shallow-repository status" in prob
+            for rev in ("HEAD", goal_sha):
+                with pytest.raises(QuestError, match="unexpected git shallow-repository status"):
+                    derive_quest_completions_from_git([q_target], full_papers, reg=synth_reg, rev=rev)
+            with pytest.raises(QuestError, match="unexpected git shallow-repository status"):
+                verify_quest_immutability_against_git_ref(full_repo, goal_sha, reg=synth_reg)
+
+    # 2. Internal symlinked papers/ (committed git mv + symlink) and external symlinked papers/
+    in_repo, in_papers, in_goal_sha = _init_repo("sym_internal")
+    _git(in_repo, "mv", "papers", "papers_moved")
+    in_papers.symlink_to("papers_moved")
+    _git(in_repo, "add", "papers")
+    _git(in_repo, "commit", "-m", "Symlink papers", date_iso="2025-11-09T12:00:00Z")
+
+    ext_target_repo, ext_target_papers, _ = _init_repo("ext_target", with_papers=False)
+    _write_v04_entry(ext_target_papers, "PMC9740001", contributor="fake_ann")
+    _write_v04_entry(ext_target_papers, "PMC9740002", contributor="fake_ben")
+    _git(ext_target_repo, "add", ".")
+    _git(ext_target_repo, "commit", "-m", "ext", date_iso="2020-01-01T00:00:00Z")
+
+    ext_repo, ext_papers, ext_goal_sha = _init_repo("sym_external")
+    shutil.rmtree(ext_papers)
+    ext_papers.symlink_to(ext_target_papers)
+
+    # Intermediate symlinked component inside repo (repo/sub -> repo/real_sub)
+    sub_repo, sub_papers, sub_goal_sha = _init_repo("sym_intermediate")
+    shutil.copytree(sub_papers, sub_repo / "real_sub" / "papers")
+    (sub_repo / "sub").symlink_to("real_sub")
+    _git(sub_repo, "add", "real_sub", "sub")
+    _git(sub_repo, "commit", "-m", "Nested sub symlink", date_iso="2025-11-08T12:00:00Z")
+
+    for label, check_repo, check_papers, base_ref in (
+        ("internal", in_repo, in_papers, in_goal_sha),
+        ("external", ext_repo, ext_papers, ext_goal_sha),
+        ("intermediate", sub_repo, sub_repo / "sub" / "papers", sub_goal_sha),
+    ):
+        with pytest.raises(QuestError, match="symbolic link"):
+            verify_quest_immutability_against_git_ref(
+                check_repo,
+                base_ref,
+                papers_rel=str(check_papers.relative_to(check_repo)),
+                reg=synth_reg,
+            )
+        with pytest.raises(QuestError, match="symbolic link"):
+            verify_quest_immutability(
+                [q_target],
+                [],
+                {},
+                {},
+                base_papers_root=check_papers,
+                base_rev=base_ref,
+                reg=synth_reg,
+            )
+        with pytest.raises(QuestError, match="symbolic link"):
+            verify_quest_immutability(
+                [q_target],
+                [q_target],
+                {},
+                forged_doc,
+                head_papers_root=check_papers,
+                reg=synth_reg,
+            )
+        for rev in ("HEAD", base_ref):
+            with pytest.raises(QuestError, match="symbolic link"):
+                derive_quest_completions_from_git([q_target], check_papers, reg=synth_reg, rev=rev)
+
+        if label != "intermediate":
+            with pytest.raises(QuestError, match="symbolic link"):
+                summarize_quests([q_target], papers_by_id=papers_by_id, frozen_completions={}, papers_root=check_papers)
+
+        ledger = tmp_path / f"{label}_ledger.yaml"
+        ledger.write_text("{}\n", encoding="utf-8")
+        for comp_at in (None, "2020-01-01"):
+            with pytest.raises(QuestError, match="symbolic link"):
+                freeze_completed_quests(
+                    [q_target],
+                    papers_by_id=papers_by_id,
+                    completions_path=ledger,
+                    completed_at=comp_at,
+                    papers_root=check_papers,
+                    reg=synth_reg,
+                )
+
+        with monkeypatch.context() as mp:
+            mp.setattr(Registry, "load", classmethod(lambda cls, **_kw: synth_reg))
+            rc = cli.main(
+                [
+                    "freeze-quests",
+                    "--papers-root",
+                    str(check_papers),
+                    "--quests-file",
+                    str(check_repo / "src" / "a4b" / "quests.yaml"),
+                    "--completions-file",
+                    str(ledger),
+                    "--json",
+                ]
+            )
+        assert rc == 2, label
+        assert "symbolic link" in capsys.readouterr().err, label
+        assert ledger.read_text(encoding="utf-8") == "{}\n"

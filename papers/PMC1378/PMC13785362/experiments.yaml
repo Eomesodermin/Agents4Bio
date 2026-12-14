@@ -49,6 +49,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: CAL-27
+    id: CVCL_1107
   disease_state:
     kind: disease
     label: oral squamous cell carcinoma
@@ -66,6 +67,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SCC-25
+    id: CVCL_1682
   disease_state:
     kind: disease
     label: oral squamous cell carcinoma

@@ -4612,6 +4612,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_huvec
   significance: asserted_without_test

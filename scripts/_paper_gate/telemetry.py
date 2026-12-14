@@ -159,6 +159,8 @@ class RateLimitTracker:
         self.http_writes = 0
         self.git_writes = 0
         self.papers_count = 0
+        self.batch_size: int | None = None
+        self.merged_count: int | None = None
         self.methods: dict[str, int] = {}
         self.status_codes: dict[str, int] = {}
         self.resources: dict[str, dict[str, Any]] = {}
@@ -167,6 +169,19 @@ class RateLimitTracker:
 
     def set_papers_count(self, count: int) -> None:
         self.papers_count = max(0, int(count))
+
+    def set_batch_telemetry(
+        self,
+        *,
+        batch_size: int | None = None,
+        merged_count: int | None = None,
+    ) -> None:
+        if batch_size is not None:
+            self.batch_size = max(0, int(batch_size))
+            if self.papers_count == 0 and self.batch_size > 0:
+                self.papers_count = self.batch_size
+        if merged_count is not None:
+            self.merged_count = max(0, int(merged_count))
 
     def record_paper(self, paper_id: str | None) -> None:
         if not paper_id:
@@ -304,6 +319,8 @@ class RateLimitTracker:
             "remaining_delta": total_rem_delta if saw_rem_delta else None,
             "reset_wraparound": any_wrap,
             "papers_count": papers_count,
+            "batch_size": self.batch_size,
+            "merged_count": self.merged_count,
             "calls_per_paper": _safe_divide(self.api_calls, papers_count),
             "content_writes_per_paper": _safe_divide(self.content_writes, papers_count),
             "rate_limit_used_per_paper": _safe_divide(total_used_delta, papers_count),
@@ -389,6 +406,8 @@ def combine_job_metrics(
     post_snapshot: Mapping[str, Any] | None = None,
     inproc_metrics: Mapping[str, Any] | None = None,
     papers_count_override: int | None = None,
+    batch_size_override: int | None = None,
+    merged_count_override: int | None = None,
     extra_writes: int = 0,
     snapshot_errors: list[str] | None = None,
 ) -> dict[str, Any]:
@@ -455,10 +474,23 @@ def combine_job_metrics(
     extra_w = max(0, int(extra_writes))
     content_writes = int(inproc.get("content_writes") or (http_writes + git_writes)) + extra_w
 
+    batch_size = (
+        max(0, int(batch_size_override))
+        if batch_size_override is not None
+        else _parse_nonneg_int(inproc.get("batch_size"))
+    )
+    merged_count = (
+        max(0, int(merged_count_override))
+        if merged_count_override is not None
+        else _parse_nonneg_int(inproc.get("merged_count"))
+    )
+
     if papers_count_override is not None:
         papers_count = max(0, int(papers_count_override))
     else:
         papers_count = max(0, int(inproc.get("papers_count") or 0))
+    if papers_count == 0 and batch_size is not None and batch_size > 0:
+        papers_count = batch_size
 
     per_paper = dict(inproc.get("per_paper") or {})
     if papers_count == 0 and per_paper:
@@ -479,6 +511,8 @@ def combine_job_metrics(
         "remaining_delta": total_rem_delta if saw_rem_delta else None,
         "reset_wraparound": any_wrap,
         "papers_count": papers_count,
+        "batch_size": batch_size,
+        "merged_count": merged_count,
         "calls_per_paper": _safe_divide(api_calls, papers_count),
         "content_writes_per_paper": _safe_divide(content_writes, papers_count),
         "rate_limit_used_per_paper": _safe_divide(total_used_delta, papers_count),
@@ -531,6 +565,10 @@ def format_step_summary(metrics: Mapping[str, Any]) -> str:
         f"| Content writes per paper | {_fmt_ratio(metrics.get('content_writes_per_paper'))} |",
         f"| Rate-limit used per paper | {_fmt_ratio(metrics.get('rate_limit_used_per_paper'))} |",
     ]
+    if metrics.get("batch_size") is not None:
+        lines.append(f"| Batch size | {int(metrics['batch_size'])} |")
+    if metrics.get("merged_count") is not None:
+        lines.append(f"| Merged count | {int(metrics['merged_count'])} |")
 
     resources = metrics.get("resources")
     if isinstance(resources, Mapping) and resources:
@@ -705,6 +743,8 @@ def main(argv: list[str] | None = None) -> int:
     p_fin.add_argument("--out", type=Path, required=True)
     p_fin.add_argument("--papers-count", type=int, default=None)
     p_fin.add_argument("--papers-count-file", type=Path, default=None)
+    p_fin.add_argument("--batch-size", type=int, default=None)
+    p_fin.add_argument("--merged-count", type=int, default=None)
     p_fin.add_argument("--extra-writes-file", type=Path, default=None)
     p_fin.add_argument("--summary-path", default=None)
     p_fin.add_argument("--base-url", default="https://api.github.com")
@@ -819,6 +859,8 @@ def main(argv: list[str] | None = None) -> int:
             post_snapshot=post_snap,
             inproc_metrics=inproc_data,
             papers_count_override=papers_override,
+            batch_size_override=args.batch_size,
+            merged_count_override=args.merged_count,
             extra_writes=extra_writes,
             snapshot_errors=errors,
         )

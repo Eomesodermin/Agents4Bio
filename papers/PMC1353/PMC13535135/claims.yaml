@@ -27,6 +27,7 @@ claims:
     comparator:
       kind: cell_line
       label: BxPC-3
+      id: CVCL_0186
   reported_stats:
     ic50_nM: 592.8
     comparator_ic50_nM: 2.359
@@ -62,6 +63,7 @@ claims:
     comparator:
       kind: cell_line
       label: CFPAC-1
+      id: CVCL_1119
   reported_stats:
     ic50_nM: 1055.0
     comparator_ic50_nM: 2.448
@@ -326,6 +328,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_pat
   claim_type: quantitative_result
@@ -357,6 +360,7 @@ claims:
   object:
     kind: cell_line
     label: BxPC-3
+    id: CVCL_0186
   direction: present
   context_id: ctx_gr
   claim_type: qualitative_result
@@ -5370,6 +5374,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_gr
   claim_type: qualitative_result
@@ -5836,6 +5841,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx_gr
   claim_type: qualitative_result
@@ -6032,6 +6038,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx_gr
   claim_type: qualitative_result

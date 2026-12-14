@@ -442,6 +442,7 @@ claims:
   object:
     kind: cellular_component
     label: extracellular region
+    id: GO:0005576
   direction: present
   context_id: ctx_dsx_gonad
   claim_type: qualitative_result

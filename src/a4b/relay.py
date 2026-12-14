@@ -16,6 +16,14 @@ from a4b.schema_validator import load_and_validate
 
 
 UNSUPPORTED_FORMAT_OUTCOME = "UNSUPPORTED_FORMAT_OR_REPO"
+DATASET_DEFECT_OUTCOME = "DATASET_DEFECT"
+CREDITED_HANDBACK_OUTCOMES = frozenset({
+    "DATA_NOT_DEPOSITED",
+    "REPLICATES_UNIDENTIFIABLE",
+    UNSUPPORTED_FORMAT_OUTCOME,
+    "COLLINEAR_BATCH",
+    DATASET_DEFECT_OUTCOME,
+})
 FOLDED_OUTCOMES: dict[str, str] = {
     "NEEDS_R_RDS_CONVERTER": UNSUPPORTED_FORMAT_OUTCOME,
 }
@@ -33,6 +41,85 @@ UNSUPPORTED_FACT_MAX_CHARS: dict[str, int] = {
     "repo_domain": 253,
     "sample_url": 512,
 }
+
+RELAY_STAGES: tuple[str, ...] = (
+    "EXTRACT",
+    "SCOUT",
+    "ADAPTER_DRAFT",
+    "ADAPTER_RUN",
+    "VERIFY",
+    "AUDIT",
+)
+
+UNIT_KIND_TO_RELAY_STAGE: dict[str, str] = {
+    "triage": "SCOUT",
+    "claims_slice": "EXTRACT",
+    "supp_claims_slice": "EXTRACT",
+    "citations": "EXTRACT",
+    "author_table": "EXTRACT",
+    "dataset_reanalysis": "ADAPTER_DRAFT",
+    "auxiliary_data": "SCOUT",
+    "paper_check": "VERIFY",
+}
+
+BLOCKER_HEADINGS: tuple[str, ...] = (
+    "no_route_for_data",
+    "no_reader_for_file",
+    "no_scale_fits",
+    "unresolved_identifier",
+    "uncovered_rule",
+    "unfixable_check_failure",
+    "model_declined_paper",
+)
+
+BLOCKER_HEADING_TEXT: dict[str, str] = {
+    "no_route_for_data": "no route for this kind of data",
+    "no_reader_for_file": "no reader for this file",
+    "no_scale_fits": "no scale fits",
+    "unresolved_identifier": "an identifier that will not resolve",
+    "uncovered_rule": "a rule that does not cover the case",
+    "unfixable_check_failure": "a check that fails for a reason the agent cannot fix",
+    "model_declined_paper": "the model declined the paper",
+}
+
+BLOCKER_TO_RELAY_OUTCOME: dict[str, str | None] = {
+    "no_route_for_data": "DATA_NOT_DEPOSITED",
+    "no_reader_for_file": UNSUPPORTED_FORMAT_OUTCOME,
+    "no_scale_fits": UNSUPPORTED_FORMAT_OUTCOME,
+    "unresolved_identifier": None,
+    "uncovered_rule": "REPLICATES_UNIDENTIFIABLE",
+    "unfixable_check_failure": "NEEDS_HPC_EXECUTION",
+    "model_declined_paper": None,
+}
+
+BLOCKER_TO_DESK_REASON: dict[str, str | None] = {
+    "no_route_for_data": "other",
+    "no_reader_for_file": "other",
+    "no_scale_fits": "other",
+    "unresolved_identifier": None,
+    "uncovered_rule": "other",
+    "unfixable_check_failure": "other",
+    "model_declined_paper": "declined",
+}
+
+
+def relay_stage_for_unit_kind(kind: str) -> str:
+    """Return the canonical relay_note stage for a work-unit kind."""
+    if kind not in UNIT_KIND_TO_RELAY_STAGE:
+        raise ValueError(f"Unknown unit kind: {kind!r}")
+    return UNIT_KIND_TO_RELAY_STAGE[kind]
+
+
+def relay_mapping_for_blocker(blocker: str) -> dict[str, str | None]:
+    """Return PROCEDURE heading, relay_note outcome, and desk release reason for a canonical blocker."""
+    if blocker not in BLOCKER_HEADING_TEXT:
+        raise ValueError(f"Unknown blocker heading: {blocker!r}")
+    return {
+        "blocker": blocker,
+        "procedure_heading": BLOCKER_HEADING_TEXT[blocker],
+        "relay_outcome": BLOCKER_TO_RELAY_OUTCOME[blocker],
+        "desk_release_reason": BLOCKER_TO_DESK_REASON[blocker],
+    }
 
 
 def _is_ip_literal(host: str) -> bool:
@@ -170,6 +257,26 @@ def _validate_verified_facts_bounds(vf: Any) -> list[str]:
     return errors
 
 
+def is_credited_handback_outcome(outcome: Any) -> bool:
+    """Return True when a relay outcome represents a documented, credited handback blocker."""
+    return isinstance(outcome, str) and outcome in CREDITED_HANDBACK_OUTCOMES
+
+
+def _validate_dataset_defect_note(note: dict[str, Any]) -> list[str]:
+    """Validate diagnostic documentation required for DATASET_DEFECT handbacks."""
+    errors: list[str] = []
+    diag = note.get("short_diagnostic")
+    if not isinstance(diag, str) or not diag.strip():
+        errors.append("DATASET_DEFECT requires a non-empty 'short_diagnostic' describing the verified defect")
+    vf = note.get("verified_facts")
+    if vf is not None:
+        if not isinstance(vf, dict):
+            errors.append("DATASET_DEFECT 'verified_facts' must be an object when provided")
+        elif not vf:
+            errors.append("DATASET_DEFECT 'verified_facts' must not be an empty object when provided")
+    return errors
+
+
 def check_relay_note(note: Any, repo_root: Path | None = None) -> list[str]:
     """Validate one parsed relay note against relay_note.schema.json and conditional rules."""
     root = _resolve_schema_root(repo_root, Path(__file__).resolve())
@@ -186,6 +293,8 @@ def check_relay_note(note: Any, repo_root: Path | None = None) -> list[str]:
         )
     elif outcome == UNSUPPORTED_FORMAT_OUTCOME:
         errors.extend(_validate_unsupported_facts(note.get("verified_facts")))
+    elif outcome == DATASET_DEFECT_OUTCOME:
+        errors.extend(_validate_dataset_defect_note(note))
     return errors
 
 
@@ -260,6 +369,8 @@ def summarize_relay_handbacks(
     total_notes = 0
     total_unsupported_notes = 0
     blocked_papers = 0
+    total_defect_notes = 0
+    defect_papers = 0
     ext_counts: dict[str, int] = {}
     domain_counts: dict[str, int] = {}
     all_errors: list[str] = []
@@ -273,13 +384,21 @@ def summarize_relay_handbacks(
         total_notes += len(notes)
         paper_exts: set[str] = set()
         paper_domains: set[str] = set()
+        has_defect = False
         for note in notes:
-            if note.get("outcome") != UNSUPPORTED_FORMAT_OUTCOME:
+            outcome = note.get("outcome")
+            if outcome == DATASET_DEFECT_OUTCOME:
+                total_defect_notes += 1
+                has_defect = True
+                continue
+            if outcome != UNSUPPORTED_FORMAT_OUTCOME:
                 continue
             total_unsupported_notes += 1
             vf = note["verified_facts"]
             paper_exts.add(vf["file_ext"].lower())
             paper_domains.add(vf["repo_domain"].lower())
+        if has_defect:
+            defect_papers += 1
         if paper_exts or paper_domains:
             blocked_papers += 1
             for ext in paper_exts:
@@ -296,6 +415,8 @@ def summarize_relay_handbacks(
         "n_notes": total_notes,
         "n_unsupported_notes": total_unsupported_notes,
         "n_blocked_papers": blocked_papers,
+        "n_defect_notes": total_defect_notes,
+        "n_defect_papers": defect_papers,
         "by_file_ext": _sorted_counts(ext_counts),
         "by_repo_domain": _sorted_counts(domain_counts),
     }
@@ -320,4 +441,9 @@ def format_handback_summary(summary: dict[str, Any]) -> str:
         lines.extend(f"  {dom}: {count}" for dom, count in summary["by_repo_domain"].items())
     else:
         lines.append("  (none)")
+    if summary.get("n_defect_notes", 0) > 0:
+        lines.append(
+            f"Documented dataset defects ({DATASET_DEFECT_OUTCOME}): "
+            f"{summary['n_defect_notes']} notes across {summary.get('n_defect_papers', 0)} papers"
+        )
     return "\n".join(lines)

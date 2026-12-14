@@ -1,0 +1,364 @@
+schema_version: '0.4'
+paper_id: PMC12513223
+claims:
+- claim_id: PMC12513223.c01
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000062524
+      label: Ncr1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mortality after systemic Candida albicans infection
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: survival
+    comparator:
+      label: wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  notes: Male and female mice both. Kaplan-Meier with a log-rank test on pooled data from two experiments; the figure marks
+    p < 0.05 or p < 0.01 without a value in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A, 1B
+    quote: NCR1-deficient mice displayed significantly increased mortality and more rapid weight loss compared to wild-type
+      controls, in both male and female mice (Figures 1A and 1B).Figure 1NCR1 knockout (KO) mice exhibit reduced resistance
+      to C.
+- claim_id: PMC12513223.c02
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000062524
+      label: Ncr1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: rate of body weight loss after Candida albicans infection
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  notes: Two-way ANOVA with Sidak's multiple comparisons test, in both sexes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A, 1B
+    quote: NCR1-deficient mice displayed significantly increased mortality and more rapid weight loss compared to wild-type
+      controls, in both male and female mice (Figures 1A and 1B).Figure 1NCR1 knockout (KO) mice exhibit reduced resistance
+      to C.
+- claim_id: PMC12513223.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000062524
+      label: Ncr1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: kidney mass two days after infection
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  notes: Gross examination also showed enlarged kidneys. Unpaired two-tailed t test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, 1D
+    quote: At day 2 post-infection, gross examination revealed enlarged kidneys in NCR1-deficient mice (Figure 1C), with significantly
+      increased kidney mass compared to wild-type mice (Figure 1D).
+- claim_id: PMC12513223.c04
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000062524
+      label: Ncr1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: fungal burden in the kidney two days after infection
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  notes: Burden also rose in brain and lung; only the kidney is entered here. Colony counts from organ homogenates, unpaired
+    two-tailed t test. The authors read this as impaired fungal clearance without NCR1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Fungal burden was also significantly elevated in multiple organs, including the kidney, brain, and lung (Figure
+      1E), suggesting compromised fungal clearance in the absence of NCR1.
+- claim_id: PMC12513223.c05
+  subject:
+    kind: protein
+    id: ENSG00000189430
+    label: NCR1
+    taxon: NCBITaxon:9606
+  predicate: binds
+  object:
+    kind: other
+    label: hyphal form of Candida albicans
+    description: Candida albicans grown in RPMI at 37 degrees Celsius for 3 h, gated as the hyphal population by scatter or
+      by aspect ratio and area
+  direction: present
+  context_id: ctx_fungus
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  - e05
+  notes: Both the human NKp46-Ig and the mouse NCR1-Ig fusion proteins bound the hyphal form, by flow cytometry and by imaging
+    flow cytometry. One-way ANOVA with Tukey's test on pooled MFI from three experiments. Binding was also seen on the yeast-like
+    regions of hyphal cells, which the authors read as the morphological switch, not the culture conditions, setting ligand
+    expression.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, 2B, 2C, 2D
+    quote: We observed strong binding of both NKp46-Ig and NCR1-Ig to the hyphal form, while no significant binding was detected
+      on the yeast form (Figure 2A, right).Figure 2NKp46-Ig and NCR1-Ig specifically bind to the hyphal form of C.
+- claim_id: PMC12513223.c06
+  subject:
+    kind: protein
+    id: ENSG00000189430
+    label: NCR1
+    taxon: NCBITaxon:9606
+  predicate: binds
+  object:
+    kind: other
+    label: yeast form of Candida albicans
+    description: Candida albicans grown in Sabouraud medium at 30 degrees Celsius, or the yeast-gated population of an RPMI
+      37 degrees culture
+  direction: absent
+  context_id: ctx_fungus
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  - e05
+  notes: The authors looked for and reported no significant binding of either fusion protein to the yeast form.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: We observed strong binding of both NKp46-Ig and NCR1-Ig to the hyphal form, while no significant binding was detected
+      on the yeast form (Figure 2A, right).Figure 2NKp46-Ig and NCR1-Ig specifically bind to the hyphal form of C.
+- claim_id: PMC12513223.c07
+  subject:
+    kind: other
+    label: NKp46 D2 domain fusion protein
+    description: an Ig fusion protein carrying only the second extracellular domain of NKp46
+  predicate: binds
+  object:
+    kind: other
+    label: hyphal form of Candida albicans
+    description: Candida albicans grown in RPMI at 37 degrees Celsius for 3 h, gated as the hyphal population by scatter or
+      by aspect ratio and area
+  direction: present
+  context_id: ctx_fungus
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  notes: The D2 domain alone sufficed for binding, which the authors take as its being critical for ligand recognition. One-way
+    ANOVA with Tukey's test over three experiments.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: Flow cytometry revealed that the D2 domain alone was sufficient to mediate binding to hyphal C.
+- claim_id: PMC12513223.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: sialidase
+      description: sialidase treatment of the NKp46-Ig and NCR1-Ig fusion proteins before staining
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: binding of NKp46-Ig to Candida albicans hyphae
+  direction: increase
+  context_id: ctx_fungus
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated fusion protein
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  notes: The authors expected the opposite and read the result as sialic acid on NKp46 partly masking its binding capacity.
+    Unpaired two-tailed t test over three experiments.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Unexpectedly, sialidase treatment enhanced rather than diminished the binding of both NKp46-Ig (Figure 3B, left)
+      and NCR1-Ig to C.
+- claim_id: PMC12513223.c09
+  subject:
+    kind: protein
+    id: ENSG00000189430
+    label: NCR1
+    taxon: NCBITaxon:9606
+  predicate: binds
+  object:
+    kind: other
+    label: Candida glabrata
+    description: Candida glabrata strain BG2 cultured in RPMI at 37 degrees Celsius under the hyphae-inducing conditions used
+      for Candida albicans
+  direction: present
+  context_id: ctx_fungus
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  notes: NKp46-Ig and NCR1-Ig did not bind C. parapsilosis, C. krusei or C. tropicalis under the same conditions. Two experiments,
+    one-way ANOVA with Tukey's test. Candida taxon identifiers are not in this registry, so the species is entered as an unresolved
+    participant.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: glabrata, but not to other species.7
+- claim_id: PMC12513223.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKp46-Ig fusion protein as a competitive inhibitor
+      description: soluble NKp46-Ig added to an NK cell and Candida albicans co-culture to compete for the fungal ligand
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD107a expression on human NK cells
+  direction: decrease
+  context_id: ctx_humannk
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture without the fusion protein
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  notes: Four-hour co-culture of human NK cells with Candida albicans. One-way ANOVA with Tukey's test, two experiments.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: The addition of NKp46-Ig significantly reduced CD107a expression on NK cells (Figure 4A) and impaired their ability
+      to kill C.
+- claim_id: PMC12513223.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKp46-Ig fusion protein as a competitive inhibitor
+      description: soluble NKp46-Ig added to an NK cell and Candida albicans co-culture to compete for the fungal ligand
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: killing of Candida albicans by human NK cells
+  direction: decrease
+  context_id: ctx_humannk
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture without the fusion protein
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  notes: Viable fungal cells counted by plating after overnight co-culture. The authors read this with Fig 4A as NKp46 recognition
+    of hyphae contributing to antifungal activity.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: The addition of NKp46-Ig significantly reduced CD107a expression on NK cells (Figure 4A) and impaired their ability
+      to kill C.
+- claim_id: PMC12513223.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NKp46 antibody clone 461-G1
+      description: a blocking antibody against the D1 domain of NKp46, added to an overnight NK cell and Candida albicans
+        co-culture
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: killing of Candida albicans by human NK cells
+  direction: decrease
+  context_id: ctx_humannk
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture without blocking antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  notes: Clones 02 and 9E2 did not block. The authors suggest 461-G1 may act by steric hindrance, since it targets D1 while
+    binding maps to D2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: albicans, we found that clone 461-G1 exhibited significant blocking activity, whereas clones 02 and 9E2 did not
+      (Figure 4C).

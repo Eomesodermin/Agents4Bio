@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12311085"
+kind: "research"
+pmid: "40736709"
+pmcid: "PMC12311085"
+doi: "10.1007/s00262-025-04132-x"
+title: "VHL restoration in clear cell renal cell carcinoma improves NK cell infiltration and function"
+year: 2025
+journal: "Cancer Immunology, Immunotherapy : CII"
+access_status: "open_access_reuse"  # draft; verify with a4b check-paper --verify-licence
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
