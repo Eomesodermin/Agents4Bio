@@ -73,6 +73,7 @@ claims:
     measures:
       kind: cellular_component
       label: mitochondrial inner membrane
+      id: "GO:0005743"
   direction: decrease
   context_id: ctx_nk_in_pbmc
   comparison:
