@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12288317"
+kind: research
+pmid: "40707954"
+pmcid: "PMC12288317"
+doi: "10.1186/s12967-025-06659-0"
+title: "A multi-omic single-cell landscape reveals transcription and epigenetic regulatory features of t(8;21) AML"
+year: 2025
+journal: "Journal of Translational Medicine"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: Eomesodermin
+  agent: claude-code
+  model: Opus 5

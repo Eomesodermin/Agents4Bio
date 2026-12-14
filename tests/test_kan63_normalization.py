@@ -281,7 +281,10 @@ def test_compiler_leaves_uncertain_contrasts_out_of_priors(tmp_path: Path) -> No
 def test_question_view_shows_status_and_withholds_hits(tmp_path: Path) -> None:
     vdir = tmp_path / "vectors"
     run_dataset_models(DEMO_ROOT / "datasets" / "GSE_DEMO_01", out_dir=vdir, repo_root=DEMO_ROOT, execute_untrusted=True)
-    repo_root = DEMO_ROOT.parent
+    repo_root = tmp_path / "repo"
+    repo_root.mkdir()
+    for name in ("registry", "schema", "examples"):
+        (repo_root / name).symlink_to(DEMO_ROOT.parent / name, target_is_directory=True)
     compile_map(vdir, tmp_path / "clean.sqlite", repo_root=repo_root, include_examples=True)
     clean_view = render_question_view(tmp_path / "clean.sqlite")
     assert "UNMENTIONED_IN_SOURCE_PAPER" in clean_view and "estimable_normalization_uncertain" not in clean_view

@@ -1956,6 +1956,7 @@ claims:
   object:
     kind: measured_outcome
     label: hepatic stellate cell activation
+    id: GO:0035733
     measures:
       kind: pathway_or_process
       label: expression of the activation markers α-SMA, Collagen 1 and Fibronectin
@@ -4654,6 +4655,7 @@ claims:
   object:
     kind: measured_outcome
     label: hepatic stellate cell activation
+    id: GO:0035733
     measures:
       kind: pathway_or_process
       label: ERBB2-mediated glycolysis

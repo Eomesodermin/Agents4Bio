@@ -58,6 +58,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: IHH-4
+    id: CVCL_2960
   disease_state:
     kind: disease
     label: papillary thyroid carcinoma

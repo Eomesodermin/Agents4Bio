@@ -35,6 +35,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SH-SY5Y
+    id: CVCL_0019
 - context_id: ctx_mouse_behaviour
   anatomy: []
   taxon: NCBITaxon:10090

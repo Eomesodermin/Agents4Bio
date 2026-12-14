@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13702291"
+kind: research
+pmid: "42940196"
+pmcid: "PMC13702291"
+doi: "10.3390/biomedicines14102390"
+title: "Antibody Targeting Soluble NKG2D Ligand MIC Enhances Adoptive T-Cell Therapy in an NK Cell-Dependent Mechanism"
+year: 2026
+journal: "Biomedicines"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

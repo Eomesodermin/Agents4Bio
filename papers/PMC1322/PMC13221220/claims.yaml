@@ -3762,6 +3762,7 @@ claims:
     measures:
       kind: cellular_component
       label: mitochondrion
+      id: GO:0005739
   direction: decrease
   context_id: ctx_fly
   comparison:
@@ -3798,6 +3799,7 @@ claims:
     measures:
       kind: cellular_component
       label: mitochondrion
+      id: GO:0005739
   direction: increase
   context_id: ctx_fly_dmesh1
   comparison:

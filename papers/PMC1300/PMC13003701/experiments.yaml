@@ -1,0 +1,363 @@
+schema_version: '0.4'
+paper_id: PMC13003701
+models:
+- model_id: m_mutp53
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in introduced by CRISPR/Cas9 editing, the murine ortholog of human TP53 p.R248Q
+  delivery:
+    mode: in_culture
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0008315
+      label: prostate cancer
+    quote: To investigate the function of Mutp53 in prostate cancer, we introduced Trp53 p.R245Q (the murine ortholog of human TP53 p.R248Q) into Myc-CaP cells via CRISPR/Cas9 genome editing (Fig.
+contexts:
+- context_id: ctx_graft
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  strain_or_population: FVB/NJ and C57BL/6 mice bearing Myc-CaP or RM-1 subcutaneous grafts
+- context_id: ctx_graft_mut
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  model_id: m_mutp53
+  strain_or_population: C57BL/6 mice bearing Mutp53 RM-1 subcutaneous grafts
+- context_id: ctx_ortho
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002367
+    label: prostate gland
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  strain_or_population: C57BL/6 mice bearing orthotopic RM-1 prostate tumours
+- context_id: ctx_lines
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type: []
+  model_system: animal_cell_line
+  sex: male
+  age_or_stage: not_reported
+  cell_line:
+    kind: cell_line
+    id: CVCL_J703
+    label: Myc-CaP
+- context_id: ctx_imvigor
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  strain_or_population: IMvigor210 urothelial carcinoma cohort treated with immune checkpoint blockade
+  disease_state:
+    kind: disease
+    id: MONDO:0040679
+    label: urothelial carcinoma
+- context_id: ctx_tcga
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002367
+    label: prostate gland
+  cell_type: []
+  model_system: human_in_vivo
+  sex: male
+  age_or_stage: adult
+  strain_or_population: TCGA-PRAD prostate adenocarcinoma cohort annotated for tertiary lymphoid structure status
+  disease_state:
+    kind: disease
+    id: MONDO:0008315
+    label: prostate cancer
+experiments:
+- experiment_id: PMC13003701.e01
+  locator: Fig. 1b, Fig. 1c, Fig. 1d, Fig. 1e, Fig. 1f, Fig. 1g
+  assay: UNRESOLVED:subcutaneous tumour growth measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_graft
+  reported_n: 10
+  reported_unit: animal
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in versus wild-type p53 control cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e02
+  locator: Fig. 1h
+  assay: UNRESOLVED:Kaplan-Meier overall survival of tumour-bearing mice
+  design: controlled_laboratory_experiment
+  context_id: ctx_graft
+  reported_n: 18
+  reported_unit: animal
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in versus wild-type p53 control cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e03
+  locator: Fig. 1i, Fig. 1j, Fig. 1k, Fig. 1l, Fig. 2a, Fig. 2b, Fig. 2c, Fig. 2d, Fig. 2e, Fig. 2f, Fig. 7a, Fig. 7b, Fig. 7c, Fig. 7d, Fig. 7e, Fig. 7f
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_ortho
+  reported_n: 6
+  reported_unit: animal
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in versus wild-type p53 control cells, three orthotopic tumours per genotype
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e04
+  locator: Fig. 2g, Fig. 2h, Fig. 2i
+  assay: UNRESOLVED:CCK-8 and EdU proliferation assays
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: LY3522348 or glafenine
+    detail: inhibitors of fructose and arachidonic acid metabolism, compared with vehicle, in Mutp53 and wild-type p53 cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e05
+  locator: Fig. 3b, Fig. 3c, Fig. 3d, Fig. 3e, Fig. 3f, Fig. 3g
+  assay: UNRESOLVED:subcutaneous and orthotopic tumour growth under antibody therapy
+  design: controlled_laboratory_experiment
+  context_id: ctx_graft_mut
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-PD-1 antibody
+    detail: anti-PD-1 blocking antibody compared with untreated controls
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e06
+  locator: Fig. 3h, Fig. 3i
+  assay: UNRESOLVED:flow cytometry of intratumoral T cells
+  design: controlled_laboratory_experiment
+  context_id: ctx_graft
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in versus wild-type p53, with and without anti-PD-1
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e07
+  locator: Fig. 3j, Fig. 3k, Fig. 3l, Fig. 3m, Fig. 3n, Fig. 3o, Fig. 3p, Fig. 3q, Fig. 3r, Fig. 3s, Fig. 3t
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_ortho
+  reported_n: 6
+  reported_unit: animal
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in versus wild-type p53 control cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e08
+  locator: Fig. 4a, Fig. 4b, Fig. 4d, Fig. 4e, Fig. 4f
+  assay: UNRESOLVED:qRT-PCR, immunoblot and immunohistochemistry of chemokines
+  design: controlled_laboratory_experiment
+  context_id: ctx_graft
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in versus wild-type p53 control tumours and cell lines
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e09
+  locator: Fig. 4g
+  assay: UNRESOLVED:transwell CD8 T-cell chemotaxis coculture
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in versus wild-type p53 tumour cells as the chemoattractant source
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e10
+  locator: Fig. 4c, Fig. 4h
+  assay: UNRESOLVED:bulk transcriptome analysis of an immunotherapy cohort
+  design: in_silico_reanalysis
+  context_id: ctx_imvigor
+  reported_n: 298
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e11
+  locator: Fig. 4i, Fig. 4j, Fig. 4k, Fig. 4l, Fig. 4m, Fig. 4n, Fig. 4o
+  assay: UNRESOLVED:tumour growth and multiplex immunofluorescence under CXCR3 blockade
+  design: controlled_laboratory_experiment
+  context_id: ctx_graft_mut
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AMG-487
+    detail: CXCR3 antagonist AMG-487 added to anti-PD-1 therapy, compared with anti-PD-1 alone
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e12
+  locator: Fig. 5a
+  assay: UNRESOLVED:immunoblot after siRNA knockdown
+  design: controlled_laboratory_experiment
+  context_id: ctx_graft_mut
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: siRNA targeting Trp53 compared with control siRNA
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e13
+  locator: Fig. 5b, Fig. 5c, Fig. 5d, Fig. 5e, Fig. 5f, Fig. 5g
+  assay: UNRESOLVED:ChIP-qPCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_graft
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in versus wild-type p53 tumours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e14
+  locator: Fig. 6a
+  assay: UNRESOLVED:mutation frequency analysis of an annotated cohort
+  design: in_silico_reanalysis
+  context_id: ctx_tcga
+  reported_n: 489
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13003701.e15
+  locator: Fig. 6b, Fig. 7g
+  assay: UNRESOLVED:multiplex immunofluorescence of tumour sections
+  design: controlled_laboratory_experiment
+  context_id: ctx_graft
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+      taxon: NCBITaxon:10090
+    detail: Trp53 p.R245Q knock-in versus wild-type p53 tumours, with and without anti-PD-1
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

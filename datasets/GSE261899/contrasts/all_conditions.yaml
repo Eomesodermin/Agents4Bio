@@ -1,0 +1,25 @@
+schema_version: "0.1"
+contrast_id: "GSE261899.all_conditions"
+dataset_id: "GSE261899"
+question_title: "How do MAGeCK-MLE gene selection z-scores differ across EtOH, actinonin, chloramphenicol, and actinonin+concanamycin A?"
+variable:
+  kind: "chemical_screen"
+  target: "UNRESOLVED:mitochondrial_translation_inhibitors"
+  method: "Genome-wide CRISPR-Cas9 knockout screen in HEK293 cells (MAGeCK-MLE condition summary)"
+variable_type: "multi_level"
+group_column: "condition"
+levels:
+  - "EtOH"
+  - "treatmentAct"
+  - "treatmentCAP"
+  - "treatmentACTCa"
+case_value: "treatmentAct"
+reference_value: "EtOH"
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: "independent_culture"
+context:
+  taxon: "NCBITaxon:9606"
+  cell_line: "HEK293"
+  model_system: "human_cell_line"

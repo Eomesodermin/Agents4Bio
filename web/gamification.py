@@ -176,7 +176,7 @@ def _render_window_panel(
     )
     window_note = (
         '\n    <p class="muted" style="margin-top:var(--s-2);font-size:var(--text-sm);">'
-        "7-day and 30-day windows count merged paper entries by git commit date; All-Time also includes reviews and data reruns.</p>"
+        "7-day and 30-day windows count merged paper entries by git commit date; All-Time also includes Stage-1 data tables, dataset specs, reviews, sample-sheet audits, and data reruns.</p>"
     )
     header_cols = (
         "<th>Contributor</th><th>Papers</th><th>Points</th>"

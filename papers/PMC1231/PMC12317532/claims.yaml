@@ -1043,6 +1043,7 @@ claims:
   object:
     kind: pathway_or_process
     label: inflammatory response
+    id: GO:0006954
   direction: present
   context_id: ctx_ls_all
   comparison:

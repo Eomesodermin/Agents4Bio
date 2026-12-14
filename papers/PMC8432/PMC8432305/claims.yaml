@@ -1,0 +1,602 @@
+schema_version: '0.4'
+paper_id: PMC8432305
+claims:
+- claim_id: PMC8432305.c01
+  subject:
+    kind: measured_outcome
+    label: peripheral blood gene expression profile
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: not_stated
+  context_id: ctx_blood_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e01
+  reported_stats:
+    numerator: 334
+    denominator: 334
+    threshold_p: 0.05
+  notes: 334 genes passed adjusted P < 0.05 and |logFC| > 0.2 in the batch-corrected merge of GSE25101 and GSE73754, 182 of
+    them higher and 152 lower in the 68 patients than in the 36 controls. No per-gene value is reported in the main text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1B
+    quote: We obtained 334 DEGs including 182 upregulated and 152 downregulated genes after batch correction and normalization
+      of the integrated dataset (GSE25101 and GSE73754) (Table S1).
+- claim_id: PMC8432305.c02
+  subject:
+    kind: gene_set
+    label: differentially expressed genes in ankylosing spondylitis peripheral blood
+    defined_as: the 334 genes with adjusted P below 0.05 and absolute log fold change above 0.2 between patients and controls
+      in the merged GSE25101 and GSE73754 dataset
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0006914
+    label: autophagy
+  direction: present
+  context_id: ctx_blood_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated human genes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e02
+  reported_stats:
+    p_adjust: 0.000883
+  notes: Over-representation test in clusterProfiler; Table 2 gives an adjusted P of 0.000883 with 21 of the differentially
+    expressed genes annotated to the term. The other top biological processes were I-kappaB kinase and NF-kappaB signalling,
+    neutrophil activation and degranulation, and natural killer cell mediated immunity.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A, Table 2
+    quote: 2A), DEGs were primarily enriched in I-kappaB kinase/NF-kappaB signaling, immune cell related processes, autophagy,
+      process utilizing autophagic mechanism, positive regulation of cytokine production, and response to molecule of bacterial
+      origin.
+- claim_id: PMC8432305.c03
+  subject:
+    kind: gene_set
+    label: differentially expressed genes in ankylosing spondylitis peripheral blood
+    defined_as: the 334 genes with adjusted P below 0.05 and absolute log fold change above 0.2 between patients and controls
+      in the merged GSE25101 and GSE73754 dataset
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042267
+    label: natural killer cell mediated cytotoxicity
+  direction: present
+  context_id: ctx_blood_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated human genes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e03
+  reported_stats:
+    p_adjust: 0.009257
+  notes: KEGG over-representation; Table 3 lists hsa04650 with an adjusted P of 0.009257 and 10 differentially expressed genes.
+    Phagosome was the top pathway at 0.000184. The GO identifier is the registry match for the pathway name; the authors used
+    the KEGG pathway.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B, Table 3
+    quote: KEGG pathway analysis showed that DEGs primarily participated in Phagosome, Leishmaniasis, Hematopoietic cell lineage,
+      Natural killer cell-mediated cytotoxicity, Necroptosis, Apoptosis, Graft-vs.-host disease, Acute myeloid leukemia, and
+      Th1 and Th2 cell differentiation (Table 3 and Fig.
+- claim_id: PMC8432305.c04
+  subject:
+    kind: gene_set
+    label: genes upregulated in ankylosing spondylitis blood samples
+    defined_as: genes ranked by their expression difference between patient and control samples in the merged GSE25101 and
+      GSE73754 dataset, as used for gene set enrichment analysis
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: complement and coagulation cascades
+  direction: increase
+  context_id: ctx_blood_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: control blood samples
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e04
+  reported_stats:
+    threshold_p: 0.01
+  notes: Gene set enrichment analysis against KEGG gene sets with the authors' cut-off of nominal P below 0.01 and FDR below
+    0.25; Fig. 3 also prints NES above 1.6. No per-pathway statistic is given, so only the threshold is recorded. The pathway
+    name has no registry term, so the object carries no identifier.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: According to the pre-set threshold of analysis results, complement and coagulation cascades, leukocyte transendothelial
+      migration, osteoclast differentiation, and autophagy-animal gene sets were significantly upregulated in AS samples.
+- claim_id: PMC8432305.c05
+  subject:
+    kind: gene_set
+    label: genes upregulated in ankylosing spondylitis blood samples
+    defined_as: genes ranked by their expression difference between patient and control samples in the merged GSE25101 and
+      GSE73754 dataset, as used for gene set enrichment analysis
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: leukocyte transendothelial migration
+  direction: increase
+  context_id: ctx_blood_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: control blood samples
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e04
+  reported_stats:
+    threshold_p: 0.01
+  notes: Same gene set enrichment run as the complement and coagulation claim; osteoclast differentiation and an autophagy
+    gene set were also called upregulated and are not entered separately.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: According to the pre-set threshold of analysis results, complement and coagulation cascades, leukocyte transendothelial
+      migration, osteoclast differentiation, and autophagy-animal gene sets were significantly upregulated in AS samples.
+- claim_id: PMC8432305.c06
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_blood_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e01
+  - PMC8432305.e05
+  notes: NKG7 is one of the ten genes with the highest Maximal Clique Centrality scores in the protein-protein interaction
+    network (GZMA, GZMB, GZMK, PRF1, GNLY, NKG7, KLRB1, KLRD1, IL2RB, CD247), and the sentence states that all of them are
+    lower in patients. The paper gives no fold change or p value for NKG7 itself, so only the direction is entered.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: All critical genes were downregulated in AS samples compared to control samples.
+- claim_id: PMC8432305.c07
+  subject:
+    kind: gene_set
+    label: top ten hub genes of the ankylosing spondylitis interaction network
+    defined_as: the ten genes with the highest Maximal Clique Centrality scores in the cytoHubba analysis of the STRING network
+      of differentially expressed genes
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042267
+    label: natural killer cell mediated cytotoxicity
+  direction: present
+  context_id: ctx_blood_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated human genes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e06
+  reported_stats:
+    p_adjust: 5.58e-05
+  notes: Table 4 gives an adjusted P of 5.58E-05 with 4 of the hub genes annotated to hsa04650. Graft-versus-host disease,
+    Th1 and Th2 differentiation and Th17 differentiation were the other enriched pathways.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Our results showed that these genes were mainly enriched in the functions of natural killer cell mediated cytotoxicity,
+      graft-versus-host disease, Th1 and Th2 cell differentiation, and Th17 cell differentiation (Table 4).
+- claim_id: PMC8432305.c08
+  subject:
+    kind: measured_outcome
+    label: estimated CD8-positive T cell fraction in blood
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_blood_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e07
+  reported_stats:
+    p_value: 0.007
+  notes: CIBERSORT LM22 deconvolution of the merged microarray data, not a cell count; the fractions are estimates from bulk
+    expression and sum to one, so a rise in one subset forces falls elsewhere.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D
+    quote: Compared with healthy controls, the proportion of CD8+ T cells (P = 0.007), naive CD4+ T cells (P = 0.041), and
+      neutrophils (P = 0.007) was higher in AS samples, while the fraction of gamma delta T cells (P = 0.012) was relatively
+      lower (Fig.
+- claim_id: PMC8432305.c09
+  subject:
+    kind: measured_outcome
+    label: estimated naive CD4-positive T cell fraction in blood
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_blood_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e07
+  reported_stats:
+    p_value: 0.041
+  notes: CIBERSORT estimate from bulk expression; no adjustment for testing 22 subsets is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D
+    quote: Compared with healthy controls, the proportion of CD8+ T cells (P = 0.007), naive CD4+ T cells (P = 0.041), and
+      neutrophils (P = 0.007) was higher in AS samples, while the fraction of gamma delta T cells (P = 0.012) was relatively
+      lower (Fig.
+- claim_id: PMC8432305.c10
+  subject:
+    kind: measured_outcome
+    label: estimated neutrophil fraction in blood
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_blood_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e07
+  reported_stats:
+    p_value: 0.007
+  notes: CIBERSORT estimate from bulk expression; no adjustment for testing 22 subsets is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D
+    quote: Compared with healthy controls, the proportion of CD8+ T cells (P = 0.007), naive CD4+ T cells (P = 0.041), and
+      neutrophils (P = 0.007) was higher in AS samples, while the fraction of gamma delta T cells (P = 0.012) was relatively
+      lower (Fig.
+- claim_id: PMC8432305.c11
+  subject:
+    kind: measured_outcome
+    label: estimated gamma delta T cell fraction in blood
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_blood_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e07
+  reported_stats:
+    p_value: 0.012
+  notes: The one subset estimated lower in patients. CIBERSORT fractions are compositional, so this fall is not independent
+    of the rises in CD8 T cells and neutrophils.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D
+    quote: Compared with healthy controls, the proportion of CD8+ T cells (P = 0.007), naive CD4+ T cells (P = 0.041), and
+      neutrophils (P = 0.007) was higher in AS samples, while the fraction of gamma delta T cells (P = 0.012) was relatively
+      lower (Fig.
+- claim_id: PMC8432305.c12
+  subject:
+    kind: measured_outcome
+    label: estimated natural killer cell fraction in blood
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: estimated neutrophil fraction in blood
+  direction: increase
+  context_id: ctx_blood_discovery
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e07
+  magnitude: correlation coefficient 0.5
+  notes: Correlation across all 104 samples of the Fig. 5C heatmap, with no p value, no interval and no statement of which
+    correlation method was used. The authors describe the 22 subsets overall as weakly to moderately correlated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: The correlation of NK cells and neutrophils was 0.5, the correlation between neutrophils and CD8+ T cells was 0.66
+      (Fig.
+- claim_id: PMC8432305.c13
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_pbmc_qpcr
+  comparison:
+    type: two_group
+    comparator:
+      label: donors without ankylosing spondylitis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e08
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+    stars: 1
+    read_from_figure: true
+  notes: Fig. 6I; six patients against six people without the disease, mononuclear cells, 2-ddCt against GAPDH. The legend
+    gives only *P < 0.01 and no per-gene value, and the bar for NKG7 sits near 0.2 of the control mean. All ten hub genes
+    fell, which is the authors' own validation of the microarray result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6I
+    quote: The qRT-PCR results showed a significant downregulation in the expression of ten hub genes (GZMK, GNLY, KLRD1,
+      GZMB, PRF1, IL2RB, KLRB1, NKG7, CD247, and GZMA) obtained from cytoHubba analysis.
+- claim_id: PMC8432305.c14
+  subject:
+    kind: protein
+    id: ENSG00000145649
+    label: GZMA
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_serum_elisa
+  comparison:
+    type: two_group
+    comparator:
+      label: donors without ankylosing spondylitis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e09
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+    read_from_figure: true
+  notes: Three patient and three control sera, absorbance at 450 nm rather than a concentration, and only a star in the legend.
+    Three against three is the weakest evidence in the paper.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7
+    quote: ELISA analysis suggested that protein expression levels of GZMA, GNLY, and PRF1 in serum were significantly decreased
+      in the AS group compared to the control group (Fig.
+- claim_id: PMC8432305.c15
+  subject:
+    kind: protein
+    id: ENSG00000115523
+    label: GNLY
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_serum_elisa
+  comparison:
+    type: two_group
+    comparator:
+      label: donors without ankylosing spondylitis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e09
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+    read_from_figure: true
+  notes: Three patient and three control sera, absorbance at 450 nm, star only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7
+    quote: ELISA analysis suggested that protein expression levels of GZMA, GNLY, and PRF1 in serum were significantly decreased
+      in the AS group compared to the control group (Fig.
+- claim_id: PMC8432305.c16
+  subject:
+    kind: protein
+    id: ENSG00000180644
+    label: PRF1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_serum_elisa
+  comparison:
+    type: two_group
+    comparator:
+      label: donors without ankylosing spondylitis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8432305.e09
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+    read_from_figure: true
+  notes: Three patient and three control sera, absorbance at 450 nm, star only. No serum protein was measured for NKG7.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7
+    quote: ELISA analysis suggested that protein expression levels of GZMA, GNLY, and PRF1 in serum were significantly decreased
+      in the AS group compared to the control group (Fig.
+- claim_id: PMC8432305.c17
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: predicts
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: present
+  context_id: ctx_blood_validation
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC8432305.e10
+  reported_stats:
+    auc: 0.802
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: AUC of 80.2 percent printed in the NKG7 panel of Fig. 8, from GSE18781 (18 patients, 25 controls), a cohort separate
+    from the two used to pick the gene. The authors' criterion was AUC above 0.70 with P below 0.05; no interval and no per-gene
+    p value are given, and no threshold or multi-gene model is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 8
+    quote: Nine of the ten genes (GZMA, GZMK, NKG7, PRF1, GNLY, KLRD1, KLRB1, IL2RB, CD247) with an AUC of more than 0.70
+      were considered hub genes, indicating that they may be able to diagnose AS patients with excellent specificity and sensitivity
+      (Fig.
+- claim_id: PMC8432305.c18
+  subject:
+    kind: rna
+    id: ENSG00000113088
+    label: GZMK
+  predicate: predicts
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: present
+  context_id: ctx_blood_validation
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC8432305.e10
+  reported_stats:
+    auc: 0.836
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The highest AUC of the nine, 83.6 percent read from the GZMK panel of Fig. 8. GZMB was the one candidate that fell
+    below 0.70 and was dropped.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 8
+    quote: Nine of the ten genes (GZMA, GZMK, NKG7, PRF1, GNLY, KLRD1, KLRB1, IL2RB, CD247) with an AUC of more than 0.70
+      were considered hub genes, indicating that they may be able to diagnose AS patients with excellent specificity and sensitivity
+      (Fig.

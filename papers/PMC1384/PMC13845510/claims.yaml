@@ -1276,6 +1276,7 @@ claims:
   object:
     kind: pathway_or_process
     label: quorum sensing
+    id: GO:0009372
   direction: decrease
   context_id: ctx_kp43_eng
   claim_type: interpretation

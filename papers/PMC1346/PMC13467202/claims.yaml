@@ -72,6 +72,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: decrease
   context_id: ctx_fly_nej_oe_heart
   claim_type: qualitative_result
@@ -101,6 +102,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: decrease
   context_id: ctx_fly_nej_kd_heart
   claim_type: qualitative_result
@@ -306,6 +308,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: decrease
   context_id: ctx_fly_nej_oe_heart
   claim_type: qualitative_result
@@ -334,6 +337,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: decrease
   context_id: ctx_fly_nej_kd_heart
   claim_type: qualitative_result
@@ -570,6 +574,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: decrease
   context_id: ctx_fly_mir_kd_heart
   claim_type: qualitative_result
@@ -599,6 +604,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: decrease
   context_id: ctx_fly_mir_oe_heart
   claim_type: qualitative_result
@@ -688,6 +694,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: decrease
   context_id: ctx_fly_mir_kd_heart
   claim_type: qualitative_result
@@ -718,6 +725,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: decrease
   context_id: ctx_fly_mir_oe_heart
   claim_type: qualitative_result
@@ -930,6 +938,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: decrease
   context_id: ctx_fly_mir_kd_cg
   claim_type: qualitative_result
@@ -958,6 +967,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: decrease
   context_id: ctx_fly_mir_oe_cg
   claim_type: qualitative_result
@@ -1046,6 +1056,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: decrease
   context_id: ctx_fly_mir_kd_cg
   claim_type: qualitative_result
@@ -1075,6 +1086,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: decrease
   context_id: ctx_fly_mir_oe_cg
   claim_type: qualitative_result
@@ -1354,6 +1366,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: increase
   context_id: ctx_fly_mir_kd_heart
   claim_type: qualitative_result
@@ -1386,6 +1399,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: increase
   context_id: ctx_fly_mir_oe_heart
   claim_type: qualitative_result
@@ -1418,6 +1432,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: increase
   context_id: ctx_fly_mir_kd_heart
   claim_type: qualitative_result
@@ -1450,6 +1465,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: increase
   context_id: ctx_fly_mir_oe_heart
   claim_type: qualitative_result
@@ -1705,6 +1721,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: increase
   context_id: ctx_fly_cg_ctrl_heart
   claim_type: qualitative_result
@@ -1737,6 +1754,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: increase
   context_id: ctx_fly_mir_kd_cg
   claim_type: qualitative_result
@@ -1769,6 +1787,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: increase
   context_id: ctx_fly_mir_oe_cg
   claim_type: qualitative_result
@@ -1894,6 +1913,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: increase
   context_id: ctx_fly_mir_kd_cg
   claim_type: qualitative_result
@@ -1926,6 +1946,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: 'null'
   context_id: ctx_fly_mir_oe_cg
   claim_type: qualitative_result

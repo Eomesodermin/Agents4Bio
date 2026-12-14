@@ -73,6 +73,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell migration
+    id: GO:0016477
   direction: decrease
   context_id: ctx_hct116_ko
   comparison:

@@ -93,6 +93,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: T24
+    id: CVCL_0554
   disease_state:
     kind: disease
     label: bladder cancer

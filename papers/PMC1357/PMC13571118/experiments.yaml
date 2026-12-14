@@ -47,6 +47,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: LX-2
+    id: CVCL_5792
   sex: not_reported
   age_or_stage: not reported
   disease_state: null
