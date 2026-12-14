@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13752396"
+kind: research
+pmid: "43016896"
+pmcid: "PMC13752396"
+doi: "10.1002/fsn3.72414"
+title: "NLRP3+ Macrophages: Central Inflammatory Nodes of Abdominal Aortic Aneurysm and Potential Cellular Target of Omega‐3 Polyunsaturated Fatty Acids"
+year: 2026
+journal: "Food Science & Nutrition"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
