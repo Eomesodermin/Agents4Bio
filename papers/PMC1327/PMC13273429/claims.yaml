@@ -1,0 +1,717 @@
+schema_version: '0.4'
+paper_id: PMC13273429
+claims:
+- claim_id: PMC13273429.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+    dose:
+      min: 10
+      max: 40
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell viability by CCK-8 optical density at 450 nm
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: dose_response
+    dose:
+      min: 10
+      max: 40
+      unit: ug/mL
+  significance: significant
+  reported_stats:
+    stars: 2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e01
+  magnitude: greatest effect at 20 ug/mL
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E
+    quote: After 6 days of MSC-Exos treatment, corresponding to day 16 of culture, NK cell viability was significantly enhanced
+      in a dose-dependent manner, as measured by the cell counting kit-8 (CCK-8) assay with optical density (OD) read at 450
+      nm, with the greatest effect observed at 20 μg/mL (Fig.
+- claim_id: PMC13273429.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+    dose:
+      value: 20
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell viability by CCK-8 optical density at 450 nm
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: time_course
+    time:
+      min: 11
+      max: 16
+      unit: days
+  significance: significant
+  reported_stats:
+    stars: 2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e02
+  magnitude: most pronounced on day 16
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1F
+    quote: 1E; Supplementary Fig.
+- claim_id: PMC13273429.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of CD56-positive CD3-negative NK cells
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e03
+  magnitude: both groups ~56.5-79.0% CD56+CD3- cells
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1G
+    quote: Flow cytometry indicated that both groups maintained a high frequency of CD56⁺CD3− cells (~56.5-79.0%), with no
+      significant differences between CON and EXO (Fig.
+- claim_id: PMC13273429.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell-mediated lysis of K562 tumour cells
+  direction: increase
+  context_id: ctx_nk_k562
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e04
+  notes: Lactate dehydrogenase release assay at an effector-to-target ratio of 20:1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: MSC-Exos pretreatment markedly increased NK cell-mediated lysis of K562 tumor cells (Fig.
+- claim_id: PMC13273429.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of doxorubicin-induced senescent dermal fibroblasts
+  direction: increase
+  context_id: ctx_nk_hdf
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e05
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: doxorubicin
+        id: CHEBI:28748
+      detail: 150 nM for 48 h to induce senescence in human dermal fibroblast targets
+  notes: Significant in donors NK001, NK002 and NK004; donor NK003 showed a non-significant trend, which the authors read
+    as inter-donor variability.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: In cytotoxicity assays against senescent HDFs, MSC-Exos significantly enhanced NK cell killing in multiple donors
+      (NK001, NK002, and NK004), whereas donor NK003 showed a non-significant trend (Fig.
+- claim_id: PMC13273429.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cells expressing NKG2D, CD16 and NKG2C
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C-2E
+    quote: Compared with controls, NK cells in the EXO group exhibited increased expression of the activating receptors NKG2D,
+      CD16, and NKG2C, together with reduced mean fluorescence intensity (MFI) of the inhibitory checkpoint LAG3 (Fig.
+- claim_id: PMC13273429.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: decreases
+  object:
+    kind: protein
+    label: LAG3
+    id: ENSG00000089692
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e06
+  notes: Measured as surface mean fluorescence intensity of the inhibitory checkpoint LAG3.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2F
+    quote: Compared with controls, NK cells in the EXO group exhibited increased expression of the activating receptors NKG2D,
+      CD16, and NKG2C, together with reduced mean fluorescence intensity (MFI) of the inhibitory checkpoint LAG3 (Fig.
+- claim_id: PMC13273429.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD107a mobilisation and granzyme B expression in NK cells
+  direction: increase
+  context_id: ctx_nk_k562
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e07
+  notes: Measured as percentage of CD107a-positive and granzyme B-positive NK cells after K562 stimulation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2G, Fig. 2H
+    quote: At the effector level, MSC-Exos-treated NK cells displayed stronger degranulation responses, with higher CD107a
+      mobilization and increased granzyme B expression upon target stimulation (Fig.
+- claim_id: PMC13273429.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: MitoTracker Red/Green ratio and JC-1 membrane potential
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e08
+  notes: The authors report the difference under basal conditions and after exposure to K562 target cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2I, Fig. 2J
+    quote: NK cells in the EXO group showed an increased MitoTracker Red/Green ratio and elevated mitochondrial membrane potential
+      (ΔΨm; JC-1 ratio), and these advantages were maintained after exposure to target tumor cells (Fig.
+- claim_id: PMC13273429.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: rna
+    label: NFE2L2
+    id: ENSG00000116044
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2K
+    quote: Consistently, quantitative real-time polymerase chain reaction (qRT-PCR) showed higher NRF2 (NFE2L2) mRNA levels
+      in MSC-Exos-treated NK cells (Fig.
+- claim_id: PMC13273429.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: expression of GZMB, FCGR3A, NKG7, CTSW and GNLY
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e10
+  notes: Group-level single-cell differential expression across 28,382 NK cells from four donors; significance assessed by
+    two-sided Wilcoxon rank-sum test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: Compared with controls, NK cells in the EXO group showed higher expression of cytotoxic effector genes, including
+      GZMB, FCGR3A, NKG7, CTSW, and GNLY, whereas pro-inflammatory cytokine transcripts such as IFNG and TNF were reduced
+      (Fig.
+- claim_id: PMC13273429.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: IFNG and TNF transcript levels in NK cells
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: Compared with controls, NK cells in the EXO group showed higher expression of cytotoxic effector genes, including
+      GZMB, FCGR3A, NKG7, CTSW, and GNLY, whereas pro-inflammatory cytokine transcripts such as IFNG and TNF were reduced
+      (Fig.
+- claim_id: PMC13273429.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytotoxic granule signature score in NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  reported_stats:
+    stars: 3
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e10
+  notes: Two-sided Mann-Whitney U test on per-cell signature scores.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: Concomitantly, the EXO group exhibited lower IFN-γ protein levels (Supplementary Fig. S3A) alongside higher cytotoxic
+      granule scores (Fig. 3C), consistent with features of a more cytotoxic phenotype.
+- claim_id: PMC13273429.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: senescence, SASP and oxidative stress signature scores
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  reported_stats:
+    stars: 3
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: In addition, NK cells in the EXO group showed attenuated expression of genes associated with the senescence-associated
+      secretory phenotype (SASP), cellular senescence, and oxidative stress responses, suggesting a reduced cellular stress
+      burden and improved functional competence (Fig.
+- claim_id: PMC13273429.c15
+  subject:
+    kind: gene_set
+    label: genes upregulated in MSC-Exos-treated NK cells
+    defined_as: genes with higher single-cell expression in the exosome-treated group than in the control group
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Fcy receptor-dependent phagocytosis
+  direction: present
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  reported_stats:
+    p_adjust_at_most: 0.25
+    threshold_p: 0.25
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e10
+  notes: GSEA also returned Rho GTPase-IQGAP signalling and glycolysis at FDR q below 0.25. The authors state that in NK cells
+    this Reactome term is more likely to reflect CD16-linked cytoskeletal and synapse programmes than antibody-dependent phagocytosis.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3G
+    quote: Gene set enrichment analysis (GSEA) further showed enrichment of FcγR-related processes, Rho GTPase-IQGAP signaling,
+      and glycolytic pathways in the EXO group (Fig. 3G), suggesting coordinated cytoskeletal and metabolic remodeling associated
+      with enhanced NK cell effector function.
+- claim_id: PMC13273429.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of CD56dim effector NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  reported_stats:
+    p_value: 0.003
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e11
+  notes: Paired two-tailed Student t-test across four donors; donor-stratified analysis indicated the shift was not driven
+    by a single donor.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D
+    quote: MSC-Exos treatment significantly increased the proportion of CD56dim_eff cells (P = 0.003), whereas the fraction
+      of CD56bright cells remained largely unchanged (Fig.
+- claim_id: PMC13273429.c17
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: proportion of CD56bright NK cells
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e11
+  notes: The authors word this as the CD56bright fraction remaining largely unchanged; no separate statistic is printed for
+    this subset.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D
+    quote: MSC-Exos treatment significantly increased the proportion of CD56dim_eff cells (P = 0.003), whereas the fraction
+      of CD56bright cells remained largely unchanged (Fig.
+- claim_id: PMC13273429.c18
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytotoxicity score of CD56dim proliferative and effector subsets
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: significant
+  reported_stats:
+    stars: 3
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4G
+    quote: Supporting this observation, NK cells in the EXO group exhibited significantly increased cytotoxicity scores in
+      both the CD56dim_prolif and CD56dim_eff subsets (Fig.
+- claim_id: PMC13273429.c19
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: density of late effector-like NK cells along pseudotime
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13273429.e11
+  supported_by_claims:
+  - PMC13273429.c16
+  - PMC13273429.c18
+  notes: Trajectory inference along a CD56bright to CD56dim effector axis; the authors present this as a suggested bias in
+    state distribution rather than a tested effect.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4E, Fig. 4F
+    quote: Trajectory inference suggested a shift from CD56bright to CD56dim_eff states, with the EXO group showing a higher
+      density of later effector-like cells along pseudotime.
+- claim_id: PMC13273429.c20
+  subject:
+    kind: protein
+    label: SRC
+    id: ENSG00000197122
+  predicate: component_of
+  object:
+    kind: cellular_component
+    label: mesenchymal stem cell-derived exosome
+  direction: present
+  context_id: ctx_exo
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e12
+  notes: SRC was among the 64 proteins shared between the MSC-Exos proteome and the Reactome FcyR-dependent phagocytosis gene
+    set, and ranked among the more abundant exosomal proteins.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: Venn analysis identified 64 proteins shared between the MSC-Exos proteome and the Reactome FcγR-dependent phagocytosis
+      pathway gene set (Fig.
+- claim_id: PMC13273429.c21
+  subject:
+    kind: protein
+    label: RAC1
+    id: ENSG00000136238
+  predicate: component_of
+  object:
+    kind: cellular_component
+    label: mesenchymal stem cell-derived exosome
+  direction: present
+  context_id: ctx_exo
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13273429.e12
+  notes: Listed with BTK, PLCG2 and MAPK1 among the FcyR pathway components detected in the exosome proteome and highlighted
+    in the abundance ranking.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: Ranking by normalized protein abundance showed that several of these components were among the more abundant proteins
+      detected in MSC-Exos (Fig.
+- claim_id: PMC13273429.c22
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: MSC-derived exosomes
+      description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion
+        chromatography
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: FcyR/CD16-associated primed signalling state in NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded without exosome supplementation
+  significance: not_tested
+  claim_type: hypothesis
+  asserted_strength: causal
+  author_certainty: speculated
+  backed_by:
+  - PMC13273429.e10
+  - PMC13273429.e13
+  notes: The authors put this forward as a hypothesis from the Jaccard overlap between the exosome proteome and NK pathways
+    upregulated in treated cells, and state that pathway overlap alone does not establish cargo delivery or enhanced antibody-dependent
+    cytotoxicity; uptake, blockade and perturbation experiments are still needed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A
+    quote: Together, these proteomic signatures are consistent with and support the hypothesis that MSC-Exos contain FcγR/CD16-associated
+      signaling components that may be linked to a primed signaling state in NK cells.

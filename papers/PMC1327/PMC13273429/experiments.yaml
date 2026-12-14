@@ -1,0 +1,202 @@
+schema_version: "0.4"
+paper_id: "PMC13273429"
+models: []
+contexts:
+  - context_id: ctx_nk
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0000178", label: blood}
+    cell_type:
+      - {kind: cell_type, id: "CL:0000623", label: natural killer cell}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    strain_or_population: healthy donor peripheral blood NK cells expanded ex vivo for 16 days
+    disease_state: healthy
+  - context_id: ctx_nk_k562
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: "CL:0000623", label: natural killer cell}
+    cell_line: {kind: cell_line, label: K-562}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: null
+  - context_id: ctx_nk_hdf
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0002097", label: skin of body}
+    cell_type:
+      - {kind: cell_type, id: "CL:0000623", label: natural killer cell}
+      - {kind: cell_type, id: "CL:0000057", label: fibroblast}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: null
+  - context_id: ctx_exo
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: "CL:0000134", label: mesenchymal stem cell}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: not_applicable
+    disease_state: null
+experiments:
+  - experiment_id: PMC13273429.e01
+    locator: "Fig. 1E"
+    assay: "OBI:0003583"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 4
+    reported_unit: well
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable:
+      action: treatment
+      entity: {kind: other, label: MSC-derived exosomes, description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion chromatography}
+      dose: {min: 10, max: 40, unit: ug/mL}
+      delivery: {mode: in_culture}
+  - experiment_id: PMC13273429.e02
+    locator: "Fig. 1F"
+    assay: "OBI:0003583"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 4
+    reported_unit: well
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable:
+      action: treatment
+      entity: {kind: other, label: MSC-derived exosomes, description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion chromatography}
+      dose: {value: 20, unit: ug/mL}
+      delivery: {mode: in_culture}
+  - experiment_id: PMC13273429.e03
+    locator: "Fig. 1G"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 5
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable:
+      action: treatment
+      entity: {kind: other, label: MSC-derived exosomes, description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion chromatography}
+      delivery: {mode: in_culture}
+  - experiment_id: PMC13273429.e04
+    locator: "Fig. 2A"
+    assay: "UNRESOLVED:lactate dehydrogenase release cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_k562
+    reported_n: 3
+    reported_unit: well
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable:
+      action: treatment
+      entity: {kind: other, label: MSC-derived exosomes, description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion chromatography}
+      delivery: {mode: in_culture}
+  - experiment_id: PMC13273429.e05
+    locator: "Fig. 2B"
+    assay: "UNRESOLVED:lactate dehydrogenase release cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hdf
+    reported_n: 3
+    reported_unit: well
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable:
+      action: treatment
+      entity: {kind: other, label: MSC-derived exosomes, description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion chromatography}
+      delivery: {mode: in_culture}
+  - experiment_id: PMC13273429.e06
+    locator: "Fig. 2C-2F"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 3
+    reported_unit: well
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable:
+      action: treatment
+      entity: {kind: other, label: MSC-derived exosomes, description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion chromatography}
+      delivery: {mode: in_culture}
+  - experiment_id: PMC13273429.e07
+    locator: "Fig. 2G, Fig. 2H"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_k562
+    reported_n: 3
+    reported_unit: well
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable:
+      action: treatment
+      entity: {kind: other, label: MSC-derived exosomes, description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion chromatography}
+      delivery: {mode: in_culture}
+  - experiment_id: PMC13273429.e08
+    locator: "Fig. 2I, Fig. 2J"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 3
+    reported_unit: well
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable:
+      action: treatment
+      entity: {kind: other, label: MSC-derived exosomes, description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion chromatography}
+      delivery: {mode: in_culture}
+  - experiment_id: PMC13273429.e09
+    locator: "Fig. 2K"
+    assay: "UNRESOLVED:quantitative reverse transcription PCR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 3
+    reported_unit: well
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable:
+      action: treatment
+      entity: {kind: other, label: MSC-derived exosomes, description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion chromatography}
+      delivery: {mode: in_culture}
+  - experiment_id: PMC13273429.e10
+    locator: "Fig. 3B-3G"
+    assay: "EFO:0008913"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: deposited_accession, accession_or_file: "PRJCA057478"}
+    variable:
+      action: treatment
+      entity: {kind: other, label: MSC-derived exosomes, description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion chromatography}
+      delivery: {mode: in_culture}
+    datasets:
+      - {dataset_id: "PRJCA057478", repository: "Genome Sequence Archive", use: deposited, described_as: single-cell RNA-seq of expanded NK cells with and without MSC-Exos, source_kind: repository, locatable: true}
+  - experiment_id: PMC13273429.e11
+    locator: "Fig. 4A-4H"
+    assay: "EFO:0008913"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: deposited_accession, accession_or_file: "PRJCA057478"}
+    variable:
+      action: treatment
+      entity: {kind: other, label: MSC-derived exosomes, description: nanoscale extracellular vesicles isolated from mesenchymal stem cell conditioned medium by size-exclusion chromatography}
+      delivery: {mode: in_culture}
+    datasets:
+      - {dataset_id: "PRJCA057478", repository: "Genome Sequence Archive", use: deposited, described_as: NK cell-only single-cell dataset used for subclustering and trajectory inference, source_kind: repository, locatable: true}
+  - experiment_id: PMC13273429.e12
+    locator: "Fig. 5C"
+    assay: "OBI:0000470"
+    design: cross_sectional
+    context_id: ctx_exo
+    reported_n: "not reported"
+    reported_unit: not_reported
+    data_availability: {kind: deposited_accession, accession_or_file: "PXD073707"}
+    datasets:
+      - {dataset_id: "PXD073707", repository: "PRIDE", use: deposited, described_as: quantitative proteomic profiling of MSC-derived exosomes, source_kind: repository, locatable: true}
+  - experiment_id: PMC13273429.e13
+    locator: "Fig. 5A, Fig. 5B"
+    assay: "UNRESOLVED:pathway gene set overlap analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_exo
+    reported_n: "not reported"
+    reported_unit: not_reported
+    data_availability: {kind: deposited_accession, accession_or_file: "PXD073707"}
