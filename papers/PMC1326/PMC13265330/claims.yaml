@@ -1,0 +1,829 @@
+schema_version: '0.4'
+paper_id: PMC13265330
+claims:
+- subject:
+    kind: gene
+    id: ENSG00000164307
+    label: ERAP1
+  predicate: associated_with
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: not_stated
+  context_id: ctx_gwas
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without ankylosing spondylitis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e01
+  reported_stats:
+    p_value:
+      value: 5.2e-21
+      relation: equal
+  notes: Genome-wide significant locus recapitulated in the three-cohort meta-analysis of 7,551 cases and 1,258,581 controls; the authors assign the signal to the nearest established susceptibility gene rather than proving it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: Beyond the MHC, significant non-MHC loci recapitulated established AS susceptibility genes including ERAP1 (chr5, P = 5.20 x 10-21), IL23R (chr1, P = 7.68 x 10-11), RUNX3, and TNFRSF1A (chr12, P = 3.18 x 10-10).
+  claim_id: PMC13265330.c01
+- subject:
+    kind: gene
+    id: ENSG00000162594
+    label: IL23R
+  predicate: associated_with
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: not_stated
+  context_id: ctx_gwas
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without ankylosing spondylitis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e01
+  reported_stats:
+    p_value:
+      value: 7.68e-11
+      relation: equal
+  notes: Genome-wide significant locus recapitulated in the three-cohort meta-analysis of 7,551 cases and 1,258,581 controls; the authors assign the signal to the nearest established susceptibility gene rather than proving it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: Beyond the MHC, significant non-MHC loci recapitulated established AS susceptibility genes including ERAP1 (chr5, P = 5.20 x 10-21), IL23R (chr1, P = 7.68 x 10-11), RUNX3, and TNFRSF1A (chr12, P = 3.18 x 10-10).
+  claim_id: PMC13265330.c02
+- subject:
+    kind: gene
+    id: ENSG00000067182
+    label: TNFRSF1A
+  predicate: associated_with
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: not_stated
+  context_id: ctx_gwas
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without ankylosing spondylitis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e01
+  reported_stats:
+    p_value:
+      value: 3.18e-10
+      relation: equal
+  notes: Genome-wide significant locus recapitulated in the three-cohort meta-analysis of 7,551 cases and 1,258,581 controls; the authors assign the signal to the nearest established susceptibility gene rather than proving it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: Beyond the MHC, significant non-MHC loci recapitulated established AS susceptibility genes including ERAP1 (chr5, P = 5.20 x 10-21), IL23R (chr1, P = 7.68 x 10-11), RUNX3, and TNFRSF1A (chr12, P = 3.18 x 10-10).
+  claim_id: PMC13265330.c03
+- subject:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  predicate: positively_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005265
+    label: inflammatory bowel disease
+  direction: increase
+  context_id: ctx_gwas
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e02
+  reported_stats:
+    p_value:
+      value: 0.000104
+      relation: equal
+  magnitude: rg = 0.473 (SE 0.122)
+  notes: Cross-trait LD score regression on public summary statistics.
+  rests_on: text
+  locator:
+    section: Results
+    quote: AS showed positive genetic correlation with inflammatory bowel disease (rg = 0.473, SE = 0.122, P = 1.04 x 10-4) and psoriasis (rg = 0.353, SE = 0.065, P = 5.27 x 10-8).
+  claim_id: PMC13265330.c04
+- subject:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  predicate: positively_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005083
+    label: psoriasis
+  direction: increase
+  context_id: ctx_gwas
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e02
+  reported_stats:
+    p_value:
+      value: 5.27e-08
+      relation: equal
+  magnitude: rg = 0.353 (SE 0.065)
+  notes: Cross-trait LD score regression on public summary statistics.
+  rests_on: text
+  locator:
+    section: Results
+    quote: AS showed positive genetic correlation with inflammatory bowel disease (rg = 0.473, SE = 0.122, P = 1.04 x 10-4) and psoriasis (rg = 0.353, SE = 0.065, P = 5.27 x 10-8).
+  claim_id: PMC13265330.c05
+- subject:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0008383
+    label: rheumatoid arthritis
+  direction: 'null'
+  context_id: ctx_gwas
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e02
+  reported_stats:
+    p_value:
+      value: 0.507
+      relation: equal
+  magnitude: rg = 0.044 (SE 0.066)
+  rests_on: text
+  locator:
+    section: Results
+    quote: Genetic correlation with rheumatoid arthritis was not significant (rg = 0.044, SE = 0.066, P = 0.507).
+  claim_id: PMC13265330.c06
+- subject:
+    kind: gene
+    id: ENSG00000121807
+    label: CCR2
+  predicate: associated_with
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: not_stated
+  context_id: ctx_gwas
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without ankylosing spondylitis
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13265330.e03
+  magnitude: cTWAS posterior inclusion probability 1.00 in whole blood
+  notes: Genetically predicted whole-blood expression; the posterior inclusion probability is a prioritisation metric and the authors do not report a significance test for it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: TNFRSF1A (PIP = 1.00, EBV Lymphocytes) and CCR2 (PIP = 1.00, Whole Blood) were prioritized as mediators of TNF-alpha signaling and monocyte recruitment, respectively.
+  claim_id: PMC13265330.c07
+- subject:
+    kind: gene_set
+    label: cTWAS-prioritised ankylosing spondylitis candidate genes
+    defined_as: the 64 genes with cTWAS posterior inclusion probability above 0.5
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:2000412
+    label: positive regulation of thymocyte migration
+  direction: increase
+  context_id: ctx_gwas
+  comparison:
+    type: two_group
+    comparator:
+      label: genome-wide background
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e04
+  reported_stats:
+    p_value:
+      value: 0.0498
+      relation: equal
+  notes: The only term surviving multiple-testing correction in g:Profiler; driven by CCR2 and XCL1, and the authors treat the wider pathway results as exploratory.
+  rests_on: text
+  locator:
+    section: Results
+    quote: g:Profiler identified positive regulation of thymocyte migration as the only corrected significant term (GO:2000412; P = 0.0498; CCR2 and XCL1).
+  claim_id: PMC13265330.c08
+- subject:
+    kind: gene
+    id: ENSG00000143184
+    label: XCL1
+  predicate: associated_with
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: not_stated
+  context_id: ctx_gwas
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without ankylosing spondylitis
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13265330.e05
+  magnitude: colocalisation PP.H4 = 0.82 with cTWAS PIP = 0.57 in EBV-transformed lymphocytes
+  notes: Evidence that the GWAS and eQTL signals may share a causal variant; the authors state this does not by itself establish causality.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: 'All seven genes had cTWAS PIP > 0.5, providing convergent statistical prioritization: ACTA2 (PP.H4 = 0.88, cTWAS PIP = 0.82, Whole Blood), XCL1 (PP.H4 = 0.82, PIP = 0.57, EBV Lymphocytes), TBKBP1 (PP.H4 = 0.71, PIP = 0.76, Small Intestine), HABP4 (PP.H4 = 0.71, PIP = 1.00, EBV Lymphocytes), TIMD4 (PP.H4 = 0.74, PIP > 0.5, Spleen), USP22, and ABO.'
+  claim_id: PMC13265330.c09
+- subject:
+    kind: gene
+    id: ENSG00000198933
+    label: TBKBP1
+  predicate: associated_with
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: not_stated
+  context_id: ctx_gwas
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without ankylosing spondylitis
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13265330.e05
+  magnitude: colocalisation PP.H4 = 0.71 with cTWAS PIP = 0.76 in small intestine terminal ileum
+  notes: Evidence that the GWAS and eQTL signals may share a causal variant; the authors state this does not by itself establish causality.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: 'All seven genes had cTWAS PIP > 0.5, providing convergent statistical prioritization: ACTA2 (PP.H4 = 0.88, cTWAS PIP = 0.82, Whole Blood), XCL1 (PP.H4 = 0.82, PIP = 0.57, EBV Lymphocytes), TBKBP1 (PP.H4 = 0.71, PIP = 0.76, Small Intestine), HABP4 (PP.H4 = 0.71, PIP = 1.00, EBV Lymphocytes), TIMD4 (PP.H4 = 0.74, PIP > 0.5, Spleen), USP22, and ABO.'
+  claim_id: PMC13265330.c10
+- subject:
+    kind: variant
+    label: rs4672503
+  predicate: associated_with
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: not_stated
+  context_id: ctx_gwas
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without ankylosing spondylitis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e06
+  - PMC13265330.e01
+  reported_stats:
+    p_value:
+      value: 5.03e-16
+      relation: equal
+  notes: Consensus fine-mapped variant with posterior inclusion probability above 0.5 in at least three of four methods, at the B3GNT2 locus.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Notable non-MHC consensus variants include rs4672503 (B3GNT2, P = 5.03 x 10-16, 4/4 methods), rs26509 (ERAP1, P = 5.20 x 10-21, 3/4), rs1343151 (IL23R, P = 7.68 x 10-11, 4/4), rs139600027 (NKAPL, P = 2.71 x 10-45, 4/4), and rs79032618 (ACTB, P = 1.71 x 10-28, 3/4).
+  claim_id: PMC13265330.c11
+- subject:
+    kind: variant
+    label: rs139600027
+  predicate: associated_with
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: not_stated
+  context_id: ctx_gwas
+  comparison:
+    type: two_group
+    comparator:
+      label: participants without ankylosing spondylitis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e06
+  - PMC13265330.e01
+  reported_stats:
+    p_value:
+      value: 2.71e-45
+      relation: equal
+  notes: Consensus fine-mapped variant with posterior inclusion probability above 0.5 in at least three of four methods, at the NKAPL locus.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Notable non-MHC consensus variants include rs4672503 (B3GNT2, P = 5.03 x 10-16, 4/4 methods), rs26509 (ERAP1, P = 5.20 x 10-21, 3/4), rs1343151 (IL23R, P = 7.68 x 10-11, 4/4), rs139600027 (NKAPL, P = 2.71 x 10-45, 4/4), and rs79032618 (ACTB, P = 1.71 x 10-28, 3/4).
+  claim_id: PMC13265330.c12
+- subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000198933
+      label: TBKBP1
+    detail: Geneformer V2 in-silico deletion of the gene token
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: predicted transcriptional state shift
+  direction: increase
+  context_id: ctx_immune_insilico
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13265330.e07
+  magnitude: mean cosine shift 2.73 x 10-2, the largest of the seven genes tested
+  notes: Cosine shift between wild-type and perturbed CLS embeddings; the authors call it a computational prioritisation metric, not direct causal proof.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: TBKBP1 exhibited the strongest mean cosine shift (2.73 × 10-², ×10³ scale), driven by its critical role in innate immunity signaling through TBK1-mediated NF-κB activation.
+  claim_id: PMC13265330.c13
+- subject:
+    kind: measured_outcome
+    label: predicted transcriptional shift after TBKBP1 knockout
+  predicate: differs_between
+  object:
+    kind: other
+    label: cytotoxic lymphocyte lineages
+    description: NK cells, CD8-positive T cells, gamma-delta T cells and regulatory T cells
+  direction: increase
+  context_id: ctx_immune_insilico
+  comparison:
+    type: two_group
+    comparator:
+      label: other immune cell types
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13265330.e07
+  notes: Read from the knockout and overexpression heatmap across 15 immune cell types; no statistical test of the cell-type contrast is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5f
+    quote: TBKBP1 knockout strongly affected cytotoxic lineages -- NK cells, CD8+ T cells, gamma-delta T cells, and regulatory T cells -- suggesting a role in innate-adaptive immune crosstalk relevant to AS pathogenesis.
+  claim_id: PMC13265330.c14
+- subject:
+    kind: measured_outcome
+    label: predicted chromatin accessibility in CD14-positive monocytes
+  predicate: differs_between
+  object:
+    kind: other
+    label: rs139600027 alternate allele
+    description: the alternate allele of the NKAPL-locus consensus variant rs139600027 at chr6:24921905
+  direction: increase
+  context_id: ctx_seq_insilico
+  comparison:
+    type: two_group
+    comparator:
+      label: reference allele
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13265330.e08
+  notes: AlphaGenome sequence-model prediction, not an experimental measurement.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: Among the remaining variants, rs139600027 (NKAPL, chr6:24921905; PIP = 1.0, P = 2.71 × 10-45) achieved top 1% scores in four assay categories, with the alternate allele predicted to increase chromatin accessibility in CD14+ monocytes and gene expression in spleen.
+  claim_id: PMC13265330.c15
+- subject:
+    kind: measured_outcome
+    label: predicted regulatory effect quantile score
+  predicate: differs_between
+  object:
+    kind: other
+    label: rs79032618 at the ACTB locus
+    description: the chr7:5420919 C>T consensus fine-mapped variant at the ACTB locus
+  direction: increase
+  context_id: ctx_seq_insilico
+  comparison:
+    type: two_group
+    comparator:
+      label: the four other fine-mapped variants tested
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13265330.e08
+  magnitude: top 1% quantile scores in six of the assay categories scored
+  notes: The authors state these remain model-based predictions and are not experimental proof that the variant is causal.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: 'rs79032618 (ACTB, chr7:5420919, C>T) exhibited the strongest predicted multimodal regulatory impact, achieving top 1% quantile scores (|q| >= 0.99) in six assay categories: ATAC-seq, H3K27ac ChIP-seq, DNase-seq, RNA-seq active expression, RNA-seq log-fold-change, and CAGE.'
+  claim_id: PMC13265330.c16
+- subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000198933
+      label: TBKBP1
+    detail: OriGene SR306520 siRNA, 10 nM
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000109320
+    label: NFKB1
+  direction: decrease
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: non-targeting control siRNA
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e09
+  - PMC13265330.e10
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  notes: Reduced at both protein and mRNA level; the authors state the siRNA p values are nominal and uncorrected.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A, Figure 7D
+    quote: TBKBP1 silencing resulted in significant downregulation of NF-κB pathway components NFKB1/p50 and RELA at both protein and mRNA levels (P < 0.01).
+  claim_id: PMC13265330.c17
+- subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000198933
+      label: TBKBP1
+    detail: OriGene SR306520 siRNA, 10 nM
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000173039
+    label: RELA
+  direction: decrease
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: non-targeting control siRNA
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e09
+  - PMC13265330.e10
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  notes: Reduced at both protein and mRNA level; the authors state the siRNA p values are nominal and uncorrected.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A, Figure 7D
+    quote: TBKBP1 silencing resulted in significant downregulation of NF-κB pathway components NFKB1/p50 and RELA at both protein and mRNA levels (P < 0.01).
+  claim_id: PMC13265330.c18
+- subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000198933
+      label: TBKBP1
+    detail: OriGene SR306520 siRNA, 10 nM
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000136244
+    label: IL6
+  direction: decrease
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: non-targeting control siRNA
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e09
+  - PMC13265330.e10
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: 76% reduction
+  notes: The most pronounced decrease among the cytokines tested; p values are nominal and uncorrected.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A, Figure 7D
+    quote: Downstream inflammatory cytokines TNF and IL-6 were markedly reduced, with IL-6 exhibiting the most pronounced decrease (76% reduction, P < 0.01).
+  claim_id: PMC13265330.c19
+- subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000198933
+      label: TBKBP1
+    detail: OriGene SR306520 siRNA, 10 nM
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000100453
+    label: GZMB
+  direction: decrease
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: non-targeting control siRNA
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e09
+  - PMC13265330.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: The authors report no separate effect size for either gene; p values are nominal and uncorrected.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A, Figure 7D
+    quote: Cytotoxic effectors GZMB and PRF1 were also significantly diminished (P < 0.05), confirming TBKBP1’s role in coordinating T cell inflammatory and cytotoxic responses through the TBK1–NF-κB axis (32, 33).
+  claim_id: PMC13265330.c20
+- subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000198933
+      label: TBKBP1
+    detail: OriGene SR306520 siRNA, 10 nM
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000180644
+    label: PRF1
+  direction: decrease
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: non-targeting control siRNA
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e09
+  - PMC13265330.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: The authors report no separate effect size for either gene; p values are nominal and uncorrected.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A, Figure 7D
+    quote: Cytotoxic effectors GZMB and PRF1 were also significantly diminished (P < 0.05), confirming TBKBP1’s role in coordinating T cell inflammatory and cytotoxic responses through the TBK1–NF-κB axis (32, 33).
+  claim_id: PMC13265330.c21
+- subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000143184
+      label: XCL1
+    detail: Sigma-Aldrich MISSION esiRNA EHU109771, 30 nM
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000100453
+    label: GZMB
+  direction: decrease
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: non-targeting control siRNA
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e11
+  magnitude: 70% reduction
+  notes: The reported p value below 0.01 in this sentence is attached to CCL5, so no p value is recorded for GZMB.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7B, Figure 7E
+    quote: XCL1 knockdown significantly decreased expression of cytotoxicity-associated molecules GZMB (70% reduction) and NKG7, as well as the chemokine CCL5 (82% reduction, P < 0.01).
+  claim_id: PMC13265330.c22
+- subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000143184
+      label: XCL1
+    detail: Sigma-Aldrich MISSION esiRNA EHU109771, 30 nM
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: non-targeting control siRNA
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e11
+  notes: The authors call the decrease significant but give neither an effect size nor a p value for NKG7, and the measurement is in the Jurkat T-cell line rather than in NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7B, Figure 7E
+    quote: XCL1 knockdown significantly decreased expression of cytotoxicity-associated molecules GZMB (70% reduction) and NKG7, as well as the chemokine CCL5 (82% reduction, P < 0.01).
+  claim_id: PMC13265330.c23
+- subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000143184
+      label: XCL1
+    detail: Sigma-Aldrich MISSION esiRNA EHU109771, 30 nM
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000271503
+    label: CCL5
+  direction: decrease
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: non-targeting control siRNA
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e11
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: 82% reduction
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7B, Figure 7E
+    quote: XCL1 knockdown significantly decreased expression of cytotoxicity-associated molecules GZMB (70% reduction) and NKG7, as well as the chemokine CCL5 (82% reduction, P < 0.01).
+  claim_id: PMC13265330.c24
+- subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000143184
+      label: XCL1
+    detail: Sigma-Aldrich MISSION esiRNA EHU109771, 30 nM
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: non-targeting control siRNA
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e11
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: 1.7-fold increase
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7B, Figure 7E
+    quote: Notably, the immunosuppressive cytokine TGFB1 was significantly upregulated (1.7-fold, P < 0.01), indicating that XCL1 loss shifts the immune balance from activation toward immunosuppression, consistent with impaired cDC1-mediated cross-presentation.
+  claim_id: PMC13265330.c25
+- subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000145850
+      label: TIMD4
+    detail: Thermo Fisher Silencer Select siRNAs s40812, s40813 and s40814, 10 nM
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: expression of the tested downstream T-cell marker panel
+  direction: 'null'
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: non-targeting control siRNA
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13265330.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: above
+  notes: Knockdown cut TIMD4 expression by 67%; the authors read this as a myeloid-versus-T-cell context contrast rather than a disease-unrelated negative control.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7C, Figure 7F
+    quote: TIMD4 knockdown efficiently reduced TIMD4 expression (67% reduction) but produced no significant changes in the tested downstream T-cell marker panel (P > 0.05 for all comparisons).
+  claim_id: PMC13265330.c26

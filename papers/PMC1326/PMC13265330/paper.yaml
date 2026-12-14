@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13265330"
+kind: research
+pmid: "42305533"
+pmcid: "PMC13265330"
+doi: "10.3389/fimmu.2026.1859310"
+title: "Multi-layered functional genomics prioritizes candidate effectors and regulatory mechanisms of ankylosing spondylitis"
+year: 2026
+journal: "Frontiers in Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
