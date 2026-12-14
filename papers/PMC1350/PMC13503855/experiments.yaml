@@ -1,0 +1,97 @@
+schema_version: "0.4"
+paper_id: PMC13503855
+models: []
+contexts:
+- context_id: ctx_glioma
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000955
+    label: brain
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_in_vivo
+  strain_or_population: five IDH-wild-type diffuse glioma patients, two of them on preoperative dexamethasone, and two non-tumour brain specimens
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0018177
+    label: glioblastoma
+experiments:
+- experiment_id: PMC13503855.e01
+  locator: Fig. 1A, Fig. 1B, Fig. 1C, Fig. 1D
+  assay: UNRESOLVED:single-cell RNA sequencing clustering and subset annotation
+  design: in_silico_reanalysis
+  context_id: ctx_glioma
+  reported_n: 7
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: 10.5281/zenodo.6046299
+  datasets:
+  - dataset_id: zenodo_6046299
+    repository: Zenodo
+    use: reused
+    described_as: single-cell RNA sequencing count matrices of FACS-sorted CD45-positive cells from glioma lesions and non-tumour brain
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13503855.e02
+  locator: Fig. 1E
+  assay: UNRESOLVED:Milo differential abundance testing on single-cell neighbourhoods
+  design: in_silico_reanalysis
+  context_id: ctx_glioma
+  reported_n: 5
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: 10.5281/zenodo.6046299
+  datasets:
+  - dataset_id: zenodo_6046299
+    repository: Zenodo
+    use: reused
+    described_as: single-cell RNA sequencing count matrices of glioma-infiltrating immune cells
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13503855.e03
+  locator: Fig. 2A
+  assay: UNRESOLVED:single-cell differential gene expression testing
+  design: in_silico_reanalysis
+  context_id: ctx_glioma
+  reported_n: 5
+  reported_unit: patient
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Table 1
+- experiment_id: PMC13503855.e04
+  locator: Fig. 2B
+  assay: UNRESOLVED:gene ontology and KEGG pathway enrichment analysis
+  design: in_silico_reanalysis
+  context_id: ctx_glioma
+  reported_n: 5
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13503855.e05
+  locator: Fig. 3A, Fig. 3B
+  assay: UNRESOLVED:gene signature module scoring of single cells
+  design: in_silico_reanalysis
+  context_id: ctx_glioma
+  reported_n: 5
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13503855.e06
+  locator: Fig. 3C, Fig. 3D
+  assay: UNRESOLVED:per-gene normalised expression comparison in single cells
+  design: in_silico_reanalysis
+  context_id: ctx_glioma
+  reported_n: 5
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

@@ -1,0 +1,283 @@
+schema_version: "0.4"
+paper_id: PMC13503855
+claims:
+- claim_id: PMC13503855.c01
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018177
+    label: glioblastoma
+  direction: increase
+  context_id: ctx_glioma
+  comparison:
+    type: two_group
+    comparator:
+      label: non-tumour brain tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13503855.e01
+  notes: Read from the per-sample composition bar plot with no statistical test; in the two healthy specimens NK cells fell only into the CD56dim clusters and the CD56bright sub-clusters held no healthy-tissue cells at all.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: The analysis of relative NK cell distribution revealed that, in healthy brain tissue samples, NK cells were markedly underrepresented compared with glioma lesions, as expected23,24.
+- claim_id: PMC13503855.c02
+  subject:
+    kind: cell_type
+    id: CL:0000938
+    label: CD16-negative, CD56-bright natural killer cell, human
+  predicate: differs_between
+  object:
+    kind: exposure
+    label: perioperative dexamethasone treatment
+  direction: increase
+  context_id: ctx_glioma
+  comparison:
+    type: two_group
+    comparator:
+      label: corticosteroid-naive glioma patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13503855.e01
+  - PMC13503855.e02
+  notes: Milo neighbourhood abundance testing with spatial FDR correction; the shift was carried mainly by CD56bright sub-cluster 2. Two treated against three untreated patients, so the patient-level replication is very small even though the test runs on cell neighbourhoods.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D, Fig. 1E
+    quote: In particular, DEX-treated patients showed a significant shift toward CD56bright NK cells compared with untreated patients, evidenced by a marked enrichment of sub-cluster 2 (Figs.
+- claim_id: PMC13503855.c03
+  subject:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: exposure
+    label: perioperative dexamethasone treatment
+  direction: decrease
+  context_id: ctx_glioma
+  comparison:
+    type: two_group
+    comparator:
+      label: corticosteroid-naive glioma patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13503855.e03
+  qualifiers:
+    cell_population: CD56bright NK cell sub-cluster 2
+  notes: One of 180 significant DEGs in sub-cluster 2 (Wilcoxon rank-sum with Benjamini-Hochberg correction, adjusted p < 0.05 and absolute log2 fold change above 0.25); CCL3, GZMA, GZMK and NCR3 moved the same way in the same panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: In this sub-cluster, NK cells from DEX-treated patients showed a significant down-regulation of key mediators of NK cell activity, including the chemokine CCL3, the cytotoxic effector NKG7, multiple granzymes (GZMA, GZMK), and the activating receptor NCR3 (Fig.
+- claim_id: PMC13503855.c04
+  subject:
+    kind: gene
+    id: ENSG00000096060
+    label: FKBP5
+  predicate: differs_between
+  object:
+    kind: exposure
+    label: perioperative dexamethasone treatment
+  direction: increase
+  context_id: ctx_glioma
+  comparison:
+    type: two_group
+    comparator:
+      label: corticosteroid-naive glioma patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13503855.e03
+  qualifiers:
+    cell_population: CD56bright NK cell sub-cluster 2
+  notes: The authors read this glucocorticoid-inducible gene as internal evidence that the sub-cluster really was steroid-exposed; CD96, MIF, CD52 and KLRC2 were also up in the same panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: Conversely, FKBP5 was among the most up-regulated genes in DEX-treated patients, consistent with its role as a glucocorticoid-inducible regulator of steroid receptor signaling (Fig.
+- claim_id: PMC13503855.c05
+  subject:
+    kind: gene_set
+    label: genes down-regulated in CD56bright sub-cluster 2 under dexamethasone
+    defined_as: differentially expressed genes of sub-cluster 2 with adjusted p-value below 0.05 and log2 fold change below -0.25 in dexamethasone-treated compared with untreated patients
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042267
+    label: natural killer cell mediated cytotoxicity
+  direction: present
+  context_id: ctx_glioma
+  comparison:
+    type: two_group
+    comparator:
+      label: the genes up-regulated in the same sub-cluster, analysed separately
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13503855.e04
+  notes: Gene ontology and KEGG enrichment, counted as significant at q below 0.01 with at least three genes per pathway; cytolysis, cell killing, cytolytic granule activity, immune response to tumour cells and regulation of NK cell-mediated cytotoxicity came up alongside it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: The most affected pathways included NK cell-mediated cytotoxicity, cytolysis, cell killing, and cytolytic granule activity.
+- claim_id: PMC13503855.c06
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity gene signature score of NK cells
+  predicate: differs_between
+  object:
+    kind: exposure
+    label: perioperative dexamethasone treatment
+  direction: decrease
+  context_id: ctx_glioma
+  comparison:
+    type: two_group
+    comparator:
+      label: corticosteroid-naive glioma patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13503855.e05
+  notes: Score over GZMA, GZMB, GZMH, GZMM, GZMK, GNLY, PRF1 and CTSW, lower in the CD56bright sub-clusters 2 and 3 and the CD56dim sub-clusters 0 and 1. Mann-Whitney comparison of single cells, so the significance reflects cell numbers rather than the two versus three patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: In particular, sub-clusters belonging to both CD56bright (sub-clusters 2 and 3) and CD56dim NK cell subsets (sub-clusters 0 and 1) from DEX-treated patients showed a marked reduction in cytotoxicity scores (Fig.
+- claim_id: PMC13503855.c07
+  subject:
+    kind: measured_outcome
+    label: inflammation gene signature score of NK cells
+  predicate: differs_between
+  object:
+    kind: exposure
+    label: perioperative dexamethasone treatment
+  direction: decrease
+  context_id: ctx_glioma
+  comparison:
+    type: two_group
+    comparator:
+      label: corticosteroid-naive glioma patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13503855.e05
+  notes: Score over CCL2, CCL3, CCL4, CCL5, CXCL9, CXCL10, IL1B, IL6, IL7, IL15 and IL18; significant in sub-clusters 1, 2 and 5, with the same cell-level Mann-Whitney caveat.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: Similarly, sub-clusters belonging to both NK cell subsets (namely, sub-clusters 2, 1, and 5) also showed significantly reduced inflammation scores in DEX-treated patients compared with untreated patients (Fig.
+- claim_id: PMC13503855.c08
+  subject:
+    kind: gene
+    id: ENSG00000180644
+    label: PRF1
+  predicate: differs_between
+  object:
+    kind: exposure
+    label: perioperative dexamethasone treatment
+  direction: decrease
+  context_id: ctx_glioma
+  comparison:
+    type: two_group
+    comparator:
+      label: corticosteroid-naive glioma patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13503855.e06
+  qualifiers:
+    cell_population: CD56bright NK cells, sub-clusters 2 and 3 pooled
+  notes: One of the genes behind the signature scores; XCL1, CCL3, CCL4, TNF, IL32, GZMA, GZMB, GZMH, GZMK, NKG7, KLRF1, NCR3 and CD160 fell in the same panel, and the same cytotoxic genes fell in the CD56dim cells in Fig. 3D.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: Indeed, CD56bright NK cells from DEX-treated patients showed lower expression of genes encoding for the inflammatory cytokines XCL1, CCL3, CCL4, TNF, and IL32, the cytotoxic effector molecules GZMA, GZMB, GZMH, GZMK, PRF1, and NKG7, and the activating receptors KLRF1, NCR3, and CD160 compared with CD56bright NK cells from untreated patients (Figure 3C).
+- claim_id: PMC13503855.c09
+  subject:
+    kind: gene
+    id: ENSG00000153283
+    label: CD96
+  predicate: differs_between
+  object:
+    kind: exposure
+    label: perioperative dexamethasone treatment
+  direction: increase
+  context_id: ctx_glioma
+  comparison:
+    type: two_group
+    comparator:
+      label: corticosteroid-naive glioma patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13503855.e06
+  qualifiers:
+    cell_population: CD56dim NK cells, sub-clusters 0, 1 and 5 pooled
+  notes: Reported with KIR2DL1 and CXCR4 as inhibitory molecules rising in the CD56dim cells of treated patients, while their cytotoxic effectors and activating receptors fell.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: Indeed, CD56dim NK cells from DEX-treated patients exhibited significantly lower expression of genes encoding for cytotoxic effector molecules GZMA, GZMB, GZMH, GZMM, PRF1, GNLY, and NKG7 and activating receptors KLRF1, NCR3, and CX3CR1, together with higher expression of genes encoding for inhibitory molecules such as CD96, KIR2DL1, and CXCR4, compared with CD56dim NK cells from untreated patients (Figure 3D).
+- claim_id: PMC13503855.c10
+  subject:
+    kind: exposure
+    label: perioperative corticosteroid treatment
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: dysfunction of glioblastoma-infiltrating NK cells
+  direction: not_stated
+  context_id: ctx_glioma
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13503855.e02
+  - PMC13503855.e05
+  - PMC13503855.e06
+  supported_by_claims:
+  - PMC13503855.c02
+  - PMC13503855.c06
+  - PMC13503855.c07
+  - PMC13503855.c09
+  notes: The authors keep this associational and list their own limits - few patients, an observational public dataset, no functional validation of NK activity, and IDH-wild-type glioblastoma only.
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: In this study, we provide single-cell transcriptomic evidence suggesting that perioperative corticosteroid treatment profoundly affects glioblastoma-infiltrating NK cells.
