@@ -1,0 +1,402 @@
+schema_version: "0.4"
+paper_id: PMC13594311
+claims:
+- claim_id: PMC13594311.c01
+  subject:
+    kind: gene
+    id: ENSG00000204371
+    label: EHMT2
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD56dimCD16hi NK cells from tumour, adjacent non-tumour and other tissues
+    description: NK cells profiled in tumour tissue, adjacent non-tumour tissue and other tissues such as lymph nodes in the scDVA pan-cancer atlas
+  direction: decrease
+  context_id: ctx_human_tumour_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: CD56dimCD16hi NK cells from peripheral blood
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: "EHMT2 expression was significantly downregulated in tumor, non-tumor, and other tissues compared to blood (Fig. 1B)."
+  notes: Effector genes IFNG and TNF moved in the opposite direction in the same comparison.
+- claim_id: PMC13594311.c02
+  subject:
+    kind: gene
+    id: ENSG00000204371
+    label: EHMT2
+  predicate: negatively_associated_with
+  object:
+    kind: gene
+    id: ENSG00000232810
+    label: TNF
+  direction: decrease
+  context_id: ctx_human_tumour_nk
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1G
+    quote: "EHMT2 exhibited negative correlations with IFNG, TNF and GZMB expression (Fig. 1F–H), with statistically significant inverse relationships observed for TNF and GZMB (p < 0.05, Fig. 1G, H)."
+  notes: One-tailed Pearson correlation across 22 cancer types; the inverse correlation with GZMB was also significant, while those with IFNG and PRF1 were not.
+- claim_id: PMC13594311.c03
+  subject:
+    kind: gene
+    id: ENSMUSG00000013787
+    label: Ehmt2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of CD3-NK1.1+ NK cells in bone marrow, spleen and lung
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_ko_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: Ehmt2flox/flox (WT) mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: "Compared with Ehmt2flox/flox (hereafter referred to as WT) mice, KO mice exhibited significantly increased proportions of NK cells (CD3−NK1.1+) in BM, spleen and lung tissues (Fig. 2A)."
+  notes: NK-cell-specific conditional deletion with Ncr1iCre; CD3-CD122+ NK progenitors in bone marrow only trended upwards and were not significantly changed.
+- claim_id: PMC13594311.c04
+  subject:
+    kind: gene
+    id: ENSMUSG00000013787
+    label: Ehmt2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of mature CD122+NK1.1+CD49b+ NK cells among splenic NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_ko_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: Ehmt2flox/flox (WT) mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: "Notably, Ehmt2 deficiency significantly altered the proportion of NK maturation subsets: mature NK cells (mNK; CD122+NK1.1+CD49b+) were markedly increased, whereas immature NK cells (imNK; CD122+NK1.1+CD49b−) showed substantial reduction (Fig. 2C)."
+  notes: Immature NK cells fell in the same comparison, CD27+CD11b+ double-positive cells rose in bone marrow and lung (Fig. 2D), and KLRG1+ terminally mature NK cells rose in bone marrow but not in spleen or lung (Fig. 2E).
+- claim_id: PMC13594311.c05
+  subject:
+    kind: gene
+    id: ENSMUSG00000013787
+    label: Ehmt2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma MFI in resting splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: Ifng
+  direction: decrease
+  context_id: ctx_ko_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: Ehmt2flox/flox (WT) mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: "Intracellular staining analysis showed that, compared with WT mice, NK cells from KO mice exhibited a significantly increased mean fluorescence intensity (MFI) of IFN-γ under resting conditions (Fig. 3A)."
+  notes: The proportion of IFN-gamma-producing NK cells after PMA plus ionomycin stimulation was also higher in KO mice (Fig. 3B), as were Perforin and Granzyme B levels (Fig. 3C, D).
+- claim_id: PMC13594311.c06
+  subject:
+    kind: gene
+    id: ENSMUSG00000013787
+    label: Ehmt2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: specific lysis of Yac-1 lymphoma cells by splenic NK cells
+    measures:
+      kind: pathway_or_process
+      id: GO:0042267
+      label: natural killer cell mediated cytotoxicity
+  direction: decrease
+  context_id: ctx_ko_nk_exvivo
+  comparison:
+    type: dose_response
+    dose:
+      label: effector-to-target ratios tested
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3E
+    quote: "In cytotoxicity assays across varying effector-to-target (E:T) ratios, Ehmt2-deficient NK cells exhibited significantly enhanced killing activity against Yac-1 cells compared to WT control (Fig. 3E)."
+- claim_id: PMC13594311.c07
+  subject:
+    kind: gene
+    id: ENSMUSG00000013787
+    label: Ehmt2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of B16F10 lung metastatic nodules at day 15
+    measures:
+      kind: disease
+      id: MONDO:0005105
+      label: melanoma
+  direction: increase
+  context_id: ctx_ko_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: Ehmt2 KO mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3I, Fig. 3J
+    quote: "WT mice exhibited significantly more severe lung metastasis compared to KO mice (Fig. 3I), as determined by counting the number of lung tumor nodules (Fig. 3J)."
+  notes: Survival of tumour-challenged KO mice was significantly longer than that of WT mice (Fig. 3K, log-rank test).
+- claim_id: PMC13594311.c08
+  subject:
+    kind: gene
+    id: ENSMUSG00000013787
+    label: Ehmt2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: whole-body bioluminescent tumour burden in NSIG mice after NK cell transfer
+    measures:
+      kind: disease
+      id: MONDO:0005105
+      label: melanoma
+  direction: increase
+  context_id: ctx_nsig_transfer
+  comparison:
+    type: two_group
+    comparator:
+      label: NSIG mice given Ehmt2 KO NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3L, Fig. 3M
+    quote: "We observed a significantly higher tumor burden in mice transferred with WT NK cells compared to KO NK cells, as determined by whole-body bioluminescent imaging (Fig. 3L, M)."
+  notes: Transfer experiment in NK-, T- and B-cell-deficient NSIG mice shows the effect is intrinsic to the NK cells; recipients of KO NK cells also survived longer (Fig. 3N).
+- claim_id: PMC13594311.c09
+  subject:
+    kind: gene_set
+    label: genes upregulated in Ehmt2 KO NK cells
+    defined_as: transcripts ranked by differential expression between Ehmt2 KO and WT splenic NK cells in the GSEA analysis
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0002715
+    label: regulation of natural killer cell mediated immunity
+  direction: increase
+  context_id: ctx_ko_nk_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: WT splenic NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4E-H
+    quote: "Notably, Gene Set Enrichment Analysis (GSEA) demonstrated that Ehmt2 deficiency positively correlated with gene sets involved in regulation of natural killer cell mediated immunity, regulation of natural killer cell differentiation, Ehmt2 target genes and epigenetic regulation of gene expression (Fig. 4E–H)."
+  notes: Gene sets for NK cell differentiation, Ehmt2 target genes and epigenetic regulation of gene expression were enriched in the same analysis; 572 genes were upregulated and 1506 downregulated in KO NK cells (Fig. 4B).
+- claim_id: PMC13594311.c10
+  subject:
+    kind: gene
+    id: ENSMUSG00000013787
+    label: Ehmt2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: global H3K9me2 signal intensity at merged CUT&Tag peaks in splenic NK cells
+    measures:
+      kind: protein
+      label: histone H3 dimethylated at lysine 9
+      form:
+        modifications:
+        - type: methylation
+          residue: K
+          position: 9
+  direction: increase
+  context_id: ctx_ko_nk_exvivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Ehmt2 KO NK cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C, Fig. 5D
+    quote: "Heatmap and density profile plots demonstrated a global reduction of H3K9me2 signal intensity in KO NK cells compared with WT NK cells, confirming efficient depletion of this repressive histone modification following Ehmt2 loss (Fig. 5C, D)."
+  notes: Differential peak analysis found 12,747 downregulated and 13,572 upregulated peaks in KO cells at absolute log2 fold change above 0.3 and adjusted p below 0.05 (Fig. 5E); H3K9me2 fell at Gzmb, Il2rb, Tbx21 and Id2 and those transcripts rose by RT-qPCR (Fig. 5H, I).
+- claim_id: PMC13594311.c11
+  subject:
+    kind: gene
+    id: ENSG00000204371
+    label: EHMT2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of CD56+NKG2D+ NK cells on day 28 of hUCB-HSC differentiation
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_ucb_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6B-E
+    quote: "Specifically, the percentages of CD56+NKp46+ and CD56+NKG2D+ cell populations were substantially higher in the BIX-01294-treated group than DMSO controls at day 28 (Fig. 6B–E)."
+  notes: EHMT2 activity was blocked pharmacologically with 0.25 micromolar BIX-01294 from day 14 of differentiation; CD56+NKp46+ cells rose in the same cultures, and Granzyme B and Perforin levels and killing of K562 cells were also higher (Fig. 6F-I).
+- claim_id: PMC13594311.c12
+  subject:
+    kind: gene
+    id: ENSG00000204371
+    label: EHMT2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of IFN-gamma-producing peripheral blood NK cells after stimulation
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+  direction: decrease
+  context_id: ctx_pb_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated NK cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 7E-G
+    quote: "Following stimulation with cytokines (IL-2 + IL-12 + IL-18), pharmacologic agents (PMA + ionomycin), or upon contact with K562 tumor cells, BIX-01294-treated NK cells exhibited a markedly enhanced capacity to produce IFN-γ compared to DMSO controls, as quantified by the percentage of positive cells (Fig. 7E–G)."
+  notes: EHMT2 activity was blocked with 0.25 micromolar BIX-01294 for 5 days; the sentence reports the direction for all three stimulations without giving a test result.
+- claim_id: PMC13594311.c13
+  subject:
+    kind: gene
+    id: ENSG00000204371
+    label: EHMT2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: specific lysis of HepG2 target cells by peripheral blood NK cells
+    measures:
+      kind: pathway_or_process
+      id: GO:0042267
+      label: natural killer cell mediated cytotoxicity
+  direction: decrease
+  context_id: ctx_pb_nk
+  comparison:
+    type: dose_response
+    dose:
+      label: effector-to-target ratios tested
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13594311.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 7H, Fig. 7I
+    quote: "In a cytotoxicity assay, NK cells pre-treated with BIX-01294 demonstrated significantly enhanced lytic activity against HepG2 target cells across multiple E:T ratios (Fig. 7H, I)."
+  notes: Relative change in specific lysis was quantified at a 1:1 E:T ratio across 5 donors (Fig. 7I).

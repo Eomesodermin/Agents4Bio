@@ -1,0 +1,290 @@
+schema_version: "0.4"
+paper_id: PMC13594311
+models:
+- model_id: m_ehmt2_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000013787
+      label: Ehmt2
+    detail: Ehmt2flox/flox crossed with Ncr1iCre for NK-cell-specific deletion
+  delivery:
+    mode: conditional
+    driver:
+      label: Ncr1iCre
+  models_disease: []
+contexts:
+- context_id: ctx_human_tumour_nk
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: CD56dimCD16hi NK cells
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_ko_mouse
+  taxon: NCBITaxon:10090
+  model_id: m_ehmt2_ko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 8 to 12 weeks old adult
+  disease_state: null
+- context_id: ctx_ko_nk_exvivo
+  taxon: NCBITaxon:10090
+  model_id: m_ehmt2_ko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 8 to 12 weeks old adult
+  disease_state: null
+- context_id: ctx_nsig_transfer
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: NSIG (NOD-Prkdcscid IL2rgtm1) mice lacking T, B and NK cells
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: melanoma
+    id: MONDO:0005105
+- context_id: ctx_ucb_nk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0012168
+    label: umbilical cord blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells differentiated from hUCB CD34+ HSCs
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: neonatal donor cord blood
+  disease_state: healthy
+- context_id: ctx_pb_nk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+experiments:
+- experiment_id: PMC13594311.e01
+  locator: Fig. 1A-D
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_human_tumour_nk
+  reported_n: 716
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: reanalysis of the published scDVA pan-cancer NK cell atlas
+  datasets:
+  - use: reused
+    described_as: scDVA pan-cancer single-cell NK cell atlas web server
+    source_kind: web_tool
+    locatable: false
+- experiment_id: PMC13594311.e02
+  locator: Fig. 1E-I
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_human_tumour_nk
+  reported_n: 22
+  reported_unit: population
+  data_availability:
+    kind: not_deposited
+    accession_or_file: reanalysis of the published scDVA pan-cancer NK cell atlas
+- experiment_id: PMC13594311.e03
+  locator: Fig. 2A-E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_mouse
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13594311.e04
+  locator: Fig. 3A-D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_mouse
+  reported_n: 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13594311.e05
+  locator: Fig. 3E
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_exvivo
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13594311.e06
+  locator: Fig. 3I-K
+  assay: UNRESOLVED:pulmonary metastatic nodule counting
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_mouse
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13594311.e07
+  locator: Fig. 3L-N
+  assay: UNRESOLVED:in vivo bioluminescent imaging of tumour burden
+  design: controlled_laboratory_experiment
+  context_id: ctx_nsig_transfer
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: IL-15-expanded Ehmt2-KO or WT NK cells
+    detail: 1 x 10^6 NK cells transferred one day before i.v. luciferase-tagged B16F10 challenge
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13594311.e08
+  locator: Fig. 4A-H
+  assay: OBI:0001271
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_exvivo
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE325753
+  datasets:
+  - dataset_id: GSE325753
+    repository: GEO
+    use: deposited
+    described_as: RNA-seq of sorted splenic NK cells from WT and Ehmt2 KO mice
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13594311.e09
+  locator: Fig. 5A-I
+  assay: OBI:0003034
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_nk_exvivo
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE325754
+  datasets:
+  - dataset_id: GSE325754
+    repository: GEO
+    use: deposited
+    described_as: H3K9me2 CUT&Tag profiling of sorted WT and Ehmt2 KO NK cells
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13594311.e10
+  locator: Fig. 6B-E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: BIX-01294
+    detail: EHMT2 methyltransferase inhibitor added from day 14 of differentiation, DMSO control
+    dose:
+      value: 0.25
+      unit: micromolar
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13594311.e11
+  locator: Fig. 7E-G
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_pb_nk
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: BIX-01294
+    detail: 5-day treatment of isolated peripheral blood NK cells, DMSO control
+    dose:
+      value: 0.25
+      unit: micromolar
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13594311.e12
+  locator: Fig. 7H, Fig. 7I
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_pb_nk
+  reported_n: 5
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: BIX-01294
+    detail: 5-day treatment of isolated peripheral blood NK cells, DMSO control
+    dose:
+      value: 0.25
+      unit: micromolar
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
