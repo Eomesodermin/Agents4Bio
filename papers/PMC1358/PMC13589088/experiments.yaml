@@ -1,0 +1,234 @@
+schema_version: '0.4'
+paper_id: PMC13589088
+models:
+- model_id: m_apoe
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: Apoe
+      id: ENSMUSG00000002985
+  delivery:
+    mode: germline
+  models_disease:
+  - disease:
+      kind: disease
+      label: atherosclerosis
+      id: MONDO:0005311
+    quote: Furthermore, we investigated the effect of narciclasine on high-fat diet-fed ApoE−/− mice.
+contexts:
+- context_id: ctx_plaque
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: carotid artery segment
+    id: UBERON:0005396
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: atherosclerosis
+    id: MONDO:0005311
+- context_id: ctx_huvec
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    label: endothelial cell of umbilical vein
+    id: CL:0002618
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_mouse_aorta
+  taxon: NCBITaxon:10090
+  model_id: m_apoe
+  anatomy:
+  - kind: anatomy
+    label: aorta
+    id: UBERON:0000947
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_cellfree
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: cell_free
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC13589088.e01
+  locator: Fig. 2A-2C
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_plaque
+  reported_n: 9
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13589088.e02
+  locator: Fig. 3D
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_plaque
+  reported_n: 9
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13589088.e03
+  locator: Fig. 6J-6L
+  assay: OBI:0000923
+  design: controlled_laboratory_experiment
+  context_id: ctx_cellfree
+  reported_n: 1
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+    dose:
+      min: 0.15
+      max: 10
+      unit: uM
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13589088.e04
+  locator: Fig. 7A, 7B
+  assay: UNRESOLVED:endothelial tube formation assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_huvec
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13589088.e05
+  locator: Fig. 7C
+  assay: UNRESOLVED:quantitative reverse transcription PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_huvec
+  reported_n: 4
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13589088.e06
+  locator: Fig. 7D-7F
+  assay: UNRESOLVED:immunofluorescence staining
+  design: controlled_laboratory_experiment
+  context_id: ctx_huvec
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13589088.e07
+  locator: Fig. 8A, 8B
+  assay: UNRESOLVED:Oil Red O staining of whole aorta
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_aorta
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+    delivery:
+      mode: systemic
+- experiment_id: PMC13589088.e08
+  locator: Fig. 8C-8F
+  assay: UNRESOLVED:histological staining of aortic root sections
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_aorta
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+    delivery:
+      mode: systemic
+- experiment_id: PMC13589088.e09
+  locator: Fig. 8G
+  assay: UNRESOLVED:quantitative reverse transcription PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_aorta
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+    delivery:
+      mode: systemic
+- experiment_id: PMC13589088.e10
+  locator: Fig. 8H-8K
+  assay: UNRESOLVED:immunohistochemical staining
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_aorta
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+    delivery:
+      mode: systemic
