@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13315798"
+kind: research
+pmid: "42020400"
+pmcid: "PMC13315798"
+doi: "10.1038/s41467-026-72022-6"
+title: "The GFI1-FOXO1 axis regulates NK cell maturation and function"
+year: 2026
+journal: "Nature Communications"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
