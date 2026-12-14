@@ -1,0 +1,400 @@
+schema_version: '0.4'
+paper_id: PMC13534394
+claims:
+- claim_id: PMC13534394.c01
+  subject:
+    kind: measured_outcome
+    label: numbers and frequencies of ILC1, ILC2 and ILC3
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: preterm birth
+    description: birth before 37 completed weeks of gestation
+  direction: 'null'
+  context_id: ctx_milk
+  comparison:
+    type: two_group
+    comparator:
+      label: infants born at term
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e01
+  notes: Adjusted for maternal age; held at every time point in breast milk (colostrum, transitional and early mature milk) and in maternal blood at day 3. Nine preterm and up to 20 term mother-infant pairs.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1C
+    quote: Preterm birth, adjusted for maternal age, did not alter ILCs 1-3 frequencies and absolute cell numbers at any time point in neither breast milk (Fig.
+- claim_id: PMC13534394.c02
+  subject:
+    kind: measured_outcome
+    label: numbers of ILC1, ILC2 and ILC3 in breast milk
+  predicate: differs_between
+  object:
+    kind: other
+    label: transitional and early mature breast milk
+    description: milk collected at day 8 and day 13 postpartum, against colostrum at day 3
+  direction: decrease
+  context_id: ctx_milk
+  comparison:
+    type: time_course
+    time:
+      min: 3
+      max: 13
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e02
+  notes: One-factor repeated measures ANOVA across colostrum, transitional and early mature milk; the text gives no p value for the fall.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: The cell count of all ILC groups decreased significantly during the first two weeks of life (Fig.
+- claim_id: PMC13534394.c03
+  subject:
+    kind: phenotype
+    label: pre-pregnancy body mass index
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: number of ILC1 in colostrum
+  direction: increase
+  context_id: ctx_milk
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: maternal age
+      description: age of the mother at delivery
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e03
+  reported_stats:
+    ci:
+      low: 49.68
+      high: 362.1
+      level: 95
+    p_at_most: 0.05
+  magnitude: median regression coefficient 205.89 cells
+  notes: Median regression adjusted for maternal age. The same table reports positive associations of pre-pregnancy BMI with mean ILC2 and with ILC3 in maternal blood.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Significant positive associations were found between ppBMI and ILC1 in colostrum, for ILC2 mean, and ILC3 in maternal blood, respectively.
+- claim_id: PMC13534394.c04
+  subject:
+    kind: phenotype
+    label: gestational weight gain
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: number of ILC3 in colostrum
+  direction: decrease
+  context_id: ctx_milk
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: maternal age
+      description: age of the mother at delivery
+    - kind: phenotype
+      label: pre-pregnancy body mass index
+    - kind: other
+      label: gestational age
+      description: gestational age at delivery
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e03
+  reported_stats:
+    ci:
+      low: -12.01
+      high: -1.4
+      level: 95
+    p_at_most: 0.05
+  magnitude: median regression coefficient -6.71 cells
+  notes: The only significant weight-gain association in the table; all other weight-gain coefficients cross zero.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Significant positive associations were found between ppBMI and ILC1 in colostrum, for ILC2 mean, and ILC3 in maternal blood, respectively.
+- claim_id: PMC13534394.c05
+  subject:
+    kind: measured_outcome
+    label: number of ILC1 in colostrum
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005406
+    label: gestational diabetes
+  direction: increase
+  context_id: ctx_milk
+  comparison:
+    type: two_group
+    comparator:
+      label: mothers without gestational diabetes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e04
+  reported_stats:
+    p_value: 0.0125
+  notes: Seven mothers with gestational diabetes against 20 without, colostrum at day 3. A median regression adjusted for maternal age, pre-pregnancy BMI and gestational age gave a coefficient of 3844.40 cells (95% CI 613.43 to 7075.37).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: GDM was associated with an increase in absolute number of all three ILC populations in colostrum (ILC1 p = 0.0125; ILC2 p = 0.0109; ILC3 p = 0.0085) (Fig.
+- claim_id: PMC13534394.c06
+  subject:
+    kind: measured_outcome
+    label: number of ILC2 in colostrum
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005406
+    label: gestational diabetes
+  direction: increase
+  context_id: ctx_milk
+  comparison:
+    type: two_group
+    comparator:
+      label: mothers without gestational diabetes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e04
+  reported_stats:
+    p_value: 0.0109
+  notes: Adjusted median regression coefficient 49.25 cells (95% CI 11.46 to 87.03).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: GDM was associated with an increase in absolute number of all three ILC populations in colostrum (ILC1 p = 0.0125; ILC2 p = 0.0109; ILC3 p = 0.0085) (Fig.
+- claim_id: PMC13534394.c07
+  subject:
+    kind: measured_outcome
+    label: number of ILC3 in colostrum
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005406
+    label: gestational diabetes
+  direction: increase
+  context_id: ctx_milk
+  comparison:
+    type: two_group
+    comparator:
+      label: mothers without gestational diabetes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e04
+  reported_stats:
+    p_value: 0.0085
+  notes: Adjusted median regression coefficient 170.85 cells (95% CI 41.34 to 300.36). Frequencies of ILCs among CD45-positive cells in milk did not differ, and no differences were seen in transitional or early mature milk.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: GDM was associated with an increase in absolute number of all three ILC populations in colostrum (ILC1 p = 0.0125; ILC2 p = 0.0109; ILC3 p = 0.0085) (Fig.
+- claim_id: PMC13534394.c08
+  subject:
+    kind: measured_outcome
+    label: frequency of ILC1 among CD45-positive blood cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005406
+    label: gestational diabetes
+  direction: decrease
+  context_id: ctx_mblood
+  comparison:
+    type: two_group
+    comparator:
+      label: mothers without gestational diabetes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e05
+  reported_stats:
+    p_value: 0.0408
+  notes: Absolute ILC numbers in maternal blood did not differ between the groups; only the ILC1 frequency did, and it was lower in the gestational diabetes group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: The group without GDM showed higher frequencies of ILC1 in maternal blood (p = 0.0408 (Fig.
+- claim_id: PMC13534394.c09
+  subject:
+    kind: protein
+    id: ENSG00000170989
+    label: S1PR1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005406
+    label: gestational diabetes
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: cord blood T cells from mothers without gestational diabetes in pure culture
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e06
+  reported_stats:
+    p_value: 0.0104
+  notes: Proportion of S1PR1-positive CD3 T cells in pure culture; the same pattern held for CD8 (p = 0.0169) and CD4 (p = 0.0223) subsets. In co-culture with milk ILCs the S1PR1 median fluorescence intensity on CD4 T cells was instead lower in the gestational diabetes group (p = 0.003).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A, Fig. 3B, Fig. 3C
+    quote: The proportion of S1PR1-positive CD3 + T cells was significantly higher in the pure culture of the GDM group than in the control group (p = 0.0104; A).
+- claim_id: PMC13534394.c10
+  subject:
+    kind: protein
+    id: ENSG00000163599
+    label: CTLA4
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005406
+    label: gestational diabetes
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: cord blood T cells from mothers without gestational diabetes in pure culture
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e06
+  reported_stats:
+    p_value: 0.0008
+  notes: Proportion of CTLA-4-positive CD3 T cells in pure culture, with the same trend in co-culture (p = 0.118).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3G
+    quote: The proportion of CTLA-4-expressing CD3 + T cells was significantly increased in the GDM group compared with the control group in pure cultures (p = 0.0008) and showed a similar trend in co-cultures (p = 0.118; G).
+- claim_id: PMC13534394.c11
+  subject:
+    kind: protein
+    id: ENSG00000163599
+    label: CTLA4
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005406
+    label: gestational diabetes
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: cord blood CD8 T cells from mothers without gestational diabetes in pure culture
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e06
+  reported_stats:
+    p_value: 0.0063
+  notes: The CD8 subset moved the other way from the bulk CD3 population in the same cultures; trend in co-culture p = 0.0864.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3H
+    quote: In contrast, the proportion of CTLA-4-expressing CD3 + CD8+ T cells was significantly decreased in the pure cultures of the GDM group compared with the control group (p = 0.0063), with a similar trend observed in co-cultures (p = 0.0864; H).
+- claim_id: PMC13534394.c12
+  subject:
+    kind: protein
+    id: ENSG00000188389
+    label: PDCD1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005406
+    label: gestational diabetes
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: cord blood CD8 T cells from mothers without gestational diabetes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e06
+  reported_stats:
+    p_value: 0.0017
+  notes: Proportion of PD-1-positive CD8 T cells, lower in the gestational diabetes group in pure culture and also in co-culture (p = 0.0373); the PD-1 median fluorescence intensity was lower in pure culture as well (p = 0.0276).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3J, Fig. 3K
+    quote: The proportion of PD-1-expressing CD3 + CD8+ T cells was significantly reduced in the GDM group compared with the control group in both pure cultures (p = 0.0017) and co-cultures (p = 0.0373; J).
+- claim_id: PMC13534394.c13
+  subject:
+    kind: protein
+    id: ENSG00000134460
+    label: IL2RA
+  predicate: differs_between
+  object:
+    kind: other
+    label: co-culture with breast milk-derived ILCs
+    description: cord blood T cells cultured together with ILCs isolated from breast milk
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: the same T cells in pure culture
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13534394.e06
+  reported_stats:
+    p_value: 0.047
+  notes: Proportion of CD25-positive CD3 T cells within the gestational diabetes group. In the control group the same shift reached significance for CD8 T cells (p = 0.0374), and CD25-positive CD8 T cells were higher in the gestational diabetes co-culture than in the control co-culture (p = 0.0234). Figure 4 summarises these directions and adds no new measurement.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D, Fig. 3E
+    quote: In the GDM group, the proportion of CD25-positive CD3 + T cells was significantly higher in co-culture than in pure culture (p = 0.047; D).
