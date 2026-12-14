@@ -1,0 +1,321 @@
+schema_version: '0.4'
+paper_id: PMC13478253
+claims:
+- claim_id: PMC13478253.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: oncolytic HSV1716 carrying dsRed
+      description: HSV1716-dsRed at a multiplicity of infection of 1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viability of tumour cell lines
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: mock-infected cells of the same line
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13478253.e01
+  notes: Over 48 hours the myeloma lines RPMI8226 and MM1S lost viability faster and carried more dsRed and viral gE than the solid tumour lines 786-O and SKOV3. The legend gives mean and SD of three independent experiments and no test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A, Figure 1B
+    quote: The multiple myeloma lines RPMI8226 and MM1S exhibited faster viability loss and higher dsRed and gE expression than the solid cancer lines 786-O and SKOV3.
+- claim_id: PMC13478253.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: oncolytic HSV1716 carrying dsRed
+      description: HSV1716-dsRed at a multiplicity of infection of 1 for 24 hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surface MICA and MICB on tumour cells
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: mock-infected cells of the same line
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13478253.e02
+  notes: MICA/B fell on all four lines. In the same panel ULBP fell on 786-O and SKOV3, CD155 fell on both myeloma lines, and CD112 rose slightly on the myeloma lines only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Additionally, MICA/B was downregulated across all tested lines, while ULBP decreased on 786-O and SKOV3.
+- claim_id: PMC13478253.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: oncolytic HSV1716 carrying dsRed
+      description: HSV1716-dsRed at a multiplicity of infection of 1 for 24 hours
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: surface HLA class I on tumour cells
+  direction: 'null'
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: mock-infected cells of the same line
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13478253.e02
+  notes: The authors contrast stable class I levels with the significant movement of the other ligands in the same panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: While HLA-A/B/C levels remained stable, other ligands were significantly modulated.
+- claim_id: PMC13478253.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HSV1716 infection of the target cells
+      description: target cells infected with HSV1716-dsRed at a multiplicity of infection of 1 for 24 hours before a four hour co-culture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD107a degranulation by NK cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: mock-infected target cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13478253.e03
+  magnitude: approximately three-fold
+  notes: IFN-gamma and TNF secretion roughly doubled in the same assay. The figure legend reports no statistical test for this panel and gives no donor number.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Degranulation increased approximately three-fold against infected cells, while cytokine secretion doubled.
+- claim_id: PMC13478253.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HSV1716 infection of the target cells
+      description: degranulating NK cells scored after co-culture with infected rather than mock-infected targets
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surface CD16 on degranulating NK cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells degranulating against mock-infected targets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13478253.e04
+  notes: The same comparison showed modest loss of TIM3 and a rise in KIR across all target lines, with DNAM1, NKp46 and TIGIT up against the infected myeloma lines but DNAM1 and NKG2D down against infected 786-O cells. Five to six donors were analysed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B, Figure 2C
+    quote: We observed a significant activation-induced decrease in CD16 expression, accompanied by modest downregulation of TIM3 and increase in KIR expression on NK cells degranulating against all target cells.
+- claim_id: PMC13478253.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with HSV1716-infected target cells
+      description: NK cells put on HSV1716-infected RPMI8226 or 786-O cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: HSV1716 viral DNA copies in NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells given conditioned medium or viral supernatant without target cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13478253.e06
+  notes: Low viral titres were still detected without target-cell contact, so the authors read cell-to-cell contact as raising the load rather than as the only route of infection.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: NK cells expressed dsRed as early as 8 hours post-co-culture with HSV1716-infected targets.
+- claim_id: PMC13478253.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: direct inoculation of NK cells with HSV1716
+      description: virus given straight to NK cells at a multiplicity of infection of 1 or 10, or as conditioned medium
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: dsRed expression in NK cells
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells co-cultured with HSV1716-infected target cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13478253.e05
+  notes: NK cells on infected targets carried dsRed from eight hours, while directly inoculated cells carried none; the authors give no test for the comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Conversely, NK cells cultured in CM or directly inoculated with the virus (MOI 1 or 10) showed no dsRed expression (Figure 3B).
+- claim_id: PMC13478253.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HSV1716 infection of NK cells
+      description: NK cells scored as infected after co-culture with HSV1716-infected target cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD69 CD25 and DNAM1 on NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: mock-infected NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13478253.e07
+  notes: CD16 went down on the same infected cells. Four donors; the legend gives no test. The entry receptor panel found HVEM undetectable and PILR alpha and CD112 slightly raised after co-culture with infected targets.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: Finally, infected NK cells exhibited an activated phenotype, characterized by the upregulation of CD69, CD25, and DNAM1, and the downregulation of CD16 (Figure 3E).
+- claim_id: PMC13478253.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HSV1716 infection of NK cells
+      description: NK cells co-cultured 24 hours with infected 786-O cells, then isolated and put on uninfected targets
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: killing of uninfected 786-O target cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected NK cells from the same donors
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13478253.e08
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: equal
+  notes: This is the paper's title finding. Six donors in triplicate across three independent experiments, read as loss of mKate2 fluorescence over 24 hours and tested by two-way ANOVA; the impairment was significant only at the higher effector-to-target ratios.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: We found that infected NK cells were significantly less effective at killing compared to uninfected controls.
+- claim_id: PMC13478253.c10
+  subject:
+    kind: measured_outcome
+    label: global transcriptional profile of NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: HSV1716-infected NK cells
+    description: dsRed-positive NK cells sorted after co-culture with infected 786-O cells
+  direction: not_stated
+  context_id: ctx_nk
+  comparison:
+    type: multi_level
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13478253.e09
+  notes: Infected cells formed their own UMAP cluster in both donors, while tumour-exposed and baseline NK cells overlapped, so tumour contact alone did not reprogramme the cells. Two donors, Harmony-integrated single-cell data.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: UMAP projection revealed that HSV1716-infected NK cells formed a transcriptionally distinct cluster separated from tumor-exposed and baseline NK cells across both donors, indicating substantial transcriptional remodeling induced by HSV1716 infection.
+- claim_id: PMC13478253.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HSV1716 infection of NK cells
+      description: dsRed-positive NK cells sorted after co-culture with infected 786-O cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: expression of five canonical NK effector genes
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: multi_level
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13478253.e09
+  notes: The heatmap shows average normalised expression against tumour-exposed and baseline NK cells, with tumour-exposed cells in between and some donor-to-donor variation; no per-gene test is given for this panel. The authors argue the change is not explained by cell death, since infected cells had lower mitochondrial content and lower pro-apoptotic gene expression.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: Infected NK cells displayed reduced expression of canonical NK effector-associated genes, including GZMB, PRF1, GNLY, NCR1, and NCR3, compared with tumor-exposed and baseline NK cells (Figure 5C).
