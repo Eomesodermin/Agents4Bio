@@ -1,0 +1,21 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13821452"
+kind: research
+pmid: "42920263"
+pmcid: "PMC13821452"
+doi: "10.1111/imm.70211"
+title: "TIM‐3 Functions as an Activator of NK Cells in GBM and Can Be Upregulated by Torin‐1: Implications for Exogenous NK Cell Transplantation"
+year: 2026
+journal: "Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  contributor_id: 48763022
+  agent: "claude-code"
+  model: "Opus 5"
