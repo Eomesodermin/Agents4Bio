@@ -1,0 +1,227 @@
+schema_version: '0.4'
+paper_id: PMC13506782
+models: []
+contexts:
+- context_id: ctx_pbmc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:2000001
+    label: peripheral blood mononuclear cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+- context_id: ctx_mono
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000860
+    label: classical monocyte
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+- context_id: ctx_nk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+- context_id: ctx_kp
+  taxon: NCBITaxon:573
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  strain_or_population: ME28324 blood-culture isolate
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_kv
+  taxon: NCBITaxon:244366
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  strain_or_population: ME10423 blood-culture isolate
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+experiments:
+- experiment_id: PMC13506782.e01
+  locator: Figure 1A, Figure 1B
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_pbmc
+  reported_n: 4
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE333704
+  datasets:
+  - dataset_id: GSE333704
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA-seq of PBMCs from two septic patients and two healthy controls
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13506782.e02
+  locator: Figure 1C, Figure 1D
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_pbmc
+  reported_n: 4
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE333704
+  datasets:
+  - dataset_id: GSE333704
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA-seq of PBMCs from two septic patients and two healthy controls
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13506782.e03
+  locator: Figure 2A, Figure 2B
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_pbmc
+  reported_n: 4
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE333704
+  datasets:
+  - dataset_id: GSE333704
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA-seq of PBMCs from two septic patients and two healthy controls
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13506782.e04
+  locator: Figure 2A, Figure 2B
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_nk
+  reported_n: 4
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE333704
+  datasets:
+  - dataset_id: GSE333704
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA-seq of PBMCs from two septic patients and two healthy controls
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13506782.e05
+  locator: Figure 3A
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_mono
+  reported_n: 4
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE333704
+  datasets:
+  - dataset_id: GSE333704
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA-seq of PBMCs from two septic patients and two healthy controls
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13506782.e06
+  locator: Figure 3B
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_pbmc
+  reported_n: 4
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE333704
+  datasets:
+  - dataset_id: GSE333704
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA-seq of PBMCs from two septic patients and two healthy controls
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13506782.e07
+  locator: Supplementary Figure 4
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_nk
+  reported_n: 4
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE333704
+  datasets:
+  - dataset_id: GSE333704
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA-seq of PBMCs from two septic patients and two healthy controls
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13506782.e08
+  locator: Table 2
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_kp
+  reported_n: 1
+  reported_unit: population
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: PRJNA1451411
+    repository: NCBI BioProject
+    use: deposited
+    described_as: whole-genome sequences of the two Klebsiella bloodstream isolates
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13506782.e09
+  locator: Table 2
+  assay: OBI:0002117
+  design: cross_sectional
+  context_id: ctx_kv
+  reported_n: 1
+  reported_unit: population
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: PRJNA1451411
+    repository: NCBI BioProject
+    use: deposited
+    described_as: whole-genome sequences of the two Klebsiella bloodstream isolates
+    source_kind: repository
+    locatable: true
