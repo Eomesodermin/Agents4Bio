@@ -1,0 +1,35 @@
+schema_version: "0.4"
+paper_id: "PMC10512627"
+models: []
+contexts:
+  - context_id: ctx_pbmc
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0000178", label: blood}
+    cell_type:
+      - {kind: cell_type, id: "CL:0000842", label: "mononuclear leukocyte"}
+    model_system: human_in_vivo
+    strain_or_population: "Mount Sinai cohort of 341 participants with and without persistent asthma, mostly children"
+    sex: mixed
+    age_or_stage: "children and adolescents, median age 13 years"
+    disease_state: null
+  - context_id: ctx_nasal
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0001826", label: "nasal cavity mucosa"}
+    cell_type: []
+    model_system: human_in_vivo
+    strain_or_population: "nasal brushings from 292 of the 341 cohort participants"
+    sex: mixed
+    age_or_stage: "children and adolescents, median age 13 years"
+    disease_state: null
+experiments:
+  - {experiment_id: e01, locator: "Table 1", assay: "UNRESOLVED:spirometry", design: case_control, context_id: ctx_pbmc, reported_n: 340, reported_unit: patient, data_availability: {kind: deposited_accession, accession_or_file: "syn51061925"}}
+  - {experiment_id: e02, locator: "Fig. 2", assay: "OBI:0001177", design: case_control, context_id: ctx_pbmc, reported_n: 341, reported_unit: patient, datasets: [{dataset_id: "syn51061925", repository: "Synapse", use: deposited, described_as: "PBMC and nasal RNA sequencing read count tables", source_kind: repository, locatable: true}], data_availability: {kind: deposited_accession, accession_or_file: "syn51061925"}}
+  - {experiment_id: e03, locator: "Results, PBMC WGCNA module enrichment", assay: "UNRESOLVED:gene co-expression network analysis", design: case_control, context_id: ctx_pbmc, reported_n: 228, reported_unit: patient, data_availability: {kind: deposited_accession, accession_or_file: "syn51061925"}}
+  - {experiment_id: e04, locator: "Fig. 3", assay: "UNRESOLVED:probabilistic causal network key driver analysis", design: case_control, context_id: ctx_pbmc, reported_n: 341, reported_unit: patient, data_availability: {kind: deposited_accession, accession_or_file: "syn51061925"}}
+  - {experiment_id: e05, locator: "Fig. 4", assay: "UNRESOLVED:probabilistic causal network key driver analysis", design: case_control, context_id: ctx_pbmc, reported_n: 341, reported_unit: patient, data_availability: {kind: deposited_accession, accession_or_file: "syn51061925"}}
+  - {experiment_id: e06, locator: "Results, nasal cellular deconvolution", assay: "UNRESOLVED:cell type deconvolution of bulk RNA sequencing", design: case_control, context_id: ctx_nasal, reported_n: 292, reported_unit: patient, data_availability: {kind: deposited_accession, accession_or_file: "syn51061925"}}
+  - {experiment_id: e07, locator: "Additional file 2: Fig. S1", assay: "UNRESOLVED:gene co-expression network analysis", design: case_control, context_id: ctx_nasal, reported_n: 292, reported_unit: patient, data_availability: {kind: deposited_accession, accession_or_file: "syn51061925"}}
+  - {experiment_id: e08, locator: "Results, nasal key driver analysis", assay: "UNRESOLVED:probabilistic causal network key driver analysis", design: case_control, context_id: ctx_nasal, reported_n: 292, reported_unit: patient, data_availability: {kind: deposited_accession, accession_or_file: "syn51061925"}}
+  - {experiment_id: e09, locator: "Fig. 5", assay: "UNRESOLVED:causal mediation analysis", design: case_control, context_id: ctx_pbmc, reported_n: 292, reported_unit: patient, data_availability: {kind: deposited_accession, accession_or_file: "syn51061925"}}
