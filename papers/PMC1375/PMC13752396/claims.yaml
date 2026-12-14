@@ -1,0 +1,886 @@
+schema_version: '0.4'
+paper_id: PMC13752396
+claims:
+- claim_id: PMC13752396.c01
+  subject:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  direction: present
+  context_id: ctx_aorta
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e01
+  notes: NKG7 and GNLY were the marker genes the authors used to call the ILC/NK lineage (948 cells); the dot plot and feature plots show NKG7 expression confined to that lineage. No quantitative comparison of NKG7 levels is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, Figure 1D
+    quote: The identity of each major lineage was confirmed by canonical marker gene expression, including MS4A1 and CD79A for B cells, CD3D and CD4 for CD4+ T cells, NKG7 and GNLY for ILC/NK cells, C1QA and FOLR2 for myeloid cells, PECAM1 and VWF for endothelial cells, and DCN and MYH11 for stromal cells (Figure 1C,D).
+- claim_id: PMC13752396.c02
+  subject:
+    kind: gene_set
+    label: genes differentially expressed in AAA myeloid cells
+    defined_as: genes differentially expressed between AAA and control myeloid cells in the lineage-level pseudo-bulk analysis (FDR < 0.2, absolute log2 fold-change > 0.5)
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0001816
+    label: cytokine production
+  direction: increase
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: background gene set
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e02
+  notes: GO biological-process overrepresentation analysis of lineage-specific DEGs, background the full set of tested genes, p < 0.05 and q < 0.2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F, Figure 2C, Figure 2D
+    quote: 'GO enrichment analysis of lineage‐specific DEGs highlighted distinct biological processes activated in each compartment: myeloid cells showed marked enrichment in immune response activation and cytokine production pathways, stromal cells in extracellular matrix organization and cell‐substrate adhesion, and endothelial cells in cell migration‐related processes (Figures 1F and 2C,D).'
+- claim_id: PMC13752396.c03
+  subject:
+    kind: gene_set
+    label: genes differentially expressed in AAA stromal cells
+    defined_as: genes differentially expressed between AAA and control stromal cells in the lineage-level pseudo-bulk analysis (FDR < 0.2, absolute log2 fold-change > 0.5)
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0030198
+    label: extracellular matrix organization
+  direction: increase
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: background gene set
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F, Figure 2D
+    quote: 'GO enrichment analysis of lineage‐specific DEGs highlighted distinct biological processes activated in each compartment: myeloid cells showed marked enrichment in immune response activation and cytokine production pathways, stromal cells in extracellular matrix organization and cell‐substrate adhesion, and endothelial cells in cell migration‐related processes (Figures 1F and 2C,D).'
+- claim_id: PMC13752396.c04
+  subject:
+    kind: measured_outcome
+    label: proportion of B cells among aortic wall cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005350
+    label: abdominal aortic aneurysm
+  direction: increase
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: control aortic tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e03
+  notes: Composition comparison across 12 AAA and 3 control samples; the text gives no test statistic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, Figure 3B
+    quote: In AAA tissues, B cell proportions were notably elevated, while stromal and endothelial cell proportions were substantially reduced; notably, the overall proportion of myeloid cells remained broadly comparable between AAA and control groups (Figure 3A,B).
+- claim_id: PMC13752396.c05
+  subject:
+    kind: measured_outcome
+    label: proportion of stromal cells among aortic wall cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005350
+    label: abdominal aortic aneurysm
+  direction: decrease
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: control aortic tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, Figure 3B
+    quote: In AAA tissues, B cell proportions were notably elevated, while stromal and endothelial cell proportions were substantially reduced; notably, the overall proportion of myeloid cells remained broadly comparable between AAA and control groups (Figure 3A,B).
+- claim_id: PMC13752396.c06
+  subject:
+    kind: measured_outcome
+    label: proportion of myeloid cells among aortic wall cells
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005350
+    label: abdominal aortic aneurysm
+  direction: 'null'
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: control aortic tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e03
+  notes: The authors describe overall myeloid abundance as broadly comparable between AAA and control; no test statistic is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, Figure 3B
+    quote: In AAA tissues, B cell proportions were notably elevated, while stromal and endothelial cell proportions were substantially reduced; notably, the overall proportion of myeloid cells remained broadly comparable between AAA and control groups (Figure 3A,B).
+- claim_id: PMC13752396.c07
+  subject:
+    kind: measured_outcome
+    label: abundance of NLRP3-positive inflammatory macrophages
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005350
+    label: abdominal aortic aneurysm
+  direction: increase
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: control aortic tissue
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e05
+  magnitude: 102 M08_Mph_NLRP3 cells in AAA tissue and 0 in control tissue
+  notes: Cell counts pooled across samples; the authors state elsewhere that donor-level distribution of this subset could not be analysed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3H
+    quote: We discovered a rare discrete macrophage cluster positive for NLRP3, IL1B, and CASP1 that solely existed in AAA tissues (n = 102, AAA = 102, Control = 0); we labeled it M08_Mph_NLRP3 as a AAA‐enriched inflammatory macrophage subtype.
+- claim_id: PMC13752396.c08
+  subject:
+    kind: measured_outcome
+    label: abundance of FOLR2-positive tissue-resident macrophages
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005350
+    label: abdominal aortic aneurysm
+  direction: decrease
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: control aortic tissue
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e05
+  magnitude: 2232 M09_Mph_FOLR2 cells in control tissue and 691 in AAA tissue
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3H
+    quote: The M09_Mph_FOLR2 subset was highly abundant within control tissues, with 2232 resident cells versus merely 691 cells found in AAA specimens; in sharp contrast, M08_Mph_NLRP3 cells could only be observed in aneurysm lesions (Figure 3H).
+- claim_id: PMC13752396.c09
+  subject:
+    kind: gene
+    id: ENSG00000162711
+    label: NLRP3
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000235
+    label: macrophage
+  direction: present
+  context_id: ctx_aorta
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e05
+  notes: NLRP3, IL1B and CASP1 define the M08_Mph_NLRP3 myeloid subcluster in the marker dot heatmap.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3H, Figure 3J
+    quote: We discovered a rare discrete macrophage cluster positive for NLRP3, IL1B, and CASP1 that solely existed in AAA tissues (n = 102, AAA = 102, Control = 0); we labeled it M08_Mph_NLRP3 as a AAA‐enriched inflammatory macrophage subtype.
+- claim_id: PMC13752396.c10
+  subject:
+    kind: measured_outcome
+    label: activity of reference cellular module CM12
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005350
+    label: abdominal aortic aneurysm
+  direction: increase
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: control aortic tissue
+  significance: nominal
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13752396.e06
+  reported_stats:
+    p_value:
+      value: 0.03
+      relation: equal
+  notes: Wilcoxon rank-sum test across 12 reference modules without multiple-testing correction; the authors say the nominal p value should be read with caution.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Among all CMs, CM12 showed a trend toward higher activity in AAA compared to controls (p = 0.030), while CM01 exhibited a trend toward reduced activity in AAA, though no significant differences were observed (p = 0.071) (Figure 4B).
+- claim_id: PMC13752396.c11
+  subject:
+    kind: measured_outcome
+    label: activity of reference cellular module CM01
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005350
+    label: abdominal aortic aneurysm
+  direction: 'null'
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: control aortic tissue
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e06
+  reported_stats:
+    p_value:
+      value: 0.071
+      relation: equal
+  notes: The authors describe a trend toward lower CM01 activity in AAA that did not reach significance.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Among all CMs, CM12 showed a trend toward higher activity in AAA compared to controls (p = 0.030), while CM01 exhibited a trend toward reduced activity in AAA, though no significant differences were observed (p = 0.071) (Figure 4B).
+- claim_id: PMC13752396.c12
+  subject:
+    kind: measured_outcome
+    label: activity of discovery module DM03
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: activity of reference cellular module CM01
+  direction: increase
+  context_id: ctx_aorta
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e07
+  magnitude: r = 0.70
+  notes: Spearman correlation of module activity scores across the 15 samples; no p value is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4G
+    quote: We also detected a marked positive linear association between activity scores of CM01 and DM03 (r = 0.70); such consistent correlation further validates that both analyses converge on the same homeostatic program anchored by FOLR2+ macrophages.
+- claim_id: PMC13752396.c13
+  subject:
+    kind: measured_outcome
+    label: activity of discovery module DM01
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: activity of reference cellular module CM12
+  direction: increase
+  context_id: ctx_aorta
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e07
+  magnitude: r = 0.78
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4G
+    quote: Conversely, CM12 activity showed strong positive correlations with DM01 (r = 0.78) and DM04 (r = 0.61), both of which are AAA‐dominant modules containing M08_Mph_NLRP3 as a key component.
+- claim_id: PMC13752396.c14
+  subject:
+    kind: gene
+    id: ENSG00000165457
+    label: FOLR2
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005350
+    label: abdominal aortic aneurysm
+  direction: decrease
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: control aortic tissue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e08
+  notes: Pseudo-bulk DESeq2 within the M09_Mph_FOLR2 subset at the relaxed FDR < 0.2 threshold the authors used because only three control samples were available.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: In M09_Mph_FOLR2, AAA was associated with significant downregulation of canonical homeostatic markers including FOLR2, LYVE1, and TIMD4, alongside upregulation of inflammatory mediators, indicating functional reprogramming of tissue‐resident macrophages in the aneurysmal microenvironment.
+- claim_id: PMC13752396.c15
+  subject:
+    kind: gene_set
+    label: M08_Mph_NLRP3 macrophage signature
+    defined_as: genes significantly upregulated in the M08_Mph_NLRP3 single-cell subtype relative to all other subtypes (FDR < 0.05, log2 fold-change > 1)
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005350
+    label: abdominal aortic aneurysm
+  direction: increase
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: control aortic tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e09
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: GSVA deconvolution score in three pooled, batch-corrected microarray cohorts (111 AAA, 18 control); significant in all five enrichment methods tried.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: Direct comparison of GSVA scores between AAA and control groups demonstrated highly significant elevation of the M08_Mph_NLRP3 signature in AAA (p < 0.0001), whereas the M09_Mph_FOLR2 signature did not reach statistical significance (p > 0.05) (Figure 5F).
+- claim_id: PMC13752396.c16
+  subject:
+    kind: gene_set
+    label: M09_Mph_FOLR2 macrophage signature
+    defined_as: genes significantly upregulated in the M09_Mph_FOLR2 single-cell subtype relative to all other subtypes (FDR < 0.05, log2 fold-change > 1)
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005350
+    label: abdominal aortic aneurysm
+  direction: 'null'
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: control aortic tissue
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e09
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: above
+  notes: The authors attribute the null result to marker genes such as C1QA, MRC1 and CD163 being shared with other macrophage subsets rather than to absence of the biology.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: Direct comparison of GSVA scores between AAA and control groups demonstrated highly significant elevation of the M08_Mph_NLRP3 signature in AAA (p < 0.0001), whereas the M09_Mph_FOLR2 signature did not reach statistical significance (p > 0.05) (Figure 5F).
+- claim_id: PMC13752396.c17
+  subject:
+    kind: gene_set
+    label: I03_NK_GZMB natural killer cell signature
+    defined_as: genes significantly upregulated in the I03_NK_GZMB single-cell subtype relative to all other subtypes (FDR < 0.05, log2 fold-change > 1)
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005350
+    label: abdominal aortic aneurysm
+  direction: increase
+  context_id: ctx_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: control aortic tissue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e09
+  notes: GZMB-expressing NK cell signature; significantly elevated in AAA across multiple of the five deconvolution methods, with no per-method statistic given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C, Figure 5D
+    quote: Additional cell types significantly elevated in AAA across multiple methods included I03_NK_GZMB, M05_Mo_CD14, M07_Mph_FCN1, S01_Fb_PI16, and CD4T08_Treg, while M12_Mph_MT1X and S14_SMC_RERGL signatures showed higher estimated abundance in controls across multiple deconvolution methods (Figure 5C,D, Figure S6A).
+- claim_id: PMC13752396.c18
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16412
+      label: lipopolysaccharide
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000165457
+    label: FOLR2
+  direction: decrease
+  context_id: ctx_thp1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:60151
+        label: oxidised LDL
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000125538
+        label: IL1B
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated THP-1 macrophages
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e10
+  notes: Western blot; the authors report the strongest loss in the combined LPS, oxidised LDL and IL-1beta group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: According to the WB results, we found that after stimulation with OX‐LDL, pro‐IL‐1β and LPS, the homeostatic marker FOLR2 was significantly downregulated, and the downregulation was most obvious in the combined drug stimulation group.
+- claim_id: PMC13752396.c19
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16412
+      label: lipopolysaccharide
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000162711
+    label: NLRP3
+  direction: increase
+  context_id: ctx_thp1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:60151
+        label: oxidised LDL
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000125538
+        label: IL1B
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated THP-1 macrophages
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: In contrast, after drug stimulation, the expression levels of pathological markers, including NLRP3, pro‐IL‐1β, IL‐18, and Caspase‐1 of the inflammasome axis, as well as MMP8 and MMP9 related to matrix degradation, were increased, with the most significant upregulation in the combined stimulation group (Figure 6A).
+- claim_id: PMC13752396.c20
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16412
+      label: lipopolysaccharide
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000100985
+    label: MMP9
+  direction: increase
+  context_id: ctx_thp1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:60151
+        label: oxidised LDL
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000125538
+        label: IL1B
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated THP-1 macrophages
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B, Figure 6C, Figure 6D
+    quote: RT‐qPCR results were consistent with WB findings, confirming that the combined stimulation significantly upregulated the mRNA expression of NLRP3, IL‐1β, IL‐18, MMP8, and MMP9, and prominently downregulated the mRNA expression of FOLR2 (Figure 6B-D).
+- claim_id: PMC13752396.c21
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16412
+      label: lipopolysaccharide
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000150782
+    label: IL18
+  direction: increase
+  context_id: ctx_thp1
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated THP-1 macrophages
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e12
+  notes: IL-18 concentration in culture supernatant by ELISA; LPS, oxidised LDL and IL-1beta each raised it alone, with the highest level in the combined group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6E, Figure 6F
+    quote: Moreover, ELISA results showed that the levels of IL‐1β and IL‐18 were significantly increased following treatment with LPS, OX‐LDL, or IL‐1β compared with the control group, with the highest expression observed in the combined treatment group (Figure 6E,F).
+- claim_id: PMC13752396.c22
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16412
+      label: lipopolysaccharide
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of proliferating macrophages
+  direction: increase
+  context_id: ctx_thp1
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated THP-1 macrophages
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e13
+  - PMC13752396.e14
+  notes: EdU incorporation; the sentence cites both the Transwell and EdU panels but states only the proliferation result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6G, Figure 6H
+    quote: Our results demonstrated that stimulation with LPS, OX‐LDL, or IL‐1β significantly promoted macrophage proliferation, and this effect was most prominent in the combined stimulation group (Figure 6G,H).
+- claim_id: PMC13752396.c23
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:36006
+      label: icosapentaenoic acid
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSG00000137752
+    label: CASP1
+  direction: decrease
+  context_id: ctx_thp1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:36005
+        label: docosahexaenoic acid
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:16412
+        label: lipopolysaccharide
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated stimulated macrophages
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e15
+  notes: Omega-3 PUFA was given as a 1:1 eicosapentaenoic/docosahexaenoic acid mixture; oxidised LDL was left out of these experiments so that only NLRP3-dependent signals were tested.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: First, RT‐qPCR results showed that, similar to MCC950, ω‐3 PUFA markedly suppressed the transcriptional upregulation of caspase‐1, IL‐1β, IL‐18, and GSDMD induced by combined stimulation.
+- claim_id: PMC13752396.c24
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:36006
+      label: icosapentaenoic acid
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSG00000104518
+    label: GSDMD
+  direction: decrease
+  context_id: ctx_thp1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:36005
+        label: docosahexaenoic acid
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:16412
+        label: lipopolysaccharide
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated stimulated macrophages
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7D
+    quote: First, RT‐qPCR results showed that, similar to MCC950, ω‐3 PUFA markedly suppressed the transcriptional upregulation of caspase‐1, IL‐1β, IL‐18, and GSDMD induced by combined stimulation.
+- claim_id: PMC13752396.c25
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:36006
+      label: icosapentaenoic acid
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000150782
+    label: IL18
+  direction: decrease
+  context_id: ctx_thp1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:36005
+        label: docosahexaenoic acid
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:16412
+        label: lipopolysaccharide
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated stimulated macrophages
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e16
+  notes: IL-18 concentration in culture supernatant by ELISA; MCC950 had the same effect.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7E, Figure 7F
+    quote: Furthermore, ELISA assays confirmed that the elevated secretion of mature IL‐1β and IL‐18 in the culture supernatant upon LPS + IL‐1β stimulation was significantly attenuated by ω‐3 PUFA and MCC950 (Figure 7E,F).
+- claim_id: PMC13752396.c26
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:36006
+      label: icosapentaenoic acid
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of migrated macrophages in a Transwell assay
+  direction: decrease
+  context_id: ctx_thp1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:36005
+        label: docosahexaenoic acid
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:16412
+        label: lipopolysaccharide
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated stimulated macrophages
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e17
+  notes: The authors describe the reversal of migration as partial.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7G
+    quote: Functionally, Transwell migration assays showed that, similar to MCC950, ω‐3 PUFA treatment partially reversed the enhanced migratory capacity of macrophages under inflammatory stimulation (Figure 7G).
+- claim_id: PMC13752396.c27
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:36006
+      label: icosapentaenoic acid
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of proliferating macrophages
+  direction: decrease
+  context_id: ctx_thp1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:36005
+        label: docosahexaenoic acid
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:16412
+        label: lipopolysaccharide
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated stimulated macrophages
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13752396.e18
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7H
+    quote: Similarly, EdU proliferation assays revealed that, similar to MCC950, ω‐3 PUFA treatment significantly reduced the increased proportion of proliferating macrophages observed in the LPS + IL‐1β group (Figure 7H).
