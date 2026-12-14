@@ -1,0 +1,465 @@
+schema_version: '0.4'
+paper_id: PMC12584368
+claims:
+- claim_id: PMC12584368.c01
+  subject:
+    kind: protein
+    label: EGFR
+    id: ENSG00000146648
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: other
+    label: MDA-MB-468 triple-negative breast cancer cells
+    description: the EGFR-high triple-negative breast cancer line MDA-MB-468
+  direction: increase
+  context_id: ctx_468
+  comparison:
+    type: two_group
+    comparator:
+      label: MCF-7 non-TNBC cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e01
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: 96.40 +/- 2.52% EGFR-positive cells against 12.64 +/- 3.51% in MCF-7
+  notes: Surface EGFR by flow cytometry; immunoblot and immunofluorescence in the same figure agree.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1B
+    quote: 1A, B) revealed a significantly higher proportion of EGFR-positive MDA-MB-468 (96.40 ± 2.52%) and MDA-MB-231 (82.25 ± 2.91%) cells than MCF-7 (12.64 ± 3.51%) cells (p < 0.0001) (Fig.
+- claim_id: PMC12584368.c02
+  subject:
+    kind: protein
+    label: EGFR
+    id: ENSG00000146648
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: other
+    label: MDA-MB-231 triple-negative breast cancer cells
+    description: the triple-negative breast cancer line MDA-MB-231
+  direction: increase
+  context_id: ctx_231
+  comparison:
+    type: two_group
+    comparator:
+      label: MCF-7 non-TNBC cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e02
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: 82.25 +/- 2.91% EGFR-positive cells against 12.64 +/- 3.51% in MCF-7
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1B
+    quote: 1A, B) revealed a significantly higher proportion of EGFR-positive MDA-MB-468 (96.40 ± 2.52%) and MDA-MB-231 (82.25 ± 2.91%) cells than MCF-7 (12.64 ± 3.51%) cells (p < 0.0001) (Fig.
+- claim_id: PMC12584368.c03
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: EGF
+      id: ENSG00000138798
+      taxon: NCBITaxon:9606
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proliferation of MDA-MB-468 cells
+  direction: increase
+  context_id: ctx_468
+  comparison:
+    type: dose_response
+    dose:
+      min: 12.5
+      max: 160
+      unit: ng/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e03
+  notes: PrestoBlue viability over 24 h, each EGF concentration compared with the 0 ng/mL control by Dunnett's test; the authors report the TNBC lines responding more than MCF-7.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: 2A, EGF treatment resulted in a dose-dependent increase in cell proliferation across all three cell lines.
+- claim_id: PMC12584368.c04
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: EGF
+      id: ENSG00000138798
+      taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of FAS-positive MDA-MB-468 cells
+  direction: decrease
+  context_id: ctx_468
+  comparison:
+    type: dose_response
+    dose:
+      min: 5
+      max: 20
+      unit: ng/mL
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: 90.0 +/- 1.0%, 79.3 +/- 3.2% and 75.7 +/- 4.1% FAS-positive cells at 5, 10 and 20 ng/mL EGF
+  notes: MCF-7 cells only fell significantly at the highest EGF concentration, so the effect is not specific to TNBC lines but is steeper in them.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: Figure 2B shows that EGF treatment significantly reduced the proportion of FAS-positive cells across all three cell lines.
+- claim_id: PMC12584368.c05
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: EGF
+      id: ENSG00000138798
+      taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of FAS-positive MDA-MB-231 cells
+  direction: decrease
+  context_id: ctx_231
+  comparison:
+    type: dose_response
+    dose:
+      min: 5
+      max: 20
+      unit: ng/mL
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: 90.6 +/- 2.1%, 81.7 +/- 2.1% and 80.7 +/- 1.6% FAS-positive cells at 5, 10 and 20 ng/mL EGF
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: Figure 2B shows that EGF treatment significantly reduced the proportion of FAS-positive cells across all three cell lines.
+- claim_id: PMC12584368.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proliferation of MDA-MB-468 cells
+  direction: decrease
+  context_id: ctx_468
+  comparison:
+    type: two_group
+    comparator:
+      label: EGF alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e06
+  magnitude: 94.11 +/- 3.80% of untreated control against 125.29 +/- 5.87% with EGF alone
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: EGF
+        id: ENSG00000138798
+        taxon: NCBITaxon:9606
+  notes: Simultaneous EGF and CBD for 48 h; CBD given after EGF as a pretreatment did not lower proliferation in this line.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: However, when EGF and CBD were applied simultaneously, cell proliferation significantly decreased in both the MDA-MB-468 and MDA-MB-231 cells (94.11 ± 3.80% and 92.19 ± 5.33%, respectively) compared with that in the EGF-only group (Fig.
+- claim_id: PMC12584368.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of FAS-positive MDA-MB-468 cells
+  direction: increase
+  context_id: ctx_468
+  comparison:
+    type: two_group
+    comparator:
+      label: EGF alone
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e07
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: 125.29 +/- 5.87% against 83.07 +/- 1.30% with EGF alone
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: EGF
+        id: ENSG00000138798
+        taxon: NCBITaxon:9606
+  notes: The 125.29 +/- 5.87% figure is the same number the paper gives for MDA-MB-468 proliferation after EGF in Fig. 3A, which may be a transcription slip in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: FAS expression was significantly higher in the mixed treatment group than in the EGF alone group in the MDA-MB-468 cells (125.29 ± 5.87% vs.
+- claim_id: PMC12584368.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of FAS-positive MDA-MB-231 cells
+  direction: increase
+  context_id: ctx_231
+  comparison:
+    type: two_group
+    comparator:
+      label: EGF alone
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e08
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: 105.91 +/- 3.55% against 81.17 +/- 1.16% with EGF alone
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: EGF
+        id: ENSG00000138798
+        taxon: NCBITaxon:9606
+  notes: MCF-7 cells moved the same way in the same panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: Similar trends were observed in MDA-MB-231 (105.91 ± 3.55% vs.
+- claim_id: PMC12584368.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+  predicate: decreases
+  object:
+    kind: protein
+    label: KRAS
+    id: ENSG00000133703
+    taxon: NCBITaxon:9606
+  direction: decrease
+  context_id: ctx_468
+  comparison:
+    type: two_group
+    comparator:
+      label: EGF pretreatment followed by CBD
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e09
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: EGF
+        id: ENSG00000138798
+        taxon: NCBITaxon:9606
+  notes: Immunoblot densitometry against beta-actin; PI3K and AKT moved the same way in this line, while MDA-MB-231 showed the KRAS change only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C, Fig. 3D
+    quote: The KRAS protein levels significantly increased in both TNBC cell lines following EGF pretreatment but decreased notably in the mixed treatment group (p < 0.0001 for MDA-MB-468 and p < 0.001 for MDA-MB-231) (Fig.
+- claim_id: PMC12584368.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viability of MDA-MB-468 cells after NK-92 coculture
+  direction: decrease
+  context_id: ctx_cc468
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated control cocultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e10
+  magnitude: 52.12 +/- 1.28% viability against 113.69 +/- 1.68% with EGF alone
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: EGF
+        id: ENSG00000138798
+        taxon: NCBITaxon:9606
+  notes: NK-92 effector cells at a 2 to 1 effector-to-target ratio for 24 h with 5 ng/mL EGF in the medium; viability was read on the adherent tumour fraction only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: Conversely, under CBD treatment, NK-92 cells significantly reduced the viability of TNBC cells in both MDA-MB-468 and MDA-MB-231 cells to 52.12 ± 1.28% and 65.59 ± 3.97%, respectively, compared with untreated controls (Fig.
+- claim_id: PMC12584368.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viability of MDA-MB-231 cells after NK-92 coculture
+  direction: decrease
+  context_id: ctx_cc231
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated control cocultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e11
+  magnitude: 65.59 +/- 3.97% viability against 105.07 +/- 4.35% with EGF alone
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: EGF
+        id: ENSG00000138798
+        taxon: NCBITaxon:9606
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: Conversely, under CBD treatment, NK-92 cells significantly reduced the viability of TNBC cells in both MDA-MB-468 and MDA-MB-231 cells to 52.12 ± 1.28% and 65.59 ± 3.97%, respectively, compared with untreated controls (Fig.
+- claim_id: PMC12584368.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+  predicate: increases
+  object:
+    kind: protein
+    label: CASP8
+    id: ENSG00000064012
+    taxon: NCBITaxon:9606
+  direction: increase
+  context_id: ctx_cc468
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated control cocultures
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12584368.e12
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: EGF
+        id: ENSG00000138798
+        taxon: NCBITaxon:9606
+  notes: Caspase-8 was undetectable in the control blot, so the fold change cannot be read off; cytochrome C and caspase-3 also rose in the same lanes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B, Fig. 4C
+    quote: Notably, the expression of caspase-8, a critical initiator of the extrinsic apoptosis pathway, was markedly increased (p < 0.0001) in the EGF/CBD treatment group but was undetectable in the control group (Fig.
