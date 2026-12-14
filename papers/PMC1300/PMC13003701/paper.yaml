@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13003701"
+kind: research
+pmid: "41776659"
+pmcid: "PMC13003701"
+doi: "10.1186/s13046-026-03672-z"
+title: "Mutant p53 epigenetically rewires CXCL10 to promote CD8+ T-cell infiltration and enhance the anti-PD-1 response in advanced prostate cancer"
+year: 2026
+journal: "Journal of Experimental & Clinical Cancer Research : CR"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

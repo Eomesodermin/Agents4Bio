@@ -1,0 +1,407 @@
+schema_version: "0.4"
+paper_id: PMC13564184
+claims:
+- claim_id: PMC13564184.c01
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell-surface HLA class Ia expression
+  direction: decrease
+  context_id: ctx_os_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: isogenic TP53 wild-type U2OS cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13564184.e01
+  notes: Shown as representative flow cytometry of three independent experiments, with no test statistic given for the surface staining. TP53 re-expression in TP53-null cells reversed the surface HLA-Ia level.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: "TP53−/− U2OS cells increased cell‐surface HLA‐Ia expression (Figure 1F) and NK cell resistance (Figure 1G)."
+- claim_id: PMC13564184.c02
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: primary NK cell mediated lysis of osteosarcoma cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_os_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: isogenic TP53 wild-type U2OS cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13564184.e02
+  reported_stats:
+    stars: 4
+  notes: Lentiviral TP53 re-expression partially restored killing (Figure 1M), and NK cells co-cultured with TP53-null targets released less granzyme B and IFN-gamma. B2M knockout, which strips surface HLA-Ia, raised killing of both genotypes.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: "TP53−/− U2OS cells increased cell‐surface HLA‐Ia expression (Figure 1F) and NK cell resistance (Figure 1G)."
+- claim_id: PMC13564184.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+      taxon: NCBITaxon:9606
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: bioluminescence retained four days after NK cell co-injection
+  direction: increase
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      label: TP53 wild-type U2OS tumour-bearing mice given NK cells
+  conditions:
+  - role: with
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13564184.e03
+  reported_stats:
+    stars: 4
+  notes: No genotype difference appeared in the DPBS arms, and the difference was lost in mice bearing TP53-overexpressing tumours, so the authors read it as NK-dependent clearance.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B, Figure 2C
+    quote: "In contrast, among NK cell treatment group, the TP53−/− tumor‐bearing mice retained higher bioluminescent signals than the TP53+/+ tumor‐bearing mice at day 4, and such difference was no longer observed in mice bearing TP53OE tumors (Figure 2B,C, right)."
+- claim_id: PMC13564184.c04
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: subcutaneous allograft tumour volume
+    unit: mm3
+  direction: increase
+  context_id: ctx_syngeneic
+  comparison:
+    type: two_group
+    comparator:
+      label: Trp53 wild-type K7M2 allografts
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13564184.e04
+  reported_stats:
+    stars: 3
+  notes: Measured at day 7 in immunocompetent BALB/c mice; the intramuscular model showed the same direction by retained bioluminescence, and the intratibial model gave tumours in 4 of 12 Trp53-null versus 1 of 12 wild-type injections.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3B, Figure 3C
+    quote: "Tumors derived from Trp53−/− cells were significantly larger in volume compared to those from Trp53+/+ cells (Figure 3B,C), indicating that p53 loss accelerates tumor growth in this model."
+- claim_id: PMC13564184.c05
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Nkp46-positive NK cell infiltration of osteosarcoma tumours
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_syngeneic
+  comparison:
+    type: two_group
+    comparator:
+      label: Trp53 wild-type K7M2 tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13564184.e05
+  reported_stats:
+    stars: 1
+  notes: T cell infiltration was low in both genotypes and did not differ, so the change is specific to NK cells in this model.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3I, Figure 3K
+    quote: "Consequently, reduced NK cell infiltration was found in Trp53−/− tumors compared to Trp53+/+ tumors (Figure 3I–K)."
+- claim_id: PMC13564184.c06
+  subject:
+    kind: measured_outcome
+    label: inferred communication weight between tumour cell populations and NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: p53-high osteosarcoma cell environment
+    description: single cells scored as having high p53 pathway activity by UCell in patient osteosarcoma samples
+  direction: increase
+  context_id: ctx_patient_scrna
+  comparison:
+    type: two_group
+    comparator:
+      label: p53-low osteosarcoma cell environment
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13564184.e06
+  notes: From CellChat on 145,197 cells pooled from two public datasets covering 17 patients; the aggregated weight is reported without a test between the two groups.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4G
+    quote: "Based on this metric, cells in the p53high environment exhibited stronger inferred communications with immune cells, especially with NK cells, than cells in the p53low environment (Figure S3F; Figure 4G, and Tables S5 and S6)."
+- claim_id: PMC13564184.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+    detail: TP53 and RB1 knockout plus TERT and c-MYC overexpression in hESC-derived MSCs
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: anchorage-independent colony formation
+  direction: increase
+  context_id: ctx_msc
+  comparison:
+    type: two_group
+    comparator:
+      label: TP53 wild-type hESC-derived MSCs
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13564184.e07
+  reported_stats:
+    numerator: 8
+    denominator: 13
+    stars: 4
+  notes: TP53 loss alone was not enough, which is why the line also carries RB1 knockout and TERT and c-MYC overexpression; wild-type MSCs gave 0 of 13 colonies, and the U2OS and Saos2 controls gave 12 of 15 and 14 of 14.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E, Figure 5F
+    quote: "Statistical analysis of colony diameter and frequency exhibited minimal AIG with the TP53+/+ MSCs (0/13, 0%) and significantly enhanced AIG (8/13, 61.5%) with the TP53−/− /RB−/− /TERTOE /c‐MYCOE MSCs."
+- claim_id: PMC13564184.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: primary NK cell mediated cytotoxicity against mesenchymal stem cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_msc
+  comparison:
+    type: two_group
+    comparator:
+      label: TP53 wild-type hESC-derived MSCs
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13564184.e08
+  reported_stats:
+    stars: 4
+  notes: The same figure shows higher surface HLA-Ia on TP53-null MSCs and less granzyme B and IFN-gamma from the co-cultured NK cells.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: "Indeed, TP53−/− MSCs showed greater resistance to NK cell‐mediated cytotoxicity than TP53+/+ MSCs (Figure 6A)."
+- claim_id: PMC13564184.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000171855
+    label: IFNB1
+  direction: increase
+  context_id: ctx_msc
+  comparison:
+    type: two_group
+    comparator:
+      label: TP53 wild-type hESC-derived MSCs
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13564184.e09
+  reported_stats:
+    stars: 4
+  notes: IFNA was unchanged. ELISA in the same figure showed more secreted IFN-beta from TP53-null MSCs, with and without NK cells present.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6G
+    quote: "qPCR analysis showed that IFNB1, but not IFNA, was significantly increased in TP53−/− MSCs compared to TP53+/+ MSCs (Figure 6G)."
+- claim_id: PMC13564184.c10
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000171855
+      label: IFNB1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell-surface HLA class Ia expression
+  direction: increase
+  context_id: ctx_msc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated MSCs
+  conditions:
+  - role: abolished_by
+    entity:
+      kind: other
+      label: neutralising anti-IFN-beta antibody
+      description: antibody blockade of IFN-beta applied to MSC cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13564184.e10
+  reported_stats:
+    stars: 4
+  notes: Blockade also lowered STAT1 phosphorylation, and exogenous IFN-beta raised surface HLA-Ia dose-dependently. TAP1 and TAP2 were not induced, so the authors see the effect as acting on presentation rather than on the transporters.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6J, Figure 6K
+    quote: "IFNβ blockade with an anti‐IFNβ antibody attenuated STAT1 activation and reversed the IFNβ‐induced increase of cell‐surface HLA‐Ia expression (Figure 6J,K; Figure S7F), indicating the specificity of IFNβ effect."
+- claim_id: PMC13564184.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: quinazoline QNZ
+      description: selective NF-kappaB inhibitor applied at 10 nM for 24 h
+    dose:
+      value: 10
+      unit: nM
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: primary NK cell mediated cytotoxicity against mesenchymal stem cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_msc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated MSCs
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13564184.e11
+  reported_stats:
+    stars: 4
+  notes: NF-kappaB inhibition also cut IFN-beta secretion and surface HLA-Ia in both TP53 genotypes, and did the same to IFN-beta release by MG63 osteosarcoma cells. TP53-null MSCs carried more cytosolic dsDNA and higher phospho-IkB and phospho-NF-kappaB, which is the upstream arm the authors propose.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7H, Figure 7I
+    quote: "QNZ also reduced cell‐surface HLA‐Ia expression (Figure 7H) and increased sensitivity to NK cell‐mediated cytotoxicity (Figure 7I) in TP53+/+ or TP53−/− MSCs."
+- claim_id: PMC13564184.c12
+  subject:
+    kind: measured_outcome
+    label: HLA class Ia staining intensity score
+  predicate: negatively_associated_with
+  object:
+    kind: protein
+    id: ENSG00000141510
+    label: TP53
+  direction: decrease
+  context_id: ctx_tissue_array
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13564184.e12
+  notes: From a human osteosarcoma tissue array scored by multiplex immunofluorescence; no correlation coefficient or p value is given in the text. A Fisher's exact test on the dichotomised groups showed HLA-Ia-high samples were rare among p53-high tumours, while stage showed no difference.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8H
+    quote: "Correlation analysis based on p53 and HLA‐Ia staining intensity scores revealed a negative association between p53 and HLA‐Ia expression within this cohort (Figure 8H)."

@@ -1,0 +1,324 @@
+schema_version: '0.4'
+paper_id: PMC13638540
+models:
+- model_id: m_cd160ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000038304
+      label: Cd160
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_hdf
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002067
+    label: dermis
+  cell_type:
+  - kind: cell_type
+    id: CL:0002551
+    label: fibroblast of dermis
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not reported
+  disease_state: null
+- context_id: ctx_bj
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0002551
+    label: fibroblast of dermis
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: BJ
+  sex: not_reported
+  age_or_stage: not reported
+  disease_state: null
+- context_id: ctx_nk
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_skin
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: RAG-deficient mice
+  disease_state:
+    kind: disease
+    id: MONDO:0001444
+    label: Chagas disease
+- context_id: ctx_skin_ko
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: RAG-deficient CD160-deficient mice
+  disease_state:
+    kind: disease
+    id: MONDO:0001444
+    label: Chagas disease
+  model_id: m_cd160ko
+- context_id: ctx_blood_ko
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: RAG-deficient CD160-deficient mice
+  disease_state:
+    kind: disease
+    id: MONDO:0001444
+    label: Chagas disease
+  model_id: m_cd160ko
+experiments:
+- experiment_id: PMC13638540.e01
+  locator: Figure 1A
+  assay: EFO:0008896
+  design: controlled_laboratory_experiment
+  context_id: ctx_hdf
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1526664
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      id: NCBITaxon:5693
+      label: Trypanosoma cruzi
+    detail: multiplicity of infection 3
+    time:
+      value: 48
+      unit: hours
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13638540.e02
+  locator: Figure 1B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_bj
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      id: NCBITaxon:5693
+      label: Trypanosoma cruzi
+    detail: multiplicity of infection 3
+    time:
+      min: 24
+      max: 72
+      unit: hours
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13638540.e03
+  locator: Figure 2A, Figure 2B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_bj
+  reported_n: 8
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      id: NCBITaxon:5693
+      label: Trypanosoma cruzi
+    detail: multiplicity of infection 3
+    time:
+      value: 48
+      unit: hours
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13638540.e04
+  locator: Figure 3A, Figure 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 8
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD160-blocking antibody
+      description: blocking monoclonal antibody against CD160 applied to NK cells before co-culture
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13638540.e05
+  locator: Figure 4
+  assay: UNRESOLVED:multiplex bead-based immunoassay of culture supernatants
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 8
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD160-blocking antibody
+      description: blocking monoclonal antibody against CD160 applied to NK cells before co-culture
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13638540.e06
+  locator: Figure 5A
+  assay: UNRESOLVED:quantitative PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_skin
+  reported_n: 6 infected and 3 naive
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      id: NCBITaxon:5693
+      label: Trypanosoma cruzi
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002097
+        label: skin of body
+- experiment_id: PMC13638540.e07
+  locator: Figure 5B
+  assay: UNRESOLVED:flow cytometry and quantitative PCR of parasite burden
+  design: controlled_laboratory_experiment
+  context_id: ctx_skin
+  reported_n: 12
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      id: NCBITaxon:5693
+      label: Trypanosoma cruzi
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002097
+        label: skin of body
+- experiment_id: PMC13638540.e08
+  locator: Figure 6A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_blood_ko
+  reported_n: 12
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      id: NCBITaxon:5693
+      label: Trypanosoma cruzi
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002097
+        label: skin of body
+- experiment_id: PMC13638540.e09
+  locator: Figure 6B
+  assay: UNRESOLVED:quantitative PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_skin_ko
+  reported_n: 12
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      id: NCBITaxon:5693
+      label: Trypanosoma cruzi
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002097
+        label: skin of body
+- experiment_id: PMC13638540.e10
+  locator: Figure 7A, Figure 7B, Figure 7C, Figure 7D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_skin_ko
+  reported_n: 12
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      id: NCBITaxon:5693
+      label: Trypanosoma cruzi
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002097
+        label: skin of body

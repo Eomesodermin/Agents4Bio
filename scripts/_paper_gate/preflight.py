@@ -22,6 +22,7 @@ from _paper_gate.common import (
     _RUN_PR_RE,
     _is_ghost_user,
     _parse_iso_utc,
+    is_batch_merge_bot_pr,
     validate_login,
 )
 from _paper_gate.validation import parse_approval_comment
@@ -245,7 +246,7 @@ def run_preflight(
                     return False
 
     pr = api.get_pr(pr_number)
-    if pr.get("state") != "open" or pr.get("draft"):
+    if pr.get("state") != "open" or pr.get("draft") or is_batch_merge_bot_pr(pr, api.repo):
         return False
     head_sha = (pr.get("head") or {}).get("sha")
     if not isinstance(head_sha, str) or not SHA_RE.fullmatch(head_sha):

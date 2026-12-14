@@ -7,6 +7,7 @@ claims:
     entity:
       kind: gene
       label: ced-3
+      id: WBGene00000417
     detail: Embryonic RNAi by soaking
   predicate: no_effect_on
   object:
@@ -40,6 +41,7 @@ claims:
     entity:
       kind: gene
       label: ced-3
+      id: WBGene00000417
     detail: Embryonic RNAi by soaking
   predicate: increases
   object:
@@ -68,6 +70,7 @@ claims:
     entity:
       kind: gene
       label: ced-3
+      id: WBGene00000417
     detail: Continuous feeding RNAi
   predicate: increases
   object:
@@ -104,11 +107,13 @@ claims:
     entity:
       kind: gene
       label: ced-3
+      id: WBGene00000417
     detail: Continuous feeding RNAi
   predicate: decreases
   object:
     kind: rna
     label: ced-3
+    id: WBGene00000417
   direction: decrease
   context_id: ctx_mutant
   comparison:

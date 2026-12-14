@@ -283,6 +283,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: ZR-75-1
+    id: CVCL_0588
   model_id: rbb_table_model_zr751
   strain_or_population: Human breast cancer xenografts in NOD/SCID mice
   disease_state:
@@ -365,6 +366,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: ZR-75-1
+    id: CVCL_0588
 - context_id: rbb_2_zr751_kd1
   taxon: NCBITaxon:9606
   anatomy: []
@@ -375,6 +377,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: ZR-75-1
+    id: CVCL_0588
   model_id: rbb_2_zr751_kd1_model
 - context_id: rbb_2_zr751_kd2
   taxon: NCBITaxon:9606
@@ -386,6 +389,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: ZR-75-1
+    id: CVCL_0588
   model_id: rbb_2_zr751_kd2_model
 - context_id: rbb_2_hcc1143_transient
   taxon: NCBITaxon:9606
@@ -442,6 +446,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: ZR-75-1
+    id: CVCL_0588
   model_id: rbb_2_zr751_xenograft_kd_model
   strain_or_population: NOD/SCID mouse xenograft host
   host_taxon: NCBITaxon:10090

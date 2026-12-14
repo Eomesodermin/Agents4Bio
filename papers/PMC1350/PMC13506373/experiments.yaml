@@ -45,6 +45,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: colon
+    id: UBERON:0001155
   cell_type: []
   model_system: in_silico
   sex: not_reported
@@ -58,6 +59,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: colon
+    id: UBERON:0001155
   cell_type: []
   model_system: in_silico
   sex: not_reported
@@ -71,6 +73,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: colon
+    id: UBERON:0001155
   cell_type:
   - kind: cell_type
     label: colorectal cancer cell
@@ -90,6 +93,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: colon
+    id: UBERON:0001155
   cell_type:
   - kind: cell_type
     label: colorectal cancer cell
@@ -109,6 +113,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: colon
+    id: UBERON:0001155
   cell_type:
   - kind: cell_type
     label: colorectal cancer cell
@@ -128,6 +133,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: colon
+    id: UBERON:0001155
   cell_type:
   - kind: cell_type
     label: colorectal cancer cell
@@ -146,6 +152,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: colon
+    id: UBERON:0001155
   cell_type:
   - kind: cell_type
     label: colorectal cancer cell
@@ -155,6 +162,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SW480
+    id: CVCL_0546
   disease_state:
     kind: disease
     label: colorectal cancer
@@ -165,6 +173,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: colon
+    id: UBERON:0001155
   cell_type:
   - kind: cell_type
     label: colorectal cancer cell
@@ -174,6 +183,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SW480
+    id: CVCL_0546
   disease_state:
     kind: disease
     label: colorectal cancer

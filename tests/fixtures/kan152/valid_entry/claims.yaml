@@ -33,7 +33,7 @@ claims:
   - claim_id: K152.c03
     subject: {kind: rna, label: FAKE_GENE_2}
     predicate: negatively_associated_with
-    object: {kind: measured_outcome, label: overall survival}
+    object: {kind: measured_outcome, id: EFO:0000638, label: overall survival}
     direction: decrease
     context_id: ctx_cohort
     comparison: {type: survival, comparator: {label: fixture donors with low FAKE_GENE_2}}

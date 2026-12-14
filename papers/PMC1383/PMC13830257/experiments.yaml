@@ -46,6 +46,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AML12
+    id: CVCL_0140
 - context_id: bnl
   taxon: NCBITaxon:10090
   anatomy:
@@ -59,6 +60,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: BNL CL.2
+    id: CVCL_4383
 - context_id: ranked
   taxon: NCBITaxon:10090
   anatomy:
@@ -90,6 +92,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: cross
   taxon: NCBITaxon:10090
   anatomy:
@@ -210,7 +213,7 @@ experiments:
       id: ENSMUSG00000032010
 - experiment_id: U26.e009
   locator: Figure 2E
-  assay: UNRESOLVED:Glucose tolerance test
+  assay: OBI:0000721
   design: controlled_laboratory_experiment
   context_id: global_ko
   reported_n: 6
@@ -332,7 +335,7 @@ experiments:
       mode: systemic
 - experiment_id: U26.e017
   locator: Figure 3D
-  assay: UNRESOLVED:Glucose tolerance test
+  assay: OBI:0000721
   design: controlled_laboratory_experiment
   context_id: diet
   reported_n: 6
@@ -467,7 +470,7 @@ experiments:
       mode: systemic
 - experiment_id: U26.e025
   locator: Figure 5D
-  assay: UNRESOLVED:Glucose tolerance test
+  assay: OBI:0000721
   design: controlled_laboratory_experiment
   context_id: diet
   reported_n: 6

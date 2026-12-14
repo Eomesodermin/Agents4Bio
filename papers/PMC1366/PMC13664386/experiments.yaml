@@ -48,6 +48,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: ICP2
+    id: CVCL_C3NM
 - context_id: chick_early_primary_abdominal_preadipocytes
   taxon: NCBITaxon:9031
   anatomy:
@@ -74,6 +75,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: ICP2
+    id: CVCL_C3NM
   model_id: chick_mid_icp2_oe
 - context_id: chick_mid_primary_oe
   taxon: NCBITaxon:9031
@@ -109,6 +111,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: ICP2
+    id: CVCL_C3NM
 experiments:
 - experiment_id: chick_early_G30.e001
   locator: Figure 1A

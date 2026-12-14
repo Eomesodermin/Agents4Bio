@@ -23,6 +23,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SGBS
+    id: CVCL_GS28
 - context_id: snx_early_sgbs_mature_adipocytes
   taxon: NCBITaxon:9606
   anatomy: []
@@ -33,6 +34,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SGBS
+    id: CVCL_GS28
 - context_id: snx_early_sgbs_preadipocytes
   taxon: NCBITaxon:9606
   anatomy: []
@@ -43,6 +45,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SGBS
+    id: CVCL_GS28
 - context_id: snx_early_hmads_adipogenesis
   taxon: NCBITaxon:9606
   anatomy: []
@@ -73,6 +76,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SGBS
+    id: CVCL_GS28
 - context_id: snx_mid_hmads
   taxon: NCBITaxon:9606
   anatomy: []
@@ -103,6 +107,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293
+    id: CVCL_0045
 - context_id: snx_mid_iwat
   taxon: NCBITaxon:10090
   anatomy:
@@ -133,6 +138,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SGBS
+    id: CVCL_GS28
 - context_id: snx_late_sgbs_oe
   taxon: NCBITaxon:9606
   anatomy: []
@@ -143,6 +149,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SGBS
+    id: CVCL_GS28
   model_id: snx_late_sgbs_oe
 - context_id: snx_late_hepg2
   taxon: NCBITaxon:9606
@@ -1944,7 +1951,7 @@ experiments:
       mode: in_culture
 - experiment_id: snx_late_G31.e109
   locator: Figure 7H
-  assay: UNRESOLVED:Triglyceride assay
+  assay: OBI:2100029
   design: controlled_laboratory_experiment
   context_id: snx_late_sgbs
   reported_n: 3–5

@@ -1,0 +1,149 @@
+schema_version: "0.4"
+paper_id: PMC13782358
+models: []
+contexts:
+- context_id: ctx_mbt2
+  taxon: NCBITaxon:10090
+  anatomy: [{kind: anatomy, id: UBERON:0001255, label: urinary bladder}]
+  cell_type: []
+  model_system: animal_cell_line
+  cell_line: {kind: cell_line, id: CVCL_4660, label: MBT-2}
+  sex: not_reported
+  age_or_stage: established cell line
+  disease_state: {kind: disease, label: urothelial carcinoma, id: MONDO:0040679}
+- context_id: ctx_nk_coculture
+  taxon: NCBITaxon:10090
+  anatomy: [{kind: anatomy, id: UBERON:0002106, label: spleen}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_primary_ex_vivo
+  strain_or_population: C3H/HeNSlc
+  sex: female
+  age_or_stage: 7 weeks old
+  disease_state: null
+- context_id: ctx_uc_human
+  taxon: NCBITaxon:9606
+  anatomy: [{kind: anatomy, id: UBERON:0001255, label: urinary bladder}]
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, label: urothelial carcinoma, id: MONDO:0040679}
+experiments:
+- experiment_id: PMC13782358.e01
+  locator: Fig. 1a
+  assay: UNRESOLVED:enzyme-linked immunosorbent assay for secreted CXCL10
+  design: controlled_laboratory_experiment
+  context_id: ctx_mbt2
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: GW4869}
+    detail: neutral sphingomyelinase inhibitor added to MBT-2 cultures with or without IFN-gamma
+    dose: {value: 10, unit: µM}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13782358.e02
+  locator: Fig. 1b
+  assay: UNRESOLVED:enzyme-linked immunosorbent assay for secreted CXCL10
+  design: controlled_laboratory_experiment
+  context_id: ctx_mbt2
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: GW4869}
+    detail: graded GW4869 concentrations in IFN-gamma-stimulated MBT-2 cultures
+    dose: {min: 0, max: 10, unit: µM}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13782358.e03
+  locator: Fig. 2a, Fig. 2b, Fig. 2c, Fig. 2d
+  assay: UNRESOLVED:nanoparticle tracking analysis of extracellular vesicles
+  design: controlled_laboratory_experiment
+  context_id: ctx_mbt2
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: GW4869}
+    detail: GW4869 added to MBT-2 cultures before extracellular vesicle isolation
+    dose: {min: 0, max: 10, unit: µM}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13782358.e04
+  locator: Fig. 3a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mbt2
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: GW4869}
+    detail: GW4869 treatment of MBT-2 cells before surface PD-L1 staining
+    dose: {value: 10, unit: µM}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13782358.e05
+  locator: Fig. 3b
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_coculture
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: GW4869}
+    detail: MBT-2 target cells pre-treated with GW4869 and washed before co-culture with NK cells
+    dose: {value: 10, unit: µM}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13782358.e06
+  locator: Fig. 3c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_coculture
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: GW4869}
+    detail: MBT-2 target cells pre-treated with GW4869 and washed before co-culture, LAMP-1 read on NK cells
+    dose: {value: 10, unit: µM}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13782358.e07
+  locator: Fig. 3d, Fig. 3e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_coculture
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: other, label: anti-CXCR3 neutralising antibody, description: clone CXCR3-173 neutralising antibody at 10 microgram per mL with a matched isotype control}
+    detail: NK cells pre-incubated with the neutralising antibody before co-culture or conditioned-medium stimulation
+    dose: {value: 10, unit: µg/mL}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: data shown in the main figures only}
+- experiment_id: PMC13782358.e08
+  locator: Fig. 4a, Fig. 4c, Fig. 4d
+  assay: UNRESOLVED:Kaplan-Meier overall survival analysis of public expression cohorts
+  design: retrospective_cohort
+  context_id: ctx_uc_human
+  reported_n: not reported
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: public TCGA-BLCA and IMvigor210 cohorts queried through Kaplan-Meier Plotter}
+  datasets:
+  - {use: reused, described_as: TCGA urothelial bladder carcinoma and IMvigor210 expression and survival data queried through Kaplan-Meier Plotter, source_kind: web_tool, locatable: false}
+- experiment_id: PMC13782358.e09
+  locator: Fig. 4b
+  assay: UNRESOLVED:Spearman correlation of bulk tumour expression values
+  design: cross_sectional
+  context_id: ctx_uc_human
+  reported_n: not reported
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: public TCGA-BLCA cohort queried through the TIMER3 gene correlation module}
+  datasets:
+  - {use: reused, described_as: TCGA urothelial bladder carcinoma expression data queried through the TIMER3 gene correlation module, source_kind: web_tool, locatable: false}

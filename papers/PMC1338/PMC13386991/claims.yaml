@@ -4039,6 +4039,7 @@ claims:
   object:
     kind: cellular_component
     label: plasma membrane
+    id: GO:0005886
   direction: present
   context_id: ctx_ipec
   claim_type: qualitative_result
@@ -4072,6 +4073,7 @@ claims:
   object:
     kind: cellular_component
     label: plasma membrane
+    id: GO:0005886
   direction: present
   context_id: ctx_ipec
   claim_type: qualitative_result
@@ -4504,6 +4506,7 @@ claims:
   object:
     kind: cellular_component
     label: plasma membrane
+    id: GO:0005886
   direction: present
   context_id: ctx_ipec
   claim_type: quantitative_result
@@ -4531,6 +4534,7 @@ claims:
   object:
     kind: cellular_component
     label: plasma membrane
+    id: GO:0005886
   direction: present
   context_id: ctx_llcpk1
   claim_type: quantitative_result
@@ -4558,6 +4562,7 @@ claims:
   object:
     kind: cellular_component
     label: plasma membrane
+    id: GO:0005886
   direction: present
   context_id: ctx_st
   claim_type: quantitative_result

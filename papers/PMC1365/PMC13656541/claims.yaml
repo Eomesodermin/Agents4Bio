@@ -37,6 +37,7 @@ claims:
     measures:
       kind: cellular_component
       label: mitochondrion
+      id: GO:0005739
   predicate: differs_between
   object:
     kind: other
@@ -103,6 +104,7 @@ claims:
     measures:
       kind: cellular_component
       label: mitochondrion
+      id: GO:0005739
   predicate: differs_between
   object:
     kind: other
@@ -137,6 +139,7 @@ claims:
     measures:
       kind: cellular_component
       label: mitochondrion
+      id: GO:0005739
   direction: decrease
   context_id: ctx_nk92mis
   comparison:
@@ -167,6 +170,7 @@ claims:
     measures:
       kind: cellular_component
       label: mitochondrion
+      id: GO:0005739
   direction: decrease
   context_id: ctx_pbnk
   comparison:
@@ -228,6 +232,7 @@ claims:
     measures:
       kind: pathway_or_process
       label: glycolysis
+      id: R-HSA-70171
   direction: increase
   context_id: ctx_nk92mis
   comparison:
@@ -283,6 +288,7 @@ claims:
     measures:
       kind: cellular_component
       label: mitochondrial inner membrane
+      id: GO:0005743
   predicate: differs_between
   object:
     kind: other
@@ -318,6 +324,7 @@ claims:
     measures:
       kind: cellular_component
       label: mitochondrial inner membrane
+      id: GO:0005743
   direction: decrease
   context_id: ctx_nk92mis
   comparison:

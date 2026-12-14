@@ -19,6 +19,8 @@ taxon_note(id) gives the reason an organism ID does not resolve, or the message 
 
 from __future__ import annotations
 
+import array
+import bisect
 import collections
 from collections.abc import Iterable, Iterator, Mapping
 import copy
@@ -37,6 +39,11 @@ from a4b._common import (
     normalise_chembl_id,
 )
 from a4b._sqlite import sqlite3
+from a4b.concepts import (
+    concept_cards_to_registry_data,
+    load_concept_cards,
+    normalize_concept_label,
+)
 import re
 import stat
 import sys
@@ -51,6 +58,8 @@ V1_SNAPSHOT = "registry_v1_terms.jsonl.gz"
 V1_MANIFEST = "registry_v1_sources.yaml"
 MONDO_EXACT_SYNONYMS = "mondo_exact_synonyms.tsv.gz"
 MONDO_EXACT_SYNONYMS_SHA256 = "936d43ef43930c15afc55c60b14fbdd1c01983fc528bc41902ceb0f681211302"
+VIRIDIPLANTAE_TAXA_FILE = "viridiplantae_taxa.tsv.gz"
+VIRIDIPLANTAE_TAXA_SHA256 = "9391662e3e963a2cec1aec30fe3128cde3c3356253e1bc6781853eb6150210bb"
 CURATED_SYNONYMS = "curated_synonyms.yaml"
 CURATED_SYNONYMS_SCHEMA_VERSION = "0.1"
 V1_INDEX = Path("build") / "registry_v1.sqlite"
@@ -103,17 +112,79 @@ PLANT_TAXA = frozenset({
 })
 
 
-def is_plant_taxon(taxon: str | None, reg: Any = None) -> bool:
-    """Return True when `taxon` (or its alias target) is a known Viridiplantae taxon."""
-    if not isinstance(taxon, str):
+_CANONICAL_TAXON_ID_RE = re.compile(r"^NCBITaxon:([1-9][0-9]*)$")
+_MAX_TAXON_LINEAGE_STEPS = 512
+_UNSET = object()
+
+
+def _parse_taxon_int(taxon: str) -> int | None:
+    m = _CANONICAL_TAXON_ID_RE.fullmatch(taxon)
+    return int(m.group(1)) if m else None
+
+
+def _in_viridiplantae_ranges(
+    tax_num: int, ranges: tuple[array.array, array.array] | None
+) -> bool:
+    if ranges is None:
         return False
-    if taxon in PLANT_TAXA:
-        return True
-    if reg is not None and hasattr(reg, "get"):
-        rec = reg.get(taxon)
-        if rec and rec.get("alias_of"):
-            return rec["alias_of"] in PLANT_TAXA
+    starts, ends = ranges
+    idx = bisect.bisect_right(starts, tax_num) - 1
+    return idx >= 0 and tax_num <= ends[idx]
+
+
+def _is_plant_taxon_uncached(taxon: str, reg: Any) -> bool:
+    if reg is not None and hasattr(reg, "_viridiplantae_ranges"):
+        ranges = reg._viridiplantae_ranges()
+    else:
+        ranges = _default_viridiplantae_ranges()
+    has_get = reg is not None and hasattr(reg, "get")
+    has_parents_of = (
+        reg is not None
+        and hasattr(reg, "parents_of")
+        and (not hasattr(reg, "_has_taxon_parent_edges") or reg._has_taxon_parent_edges())
+    )
+    visited: set[str] = {taxon}
+    queue: collections.deque[str] = collections.deque([taxon])
+    while queue and len(visited) <= _MAX_TAXON_LINEAGE_STEPS:
+        cur = queue.popleft()
+        if cur == PLANT_LINEAGE_TAXON:
+            return True
+        tax_num = _parse_taxon_int(cur)
+        if tax_num is not None and _in_viridiplantae_ranges(tax_num, ranges):
+            return True
+        if ranges is None and cur in PLANT_TAXA:
+            return True
+        if has_get:
+            rec = reg.get(cur)
+            if isinstance(rec, Mapping):
+                for key in ("alias_of", "parent_id"):
+                    nxt = rec.get(key)
+                    if isinstance(nxt, str) and _parse_taxon_int(nxt) is not None and nxt not in visited:
+                        visited.add(nxt)
+                        queue.append(nxt)
+        if has_parents_of:
+            for edge in reg.parents_of(cur, relations=("is_a",)):
+                pid = edge.get("id") if isinstance(edge, Mapping) else None
+                if isinstance(pid, str) and _parse_taxon_int(pid) is not None and pid not in visited:
+                    visited.add(pid)
+                    queue.append(pid)
     return False
+
+
+def is_plant_taxon(taxon: str | None, reg: Any = None) -> bool:
+    """Return True when `taxon` is NCBITaxon:33090 (Viridiplantae) or descends from it."""
+    if not isinstance(taxon, str) or _parse_taxon_int(taxon) is None:
+        return False
+    cache = getattr(reg, "_plant_taxon_cache", None) if reg is not None else None
+    if isinstance(cache, collections.OrderedDict) and taxon in cache:
+        cache.move_to_end(taxon)
+        return cache[taxon]
+    result = _is_plant_taxon_uncached(taxon, reg)
+    if isinstance(cache, collections.OrderedDict):
+        cache[taxon] = result
+        if len(cache) > 4096:
+            cache.popitem(last=False)
+    return result
 
 
 TAXON_ID_RE = re.compile(r"NCBITaxon:[0-9]+")
@@ -363,6 +434,80 @@ def _validate_mondo_exact_synonyms_file(
             f"{syn_path.name} does not match pinned sha256 ({got_sha} != {expected_sha})"
         )
     return syn_path
+
+
+def _validate_viridiplantae_taxa_file(
+    registry_dir: Path, manifest: dict[str, Any] | None = None
+) -> tuple[Path, str]:
+    """Validate that viridiplantae_taxa.tsv.gz is a non-symlink regular file matching its pinned SHA-256."""
+    taxa_path = registry_dir / VIRIDIPLANTAE_TAXA_FILE
+    if taxa_path.is_symlink():
+        raise RuntimeError(f"{taxa_path} is a symlink; refusing to read it")
+    _require_plain_file(taxa_path)
+    if manifest is None:
+        manifest_path = registry_dir / V1_MANIFEST
+        if manifest_path.is_symlink():
+            raise RuntimeError(f"{manifest_path} is a symlink; refusing to read it")
+        if manifest_path.is_file():
+            manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    if isinstance(manifest, dict) and "viridiplantae_taxa" in manifest:
+        block = manifest["viridiplantae_taxa"]
+        sha = block.get("sha256") if isinstance(block, dict) else None
+        if (
+            not isinstance(block, dict)
+            or block.get("file") != VIRIDIPLANTAE_TAXA_FILE
+            or not isinstance(sha, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", sha)
+        ):
+            raise RuntimeError(f"{V1_MANIFEST} has an invalid viridiplantae_taxa block")
+        expected_sha = sha
+    else:
+        expected_sha = VIRIDIPLANTAE_TAXA_SHA256
+    got_sha = _sha256(taxa_path)
+    if got_sha != expected_sha:
+        raise RuntimeError(
+            f"{taxa_path.name} does not match pinned sha256 ({got_sha} != {expected_sha})"
+        )
+    return taxa_path, expected_sha
+
+
+@functools.lru_cache(maxsize=8)
+def _load_viridiplantae_ranges_cached(
+    resolved_path: str, expected_sha: str
+) -> tuple[array.array, array.array]:
+    del expected_sha
+    starts = array.array("Q")
+    ends = array.array("Q")
+    prev_end = 0
+    with gzip.open(resolved_path, "rt", encoding="utf-8") as f:
+        header = f.readline().rstrip("\n").split("\t")
+        if header != ["start_id", "end_id"]:
+            raise RuntimeError(f"{Path(resolved_path).name} has unexpected header {header!r}")
+        for lineno, line in enumerate(f, start=2):
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) != 2:
+                raise RuntimeError(f"{Path(resolved_path).name}:{lineno} has malformed range {line!r}")
+            try:
+                start_id = int(parts[0])
+                end_id = int(parts[1])
+            except ValueError as exc:
+                raise RuntimeError(
+                    f"{Path(resolved_path).name}:{lineno} has non-integer range {parts!r}"
+                ) from exc
+            if start_id <= 0 or end_id < start_id or start_id <= prev_end:
+                raise RuntimeError(
+                    f"{Path(resolved_path).name}:{lineno} has invalid or overlapping range {(start_id, end_id)!r}"
+                )
+            starts.append(start_id)
+            ends.append(end_id)
+            prev_end = end_id
+    return starts, ends
+
+
+def _default_viridiplantae_ranges() -> tuple[array.array, array.array]:
+    reg_dir = find_repo_root(Path(__file__).resolve()) / "registry"
+    taxa_path, expected_sha = _validate_viridiplantae_taxa_file(reg_dir)
+    return _load_viridiplantae_ranges_cached(str(taxa_path.resolve()), expected_sha)
 
 
 class LookupResult(list):
@@ -888,6 +1033,8 @@ def compute_v1_index_plan(
             raise RuntimeError(f"{name} does not match the sha256 in {manifest_path.name}")
     if isinstance(manifest, dict) and "mondo_exact_synonyms" in manifest:
         _validate_mondo_exact_synonyms_file(registry_dir, manifest=manifest)
+    if isinstance(manifest, dict) and "viridiplantae_taxa" in manifest:
+        _validate_viridiplantae_taxa_file(registry_dir, manifest=manifest)
 
     tax_path: Path | None = None
     external_taxonomy = False
@@ -1055,15 +1202,28 @@ class Registry:
         *,
         taxonomy_db: sqlite3.Connection | None = None,
         registry_dir: Path | None = None,
+        concept_cards: list[dict[str, Any]] | None = None,
         strict_panel_refs: bool = True,
     ):
         self.version: str = data["registry_version"]
         self._seed: dict[str, dict[str, Any]] = {t["id"]: t for t in data.get("terms", [])}
+        self._concept_cards: dict[str, dict[str, Any]] = {
+            c["concept_id"]: c for c in (concept_cards or [])
+        }
+        self._proposed_concepts: list[dict[str, Any]] = [
+            c for c in (concept_cards or []) if c.get("status") == "proposed"
+        ]
+        self._deprecated_concepts: dict[str, dict[str, Any]] = {
+            c["concept_id"]: c for c in (concept_cards or []) if c.get("status") == "deprecated"
+        }
         self._db = v1
         self._taxonomy_db = taxonomy_db
         self._registry_dir: Path | None = registry_dir
         self._curated_synonyms_cache: dict[str, dict[str, Any]] | None = None
         self._mondo_exact_synonyms_cache: dict[str, frozenset[str]] | None = None
+        self._viridiplantae_ranges_cache: Any = _UNSET
+        self._has_taxon_parent_edges_cache: bool | None = None
+        self._plant_taxon_cache: collections.OrderedDict[str, bool] = collections.OrderedDict()
         self._db_chembl_to_chebi_cache: dict[str, set[str]] | None = None
         self._crosswalk_chembl_to_chebi_cache: dict[str, str] | None = None
         self._db_get_cache: collections.OrderedDict[tuple[str, bool], str | None] = collections.OrderedDict()
@@ -1113,6 +1273,9 @@ class Registry:
         self._curated_synonyms_cache = None
         self._has_term_parents_table_cache = None
         self._mondo_exact_synonyms_cache = None
+        self._viridiplantae_ranges_cache = _UNSET
+        self._has_taxon_parent_edges_cache = None
+        self._plant_taxon_cache.clear()
         self._db_chembl_to_chebi_cache = None
         self._crosswalk_chembl_to_chebi_cache = None
         self._db.close()
@@ -1135,9 +1298,12 @@ class Registry:
             reg_dir = Path(data_dir)
             seed = reg_dir / "seed_terms.yaml"
             try:
-                default_reg_dir = find_repo_root(None) / "registry"
+                default_root = find_repo_root(None)
+                default_reg_dir = default_root / "registry"
             except FileNotFoundError:
+                default_root = None
                 default_reg_dir = None
+            root = default_root
             is_external_custom_data_dir = default_reg_dir is None or reg_dir.resolve() != default_reg_dir.resolve()
         else:
             root = find_repo_root(repo_root)
@@ -1146,6 +1312,27 @@ class Registry:
             is_external_custom_data_dir = data_dir is not None and reg_dir.resolve() != (root / "registry").resolve()
         with open(seed, "r", encoding="utf-8") as f:
             data = yaml.safe_load(f)
+        concepts_dir = (
+            Path(repo_root) / "concepts"
+            if repo_root is not None
+            else (
+                Path(data_dir).parent / "concepts"
+                if data_dir is not None and (Path(data_dir).parent / "concepts").is_dir()
+                else (root / "concepts" if root is not None else None)
+            )
+        )
+        concept_cards = (
+            load_concept_cards(concepts_dir, repo_root=root)
+            if concepts_dir is not None and concepts_dir.is_dir()
+            else []
+        )
+        if concept_cards:
+            acc_terms, acc_rels, _, _ = concept_cards_to_registry_data(concept_cards)
+            acc_by_id = {t["id"]: t for t in acc_terms}
+            base_terms = [t for t in (data.get("terms") or []) if t.get("id") not in acc_by_id]
+            existing_rels = list(data.get("relations") or [])
+            merged_rels = existing_rels + [r for r in acc_rels if r not in existing_rels]
+            data = {**data, "terms": base_terms + acc_terms, "relations": merged_rels}
         conn, digest = _open_v1(reg_dir, seed, taxonomy_dir=taxonomy_dir)
         return cls(
             data,
@@ -1153,6 +1340,7 @@ class Registry:
             digest,
             taxonomy_db=taxonomy_db,
             registry_dir=reg_dir,
+            concept_cards=concept_cards,
             strict_panel_refs=not is_external_custom_data_dir,
         )
 
@@ -1529,8 +1717,40 @@ class Registry:
 
     def term_types(self) -> list[str]:
         """The term types lookup can be restricted to, sorted. Taxa are found with lookup_taxon."""
+        extra = {"concept"} if self._proposed_concepts else set()
         return sorted(({r[0] for r in self._db.execute("SELECT DISTINCT type FROM terms")}
-                       | {t["type"] for t in self._seed.values()}) - {"taxon"})
+                       | {t["type"] for t in self._seed.values()}
+                       | extra) - {"taxon"})
+
+    def concept_cards(self, *, status: str | None = None) -> list[dict[str, Any]]:
+        """Return validated concept cards loaded from `concepts/*.yaml`, optionally filtered by status."""
+        cards = list(self._concept_cards.values())
+        if status is not None:
+            cards = [c for c in cards if c.get("status") == status]
+        return copy.deepcopy(cards)
+
+    def lookup_proposed_concepts(self, query: str) -> list[dict[str, Any]]:
+        """Return pending `proposed` concept cards matching `query` by ID, name, or synonym."""
+        q_raw = query.strip().lower()
+        q_norm = normalize_concept_label(query)
+        if not q_raw and not q_norm:
+            return []
+        hits: list[dict[str, Any]] = []
+        for card in self._proposed_concepts:
+            cid_low = card["concept_id"].lower()
+            name_low = card["name"].lower()
+            name_norm = normalize_concept_label(card["name"])
+            syn_lows = [s.lower() for s in card.get("synonyms") or ()]
+            syn_norms = [normalize_concept_label(s) for s in card.get("synonyms") or ()]
+            if (
+                q_raw in cid_low
+                or q_raw in name_low
+                or (q_norm and q_norm in name_norm)
+                or any(q_raw in sl for sl in syn_lows)
+                or any(q_norm and q_norm in sn for sn in syn_norms)
+            ):
+                hits.append(copy.deepcopy(card))
+        return hits
 
     def _normalise_lookup_kinds(self, kind: str | Iterable[str] | None) -> tuple[str, ...] | None:
         if kind is None:
@@ -1561,7 +1781,7 @@ class Registry:
             ttype = row[0] if row else ""
         if ttype == "cell_line":
             return 2
-        if ttype in _SET_TERM_TYPES:
+        if ttype in _SET_TERM_TYPES or ttype == "trait":
             return 1
         return 0
 
@@ -1586,7 +1806,7 @@ class Registry:
             tx_rank_params = [taxon]
         kind_sql = f" AND t.type IN ({','.join('?' * len(kinds))})" if kinds else ""
         tier_expr = (
-            "CASE WHEN t.type IN ('complex','protein_family','pathway_or_process','cellular_component') THEN 1 "
+            "CASE WHEN t.type IN ('complex','protein_family','pathway_or_process','cellular_component','trait') THEN 1 "
             "WHEN t.type = 'cell_line' THEN 2 ELSE 0 END"
         )
         grp_expr = "CASE WHEN t.type = 'gene' THEN t.taxon ELSE NULL END"
@@ -1729,6 +1949,12 @@ class Registry:
                            f"{f' with taxon {taxon} or no taxon' if taxon else ''}; showing {len(out_ids)}, {how}."
                            f"{more}{weaker} Raise limit{'' if taxon else ' or pass a taxon'} to see the rest.")
         out = LookupResult([self.get(tid) for tid in out_ids], notices)
+        if kind_set is None or "concept" in kind_set:
+            for pcard in self.lookup_proposed_concepts(query):
+                out.notices.append(
+                    f"Pending proposed concept card (status=proposed; omit id in claims.yaml and reuse exact canonical label "
+                    f"{pcard['name']!r}): {pcard['concept_id']}"
+                )
         if not out:
             scope = f" with taxon {taxon} or no taxon" if taxon else ""
             of_kind = f" of type {', '.join(kinds)}" if kinds else ""
@@ -1771,6 +1997,48 @@ class Registry:
                     by_syn.setdefault(syn, set()).add(mid)
         self._mondo_exact_synonyms_cache = {k: frozenset(v) for k, v in by_syn.items()}
         return self._mondo_exact_synonyms_cache
+
+    def _viridiplantae_ranges(self) -> tuple[array.array, array.array] | None:
+        """Load sorted disjoint closed Viridiplantae taxid ranges from registry/viridiplantae_taxa.tsv.gz."""
+        if self._viridiplantae_ranges_cache is not _UNSET:
+            return self._viridiplantae_ranges_cache
+        reg_dir = self._registry_dir if self._registry_dir is not None else find_repo_root(Path(__file__).resolve()) / "registry"
+        taxa_path = reg_dir / VIRIDIPLANTAE_TAXA_FILE
+        manifest_path = reg_dir / V1_MANIFEST
+        if (
+            not taxa_path.exists()
+            and not taxa_path.is_symlink()
+            and manifest_path.is_file()
+            and not manifest_path.is_symlink()
+        ):
+            manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+            if isinstance(manifest, dict) and "viridiplantae_taxa" not in manifest:
+                # Synthetic test registries without a viridiplantae_taxa manifest entry reuse the repo lineage table.
+                self._viridiplantae_ranges_cache = _default_viridiplantae_ranges()
+                return self._viridiplantae_ranges_cache
+        validated_path, expected_sha = _validate_viridiplantae_taxa_file(reg_dir)
+        self._viridiplantae_ranges_cache = _load_viridiplantae_ranges_cached(
+            str(validated_path.resolve()), expected_sha
+        )
+        return self._viridiplantae_ranges_cache
+
+    def _has_taxon_parent_edges(self) -> bool:
+        """Return True when this registry holds any NCBITaxon is_a edges in term_parents or seed relations."""
+        if self._has_taxon_parent_edges_cache is not None:
+            return self._has_taxon_parent_edges_cache
+        found = any(
+            rel.get("predicate") == "is_a"
+            and isinstance(rel.get("subject"), str)
+            and rel["subject"].startswith(TAXON_PREFIX)
+            for rel in self.relations
+        )
+        if not found and self._has_term_parents_table():
+            row = self._db.execute(
+                "SELECT 1 FROM term_parents WHERE child_id >= 'NCBITaxon:' AND child_id < 'NCBITaxon;' LIMIT 1"
+            ).fetchone()
+            found = row is not None
+        self._has_taxon_parent_edges_cache = found
+        return found
 
     def resolve_disease_label(self, label: str, *, allow_short_abbrevs: bool = False) -> dict[str, Any] | None:
         """Resolve a free-text disease_state label unambiguously to a canonical MONDO disease term.

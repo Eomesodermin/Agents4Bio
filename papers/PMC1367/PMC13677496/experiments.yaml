@@ -49,6 +49,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HCC38
+    id: CVCL_1267
   disease_state:
     kind: disease
     label: triple-negative breast cancer
@@ -66,6 +67,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   disease_state:
     kind: disease
     label: triple-negative breast cancer

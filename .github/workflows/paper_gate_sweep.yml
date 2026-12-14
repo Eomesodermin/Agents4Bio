@@ -1,8 +1,8 @@
 # Scheduled sweep (KAN-218): re-dispatches paper_gate.yml for open non-draft paper PRs that
 # lack a current verdict (e.g. cancelled gate/merge runs, transient Europe PMC outages, or
 # description edits) without checking out any PR code. paper_gate.yml also dispatches it after each gate run and
-# after each held-back push. A run waits, inside the job, until min(1800 s, max(300 s, 30 s x open non-draft PRs))
-# after the previous sweep ended, and gives each author at most two gates at once, so a burst drains two pull
+# after each held-back push. A run waits, inside the job, until min(300 s, max(120 s, 5 s x open non-draft PRs excluding warm-cached needs-owner))
+# after the previous sweep ended, and gives each author at most four gates at once, so a burst drains four pull
 # requests per author per run without waiting for the cron. The job limit covers the longest wait plus the work.
 name: Paper gate sweep
 
@@ -30,10 +30,20 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - id: app_token
+        name: Mint read-only GitHub App token
+        if: vars.A4B_READ_APP_ID != ''
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
+        with:
+          app-id: ${{ vars.A4B_READ_APP_ID }}
+          private-key: ${{ secrets.A4B_READ_APP_PRIVATE_KEY }}
+          permission-contents: read
+          permission-pull-requests: read
+          permission-actions: read
       - name: Snapshot GitHub API rate limit (pre)
         continue-on-error: true
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ steps.app_token.outputs.token || github.token }}
         run: |
           python3 -I scripts/_paper_gate/telemetry.py snapshot \
             --phase pre \
@@ -54,6 +64,7 @@ jobs:
         name: Sweep open pull requests for missing paper gate verdicts
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_READ_TOKEN: ${{ steps.app_token.outputs.token || github.token }}
           GH_REPO: ${{ github.repository }}
           SWEEP_STATE_FILE: .paper_gate_sweep_state.json
         run: python3 -I scripts/sweep_paper_gate.py --repo "$GH_REPO" --state-file "$SWEEP_STATE_FILE" --github-output "$GITHUB_OUTPUT"
@@ -68,7 +79,7 @@ jobs:
         if: always()
         continue-on-error: true
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ steps.app_token.outputs.token || github.token }}
         run: |
           python3 -I scripts/_paper_gate/telemetry.py finalize \
             --job sweep \
