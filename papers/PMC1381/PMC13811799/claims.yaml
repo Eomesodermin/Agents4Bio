@@ -463,6 +463,7 @@ claims:
   object:
     kind: protein
     label: CD3
+    id: FPLX:CD3
   direction: decrease
   context_id: ctx_mouse_pfdn2_ko
   claim_type: qualitative_result

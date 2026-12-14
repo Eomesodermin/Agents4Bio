@@ -1,0 +1,378 @@
+schema_version: '0.4'
+paper_id: PMC13702291
+claims:
+- claim_id: PMC13702291.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-sMIC antibody B10G5 added to Pmel adoptive cell transfer
+      description: sMIC-neutralising monoclonal antibody B10G5 given twice weekly alongside a single transfer of gp100-specific
+        Pmel-1 cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: B16F10-sMICB tumour growth
+  direction: decrease
+  context_id: ctx_micb_tumour
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13702291.e01
+  notes: Combination therapy beat either monotherapy for tumour control and survival; three of five combination mice had no
+    detectable tumour by day 21 after transfer.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 1B and 1C
+    quote: Animals that received the combination therapy of B10G5 and Pmel ACT showed marked improvement in tumor control
+      and overall survival in comparison to all other therapy groups (Figure 1B,C).
+- claim_id: PMC13702291.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-sMIC antibody B10G5 added to Pmel adoptive cell transfer
+      description: B10G5 given twice weekly alongside transferred gp100-specific Pmel-1 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: circulating donor Thy1.1+ CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: increase
+  context_id: ctx_micb_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: Pmel adoptive transfer with isotype control IgG1
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13702291.e02
+  notes: Donor cells in blood stayed flat between days 3 and 6 with isotype but rose with B10G5, and were still higher on
+    day 8.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 2C-2E
+    quote: In mice receiving Pmel-1 ACT and cIgG, the frequency of donor Thy1.1+CD8+T cells in peripheral blood remained largely
+      unchanged between days 3 and 6; in contrast, mice receiving Pmel ACT in combination with B10G5 exhibited a significant
+      increase in circulating Pmel CD8+T cells over the same period (Figure 2C,D).
+- claim_id: PMC13702291.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-sMIC antibody B10G5 added to Pmel adoptive cell transfer
+      description: B10G5 given twice weekly alongside transferred gp100-specific Pmel-1 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: donor Thy1.1+ cells among tumour-infiltrating CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: increase
+  context_id: ctx_micb_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: Pmel adoptive transfer alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13702291.e02
+  notes: The authors read this as a cellular basis for the better tumour control under combination therapy.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 2F and 2G
+    quote: B10G5 treatment significantly increased the frequency of donor Thy1.1+CD8+T cells among tumor-infiltrating CD8+T
+      cells compared with Pmel ACT alone (Figure 2F,G).
+- claim_id: PMC13702291.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-sMIC antibody B10G5 added to Pmel adoptive cell transfer
+      description: B10G5 given twice weekly alongside transferred gp100-specific Pmel-1 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: gp100-specific interferon gamma spot-forming cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: Ifng
+  direction: increase
+  context_id: ctx_micb_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: Pmel adoptive transfer with isotype control IgG1
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13702291.e03
+  notes: Splenocytes were restimulated overnight with the Pmel-1 cognate gp100(25-33) peptide before the ELISpot read-out.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 3A and 3B
+    quote: Splenocytes from mice receiving B10G5 in combination with Pmel ACT exhibited a markedly greater IFN-γ response
+      to gp10025-33 stimulation than those from mice receiving Pmel ACT plus cIgG, as demonstrated by a significant increase
+      in IFN-γ spot-forming cells (Figure 3A,B).
+- claim_id: PMC13702291.c05
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: tumour control by B10G5 with Pmel transfer
+  direction: present
+  context_id: ctx_micb_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: B10G5 plus Pmel transfer without NK depletion
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13702291.e04
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-NK1.1 depleting antibody PK136
+        description: NK-depleting antibody given twice weekly to the study endpoint
+  notes: Depletion sped tumour growth over 15 days, raised final tumour weight and shortened survival to the volume endpoint.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 4B-4F
+    quote: NK cell depletion markedly compromised the therapeutic efficacy of the B10G5/Pmel combination, resulting in accelerated
+      tumor growth over the 15-day observation period (Figure 4B), and significantly increased final tumor weight (Figure
+      4C).
+- claim_id: PMC13702291.c06
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: intratumoral accumulation of donor Pmel CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: present
+  context_id: ctx_micb_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: B10G5 plus Pmel transfer without NK depletion
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13702291.e04
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-NK1.1 depleting antibody PK136
+        description: NK-depleting antibody given twice weekly to the study endpoint
+  notes: The authors suggest NK cells support the maintenance or accumulation of transferred tumour-specific CD8+ T cells
+    in the tumour.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 4G and 4H
+    quote: The frequency of donor Thy1.1+CD8+T cells among tumor-infiltrating CD8+ T-cells was significantly reduced following
+      NK cell depletion (Figure 4G,H).
+- claim_id: PMC13702291.c07
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: activation markers on donor Pmel CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: present
+  context_id: ctx_micb_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: B10G5 plus Pmel transfer without NK depletion
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13702291.e05
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-NK1.1 depleting antibody PK136
+        description: NK-depleting antibody given twice weekly to the study endpoint
+  notes: CD44 and NKG2D fell on splenic donor cells, and NKG2D and CD25 on donor cells in tumour-draining lymph nodes.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 5A-5F
+    quote: NK cell depletion significantly reduced the frequencies of splenic donor Pmel CD8+T cells expressing the activation-associated
+      markers CD44 (Figure 5A,B) and NKG2D (Figure 5C,D).
+- claim_id: PMC13702291.c08
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: memory-phenotype CD44+CD62L+ CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: present
+  context_id: ctx_micb_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: B10G5 plus Pmel transfer without NK depletion
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13702291.e05
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-NK1.1 depleting antibody PK136
+        description: NK-depleting antibody given twice weekly to the study endpoint
+  notes: The memory-phenotype fraction covers host as well as donor CD8+ T cells, in spleen and draining lymph nodes alike.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 5G and 5H
+    quote: The frequency of CD44+CD62L+ memory-phenotype CD8+T cells, encompassing both host and donor populations, was significantly
+      reduced in the spleens and dLNs of NK-depleted mice compared with mice receiving Pmel ACT and B10G5 combination therapy
+      without NK depletion (Figure 5G,H), suggesting that NK cells also contribute to the maintenance of a memory-like CD8+T
+      cell population.
+- claim_id: PMC13702291.c09
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: effector function of donor Pmel CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: present
+  context_id: ctx_micb_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: B10G5 plus Pmel transfer without NK depletion
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13702291.e05
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-NK1.1 depleting antibody PK136
+        description: NK-depleting antibody given twice weekly to the study endpoint
+  notes: Interferon gamma after PMA/ionomycin fell in spleen, and CD107a degranulation after gp100 restimulation fell as well.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 5I-5L
+    quote: Following ex vivo stimulation with PMA/ionomycin, the frequency of IFN-γ-producing donor Pmel CD8+T cells was significantly
+      reduced in the spleens of NK-depleted mice (Figure 5I,J).
+- claim_id: PMC13702291.c10
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: interferon gamma by NKG2D+ CD8+ T cells under B10G5/sMICB
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: Ifng
+  direction: present
+  context_id: ctx_splenocyte
+  comparison:
+    type: two_group
+    comparator:
+      label: NK-intact splenocytes under the same stimulation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13702291.e06
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: magnetic NK cell depletion of splenocytes
+        description: anti-NK1.1 bead depletion of splenocytes before stimulation
+  notes: Splenocytes needed anti-CD3/anti-CD28 first because naive mouse CD8+ T cells do not carry NKG2D.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figures 6A-6E
+    quote: NK cell depletion significantly reduced the frequency of IFN-γ-producing NKG2D+CD8+T cells (Figure 6D,E), demonstrating
+      that the presence of NK cells is important for achieving an optimal CD8+T cell effector response under B10G5/sMICB stimulation.

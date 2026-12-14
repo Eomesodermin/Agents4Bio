@@ -768,6 +768,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: ctx_wt
@@ -799,6 +800,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: increase
   context_id: ctx_ko
@@ -849,6 +851,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: increase
   context_id: ctx_wt
@@ -5024,6 +5027,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx_mle
   claim_type: qualitative_result
@@ -5063,6 +5067,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx_mle
   claim_type: qualitative_result

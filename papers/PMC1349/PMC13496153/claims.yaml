@@ -909,6 +909,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_hk2
   comparison:
@@ -947,6 +948,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_hk2
   comparison:
@@ -984,6 +986,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: 'null'
   context_id: ctx_hk2
   comparison:
@@ -1018,6 +1021,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: 'null'
   context_id: ctx_hk2
   comparison:
@@ -1122,6 +1126,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_hk2
   conditions:
@@ -1167,6 +1172,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
     unit: um^3
   direction: increase
   context_id: ctx_hk2
@@ -1208,6 +1214,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: increase
   context_id: ctx_hk2
   comparison:
@@ -1712,6 +1719,7 @@ claims:
   object:
     kind: cellular_component
     label: peroxisome
+    id: GO:0005777
   direction: present
   context_id: ctx_hk2
   significance: not_tested
@@ -1947,6 +1955,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: increase
   context_id: ctx_dbm_aav
   comparison:
@@ -1987,6 +1996,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: increase
   context_id: ctx_dbm_aav
   comparison:
@@ -2027,6 +2037,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: increase
   context_id: ctx_dbm_aav
   comparison:
@@ -2067,6 +2078,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: increase
   context_id: ctx_dbm_aav
   comparison:
@@ -2107,6 +2119,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: increase
   context_id: ctx_dbm_aav
   comparison:
@@ -2146,6 +2159,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: increase
   context_id: ctx_dbm_aav
   comparison:
@@ -2185,6 +2199,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
     unit: percent
   direction: increase
   context_id: ctx_dbm_aav
@@ -2225,6 +2240,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
     unit: percent
   direction: increase
   context_id: ctx_dbm_aav
@@ -2893,6 +2909,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_ko_dkd
   conditions:
@@ -2941,6 +2958,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_ko_dkd
   conditions:
@@ -2989,6 +3007,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_ko_dkd
   conditions:
@@ -3037,6 +3056,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_ko_dkd
   conditions:
@@ -3085,6 +3105,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_ko_dkd
   conditions:
@@ -3131,6 +3152,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_ko_dkd
   conditions:
@@ -3177,6 +3199,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
     unit: percent
   direction: decrease
   context_id: ctx_ko_dkd
@@ -3224,6 +3247,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
     unit: percent
   direction: decrease
   context_id: ctx_ko_dkd
@@ -4358,6 +4382,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_hk2
   conditions:
@@ -4402,6 +4427,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: increase
   context_id: ctx_hk2
   comparison:
@@ -5304,6 +5330,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_hk2
   conditions:
@@ -5361,6 +5388,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_hk2
   conditions:
@@ -5418,6 +5446,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_hk2
   conditions:
@@ -5466,6 +5495,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: decrease
   context_id: ctx_hk2
   conditions:
@@ -5555,6 +5585,7 @@ claims:
     measures:
       kind: cellular_component
       label: peroxisome
+      id: GO:0005777
   direction: present
   context_id: ctx_hk2
   conditions:

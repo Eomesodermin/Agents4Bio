@@ -75,6 +75,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: TPC-1
+    id: CVCL_6298
   sex: not_reported
   age_or_stage: not_reported
   disease_state:
@@ -92,6 +93,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: TPC-1
+    id: CVCL_6298
   sex: not_reported
   age_or_stage: not_reported
   disease_state:
@@ -109,6 +111,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: TPC-1
+    id: CVCL_6298
   sex: not_reported
   age_or_stage: not_reported
   disease_state:
@@ -129,6 +132,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: TPC-1
+    id: CVCL_6298
   sex: male
   age_or_stage: 5-6 weeks old on arrival, acclimated for two weeks
   disease_state: null
@@ -146,6 +150,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: TPC-1
+    id: CVCL_6298
   sex: male
   age_or_stage: 5-6 weeks old on arrival, acclimated for two weeks
   disease_state: null

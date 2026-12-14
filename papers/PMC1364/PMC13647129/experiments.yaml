@@ -7,6 +7,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   strain_or_population: PANC-1 human pancreatic adenocarcinoma-derived cell line, ATCC CRL-1469;
     described as poorly differentiated and mesenchymal-like. Baseline culture without a specified
     transfection treatment.
@@ -22,6 +23,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   strain_or_population: PANC-1 human pancreatic adenocarcinoma-derived cell line, ATCC CRL-1469;
     described as poorly differentiated and mesenchymal-like. Vehicle/mock transfection arm;
     exact mock-only reagent composition is not separately detailed.
@@ -37,6 +39,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   strain_or_population: PANC-1 human pancreatic adenocarcinoma-derived cell line, ATCC CRL-1469;
     described as poorly differentiated and mesenchymal-like. 50 nM Silencer Negative Control
     No. 4 scrambled siRNA arm.
@@ -52,6 +55,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   strain_or_population: PANC-1 human pancreatic adenocarcinoma-derived cell line, ATCC CRL-1469;
     described as poorly differentiated and mesenchymal-like. 50 nM Silencer CXCR2 siRNA arm;
     transient depletion, not a stable engineered line.
@@ -67,6 +71,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HPAF-II
+    id: CVCL_0313
   strain_or_population: HPAF-II human pancreatic adenocarcinoma-derived cell line, ATCC CRL-1997;
     described as well differentiated and epithelial-like. Baseline culture without a specified
     transfection treatment.
@@ -82,6 +87,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HPAF-II
+    id: CVCL_0313
   strain_or_population: HPAF-II human pancreatic adenocarcinoma-derived cell line, ATCC CRL-1997;
     described as well differentiated and epithelial-like. Vehicle/mock transfection arm; exact
     mock-only reagent composition is not separately detailed.
@@ -97,6 +103,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HPAF-II
+    id: CVCL_0313
   strain_or_population: HPAF-II human pancreatic adenocarcinoma-derived cell line, ATCC CRL-1997;
     described as well differentiated and epithelial-like. 50 nM Silencer Negative Control
     No. 4 scrambled siRNA arm.
@@ -112,6 +119,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HPAF-II
+    id: CVCL_0313
   strain_or_population: HPAF-II human pancreatic adenocarcinoma-derived cell line, ATCC CRL-1997;
     described as well differentiated and epithelial-like. 50 nM Silencer CXCR2 siRNA arm;
     transient depletion, not a stable engineered line.

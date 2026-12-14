@@ -16,6 +16,7 @@ body:
       options:
         - synonym_or_alias_for_existing_id
         - new_ontology_term
+        - new_concept_card
         - species_gene_table
         - map_inclusion_or_tier2_alias
         - protein_family_or_group
@@ -43,6 +44,7 @@ body:
         - measured_outcome
         - exposure
         - complex
+        - concept
     validations:
       required: true
   - type: input

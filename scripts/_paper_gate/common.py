@@ -38,36 +38,57 @@ REVIEW_MAX_AMENDMENTS = 2
 MAX_CONFIRMATION_YAML_BYTES = 65_536
 CONFIRMATION_SLOTS = 2
 CONFIRMATION_MAX_FILES = 20
+MAX_SAMPLE_SHEET_AUDIT_YAML_BYTES = 65_536
+MAX_SAMPLE_SHEET_BYTES = 8 * 1024 * 1024
+SAMPLE_SHEET_AUDIT_MAX_FILES = 20
+SAMPLE_SHEET_AUDIT_AUTO_MERGE = True
+MAX_BLIND_PASS_YAML_BYTES = 524_288
+BLIND_PASS_SLOTS = 2
+BLIND_PASS_MAX_FILES = 20
 MAX_PAPER_YAML_LINE_CHARS = 1_000
 MAX_PR_BODY_CHARS = 65_536
 MAX_YAML_DEPTH = 12
 MAX_INT_TEXT = 64
 MAX_PR_FILES = 3_000
-MAX_PR_COMMITS = 50
+MAX_PR_COMMITS = 100
 MERGE_VERIFY_ATTEMPTS = 3
 MERGE_BASE_MODIFIED_ATTEMPTS = 4
 MERGE_BASE_MODIFIED_BACKOFF_S = 2.0
 MERGE_BASE_MODIFIED_TEXT = "Base branch was modified"
 MERGE_RETRY_DEADLINE_S = 150
-MAX_CONCURRENT_GATES_PER_AUTHOR = 2
+MAX_CONCURRENT_GATES_PER_AUTHOR = 4
 PUSH_RUNS_PER_PAGE = 100
 GATE_CONCURRENCY_WINDOW_MINUTES = 40
 ACTIVE_RUN_STATUSES = frozenset({"queued", "in_progress", "waiting", "requested", "pending"})
 DATA_AUTO_MERGE = True
+DATASET_SPEC_AUTO_MERGE = True
 REPRODUCTION_AUTO_MERGE = True
 REVIEW_AUTO_MERGE = True
 CONFIRMATION_AUTO_MERGE = True
+BLIND_PASS_AUTO_MERGE = True
 DATA_RECEIPT_CAP_PER_DAY = 5
 DATA_RECEIPT_WINDOW_HOURS = 24
-MAX_RECEIPTS_SCANNED = 500
+MAX_RECEIPTS_SCANNED = 5_000
+BATCH_MAX_PAPERS = 1
+BATCH_CHECK_WORKERS = 4
+EPMC_MAX_CONCURRENT_REQUESTS = 4
+BATCH_JOB_LIMIT_S = 1_740
+PHASE2_RESERVE_S = 420
+EMIT_RESERVE_S = 60
+MIN_BISECT_RUN_S = 30
+BISECT_MAX_EXPORT_RUNS = 8
+WORKER_TERMINATE_GRACE_S = 5.0
 SITE_EXPORT_TIMEOUT_S = 360
 COMMENT_TRIGGER_MAX_PER_ACTOR_PER_HOUR = 15
 PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR = 60
 TRIGGER_RATE_WINDOW_HOURS = 1
-MAX_SUMMARY_B64_BYTES = 32_768
+MAX_SUMMARY_B64_BYTES = 65_536
 MAX_COMMENT_CHARS = 60_000
 MAX_MERGE_DETAIL_CHARS = 500
 CHECK_PAPER_TIMEOUT_S = 420
+CHECK_DATASET_SPEC_TIMEOUT_S = 120.0
+CHECK_DATASET_SPEC_MEMORY_GB = 2.0
+GATE_CHECK_TIMEOUT_S = 900
 GIT_TIMEOUT_S = 60
 API_TIMEOUT_S = 30
 GHOST_USER_ID = 10137
@@ -76,17 +97,44 @@ GITHUB_ACTIONS_BOT_ID = 41898282
 GITHUB_ACTIONS_BOT_LOGIN = "github-actions[bot]"
 APP_BOT_ID = 368426817
 APP_BOT_LOGIN = "a4b-gate-merger[bot]"
+APP_BOT_EMAIL = f"{APP_BOT_ID}+{APP_BOT_LOGIN}@users.noreply.github.com"
 READ_APP_BOT_ID = 368426290
 READ_APP_BOT_LOGIN = "a4b-gate-reader[bot]"
+BATCH_MERGE_BRANCH_PREFIX = "bot/batch-merge-"
+PR_SYNC_ATTEMPTS = 3
+MERGE_ATTEMPTS = 3
+CHECKER_STALE_PREFIXES = ("scripts/_paper_gate/", "src/a4b/", "schema/", "registry/", "requirements/")
+CHECKER_STALE_EXACT_PATHS = frozenset(
+    {
+        "scripts/ci_paper_gate.py",
+        "scripts/check_path_leaks.py",
+        "scripts/verify_ci_lockfile.py",
+        ".github/workflows/paper_gate.yml",
+        "web/build.py",
+        "pyproject.toml",
+    }
+)
 
 ENTRY_FILES = ("paper.yaml", "experiments.yaml", "claims.yaml")
 ALLOWED_ACCESS_STATUSES = ("open_access_reuse", "free_to_read_no_reuse")
-VALID_VERDICTS = ("merge", "suggest", "flag", "tooling", "fail")
-GATE_LABELS = ("checked", "suggestion", "needs-owner")
+VALID_VERDICTS = ("merge", "partial_merge", "suggest", "flag", "tooling", "fail")
+GATE_LABELS = ("checked", "partial-merge", "suggestion", "needs-owner")
+PAPER_VERDICTS = ("pass", "fail", "not_checked", "need_owner", "already_merged")
+NEED_OWNER_SUBTYPES = ("soft_limit", "blocked", "sparse_suggest", "third_party_suggestion", "owner_flag")
 STICKY_MARKER = "<!-- a4b-paper-gate -->"
+MERGE_STATUS_PARTIAL = "partial_merged"
+MERGE_STATUS_ALREADY = "already_merged"
 MERGE_STATUS_403 = "behind_main_403"
 MERGE_STATUS_DUP = "duplicate_ids_post_merge"
 MERGE_STATUS_STALE = "stale_checker"
+VALID_MERGE_STATUSES = (
+    "merged",
+    MERGE_STATUS_PARTIAL,
+    MERGE_STATUS_ALREADY,
+    MERGE_STATUS_403,
+    MERGE_STATUS_DUP,
+    MERGE_STATUS_STALE,
+)
 MAX_COMMENT_LAST_PAGE = 200
 RETRY_STATUSES = frozenset({"merge_cancelled", "merge_failed", "not_checked"})
 STALE_MAIN_MARKER_RE = re.compile(r"<!--\s*a4b-stale-main:\s*([0-9a-f]{40})\s*-->")
@@ -98,6 +146,8 @@ _RUN_PR_RE = re.compile(
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 BODY_HASH_RE = re.compile(r"^[0-9a-f]{12}$")
 PMCID_RE = re.compile(r"^PMC[0-9]{1,12}$")
+PMCID_LIST_RE = re.compile(r"^(?:PMC[0-9]{1,12}(?:,PMC[0-9]{1,12}){0,24})?$")
+BOT_PR_NUMBER_RE = re.compile(r"^(?:[1-9][0-9]{0,8})?$")
 LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 B64_RE = re.compile(r"^[A-Za-z0-9+/=]*$")
 PAPER_PATH_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})/(paper|experiments|claims)\.yaml$")
@@ -110,9 +160,24 @@ CONFIRMATION_PATH_RE = re.compile(
     r"^papers/([^/]+)/(PMC[0-9]{1,12})/confirmations/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$"
 )
 CONFIRMATION_REL_RE = re.compile(r"^confirmations/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$")
+DATASET_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$")
+DATASET_PATH_RE = re.compile(r"^datasets/([A-Za-z0-9][A-Za-z0-9_-]{0,127})/(.+)$")
+DATASET_CONTRAST_REL_RE = re.compile(r"^contrasts/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\.yaml$")
+DATASET_FIXTURE_REL_RE = re.compile(r"^fixtures/([A-Za-z0-9][A-Za-z0-9._-]{0,127}\.(?:tsv|csv|txt)(?:\.gz)?)$", re.IGNORECASE)
+SAMPLE_SHEET_AUDIT_PATH_RE = re.compile(
+    r"^papers/([^/]+)/(PMC[0-9]{1,12})/sample_sheet_audits/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?(?:\.[A-Za-z0-9][A-Za-z0-9_-]{0,127})?)\.yaml$"
+)
+SAMPLE_SHEET_AUDIT_REL_RE = re.compile(
+    r"^sample_sheet_audits/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?(?:\.[A-Za-z0-9][A-Za-z0-9_-]{0,127})?)\.yaml$"
+)
+BLIND_PASS_PATH_RE = re.compile(
+    r"^papers/([^/]+)/(PMC[0-9]{1,12})/blind_passes/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$"
+)
+BLIND_PASS_REL_RE = re.compile(r"^blind_passes/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$")
 APPROVE_RE = re.compile(r"^a4b-approve ([0-9a-f]{40})$")
-BODY_PAPER_RE = re.compile(r"(?i)^[\s>*_#-]*(?:[0-9]{1,3}[.)][\s*_]*)?(?:Papers?|Review)[\s*_]*:(.*)$")
+BODY_PAPER_RE = re.compile(r"(?i)^[\s>*_#`-]*(?:[0-9]{1,3}[.)][\s*_`]*)?(?:Papers?|Review)[\s*_`]*:(.*)$")
 TITLE_PMC_RE = re.compile(r"(?i)(?<![0-9A-Za-z])PMC[0-9]{1,12}(?![0-9A-Za-z])")
+BODY_DATASET_RE = re.compile(r"(?i)^[ \t]*Dataset:[ \t]*([A-Za-z0-9][A-Za-z0-9_-]{0,127})[ \t]*$")
 BODY_BLOCKED_RE = re.compile(r"(?i)^[ \t]*Blocked(?:[ \t]*\([^)]*\))?:(.*)$")
 BACKTICK_RUN_RE = re.compile(r"`+")
 MENTION_RE = re.compile(r"@(?=[A-Za-z0-9_-])")
@@ -151,12 +216,14 @@ def compute_body_hash(body: str | None) -> str:
 
 @dataclass
 class FileClassification:
-    kind: str  # "new" | "edit" | "new_with_data" | "data_add" | "data_edit" | "reproduction_add" | "review_add" | "review_amend" | "confirmation_add" | "tooling" | "flag" | "fail"
+    kind: str  # "new" | "edit" | "new_with_data" | "data_add" | "data_edit" | "reproduction_add" | "review_add" | "review_amend" | "confirmation_add" | "blind_pass_add" | "sample_sheet_audit_add" | "sample_sheet_audit_update" | "dataset_add" | "dataset_edit" | "already_merged" | "tooling" | "flag" | "fail"
     pmcid: str = ""
     shard: str = ""
     folder: str = ""
     files_by_name: dict[str, dict[str, Any]] = field(default_factory=dict)
     reasons: list[str] = field(default_factory=list)
+    dataset_id: str = ""
+    already_merged_by_name: dict[str, dict[str, Any]] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------- validators & outputs
@@ -207,11 +274,95 @@ def validate_positive_int(raw: Any, label: str) -> int:
     return val
 
 
+def validate_epoch_seconds(raw: Any, label: str = "job_start_epoch") -> float:
+    if isinstance(raw, bool):
+        raise GateError(f"{label} must be a non-negative Unix epoch")
+    text = str(raw).strip()
+    try:
+        val = float(text)
+    except ValueError as exc:
+        raise GateError(f"{label} must be a non-negative Unix epoch, got {raw!r}") from exc
+    if not (val >= 0.0 and val < 1e13):
+        raise GateError(f"{label} is out of valid Unix epoch range: {raw!r}")
+    return val
+
+
+def _encode_json_b64(payload: dict[str, Any]) -> str:
+    raw = json.dumps(payload, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
+    return base64.b64encode(raw).decode("ascii")
+
+
 def encode_summary(summary: dict[str, Any]) -> str:
-    raw = json.dumps(summary, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
-    b64 = base64.b64encode(raw).decode("ascii")
+    """Encode summary JSON into <= MAX_SUMMARY_B64_BYTES base64 with deterministic v2 truncation."""
+    b64 = _encode_json_b64(summary)
     if len(b64) <= MAX_SUMMARY_B64_BYTES:
         return b64
+
+    if isinstance(summary.get("results"), list):
+        trimmed = dict(summary)
+        results = [dict(r) for r in summary["results"] if isinstance(r, dict)]
+        trimmed["results"] = results
+        trimmed["truncated"] = True
+
+        # (1) Drop completeness payloads on `pass` papers first.
+        for r in results:
+            if r.get("verdict") == "pass":
+                r["completeness"] = None
+        if trimmed.get("verdict") == "merge":
+            trimmed.pop("completeness", None)
+        b64 = _encode_json_b64(trimmed)
+        if len(b64) <= MAX_SUMMARY_B64_BYTES:
+            return b64
+
+        if len(results) == 1 and trimmed.get("mode") != "batch":
+            if not trimmed.get("reasons") and results[0].get("reasons"):
+                trimmed["reasons"] = list(results[0]["reasons"])
+            results[0]["reasons"] = []
+            b64 = _encode_json_b64(trimmed)
+            if len(b64) <= MAX_SUMMARY_B64_BYTES:
+                return b64
+            if isinstance(trimmed.get("reasons"), list):
+                trimmed["reasons"] = [str(x)[:300] for x in trimmed["reasons"][:25]]
+                b64 = _encode_json_b64(trimmed)
+                if len(b64) <= MAX_SUMMARY_B64_BYTES:
+                    return b64
+
+        # (2) Cap reasons per paper to first 3 entries x 200 chars.
+        for r in results:
+            r["reasons"] = [str(x)[:200] for x in (r.get("reasons") or [])[:3]]
+        if isinstance(trimmed.get("reasons"), list):
+            trimmed["reasons"] = [str(x)[:200] for x in trimmed["reasons"][:3]]
+        b64 = _encode_json_b64(trimmed)
+        if len(b64) <= MAX_SUMMARY_B64_BYTES:
+            return b64
+
+        # (3) Cap reasons per paper to 1 entry x 120 chars.
+        for r in results:
+            r["reasons"] = [str(x)[:120] for x in (r.get("reasons") or [])[:1]]
+        if isinstance(trimmed.get("reasons"), list):
+            trimmed["reasons"] = [str(x)[:120] for x in trimmed["reasons"][:1]]
+        b64 = _encode_json_b64(trimmed)
+        if len(b64) <= MAX_SUMMARY_B64_BYTES:
+            return b64
+
+        # (4) Drop reasons strings while keeping all results records and core fields intact.
+        for r in results:
+            r["reasons"] = []
+        if "reasons" in trimmed:
+            trimmed["reasons"] = []
+        b64 = _encode_json_b64(trimmed)
+        if len(b64) <= MAX_SUMMARY_B64_BYTES:
+            return b64
+
+        # Last-resort: drop remaining completeness blobs on non-pass rows, never dropping a record.
+        for r in results:
+            r["completeness"] = None
+        trimmed.pop("completeness", None)
+        b64 = _encode_json_b64(trimmed)
+        if len(b64) <= MAX_SUMMARY_B64_BYTES:
+            return b64
+        raise GateError(f"summary_b64 exceeds {MAX_SUMMARY_B64_BYTES}-byte limit after truncation ({len(b64)} bytes)")
+
     trimmed = {
         "verdict": summary.get("verdict"),
         "mode": summary.get("mode"),
@@ -219,11 +370,9 @@ def encode_summary(summary: dict[str, Any]) -> str:
         "reasons": [str(r)[:300] for r in (summary.get("reasons") or [])[:25]],
         "truncated": True,
     }
-    b64 = base64.b64encode(json.dumps(trimmed, ensure_ascii=True, separators=(",", ":")).encode("utf-8")).decode("ascii")
+    b64 = _encode_json_b64(trimmed)
     if len(b64) > MAX_SUMMARY_B64_BYTES:
-        b64 = base64.b64encode(
-            json.dumps({"verdict": summary.get("verdict"), "truncated": True}, ensure_ascii=True).encode("utf-8")
-        ).decode("ascii")
+        b64 = _encode_json_b64({"verdict": summary.get("verdict"), "truncated": True})
     return b64
 
 
@@ -262,6 +411,15 @@ def validate_output_token(key: str, value: str) -> str:
     elif key == "pmcid":
         if value != "" and not PMCID_RE.fullmatch(value):
             raise GateError(f"invalid pmcid token: {value!r}")
+    elif key in ("pmcids", "pass_pmcids", "merged_pmcids", "dropped_pmcids"):
+        if not PMCID_LIST_RE.fullmatch(value):
+            raise GateError(f"invalid {key} token: {value!r}")
+    elif key == "bot_pr_number":
+        if not BOT_PR_NUMBER_RE.fullmatch(value):
+            raise GateError(f"invalid bot_pr_number token: {value!r}")
+    elif key == "merge_sha":
+        if value != "" and not SHA_RE.fullmatch(value):
+            raise GateError(f"invalid merge_sha token: {value!r}")
     elif key == "claims_hash":
         if value != "" and not CHECKED_CLAIMS_RE.fullmatch(value):
             raise GateError(f"invalid claims_hash token: {value!r}")
@@ -272,7 +430,7 @@ def validate_output_token(key: str, value: str) -> str:
         if value not in ("true", "false"):
             raise GateError(f"invalid boolean token for {key!r}: {value!r}")
     elif key == "merge_status":
-        if value not in ("merged", MERGE_STATUS_403, MERGE_STATUS_DUP, MERGE_STATUS_STALE):
+        if value not in VALID_MERGE_STATUSES:
             raise GateError(f"invalid merge_status token: {value!r}")
     elif key == "merge_detail":
         if len(value) > MAX_MERGE_DETAIL_CHARS or any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
@@ -564,6 +722,41 @@ class GitHubAPI:
             raise GateError("unexpected closed pull requests response")
         return [p for p in data if isinstance(p, dict)]
 
+    def find_open_pr(self, branch: str, *, base: str = "main") -> dict[str, Any] | None:
+        owner = self.repo.split("/", 1)[0]
+        query = urllib.parse.urlencode(
+            {"state": "open", "head": f"{owner}:{branch}", "base": base, "per_page": "10"}
+        )
+        _, data = self.request("GET", f"/repos/{self.repo}/pulls?{query}")
+        if not isinstance(data, list):
+            raise GateError("unexpected open pull requests response")
+        for pr in data:
+            if isinstance(pr, dict) and ((pr.get("head") or {}).get("ref") == branch):
+                return pr
+        return None
+
+    def create_pr(self, branch: str, title: str, body: str, *, base: str = "main") -> dict[str, Any]:
+        _, data = self.request(
+            "POST",
+            f"/repos/{self.repo}/pulls",
+            {"title": title, "head": branch, "base": base, "body": body},
+        )
+        if not isinstance(data, dict) or not isinstance(data.get("number"), int):
+            raise GateError(f"create PR returned unexpected response: {data!r}")
+        return data
+
+    def close_pr(self, pr_number: int) -> dict[str, Any]:
+        _, data = self.request("PATCH", f"/repos/{self.repo}/pulls/{pr_number}", {"state": "closed"})
+        return data if isinstance(data, dict) else {}
+
+    def delete_branch(self, branch: str) -> None:
+        encoded = urllib.parse.quote(branch, safe="/")
+        try:
+            self.request("DELETE", f"/repos/{self.repo}/git/refs/heads/{encoded}")
+        except GitHubHTTPError as exc:
+            if exc.status_code not in (404, 422):
+                raise
+
 
 
 def _git(
@@ -587,6 +780,28 @@ def _git(
     except subprocess.TimeoutExpired as exc:
         sub = args[0] if args else "command"
         raise GateError(f"git {sub} timed out after {timeout}s") from exc
+
+
+def is_batch_merge_bot_pr(pr: Any, repo: str) -> bool:
+    """Return True if PR is a same-repo Design B batch-merge PR opened by APP_BOT_ID."""
+    if not isinstance(pr, dict):
+        return False
+    user = pr.get("user")
+    head = pr.get("head")
+    if not isinstance(user, dict) or not isinstance(head, dict):
+        return False
+    head_repo = head.get("repo")
+    head_ref = head.get("ref")
+    uid = user.get("id")
+    return (
+        isinstance(head_repo, dict)
+        and head_repo.get("full_name") == repo
+        and isinstance(head_ref, str)
+        and head_ref.startswith(BATCH_MERGE_BRANCH_PREFIX)
+        and not isinstance(uid, bool)
+        and uid == APP_BOT_ID
+        and user.get("type") == "Bot"
+    )
 
 
 def _is_ghost_user(user: Any) -> bool:

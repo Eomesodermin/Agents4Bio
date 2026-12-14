@@ -18,6 +18,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: kidney
+    id: UBERON:0002113
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -31,6 +32,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: blood serum
+    id: UBERON:0001977
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -44,6 +46,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: urine
+    id: UBERON:0001088
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -65,6 +68,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: RAW 264.7
+    id: CVCL_0493
 - context_id: ctx_5
   taxon: NCBITaxon:10090
   anatomy: []
@@ -91,6 +95,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MPC-5
+    id: CVCL_AS87
 - context_id: ctx_7
   taxon: NCBITaxon:10090
   anatomy: []
@@ -104,6 +109,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: kidney
+    id: UBERON:0002113
   cell_type: []
   model_system: in_silico
   sex: not_reported

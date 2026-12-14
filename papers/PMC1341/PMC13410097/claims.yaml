@@ -249,6 +249,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
   direction: 'null'
   context_id: ctx5
   claim_type: qualitative_result
@@ -279,6 +280,7 @@ claims:
   object:
     kind: measured_outcome
     label: diastolic blood pressure
+    id: EFO:0006336
   direction: 'null'
   context_id: ctx5
   claim_type: qualitative_result
@@ -309,6 +311,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
   direction: decrease
   context_id: ctx5
   claim_type: quantitative_result
@@ -350,6 +353,7 @@ claims:
   object:
     kind: measured_outcome
     label: diastolic blood pressure
+    id: EFO:0006336
   direction: decrease
   context_id: ctx5
   claim_type: quantitative_result
@@ -642,6 +646,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
   direction: 'null'
   context_id: ctx6
   claim_type: qualitative_result
@@ -671,6 +676,7 @@ claims:
   object:
     kind: measured_outcome
     label: diastolic blood pressure
+    id: EFO:0006336
   direction: 'null'
   context_id: ctx6
   claim_type: qualitative_result
@@ -700,6 +706,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
   direction: increase
   context_id: ctx6
   claim_type: quantitative_result
@@ -744,6 +751,7 @@ claims:
   object:
     kind: measured_outcome
     label: diastolic blood pressure
+    id: EFO:0006336
   direction: increase
   context_id: ctx6
   claim_type: quantitative_result

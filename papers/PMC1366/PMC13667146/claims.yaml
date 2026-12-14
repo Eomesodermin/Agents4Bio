@@ -215,6 +215,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx2
   claim_type: qualitative_result
@@ -237,6 +238,7 @@ claims:
   object:
     kind: cellular_component
     label: plasma membrane
+    id: GO:0005886
   direction: present
   context_id: ctx2
   claim_type: qualitative_result
@@ -260,6 +262,7 @@ claims:
   object:
     kind: cellular_component
     label: cell wall
+    id: GO:0005618
   direction: present
   context_id: ctx2
   claim_type: qualitative_result

@@ -404,6 +404,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: 'null'
   context_id: ctx5
   claim_type: qualitative_result

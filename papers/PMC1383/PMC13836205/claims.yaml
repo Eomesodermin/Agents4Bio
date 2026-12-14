@@ -543,6 +543,7 @@ claims:
   object:
     kind: complex
     label: NLRP3 inflammasome
+    id: CPX-4141
   direction: decrease
   context_id: ctx4
   claim_type: quantitative_result
@@ -585,6 +586,7 @@ claims:
   object:
     kind: complex
     label: NLRP3 inflammasome
+    id: CPX-4141
   direction: increase
   context_id: ctx5
   claim_type: quantitative_result
@@ -726,6 +728,7 @@ claims:
   object:
     kind: complex
     label: NLRP3 inflammasome
+    id: CPX-4141
   direction: decrease
   context_id: ctx4
   claim_type: quantitative_result
@@ -810,6 +813,7 @@ claims:
   object:
     kind: complex
     label: NLRP3 inflammasome
+    id: CPX-4141
   direction: increase
   context_id: ctx4
   claim_type: quantitative_result

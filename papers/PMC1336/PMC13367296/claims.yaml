@@ -3077,6 +3077,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -3108,6 +3109,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -3648,6 +3650,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: increase
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -3700,6 +3703,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -3809,6 +3813,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -4612,6 +4617,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: increase
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -4952,6 +4958,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: decrease
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -5008,6 +5015,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -5059,6 +5067,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -7241,6 +7250,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: increase
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -7288,6 +7298,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: decrease
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -7344,6 +7355,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx_cell
   claim_type: qualitative_result
@@ -7388,6 +7400,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx_cell
   claim_type: qualitative_result

@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC8602203"
+kind: research
+pmid: "34805265"
+pmcid: "PMC8602203"
+doi: "10.3389/fmolb.2021.683032"
+title: "Analysis and Construction of a Molecular Diagnosis Model of Drug-Resistant Epilepsy Based on Bioinformatics"
+year: 2021
+journal: "Frontiers in Molecular Biosciences"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: Eomesodermin
+  agent: claude-code
+  model: Opus 5

@@ -83,6 +83,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SV-HUC-1
+    id: CVCL_3798
   disease_state: healthy
 - context_id: ctx_cd
   taxon: NCBITaxon:9606
@@ -121,6 +122,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: T24
+    id: CVCL_0554
   disease_state:
     kind: disease
     label: urinary bladder cancer
@@ -141,6 +143,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: '5637'
+    id: CVCL_0126
   disease_state:
     kind: disease
     label: urinary bladder cancer
@@ -161,6 +164,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: J82
+    id: CVCL_0359
   disease_state:
     kind: disease
     label: urinary bladder cancer
@@ -175,6 +179,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
   disease_state: null
 - context_id: ctx_tissue
   taxon: NCBITaxon:9606
@@ -258,6 +263,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: T24
+    id: CVCL_0554
   strain_or_population: BALB/c nude mouse
   disease_state:
     kind: disease

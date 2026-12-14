@@ -27,6 +27,15 @@ STAGED_PATH_RE = re.compile(r"^trusted_verifications/[A-Za-z0-9._-]+\.claims\.js
 VERIFICATION_SCHEMA_VERSION = "claim-verification-0.1"
 VERIFICATION_STATUSES = ("unverified", "machine_verified", "reader_verified", "disputed")
 VALID_ARTIFACT_ACCESS_STATUSES = ("open_access_reuse", "free_to_read_no_reuse")
+COMPLETENESS_STATUSES = ("checked", "not_checked", "error")
+COMPLETENESS_KEYS = frozenset({
+    "status",
+    "n_figures",
+    "n_tables",
+    "n_uncovered_figures",
+    "n_uncovered_tables",
+    "all_main_figures_tables_covered",
+})
 MAX_ARTIFACT_BYTES = 1_000_000
 API_TIMEOUT_S = 30
 MERGE_ATTEMPTS = 3
@@ -197,6 +206,30 @@ def load_and_validate_stage_bundle(stage_dir: Path) -> tuple[dict[str, bytes], l
             raise PublishError(f"{fpath}: missing or invalid claims_content_sha256")
         if "access_status" in doc and doc.get("access_status") not in VALID_ARTIFACT_ACCESS_STATUSES:
             raise PublishError(f"{fpath}: invalid access_status {doc.get('access_status')!r}")
+        if "completeness" in doc:
+            comp = doc["completeness"]
+            if not isinstance(comp, dict) or set(comp.keys()) != COMPLETENESS_KEYS:
+                raise PublishError(f"{fpath}: invalid completeness block")
+            c_status = comp["status"]
+            if not isinstance(c_status, str) or c_status not in COMPLETENESS_STATUSES:
+                raise PublishError(f"{fpath}: invalid completeness status {c_status!r}")
+            counts: dict[str, int] = {}
+            for k in ("n_figures", "n_tables", "n_uncovered_figures", "n_uncovered_tables"):
+                val = comp[k]
+                if isinstance(val, bool) or not isinstance(val, int) or val < 0:
+                    raise PublishError(f"{fpath}: invalid completeness.{k} {val!r}")
+                counts[k] = val
+            if counts["n_uncovered_figures"] > counts["n_figures"] or counts["n_uncovered_tables"] > counts["n_tables"]:
+                raise PublishError(f"{fpath}: completeness uncovered count exceeds total")
+            all_cov = comp["all_main_figures_tables_covered"]
+            expected_cov = (
+                c_status == "checked"
+                and (counts["n_figures"] + counts["n_tables"]) >= 1
+                and counts["n_uncovered_figures"] == 0
+                and counts["n_uncovered_tables"] == 0
+            )
+            if not isinstance(all_cov, bool) or all_cov is not expected_cov:
+                raise PublishError(f"{fpath}: invalid completeness.all_main_figures_tables_covered {all_cov!r}")
         claims_map = doc.get("claims")
         if not isinstance(claims_map, dict):
             raise PublishError(f"{fpath}: claims must be a JSON object")
