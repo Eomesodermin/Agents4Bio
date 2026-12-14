@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13782358"
+kind: research
+pmid: "43052498"
+pmcid: "PMC13782358"
+doi: "10.1007/s00262-026-04518-5"
+title: "Targeting neutral sphingomyelinase enhances NK cell-mediated immunity via the CXCL10-CXCR3 axis in murine bladder cancer cells"
+year: 2026
+journal: "Cancer Immunology, Immunotherapy"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
