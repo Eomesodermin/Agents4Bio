@@ -1,0 +1,254 @@
+schema_version: '0.4'
+paper_id: PMC12553312
+claims:
+- claim_id: PMC12553312.c01
+  subject:
+    kind: measured_outcome
+    label: prevalence of current smoking
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with low NK cell activity
+    description: patients whose baseline interferon-gamma in the NK Vue whole blood assay was below 250 pg/mL
+  direction: increase
+  context_id: ctx_pca
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with normal NK cell activity, interferon-gamma at or above 250 pg/mL
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  magnitude: 27% of the low NK cell activity group against 11% of the normal group
+  reported_stats:
+    numerator: 12
+    denominator: 45
+  backed_by:
+  - e01
+  notes: Age, ISUP grade, T stage and BMI did not differ between the two NK cell activity groups. No test statistic is given
+    for the smoking difference.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Although most demographic and clinical parameters - including age, International Society of Urological Pathology
+      (ISUP) grade, tumor (T) stage - were similar between the NKA groups (Table 1), smoking was more prevalent among patients
+      with low NKA (27% vs.
+- claim_id: PMC12553312.c02
+  subject:
+    kind: other
+    label: no androgen deprivation therapy
+    description: patients treated with curative radiotherapy alone, without androgen deprivation therapy
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: proportion of patients with low NK cell activity at baseline
+  direction: 'null'
+  context_id: ctx_pca
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.07
+  backed_by:
+  - e02
+  notes: The authors call this a trend toward more low NK cell activity at baseline among patients who received no androgen
+    deprivation therapy; the distributions did not differ significantly at any timepoint up to 24 months.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: Although no significant differences were observed in the distributions of low and normal NKA, there was a trend
+      toward a higher frequency of low NKA at baseline in patients who did not receive ADT (p = 0.07).
+- claim_id: PMC12553312.c03
+  subject:
+    kind: measured_outcome
+    label: NK cell activity as interferon-gamma
+    unit: pg/mL
+  predicate: differs_between
+  object:
+    kind: other
+    label: sample taken at the end of radiotherapy
+    description: blood drawn after the end of radiotherapy in the groups given 6 or 36 months of androgen deprivation therapy
+  direction: decrease
+  context_id: ctx_pca
+  comparison:
+    type: two_group
+    comparator:
+      label: baseline sample drawn before radiotherapy
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  magnitude: 6-month group median fell from 1502 to 535 pg/mL and the 36-month group from 765 to 297 pg/mL, with the interquartile
+    range falling from 4559 to 697 and from 2914 to 714
+  backed_by:
+  - e03
+  notes: The paper reports medians and interquartile ranges only and gives no test for the baseline to end-of-treatment change.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: A marked reduction in IQR was observed at the EOT compared to BL in the two groups receiving ADT.
+- claim_id: PMC12553312.c04
+  subject:
+    kind: measured_outcome
+    label: NK cell activity as interferon-gamma
+    unit: pg/mL
+  predicate: differs_between
+  object:
+    kind: other
+    label: end of radiotherapy in patients given no androgen deprivation therapy
+    description: blood drawn after the end of radiotherapy in the 15 patients treated with radiotherapy alone
+  direction: increase
+  context_id: ctx_pca
+  comparison:
+    type: two_group
+    comparator:
+      label: baseline sample drawn before radiotherapy
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  magnitude: median rose from 284 pg/mL, interquartile range 861, to 441 pg/mL, interquartile range 539
+  backed_by:
+  - e03
+  notes: Opposite in direction to the two androgen deprivation groups. No test is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Conversely, in the no-ADT group, NKA levels increased at EOT compared to baseline.
+- claim_id: PMC12553312.c05
+  subject:
+    kind: measured_outcome
+    label: NK cell activity during follow-up
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: prostate-specific antigen during follow-up
+  direction: 'null'
+  context_id: ctx_pca
+  comparison:
+    type: continuous
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  - e06
+  notes: Individual NK cell activity trajectories fluctuated widely after treatment, one case above 20,000 pg/mL, while PSA
+    fell sharply from baseline to 3 months and then plateaued in every androgen deprivation group. The comparison is visual,
+    with no correlation statistic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B, 4D, 4F
+    quote: In contrast, PSA levels followed a more consistent pattern across all ADT groups, with a sharp decline from BL
+      to 3 months post-treatment, followed by a gradual plateau (Fig.
+- claim_id: PMC12553312.c06
+  subject:
+    kind: other
+    label: decline of NK cell activity to below the assay cut-off
+    description: persistently low NK cell activity, or a marked fall towards the 250 pg/mL interferon-gamma cut-off, during
+      follow-up
+  predicate: precedes
+  object:
+    kind: other
+    label: biochemical or radiographic recurrence of prostate cancer
+    description: recurrence within 24 months of radiotherapy, confirmed by a PSA rise, by imaging, or by both
+  direction: present
+  context_id: ctx_pca
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - e05
+  notes: Five of the six patients who recurred within 24 months showed this pattern; the sixth kept high NK cell activity
+    despite the largest PSA rise in the cohort. A six-patient case series with no control group and no test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5
+    quote: Five of the six patients displayed either persistently low NKA or marked declines in NKA preceding recurrence.
+- claim_id: PMC12553312.c07
+  subject:
+    kind: measured_outcome
+    label: NK cell activity as interferon-gamma
+    unit: pg/mL
+  predicate: differs_between
+  object:
+    kind: other
+    label: end of radiotherapy in patients given androgen deprivation therapy
+    description: blood drawn after the end of radiotherapy in the 6-month and 36-month androgen deprivation groups, shown
+      as individual trajectories
+  direction: decrease
+  context_id: ctx_pca
+  comparison:
+    type: two_group
+    comparator:
+      label: baseline sample drawn before radiotherapy
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  notes: Per-patient trajectories show the decline from baseline to end of treatment was uniform in these two groups, while
+    later trajectories varied widely.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A, 4C, 4E
+    quote: Patients in the 6-month and 36-month ADT groups exhibited a uniform decline in NKA from BL to EOT; however, post-treatment
+      trajectories varied widely, with some patients displaying marked fluctuations, including one case exceeding 20,000 pg/mL.
+- claim_id: PMC12553312.c08
+  subject:
+    kind: measured_outcome
+    label: baseline prostate-specific antigen
+    unit: micrograms per millilitre
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients given androgen deprivation therapy before radiotherapy
+    description: patients who started 6 or 36 months of androgen deprivation therapy three months before radiotherapy
+  direction: decrease
+  context_id: ctx_pca
+  comparison:
+    type: two_group
+    comparator:
+      label: patients treated with radiotherapy alone
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  magnitude: median 11 micrograms per millilitre with no androgen deprivation against 2.4 in the 6-month group and 1.85 in the 36-month group
+  backed_by:
+  - e01
+  notes: The authors call this expected, since androgen deprivation lowers PSA. No test is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: As anticipated, baseline PSA values were lower in patients who had ADT before RT.
+discrepancies:
+- discrepancy_id: PMC12553312.d01
+  kind: within_paper
+  statements:
+  - quote: Baseline characteristics were similar between patients with normal (≥ 250 pg/mL) (n = 46) and low (< 250 pg/mL)
+      (n = 104) NKA; however, smoking was more prevalent in the low NKA group (28% vs.
+    locator:
+      section: Abstract
+  - quote: Although most demographic and clinical parameters - including age, International Society of Urological Pathology
+      (ISUP) grade, tumor (T) stage - were similar between the NKA groups (Table 1), smoking was more prevalent among patients
+      with low NKA (27% vs.
+    locator:
+      section: Results
+  claim_ids:
+  - PMC12553312.c01
