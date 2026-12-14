@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12428669"
+kind: research
+pmid: "40943371"
+pmcid: "PMC12428669"
+doi: "10.3390/ijms26178449"
+title: "Modulation of NK Cell Properties by ESKAPE Group Bacteria"
+year: 2025
+journal: "International Journal of Molecular Sciences"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
