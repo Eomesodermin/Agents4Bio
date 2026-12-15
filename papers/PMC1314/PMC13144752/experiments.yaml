@@ -1,0 +1,229 @@
+schema_version: "0.4"
+paper_id: PMC13144752
+models: []
+contexts:
+  - context_id: ctx_ramos
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+    model_system: human_cell_line
+    strain_or_population: PD-L1-positive Ramos lymphoma cells
+    sex: not_reported
+    age_or_stage: not_applicable
+    disease_state: null
+  - context_id: ctx_nk92_ramos
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+      - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+    model_system: human_cell_line
+    strain_or_population: CD16-NK-92 effectors with the high-affinity CD16a V/V allotype against PD-L1-positive Ramos targets
+    sex: not_reported
+    age_or_stage: not_applicable
+    disease_state: null
+  - context_id: ctx_pbmc_ramos
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+      - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+    model_system: human_primary_ex_vivo
+    strain_or_population: donor peripheral blood mononuclear cells against PD-L1-positive Ramos targets
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: null
+  - context_id: ctx_pbmc_skmel
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+      - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+    model_system: human_primary_ex_vivo
+    strain_or_population: IL-2-activated donor peripheral blood mononuclear cells against IFN-gamma-treated SK-MEL melanoma targets
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: null
+  - context_id: ctx_nkff_mcf7
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+      - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+    model_system: human_primary_ex_vivo
+    strain_or_population: NK cells expanded from donors with the low-affinity CD16a F/F allotype against PD-L1-positive MCF-7 targets
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: null
+  - context_id: ctx_nk_expanded
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_primary_ex_vivo
+    strain_or_population: NK cells expanded for 12 days from donor PBMC on IL-2 and K562-based feeder cells
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: healthy
+  - context_id: ctx_nk_activated
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_primary_ex_vivo
+    strain_or_population: NK cells purified from donor PBMC and activated for 16 hours with K562 cells and IL-2
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: healthy
+experiments:
+  - experiment_id: PMC13144752.e01
+    locator: "Figure 1b, Figure 1c"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_ramos
+    reported_n: 3
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: Fc-modified avelumab AveFc5M
+        description: avelumab carrying five amino acid substitutions in the Fc region that raise CD16a binding and lower CD32b affinity
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13144752.e02
+    locator: "Figure 1d"
+    assay: "OBI:0000661"
+    design: controlled_laboratory_experiment
+    context_id: ctx_pbmc_ramos
+    reported_n: 2
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: avelumab or AveFc5M
+        description: PD-L1 antibody added to 72 hour co-cultures of PHA-stimulated CD16-negative PBMC with wild-type or PD-L1-positive Ramos cells
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13144752.e03
+    locator: "Figure 2a"
+    assay: "UNRESOLVED:antibody-dependent cellular cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92_ramos
+    reported_n: 3
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: Fc-modified avelumab AveFc5M
+        description: titrated against wild-type avelumab at an effector-to-target ratio of 4 to 1
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13144752.e04
+    locator: "Figure 2b"
+    assay: "UNRESOLVED:antibody-dependent cellular cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_pbmc_ramos
+    reported_n: 4
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: Fc-modified avelumab AveFc5M
+        description: compared with wild-type avelumab and with rituximab at an effector-to-target ratio of 12 to 1
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13144752.e05
+    locator: "Figure 2c"
+    assay: "UNRESOLVED:antibody-dependent cellular cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_pbmc_skmel
+    reported_n: 4
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: Fc-modified avelumab AveFc5M
+        description: compared with wild-type avelumab at an effector-to-target ratio of 12 to 1
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13144752.e06
+    locator: "Figure 2d"
+    assay: "UNRESOLVED:antibody-dependent cellular cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nkff_mcf7
+    reported_n: 4
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: Fc-modified avelumab AveFc5M
+        description: compared with wild-type avelumab at an effector-to-target ratio of 1 to 10
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13144752.e07
+    locator: "Figure 3a"
+    assay: "UNRESOLVED:complement-dependent cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_ramos
+    reported_n: 5
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: Fc-modified avelumab AveFc5M with human complement
+        description: compared with a control antibody, wild-type avelumab and rituximab in the presence of human serum as the complement source
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13144752.e08
+    locator: "Figure 3b"
+    assay: "UNRESOLVED:complement-dependent cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_ramos
+    reported_n: 2
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: "CHEBI:30740", label: EGTA}
+      detail: EGTA with magnesium added to the complement source to leave only the alternative pathway active
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13144752.e09
+    locator: "Figure 4a, Figure 4b"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_expanded
+    reported_n: 8
+    reported_unit: donor
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: Fc-modified avelumab AveFc5M
+        description: added for 16 hours to expanded NK cells acting as both effector and target, against nil or wild-type avelumab
+      time: {value: 16, unit: hours}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13144752.e10
+    locator: "Figure 4c, Figure 4d"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_activated
+    reported_n: 4
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: Fc-modified avelumab AveFc5M
+        description: added for 4 hours to K562 and IL-2 activated NK cells, against nil or wild-type avelumab
+      time: {value: 4, unit: hours}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}

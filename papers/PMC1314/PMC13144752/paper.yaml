@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13144752"
+kind: research
+pmid: "42099882"
+pmcid: "PMC13144752"
+doi: "10.1002/cti2.70098"
+title: "Enhanced Fc and complement activity of Fc‐modified avelumab boosts anti‐tumor activity but promotes NK cell fratricide"
+year: 2026
+journal: "Clinical & Translational Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
