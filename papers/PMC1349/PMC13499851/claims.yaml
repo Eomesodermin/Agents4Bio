@@ -1,0 +1,471 @@
+schema_version: '0.4'
+paper_id: PMC13499851
+claims:
+- claim_id: PMC13499851.c01
+  subject:
+    kind: measured_outcome
+    label: relapse within 12 months of curative radiotherapy
+  predicate: differs_between
+  object:
+    kind: other
+    label: stage II-III non-small cell lung cancer
+    description: patients with stage II or III disease at diagnosis, n = 36
+  direction: increase
+  context_id: ctx_nsclc
+  comparison:
+    type: two_group
+    comparator:
+      label: stage I disease, n = 32
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e01
+  reported_stats:
+    numerator: 21
+    denominator: 36
+  magnitude: 58 per cent against 16 per cent
+  notes: 26 of 68 patients relapsed within 12 months overall; 14 relapses were biopsy-verified and 12 radiological. No test is reported for the stage comparison.
+  rests_on: text
+  locator:
+    section: Results
+    quote: Twenty-one out of 36 patients with stage II-III disease relapsed during the first 12 months (58%), whereas only 5 out of 32 stage I patients relapsed in the same time period (16%).
+- claim_id: PMC13499851.c02
+  subject:
+    kind: measured_outcome
+    label: relapse within 12 months of curative radiotherapy
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with reduced NK-cell activity before radiotherapy
+    description: plasma IFN-gamma below 250 pg/mL in the NK Vue assay before radiotherapy, n = 24
+  direction: increase
+  context_id: ctx_nsclc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with normal baseline NK-cell activity, n = 29
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e02
+  reported_stats:
+    p_value: 0.01
+    numerator: 14
+    denominator: 24
+  notes: NK-cell activity read as plasma IFN-gamma with the NK Vue kit, abnormal below 250 pg/mL; 14 of 24 patients with reduced baseline activity relapsed against 7 of 29 with normal activity, in the 53 patients with a baseline measurement.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: The Pearson chi2 test revealed a significantly higher risk of experiencing a relapse within 12 months after curative RT for patients with reduced NKA at baseline (p = 0.01).
+- claim_id: PMC13499851.c03
+  subject:
+    kind: measured_outcome
+    label: reduced NK-cell activity after radiotherapy
+    unit: pg/mL
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: relapse within 12 months after curative radiotherapy
+    description: biopsy-verified or RECIST-defined relapse within 12 months of curative radiotherapy
+  direction: 'null'
+  context_id: ctx_nsclc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with normal NK-cell activity at the same visit
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e02
+  reported_stats:
+    p_at_most: 0.31
+  notes: Grouped null for the three post-treatment sampling points in Table 2; the chi-squared p values are 0.31 at the first control (N = 46), 0.10 at six months (N = 33) and 0.19 at nine months (N = 20). The number sampled falls steeply across these visits.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: First control (5 weeks or 3 months) Normal 23 (50%) 7 (15%) p = 0.31N = 46
+- claim_id: PMC13499851.c04
+  subject:
+    kind: protein
+    id: ENSG00000120217
+    label: CD274
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients who relapsed within 12 months after curative radiotherapy
+    description: biopsy-verified or RECIST-defined relapse within 12 months of curative radiotherapy
+  direction: increase
+  context_id: ctx_nsclc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients without relapse within 12 months
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13499851.e03
+  reported_stats:
+    p_value: 0.052
+  magnitude: median 85 pg/mL against 69.5 pg/mL at baseline
+  notes: Soluble PD-L1 in plasma, Wilcoxon rank-sum test, 66 patients with a baseline sample; the authors describe this as a trend. At the first control visit the medians were 82.5 against 75 pg/mL with p = 0.31.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: There was a trend toward higher baseline sPD-L1 in patients who relapsed within 12 months of follow-up (p = 0.052), compared to those who did not relapse.
+- claim_id: PMC13499851.c05
+  subject:
+    kind: measured_outcome
+    label: relapse within 12 months of curative radiotherapy
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with a positive methylated ctDNA status before radiotherapy
+    description: at least one of the four methylation markers above the limit of blank in plasma before radiotherapy, n = 27
+  direction: increase
+  context_id: ctx_nsclc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with negative baseline ctDNA status, n = 39
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e04
+  reported_stats:
+    p_value: 0.03
+    numerator: 15
+    denominator: 27
+  notes: Status called positive against the limit of blank for the four combined methylation markers; 15 of 27 ctDNA-positive patients relapsed against 11 of 39 ctDNA-negative patients, of 66 with a baseline sample.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Patients with a positive ctDNA status at baseline (p = 0.03) or at 6 months (p < 0.01) had a significantly higher risk of relapse within 12 months.
+- claim_id: PMC13499851.c06
+  subject:
+    kind: measured_outcome
+    label: relapse within 12 months of curative radiotherapy
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with a positive methylated ctDNA status at six months
+    description: at least one of the four methylation markers above the limit of blank in plasma at the six-month visit, n = 8
+  direction: increase
+  context_id: ctx_nsclc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with negative ctDNA status at six months, n = 28
+    time:
+      value: 6
+      unit: months
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e04
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+    numerator: 6
+    denominator: 8
+  notes: Only 36 patients were sampled at six months, so this rests on 8 ctDNA-positive patients, 6 of whom relapsed. 14 of the 21 relapsing stage II-III patients were ctDNA-positive in the last sample before relapse, while none of the 5 relapsing stage I patients ever tested positive.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Patients with a positive ctDNA status at baseline (p = 0.03) or at 6 months (p < 0.01) had a significantly higher risk of relapse within 12 months.
+- claim_id: PMC13499851.c07
+  subject:
+    kind: measured_outcome
+    label: positive methylated ctDNA status after radiotherapy
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: relapse within 12 months after curative radiotherapy
+    description: biopsy-verified or RECIST-defined relapse within 12 months of curative radiotherapy
+  direction: 'null'
+  context_id: ctx_nsclc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with negative ctDNA status at the same visit
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e04
+  reported_stats:
+    p_at_most: 0.7
+  notes: Grouped null for the first control visit (p = 0.70, N = 59) and the nine-month visit (p = 0.33, N = 25) in Table 4. Only eight patients were ctDNA-positive at the first control, two of them negative at baseline.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: First control (5 weeks or 3 months) Negative 35 (59%) 16 (27%) p = 0.70N = 59
+- claim_id: PMC13499851.c08
+  subject:
+    kind: gene
+    id: ENSG00000234602
+    label: MCIDAS
+    form:
+      modifications:
+      - type: methylation
+  predicate: predicts
+  object:
+    kind: other
+    label: relapse within 12 months after curative radiotherapy
+    description: biopsy-verified or RECIST-defined relapse of non-small cell lung cancer within 12 months of curative radiotherapy
+  direction: present
+  context_id: ctx_nsclc
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e05
+  reported_stats:
+    auc: 0.65
+    ci:
+      low: 0.51
+      high: 0.78
+      level: 95
+  notes: Methylated circulating tumour DNA marker measured in plasma before radiotherapy; the authors call the discriminative value of each single marker modest.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: The discriminative value for each of the four methylated ctDNA markers at baseline was modest, with MCIDAS AUC value 0.65 [95% CI 0.51-0.78], SP9 AUC 0.66 [0.53-0.79], HOXA9 AUC 0.68 [0.54-0.82], and TFAP2B AUC 0.68 [0.56-0.80].
+- claim_id: PMC13499851.c09
+  subject:
+    kind: gene
+    id: ENSG00000217236
+    label: SP9
+    form:
+      modifications:
+      - type: methylation
+  predicate: predicts
+  object:
+    kind: other
+    label: relapse within 12 months after curative radiotherapy
+    description: biopsy-verified or RECIST-defined relapse of non-small cell lung cancer within 12 months of curative radiotherapy
+  direction: present
+  context_id: ctx_nsclc
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e05
+  reported_stats:
+    auc: 0.66
+    ci:
+      low: 0.53
+      high: 0.79
+      level: 95
+  notes: Methylated circulating tumour DNA marker measured in plasma before radiotherapy; the authors call the discriminative value of each single marker modest.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: The discriminative value for each of the four methylated ctDNA markers at baseline was modest, with MCIDAS AUC value 0.65 [95% CI 0.51-0.78], SP9 AUC 0.66 [0.53-0.79], HOXA9 AUC 0.68 [0.54-0.82], and TFAP2B AUC 0.68 [0.56-0.80].
+- claim_id: PMC13499851.c10
+  subject:
+    kind: gene
+    id: ENSG00000078399
+    label: HOXA9
+    form:
+      modifications:
+      - type: methylation
+  predicate: predicts
+  object:
+    kind: other
+    label: relapse within 12 months after curative radiotherapy
+    description: biopsy-verified or RECIST-defined relapse of non-small cell lung cancer within 12 months of curative radiotherapy
+  direction: present
+  context_id: ctx_nsclc
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e05
+  reported_stats:
+    auc: 0.68
+    ci:
+      low: 0.54
+      high: 0.82
+      level: 95
+  notes: Methylated circulating tumour DNA marker measured in plasma before radiotherapy; the authors call the discriminative value of each single marker modest.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: The discriminative value for each of the four methylated ctDNA markers at baseline was modest, with MCIDAS AUC value 0.65 [95% CI 0.51-0.78], SP9 AUC 0.66 [0.53-0.79], HOXA9 AUC 0.68 [0.54-0.82], and TFAP2B AUC 0.68 [0.56-0.80].
+- claim_id: PMC13499851.c11
+  subject:
+    kind: gene
+    id: ENSG00000008196
+    label: TFAP2B
+    form:
+      modifications:
+      - type: methylation
+  predicate: predicts
+  object:
+    kind: other
+    label: relapse within 12 months after curative radiotherapy
+    description: biopsy-verified or RECIST-defined relapse of non-small cell lung cancer within 12 months of curative radiotherapy
+  direction: present
+  context_id: ctx_nsclc
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e05
+  reported_stats:
+    auc: 0.68
+    ci:
+      low: 0.56
+      high: 0.8
+      level: 95
+  notes: Methylated circulating tumour DNA marker measured in plasma before radiotherapy; the authors call the discriminative value of each single marker modest.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: The discriminative value for each of the four methylated ctDNA markers at baseline was modest, with MCIDAS AUC value 0.65 [95% CI 0.51-0.78], SP9 AUC 0.66 [0.53-0.79], HOXA9 AUC 0.68 [0.54-0.82], and TFAP2B AUC 0.68 [0.56-0.80].
+- claim_id: PMC13499851.c12
+  subject:
+    kind: measured_outcome
+    label: baseline NK-cell activity below 250 pg/mL
+    unit: pg/mL
+  predicate: predicts
+  object:
+    kind: other
+    label: relapse within 12 months after curative radiotherapy
+    description: biopsy-verified or RECIST-defined relapse within 12 months of curative radiotherapy
+  direction: present
+  context_id: ctx_nsclc
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e05
+  reported_stats:
+    auc: 0.68
+    ci:
+      low: 0.55
+      high: 0.81
+      level: 95
+  notes: The binary NK-cell activity marker discriminated relapse about as well as each single methylated ctDNA marker.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: The discriminative value for the binary NKA marker had an equivalent AUC value of 0.68 [95% CI 0.55-0.81].
+- claim_id: PMC13499851.c13
+  subject:
+    kind: protein
+    id: ENSG00000120217
+    label: CD274
+  predicate: predicts
+  object:
+    kind: other
+    label: relapse within 12 months after curative radiotherapy
+    description: biopsy-verified or RECIST-defined relapse within 12 months of curative radiotherapy
+  direction: present
+  context_id: ctx_nsclc
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13499851.e05
+  reported_stats:
+    auc: 0.64
+    ci:
+      low: 0.5
+      high: 0.78
+      level: 95
+  notes: Soluble PD-L1 entered the ROC analysis as a continuous marker; its confidence interval reaches 0.50.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: The discriminative value for the binary NKA marker had an equivalent AUC value of 0.68 [95% CI 0.55-0.81].
+- claim_id: PMC13499851.c14
+  subject:
+    kind: other
+    label: combined baseline biomarker panel
+    description: logistic regression combining baseline NK-cell activity, soluble PD-L1 and the four methylated ctDNA markers
+  predicate: predicts
+  object:
+    kind: other
+    label: relapse within 12 months after curative radiotherapy
+    description: biopsy-verified or RECIST-defined relapse within 12 months of curative radiotherapy
+  direction: present
+  context_id: ctx_nsclc
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13499851.e05
+  reported_stats:
+    auc: 0.86
+    ci:
+      low: 0.74
+      high: 0.98
+      level: 95
+  notes: Combining HOXA9 with NK-cell activity already gave an AUC of 0.77 (95 per cent CI 0.63-0.90), and five or six markers gave 0.86 whether or not MCIDAS was included. DeLong's test comparing one marker (TFAP2B) with six gave p = 0.068, so the gain over a single marker was not significant.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: However, with five or six markers, there was no difference in the AUC whether MCIDAS was included or not-the AUC was 0.86 [95% CI 0.74-0.98] in both cases.
+discrepancies:
+- discrepancy_id: PMC13499851.d01
+  kind: within_paper
+  claim_ids:
+  - PMC13499851.c04
+  statements:
+  - quote: There was a trend toward higher baseline sPD-L1 in patients who relapsed within 12 months of follow-up (p = 0.052), compared to those who did not relapse.
+    locator:
+      section: Results
+  - quote: Table 3 gives the Wilcoxon rank-sum p value for the same baseline comparison of soluble PD-L1 as p = 0.05.
+    read_from_figure: true
+    locator:
+      section: Results
+      figure_or_table: Table 3
