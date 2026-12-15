@@ -689,6 +689,9 @@ def test_dynamic_feed_routes_caching_security_and_edge_cases(
         "/feeds/entity/MONDO:123.xml",
         "/feeds/entity/gene:TP53.xml",
         "/feeds/entity/A..B.xml",
+        "/feeds/entity/GO:0008219%20of%20.xml",
+        "/feeds/entity/GO:0008219%20of%20bad%20id.xml",
+        "/feeds/entity/a%20of%20b%20of%20c.xml",
         "/feeds/entity/bad%20curie.xml",
         "/feeds/entity/bad;id.xml",
         "/feeds/entity/bad'id.xml",
@@ -1300,6 +1303,7 @@ def test_r2_forged_etag_404_and_static_sqlite_doi_parity(
 
     for missing_route in (
         "/feeds/entity/HGNC:9999999.xml",
+        "/feeds/entity/GO:0008219%20of%20CL:0000625.xml",
         "/feeds/paper/PMC9999999.xml",
         "/feeds/paper/PMC0000001.xml",
         "/feeds/disease/MONDO:1234567.xml",

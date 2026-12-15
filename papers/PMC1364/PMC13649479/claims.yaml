@@ -405,6 +405,7 @@ claims:
   object:
     kind: measured_outcome
     label: telomerase activity
+    id: GO:0003720
   direction: decrease
   context_id: ctx2
   claim_type: quantitative_result

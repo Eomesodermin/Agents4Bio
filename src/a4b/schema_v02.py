@@ -99,10 +99,10 @@ REGISTRY_TYPE_BY_KIND: dict[str, set[str]] = {
     "organism": {"taxon"},
     "complex": {"complex", "protein_family", "cellular_component"},
     "cell_line": {"cell_line"},
-    "pathway_or_process": {"pathway_or_process", "biological_process"},
+    "pathway_or_process": {"pathway_or_process", "biological_process", "molecular_function"},
     "concept": {"concept"},
     "cellular_component": {"cellular_component"},
-    "measured_outcome": {"trait", "phenotype", "pathway_or_process", "biological_process"},
+    "measured_outcome": {"trait", "phenotype", "pathway_or_process", "biological_process", "molecular_function"},
 }
 CLAIM_OPTIONAL_ID_KINDS: tuple[str, ...] = (
     "pathway_or_process",
@@ -124,6 +124,7 @@ _KIND_BY_REGISTRY_TYPE: dict[str, str] = {
     "cell_line": "cell_line",
     "pathway_or_process": "pathway_or_process",
     "biological_process": "pathway_or_process",
+    "molecular_function": "pathway_or_process",
     "cellular_component": "cellular_component",
     "trait": "measured_outcome",
 }
@@ -785,6 +786,11 @@ def _iter_experiment_entities(exp_doc: Any) -> Iterator[tuple[list[Any], dict[st
         )
         for p, ent in _iter_entity_tree(var, ["experiments", i, "variable"]):
             yield p, ent, ctx_taxon
+        comps = var.get("components")
+        if isinstance(comps, list):
+            for j, comp in enumerate(comps):
+                for p, ent in _iter_entity_tree(comp, ["experiments", i, "variable", "components", j]):
+                    yield p, ent, ctx_taxon
         delivery = var.get("delivery")
         if isinstance(delivery, dict):
             sites = delivery.get("site")
@@ -830,7 +836,11 @@ def _iter_quantities(doc: dict[str, Any], name: str) -> Iterator[tuple[list[Any]
             for j, pert in enumerate(model.get("perturbations", [])):
                 yield from _iter_perturbation_quantities(pert, ["models", i, "perturbations", j])
         for i, exp in enumerate(doc.get("experiments", [])):
-            yield from _iter_perturbation_quantities(exp.get("variable"), ["experiments", i, "variable"])
+            var = exp.get("variable")
+            yield from _iter_perturbation_quantities(var, ["experiments", i, "variable"])
+            if isinstance(var, dict) and isinstance(var.get("components"), list):
+                for j, comp in enumerate(var["components"]):
+                    yield from _iter_perturbation_quantities(comp, ["experiments", i, "variable", "components", j])
     elif name == "claims":
         for i, claim in enumerate(doc.get("claims", [])):
             base = ["claims", i]
@@ -1395,19 +1405,21 @@ def entry_marks(
 
 
 def _same_perturbation(a: dict[str, Any], b: dict[str, Any]) -> bool:
-    ea, eb = a.get("entity", {}), b.get("entity", {})
+    ea, eb = a.get("entity"), b.get("entity")
+    if not isinstance(ea, dict) or not isinstance(eb, dict):
+        return False
     same_entity = ea.get("id") == eb.get("id") if "id" in ea or "id" in eb else ea.get("label") == eb.get("label")
     return a.get("action") == b.get("action") and ea.get("kind") == eb.get("kind") and same_entity
 
 
 def check_variable_delivery_doc(exp_doc: dict[str, Any]) -> list[str]:
-    """An experiment's variable carries a delivery unless it is one of the perturbations of its context's model."""
+    """An experiment's variable carries a delivery unless it repeats perturbations of its context's model."""
     models = {m["model_id"]: m for m in exp_doc["models"]}
     contexts = {c["context_id"]: c for c in exp_doc["contexts"]}
     errors = []
     for i, exp in enumerate(exp_doc["experiments"]):
         var = exp.get("variable")
-        if var is None:
+        if not isinstance(var, dict):
             continue
         ctx = contexts.get(exp["context_id"])
         if ctx is None:
@@ -1416,7 +1428,15 @@ def check_variable_delivery_doc(exp_doc: dict[str, Any]) -> list[str]:
         if model_id is not None and model_id not in models:
             continue
         model = models.get(model_id) if model_id is not None else None
-        covered = model is not None and any(_same_perturbation(var, p) for p in model["perturbations"])
+        comps = var.get("components")
+        if isinstance(comps, list) and comps:
+            covered = model is not None and all(
+                any(_same_perturbation(comp, p) for p in model["perturbations"])
+                for comp in comps
+                if isinstance(comp, dict)
+            )
+        else:
+            covered = model is not None and any(_same_perturbation(var, p) for p in model["perturbations"])
         path = f"$.experiments[{i}].variable"
         if covered and "delivery" in var:
             errors.append(f"{path}: model {model['model_id']!r} covers this perturbation, so its delivery is the model's")
@@ -1428,6 +1448,52 @@ def check_variable_delivery_doc(exp_doc: dict[str, Any]) -> list[str]:
 def check_variable_delivery(entry: dict[str, Any]) -> list[str]:
     """Entry-level wrapper for variable delivery checks."""
     return [f"experiments.yaml: {e}" for e in check_variable_delivery_doc(entry["experiments"])]
+
+
+def check_variable_components_doc(exp_doc: dict[str, Any]) -> list[str]:
+    """Refuse empty, malformed, conflicting, or duplicate components on experiment.variable."""
+    errors: list[str] = []
+    for i, exp in enumerate(exp_doc.get("experiments", [])):
+        if not isinstance(exp, dict):
+            continue
+        var = exp.get("variable")
+        if not isinstance(var, dict) or "components" not in var:
+            continue
+        comps = var.get("components")
+        path = f"$.experiments[{i}].variable.components"
+        if not isinstance(comps, list) or not comps:
+            errors.append(f"{path}: components must be a non-empty list of perturbations")
+            continue
+        seen: dict[tuple[Any, ...], int] = {}
+        for j, comp in enumerate(comps):
+            if not isinstance(comp, dict):
+                continue
+            action = comp.get("action")
+            ent = comp.get("entity")
+            if not isinstance(ent, dict):
+                continue
+            tkey = _entity_transgene_key(ent)
+            if tkey is None:
+                continue
+            taxon = ent.get("taxon") if tkey[0] == "label" else None
+            detail_key = (
+                " ".join(comp["detail"].split()).casefold()
+                if action == "mutation" and isinstance(comp.get("detail"), str)
+                else None
+            )
+            dup_key = (action, ent.get("kind"), tkey, taxon, detail_key)
+            if dup_key in seen:
+                errors.append(
+                    f"{path}[{j}]: duplicate perturbation component (repeats components[{seen[dup_key]}])"
+                )
+            else:
+                seen[dup_key] = j
+    return errors
+
+
+def check_variable_components(entry: dict[str, Any]) -> list[str]:
+    """Entry-level wrapper for variable components checks."""
+    return [f"experiments.yaml: {e}" for e in check_variable_components_doc(entry["experiments"])]
 
 
 def check_experiment_refs(exp_doc: dict[str, Any]) -> list[str]:
@@ -1585,48 +1651,84 @@ def _entity_transgene_key(entity: dict[str, Any]) -> tuple[str, str] | None:
     return None
 
 
+def _register_transgene_pert(
+    target: dict[tuple[str, str], set[str]],
+    pert: Any,
+) -> None:
+    if not isinstance(pert, dict) or pert.get("action") != "overexpression":
+        return
+    ent = pert.get("entity")
+    if not isinstance(ent, dict) or ent.get("kind") not in GENE_KINDS:
+        return
+    taxon = ent.get("taxon")
+    if not isinstance(taxon, str) or not re.fullmatch(r"NCBITaxon:[0-9]+", taxon):
+        return
+    tkey = _entity_transgene_key(ent)
+    if tkey is not None:
+        target.setdefault(tkey, set()).add(taxon)
+
+
+def _transgene_allows_override(
+    ent: dict[str, Any],
+    transgenes: Mapping[tuple[str, str], set[str]],
+    reg: Any,
+) -> bool:
+    if not transgenes:
+        return False
+    tkey = _entity_transgene_key(ent)
+    if tkey is None or tkey not in transgenes:
+        return False
+    # Resolved entities check explicit_taxon against the registry term's taxon in _term_matches_taxon.
+    if isinstance(ent.get("id"), str) and ent["id"].strip() and not _is_placeholder_value(ent["id"]):
+        return True
+    explicit_taxon = ent.get("taxon")
+    if not isinstance(explicit_taxon, str) or explicit_taxon == MIGRATION_MARKER:
+        return True
+    eff_explicit = _canonical_taxon(explicit_taxon, reg)
+    return eff_explicit in {_canonical_taxon(t, reg) for t in transgenes[tkey]}
+
+
 def _collect_transgenes(
     exp_doc: dict[str, Any] | None,
-) -> tuple[dict[str, set[tuple[str, str]]], dict[str, set[tuple[str, str]]]]:
-    """Collect model and context transgene keys introduced via `overexpression` with an explicit `entity.taxon`."""
+) -> tuple[dict[str, dict[tuple[str, str], set[str]]], dict[str, dict[tuple[str, str], set[str]]]]:
+    """Collect model and context transgene donor taxa introduced via `overexpression` with an explicit `entity.taxon`."""
     if not isinstance(exp_doc, dict):
         return {}, {}
-    model_transgenes: dict[str, set[tuple[str, str]]] = {}
+    model_transgenes: dict[str, dict[tuple[str, str], set[str]]] = {}
     for model in exp_doc.get("models", []):
         if not isinstance(model, dict) or not isinstance(model.get("model_id"), str):
             continue
         mid = model["model_id"]
-        keys: set[tuple[str, str]] = set()
+        keys: dict[tuple[str, str], set[str]] = {}
         for pert in model.get("perturbations", []):
-            if not isinstance(pert, dict) or pert.get("action") != "overexpression":
-                continue
-            ent = pert.get("entity")
-            if isinstance(ent, dict) and ent.get("kind") in GENE_KINDS and ent.get("taxon") is not None:
-                tkey = _entity_transgene_key(ent)
-                if tkey is not None:
-                    keys.add(tkey)
+            _register_transgene_pert(keys, pert)
         if keys:
             model_transgenes[mid] = keys
-    context_transgenes: dict[str, set[tuple[str, str]]] = {}
+    context_transgenes: dict[str, dict[tuple[str, str], set[str]]] = {}
     for ctx in exp_doc.get("contexts", []):
         if not isinstance(ctx, dict) or not isinstance(ctx.get("context_id"), str):
             continue
         cid = ctx["context_id"]
         mid = ctx.get("model_id")
         if isinstance(mid, str) and mid in model_transgenes:
-            context_transgenes[cid] = set(model_transgenes[mid])
+            context_transgenes[cid] = {k: set(v) for k, v in model_transgenes[mid].items()}
     for exp in exp_doc.get("experiments", []):
         if not isinstance(exp, dict):
             continue
         cid = exp.get("context_id")
         var = exp.get("variable")
-        if not isinstance(cid, str) or not isinstance(var, dict) or var.get("action") != "overexpression":
+        if not isinstance(cid, str) or not isinstance(var, dict):
             continue
-        ent = var.get("entity")
-        if isinstance(ent, dict) and ent.get("kind") in GENE_KINDS and ent.get("taxon") is not None:
-            tkey = _entity_transgene_key(ent)
-            if tkey is not None:
-                context_transgenes.setdefault(cid, set()).add(tkey)
+        exp_keys: dict[tuple[str, str], set[str]] = {}
+        _register_transgene_pert(exp_keys, var)
+        comps = var.get("components")
+        if isinstance(comps, list):
+            for comp in comps:
+                _register_transgene_pert(exp_keys, comp)
+        if exp_keys:
+            target = context_transgenes.setdefault(cid, {})
+            for tkey, taxa in exp_keys.items():
+                target.setdefault(tkey, set()).update(taxa)
     return model_transgenes, context_transgenes
 
 
@@ -1993,9 +2095,18 @@ def _check_assay_value(
             matches = [
                 t
                 for t in reg.primary_name_matches(raw, {"assay"})
-                if not t.get("obsolete") and str(t.get("id", "")).startswith(("OBI:", "EFO:"))
+                if not t.get("obsolete") and str(t.get("id", "")).startswith(("OBI:", "EFO:", "CHMO:", "STATO:", "NCIT:"))
             ]
             if matches:
+                if hasattr(reg, "_assay_source_tier"):
+                    matches.sort(key=lambda t: (reg._assay_source_tier(str(t.get("id", "")), "assay"), str(t.get("id", ""))))
+                else:
+                    matches.sort(key=lambda t: (0 if str(t.get("id", "")).startswith(("OBI:", "EFO:")) else 1, str(t.get("id", ""))))
+                if hasattr(reg, "preferred_assay_for_label"):
+                    pref = reg.preferred_assay_for_label(raw)
+                    if pref is not None and not pref.get("obsolete"):
+                        pref_id = str(pref.get("id", ""))
+                        matches = [pref, *(t for t in matches if str(t.get("id", "")) != pref_id)]
                 ids_text = ", ".join(repr(t["id"]) for t in matches[:5])
                 errs.append(
                     f"{path_str}: {assay!r} exactly matches primary registry assay name {raw!r} "
@@ -2276,23 +2387,37 @@ def _check_experiments_registry(
             if isinstance(ctx, dict) and "host_taxon" in ctx:
                 allowed_taxa = _context_cell_line_allowed_taxa(ctx, models)
         if ent.get("kind") in GENE_KINDS:
-            if len(path) >= 5 and path[0] == "models" and path[2] == "perturbations" and path[4] == "entity":
+            if len(path) == 5 and path[0] == "models" and path[2] == "perturbations" and path[4] == "entity":
                 model = models_list[path[1]]
                 pert = model["perturbations"][path[3]]
                 mid = model.get("model_id")
-                tkey = _entity_transgene_key(ent)
-                allow_override = pert.get("action") == "overexpression" or (
-                    tkey is not None and isinstance(mid, str) and tkey in model_transgenes.get(mid, ())
+                allow_override = pert.get("action") == "overexpression" or _transgene_allows_override(
+                    ent, model_transgenes.get(mid, {}) if isinstance(mid, str) else {}, reg
                 )
                 if isinstance(mid, str):
                     allowed_override_taxa = model_co_taxa.get(mid, ())
-            elif len(path) >= 4 and path[0] == "experiments" and path[2] == "variable" and path[3] == "entity":
+            elif len(path) == 4 and path[0] == "experiments" and path[2] == "variable" and path[3] == "entity":
                 exp = exps_list[path[1]]
                 var = exp["variable"]
                 cid = exp.get("context_id")
-                tkey = _entity_transgene_key(ent)
-                allow_override = var.get("action") == "overexpression" or (
-                    tkey is not None and isinstance(cid, str) and tkey in context_transgenes.get(cid, ())
+                allow_override = var.get("action") == "overexpression" or _transgene_allows_override(
+                    ent, context_transgenes.get(cid, {}) if isinstance(cid, str) else {}, reg
+                )
+                if isinstance(cid, str):
+                    allowed_override_taxa = context_co_taxa.get(cid, ())
+            elif (
+                len(path) == 6
+                and path[0] == "experiments"
+                and path[2] == "variable"
+                and path[3] == "components"
+                and isinstance(path[4], int)
+                and path[5] == "entity"
+            ):
+                exp = exps_list[path[1]]
+                comp = exp["variable"]["components"][path[4]]
+                cid = exp.get("context_id")
+                allow_override = comp.get("action") == "overexpression" or _transgene_allows_override(
+                    ent, context_transgenes.get(cid, {}) if isinstance(cid, str) else {}, reg
                 )
                 if isinstance(cid, str):
                     allowed_override_taxa = context_co_taxa.get(cid, ())
@@ -2329,7 +2454,7 @@ def _check_claims_registry(
     prefix: str = "",
     *,
     models: dict[str, dict[str, Any]] | None = None,
-    transgenes_by_context: dict[str, set[tuple[str, str]]] | None = None,
+    transgenes_by_context: dict[str, dict[tuple[str, str], set[str]]] | None = None,
     co_taxa_by_context: dict[str, set[str]] | None = None,
     strict_unresolved: bool = False,
     repo_root: Path | None = None,
@@ -2340,7 +2465,7 @@ def _check_claims_registry(
         cid = claim.get("context_id") if isinstance(claim, dict) else None
         ctx = contexts.get(cid) if (contexts is not None and isinstance(cid, str)) else None
         host_taxon = ctx.get("host_taxon") if (ctx is not None and isinstance(ctx.get("host_taxon"), str)) else None
-        ctx_transgenes = transgenes_by_context.get(cid, ()) if (transgenes_by_context and isinstance(cid, str)) else ()
+        ctx_transgenes = transgenes_by_context.get(cid, {}) if (transgenes_by_context and isinstance(cid, str)) else {}
         ctx_co_taxa = co_taxa_by_context.get(cid, ()) if (co_taxa_by_context and isinstance(cid, str)) else ()
         if is_method_performance_claim(claim):
             assay_ref = (claim.get("task") or {}).get("assay_ref")
@@ -2361,10 +2486,7 @@ def _check_claims_registry(
                 allowed_taxa = _context_cell_line_allowed_taxa(ctx, models)
             else:
                 ent_default_taxon = default_taxon or host_taxon
-            allow_override = False
-            if kind in GENE_KINDS and ctx_transgenes:
-                tkey = _entity_transgene_key(ent)
-                allow_override = tkey is not None and tkey in ctx_transgenes
+            allow_override = kind in GENE_KINDS and _transgene_allows_override(ent, ctx_transgenes, reg)
             errors += _check_entity_in_registry(
                 ent,
                 f"{prefix}{_path(path)}",
@@ -2580,6 +2702,7 @@ def _entry_post_checks(
     errors += [f"experiments.yaml: {e}" for e in check_quantities(entry["experiments"], "experiments")]
     errors += check_host_taxon(entry)
     errors += check_variable_delivery(entry)
+    errors += check_variable_components(entry)
     if reg is not None:
         errors += check_registry_ids(
             entry, reg, "entry", strict_unresolved=strict_unresolved, repo_root=repo_root
@@ -2613,6 +2736,7 @@ def validate(
         out += check_experiment_refs(doc)
         out += check_quantities(doc, "experiments")
         out += check_variable_delivery_doc(doc)
+        out += check_variable_components_doc(doc)
         if reg is not None:
             out += check_registry_ids(doc, reg, "experiments")
         return out

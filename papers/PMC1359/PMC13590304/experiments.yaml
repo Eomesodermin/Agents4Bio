@@ -568,7 +568,7 @@ experiments:
     accession_or_file: Supplementaryfile4.pdf (uncropped western blot images)
 - experiment_id: e_hgc_tem
   locator: Figure 3A
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx_hgc
   variable:

@@ -536,7 +536,7 @@ experiments:
     detail: dm4 null background
 - experiment_id: P26.e013
   locator: Figure 3C,D
-  assay: UNRESOLVED:Scanning electron microscopy
+  assay: CHMO:0000073
   design: controlled_laboratory_experiment
   context_id: ey_hyp_posh
   reported_n: not_reported
@@ -551,7 +551,7 @@ experiments:
       id: FBgn0040294
 - experiment_id: P26.e014
   locator: Figure 3E,F
-  assay: UNRESOLVED:Scanning electron microscopy
+  assay: CHMO:0000073
   design: controlled_laboratory_experiment
   context_id: ey_null_posh
   reported_n: not_reported

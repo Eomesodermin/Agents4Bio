@@ -543,7 +543,7 @@ experiments:
       mode: in_culture
 - experiment_id: PMC13569813.e22
   locator: Figure 2H
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx_pc9or
   reported_n: 3
@@ -753,7 +753,7 @@ experiments:
       mode: in_culture
 - experiment_id: PMC13569813.e35
   locator: Figure 4F
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx_pc9or
   reported_n: 3
@@ -879,7 +879,7 @@ experiments:
       mode: in_culture
 - experiment_id: PMC13569813.e42
   locator: Figure 5F
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx_pc9or
   reported_n: 3

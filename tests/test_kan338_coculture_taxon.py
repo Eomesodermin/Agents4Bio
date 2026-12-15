@@ -325,7 +325,8 @@ def test_undeclared_third_species_and_plain_contexts_fail_closed(reg: Registry) 
     assert len(errs_plain) == 1
     assert "participant taxon" in errs_plain[0] and AM_FUNGUS_TAXON in errs_plain[0] and COTTON_TAXON in errs_plain[0], errs_plain
 
-    # 3. Undeclared third species (human) inside a cotton + AM fungus co-culture still fails closed.
+    # 3. Undeclared third species (human) inside a cotton + AM fungus co-culture still fails closed,
+    #    including when the foreign gene id is not in the registry (reports taxon mismatch, not no-gene-table).
     third_sp = _base_v04_entry(taxon=COTTON_TAXON, co_taxa=[AM_FUNGUS_TAXON])
     third_sp["claims"]["claims"][0]["object"] = {
         "kind": "gene",
@@ -336,6 +337,16 @@ def test_undeclared_third_species_and_plain_contexts_fail_closed(reg: Registry) 
     errs_third = validate_entry_docs(third_sp, reg=reg)
     assert len(errs_third) == 1
     assert "participant taxon" in errs_third[0] and HUMAN_TAXON in errs_third[0] and COTTON_TAXON in errs_third[0], errs_third
+
+    third_unknown = copy.deepcopy(third_sp)
+    third_unknown["claims"]["claims"][0]["object"]["id"] = "ENSG00000999999"
+    errs_third_unknown = validate_entry_docs(third_unknown, reg=reg)
+    assert len(errs_third_unknown) == 1
+    assert (
+        "participant taxon" in errs_third_unknown[0]
+        and HUMAN_TAXON in errs_third_unknown[0]
+        and COTTON_TAXON in errs_third_unknown[0]
+    ), errs_third_unknown
 
     # 4. Organism perturbation on ctx_main does NOT leak to a sibling mock context ctx_mock.
     two_ctx = _base_v04_entry(

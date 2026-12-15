@@ -651,7 +651,7 @@ claims:
   - claim_id: PMC5730846.c38
     subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "deletion of MEEVD TPR domain-binding site (αΔTPR)"}
     predicate: decreases
-    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}, id: GO:0005488}
     direction: decrease
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
@@ -668,7 +668,7 @@ claims:
   - claim_id: PMC5730846.c39
     subject: {action: mutation, entity: {kind: gene, id: ENSG00000096384, label: Hsp90β}, detail: "deletion of MEEVD TPR domain-binding site (βΔTPR)"}
     predicate: decreases
-    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}, id: GO:0005488}
     direction: decrease
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: wild-type Hsp90β-FLAG}}
@@ -1526,7 +1526,7 @@ claims:
   - claim_id: PMC5730846.c88
     subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "D93A open conformation mutant"}
     predicate: decreases
-    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}, id: GO:0005488}
     direction: decrease
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
@@ -1543,7 +1543,7 @@ claims:
   - claim_id: PMC5730846.c89
     subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "E47A closed conformation mutant"}
     predicate: no_effect_on
-    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1-D-HA}}
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1-D-HA}, id: GO:0005488}
     direction: "null"
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
@@ -1560,7 +1560,7 @@ claims:
   - claim_id: PMC5730846.c90
     subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "D93A open conformation mutant"}
     predicate: no_effect_on
-    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1-D-HA}}
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1-D-HA}, id: GO:0005488}
     direction: "null"
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
@@ -1594,7 +1594,7 @@ claims:
   - claim_id: PMC5730846.c92
     subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "Y313E phosphomimetic mutant"}
     predicate: decreases
-    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}, id: GO:0005488}
     direction: decrease
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
@@ -1611,7 +1611,7 @@ claims:
   - claim_id: PMC5730846.c93
     subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "V410E mutant"}
     predicate: decreases
-    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}, id: GO:0005488}
     direction: decrease
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
@@ -1628,7 +1628,7 @@ claims:
   - claim_id: PMC5730846.c94
     subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "V410E mutant"}
     predicate: decreases
-    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000100591, label: Aha1}}
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000100591, label: Aha1}, id: GO:0005488}
     direction: decrease
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
@@ -1645,7 +1645,7 @@ claims:
   - claim_id: PMC5730846.c95
     subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "V410E on one protomer of Hsp90α dimer (V410E-FLAG:WT-HA)"}
     predicate: decreases
-    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}, id: GO:0005488}
     direction: decrease
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: Hsp90α WT-FLAG:WT-HA homodimer}}
@@ -1662,7 +1662,7 @@ claims:
   - claim_id: PMC5730846.c96
     subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "V410E on one protomer of Hsp90α dimer (V410E-FLAG:WT-HA)"}
     predicate: no_effect_on
-    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000100591, label: Aha1}}
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000100591, label: Aha1}, id: GO:0005488}
     direction: "null"
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: Hsp90α WT-FLAG:WT-HA homodimer}}

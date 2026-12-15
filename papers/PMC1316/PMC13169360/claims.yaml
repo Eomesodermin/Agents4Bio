@@ -38,6 +38,7 @@ claims:
     entity:
       kind: gene
       label: cmp7
+      id: SPBC1604.18c
     detail: Native cmp7::hygMX6 deletion in NASP616; the matched reporter control NASP617 retains cmp7.
   predicate: decreases
   object:

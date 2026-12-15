@@ -93,7 +93,7 @@ contexts:
 experiments:
 - experiment_id: e01
   locator: Figure 1A-B
-  assay: UNRESOLVED:confocal microscopy
+  assay: OBI:0003857
   design: controlled_laboratory_experiment
   context_id: ctx1
   reported_n: 4
@@ -153,7 +153,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e07
   locator: Figure 3C-E
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx3
   reported_n: not_reported

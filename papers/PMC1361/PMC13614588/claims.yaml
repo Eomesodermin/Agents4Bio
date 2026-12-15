@@ -1065,6 +1065,7 @@ claims:
   object:
     kind: measured_outcome
     label: RIG-I binding
+    id: GO:0039552
   direction: decrease
   context_id: ctx1
   claim_type: qualitative_result

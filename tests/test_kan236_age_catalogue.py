@@ -715,7 +715,7 @@ def test_registry_type_mismatches_rejected_for_phenotype_and_pathway(reg: Regist
         ],
     )
     errs_stub = validate_entry_docs(wrong_go_type, reg=_StubReg())
-    assert errs_stub and "has registry type 'assay', expected biological_process or pathway_or_process" in errs_stub[0], errs_stub
+    assert errs_stub and "has registry type 'assay', expected biological_process or molecular_function or pathway_or_process" in errs_stub[0], errs_stub
 
 
 def test_site_unit_ignored_in_label_node_key_and_kept_in_measured_outcome_link_key(

@@ -457,7 +457,7 @@
           "then": {
             "properties": {
               "id": {
-                "pattern": "^(?!(CHEBI|MONDO|UBERON|PO|WBbt|CL|MP|OBI|EFO|OBA|NCBITaxon):)",
+                "pattern": "^(?!(CHEBI|MeSH|MONDO|UBERON|PO|WBbt|CL|MP|OBI|EFO|CHMO|STATO|NCIT|OBA|NCBITaxon):)",
                 "x-reason": "gene and rna take a registry gene identifier; protein also takes a FamPlex family or Complex Portal complex identifier"
               }
             }
@@ -477,8 +477,8 @@
           "then": {
             "properties": {
               "id": {
-                "pattern": "^CHEBI:[0-9]+$",
-                "x-reason": "a chemical takes a ChEBI identifier"
+                "pattern": "^(?:CHEBI:[0-9]+|MeSH:D[0-9]+)$",
+                "x-reason": "a chemical takes a ChEBI or MeSH identifier"
               }
             }
           }
@@ -585,7 +585,7 @@
                     "GO:0010149"
                   ]
                 },
-                "x-reason": "a pathway_or_process takes an active GO biological process identifier (obsolete GO:0007568/0007569/0010149 are refused)"
+                "x-reason": "a pathway_or_process takes an active GO biological process or molecular function identifier (obsolete GO:0007568/0007569/0010149 are refused)"
               }
             }
           }
@@ -665,7 +665,7 @@
             "properties": {
               "id": {
                 "pattern": "^(?:OBA:(?:[0-9]{7}|VT[0-9]{7})|EFO:[0-9]+|MP:[0-9]{7}|GO:[0-9]{7})$",
-                "x-reason": "a measured outcome takes an OBA, EFO trait, MP or GO biological process identifier"
+                "x-reason": "a measured outcome takes an OBA, EFO trait, MP or GO biological process or molecular function identifier"
               }
             }
           }

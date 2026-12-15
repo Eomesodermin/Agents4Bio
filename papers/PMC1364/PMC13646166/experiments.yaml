@@ -104,6 +104,7 @@ experiments:
     entity:
       kind: gene
       label: ompF
+      id: b0929
     delivery:
       mode: in_culture
 - experiment_id: PMC13646166.e_cara
@@ -121,6 +122,7 @@ experiments:
     entity:
       kind: gene
       label: carA
+      id: b0032
     delivery:
       mode: germline
 - experiment_id: PMC13646166.e_down
@@ -148,6 +150,7 @@ experiments:
     entity:
       kind: gene
       label: rcsA
+      id: b1951
     delivery:
       mode: germline
   datasets:

@@ -657,6 +657,7 @@ claims:
   object:
     kind: pathway_or_process
     label: extracellular matrix structural constituent
+    id: GO:0005201
   direction: present
   context_id: ctx_hs_npc
   comparison:
@@ -2550,6 +2551,7 @@ claims:
   object:
     kind: pathway_or_process
     label: electron transfer activity
+    id: GO:0009055
   direction: present
   context_id: ctx_hs_npc
   comparison:

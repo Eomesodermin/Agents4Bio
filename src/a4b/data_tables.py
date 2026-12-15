@@ -3,22 +3,26 @@ hostile-input bounds, reproduction receipts, and compile-time verification statu
 
 from __future__ import annotations
 
+import ast
 from collections.abc import Mapping
 import csv
 import datetime
 from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 import gzip
 import hashlib
+from html.parser import HTMLParser
 import http.client
 import io
 import ipaddress
 import json
+import keyword
 import math
 import os
 from pathlib import Path
 import re
 import tempfile
 import time
+import tokenize
 import unicodedata
 from typing import Any, Callable
 from urllib.parse import unquote, urlparse
@@ -120,6 +124,386 @@ MAX_SUPPLEMENT_MEMBERS = 100
 MAX_SUPPLEMENT_MEMBER_BYTES = 25 * 1024 * 1024
 MAX_SUPPLEMENT_TOTAL_BYTES = 100 * 1024 * 1024
 SUPPLEMENT_TIMEOUT_S = 120.0
+MAX_NOTEBOOK_BYTES = 10 * 1024 * 1024  # 10 MB
+MAX_NOTEBOOK_CELLS = 1_000
+MAX_NOTEBOOK_CELL_BYTES = 1024 * 1024  # 1 MB
+MAX_NOTEBOOK_CELL_TOKENS = 150_000
+MAX_NOTEBOOK_HTML_BYTES = 1024 * 1024  # 1 MB
+MAX_NOTEBOOK_JSON_DEPTH = 64
+MAX_NOTEBOOK_AST_NODES = 1_000_000
+MAX_NOTEBOOK_AST_DEPTH = 32
+MAX_NOTEBOOK_OUTPUT_TABLES = 50
+_GH_COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$", re.IGNORECASE)
+_PANDAS_DIM_FOOTER_RE = re.compile(r"\b([0-9][0-9,]*)\s+rows?\s*[×x]\s*([0-9][0-9,]*)\s+columns?\b", re.IGNORECASE)
+_FORBIDDEN_DYNAMIC_CALLS = frozenset({"exec", "eval", "globals", "locals", "vars", "get_ipython"})
+_FORBIDDEN_DYNAMIC_NAMES = _FORBIDDEN_DYNAMIC_CALLS | frozenset({"__import__", "__builtins__"})
+_FORBIDDEN_REFLECTION_ATTRS = frozenset(
+    {
+        "user_ns",
+        "f_globals",
+        "f_locals",
+        "f_back",
+        "f_builtins",
+        "_getframe",
+        "currentframe",
+        "import_module",
+        "__dict__",
+        "__globals__",
+        "get_ipython",
+    }
+)
+_FORBIDDEN_GETATTR_NAMES = _FORBIDDEN_DYNAMIC_NAMES | _FORBIDDEN_REFLECTION_ATTRS | frozenset({"modules"})
+_DISALLOWED_IPYTHON_LINE_MAGICS = frozenset(
+    {"run", "store", "load", "reset", "xdel", "debug", "pdb", "macro", "ed", "edit", "exec", "sx", "system", "sc"}
+)
+_PYTHON_EXEC_LINE_MAGICS = frozenset({"time", "timeit", "prun", "capture", "lprun", "mprun", "memit", "sc"})
+_PYTHON_BODY_CELL_MAGICS = frozenset({"time", "timeit", "prun", "capture"})
+_SKIP_NON_PYTHON_CELL_MAGICS = frozenset({"bash", "sh", "html", "markdown", "latex", "svg"})
+_MUTATING_METHOD_NAMES = frozenset(
+    {
+        "append",
+        "extend",
+        "insert",
+        "pop",
+        "popitem",
+        "remove",
+        "clear",
+        "sort",
+        "reverse",
+        "update",
+        "setdefault",
+        "add",
+        "discard",
+        "intersection_update",
+        "difference_update",
+        "symmetric_difference_update",
+        "fill",
+        "resize",
+        "put",
+        "itemset",
+        "setfield",
+        "setflags",
+        "partition",
+        "argpartition",
+    }
+)
+_READONLY_CONTAINER_ATTRS = frozenset(
+    {
+        "shape",
+        "size",
+        "ndim",
+        "dtype",
+        "dtypes",
+        "columns",
+        "index",
+        "empty",
+        "nbytes",
+        "itemsize",
+        "strides",
+        "name",
+        "hasnans",
+        "is_unique",
+        "is_monotonic_increasing",
+        "is_monotonic_decreasing",
+    }
+)
+_UNBOUND_MUTATOR_TYPES = frozenset({"list", "dict", "set"})
+_NUMPY_INPLACE_FIRST_ARG_FUNCS = frozenset(
+    {"copyto", "put", "putmask", "place", "fill_diagonal"}
+)
+_NUMPY_UNARY_OUT_FUNCS = frozenset(
+    {
+        "abs",
+        "absolute",
+        "acos",
+        "acosh",
+        "arccos",
+        "arccosh",
+        "arcsin",
+        "arcsinh",
+        "arctan",
+        "arctanh",
+        "asin",
+        "asinh",
+        "atan",
+        "atanh",
+        "bitwise_count",
+        "bitwise_invert",
+        "bitwise_not",
+        "cbrt",
+        "ceil",
+        "conj",
+        "conjugate",
+        "cos",
+        "cosh",
+        "deg2rad",
+        "degrees",
+        "exp",
+        "exp2",
+        "expm1",
+        "fabs",
+        "fix",
+        "floor",
+        "frexp",
+        "invert",
+        "isfinite",
+        "isinf",
+        "isnan",
+        "isnat",
+        "isneginf",
+        "isposinf",
+        "log",
+        "log2",
+        "log10",
+        "log1p",
+        "logical_not",
+        "modf",
+        "negative",
+        "positive",
+        "rad2deg",
+        "radians",
+        "reciprocal",
+        "rint",
+        "sign",
+        "signbit",
+        "sin",
+        "sinh",
+        "spacing",
+        "sqrt",
+        "square",
+        "tan",
+        "tanh",
+        "trunc",
+    }
+)
+_NUMPY_BINARY_OUT_FUNCS = frozenset(
+    {
+        "add",
+        "arctan2",
+        "atan2",
+        "bitwise_and",
+        "bitwise_left_shift",
+        "bitwise_or",
+        "bitwise_right_shift",
+        "bitwise_xor",
+        "copysign",
+        "divide",
+        "divmod",
+        "equal",
+        "float_power",
+        "floor_divide",
+        "fmax",
+        "fmin",
+        "fmod",
+        "gcd",
+        "greater",
+        "greater_equal",
+        "heaviside",
+        "hypot",
+        "lcm",
+        "ldexp",
+        "left_shift",
+        "less",
+        "less_equal",
+        "logaddexp",
+        "logaddexp2",
+        "logical_and",
+        "logical_or",
+        "logical_xor",
+        "matmul",
+        "matvec",
+        "maximum",
+        "minimum",
+        "mod",
+        "multiply",
+        "nextafter",
+        "not_equal",
+        "pow",
+        "power",
+        "remainder",
+        "right_shift",
+        "subtract",
+        "true_divide",
+        "vecdot",
+        "vecmat",
+    }
+)
+_NUMPY_OUT_ARG_INDEX: dict[str, int] = {
+    "all": 2,
+    "amax": 2,
+    "amin": 2,
+    "any": 2,
+    "argmax": 2,
+    "argmin": 2,
+    "around": 2,
+    "choose": 2,
+    "max": 2,
+    "median": 2,
+    "min": 2,
+    "nanargmax": 2,
+    "nanargmin": 2,
+    "nanmax": 2,
+    "nanmedian": 2,
+    "nanmin": 2,
+    "outer": 2,
+    "ptp": 2,
+    "round": 2,
+    "stack": 2,
+    "clip": 3,
+    "compress": 3,
+    "cumprod": 3,
+    "cumsum": 3,
+    "mean": 3,
+    "nancumprod": 3,
+    "nancumsum": 3,
+    "nanmean": 3,
+    "nanpercentile": 3,
+    "nanprod": 3,
+    "nanquantile": 3,
+    "nanstd": 3,
+    "nansum": 3,
+    "nanvar": 3,
+    "percentile": 3,
+    "prod": 3,
+    "quantile": 3,
+    "std": 3,
+    "sum": 3,
+    "take": 3,
+    "var": 3,
+    "trace": 5,
+}
+_NDARRAY_METHOD_OUT_ARG_INDEX: dict[str, int] = {
+    "all": 1,
+    "any": 1,
+    "argmax": 1,
+    "argmin": 1,
+    "choose": 1,
+    "max": 1,
+    "min": 1,
+    "round": 1,
+    "clip": 2,
+    "compress": 2,
+    "cumprod": 2,
+    "cumsum": 2,
+    "mean": 2,
+    "prod": 2,
+    "std": 2,
+    "sum": 2,
+    "take": 2,
+    "var": 2,
+    "trace": 4,
+}
+_NUMPY_VIEW_FULL_FUNCS = frozenset(
+    f"numpy.{name}"
+    for name in (
+        "ravel",
+        "reshape",
+        "squeeze",
+        "transpose",
+        "swapaxes",
+        "moveaxis",
+        "rollaxis",
+        "atleast_1d",
+        "atleast_2d",
+        "atleast_3d",
+        "broadcast_to",
+        "broadcast_arrays",
+        "diagonal",
+        "flip",
+        "fliplr",
+        "flipud",
+        "rot90",
+        "expand_dims",
+        "asarray_chkfinite",
+        "split",
+        "array_split",
+        "hsplit",
+        "vsplit",
+        "dsplit",
+        "real",
+        "imag",
+        "require",
+        "asfortranarray",
+    )
+)
+_NDARRAY_VIEW_METHODS = frozenset(
+    {"ravel", "reshape", "squeeze", "transpose", "swapaxes", "diagonal"}
+)
+_CANONICAL_MODULE_ROOTS: dict[str, str] = {
+    "np": "numpy",
+    "numpy": "numpy",
+    "pd": "pandas",
+    "pandas": "pandas",
+    "copy": "copy",
+    "pickle": "pickle",
+    "_pickle": "_pickle",
+    "cPickle": "cPickle",
+    "dill": "dill",
+    "cloudpickle": "cloudpickle",
+    "joblib": "joblib",
+    "torch": "torch",
+    "shelve": "shelve",
+    "marshal": "marshal",
+    "yaml": "yaml",
+    "sys": "sys",
+    "inspect": "inspect",
+    "importlib": "importlib",
+    "builtins": "builtins",
+}
+_DESERIALISER_MODULE_ROOTS = frozenset(
+    {
+        "pickle",
+        "_pickle",
+        "cPickle",
+        "dill",
+        "cloudpickle",
+        "shelve",
+        "marshal",
+        "joblib",
+        "torch",
+        "yaml",
+        "_yaml",
+        "ruamel",
+    }
+)
+_DESERIALISER_MODULE_ATTRS = frozenset(
+    {
+        ("pandas", "read_pickle"),
+        ("pandas.io.pickle", "read_pickle"),
+        ("pandas.io.pickle", "pickle_compat"),
+        ("pandas", "read_hdf"),
+        ("pandas", "HDFStore"),
+        ("pandas.io.pytables", "read_hdf"),
+        ("pandas.io.pytables", "HDFStore"),
+        ("torch", "load"),
+        ("joblib", "load"),
+        ("shelve", "open"),
+        ("pickle", "load"),
+        ("pickle", "loads"),
+        ("pickle", "Unpickler"),
+        ("_pickle", "load"),
+        ("_pickle", "loads"),
+        ("_pickle", "Unpickler"),
+        ("cPickle", "load"),
+        ("cPickle", "loads"),
+        ("cPickle", "Unpickler"),
+        ("dill", "load"),
+        ("dill", "loads"),
+        ("cloudpickle", "load"),
+        ("cloudpickle", "loads"),
+        ("marshal", "load"),
+        ("marshal", "loads"),
+        ("yaml", "load"),
+        ("yaml", "unsafe_load"),
+        ("yaml", "full_load"),
+        ("yaml", "load_all"),
+    }
+)
+_DESERIALISER_FULL_FUNCS = frozenset(f"{mod}.{fn}" for mod, fn in _DESERIALISER_MODULE_ATTRS)
+_NP_LOAD_FULL_FUNCS = frozenset({"numpy.load", "numpy.lib.npyio.load", "numpy.lib._npyio_impl.load"})
+_SAFE_ITER_WRAPPER_BUILTINS = frozenset({"enumerate", "zip", "reversed"})
+_NON_PYTHON_LINEBREAK_RE = re.compile(r"[\x0b\x0c\x1c-\x1e\x85\u2028\u2029]")
+_PYTHON_LINE_SPLIT_RE = re.compile(r"[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+")
 RECOMPUTE_REL_TOL = 1e-8
 EPMC_REST_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 
@@ -133,6 +517,7 @@ ALLOWED_HOSTS_BY_REPOSITORY: dict[str, frozenset[str]] = {
     "Dryad": frozenset({"datadryad.org"}),
     "OSF": frozenset({"osf.io", "files.osf.io"}),
     "Mendeley Data": frozenset({"data.mendeley.com"}),
+    "GitHub": frozenset({"raw.githubusercontent.com"}),
 }
 
 ALLOWED_HOSTS_BY_KIND: dict[str, frozenset[str]] = {
@@ -309,6 +694,7 @@ def validate_source_uri(
     repository: str | None = None,
     *,
     paper_id: str | None = None,
+    accession: str | None = None,
 ) -> str:
     """Validate that `source_uri` is HTTPS on an allowlisted host for `kind` (and `repository`)."""
     if not isinstance(source_uri, str) or not source_uri.strip():
@@ -379,6 +765,41 @@ def validate_source_uri(
             raise SourcePolicyError(
                 f"source_uri references {m.group(1)!r}, which does not match entry paper_id {paper_id!r}"
             )
+    if kind == "paper_named_repository" and host == "raw.githubusercontent.com":
+        if (
+            "?" in source_uri
+            or "#" in source_uri
+            or ";" in source_uri
+            or parsed.params
+            or "%" in parsed.path
+            or "\\" in parsed.path
+            or unquote(parsed.path) != parsed.path
+        ):
+            raise SourcePolicyError(
+                f"{host} URI must not contain query strings, fragments, path params, escapes, or backslashes: {source_uri!r}"
+            )
+        if not parsed.path.startswith("/") or parsed.path.endswith("/") or "//" in parsed.path:
+            raise SourcePolicyError(
+                f"raw.githubusercontent.com URI must not contain empty path segments or trailing slash: {source_uri!r}"
+            )
+        raw_parts = [seg for seg in parsed.path.split("/") if seg]
+        if len(raw_parts) < 4 or any(seg in (".", "..") for seg in raw_parts):
+            raise SourcePolicyError(
+                f"raw.githubusercontent.com URI must match /<owner>/<repo>/<ref>/<path>: {source_uri!r}"
+            )
+        if not _GH_COMMIT_SHA_RE.fullmatch(raw_parts[2]):
+            raise SourcePolicyError(
+                f"raw.githubusercontent.com URI must pin a 40-hex commit SHA (got {raw_parts[2]!r}): {source_uri!r}"
+            )
+        if accession is not None:
+            gh_acc = re.sub(r"^https?://github\.com/", "", str(accession).strip().lower())
+            gh_acc = re.sub(r"\.git$", "", gh_acc)
+            uri_repo = f"{raw_parts[0]}/{raw_parts[1]}".lower()
+            if not gh_acc or uri_repo != gh_acc:
+                raise SourcePolicyError(
+                    f"raw.githubusercontent.com URI owner/repo {raw_parts[0]}/{raw_parts[1]!r} "
+                    f"does not match GitHub accession {accession!r}"
+                )
     return source_uri
 
 
@@ -388,12 +809,13 @@ def fetch_allowlisted_source(
     repository: str | None = None,
     *,
     paper_id: str | None = None,
+    accession: str | None = None,
     max_raw_bytes: int = MAX_RAW_BYTES,
     max_redirects: int = MAX_REDIRECTS,
     timeout: float = 30.0,
 ) -> bytes:
     """Download a source table with anti-SSRF redirect checks and streaming byte cap."""
-    validate_source_uri(source_uri, kind, repository, paper_id=paper_id)
+    validate_source_uri(source_uri, kind, repository, paper_id=paper_id, accession=accession)
 
     class _AllowlistRedirectHandler(urllib.request.HTTPRedirectHandler):
         def __init__(self) -> None:
@@ -404,7 +826,7 @@ def fetch_allowlisted_source(
             self._redirects += 1
             if self._redirects > max_redirects:
                 raise SourcePolicyError(f"Exceeded max redirects ({max_redirects}) fetching {source_uri}")
-            validate_source_uri(newurl, kind, repository, paper_id=paper_id)
+            validate_source_uri(newurl, kind, repository, paper_id=paper_id, accession=accession)
             return super().redirect_request(req, fp, code, msg, headers, newurl)
 
     opener = urllib.request.build_opener(_AllowlistRedirectHandler())
@@ -543,7 +965,7 @@ def _read_delimited_rows(
 ) -> tuple[list[str], list[tuple[int, list[Any]]]]:
     try:
         text = payload_bytes.decode(encoding, errors="strict")
-    except UnicodeDecodeError as exc:
+    except (UnicodeDecodeError, LookupError) as exc:
         raise DataTableError(f"Failed to decode table as {encoding!r}: {exc}") from exc
     reader = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)
     try:
@@ -661,7 +1083,10 @@ def _parse_numeric_cell(
     if isinstance(raw, (datetime.date, datetime.datetime, bool)):
         return None, "parse_error"
     if isinstance(raw, (int, float)):
-        fval = float(raw)
+        try:
+            fval = float(raw)
+        except OverflowError:
+            return None, "non_finite"
         if not math.isfinite(fval):
             return None, "non_finite"
         return fval, None
@@ -721,17 +1146,2681 @@ def _build_registry_feature_index(taxon: str, repo_root: Path | None = None) -> 
     return index
 
 
-def _detect_file_format(filename: str, sheet: str | None) -> str:
+_CELL_INDEX_RE = re.compile(r"^(?:0|[1-9][0-9]*)$")
+_MD_SEP_CELL_RE = re.compile(r"^:?-{3,}:?$")
+
+
+def _is_ipynb_selector_syntax(sheet: str | None) -> bool:
+    if not isinstance(sheet, str):
+        return False
+    s = sheet.strip()
+    return s.startswith(("cell=", "var=", "vars="))
+
+
+def _sniff_ipynb_json_bytes(payload_bytes: bytes) -> bool:
+    head = payload_bytes[:4096].lstrip(b" \t\r\n\xef\xbb\xbf")
+    if not head.startswith(b"{"):
+        return False
+    return b'"nbformat"' in payload_bytes and b'"cells"' in payload_bytes
+
+
+def _detect_file_format(
+    filename: str,
+    sheet: str | None,
+    *,
+    payload_bytes: bytes | None = None,
+) -> str:
     low = filename.lower()
     if low.endswith(".gz"):
         low = low[:-3]
-    if low.endswith(".xlsx") or sheet is not None:
+    if low.endswith(".ipynb"):
+        return "ipynb"
+    if low.endswith(".xlsx"):
         return "xlsx"
     if low.endswith(".csv"):
         return "csv"
     if low.endswith((".tsv", ".txt", ".tab")):
         return "tsv"
+    if _is_ipynb_selector_syntax(sheet):
+        return "ipynb"
+    if sheet is not None:
+        if payload_bytes is not None and _sniff_ipynb_json_bytes(payload_bytes):
+            return "ipynb"
+        return "xlsx"
     raise DataTableError(f"Unsupported table file extension for declarative ingest: {filename!r}")
+
+
+class _DataFrameLiteral:
+    __slots__ = ("data", "columns")
+
+    def __init__(self, data: Any, columns: list[str] | None) -> None:
+        self.data = data
+        self.columns = columns
+
+
+def _reject_json_constant(token: str) -> Any:
+    raise DataTableError(f"Non-standard JSON constant {token!r} is forbidden in .ipynb")
+
+
+def _parse_ipynb_selector(selector: str | None) -> dict[str, Any]:
+    if selector is None or not isinstance(selector, str) or not selector.strip():
+        raise DataTableError("source.sheet selector is required for Jupyter Notebook (.ipynb) inputs")
+    parts = selector.split(";")
+    parsed: dict[str, Any] = {}
+    for raw_part in parts:
+        part = raw_part.strip()
+        if not part or "=" not in part:
+            raise DataTableError(f"Invalid .ipynb selector token {raw_part!r} in {selector!r}")
+        key, val = part.split("=", 1)
+        key = key.strip()
+        val = val.strip()
+        if key not in ("cell", "var", "vars", "output", "table"):
+            raise DataTableError(f"Unsupported .ipynb selector key {key!r} in {selector!r}")
+        if key in parsed:
+            raise DataTableError(f"Duplicate .ipynb selector key {key!r} in {selector!r}")
+        if not val:
+            raise DataTableError(f"Empty value for .ipynb selector key {key!r} in {selector!r}")
+        if key in ("cell", "output", "table"):
+            if not _CELL_INDEX_RE.fullmatch(val):
+                raise DataTableError(f".ipynb selector {key!r} must be a non-negative integer, got {val!r}")
+            parsed[key] = int(val)
+        elif key == "var":
+            if not val.isidentifier() or keyword.iskeyword(val):
+                raise DataTableError(f".ipynb selector 'var' must be a valid Python identifier, got {val!r}")
+            parsed[key] = val
+        else:
+            raw_vars = [v.strip() for v in val.split(",")]
+            if not raw_vars or any(not v or not v.isidentifier() or keyword.iskeyword(v) for v in raw_vars):
+                raise DataTableError(f".ipynb selector 'vars' must list valid Python identifiers, got {val!r}")
+            if len(set(raw_vars)) != len(raw_vars):
+                raise DataTableError(f".ipynb selector 'vars' contains duplicate variable names in {val!r}")
+            parsed[key] = raw_vars
+
+    targets = [k for k in ("var", "vars", "output", "table") if k in parsed]
+    if not targets:
+        raise DataTableError(f".ipynb selector {selector!r} must specify var=, vars=, output=, or table=")
+    if "var" in parsed and len(targets) > 1:
+        raise DataTableError(f".ipynb selector 'var' cannot be combined with {targets} in {selector!r}")
+    if "vars" in parsed and len(targets) > 1:
+        raise DataTableError(f".ipynb selector 'vars' cannot be combined with {targets} in {selector!r}")
+    if "output" in parsed and "cell" not in parsed:
+        raise DataTableError(f".ipynb selector 'output' requires 'cell=<idx>' in {selector!r}")
+    if "table" in parsed and "output" not in parsed and "cell" not in parsed:
+        raise DataTableError(f".ipynb selector 'table' requires 'cell=<idx>' in {selector!r}")
+    return parsed
+
+
+def _parse_ipynb_json(
+    payload_bytes: bytes,
+    *,
+    encoding: str,
+    max_notebook_bytes: int,
+    max_cells: int,
+) -> dict[str, Any]:
+    if len(payload_bytes) > max_notebook_bytes:
+        raise HostileInputError(
+            f"Notebook payload is {len(payload_bytes)} bytes, exceeding hard cap of {max_notebook_bytes} bytes"
+        )
+    if payload_bytes.startswith((b"\xff\xfe\x00\x00", b"\x00\x00\xfe\xff", b"\xff\xfe", b"\xfe\xff")):
+        raise HostileInputError("Notebook payload uses forbidden UTF-16/UTF-32 BOM")
+    if b"\x00" in payload_bytes:
+        raise HostileInputError("Notebook payload contains NUL bytes")
+    try:
+        text = payload_bytes.decode(encoding, errors="strict")
+    except (UnicodeDecodeError, LookupError) as exc:
+        raise DataTableError(f"Failed to decode .ipynb as {encoding!r}: {exc}") from exc
+    stripped = text.lstrip("\ufeff \t\r\n")
+    if not stripped:
+        raise DataTableError("Notebook file is empty")
+    if stripped.startswith("<"):
+        raise DataTableError(
+            "Expected .ipynb JSON notebook, got HTML/XML content (verify URL serves raw notebook JSON)"
+        )
+    if not stripped.startswith("{"):
+        raise DataTableError("Expected .ipynb JSON object at top level")
+    try:
+        nb = json.loads(stripped, parse_constant=_reject_json_constant)
+    except RecursionError as exc:
+        raise HostileInputError("Notebook JSON exceeds maximum nesting depth") from exc
+    except json.JSONDecodeError as exc:
+        raise DataTableError(f"Invalid .ipynb JSON: {exc}") from exc
+    except ValueError as exc:
+        raise HostileInputError(f"Notebook JSON exceeded safety limits: {exc}") from exc
+    if not isinstance(nb, dict):
+        raise DataTableError("Expected .ipynb top-level JSON object")
+    stack: list[tuple[Any, int]] = [(nb, 1)]
+    while stack:
+        obj, depth = stack.pop()
+        if depth > MAX_NOTEBOOK_JSON_DEPTH:
+            raise HostileInputError(
+                f"Notebook JSON exceeds maximum nesting depth of {MAX_NOTEBOOK_JSON_DEPTH}"
+            )
+        if isinstance(obj, dict):
+            for v in obj.values():
+                if isinstance(v, (dict, list)):
+                    stack.append((v, depth + 1))
+        elif isinstance(obj, list):
+            for v in obj:
+                if isinstance(v, (dict, list)):
+                    stack.append((v, depth + 1))
+    nbformat = nb.get("nbformat")
+    if isinstance(nbformat, bool) or not isinstance(nbformat, int) or nbformat < 4:
+        raise DataTableError(f"Expected Jupyter nbformat >= 4 JSON notebook, got nbformat={nbformat!r}")
+    cells = nb.get("cells")
+    if not isinstance(cells, list):
+        raise DataTableError("Invalid .ipynb JSON: missing 'cells' list")
+    if len(cells) > max_cells:
+        raise HostileInputError(f"Notebook has {len(cells)} cells, exceeding cap of {max_cells}")
+    for idx, cell in enumerate(cells):
+        if not isinstance(cell, dict):
+            raise DataTableError(f".ipynb cell {idx} is not a JSON object")
+        cell_type = cell.get("cell_type")
+        if not isinstance(cell_type, str) or not cell_type:
+            raise DataTableError(f".ipynb cell {idx} is missing a string 'cell_type'")
+    return nb
+
+
+def _cell_source_text(cell: dict[str, Any], cell_idx: int) -> str:
+    raw_src = cell.get("source")
+    if isinstance(raw_src, str):
+        return raw_src
+    if isinstance(raw_src, list) and all(isinstance(part, str) for part in raw_src):
+        return "".join(raw_src)
+    raise DataTableError(f"Notebook cell {cell_idx} has invalid 'source' field")
+
+
+def _check_ast_bounds(root: ast.AST, *, max_nodes: int, max_depth: int) -> None:
+    stack: list[tuple[ast.AST, int]] = [(root, 1)]
+    count = 0
+    while stack:
+        node, depth = stack.pop()
+        count += 1
+        if count > max_nodes:
+            raise HostileInputError(f"Notebook cell AST exceeds hard cap of {max_nodes} nodes")
+        if depth > max_depth:
+            raise HostileInputError(f"Notebook cell AST exceeds hard depth cap of {max_depth}")
+        for child in ast.iter_child_nodes(node):
+            stack.append((child, depth + 1))
+
+
+def _root_target_name(node: ast.AST) -> str | None:
+    cur: ast.AST = node
+    while isinstance(cur, (ast.Subscript, ast.Attribute)):
+        cur = cur.value
+    if isinstance(cur, ast.Name):
+        return cur.id
+    return None
+
+
+def _non_name_root_alias_names(node: ast.AST) -> set[str]:
+    cur: ast.AST = node
+    while isinstance(cur, (ast.Attribute, ast.Subscript)):
+        cur = cur.value
+    if isinstance(cur, ast.Name):
+        return set()
+    return _collect_rhs_alias_names(cur, include_calls=True)
+
+
+def _call_has_inplace_true(call: ast.Call) -> bool:
+    return any(
+        kw.arg == "inplace" and not (isinstance(kw.value, ast.Constant) and kw.value.value is False)
+        for kw in call.keywords
+    )
+
+
+def _collect_written_names_in_node(root: ast.AST) -> set[str]:
+    written: set[str] = set()
+    stack: list[ast.AST] = [root]
+    while stack:
+        node = stack.pop()
+        if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            written.add(node.id)
+        elif isinstance(node, (ast.Subscript, ast.Attribute)) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            root_id = _root_target_name(node)
+            if root_id is not None:
+                written.add(root_id)
+            else:
+                written.update(_non_name_root_alias_names(node.value))
+        elif isinstance(node, ast.Attribute) and node.attr in _MUTATING_METHOD_NAMES:
+            root_id = _root_target_name(node)
+            if root_id is not None:
+                written.add(root_id)
+            else:
+                written.update(_non_name_root_alias_names(node.value))
+        elif isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Attribute):
+                if node.func.attr in _MUTATING_METHOD_NAMES or _call_has_inplace_true(node):
+                    root_id = _root_target_name(node.func)
+                    if root_id is not None:
+                        written.add(root_id)
+                    else:
+                        written.update(_non_name_root_alias_names(node.func.value))
+            elif isinstance(node.func, ast.Subscript):
+                root_id = _root_target_name(node.func)
+                if root_id is not None:
+                    written.add(root_id)
+                else:
+                    written.update(_non_name_root_alias_names(node.func))
+            elif not isinstance(node.func, ast.Name):
+                written.update(_collect_rhs_alias_names(node.func, include_calls=True))
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            written.add(node.name)
+        elif isinstance(node, ast.ExceptHandler) and node.name:
+            written.add(node.name)
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            for alias in node.names:
+                bound = alias.asname or alias.name.split(".", 1)[0]
+                written.add(bound)
+        elif isinstance(node, ast.NamedExpr):
+            written.add(node.target.id)
+        elif isinstance(node, ast.MatchAs) and node.name:
+            written.add(node.name)
+        elif isinstance(node, ast.MatchStar) and node.name:
+            written.add(node.name)
+        elif isinstance(node, ast.MatchMapping) and node.rest:
+            written.add(node.rest)
+        for child in ast.iter_child_nodes(node):
+            stack.append(child)
+    return written
+
+
+def _collect_rhs_alias_names(node: ast.AST, *, include_calls: bool = False) -> set[str]:
+    names: set[str] = set()
+    stack: list[ast.AST] = [node]
+    while stack:
+        cur = stack.pop()
+        if isinstance(cur, ast.Name):
+            names.add(cur.id)
+        elif isinstance(cur, (ast.Subscript, ast.Attribute)):
+            stack.append(cur.value)
+        elif isinstance(cur, (ast.Tuple, ast.List, ast.Set)):
+            stack.extend(cur.elts)
+        elif isinstance(cur, ast.Starred):
+            stack.append(cur.value)
+        elif isinstance(cur, ast.Dict):
+            for val in cur.values:
+                if val is not None:
+                    stack.append(val)
+        elif isinstance(cur, ast.BinOp):
+            stack.append(cur.left)
+            stack.append(cur.right)
+        elif isinstance(cur, ast.BoolOp):
+            stack.extend(cur.values)
+        elif isinstance(cur, ast.IfExp):
+            stack.append(cur.body)
+            stack.append(cur.orelse)
+        elif isinstance(cur, ast.NamedExpr):
+            stack.append(cur.value)
+        elif isinstance(cur, ast.Yield):
+            if cur.value is not None:
+                stack.append(cur.value)
+        elif isinstance(cur, ast.YieldFrom):
+            stack.append(cur.value)
+        elif isinstance(cur, (ast.ListComp, ast.SetComp, ast.GeneratorExp)):
+            stack.append(cur.elt)
+            for gen in cur.generators:
+                stack.append(gen.iter)
+        elif isinstance(cur, ast.DictComp):
+            stack.append(cur.value)
+            for gen in cur.generators:
+                stack.append(gen.iter)
+        elif isinstance(cur, ast.Lambda):
+            stack.append(cur.body)
+            stack.extend(cur.args.defaults)
+            for default in cur.args.kw_defaults:
+                if default is not None:
+                    stack.append(default)
+        elif include_calls and isinstance(cur, ast.Call):
+            stack.append(cur.func)
+            stack.extend(cur.args)
+            for kw in cur.keywords:
+                stack.append(kw.value)
+    return names
+
+
+def _check_forbidden_dynamic_calls(tree: ast.AST, cell_idx: int) -> None:
+    sys_aliases: set[str] = {"sys"}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                mod_root = alias.name.split(".", 1)[0]
+                if (
+                    mod_root in ("__main__", "builtins")
+                    or alias.name == "IPython.core.getipython"
+                    or alias.name.startswith("IPython.core.")
+                ):
+                    raise DataTableError(
+                        f"Import of {alias.name!r} in .ipynb cell {cell_idx} is forbidden"
+                    )
+                if alias.name == "sys":
+                    sys_aliases.add(alias.asname or "sys")
+        elif isinstance(node, ast.ImportFrom):
+            mod_name = node.module or ""
+            mod_root = mod_name.split(".", 1)[0]
+            if mod_root == "__main__":
+                raise DataTableError(
+                    f"Import from {node.module!r} in .ipynb cell {cell_idx} is forbidden"
+                )
+            if mod_root == "builtins" and any(
+                a.name in _FORBIDDEN_DYNAMIC_NAMES or a.name == "*" for a in node.names
+            ):
+                raise DataTableError(
+                    f"Dynamic namespace/execution import from builtins in .ipynb cell {cell_idx} is forbidden"
+                )
+            if mod_root == "sys" and any(a.name in ("modules", "*") for a in node.names):
+                raise DataTableError(
+                    f"Import of sys.modules in .ipynb cell {cell_idx} is forbidden"
+                )
+            if mod_root == "importlib" and any(a.name in ("import_module", "*") for a in node.names):
+                raise DataTableError(
+                    f"Import of importlib.import_module in .ipynb cell {cell_idx} is forbidden"
+                )
+            if mod_root == "inspect" and any(a.name in ("currentframe", "*") for a in node.names):
+                raise DataTableError(
+                    f"Import of inspect.currentframe in .ipynb cell {cell_idx} is forbidden"
+                )
+            if mod_root == "IPython" and any(a.name in ("get_ipython", "*") for a in node.names):
+                raise DataTableError(
+                    f"Import of IPython.get_ipython in .ipynb cell {cell_idx} is forbidden"
+                )
+            if any(
+                a.name in _FORBIDDEN_DYNAMIC_NAMES or a.asname in _FORBIDDEN_DYNAMIC_NAMES
+                for a in node.names
+            ):
+                raise DataTableError(
+                    f"Dynamic namespace/execution import in .ipynb cell {cell_idx} is forbidden"
+                )
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name) and node.func.id in _FORBIDDEN_DYNAMIC_CALLS:
+                raise DataTableError(
+                    f"Dynamic namespace/execution call {node.func.id}() in .ipynb cell {cell_idx} is forbidden"
+                )
+            if (
+                isinstance(node.func, ast.Attribute)
+                and node.func.attr in _FORBIDDEN_DYNAMIC_NAMES
+                and isinstance(node.func.value, ast.Name)
+                and node.func.value.id in ("builtins", "__builtins__")
+            ):
+                raise DataTableError(
+                    f"Dynamic namespace call {node.func.value.id}.{node.func.attr}() in .ipynb cell {cell_idx} is forbidden"
+                )
+            if isinstance(node.func, ast.Name) and node.func.id == "getattr" and node.args:
+                arg0 = node.args[0]
+                if isinstance(arg0, ast.Name) and arg0.id in ("builtins", "__builtins__"):
+                    raise DataTableError(
+                        f"Dynamic namespace getattr({arg0.id}, ...) in .ipynb cell {cell_idx} is forbidden"
+                    )
+                if (
+                    len(node.args) >= 2
+                    and isinstance(node.args[1], ast.Constant)
+                    and isinstance(node.args[1].value, str)
+                    and node.args[1].value in _FORBIDDEN_GETATTR_NAMES
+                ):
+                    raise DataTableError(
+                        f"Dynamic namespace getattr(..., {node.args[1].value!r}) in .ipynb cell {cell_idx} is forbidden"
+                    )
+            if (isinstance(node.func, ast.Name) and node.func.id == "attrgetter") or (
+                isinstance(node.func, ast.Attribute) and node.func.attr == "attrgetter"
+            ):
+                for arg in node.args:
+                    if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+                        if any(part in _FORBIDDEN_GETATTR_NAMES for part in arg.value.split(".")):
+                            raise DataTableError(
+                                f"Dynamic namespace attrgetter({arg.value!r}) in .ipynb cell {cell_idx} is forbidden"
+                            )
+        if isinstance(node, ast.Name) and node.id in _FORBIDDEN_DYNAMIC_NAMES:
+            raise DataTableError(
+                f"Dynamic namespace/execution name {node.id!r} in .ipynb cell {cell_idx} is forbidden"
+            )
+        if isinstance(node, ast.Attribute):
+            if node.attr in _FORBIDDEN_REFLECTION_ATTRS:
+                raise DataTableError(
+                    f"Dynamic namespace/execution attribute .{node.attr} in .ipynb cell {cell_idx} is forbidden"
+                )
+            if (
+                node.attr == "modules"
+                and isinstance(node.value, ast.Name)
+                and node.value.id in sys_aliases
+            ):
+                raise DataTableError(
+                    f"Dynamic namespace attribute {node.value.id}.modules in .ipynb cell {cell_idx} is forbidden"
+                )
+            if (
+                isinstance(node.value, ast.Name)
+                and node.value.id in ("builtins", "__builtins__")
+                and node.attr in _FORBIDDEN_DYNAMIC_NAMES
+            ):
+                raise DataTableError(
+                    f"Dynamic namespace attribute {node.value.id}.{node.attr} in .ipynb cell {cell_idx} is forbidden"
+                )
+
+
+def _collect_target_names(node: ast.AST) -> set[str]:
+    names: set[str] = set()
+    for sub in ast.walk(node):
+        if isinstance(sub, ast.Name):
+            names.add(sub.id)
+        elif isinstance(sub, ast.MatchAs) and sub.name:
+            names.add(sub.name)
+        elif isinstance(sub, ast.MatchStar) and sub.name:
+            names.add(sub.name)
+        elif isinstance(sub, ast.MatchMapping) and sub.rest:
+            names.add(sub.rest)
+    return names
+
+
+def _resolve_attr_chain(
+    node: ast.AST, module_bindings: dict[str, str], shadowed: set[str]
+) -> str | None:
+    parts: list[str] = []
+    cur: ast.AST = node
+    while isinstance(cur, ast.Attribute):
+        parts.append(cur.attr)
+        cur = cur.value
+    if not isinstance(cur, ast.Name) or cur.id in shadowed:
+        return None
+    root_mod = module_bindings.get(cur.id) or _CANONICAL_MODULE_ROOTS.get(cur.id)
+    if root_mod is None:
+        return None
+    parts.append(root_mod)
+    return ".".join(reversed(parts))
+
+
+def _resolve_callable_name(
+    func_node: ast.AST,
+    module_bindings: dict[str, str],
+    func_bindings: dict[str, str],
+    shadowed: set[str],
+) -> str | None:
+    if isinstance(func_node, ast.Name):
+        if func_node.id in shadowed:
+            return None
+        return func_bindings.get(func_node.id)
+    if isinstance(func_node, ast.Attribute):
+        return _resolve_attr_chain(func_node, module_bindings, shadowed)
+    return None
+
+
+def _is_safe_np_load_call(call: ast.Call) -> bool:
+    if any(isinstance(a, ast.Starred) for a in call.args):
+        return False
+    if any(kw.arg is None for kw in call.keywords):
+        return False
+    if len(call.args) >= 3:
+        arg2 = call.args[2]
+        if not (isinstance(arg2, ast.Constant) and arg2.value is False):
+            return False
+    for kw in call.keywords:
+        if kw.arg == "allow_pickle":
+            if not (isinstance(kw.value, ast.Constant) and kw.value.value is False):
+                return False
+    return True
+
+
+def _is_scalar_iter_expr(node: ast.AST, vars_targets: set[str]) -> bool:
+    if isinstance(node, ast.Name) and node.id in vars_targets:
+        return True
+    if (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id in _SAFE_ITER_WRAPPER_BUILTINS
+        and not node.keywords
+        and node.args
+    ):
+        return all(
+            _is_scalar_iter_expr(arg, vars_targets) or isinstance(arg, ast.Constant)
+            for arg in node.args
+        )
+    return False
+
+
+def _is_scalar_literal_ast(node: ast.AST) -> bool:
+    if isinstance(node, ast.Constant):
+        return node.value is None or isinstance(node.value, (int, float, bool, str))
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        return _is_scalar_literal_ast(node.operand)
+    if (
+        isinstance(node, ast.Attribute)
+        and isinstance(node.value, ast.Name)
+        and node.value.id in ("np", "numpy", "math")
+        and node.attr in ("nan", "inf")
+    ):
+        return True
+    return False
+
+
+def _is_plain_int_or_name_index(node: ast.AST) -> bool:
+    if isinstance(node, ast.Name):
+        return True
+    if isinstance(node, ast.Constant):
+        return isinstance(node.value, int) and not isinstance(node.value, bool)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        return (
+            isinstance(node.operand, ast.Constant)
+            and isinstance(node.operand.value, int)
+            and not isinstance(node.operand.value, bool)
+        )
+    return False
+
+
+def _is_boolean_mask_subscript(node: ast.AST) -> bool:
+    if isinstance(node, (ast.Compare, ast.BoolOp)):
+        return True
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Invert):
+        return True
+    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.BitAnd, ast.BitOr, ast.BitXor)):
+        return True
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+        if node.func.attr in {
+            "isin",
+            "isna",
+            "isnull",
+            "notna",
+            "notnull",
+            "duplicated",
+            "between",
+            "startswith",
+            "endswith",
+            "contains",
+            "match",
+            "fullmatch",
+        }:
+            return True
+    return False
+
+
+def _infer_target_static_kind(expr: ast.expr) -> str:
+    if isinstance(expr, (ast.List, ast.Tuple)):
+        return "list" if all(_is_scalar_literal_ast(e) for e in expr.elts) else "nested"
+    if isinstance(expr, ast.Dict):
+        if all(
+            k is not None and v is not None and _infer_target_static_kind(v) == "list"
+            for k, v in zip(expr.keys, expr.values)
+        ):
+            return "dict"
+        return "nested"
+    if isinstance(expr, ast.Call):
+        if isinstance(expr.func, ast.Name):
+            if expr.func.id in ("list", "tuple") and len(expr.args) == 1:
+                return _infer_target_static_kind(expr.args[0])
+            if expr.func.id == "dict":
+                if len(expr.args) == 1 and not expr.keywords:
+                    return _infer_target_static_kind(expr.args[0])
+                if not expr.args and all(
+                    _infer_target_static_kind(kw.value) == "list" for kw in expr.keywords
+                ):
+                    return "dict"
+                return "nested"
+        if isinstance(expr.func, ast.Attribute) and isinstance(expr.func.value, ast.Name):
+            mod, attr = expr.func.value.id, expr.func.attr
+            if mod in ("np", "numpy") and attr == "array":
+                return "ndarray"
+            if mod in ("pd", "pandas"):
+                if attr == "DataFrame":
+                    return "dataframe"
+                if attr == "Series":
+                    return "series"
+    return "unknown"
+
+
+def _merge_alias_kinds(
+    mapping: dict[str, set[str]], names: set[str], kinds: set[str]
+) -> bool:
+    if not kinds:
+        return False
+    changed = False
+    for name in names:
+        bucket = mapping.get(name)
+        if bucket is None:
+            mapping[name] = set(kinds)
+            changed = True
+        elif not (kinds <= bucket):
+            bucket.update(kinds)
+            changed = True
+    return changed
+
+
+def _expr_alias_kinds(
+    node: ast.AST,
+    *,
+    aliases: Mapping[str, set[str]],
+    alias_funcs: set[str],
+    param_alias_funcs: set[str] = frozenset(),  # type: ignore[assignment]
+    vars_targets: set[str],
+    module_bindings: dict[str, str],
+    func_bindings: dict[str, str],
+    shadowed: set[str],
+) -> set[str]:
+    def _rec(cur: ast.AST, cur_aliases: Mapping[str, set[str]]) -> set[str]:
+        if isinstance(cur, ast.Name):
+            return set(cur_aliases.get(cur.id, ()))
+        if isinstance(cur, ast.Subscript):
+            val_kinds = _rec(cur.value, cur_aliases)
+            if not val_kinds:
+                return set()
+            is_indexer = isinstance(cur.value, ast.Attribute) and cur.value.attr in (
+                "loc",
+                "iloc",
+                "at",
+                "iat",
+            )
+            if (
+                not is_indexer
+                and val_kinds <= {"ndarray", "dataframe", "series"}
+                and _is_boolean_mask_subscript(cur.slice)
+            ):
+                return set()
+            if (
+                isinstance(cur.value, ast.Attribute)
+                and cur.value.attr == "loc"
+                and val_kinds <= {"dataframe", "series"}
+                and _is_boolean_mask_subscript(
+                    cur.slice.elts[0]
+                    if isinstance(cur.slice, ast.Tuple) and cur.slice.elts
+                    else cur.slice
+                )
+            ):
+                return set()
+            if val_kinds <= {"dataframe", "series"} and isinstance(cur.slice, ast.List):
+                return set()
+            if isinstance(cur.slice, ast.Slice):
+                return set() if val_kinds == {"list"} else (val_kinds - {"list"})
+            if (
+                isinstance(cur.value, ast.Name)
+                and cur.value.id in vars_targets
+                and _is_plain_int_or_name_index(cur.slice)
+            ):
+                return set()
+            if val_kinds == {"dict"}:
+                return {"list"}
+            if val_kinds == {"list"} and _is_plain_int_or_name_index(cur.slice):
+                return set()
+            if (
+                val_kinds == {"dataframe"}
+                and isinstance(cur.slice, ast.Constant)
+                and isinstance(cur.slice.value, str)
+            ):
+                return {"series"}
+            return val_kinds
+        if isinstance(cur, ast.Attribute):
+            if cur.attr in _READONLY_CONTAINER_ATTRS:
+                return set()
+            val_kinds = _rec(cur.value, cur_aliases)
+            if not val_kinds:
+                return set()
+            if cur.attr in ("values", "array", "data", "flat", "real", "imag"):
+                return {"ndarray"} if val_kinds <= {"dataframe", "series", "ndarray"} else val_kinds
+            if cur.attr in ("loc", "iloc", "at", "iat", "T", "base"):
+                return val_kinds
+            if val_kinds == {"dataframe"}:
+                return {"series"}
+            return val_kinds
+        if isinstance(cur, (ast.Tuple, ast.List, ast.Set)):
+            for e in cur.elts:
+                if _rec(e, cur_aliases):
+                    return {"nested"}
+            return set()
+        if isinstance(cur, ast.Starred):
+            return _rec(cur.value, cur_aliases)
+        if isinstance(cur, ast.Dict):
+            dict_kinds: set[str] = set()
+            for k, v in zip(cur.keys, cur.values):
+                if v is None:
+                    continue
+                vk = _rec(v, cur_aliases)
+                if not vk:
+                    continue
+                if k is None:
+                    dict_kinds.update(vk)
+                else:
+                    dict_kinds.add("nested")
+            return dict_kinds
+        if isinstance(cur, ast.BinOp):
+            if isinstance(cur.op, (ast.Add, ast.Mult)):
+                out: set[str] = set()
+                for side in (cur.left, cur.right):
+                    if isinstance(side, ast.Name) and side.id in vars_targets:
+                        continue
+                    sk = _rec(side, cur_aliases)
+                    if sk == {"dataframe"}:
+                        continue
+                    out.update(sk - {"list", "ndarray", "series"})
+                return out
+            if isinstance(cur.op, ast.BitOr):
+                out = set()
+                for side in (cur.left, cur.right):
+                    sk = _rec(side, cur_aliases)
+                    out.update(sk & {"dict", "nested", "unknown"})
+                return out
+            return set()
+        if isinstance(cur, ast.BoolOp):
+            out = set()
+            for v in cur.values:
+                out.update(_rec(v, cur_aliases))
+            return out
+        if isinstance(cur, ast.IfExp):
+            return _rec(cur.body, cur_aliases) | _rec(cur.orelse, cur_aliases)
+        if isinstance(cur, ast.NamedExpr):
+            return _rec(cur.value, cur_aliases)
+        if isinstance(cur, (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)):
+            comp_aliases: dict[str, set[str]] = {k: set(v) for k, v in cur_aliases.items()}
+            for gen in cur.generators:
+                if not _is_scalar_iter_expr(gen.iter, vars_targets):
+                    ik = _rec(gen.iter, comp_aliases) - {"list", "dict", "dataframe", "series"}
+                    if ik:
+                        _merge_alias_kinds(comp_aliases, _collect_target_names(gen.target), ik)
+            elt = cur.value if isinstance(cur, ast.DictComp) else cur.elt
+            return {"nested"} if _rec(elt, comp_aliases) else set()
+        if isinstance(cur, ast.Call):
+            if isinstance(cur.func, ast.Name) and cur.func.id in alias_funcs:
+                return {"unknown"}
+            recv_kinds: set[str] = set()
+            if isinstance(cur.func, ast.Attribute):
+                recv_kinds = _rec(cur.func.value, cur_aliases)
+            elif not isinstance(cur.func, ast.Name):
+                recv_kinds = _rec(cur.func, cur_aliases)
+            arg_exprs = list(cur.args) + [kw.value for kw in cur.keywords]
+            arg_kinds: set[str] = set()
+            for a in arg_exprs:
+                arg_kinds.update(_rec(a, cur_aliases))
+            call_kinds = recv_kinds | arg_kinds
+            if not call_kinds:
+                return set()
+
+            if isinstance(cur.func, ast.Name) and cur.func.id in param_alias_funcs:
+                return arg_kinds
+
+            if not isinstance(cur.func, (ast.Name, ast.Attribute)):
+                return recv_kinds
+
+            resolved = _resolve_callable_name(cur.func, module_bindings, func_bindings, shadowed)
+            fn_name = (
+                cur.func.id
+                if isinstance(cur.func, ast.Name) and cur.func.id not in shadowed
+                else None
+            )
+            has_true_copy = any(
+                kw.arg == "copy" and isinstance(kw.value, ast.Constant) and kw.value.value is True
+                for kw in cur.keywords
+            )
+            has_false_copy = any(
+                kw.arg == "copy"
+                and isinstance(kw.value, ast.Constant)
+                and kw.value.value is not None
+                and not kw.value.value
+                for kw in cur.keywords
+            )
+            has_non_true_copy = any(
+                kw.arg == "copy" and not (isinstance(kw.value, ast.Constant) and kw.value.value is True)
+                for kw in cur.keywords
+            )
+
+            if fn_name in ("list", "tuple", "set", "sorted") and not recv_kinds:
+                if arg_kinds <= {"list", "ndarray", "series", "dataframe"}:
+                    return set()
+                return arg_kinds
+            if fn_name == "dict" and not recv_kinds:
+                if arg_kinds <= {"list", "ndarray", "series"}:
+                    return set()
+                return arg_kinds
+            if fn_name in ("iter", "next") and not recv_kinds:
+                return arg_kinds & {"nested", "dict", "unknown"}
+            if fn_name in ("min", "max") and not recv_kinds:
+                return arg_kinds & {"nested", "unknown"}
+            if fn_name in ("zip", "enumerate", "reversed") and not recv_kinds:
+                if arg_kinds <= {"list", "ndarray", "series", "dataframe"}:
+                    return set()
+                return {"nested"}
+            if resolved == "copy.deepcopy":
+                return set()
+            if resolved == "copy.copy":
+                if arg_kinds <= {"list", "ndarray", "dataframe", "series"}:
+                    return set()
+                return arg_kinds
+            if isinstance(cur.func, ast.Attribute) and cur.func.attr == "copy" and not cur.args:
+                has_deep_false = any(
+                    kw.arg == "deep" and not (isinstance(kw.value, ast.Constant) and kw.value.value is True)
+                    for kw in cur.keywords
+                )
+                if not has_deep_false and recv_kinds <= {"list", "ndarray", "dataframe", "series"}:
+                    return set()
+                return recv_kinds
+            if isinstance(cur.func, ast.Attribute) and recv_kinds:
+                attr = cur.func.attr
+                if attr == "get" and (recv_kinds & {"dict", "nested", "dataframe", "unknown"}):
+                    if recv_kinds == {"dict"}:
+                        return {"list"} | arg_kinds
+                    if recv_kinds == {"dataframe"}:
+                        return {"series"} | arg_kinds
+                    return recv_kinds | arg_kinds
+                if attr in ("items", "values") and (
+                    recv_kinds & {"dict", "nested", "dataframe", "unknown"}
+                ):
+                    return {"nested"}
+                if attr == "to_numpy" and (
+                    recv_kinds & {"dataframe", "series", "ndarray", "unknown"}
+                ):
+                    return set() if has_true_copy else {"ndarray"}
+                if attr == "xs" and (recv_kinds & {"dataframe", "series", "unknown"}):
+                    return recv_kinds
+                if attr == "astype" and (
+                    recv_kinds & {"ndarray", "dataframe", "series", "unknown"}
+                ):
+                    return (recv_kinds - {"list"}) if has_non_true_copy else set()
+                if attr == "view" and (recv_kinds & {"ndarray", "unknown"}):
+                    return recv_kinds - {"list"}
+                if attr in _NDARRAY_VIEW_METHODS and (
+                    recv_kinds & {"ndarray", "dataframe", "series", "unknown"}
+                ):
+                    return recv_kinds - {"list"}
+                if attr in ("head", "tail", "pipe") and (
+                    recv_kinds & {"dataframe", "series", "unknown"}
+                ):
+                    return recv_kinds - {"list"}
+                if attr == "to_frame" and (recv_kinds & {"series", "unknown"}):
+                    return {"dataframe"}
+                if attr in ("iterrows", "itertuples") and (
+                    recv_kinds & {"dataframe", "unknown"}
+                ):
+                    return {"nested"}
+            if (
+                has_false_copy
+                and resolved not in ("numpy.array", "pandas.DataFrame", "pandas.Series")
+                and not (isinstance(cur.func, ast.Attribute) and cur.func.attr == "astype")
+            ):
+                return call_kinds
+            if resolved == "numpy.array":
+                if not has_non_true_copy:
+                    return set()
+                return arg_kinds
+            if resolved in ("numpy.asarray", "numpy.asanyarray"):
+                if has_true_copy or (not recv_kinds and arg_kinds <= {"list"}):
+                    return set()
+                return arg_kinds
+            if resolved == "numpy.ascontiguousarray":
+                if not recv_kinds and arg_kinds <= {"list"}:
+                    return set()
+                return arg_kinds
+            if resolved in _NUMPY_VIEW_FULL_FUNCS:
+                if arg_kinds <= {"list"}:
+                    return set()
+                return arg_kinds - {"list"}
+            if resolved == "pandas.DataFrame":
+                if has_true_copy:
+                    return set()
+                if not has_false_copy and not recv_kinds:
+                    if all(
+                        isinstance(a, ast.Dict)
+                        or (
+                            isinstance(a, ast.Call)
+                            and isinstance(a.func, ast.Name)
+                            and a.func.id == "dict"
+                        )
+                        or _rec(a, cur_aliases) <= {"list", "dict"}
+                        for a in arg_exprs
+                    ):
+                        return set()
+                return arg_kinds
+            if resolved == "pandas.Series":
+                if has_true_copy:
+                    return set()
+                if not has_false_copy and not recv_kinds and arg_kinds <= {"list", "dict"}:
+                    return set()
+                return arg_kinds
+            return set()
+        return set()
+
+    return _rec(node, aliases)
+
+
+def _find_expr_mutation_error(
+    root: ast.AST,
+    names: Mapping[str, set[str]],
+    *,
+    cell_idx: int,
+    alias_funcs: set[str],
+    param_alias_funcs: set[str] = frozenset(),  # type: ignore[assignment]
+    vars_targets: set[str],
+    module_bindings: dict[str, str],
+    func_bindings: dict[str, str],
+    shadowed: set[str],
+    mutating_funcs: dict[str, tuple[bool, bool]],
+    persistent_aliases: dict[str, set[str]] | None = None,
+) -> str | None:
+    if not names:
+        return None
+
+    def _has_alias(expr: ast.AST, local_aliases: Mapping[str, set[str]]) -> bool:
+        return bool(
+            _expr_alias_kinds(
+                expr,
+                aliases=local_aliases,
+                alias_funcs=alias_funcs,
+                param_alias_funcs=param_alias_funcs,
+                vars_targets=vars_targets,
+                module_bindings=module_bindings,
+                func_bindings=func_bindings,
+                shadowed=shadowed,
+            )
+        )
+
+    def _visit(node: ast.AST, local_aliases: dict[str, set[str]]) -> str | None:
+        if isinstance(node, (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)):
+            comp_aliases: dict[str, set[str]] = {k: set(v) for k, v in local_aliases.items()}
+            for gen in node.generators:
+                err = _visit(gen.iter, comp_aliases)
+                if err is not None:
+                    return err
+                if not _is_scalar_iter_expr(gen.iter, vars_targets):
+                    ik = (
+                        _expr_alias_kinds(
+                            gen.iter,
+                            aliases=comp_aliases,
+                            alias_funcs=alias_funcs,
+                            param_alias_funcs=param_alias_funcs,
+                            vars_targets=vars_targets,
+                            module_bindings=module_bindings,
+                            func_bindings=func_bindings,
+                            shadowed=shadowed,
+                        )
+                        - {"list", "dict", "dataframe", "series"}
+                    )
+                    if ik:
+                        _merge_alias_kinds(comp_aliases, _collect_target_names(gen.target), ik)
+                for cond in gen.ifs:
+                    err = _visit(cond, comp_aliases)
+                    if err is not None:
+                        return err
+            if isinstance(node, ast.DictComp):
+                err = _visit(node.key, comp_aliases)
+                if err is not None:
+                    return err
+                return _visit(node.value, comp_aliases)
+            return _visit(node.elt, comp_aliases)
+
+        if isinstance(node, ast.NamedExpr):
+            err = _visit(node.value, local_aliases)
+            if err is not None:
+                return err
+            kinds = _expr_alias_kinds(
+                node.value,
+                aliases=local_aliases,
+                alias_funcs=alias_funcs,
+                param_alias_funcs=param_alias_funcs,
+                vars_targets=vars_targets,
+                module_bindings=module_bindings,
+                func_bindings=func_bindings,
+                shadowed=shadowed,
+            )
+            if kinds:
+                _merge_alias_kinds(local_aliases, {node.target.id}, kinds)
+                if persistent_aliases is not None:
+                    _merge_alias_kinds(persistent_aliases, {node.target.id}, kinds)
+            return None
+
+        if isinstance(node, ast.AugAssign):
+            root_id = _root_target_name(node.target)
+            if (root_id is not None and root_id in local_aliases) or (
+                root_id is None
+                and isinstance(node.target, (ast.Subscript, ast.Attribute))
+                and _has_alias(node.target.value, local_aliases)
+            ):
+                return f"Target/alias has conditional, mutated, or dynamic augmented assignment in .ipynb cell {cell_idx}"
+        elif isinstance(node, (ast.Subscript, ast.Attribute)) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            root_id = _root_target_name(node)
+            if (root_id is not None and root_id in local_aliases) or (
+                root_id is None and _has_alias(node.value, local_aliases)
+            ):
+                return f"Target/alias has conditional, mutated, or dynamic write in .ipynb cell {cell_idx}"
+        elif isinstance(node, ast.Attribute) and node.attr in _MUTATING_METHOD_NAMES:
+            root_id = _root_target_name(node)
+            if (root_id is not None and root_id in local_aliases) or (
+                root_id is None and _has_alias(node.value, local_aliases)
+            ):
+                return f"Target/alias has conditional, mutated, or dynamic method access .{node.attr} in .ipynb cell {cell_idx}"
+        elif isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Attribute):
+                if node.func.attr in _MUTATING_METHOD_NAMES or _call_has_inplace_true(node):
+                    root_id = _root_target_name(node.func)
+                    if (root_id is not None and root_id in local_aliases) or (
+                        root_id is None and _has_alias(node.func.value, local_aliases)
+                    ):
+                        return f"Target/alias has conditional, mutated, or dynamic call .{node.func.attr}() in .ipynb cell {cell_idx}"
+                if (
+                    isinstance(node.func.value, ast.Name)
+                    and node.func.value.id in _UNBOUND_MUTATOR_TYPES
+                    and node.func.attr in _MUTATING_METHOD_NAMES
+                    and node.args
+                    and _has_alias(node.args[0], local_aliases)
+                ):
+                    return f"Mutating call {node.func.value.id}.{node.func.attr}() on target/alias in .ipynb cell {cell_idx} is forbidden"
+                if node.func.attr == "shuffle" and any(
+                    _has_alias(a, local_aliases)
+                    for a in list(node.args) + [kw.value for kw in node.keywords]
+                ):
+                    return f"In-place .shuffle() call on target/alias in .ipynb cell {cell_idx} is forbidden"
+            elif not isinstance(node.func, (ast.Name, ast.Attribute, ast.Subscript)):
+                if _has_alias(node.func, local_aliases):
+                    return f"Target/alias has conditional, mutated, or dynamic call in .ipynb cell {cell_idx}"
+
+            resolved = _resolve_callable_name(node.func, module_bindings, func_bindings, shadowed)
+            arg_exprs = list(node.args) + [kw.value for kw in node.keywords]
+            if any(
+                kw.arg in ("out", "where") and _has_alias(kw.value, local_aliases)
+                for kw in node.keywords
+            ):
+                return f"In-place out/where target in .ipynb cell {cell_idx} is forbidden"
+            if isinstance(node.func, ast.Attribute) and node.func.attr in _NDARRAY_METHOD_OUT_ARG_INDEX:
+                out_idx = _NDARRAY_METHOD_OUT_ARG_INDEX[node.func.attr]
+                if len(node.args) > out_idx and _has_alias(node.args[out_idx], local_aliases):
+                    return f"In-place method output argument in .{node.func.attr}() in .ipynb cell {cell_idx} is forbidden"
+            if resolved and resolved.startswith("numpy."):
+                fn_short = resolved.rsplit(".", 1)[-1]
+                if fn_short in _NUMPY_INPLACE_FIRST_ARG_FUNCS:
+                    target_arg = node.args[0] if node.args else next(
+                        (kw.value for kw in node.keywords if kw.arg in ("dst", "a", "arr")), None
+                    )
+                    if target_arg is not None and _has_alias(target_arg, local_aliases):
+                        return f"In-place NumPy call {resolved}() on target/alias in .ipynb cell {cell_idx} is forbidden"
+                if any(kw.arg is None for kw in node.keywords) and any(
+                    _has_alias(a, local_aliases) for a in arg_exprs
+                ):
+                    return f"Dynamic **kwargs in NumPy call on target/alias in .ipynb cell {cell_idx} is forbidden"
+                if fn_short in _NUMPY_UNARY_OUT_FUNCS and len(node.args) >= 2 and _has_alias(
+                    node.args[1], local_aliases
+                ):
+                    return f"In-place NumPy output argument in {resolved}() in .ipynb cell {cell_idx} is forbidden"
+                if fn_short in ("frexp", "modf") and len(node.args) >= 3 and _has_alias(
+                    node.args[2], local_aliases
+                ):
+                    return f"In-place NumPy output argument in {resolved}() in .ipynb cell {cell_idx} is forbidden"
+                if fn_short in _NUMPY_BINARY_OUT_FUNCS and len(node.args) >= 3 and _has_alias(
+                    node.args[2], local_aliases
+                ):
+                    return f"In-place NumPy output argument in {resolved}() in .ipynb cell {cell_idx} is forbidden"
+                if fn_short == "divmod" and len(node.args) >= 4 and _has_alias(
+                    node.args[3], local_aliases
+                ):
+                    return f"In-place NumPy output argument in {resolved}() in .ipynb cell {cell_idx} is forbidden"
+                if fn_short in _NUMPY_OUT_ARG_INDEX:
+                    out_idx = _NUMPY_OUT_ARG_INDEX[fn_short]
+                    if len(node.args) > out_idx and _has_alias(node.args[out_idx], local_aliases):
+                        return f"In-place NumPy output argument in {resolved}() in .ipynb cell {cell_idx} is forbidden"
+
+            if isinstance(node.func, ast.Name) and node.func.id in mutating_funcs:
+                mut_param, mut_direct = mutating_funcs[node.func.id]
+                if mut_direct or (mut_param and any(_has_alias(a, local_aliases) for a in arg_exprs)):
+                    return f"Call to mutating function {node.func.id}() on target/alias in .ipynb cell {cell_idx} is forbidden"
+
+        for child in ast.iter_child_nodes(node):
+            err = _visit(child, local_aliases)
+            if err is not None:
+                return err
+        return None
+
+    return _visit(root, {k: set(v) for k, v in names.items()})
+
+
+def _analyze_func_def(
+    fn: ast.FunctionDef | ast.AsyncFunctionDef,
+    *,
+    all_targets: set[str],
+    target_kinds: Mapping[str, str],
+    aliases: Mapping[str, set[str]],
+    alias_funcs: set[str],
+    param_alias_funcs: set[str] = frozenset(),  # type: ignore[assignment]
+    mutating_funcs: dict[str, tuple[bool, bool]],
+    vars_targets: set[str],
+    module_bindings: dict[str, str],
+    func_bindings: dict[str, str],
+    shadowed: set[str],
+) -> tuple[bool, bool, bool, bool]:
+    params: set[str] = {
+        a.arg for a in (*fn.args.posonlyargs, *fn.args.args, *fn.args.kwonlyargs)
+    }
+    if fn.args.vararg is not None:
+        params.add(fn.args.vararg.arg)
+    if fn.args.kwarg is not None:
+        params.add(fn.args.kwarg.arg)
+
+    param_aliases: dict[str, set[str]] = {p: {"unknown"} for p in params}
+    body_aliases: dict[str, set[str]] = {k: set(v) for k, v in aliases.items()}
+    for t in all_targets:
+        body_aliases.setdefault(t, set()).add(target_kinds.get(t, "unknown"))
+
+    body_mod = ast.Module(body=fn.body, type_ignores=[])
+    changed = True
+    while changed:
+        changed = False
+        for sub in ast.walk(body_mod):
+            if isinstance(sub, ast.Assign):
+                pk = _expr_alias_kinds(
+                    sub.value,
+                    aliases=param_aliases,
+                    alias_funcs=alias_funcs,
+                    param_alias_funcs=param_alias_funcs,
+                    vars_targets=vars_targets,
+                    module_bindings=module_bindings,
+                    func_bindings=func_bindings,
+                    shadowed=shadowed,
+                )
+                bk = _expr_alias_kinds(
+                    sub.value,
+                    aliases=body_aliases,
+                    alias_funcs=alias_funcs,
+                    param_alias_funcs=param_alias_funcs,
+                    vars_targets=vars_targets,
+                    module_bindings=module_bindings,
+                    func_bindings=func_bindings,
+                    shadowed=shadowed,
+                )
+                for t in sub.targets:
+                    tnames = _collect_target_names(t)
+                    if _merge_alias_kinds(param_aliases, tnames, pk):
+                        changed = True
+                    if _merge_alias_kinds(body_aliases, tnames, bk):
+                        changed = True
+            elif isinstance(sub, ast.AnnAssign) and sub.value is not None:
+                tnames = _collect_target_names(sub.target)
+                pk = _expr_alias_kinds(
+                    sub.value,
+                    aliases=param_aliases,
+                    alias_funcs=alias_funcs,
+                    param_alias_funcs=param_alias_funcs,
+                    vars_targets=vars_targets,
+                    module_bindings=module_bindings,
+                    func_bindings=func_bindings,
+                    shadowed=shadowed,
+                )
+                bk = _expr_alias_kinds(
+                    sub.value,
+                    aliases=body_aliases,
+                    alias_funcs=alias_funcs,
+                    param_alias_funcs=param_alias_funcs,
+                    vars_targets=vars_targets,
+                    module_bindings=module_bindings,
+                    func_bindings=func_bindings,
+                    shadowed=shadowed,
+                )
+                if _merge_alias_kinds(param_aliases, tnames, pk):
+                    changed = True
+                if _merge_alias_kinds(body_aliases, tnames, bk):
+                    changed = True
+            elif isinstance(sub, (ast.For, ast.AsyncFor)) and not _is_scalar_iter_expr(sub.iter, vars_targets):
+                tnames = _collect_target_names(sub.target)
+                pk = (
+                    _expr_alias_kinds(
+                        sub.iter,
+                        aliases=param_aliases,
+                        alias_funcs=alias_funcs,
+                        param_alias_funcs=param_alias_funcs,
+                        vars_targets=vars_targets,
+                        module_bindings=module_bindings,
+                        func_bindings=func_bindings,
+                        shadowed=shadowed,
+                    )
+                    - {"list", "dict", "dataframe", "series"}
+                )
+                bk = (
+                    _expr_alias_kinds(
+                        sub.iter,
+                        aliases=body_aliases,
+                        alias_funcs=alias_funcs,
+                        param_alias_funcs=param_alias_funcs,
+                        vars_targets=vars_targets,
+                        module_bindings=module_bindings,
+                        func_bindings=func_bindings,
+                        shadowed=shadowed,
+                    )
+                    - {"list", "dict", "dataframe", "series"}
+                )
+                if _merge_alias_kinds(param_aliases, tnames, pk):
+                    changed = True
+                if _merge_alias_kinds(body_aliases, tnames, bk):
+                    changed = True
+            elif isinstance(sub, ast.NamedExpr):
+                pk = _expr_alias_kinds(
+                    sub.value,
+                    aliases=param_aliases,
+                    alias_funcs=alias_funcs,
+                    param_alias_funcs=param_alias_funcs,
+                    vars_targets=vars_targets,
+                    module_bindings=module_bindings,
+                    func_bindings=func_bindings,
+                    shadowed=shadowed,
+                )
+                bk = _expr_alias_kinds(
+                    sub.value,
+                    aliases=body_aliases,
+                    alias_funcs=alias_funcs,
+                    param_alias_funcs=param_alias_funcs,
+                    vars_targets=vars_targets,
+                    module_bindings=module_bindings,
+                    func_bindings=func_bindings,
+                    shadowed=shadowed,
+                )
+                if _merge_alias_kinds(param_aliases, {sub.target.id}, pk):
+                    changed = True
+                if _merge_alias_kinds(body_aliases, {sub.target.id}, bk):
+                    changed = True
+            elif isinstance(sub, ast.Match):
+                pk = _expr_alias_kinds(
+                    sub.subject,
+                    aliases=param_aliases,
+                    alias_funcs=alias_funcs,
+                    param_alias_funcs=param_alias_funcs,
+                    vars_targets=vars_targets,
+                    module_bindings=module_bindings,
+                    func_bindings=func_bindings,
+                    shadowed=shadowed,
+                )
+                bk = _expr_alias_kinds(
+                    sub.subject,
+                    aliases=body_aliases,
+                    alias_funcs=alias_funcs,
+                    param_alias_funcs=param_alias_funcs,
+                    vars_targets=vars_targets,
+                    module_bindings=module_bindings,
+                    func_bindings=func_bindings,
+                    shadowed=shadowed,
+                )
+                for case in sub.cases:
+                    tnames = _collect_target_names(case.pattern)
+                    if _merge_alias_kinds(param_aliases, tnames, pk):
+                        changed = True
+                    if _merge_alias_kinds(body_aliases, tnames, bk):
+                        changed = True
+
+    returns_alias = False
+    returns_param_alias = False
+    for sub in ast.walk(body_mod):
+        val: ast.expr | None = None
+        if isinstance(sub, (ast.Return, ast.Yield)):
+            val = sub.value
+        elif isinstance(sub, ast.YieldFrom):
+            val = sub.value
+        if val is not None:
+            if _expr_alias_kinds(
+                val,
+                aliases=body_aliases,
+                alias_funcs=alias_funcs,
+                param_alias_funcs=param_alias_funcs,
+                vars_targets=vars_targets,
+                module_bindings=module_bindings,
+                func_bindings=func_bindings,
+                shadowed=shadowed,
+            ):
+                returns_alias = True
+            if _expr_alias_kinds(
+                val,
+                aliases=param_aliases,
+                alias_funcs=alias_funcs,
+                param_alias_funcs=param_alias_funcs,
+                vars_targets=vars_targets,
+                module_bindings=module_bindings,
+                func_bindings=func_bindings,
+                shadowed=shadowed,
+            ):
+                returns_param_alias = True
+
+    mutates_param = (
+        _find_expr_mutation_error(
+            body_mod,
+            param_aliases,
+            cell_idx=0,
+            alias_funcs=alias_funcs,
+            param_alias_funcs=param_alias_funcs,
+            vars_targets=vars_targets,
+            module_bindings=module_bindings,
+            func_bindings=func_bindings,
+            shadowed=shadowed,
+            mutating_funcs=mutating_funcs,
+        )
+        is not None
+    )
+    direct_aliases: dict[str, set[str]] = {k: set(v) for k, v in aliases.items()}
+    for t in all_targets:
+        direct_aliases.setdefault(t, set()).add(target_kinds.get(t, "unknown"))
+    mutates_target_directly = (
+        _find_expr_mutation_error(
+            body_mod,
+            direct_aliases,
+            cell_idx=0,
+            alias_funcs=alias_funcs,
+            param_alias_funcs=param_alias_funcs,
+            vars_targets=vars_targets,
+            module_bindings=module_bindings,
+            func_bindings=func_bindings,
+            shadowed=shadowed,
+            mutating_funcs=mutating_funcs,
+        )
+        is not None
+    )
+    if mutates_param:
+        default_nodes = list(fn.args.defaults) + [d for d in fn.args.kw_defaults if d is not None]
+        if any(
+            _expr_alias_kinds(
+                d,
+                aliases=direct_aliases,
+                alias_funcs=alias_funcs,
+                param_alias_funcs=param_alias_funcs,
+                vars_targets=vars_targets,
+                module_bindings=module_bindings,
+                func_bindings=func_bindings,
+                shadowed=shadowed,
+            )
+            for d in default_nodes
+        ):
+            mutates_target_directly = True
+    return returns_alias, returns_param_alias, mutates_param, mutates_target_directly
+
+
+def _validate_ipynb_honest_safety(
+    *,
+    cell_trees: dict[int, ast.Module],
+    target_def_cell: dict[str, int],
+    target_kinds: dict[str, str],
+    vars_targets: set[str],
+    cell_magic_lines: Mapping[int, list[tuple[str, str]]] = (),  # type: ignore[assignment]
+) -> None:
+    if not target_def_cell:
+        return
+    all_targets = set(target_def_cell.keys())
+    min_target_cell = min(target_def_cell.values())
+
+    module_bindings: dict[str, str] = {}
+    func_bindings: dict[str, str] = {}
+    deser_direct_names: set[str] = set()
+    deser_instances: set[str] = set()
+    shadowed: set[str] = set()
+    aliases: dict[str, set[str]] = {}
+    alias_funcs: set[str] = set()
+    param_alias_funcs: set[str] = set()
+    mutating_funcs: dict[str, tuple[bool, bool]] = {}
+    forbidden_resolved_attrs = frozenset(
+        {
+            "sys.modules",
+            "importlib.import_module",
+            "inspect.currentframe",
+            "builtins.exec",
+            "builtins.eval",
+            "builtins.globals",
+            "builtins.locals",
+            "builtins.vars",
+            "builtins.__import__",
+        }
+    )
+
+    def _record_import(node: ast.Import | ast.ImportFrom, *, in_post_region: bool, cell_idx: int) -> None:
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                mod_root = alias.name.split(".", 1)[0]
+                if in_post_region and mod_root in _DESERIALISER_MODULE_ROOTS:
+                    raise DataTableError(
+                        f"Deserialiser import {alias.name!r} in .ipynb cell {cell_idx} is forbidden"
+                    )
+                bound = alias.asname or mod_root
+                module_bindings[bound] = alias.name if alias.asname else mod_root
+                shadowed.discard(bound)
+                if bound not in all_targets:
+                    aliases.pop(bound, None)
+        else:
+            mod_name = node.module or ""
+            mod_root = mod_name.split(".", 1)[0]
+            if in_post_region and (
+                mod_root in _DESERIALISER_MODULE_ROOTS
+                or any((mod_name, a.name) in _DESERIALISER_MODULE_ATTRS for a in node.names)
+            ):
+                raise DataTableError(
+                    f"Deserialiser import from {mod_name!r} in .ipynb cell {cell_idx} is forbidden"
+                )
+            for alias in node.names:
+                if alias.name == "*":
+                    if mod_root in ("pickle", "_pickle", "cPickle", "dill", "cloudpickle", "marshal"):
+                        deser_direct_names.update({"load", "loads", "Unpickler"})
+                    elif mod_root in ("yaml", "_yaml", "ruamel"):
+                        deser_direct_names.update({"load", "unsafe_load", "full_load", "load_all"})
+                    continue
+                bound = alias.asname or alias.name
+                full = f"{mod_name}.{alias.name}" if mod_name else alias.name
+                func_bindings[bound] = full
+                if (mod_name, alias.name) in _DESERIALISER_MODULE_ATTRS:
+                    deser_direct_names.add(bound)
+                shadowed.discard(bound)
+                if bound not in all_targets:
+                    aliases.pop(bound, None)
+
+    def _check_namespace_attrs(stmt: ast.AST, cell_idx: int) -> None:
+        for node in ast.walk(stmt):
+            if isinstance(node, ast.Attribute):
+                resolved_attr = _resolve_attr_chain(node, module_bindings, shadowed)
+                if resolved_attr in forbidden_resolved_attrs:
+                    raise DataTableError(
+                        f"Dynamic namespace reference {resolved_attr} in .ipynb cell {cell_idx} is forbidden"
+                    )
+
+    def _check_deserialisers(stmt: ast.AST, cell_idx: int) -> None:
+        for node in ast.walk(stmt):
+            if isinstance(node, ast.Call):
+                resolved = _resolve_callable_name(node.func, module_bindings, func_bindings, shadowed)
+                if resolved in _DESERIALISER_FULL_FUNCS:
+                    raise DataTableError(
+                        f"Deserialiser call {resolved}() in .ipynb cell {cell_idx} is forbidden"
+                    )
+                if resolved in _NP_LOAD_FULL_FUNCS and not _is_safe_np_load_call(node):
+                    raise DataTableError(
+                        f"Unsafe np.load() in .ipynb cell {cell_idx}: allow_pickle must be False"
+                    )
+                if isinstance(node.func, ast.Name) and node.func.id in deser_direct_names:
+                    raise DataTableError(
+                        f"Deserialiser call {node.func.id}() in .ipynb cell {cell_idx} is forbidden"
+                    )
+                if isinstance(node.func, ast.Attribute):
+                    if node.func.attr in ("read_pickle", "read_hdf", "HDFStore"):
+                        raise DataTableError(
+                            f"Deserialiser call .{node.func.attr}() in .ipynb cell {cell_idx} is forbidden"
+                        )
+                    if (
+                        isinstance(node.func.value, ast.Name)
+                        and node.func.value.id in deser_instances
+                        and node.func.attr in ("load", "loads")
+                    ):
+                        raise DataTableError(
+                            f"Deserialiser call {node.func.value.id}.{node.func.attr}() in .ipynb cell {cell_idx} is forbidden"
+                        )
+            elif isinstance(node, ast.Attribute):
+                resolved_attr = _resolve_attr_chain(node, module_bindings, shadowed)
+                if resolved_attr in _DESERIALISER_FULL_FUNCS or node.attr in ("read_pickle", "read_hdf", "HDFStore"):
+                    raise DataTableError(
+                        f"Deserialiser reference in .ipynb cell {cell_idx} is forbidden"
+                    )
+
+    def _alias_kinds(expr: ast.AST) -> set[str]:
+        return _expr_alias_kinds(
+            expr,
+            aliases=aliases,
+            alias_funcs=alias_funcs,
+            param_alias_funcs=param_alias_funcs,
+            vars_targets=vars_targets,
+            module_bindings=module_bindings,
+            func_bindings=func_bindings,
+            shadowed=shadowed,
+        )
+
+    def _propagate_stmt_aliases(stmt: ast.stmt, *, in_branch: bool) -> bool:
+        changed = False
+        if isinstance(stmt, ast.Assign):
+            if isinstance(stmt.value, ast.Lambda):
+                if _expr_alias_kinds(
+                    stmt.value.body,
+                    aliases=aliases | {t: {target_kinds.get(t, "unknown")} for t in all_targets if t not in aliases},
+                    alias_funcs=alias_funcs,
+                    param_alias_funcs=param_alias_funcs,
+                    vars_targets=vars_targets,
+                    module_bindings=module_bindings,
+                    func_bindings=func_bindings,
+                    shadowed=shadowed,
+                ):
+                    for t in stmt.targets:
+                        before = len(alias_funcs)
+                        alias_funcs.update(_collect_target_names(t))
+                        if len(alias_funcs) != before:
+                            changed = True
+                lam_params = {
+                    a.arg for a in (*stmt.value.args.posonlyargs, *stmt.value.args.args, *stmt.value.args.kwonlyargs)
+                }
+                if stmt.value.args.vararg is not None:
+                    lam_params.add(stmt.value.args.vararg.arg)
+                if stmt.value.args.kwarg is not None:
+                    lam_params.add(stmt.value.args.kwarg.arg)
+                if lam_params and _expr_alias_kinds(
+                    stmt.value.body,
+                    aliases={p: {"unknown"} for p in lam_params},
+                    alias_funcs=alias_funcs,
+                    param_alias_funcs=param_alias_funcs,
+                    vars_targets=vars_targets,
+                    module_bindings=module_bindings,
+                    func_bindings=func_bindings,
+                    shadowed=shadowed,
+                ):
+                    for t in stmt.targets:
+                        before_p = len(param_alias_funcs)
+                        param_alias_funcs.update(_collect_target_names(t))
+                        if len(param_alias_funcs) != before_p:
+                            changed = True
+            else:
+                kinds = _alias_kinds(stmt.value)
+                if kinds:
+                    for t in stmt.targets:
+                        if _merge_alias_kinds(aliases, _collect_target_names(t), kinds):
+                            changed = True
+                elif not in_branch:
+                    for t in stmt.targets:
+                        if isinstance(t, ast.Name) and t.id not in all_targets:
+                            aliases.pop(t.id, None)
+        elif isinstance(stmt, ast.AnnAssign) and stmt.value is not None:
+            kinds = _alias_kinds(stmt.value)
+            if kinds:
+                if _merge_alias_kinds(aliases, _collect_target_names(stmt.target), kinds):
+                    changed = True
+            elif not in_branch and isinstance(stmt.target, ast.Name) and stmt.target.id not in all_targets:
+                aliases.pop(stmt.target.id, None)
+        elif isinstance(stmt, ast.AugAssign):
+            kinds = _alias_kinds(stmt.value)
+            if _merge_alias_kinds(aliases, _collect_target_names(stmt.target), kinds):
+                changed = True
+        elif isinstance(stmt, (ast.For, ast.AsyncFor)):
+            if not _is_scalar_iter_expr(stmt.iter, vars_targets):
+                kinds = _alias_kinds(stmt.iter) - {"list", "dict", "dataframe", "series"}
+                if _merge_alias_kinds(aliases, _collect_target_names(stmt.target), kinds):
+                    changed = True
+        elif isinstance(stmt, ast.Match):
+            kinds = _alias_kinds(stmt.subject)
+            if kinds:
+                for case in stmt.cases:
+                    if _merge_alias_kinds(aliases, _collect_target_names(case.pattern), kinds):
+                        changed = True
+        return changed
+
+    def _propagate_loop_fixpoint(stmts: list[ast.stmt]) -> None:
+        loop_mod = ast.Module(body=stmts, type_ignores=[])
+        changed = True
+        while changed:
+            changed = False
+            for sub in ast.walk(loop_mod):
+                if isinstance(sub, ast.stmt):
+                    if _propagate_stmt_aliases(sub, in_branch=True):
+                        changed = True
+                elif isinstance(sub, ast.NamedExpr):
+                    kinds = _alias_kinds(sub.value)
+                    if _merge_alias_kinds(aliases, {sub.target.id}, kinds):
+                        changed = True
+
+    def _walk_stmt(stmt: ast.stmt, cell_idx: int, in_post_region: bool, *, in_branch: bool = False) -> None:
+        if isinstance(stmt, (ast.Import, ast.ImportFrom)):
+            _record_import(stmt, in_post_region=in_post_region, cell_idx=cell_idx)
+            return
+
+        _check_namespace_attrs(stmt, cell_idx)
+        if in_post_region:
+            _check_deserialisers(stmt, cell_idx)
+
+        if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            shadowed.add(stmt.name)
+            ret_alias, ret_param_alias, mut_param, mut_direct = _analyze_func_def(
+                stmt,
+                all_targets=all_targets,
+                target_kinds=target_kinds,
+                aliases=aliases,
+                alias_funcs=alias_funcs,
+                param_alias_funcs=param_alias_funcs,
+                mutating_funcs=mutating_funcs,
+                vars_targets=vars_targets,
+                module_bindings=module_bindings,
+                func_bindings=func_bindings,
+                shadowed=shadowed,
+            )
+            if ret_alias:
+                alias_funcs.add(stmt.name)
+            if ret_param_alias:
+                param_alias_funcs.add(stmt.name)
+            if mut_param or mut_direct:
+                mutating_funcs[stmt.name] = (mut_param, mut_direct)
+            return
+
+        if isinstance(stmt, ast.ClassDef):
+            shadowed.add(stmt.name)
+            return
+
+        if (
+            isinstance(stmt, ast.Assign)
+            and len(stmt.targets) == 1
+            and isinstance(stmt.targets[0], ast.Name)
+            and target_def_cell.get(stmt.targets[0].id) == cell_idx
+        ):
+            tname = stmt.targets[0].id
+            _merge_alias_kinds(aliases, {tname}, {target_kinds.get(tname, "unknown")})
+            return
+        if (
+            isinstance(stmt, ast.AnnAssign)
+            and isinstance(stmt.target, ast.Name)
+            and stmt.value is not None
+            and target_def_cell.get(stmt.target.id) == cell_idx
+        ):
+            tname = stmt.target.id
+            _merge_alias_kinds(aliases, {tname}, {target_kinds.get(tname, "unknown")})
+            return
+
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
+            if isinstance(stmt.value, ast.Call):
+                resolved_rhs = _resolve_callable_name(stmt.value.func, module_bindings, func_bindings, shadowed)
+                if resolved_rhs in _DESERIALISER_FULL_FUNCS and resolved_rhs.endswith(".Unpickler"):
+                    deser_instances.add(stmt.targets[0].id)
+
+        if isinstance(stmt, (ast.For, ast.AsyncFor, ast.While)):
+            _propagate_stmt_aliases(stmt, in_branch=True)
+            _propagate_loop_fixpoint(stmt.body)
+
+        if aliases:
+            err = _find_expr_mutation_error(
+                stmt,
+                aliases,
+                cell_idx=cell_idx,
+                alias_funcs=alias_funcs,
+                param_alias_funcs=param_alias_funcs,
+                vars_targets=vars_targets,
+                module_bindings=module_bindings,
+                func_bindings=func_bindings,
+                shadowed=shadowed,
+                mutating_funcs=mutating_funcs,
+                persistent_aliases=aliases,
+            )
+            if err is not None:
+                raise DataTableError(err)
+
+        _propagate_stmt_aliases(stmt, in_branch=in_branch)
+
+        for sub_list_attr in ("body", "orelse", "finalbody"):
+            sub_stmts = getattr(stmt, sub_list_attr, None)
+            if isinstance(sub_stmts, list):
+                for sub_s in sub_stmts:
+                    if isinstance(sub_s, ast.stmt):
+                        _walk_stmt(sub_s, cell_idx, in_post_region, in_branch=True)
+        if isinstance(stmt, ast.Try):
+            for handler in stmt.handlers:
+                for sub_s in handler.body:
+                    _walk_stmt(sub_s, cell_idx, in_post_region, in_branch=True)
+        if isinstance(stmt, ast.Match):
+            for case in stmt.cases:
+                for sub_s in case.body:
+                    _walk_stmt(sub_s, cell_idx, in_post_region, in_branch=True)
+
+    magic_map = dict(cell_magic_lines) if cell_magic_lines else {}
+    for cell_idx in sorted(cell_trees):
+        in_post_region = cell_idx >= min_target_cell
+        for stmt in cell_trees[cell_idx].body:
+            _walk_stmt(stmt, cell_idx, in_post_region)
+        for magic_name, stripped_line in magic_map.get(cell_idx, ()):
+            if magic_name in _PYTHON_EXEC_LINE_MAGICS or "=" in stripped_line:
+                for v in aliases:
+                    if re.search(rf"\b{re.escape(v)}\b", stripped_line):
+                        raise DataTableError(
+                            f"IPython magic line in .ipynb cell {cell_idx} references/assigns a target or alias {v!r}"
+                        )
+
+
+def _check_cell_token_cap(src_text: str, cell_idx: int, *, max_tokens: int) -> None:
+    tok_count = 0
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(src_text).readline):
+            tok_count += 1
+            if tok_count > max_tokens:
+                raise HostileInputError(
+                    f"Notebook cell {cell_idx} exceeds hard cap of {max_tokens} tokens"
+                )
+            if tok.type == tokenize.COMMENT and _NON_PYTHON_LINEBREAK_RE.search(tok.string):
+                raise DataTableError(
+                    f"Comment in .ipynb cell {cell_idx} contains non-newline line-break characters"
+                )
+    except (tokenize.TokenError, IndentationError):
+        return
+
+
+def _collect_cell_assignments(
+    tree: ast.Module,
+    requested_names: set[str],
+    cell_idx: int,
+) -> dict[str, ast.expr]:
+    top_assigns: dict[str, list[ast.expr]] = {}
+    dynamic_names: set[str] = set()
+    seen_targets: set[str] = set()
+    for stmt in tree.body:
+        if (
+            isinstance(stmt, ast.Assign)
+            and len(stmt.targets) == 1
+            and isinstance(stmt.targets[0], ast.Name)
+        ):
+            target_id = stmt.targets[0].id
+            if target_id in requested_names:
+                seen_targets.add(target_id)
+                top_assigns.setdefault(target_id, []).append(stmt.value)
+            dynamic_names.update(_collect_written_names_in_node(stmt.value) & requested_names)
+        elif (
+            isinstance(stmt, ast.AnnAssign)
+            and isinstance(stmt.target, ast.Name)
+            and stmt.value is not None
+        ):
+            target_id = stmt.target.id
+            if target_id in requested_names:
+                seen_targets.add(target_id)
+                top_assigns.setdefault(target_id, []).append(stmt.value)
+            dynamic_names.update(_collect_written_names_in_node(stmt.value) & requested_names)
+        elif isinstance(stmt, ast.ImportFrom) and any(a.name == "*" for a in stmt.names):
+            dynamic_names.update(seen_targets)
+        else:
+            if any(
+                isinstance(n, ast.ImportFrom) and any(a.name == "*" for a in n.names)
+                for n in ast.walk(stmt)
+            ):
+                dynamic_names.update(requested_names)
+            dynamic_names.update(_collect_written_names_in_node(stmt) & requested_names)
+
+    out: dict[str, ast.expr] = {}
+    for name in requested_names:
+        if name in dynamic_names:
+            raise DataTableError(
+                f"Variable {name!r} has conditional, mutated, or dynamic assignment in cell {cell_idx}"
+            )
+        exprs = top_assigns.get(name, [])
+        if len(exprs) > 1:
+            raise DataTableError(f"Variable {name!r} is assigned multiple times in cell {cell_idx}")
+        if len(exprs) == 1:
+            out[name] = exprs[0]
+    return out
+
+
+def _static_dtype_kind(node: ast.AST) -> str | None:
+    float64_names = {"float", "float64", "double", "f8", "<f8", "=f8"}
+    object_names = {"object", "object_", "O", "|O"}
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        s = node.value.strip()
+        if s in float64_names:
+            return "float64"
+        if s in object_names:
+            return "object"
+        return None
+    if isinstance(node, ast.Name):
+        if node.id == "float":
+            return "float64"
+        if node.id == "object":
+            return "object"
+        return None
+    if (
+        isinstance(node, ast.Attribute)
+        and isinstance(node.value, ast.Name)
+        and node.value.id in ("np", "numpy", "pd", "pandas")
+        and node.attr.isidentifier()
+    ):
+        if node.attr in ("float64", "double"):
+            return "float64"
+        if node.attr in ("object_", "object"):
+            return "object"
+        return None
+    return None
+
+
+def _is_static_dtype_node(node: ast.AST) -> bool:
+    return _static_dtype_kind(node) is not None
+
+
+def _check_float64_compatible(seq: Any, fn_name: str) -> None:
+    if isinstance(seq, list):
+        for item in seq:
+            _check_float64_compatible(item, fn_name)
+        return
+    if isinstance(seq, bool) or not isinstance(seq, (int, float)):
+        raise DataTableError(
+            f"{fn_name}(..., dtype=float64) requires strictly numeric elements (cannot coerce {type(seq).__name__})"
+        )
+    if isinstance(seq, int) and abs(seq) > (1 << 53):
+        raise DataTableError(
+            f"{fn_name}(..., dtype=float64) would lose integer precision for {seq}"
+        )
+
+
+def _eval_static_ipynb_expr(
+    node: ast.AST,
+    *,
+    max_elements: int,
+    state: dict[str, int],
+) -> Any:
+    if isinstance(node, ast.Constant):
+        val = node.value
+        if val is None or isinstance(val, (int, float, bool, str)):
+            state["elements"] += 1
+            if state["elements"] > max_elements:
+                raise HostileInputError(
+                    f"Notebook literal element count exceeds hard cap of {max_elements}"
+                )
+            return val
+        raise DataTableError(f"Unsupported literal constant type in .ipynb: {type(val).__name__}")
+
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        inner = _eval_static_ipynb_expr(node.operand, max_elements=max_elements, state=state)
+        if isinstance(inner, bool) or not isinstance(inner, (int, float)):
+            raise DataTableError("Unary +/- in .ipynb is only allowed on numeric literals")
+        return inner if isinstance(node.op, ast.UAdd) else -inner
+
+    if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+        mod, attr = node.value.id, node.attr
+        if mod in ("np", "numpy", "math") and attr == "nan":
+            state["elements"] += 1
+            if state["elements"] > max_elements:
+                raise HostileInputError(
+                    f"Notebook literal element count exceeds hard cap of {max_elements}"
+                )
+            return float("nan")
+        if mod in ("np", "numpy", "math") and attr == "inf":
+            state["elements"] += 1
+            if state["elements"] > max_elements:
+                raise HostileInputError(
+                    f"Notebook literal element count exceeds hard cap of {max_elements}"
+                )
+            return float("inf")
+        raise DataTableError(f"Unsupported attribute access {mod}.{attr} in static .ipynb extraction")
+
+    if isinstance(node, (ast.List, ast.Tuple)):
+        items: list[Any] = []
+        for elem in node.elts:
+            items.append(_eval_static_ipynb_expr(elem, max_elements=max_elements, state=state))
+        return items
+
+    if isinstance(node, ast.Dict):
+        if any(k is None for k in node.keys):
+            raise DataTableError("Dict unpacking (**) is not supported in static .ipynb extraction")
+        d: dict[str, Any] = {}
+        for k_node, v_node in zip(node.keys, node.values):
+            assert k_node is not None
+            k_val = _eval_static_ipynb_expr(k_node, max_elements=max_elements, state=state)
+            if not isinstance(k_val, str):
+                raise DataTableError(f"Dict keys in .ipynb tables must be strings, got {type(k_val).__name__}")
+            if k_val in d:
+                raise DataTableError(f"Duplicate key {k_val!r} in .ipynb dict literal")
+            d[k_val] = _eval_static_ipynb_expr(v_node, max_elements=max_elements, state=state)
+        return d
+
+    if isinstance(node, ast.Call):
+        if any(isinstance(a, ast.Starred) for a in node.args) or any(kw.arg is None for kw in node.keywords):
+            raise DataTableError("Starred (*args/**kwargs) calls are not supported in static .ipynb extraction")
+
+        if isinstance(node.func, ast.Name) and node.func.id in ("list", "tuple", "dict"):
+            fn = node.func.id
+            if fn in ("list", "tuple"):
+                if len(node.args) != 1 or node.keywords:
+                    raise DataTableError(f"Static .ipynb {fn}() requires exactly 1 positional literal sequence")
+                seq = _eval_static_ipynb_expr(node.args[0], max_elements=max_elements, state=state)
+                if not isinstance(seq, list):
+                    raise DataTableError(f"Static .ipynb {fn}() argument must be a list/tuple literal")
+                return seq
+            # dict(...)
+            if len(node.args) == 1 and not node.keywords:
+                d_val = _eval_static_ipynb_expr(node.args[0], max_elements=max_elements, state=state)
+                if not isinstance(d_val, dict):
+                    raise DataTableError("Static .ipynb dict() positional argument must be a dict literal")
+                return d_val
+            if not node.args:
+                d_out: dict[str, Any] = {}
+                for kw in node.keywords:
+                    assert kw.arg is not None
+                    if kw.arg in d_out:
+                        raise DataTableError(f"Duplicate key {kw.arg!r} in .ipynb dict()")
+                    d_out[kw.arg] = _eval_static_ipynb_expr(kw.value, max_elements=max_elements, state=state)
+                return d_out
+            raise DataTableError("Unsupported dict() call form in static .ipynb extraction")
+
+        if isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name):
+            mod = node.func.value.id
+            attr = node.func.attr
+            if mod in ("np", "numpy") and attr == "array":
+                if len(node.args) != 1:
+                    raise DataTableError("Static .ipynb np.array() requires 1 positional sequence literal")
+                dtype_kind: str | None = None
+                for kw in node.keywords:
+                    if kw.arg != "dtype" or not _is_static_dtype_node(kw.value):
+                        raise DataTableError(f"Unsupported np.array() keyword argument {kw.arg!r} in .ipynb")
+                    dtype_kind = _static_dtype_kind(kw.value)
+                seq = _eval_static_ipynb_expr(node.args[0], max_elements=max_elements, state=state)
+                if not isinstance(seq, list):
+                    raise DataTableError("np.array() argument must be a literal list/tuple")
+                if dtype_kind == "float64":
+                    _check_float64_compatible(seq, "np.array")
+                return seq
+            if mod in ("pd", "pandas") and attr == "Series":
+                if len(node.args) != 1:
+                    raise DataTableError("Static .ipynb pd.Series() requires 1 positional sequence literal")
+                dtype_kind = None
+                for kw in node.keywords:
+                    if kw.arg == "name":
+                        name_val = _eval_static_ipynb_expr(kw.value, max_elements=max_elements, state=state)
+                        if not isinstance(name_val, str):
+                            raise DataTableError("pd.Series(name=...) must be a string literal")
+                    elif kw.arg == "dtype" and _is_static_dtype_node(kw.value):
+                        dtype_kind = _static_dtype_kind(kw.value)
+                    else:
+                        raise DataTableError(f"Unsupported pd.Series() keyword argument {kw.arg!r} in .ipynb")
+                seq = _eval_static_ipynb_expr(node.args[0], max_elements=max_elements, state=state)
+                if not isinstance(seq, list):
+                    raise DataTableError("pd.Series() argument must be a literal list/tuple")
+                if dtype_kind == "float64":
+                    _check_float64_compatible(seq, "pd.Series")
+                return seq
+            if mod in ("pd", "pandas") and attr == "DataFrame":
+                kw_map: dict[str, ast.AST] = {}
+                for kw in node.keywords:
+                    assert kw.arg is not None
+                    if kw.arg not in ("data", "columns"):
+                        raise DataTableError(f"Unsupported pd.DataFrame() keyword argument {kw.arg!r} in .ipynb")
+                    kw_map[kw.arg] = kw.value
+                if len(node.args) == 1 and "data" not in kw_map:
+                    data_node = node.args[0]
+                elif not node.args and "data" in kw_map:
+                    data_node = kw_map["data"]
+                else:
+                    raise DataTableError("Static .ipynb pd.DataFrame() requires a single 'data' literal argument")
+                data_val = _eval_static_ipynb_expr(data_node, max_elements=max_elements, state=state)
+                cols_val: list[str] | None = None
+                if "columns" in kw_map:
+                    raw_cols = _eval_static_ipynb_expr(kw_map["columns"], max_elements=max_elements, state=state)
+                    if not isinstance(raw_cols, list) or not all(isinstance(c, str) for c in raw_cols):
+                        raise DataTableError("pd.DataFrame(columns=...) must be a list of column-name strings")
+                    cols_val = raw_cols
+                return _DataFrameLiteral(data_val, cols_val)
+
+        raise DataTableError(
+            f"Dynamic or unsupported call {ast.unparse(node.func)!r} cannot be extracted statically from .ipynb"
+        )
+
+    raise DataTableError(
+        f"Unsupported non-literal AST construct {type(node).__name__} in static .ipynb extraction"
+    )
+
+
+def _is_scalar_cell(val: Any) -> bool:
+    return val is None or isinstance(val, (int, float, bool, str))
+
+
+def _check_unique_normalized_headers(raw_headers: list[str], *, max_cols: int) -> list[str]:
+    if not raw_headers:
+        raise DataTableError("Extracted .ipynb table has no columns")
+    if len(raw_headers) > max_cols:
+        raise HostileInputError(f"Table has {len(raw_headers)} columns, exceeding cap of {max_cols}")
+    header: list[str] = []
+    seen_nonempty: set[str] = set()
+    for raw_h in raw_headers:
+        if not isinstance(raw_h, str):
+            raise DataTableError(f".ipynb table column header must be a string, got {type(raw_h).__name__}")
+        norm = _normalize_text(raw_h)
+        if norm:
+            if norm in seen_nonempty:
+                raise DataTableError(f"Duplicate column header {norm!r} in .ipynb table")
+            seen_nonempty.add(norm)
+        header.append(norm)
+    if not seen_nonempty:
+        raise DataTableError("Extracted .ipynb table has only blank column headers")
+    return header
+
+
+def _table_from_dict_of_columns(
+    col_dict: dict[str, Any], *, max_rows: int, max_cols: int
+) -> tuple[list[str], list[tuple[int, list[Any]]]]:
+    header = _check_unique_normalized_headers(list(col_dict.keys()), max_cols=max_cols)
+    cols: list[list[Any]] = []
+    expected_len: int | None = None
+    for col_name, col_vals in col_dict.items():
+        if not isinstance(col_vals, list):
+            raise DataTableError(f"Column {col_name!r} in .ipynb dict/DataFrame must be a 1D array/list")
+        for elem in col_vals:
+            if not _is_scalar_cell(elem):
+                raise DataTableError(
+                    f"Column {col_name!r} in .ipynb contains nested non-scalar {type(elem).__name__}"
+                )
+        if expected_len is None:
+            expected_len = len(col_vals)
+            if expected_len > max_rows:
+                raise HostileInputError(f"Table exceeds hard cap of {max_rows} rows")
+        elif len(col_vals) != expected_len:
+            raise DataTableError(
+                f"Mismatched column lengths in .ipynb dict/DataFrame: "
+                f"{list(col_dict.keys())[0]!r} has {expected_len}, {col_name!r} has {len(col_vals)}"
+            )
+        cols.append(col_vals)
+    assert expected_len is not None
+    rows = [(idx, [col[idx - 1] for col in cols]) for idx in range(1, expected_len + 1)]
+    return header, rows
+
+
+def _table_from_single_value(
+    val: Any, *, var_name: str, max_rows: int, max_cols: int
+) -> tuple[list[str], list[tuple[int, list[Any]]]]:
+    if isinstance(val, _DataFrameLiteral):
+        if isinstance(val.data, dict):
+            if val.columns is not None:
+                if len(val.columns) != len(val.data) or set(val.columns) != set(val.data.keys()):
+                    raise DataTableError(
+                        f"pd.DataFrame(columns=...) mismatch with dict keys in variable {var_name!r}"
+                    )
+                reordered = {c: val.data[c] for c in val.columns}
+                return _table_from_dict_of_columns(reordered, max_rows=max_rows, max_cols=max_cols)
+            return _table_from_dict_of_columns(val.data, max_rows=max_rows, max_cols=max_cols)
+        if isinstance(val.data, list) and val.columns is not None:
+            header = _check_unique_normalized_headers(val.columns, max_cols=max_cols)
+            if len(val.data) > max_rows:
+                raise HostileInputError(f"Table exceeds hard cap of {max_rows} rows")
+            rows: list[tuple[int, list[Any]]] = []
+            for idx, r in enumerate(val.data, start=1):
+                if not isinstance(r, list):
+                    raise DataTableError(f"DataFrame row {idx} in {var_name!r} must be a list/tuple")
+                if len(r) != len(header):
+                    raise DataTableError(
+                        f"Ragged DataFrame row {idx} in {var_name!r}: expected {len(header)} cols, got {len(r)}"
+                    )
+                if not all(_is_scalar_cell(c) for c in r):
+                    raise DataTableError(f"DataFrame row {idx} in {var_name!r} contains nested non-scalar cell")
+                rows.append((idx, list(r)))
+            return header, rows
+        val = val.data
+
+    if isinstance(val, dict):
+        return _table_from_dict_of_columns(val, max_rows=max_rows, max_cols=max_cols)
+
+    if isinstance(val, list) and val:
+        if all(isinstance(item, dict) for item in val):
+            first_keys = list(val[0].keys())
+            header = _check_unique_normalized_headers(first_keys, max_cols=max_cols)
+            if len(val) > max_rows:
+                raise HostileInputError(f"Table exceeds hard cap of {max_rows} rows")
+            key_set = set(first_keys)
+            rows = []
+            for idx, item in enumerate(val, start=1):
+                if set(item.keys()) != key_set:
+                    raise DataTableError(f"Inconsistent dict keys at row {idx} in .ipynb variable {var_name!r}")
+                row_vals = [item[k] for k in first_keys]
+                if not all(_is_scalar_cell(c) for c in row_vals):
+                    raise DataTableError(f"Nested non-scalar cell at row {idx} in .ipynb variable {var_name!r}")
+                rows.append((idx, row_vals))
+            return header, rows
+
+        if all(isinstance(item, list) for item in val):
+            header = _check_unique_normalized_headers(val[0], max_cols=max_cols)
+            data_rows = val[1:]
+            if len(data_rows) > max_rows:
+                raise HostileInputError(f"Table exceeds hard cap of {max_rows} rows")
+            rows = []
+            for idx, r in enumerate(data_rows, start=1):
+                if len(r) != len(header):
+                    raise DataTableError(
+                        f"Ragged 2D array row {idx} in {var_name!r}: expected {len(header)} cols, got {len(r)}"
+                    )
+                if not all(_is_scalar_cell(c) for c in r):
+                    raise DataTableError(f"Nested non-scalar cell at row {idx} in {var_name!r}")
+                rows.append((idx, list(r)))
+            return header, rows
+
+        if all(_is_scalar_cell(item) for item in val):
+            raise DataTableError(
+                f"Variable {var_name!r} is a 1D array; use 'vars=col1,col2,...' to combine equal-length 1D arrays"
+            )
+
+    raise DataTableError(
+        f"Variable {var_name!r} cannot be interpreted as a clean rectangular table (ragged or unsupported shape)"
+    )
+
+
+class _IpynbHTMLTableParser(HTMLParser):
+    def __init__(self, *, max_tables: int, max_rows: int, max_cols: int) -> None:
+        super().__init__(convert_charrefs=True)
+        self.max_tables = max_tables
+        self.max_rows = max_rows
+        self.max_cols = max_cols
+        self.tables: list[list[list[str]]] = []
+        self._post_table_text: list[list[str]] = []
+        self._in_table = False
+        self._in_row = False
+        self._in_cell = False
+        self._skip_depth = 0
+        self._cur_table: list[list[str]] = []
+        self._cur_row: list[str] = []
+        self._cur_cell: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        if t in ("script", "style", "noscript"):
+            self._skip_depth += 1
+            return
+        if self._skip_depth > 0:
+            return
+        if t == "table":
+            if self._in_table:
+                raise DataTableError("Nested HTML <table> is not supported in .ipynb output")
+            if len(self.tables) >= self.max_tables:
+                raise HostileInputError(
+                    f"Notebook output has more than {self.max_tables} HTML tables"
+                )
+            self._in_table = True
+            self._cur_table = []
+        elif t == "tr" and self._in_table:
+            if self._in_row or self._in_cell:
+                raise DataTableError("Unclosed HTML <tr> in .ipynb output")
+            if len(self._cur_table) > self.max_rows:
+                raise HostileInputError(f"HTML table in .ipynb output exceeds cap of {self.max_rows} rows")
+            self._in_row = True
+            self._cur_row = []
+        elif t in ("th", "td") and self._in_row:
+            if self._in_cell:
+                raise DataTableError(f"Unclosed HTML <{t}> cell in .ipynb output")
+            for k, v in attrs:
+                if k.lower() in ("colspan", "rowspan") and v is not None and v.strip() != "1":
+                    raise DataTableError("Merged HTML table cells (colspan/rowspan) are not supported in .ipynb output")
+            if len(self._cur_row) >= self.max_cols:
+                raise HostileInputError(f"HTML table in .ipynb output exceeds cap of {self.max_cols} columns")
+            self._in_cell = True
+            self._cur_cell = []
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if t in ("script", "style", "noscript") and self._skip_depth > 0:
+            self._skip_depth -= 1
+            return
+        if self._skip_depth > 0:
+            return
+        if t in ("th", "td") and self._in_cell:
+            self._cur_row.append(_normalize_text("".join(self._cur_cell)))
+            self._in_cell = False
+        elif t == "tr" and self._in_row:
+            if self._in_cell:
+                raise DataTableError("Unclosed HTML cell before </tr> in .ipynb output")
+            if self._cur_row:
+                self._cur_table.append(self._cur_row)
+            self._in_row = False
+        elif t == "table" and self._in_table:
+            if self._in_cell or self._in_row:
+                self._in_cell = False
+                self._in_row = False
+                self._in_table = False
+                raise DataTableError("Unclosed HTML <tr> or cell before </table> in .ipynb output")
+            self.tables.append(self._cur_table)
+            self._post_table_text.append([])
+            self._in_table = False
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth == 0:
+            if self._in_cell:
+                self._cur_cell.append(data)
+            elif not self._in_table and self._post_table_text:
+                self._post_table_text[-1].append(data)
+
+
+def _split_markdown_pipe_row(line: str) -> list[str]:
+    s = line.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|"):
+        s = s[:-1]
+    cells: list[str] = []
+    cur: list[str] = []
+    escaped = False
+    for ch in s:
+        if escaped:
+            cur.append(ch)
+            escaped = False
+        elif ch == "\\":
+            escaped = True
+        elif ch == "|":
+            cells.append(_normalize_text("".join(cur)))
+            cur = []
+        else:
+            cur.append(ch)
+    cells.append(_normalize_text("".join(cur)))
+    return cells
+
+
+def _extract_markdown_tables(
+    text: str, *, max_tables: int, max_rows: int, max_cols: int
+) -> list[tuple[list[str], list[tuple[int, list[Any]]]]]:
+    lines = text.splitlines()
+    tables: list[tuple[list[str], list[tuple[int, list[Any]]]]] = []
+    i = 0
+    while i + 1 < len(lines):
+        if "|" in lines[i] and "|" in lines[i + 1]:
+            hdr_cells = _split_markdown_pipe_row(lines[i])
+            sep_cells = _split_markdown_pipe_row(lines[i + 1])
+            if (
+                len(hdr_cells) == len(sep_cells)
+                and len(hdr_cells) >= 1
+                and all(_MD_SEP_CELL_RE.fullmatch(c) for c in sep_cells)
+            ):
+                if len(tables) >= max_tables:
+                    raise HostileInputError(f"Notebook text exceeds cap of {max_tables} Markdown tables")
+                header = _check_unique_normalized_headers(hdr_cells, max_cols=max_cols)
+                rows: list[tuple[int, list[Any]]] = []
+                j = i + 2
+                row_idx = 0
+                while j < len(lines) and lines[j].strip() and "|" in lines[j]:
+                    row_idx += 1
+                    if row_idx > max_rows:
+                        raise HostileInputError(f"Markdown table in .ipynb exceeds cap of {max_rows} rows")
+                    row_cells = _split_markdown_pipe_row(lines[j])
+                    if len(row_cells) != len(header):
+                        raise DataTableError(
+                            f"Ragged Markdown table row {row_idx}: expected {len(header)} cols, got {len(row_cells)}"
+                        )
+                    rows.append((row_idx, row_cells))
+                    j += 1
+                tables.append((header, rows))
+                i = j
+                continue
+        i += 1
+    return tables
+
+
+def _read_ipynb_rows(
+    payload_bytes: bytes,
+    *,
+    selector: str | None,
+    encoding: str,
+    max_notebook_bytes: int = MAX_NOTEBOOK_BYTES,
+    max_cells: int = MAX_NOTEBOOK_CELLS,
+    max_cell_bytes: int = MAX_NOTEBOOK_CELL_BYTES,
+    max_cell_tokens: int = MAX_NOTEBOOK_CELL_TOKENS,
+    max_html_bytes: int = MAX_NOTEBOOK_HTML_BYTES,
+    max_ast_nodes: int = MAX_NOTEBOOK_AST_NODES,
+    max_ast_depth: int = MAX_NOTEBOOK_AST_DEPTH,
+    max_rows: int = MAX_TABLE_ROWS,
+    max_cols: int = MAX_TABLE_COLS,
+) -> tuple[list[str], list[tuple[int, list[Any]]]]:
+    """Extract a static table or output from a Jupyter `.ipynb` without executing code.
+
+    Trust boundary: notebooks must come from the paper's own cited repository (verified via
+    pinned GitHub owner/repo in `verify_data_sources`). Static AST inspection guards against
+    honest mistakes (reassignment, mutation, alias writes, unsafe magics, reflection/frame/eval
+    calls, and straightforward pickle deserialisers) and assumes non-hostile authors; it does
+    not guard against adversarial code or repository files (`numpy.py`, `pandas.py`, etc.)
+    beside the notebook or reached via `%cd` shadowing standard analysis imports at runtime.
+    """
+    sel = _parse_ipynb_selector(selector)
+    nb = _parse_ipynb_json(
+        payload_bytes,
+        encoding=encoding,
+        max_notebook_bytes=max_notebook_bytes,
+        max_cells=max_cells,
+    )
+    cells = nb["cells"]
+
+    def _get_cell(idx: int) -> dict[str, Any]:
+        if idx < 0 or idx >= len(cells):
+            raise DataTableError(f".ipynb cell index {idx} out of range (notebook has {len(cells)} cells)")
+        c = cells[idx]
+        if not isinstance(c, dict):
+            raise DataTableError(f".ipynb cell {idx} is not a JSON object")
+        return c
+
+    if "output" in sel:
+        cell_idx = sel["cell"]
+        cell = _get_cell(cell_idx)
+        if cell.get("cell_type") != "code":
+            raise DataTableError(f".ipynb cell {cell_idx} is {cell.get('cell_type')!r}, not a 'code' cell")
+        outputs = cell.get("outputs")
+        if not isinstance(outputs, list):
+            raise DataTableError(f".ipynb cell {cell_idx} has no outputs list")
+        out_idx = sel["output"]
+        if out_idx < 0 or out_idx >= len(outputs) or not isinstance(outputs[out_idx], dict):
+            raise DataTableError(f".ipynb output index {out_idx} out of range in cell {cell_idx}")
+        out_obj = outputs[out_idx]
+        if out_obj.get("output_type") not in ("execute_result", "display_data"):
+            raise DataTableError(
+                f".ipynb output {out_idx} in cell {cell_idx} has output_type={out_obj.get('output_type')!r}, "
+                "which is not a static table output"
+            )
+        data = out_obj.get("data")
+        if not isinstance(data, dict):
+            raise DataTableError(f".ipynb output {out_idx} in cell {cell_idx} has no 'data' mapping")
+
+        def _join_mime(val: Any) -> str | None:
+            if isinstance(val, str):
+                return val
+            if isinstance(val, list) and all(isinstance(p, str) for p in val):
+                return "".join(val)
+            return None
+
+        html_text = _join_mime(data.get("text/html"))
+        if html_text is not None:
+            if len(html_text.encode("utf-8")) > max_html_bytes:
+                raise HostileInputError(
+                    f"Notebook HTML output in cell {cell_idx} output {out_idx} exceeds hard cap of {max_html_bytes} bytes"
+                )
+            comment_tail = html_text[html_text.rfind("-->") + 3 :] if "-->" in html_text else html_text
+            if comment_tail.count("<!--") > 16:
+                raise HostileInputError(
+                    f"Malformed HTML output in .ipynb cell {cell_idx} output {out_idx} contains excessive unclosed comments"
+                )
+            unclosed_tail = html_text[html_text.rfind(">") + 1 :] if ">" in html_text else html_text
+            if len(re.findall(r"<(?:!--|[!?/A-Za-z])", unclosed_tail)) > 16:
+                raise HostileInputError(
+                    f"Malformed HTML output in .ipynb cell {cell_idx} output {out_idx} contains excessive unclosed tags"
+                )
+            parser = _IpynbHTMLTableParser(
+                max_tables=MAX_NOTEBOOK_OUTPUT_TABLES, max_rows=max_rows, max_cols=max_cols
+            )
+            parser.feed(html_text)
+            parser.close()
+            if parser._in_table or parser._in_row or parser._in_cell:
+                raise DataTableError(f"Unclosed HTML <table>/<tr> in .ipynb cell {cell_idx} output {out_idx}")
+            if not parser.tables:
+                raise DataTableError(f"No HTML <table> found in .ipynb cell {cell_idx} output {out_idx}")
+            tbl_idx = sel.get("table")
+            if tbl_idx is None:
+                if len(parser.tables) > 1:
+                    raise DataTableError(
+                        f"Ambiguous: .ipynb cell {cell_idx} output {out_idx} has {len(parser.tables)} HTML tables; "
+                        "specify ';table=<idx>'"
+                    )
+                tbl_idx = 0
+            elif tbl_idx >= len(parser.tables):
+                raise DataTableError(
+                    f".ipynb HTML table index {tbl_idx} out of range (found {len(parser.tables)})"
+                )
+            raw_tbl = parser.tables[tbl_idx]
+            if not raw_tbl:
+                raise DataTableError(f"HTML table {tbl_idx} in .ipynb cell {cell_idx} output {out_idx} is empty")
+            for r_vals in raw_tbl:
+                if r_vals and all(c in ("...", "\u2026") for c in r_vals):
+                    raise DataTableError(
+                        f"Truncated HTML table {tbl_idx} in .ipynb cell {cell_idx} output {out_idx} (ellipsis row)"
+                    )
+            if any(h in ("...", "\u2026") for h in raw_tbl[0]):
+                raise DataTableError(
+                    f"Truncated HTML table {tbl_idx} in .ipynb cell {cell_idx} output {out_idx} (ellipsis column)"
+                )
+            header = _check_unique_normalized_headers(raw_tbl[0], max_cols=max_cols)
+            rows: list[tuple[int, list[Any]]] = []
+            for r_i, r_vals in enumerate(raw_tbl[1:], start=1):
+                if len(r_vals) != len(header):
+                    raise DataTableError(
+                        f"Ragged HTML table row {r_i}: expected {len(header)} cols, got {len(r_vals)}"
+                    )
+                rows.append((r_i, r_vals))
+            post_text = _normalize_text("".join(parser._post_table_text[tbl_idx]))
+            leading_blank = 0
+            while leading_blank < len(header) and header[leading_blank] == "":
+                leading_blank += 1
+            allowed_col_counts = {len(header)}
+            if leading_blank > 0:
+                allowed_col_counts.add(len(header) - leading_blank)
+            for dim_m in _PANDAS_DIM_FOOTER_RE.finditer(post_text):
+                exp_rows = int(dim_m.group(1).replace(",", ""))
+                exp_cols = int(dim_m.group(2).replace(",", ""))
+                if exp_rows != len(rows) or exp_cols not in allowed_col_counts:
+                    raise DataTableError(
+                        f"Truncated HTML table {tbl_idx} in .ipynb cell {cell_idx} output {out_idx}: "
+                        f"footer declares {exp_rows} rows x {exp_cols} columns, parsed {len(rows)} rows x {len(header)} cols"
+                    )
+            return header, rows
+
+        csv_text = _join_mime(data.get("text/csv"))
+        if csv_text is not None:
+            if sel.get("table", 0) != 0:
+                raise DataTableError(f".ipynb text/csv output only supports table=0, got {sel['table']}")
+            return _read_delimited_rows(
+                csv_text.encode("utf-8"), delimiter=",", encoding="utf-8", max_rows=max_rows, max_cols=max_cols
+            )
+
+        md_text = _join_mime(data.get("text/markdown"))
+        if md_text is not None:
+            md_tables = _extract_markdown_tables(
+                md_text, max_tables=MAX_NOTEBOOK_OUTPUT_TABLES, max_rows=max_rows, max_cols=max_cols
+            )
+            if not md_tables:
+                raise DataTableError(f"No Markdown table found in .ipynb cell {cell_idx} output {out_idx}")
+            tbl_idx = sel.get("table")
+            if tbl_idx is None:
+                if len(md_tables) > 1:
+                    raise DataTableError(
+                        f"Ambiguous: .ipynb output has {len(md_tables)} Markdown tables; specify ';table=<idx>'"
+                    )
+                tbl_idx = 0
+            elif tbl_idx >= len(md_tables):
+                raise DataTableError(f".ipynb Markdown table index {tbl_idx} out of range")
+            return md_tables[tbl_idx]
+
+        raise DataTableError(
+            f".ipynb cell {cell_idx} output {out_idx} has no static text/html, text/csv, or text/markdown table"
+        )
+
+    if "table" in sel:
+        cell_idx = sel["cell"]
+        cell = _get_cell(cell_idx)
+        if cell.get("cell_type") != "markdown":
+            raise DataTableError(
+                f".ipynb 'table=<idx>' without 'output=' targets markdown cells; cell {cell_idx} is {cell.get('cell_type')!r}"
+            )
+        src_text = _cell_source_text(cell, cell_idx)
+        md_tables = _extract_markdown_tables(
+            src_text, max_tables=MAX_NOTEBOOK_OUTPUT_TABLES, max_rows=max_rows, max_cols=max_cols
+        )
+        tbl_idx = sel["table"]
+        if tbl_idx >= len(md_tables):
+            raise DataTableError(
+                f".ipynb Markdown table index {tbl_idx} out of range in cell {cell_idx} (found {len(md_tables)})"
+            )
+        return md_tables[tbl_idx]
+
+    # Code AST variable extraction (`var=...` or `vars=...`)
+    target_vars: list[str] = [sel["var"]] if "var" in sel else list(sel["vars"])
+    target_set = set(target_vars)
+    vars_targets = set(sel["vars"]) if "vars" in sel else set()
+    if len(target_vars) > max_cols:
+        raise HostileInputError(f".ipynb selector requests {len(target_vars)} columns, exceeding cap of {max_cols}")
+
+    cell_trees: dict[int, ast.Module] = {}
+    cell_magic_lines: dict[int, list[tuple[str, str]]] = {}
+
+    def _parse_code_cell(idx: int, *, strict_syntax: bool) -> tuple[dict[str, ast.expr], bool]:
+        cell = _get_cell(idx)
+        if cell.get("cell_type") != "code":
+            if strict_syntax:
+                raise DataTableError(f".ipynb cell {idx} is {cell.get('cell_type')!r}, not a 'code' cell")
+            return {}, False
+        src_text = _cell_source_text(cell, idx)
+        cell_cap = min(max_notebook_bytes, max_cell_bytes)
+        if len(src_text.encode("utf-8")) > cell_cap:
+            raise HostileInputError(f"Notebook cell {idx} exceeds hard byte cap of {cell_cap}")
+        if not src_text.strip():
+            return {}, False
+        if _NON_PYTHON_LINEBREAK_RE.search(src_text):
+            raise DataTableError(
+                f"Code cell {idx} in .ipynb contains non-newline line-break characters"
+            )
+        _check_cell_token_cap(src_text, idx, max_tokens=max_cell_tokens)
+        lines = _PYTHON_LINE_SPLIT_RE.findall(src_text)
+        replaced_magic_lines: set[int] = set()
+        magic_lines_in_cell: list[tuple[str, str]] = []
+        cur_src = src_text
+        while True:
+            try:
+                tree = ast.parse(cur_src, mode="exec")
+                break
+            except SyntaxError as exc:
+                if (
+                    not strict_syntax
+                    and exc.lineno is not None
+                    and 1 <= exc.lineno <= len(lines)
+                    and exc.lineno not in replaced_magic_lines
+                    and len(replaced_magic_lines) < 64
+                ):
+                    bad_line = lines[exc.lineno - 1]
+                    stripped_line = bad_line.lstrip(" \t")
+                    if stripped_line.startswith(("!", "%")):
+                        if _NON_PYTHON_LINEBREAK_RE.search(bad_line):
+                            raise DataTableError(
+                                f"IPython magic line {exc.lineno} in .ipynb cell {idx} contains non-newline line-break characters"
+                            ) from exc
+                        if stripped_line.rstrip(" \t\r\n").endswith("\\"):
+                            raise DataTableError(
+                                f"IPython magic line {exc.lineno} in .ipynb cell {idx} uses unsupported line continuation"
+                            ) from exc
+                        if "{" in stripped_line or "}" in stripped_line:
+                            raise DataTableError(
+                                f"IPython magic line {exc.lineno} in .ipynb cell {idx} contains expression interpolation"
+                            ) from exc
+                        replacement_stmt = "pass"
+                        rest_parsed = False
+                        if stripped_line.startswith("%%"):
+                            cell_magic_m = re.match(r"^%%([A-Za-z_][A-Za-z0-9_]*)\b", stripped_line)
+                            cm_name = cell_magic_m.group(1) if cell_magic_m else ""
+                            if exc.lineno == 1 and cm_name in _PYTHON_BODY_CELL_MAGICS:
+                                if any(
+                                    re.search(rf"\b{re.escape(v)}\b", stripped_line)
+                                    for v in (target_set | _FORBIDDEN_DYNAMIC_NAMES)
+                                ):
+                                    raise DataTableError(
+                                        f"IPython magic line {exc.lineno} in .ipynb cell {idx} references/assigns a target variable"
+                                    ) from exc
+                                magic_lines_in_cell.append((cm_name, stripped_line))
+                            elif (
+                                exc.lineno == 1
+                                and cm_name in _SKIP_NON_PYTHON_CELL_MAGICS
+                                and not any(re.search(rf"\b{re.escape(v)}\b", src_text) for v in target_set)
+                            ):
+                                return {}, False
+                            else:
+                                raise DataTableError(
+                                    f"IPython cell magic in .ipynb cell {idx} is not supported for static variable extraction"
+                                ) from exc
+                        elif stripped_line.startswith("%"):
+                            magic_m = re.match(r"^%([A-Za-z_][A-Za-z0-9_]*)\b", stripped_line)
+                            if not magic_m:
+                                raise DataTableError(
+                                    f"IPython magic line {exc.lineno} in .ipynb cell {idx} is not supported for static variable extraction"
+                                ) from exc
+                            magic_name = magic_m.group(1)
+                            if magic_name in _DISALLOWED_IPYTHON_LINE_MAGICS:
+                                raise DataTableError(
+                                    f"IPython magic %{magic_name} in .ipynb cell {idx} is forbidden"
+                                ) from exc
+                            if magic_name in ("time", "timeit", "prun"):
+                                rest = stripped_line[magic_m.end() :].strip()
+                                if rest:
+                                    try:
+                                        rest_tree = ast.parse(rest, mode="exec")
+                                    except SyntaxError:
+                                        rest_parsed = False
+                                    else:
+                                        if _collect_written_names_in_node(rest_tree) & target_set:
+                                            raise DataTableError(
+                                                f"IPython magic line {exc.lineno} in .ipynb cell {idx} references/assigns a target variable"
+                                            ) from exc
+                                        replacement_stmt = rest
+                                        rest_parsed = True
+                            if not rest_parsed:
+                                if magic_name in _PYTHON_EXEC_LINE_MAGICS and any(
+                                    re.search(rf"\b{re.escape(v)}\b", stripped_line)
+                                    for v in (target_set | _FORBIDDEN_DYNAMIC_NAMES)
+                                ):
+                                    raise DataTableError(
+                                        f"IPython magic line {exc.lineno} in .ipynb cell {idx} references/assigns a target variable"
+                                    ) from exc
+                                magic_lines_in_cell.append((magic_name, stripped_line))
+                        else:
+                            magic_lines_in_cell.append(("!", stripped_line))
+                        if not rest_parsed and "=" in stripped_line and any(
+                            re.search(rf"\b{re.escape(v)}\b", stripped_line) for v in target_set
+                        ):
+                            raise DataTableError(
+                                f"IPython magic line {exc.lineno} in .ipynb cell {idx} references/assigns a target variable"
+                            ) from exc
+                        indent = bad_line[: len(bad_line) - len(stripped_line)]
+                        newline = "\n" if bad_line.endswith(("\n", "\r")) else ""
+                        lines[exc.lineno - 1] = f"{indent}{replacement_stmt}{newline}"
+                        replaced_magic_lines.add(exc.lineno)
+                        cur_src = "".join(lines)
+                        continue
+                raise DataTableError(f"Failed to parse Python AST in .ipynb cell {idx}: {exc}") from exc
+            except (RecursionError, MemoryError, ValueError) as exc:
+                raise HostileInputError(f"Notebook cell {idx} AST parsing exceeded safety limits: {exc}") from exc
+        if replaced_magic_lines:
+            _check_cell_token_cap(cur_src, idx, max_tokens=max_cell_tokens)
+        _check_ast_bounds(tree, max_nodes=max_ast_nodes, max_depth=max_ast_depth)
+        cell_trees[idx] = tree
+        if magic_lines_in_cell:
+            cell_magic_lines[idx] = magic_lines_in_cell
+        has_star_import = any(
+            isinstance(n, ast.ImportFrom) and any(a.name == "*" for a in n.names)
+            for n in ast.walk(tree)
+        )
+        _check_forbidden_dynamic_calls(tree, idx)
+        return _collect_cell_assignments(tree, target_set, idx), has_star_import
+
+    found_exprs: dict[str, ast.expr] = {}
+    target_def_cell: dict[str, int] = {}
+    if "cell" in sel:
+        cell_idx = sel["cell"]
+        found_exprs, _ = _parse_code_cell(cell_idx, strict_syntax=True)
+        missing = [v for v in target_vars if v not in found_exprs]
+        if missing:
+            raise DataTableError(f"Variable(s) {missing} not assigned statically in .ipynb cell {cell_idx}")
+        for v in target_vars:
+            target_def_cell[v] = cell_idx
+        for other_idx, cell in enumerate(cells):
+            if other_idx == cell_idx or not isinstance(cell, dict) or cell.get("cell_type") != "code":
+                continue
+            other_found, other_star = _parse_code_cell(other_idx, strict_syntax=False)
+            if other_star and other_idx > cell_idx:
+                raise DataTableError(
+                    f"Star import in .ipynb cell {other_idx} after pinned cell {cell_idx} may overwrite target variable(s)"
+                )
+            conflicting = [v for v in target_vars if v in other_found]
+            if conflicting:
+                raise DataTableError(
+                    f"Variable(s) {conflicting} assigned/modified in .ipynb cell {other_idx}; "
+                    f"cannot pin cell {cell_idx}"
+                )
+    else:
+        matches_by_var: dict[str, list[tuple[int, ast.expr]]] = {v: [] for v in target_vars}
+        star_cells: list[int] = []
+        for idx, cell in enumerate(cells):
+            if not isinstance(cell, dict) or cell.get("cell_type") != "code":
+                continue
+            cell_found, has_star = _parse_code_cell(idx, strict_syntax=False)
+            if has_star:
+                star_cells.append(idx)
+            for v, expr in cell_found.items():
+                matches_by_var[v].append((idx, expr))
+        for v in target_vars:
+            hits = matches_by_var[v]
+            if not hits:
+                raise DataTableError(f"Variable {v!r} not assigned statically in any .ipynb code cell")
+            if len(hits) > 1:
+                hit_cells = [c_i for c_i, _ in hits]
+                raise DataTableError(
+                    f"Ambiguous: variable {v!r} assigned in multiple .ipynb cells {hit_cells}; specify 'cell=<idx>'"
+                )
+            def_idx, expr = hits[0]
+            if any(star_idx > def_idx for star_idx in star_cells):
+                raise DataTableError(
+                    f"Star import in .ipynb cell after cell {def_idx} may overwrite variable {v!r}"
+                )
+            found_exprs[v] = expr
+            target_def_cell[v] = def_idx
+
+    target_kinds = {name: _infer_target_static_kind(expr) for name, expr in found_exprs.items()}
+    _validate_ipynb_honest_safety(
+        cell_trees=cell_trees,
+        target_def_cell=target_def_cell,
+        target_kinds=target_kinds,
+        vars_targets=vars_targets,
+        cell_magic_lines=cell_magic_lines,
+    )
+
+    max_elements = max_rows * max_cols + max_cols + 1024
+    eval_state = {"elements": 0}
+
+    if "var" in sel:
+        vname = sel["var"]
+        val = _eval_static_ipynb_expr(found_exprs[vname], max_elements=max_elements, state=eval_state)
+        return _table_from_single_value(val, var_name=vname, max_rows=max_rows, max_cols=max_cols)
+
+    # Paired 1D array variables (`vars=a,b,...`)
+    col_dict: dict[str, list[Any]] = {}
+    for vname in target_vars:
+        val = _eval_static_ipynb_expr(found_exprs[vname], max_elements=max_elements, state=eval_state)
+        if not isinstance(val, list) or not all(_is_scalar_cell(x) for x in val):
+            raise DataTableError(
+                f"Variable {vname!r} in .ipynb 'vars=' selector must be a 1D list/array of scalar literals"
+            )
+        col_dict[vname] = val
+    return _table_from_dict_of_columns(col_dict, max_rows=max_rows, max_cols=max_cols)
 
 
 def _normalize_stat_metric(stat_metric: Any) -> str:
@@ -1064,6 +4153,7 @@ def ingest_table(
     max_excel_sheets: int = MAX_EXCEL_SHEETS,
     max_table_rows: int = MAX_TABLE_ROWS,
     max_table_cols: int = MAX_TABLE_COLS,
+    max_notebook_bytes: int = MAX_NOTEBOOK_BYTES,
     emitted_out: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Run Stage 1 declarative ingest on a local table file and return the complete `tables[]` record."""
@@ -1078,7 +4168,12 @@ def ingest_table(
     if dup_policy not in ("error", "keep_lowest_p"):
         raise DataTableError(f"Unsupported duplicate_feature_policy: {dup_policy!r}")
 
-    validate_source_uri(source["source_uri"], source["kind"], source.get("repository"))
+    validate_source_uri(
+        source["source_uri"],
+        source["kind"],
+        source.get("repository"),
+        accession=source.get("accession"),
+    )
 
     path = Path(input_path)
     raw_bytes = _read_regular_file_bounded(path, max_raw_bytes, f"Input file {path.name}")
@@ -1108,9 +4203,22 @@ def ingest_table(
                 gz, min(max_decompressed_bytes, MAX_SUPPLEMENT_MEMBER_BYTES), f"Gzip stream {effective_name!r}"
             )
 
-    fmt = _detect_file_format(effective_name, source.get("sheet"))
+    fmt = _detect_file_format(effective_name, source.get("sheet"), payload_bytes=payload_bytes)
     uncached_formulas: set[tuple[int, int]] = set()
-    if fmt == "xlsx":
+    if fmt == "ipynb":
+        if not source.get("sheet"):
+            raise DataTableError("source.sheet selector is required for Jupyter Notebook (.ipynb) inputs")
+        if source.get("cell_range") is not None:
+            raise DataTableError("source.cell_range is only supported for Excel (.xlsx) inputs")
+        header, raw_rows = _read_ipynb_rows(
+            payload_bytes,
+            selector=source["sheet"],
+            encoding=source.get("encoding") or "utf-8",
+            max_notebook_bytes=max_notebook_bytes,
+            max_rows=max_table_rows,
+            max_cols=max_table_cols,
+        )
+    elif fmt == "xlsx":
         if not source.get("sheet"):
             raise DataTableError("source.sheet is required for Excel (.xlsx) inputs")
         header, raw_rows, uncached_formulas = _read_excel_rows(
@@ -1657,6 +4765,10 @@ _ACCESSION_SHAPE_BY_REPOSITORY: dict[str, re.Pattern[str]] = {
         r"data\.mendeley\.com/datasets/[A-Za-z0-9._-]+)$",
         re.IGNORECASE,
     ),
+    "github": re.compile(
+        r"^(?:https?://github\.com/)?[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/[A-Za-z0-9._-]+(?:\.git)?$",
+        re.IGNORECASE,
+    ),
 }
 
 
@@ -1945,7 +5057,26 @@ def verify_data_sources(
                 table_results.append({"table_id": tid, "kind": str(kind), "status": "failed", "detail": msg})
                 continue
             candidates = {c for c in (acc_lower, acc_no_doi) if c}
-            patterns = [re.compile(r"(?<![a-z0-9])" + re.escape(c) + r"(?![a-z0-9])") for c in candidates]
+            if repo_norm == "github":
+                gh_slug = re.sub(r"^https?://github\.com/", "", acc_lower)
+                gh_slug = re.sub(r"\.git$", "", gh_slug)
+                uri_str = str(src.get("source_uri") or "")
+                try:
+                    validate_source_uri(uri_str, str(kind), repo_name, paper_id=pmcid, accession=raw_acc)
+                except SourcePolicyError as exc:
+                    msg = f"table {tid}: {exc}"
+                    errors.append(msg)
+                    table_results.append({"table_id": tid, "kind": str(kind), "status": "failed", "detail": msg})
+                    continue
+                patterns = [
+                    re.compile(
+                        r"(?<![a-z0-9_.-])(?:www\.)?github\.com/"
+                        + re.escape(gh_slug)
+                        + r"(?:\.git)?(?=$|[^a-z0-9_.-]|\.(?![a-z0-9_.-]))"
+                    )
+                ]
+            else:
+                patterns = [re.compile(r"(?<![a-z0-9])" + re.escape(c) + r"(?![a-z0-9])") for c in candidates]
             if not any(pat.search(chunk) for pat in patterns for chunk in repo_chunks):
                 msg = f"table {tid}: accession {raw_acc!r} not found with token boundaries in {pmcid} Europe PMC full text"
                 errors.append(msg)
@@ -2144,6 +5275,7 @@ def check_data_entry(
                 src["kind"],
                 src.get("repository"),
                 paper_id=data_doc["paper_id"],
+                accession=src.get("accession"),
             )
         except SourcePolicyError as exc:
             errors.append(f"table {tid}: {exc}")
@@ -2464,7 +5596,7 @@ def reproduce_data_entry(
                         src["source_uri"],
                         src["kind"],
                         src.get("repository"),
-                        paper_id=data_doc.get("paper_id"),
+                        paper_id=data_doc.get("paper_id"), accession=src.get("accession"),
                     )
             except (urllib.error.URLError, OSError, DataTableError) as exc:
                 receipt_tables.append({
@@ -2478,7 +5610,11 @@ def reproduce_data_entry(
                     "top_unclaimed_sha256": None,
                 })
                 continue
-            suffix = Path(src.get("supplement_filename") or urlparse(src["source_uri"]).path).suffix or ".tsv"
+            src_path = Path(src.get("supplement_filename") or urlparse(src["source_uri"]).path)
+            if src_path.name.lower().endswith(".gz") and len(src_path.suffixes) >= 2:
+                suffix = "".join(src_path.suffixes[-2:])
+            else:
+                suffix = src_path.suffix or ".tsv"
             tf = tempfile.NamedTemporaryFile(delete=False, suffix=suffix)
             tf.write(fetched)
             tf.close()

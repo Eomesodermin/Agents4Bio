@@ -7,6 +7,7 @@ claims:
     entity:
       kind: gene
       label: hipB
+      id: b1508
   predicate: increases
   object:
     kind: measured_outcome
@@ -59,6 +60,7 @@ claims:
     entity:
       kind: gene
       label: mntR
+      id: b0817
   predicate: increases
   object:
     kind: measured_outcome
@@ -111,6 +113,7 @@ claims:
     entity:
       kind: gene
       label: rcsA
+      id: b1951
   predicate: increases
   object:
     kind: measured_outcome
@@ -162,6 +165,7 @@ claims:
     entity:
       kind: gene
       label: narP
+      id: b2193
   predicate: increases
   object:
     kind: measured_outcome
@@ -213,6 +217,7 @@ claims:
     entity:
       kind: gene
       label: oxyR
+      id: b3961
   predicate: increases
   object:
     kind: measured_outcome
@@ -265,6 +270,7 @@ claims:
     entity:
       kind: gene
       label: sdiA
+      id: b1916
   predicate: decreases
   object:
     kind: measured_outcome
@@ -317,6 +323,7 @@ claims:
     entity:
       kind: gene
       label: ihfB
+      id: b0912
   predicate: decreases
   object:
     kind: measured_outcome
@@ -369,6 +376,7 @@ claims:
     entity:
       kind: gene
       label: csgD
+      id: b1040
   predicate: decreases
   object:
     kind: measured_outcome
@@ -421,6 +429,7 @@ claims:
     entity:
       kind: gene
       label: torR
+      id: b0995
   predicate: decreases
   object:
     kind: measured_outcome
@@ -472,6 +481,7 @@ claims:
     entity:
       kind: gene
       label: sgrR
+      id: b0069
   predicate: decreases
   object:
     kind: measured_outcome
@@ -523,6 +533,7 @@ claims:
     entity:
       kind: gene
       label: caiF
+      id: b0034
   predicate: decreases
   object:
     kind: measured_outcome
@@ -574,6 +585,7 @@ claims:
     entity:
       kind: gene
       label: acrR
+      id: b0464
   predicate: decreases
   object:
     kind: measured_outcome
@@ -626,6 +638,7 @@ claims:
     entity:
       kind: gene
       label: exuR
+      id: b3094
   predicate: decreases
   object:
     kind: measured_outcome
@@ -677,6 +690,7 @@ claims:
     entity:
       kind: gene
       label: flhC
+      id: b1891
   predicate: decreases
   object:
     kind: measured_outcome
@@ -728,6 +742,7 @@ claims:
     entity:
       kind: gene
       label: ihfA
+      id: b1712
   predicate: decreases
   object:
     kind: measured_outcome
@@ -780,6 +795,7 @@ claims:
     entity:
       kind: gene
       label: ompR
+      id: b3405
   predicate: decreases
   object:
     kind: measured_outcome
@@ -832,6 +848,7 @@ claims:
     entity:
       kind: gene
       label: relB
+      id: b1564
   predicate: decreases
   object:
     kind: measured_outcome
@@ -976,6 +993,7 @@ claims:
     entity:
       kind: gene
       label: hipB
+      id: b1508
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1039,6 +1057,7 @@ claims:
     entity:
       kind: gene
       label: ompF
+      id: b0929
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1075,6 +1094,7 @@ claims:
     entity:
       kind: gene
       label: carA
+      id: b0032
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1146,10 +1166,12 @@ claims:
     entity:
       kind: gene
       label: rcsA
+      id: b1951
   predicate: decreases
   object:
     kind: rna
     label: carA
+    id: b0032
   direction: decrease
   context_id: ctx_tf_ko
   comparison:
@@ -1173,6 +1195,7 @@ claims:
     entity:
       kind: gene
       label: hipB
+      id: b1508
   predicate: increases
   object:
     kind: measured_outcome
@@ -1221,6 +1244,7 @@ claims:
     entity:
       kind: gene
       label: hipB
+      id: b1508
   predicate: increases
   object:
     kind: measured_outcome
@@ -1269,6 +1293,7 @@ claims:
     entity:
       kind: gene
       label: sdiA
+      id: b1916
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1317,6 +1342,7 @@ claims:
     entity:
       kind: gene
       label: sdiA
+      id: b1916
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1365,6 +1391,7 @@ claims:
     entity:
       kind: gene
       label: ihfB
+      id: b0912
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1413,6 +1440,7 @@ claims:
     entity:
       kind: gene
       label: ihfB
+      id: b0912
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1461,10 +1489,12 @@ claims:
     entity:
       kind: gene
       label: ompR
+      id: b3405
   predicate: increases
   object:
     kind: protein
     label: OmpF
+    id: b0929
   direction: increase
   context_id: ctx_pool
   claim_type: interpretation
@@ -1486,10 +1516,12 @@ claims:
     entity:
       kind: gene
       label: ihfA
+      id: b1712
   predicate: increases
   object:
     kind: protein
     label: OmpF
+    id: b0929
   direction: increase
   context_id: ctx_pool
   claim_type: interpretation

@@ -8,6 +8,7 @@ models:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts11, L661F; printed nucleotide change C1981T. No additional reference-coordinate convention
       or functional-null state is inferred.
   delivery:
@@ -20,6 +21,7 @@ models:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts15, W655R plus Q665-stop replacing the last amino acid. T1963C is printed; the stop-codon
       nucleotide change is not supplied.
   delivery:
@@ -32,6 +34,7 @@ models:
     entity:
       kind: gene
       label: cdc16
+      id: SPAC6F6.08c
     detail: cdc16-116 temperature-sensitive allele; exact sequence change is not given here.
   delivery:
     mode: in_culture
@@ -43,6 +46,7 @@ models:
     entity:
       kind: gene
       label: cdc7
+      id: SPBC21.06c
     detail: cdc7-24 temperature-sensitive allele; exact sequence change is not given here.
   delivery:
     mode: in_culture
@@ -54,6 +58,7 @@ models:
     entity:
       kind: gene
       label: cdc11
+      id: SPCC1739.11c
     detail: cdc11-136 temperature-sensitive allele; exact sequence change is not given here.
   delivery:
     mode: in_culture
@@ -65,12 +70,14 @@ models:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts11, L661F; printed nucleotide change C1981T. No additional reference-coordinate convention
       or functional-null state is inferred.
   - action: mutation
     entity:
       kind: gene
       label: cdc16
+      id: SPAC6F6.08c
     detail: cdc16-116 temperature-sensitive allele; exact sequence change is not given here.
   delivery:
     mode: in_culture
@@ -82,12 +89,14 @@ models:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts11, L661F; printed nucleotide change C1981T. No additional reference-coordinate convention
       or functional-null state is inferred.
   - action: mutation
     entity:
       kind: gene
       label: cdc7
+      id: SPBC21.06c
     detail: cdc7-24 temperature-sensitive allele; exact sequence change is not given here.
   delivery:
     mode: in_culture
@@ -99,12 +108,14 @@ models:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts11, L661F; printed nucleotide change C1981T. No additional reference-coordinate convention
       or functional-null state is inferred.
   - action: mutation
     entity:
       kind: gene
       label: cdc11
+      id: SPCC1739.11c
     detail: cdc11-136 temperature-sensitive allele; exact sequence change is not given here.
   delivery:
     mode: in_culture
@@ -116,12 +127,14 @@ models:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts15, W655R plus Q665-stop replacing the last amino acid. T1963C is printed; the stop-codon
       nucleotide change is not supplied.
   - action: mutation
     entity:
       kind: gene
       label: cdc11
+      id: SPCC1739.11c
     detail: cdc11-136 temperature-sensitive allele; exact sequence change is not given here.
   delivery:
     mode: in_culture
@@ -152,6 +165,7 @@ models:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts11, L661F; printed nucleotide change C1981T. No additional reference-coordinate convention
       or functional-null state is inferred.
   - action: other
@@ -196,6 +210,7 @@ models:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts11, L661F; printed nucleotide change C1981T. No additional reference-coordinate convention
       or functional-null state is inferred.
   - action: other
@@ -221,6 +236,7 @@ models:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts15, W655R plus Q665-stop replacing the last amino acid. T1963C is printed; the stop-codon
       nucleotide change is not supplied.
   - action: other

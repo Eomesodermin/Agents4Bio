@@ -76,7 +76,7 @@ experiments:
       id: ENSMUSG00000022479
 - experiment_id: e02
   locator: Figure 1G-L1
-  assay: UNRESOLVED:scanning electron microscopy
+  assay: CHMO:0000073
   design: controlled_laboratory_experiment
   context_id: ctx1
   reported_n: 3

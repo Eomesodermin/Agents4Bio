@@ -1,4 +1,4 @@
-built: '2026-12-12'
+built: '2026-12-14'
 builder: scripts/build_registry_v1.py
 sources:
 - key: ensembl_gtf_human
@@ -1222,7 +1222,7 @@ sources:
   file: Oryza_sativa.IRGSP-1.0.63.gtf.gz
   bytes: 8603677
   sha256: 0fe59379249ec9aff51be88a898a7fc03bbdac13238d5349259dc73d8ba71c59
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-13'
   release: Ensembl Genomes 63 (IRGSP-1.0)
   licence: No restrictions on use by Ensembl; some data may be subject to third-party
     constraints (Ensembl disclaimer)
@@ -1267,7 +1267,7 @@ sources:
   file: Oryza_sativa.gene_info.gz
   bytes: 1277189
   sha256: d0ca01bdf74de101cc77bcc69b0bbd0c6358f823f88b8e718c53e00575c9f69a
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-13'
   release: unversioned daily file; see retrieved and sha256
   licence: NCBI places no restrictions on use or distribution (submitters may hold
     rights)
@@ -1306,6 +1306,180 @@ sources:
     rows: 2606412
     rice_human_rows: 79354
     rice_pairs_kept: 79354
+- key: ensembl_gtf_fission_yeast
+  url: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/fungi/gtf/schizosaccharomyces_pombe/Schizosaccharomyces_pombe.ASM294v2.63.gtf.gz
+  file: Schizosaccharomyces_pombe.ASM294v2.63.gtf.gz
+  bytes: 786877
+  sha256: 348f2a1593031c85d7f1be68c4e27c491169f0da5ea44d2702bd4601459277cf
+  retrieved: '2026-12-13'
+  release: Ensembl Genomes 63 (ASM294v2)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_layer: open_core
+  licence_source: https://fungi.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-13'
+  licence_note: Gene set imported by Ensembl Fungi from PomBase (https://www.pombase.org/),
+    whose curated data are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/);
+    redistributed by Ensembl Fungi under its disclaimer.
+  provider_checksum:
+    kind: sum
+    value: '24437'
+    listing: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/fungi/gtf/schizosaccharomyces_pombe/CHECKSUMS
+  counts:
+    genes: 7268
+    genes_without_symbol_named_by_id: 2490
+- key: ensembl_uniprot_fission_yeast
+  url: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/fungi/tsv/schizosaccharomyces_pombe/Schizosaccharomyces_pombe.ASM294v2.63.uniprot.tsv.gz
+  file: Schizosaccharomyces_pombe.ASM294v2.63.uniprot.tsv.gz
+  bytes: 87695
+  sha256: 0f06367c6984a2f28531bfea0ae440a047698c2ad9a98b66f8fccaaa7dc16b56
+  retrieved: '2026-12-13'
+  release: Ensembl Genomes 63
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_layer: open_core
+  licence_source: https://fungi.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-13'
+  licence_note: Gene set imported by Ensembl Fungi from PomBase (https://www.pombase.org/),
+    whose curated data are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/);
+    redistributed by Ensembl Fungi under its disclaimer.
+  provider_checksum:
+    kind: sum
+    value: '56966'
+    listing: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/fungi/tsv/schizosaccharomyces_pombe/CHECKSUMS
+  counts:
+    swissprot_links: 5273
+- key: ncbi_gene_info_fission_yeast
+  url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Fungi/Schizosaccharomyces_pombe.gene_info.gz
+  file: Schizosaccharomyces_pombe.gene_info.gz
+  bytes: 297805
+  sha256: 2e378f5607c335753e64b06441fa54a9ff1ab40f610ff512fc77a0944ae6fae0
+  retrieved: '2026-12-13'
+  release: unversioned daily file; see retrieved and sha256
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_layer: open_core
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-13'
+  licence_note: Gene set imported by Ensembl Fungi from PomBase (https://www.pombase.org/),
+    whose curated data are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/);
+    redistributed by Ensembl Fungi under its disclaimer.
+  counts:
+    records: 12681
+    ensembl_links: 6848
+    records_without_ensembl_xref: 41
+- key: compara_protein_fission_yeast
+  url: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/pan_ensembl/tsv/ensembl-compara/homologies/homo_sapiens/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 46148235
+  sha256: 288ff552c41d9bfcdf1820727727e0aab72f0f83429f08859bddf412dd61f2e3
+  retrieved: '2026-12-13'
+  release: Ensembl Genomes 63
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_layer: open_core
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-13'
+  licence_note: Gene set imported by Ensembl Fungi from PomBase (https://www.pombase.org/),
+    whose curated data are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/);
+    redistributed by Ensembl Fungi under its disclaimer.
+  provider_checksum:
+    kind: md5
+    value: ad1c34b8e7ec80cc6489985c88f31560
+    listing: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/pan_ensembl/tsv/ensembl-compara/homologies/homo_sapiens/MD5SUM
+  counts:
+    rows: 2606412
+    fission_yeast_human_rows: 11742
+    fission_yeast_pairs_kept: 11742
+- key: ensembl_gtf_e_coli
+  url: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/bacteria/gtf/bacteria_0_collection/escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845.ASM584v2.63.gtf.gz
+  file: Escherichia_coli_str_k_12_substr_mg1655_gca_000005845.ASM584v2.63.gtf.gz
+  bytes: 382884
+  sha256: 6cc4c07b6db6c18bacf188da61f2dc2b1a7517df48823a09283bfd4a096e0dd0
+  retrieved: '2026-12-14'
+  release: Ensembl Genomes 63 (ASM584v2)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_layer: open_core
+  licence_source: https://bacteria.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-14'
+  licence_note: Gene set imported by Ensembl Bacteria from INSDC/ENA (U00096.3 / GCA_000005845.2,
+    University of Wisconsin E. coli Genome Project; public INSDC/ENA sequence and
+    annotation record with no reuse restrictions); redistributed by Ensembl Bacteria
+    under its disclaimer.
+  provider_checksum:
+    kind: sum
+    value: '34079'
+    listing: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/bacteria/gtf/bacteria_0_collection/escherichia_coli_str_k_12_substr_mg1655_gca_000005845/CHECKSUMS
+  counts:
+    genes: 4534
+    genes_without_symbol_named_by_id: 179
+- key: ensembl_uniprot_e_coli
+  url: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/bacteria/tsv/bacteria_0_collection/escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845.ASM584v2.63.uniprot.tsv.gz
+  file: Escherichia_coli_str_k_12_substr_mg1655_gca_000005845.ASM584v2.63.uniprot.tsv.gz
+  bytes: 50250
+  sha256: 1d10c067fca4a0fa5fcb06ed39e90ffb2bb08be09bd32552a23351f517309039
+  retrieved: '2026-12-14'
+  release: Ensembl Genomes 63
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_layer: open_core
+  licence_source: https://bacteria.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-14'
+  licence_note: Gene set imported by Ensembl Bacteria from INSDC/ENA (U00096.3 / GCA_000005845.2,
+    University of Wisconsin E. coli Genome Project; public INSDC/ENA sequence and
+    annotation record with no reuse restrictions); redistributed by Ensembl Bacteria
+    under its disclaimer.
+  provider_checksum:
+    kind: sum
+    value: '42957'
+    listing: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/bacteria/tsv/bacteria_0_collection/escherichia_coli_str_k_12_substr_mg1655_gca_000005845/CHECKSUMS
+  counts:
+    swissprot_links: 4234
+- key: ncbi_gene_info_e_coli
+  url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Archaea_Bacteria/Escherichia_coli_str._K-12_substr._MG1655.gene_info.gz
+  file: Escherichia_coli_str._K-12_substr._MG1655.gene_info.gz
+  bytes: 183052
+  sha256: f4a95b564897fa621351c44895aaaec1a6f934edce94ee66c34ba737ac365784
+  retrieved: '2026-12-14'
+  release: unversioned daily file; see retrieved and sha256
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_layer: open_core
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-14'
+  licence_note: Gene set imported by Ensembl Bacteria from INSDC/ENA (U00096.3 / GCA_000005845.2,
+    University of Wisconsin E. coli Genome Project; public INSDC/ENA sequence and
+    annotation record with no reuse restrictions); redistributed by Ensembl Bacteria
+    under its disclaimer.
+  counts:
+    records: 4652
+    ensembl_links: 4351
+    records_without_ensembl_xref: 1
+- key: compara_protein_e_coli
+  url: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/pan_ensembl/tsv/ensembl-compara/homologies/homo_sapiens/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 46148235
+  sha256: 288ff552c41d9bfcdf1820727727e0aab72f0f83429f08859bddf412dd61f2e3
+  retrieved: '2026-12-14'
+  release: Ensembl Genomes 63
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_layer: open_core
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-14'
+  licence_note: Gene set imported by Ensembl Bacteria from INSDC/ENA (U00096.3 / GCA_000005845.2,
+    University of Wisconsin E. coli Genome Project; public INSDC/ENA sequence and
+    annotation record with no reuse restrictions); redistributed by Ensembl Bacteria
+    under its disclaimer.
+  provider_checksum:
+    kind: md5
+    value: ad1c34b8e7ec80cc6489985c88f31560
+    listing: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/pan_ensembl/tsv/ensembl-compara/homologies/homo_sapiens/MD5SUM
+  counts:
+    rows: 2606412
+    e_coli_human_rows: 3889
+    e_coli_pairs_kept: 3889
 - key: uberon
   url: https://github.com/obophenotype/uberon/releases/download/v2026-11-05/uberon-basic.obo
   file: uberon-basic.obo
@@ -1386,15 +1560,16 @@ sources:
   header_licence:
   - http://purl.org/dc/terms/license "http://creativecommons.org/licenses/by/4.0/"
     xsd:string
-  subset_rule: OBI terms with is_a ancestor OBI:0000070 (assay); native prefix only;
-    obsolete terms dropped; EXACT and RELATED synonyms only, IUPAC systematic names
-    dropped
+  subset_rule: OBI terms with is_a ancestor OBI:0000070 (assay) or OBI:0200000 (data
+    transformation); native prefix only; obsolete terms dropped; EXACT and RELATED
+    synonyms only, IUPAC systematic names dropped
   counts:
     terms_with_other_prefix: 971
     obsolete: 77
-    not_under_OBI:0000070: 2411
-    parents_is_a: 2703
-    terms: 1885
+    not_under_OBI:0000070_or_OBI:0200000: 2214
+    parents_is_a: 2923
+    terms: 2081
+    deduplicated_data_transformation: 1
 - key: efo
   url: https://github.com/EBISPOT/efo/releases/download/v3.96.0/efo.obo
   file: efo.obo
@@ -1441,14 +1616,14 @@ sources:
   header_licence:
   - terms:license https://creativecommons.org/licenses/by/4.0/
   subset_rule: ChEBI 3-star (manually curated) entities plus vetted 2-star inclusions
-    (CHEBI:5298, CHEBI:95010); native prefix only; obsolete terms dropped; EXACT and
-    RELATED synonyms only, IUPAC systematic names dropped
+    (CHEBI:5298, CHEBI:95010, CHEBI:135005, CHEBI:136040); native prefix only; obsolete
+    terms dropped; EXACT and RELATED synonyms only, IUPAC systematic names dropped
   counts:
-    not_in_subset_3:STAR: 156695
+    not_in_subset_3:STAR: 156693
     synonyms_dropped_iupac_name: 112092
     obsolete: 1
-    parents_is_a: 115676
-    terms: 62137
+    parents_is_a: 115678
+    terms: 62139
 - key: mp
   url: https://github.com/mgijax/mammalian-phenotype-ontology/releases/download/v2026-11-18/mp.obo
   file: mp.obo
@@ -1475,7 +1650,7 @@ sources:
   file: po.obo
   bytes: 1338438
   sha256: d90949737a9925bdb775ba7dd4a9521cb63ca4acd40211e4c7661655f379f4c9
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-13'
   release: releases/2026-01-09
   licence: CC BY 4.0
   licence_layer: open_core
@@ -1499,7 +1674,7 @@ sources:
   file: wbbt.obo
   bytes: 1612962
   sha256: 4037264444d21d6d463d58bb3cee5bdd76ab5e0f17f2ed7e948f0cb443c22b28
-  retrieved: '2026-12-11'
+  retrieved: '2026-12-13'
   release: releases/2025-08-19
   licence: CC BY 4.0
   licence_layer: open_core
@@ -1516,6 +1691,92 @@ sources:
     parents_is_a: 8168
     parents_part_of: 4124
     terms: 6762
+- key: chmo
+  url: https://github.com/rsc-ontology/rsc-cmo/releases/download/v2026-10-26/chmo.obo
+  file: chmo.obo
+  bytes: 2003537
+  sha256: 1cdf8da99c0b0b6422eb9f37f7c732353e4b832a76aa9c318de9e0ac007ce92f
+  retrieved: '2026-12-13'
+  release: releases/2026-10-26
+  licence: CC BY 4.0
+  licence_layer: open_core
+  licence_source: obo header dcterms:license
+  licence_checked: '2026-12-13'
+  header_licence:
+  - dcterms:license https://creativecommons.org/licenses/by/4.0/
+  subset_rule: CHMO terms with is_a ancestor OBI:0000070 (assay); native prefix only;
+    obsolete terms dropped; EXACT and RELATED synonyms only, IUPAC systematic names
+    dropped
+  counts:
+    terms_with_other_prefix: 238
+    synonyms_dropped_scope_NARROW: 19
+    obsolete: 8
+    not_under_OBI:0000070: 1379
+    parents_is_a: 1615
+    terms: 1517
+    deduplicated_against_obi_efo: 23
+- key: stato
+  url: https://github.com/ISA-tools/stato/releases/download/v2026-04-20/2026-04-20.zip
+  file: 2026-04-20.zip
+  bytes: 798610
+  sha256: bce4031f363e3ae698b1c5f2418289ae8107fd4e05e7c84526c79ef9f2d8e643
+  retrieved: '2026-12-13'
+  release: stato/releases/2026-04-20/stato.owl
+  licence: CC BY 3.0
+  licence_layer: open_core
+  licence_source: obo header dcterms:license
+  licence_checked: '2026-12-13'
+  header_licence:
+  - http://purl.org/dc/elements/1.1/rights "This Ontology is distributed under a Creative
+    Commons Attribution License" xsd:anyURI
+  - http://purl.org/dc/terms/license "http://creativecommons.org/licenses/by/3.0/"
+    xsd:anyURI
+  subset_rule: STATO terms with is_a ancestor OBI:0000070 (assay) or OBI:0200000 (data
+    transformation); native prefix only; obsolete terms dropped; EXACT and RELATED
+    synonyms only, IUPAC systematic names dropped
+  counts:
+    terms_with_other_prefix: 341
+    not_under_OBI:0000070_or_OBI:0200000: 553
+    parents_is_a: 258
+    terms: 155
+    deduplicated_against_obi_efo: 4
+- key: ncit
+  url: https://evs.nci.nih.gov/ftp1/NCI_Thesaurus/Thesaurus_26.11e.FLAT.zip
+  file: Thesaurus_26.11e.FLAT.zip
+  bytes: 17226208
+  sha256: 46a815e9c219c359a9389f4e3fcd65b8feedd44cce1858a676fbcb3baf035502
+  retrieved: '2026-12-13'
+  release: 26.11e
+  licence: CC BY 4.0
+  licence_layer: open_core
+  licence_source: https://creativecommons.org/licenses/by/4.0/
+  licence_checked: '2026-12-13'
+  licence_note: NCI Thesaurus (NCIt) release 26.11e; "NCI Thesaurus" is a trademark
+    of the National Cancer Institute.
+  subset_rule: vetted NCIT assay subset (NCIT:C19815)
+  counts:
+    rows: 213992
+    parents_is_a: 1
+    terms: 1
+- key: mesh
+  url: https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz
+  file: desc2026.gz
+  bytes: 16812612
+  sha256: ccd4d0d33bebfd4c836a59e7dd0c635b1d4e20c4f5a6abc55e2eb0ba4c8716dd
+  retrieved: '2026-12-13'
+  release: MeSH 2026
+  licence: NLM MeSH Terms and Conditions (free public use with attribution)
+  licence_layer: open_core
+  licence_source: https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html
+  licence_checked: '2026-12-13'
+  licence_quote: 'Users of the data agree to: acknowledge NLM as the source of the
+    data by including the phrase "Courtesy of the U.S. National Library of Medicine"
+    in a clear and conspicuous manner, not indicate or imply that NLM has endorsed
+    its products/services/applications.'
+  subset_rule: vetted MeSH chemical pigment subset (MeSH:D008062)
+  counts:
+    descriptors: 31110
+    terms: 1
 - key: famplex_entities
   url: https://raw.githubusercontent.com/sorgerlab/famplex/0.0.5/entities.csv
   file: entities.csv
@@ -1566,8 +1827,8 @@ sources:
     candidate_links_complexportal: 5
     candidate_links_go: 82
     candidate_links_re: 461
-    target_not_in_kept_set_terms: 494
-    resolved_set_equivalence_pairs: 54
+    target_not_in_kept_set_terms: 475
+    resolved_set_equivalence_pairs: 73
 - key: famplex_grounding
   url: https://raw.githubusercontent.com/sorgerlab/famplex/0.0.5/grounding_map.csv
   file: grounding_map.csv
@@ -1619,17 +1880,17 @@ sources:
     the Creative Commons Attribution 4.0 License (obo header terms:license http://creativecommons.org/licenses/by/4.0/)
   header_licence:
   - terms:license http://creativecommons.org/licenses/by/4.0/
-  subset_rule: GO biological_process and cellular_component terms; non-obsolete; EXACT
-    and RELATED synonyms
+  subset_rule: GO biological_process, cellular_component, and molecular_function terms;
+    non-obsolete; EXACT and RELATED synonyms
   counts:
     kept_biological_process: 23974
     obsolete: 10248
-    dropped_namespace_molecular_function: 10041
+    kept_molecular_function: 10041
     kept_cellular_component: 4077
-    synonyms_dropped_scope_NARROW: 12155
-    synonyms_dropped_scope_BROAD: 1943
-    terms: 28051
-    parent_edges: 51443
+    synonyms_dropped_scope_NARROW: 14680
+    synonyms_dropped_scope_BROAD: 3931
+    terms: 38092
+    parent_edges: 63726
 - key: goa_human
   url: https://current.geneontology.org/annotations/goa_human.gaf.gz
   file: goa_human.gaf.gz
@@ -1645,12 +1906,11 @@ sources:
     are licensed under the Creative Commons Attribution 4.0 License
   counts:
     rows: 906445
-    dropped_molecular_function_aspect: 368796
     iea_or_nd_dropped: 195227
     negated_not_annotations: 1501
-    multi_gene_annotations_expanded: 4425
-    annotations_to_obsolete_or_unkept_go: 52
-    curated_gene_memberships: 169717
+    multi_gene_annotations_expanded: 7938
+    annotations_to_obsolete_or_unkept_go: 133
+    curated_gene_memberships: 230334
 - key: reactome_pathways
   url: https://reactome.org/download/current/ReactomePathways.txt
   file: ReactomePathways.txt
@@ -1879,15 +2139,20 @@ gene_synonym_ambiguity:
   NCBITaxon:9913_ambiguous_synonyms: 112
   NCBITaxon:39947_duplicate_symbols: 1739
   NCBITaxon:39947_ambiguous_synonyms: 21170
+  NCBITaxon:4896_duplicate_symbols: 230
+  NCBITaxon:4896_ambiguous_synonyms: 3494
+  NCBITaxon:562_duplicate_symbols: 0
+  NCBITaxon:562_ambiguous_synonyms: 594
 set_terms:
   file: registry_v1_sets.jsonl.gz
-  sha256: 7f132471ef3b3a85a48dbcdaf87b67c4297f10a3477dec2c3da8c082fea28612
-  bytes: 4093510
-  terms: 236479
+  sha256: ff09918e5c269511d1d7ec0cb38061582310f140484ec06cd8c6d1f4b67ec09d
+  bytes: 4411184
+  terms: 246520
   terms_by_type:
     cell_line: 169026
     cellular_component: 4077
     complex: 2698
+    molecular_function: 10041
     pathway_or_process: 26863
     protein_family: 618
     trait: 33197
@@ -1896,26 +2161,26 @@ set_terms:
     complex_portal: 2533
     efo: 7833
     famplex: 783
-    go: 28051
+    go: 38092
     oba: 25364
     reactome: 2889
   terms_by_licence_layer:
-    open_core: 236479
+    open_core: 246520
 set_members:
   file: registry_v1_set_members.tsv.gz
-  sha256: 15ca2c0df19eb6977817fae4552c9afb17c5d23225288394a04abc27931a7712
-  bytes: 1398431
+  sha256: c609f536edb597d396a02d5d6d84a5f60c95a6cc346a5e3c85a7a1b312078660
+  bytes: 1652374
   reference_taxon: NCBITaxon:9606
-  relations: 327286
-  sets_with_members: 18051
-  distinct_genes: 18473
+  relations: 387903
+  sets_with_members: 22596
+  distinct_genes: 19040
   by_source:
     complex_portal: 10000
     famplex: 7649
-    goa_human: 169717
+    goa_human: 230334
     reactome: 139920
   by_member_role:
-    annotated_gene: 169717
+    annotated_gene: 230334
     isa: 4202
     paralog_subunit: 370
     partof: 755
@@ -1924,7 +2189,7 @@ set_members:
     transitive_isa: 2257
     transitive_partof: 435
   by_licence_layer:
-    open_core: 327286
+    open_core: 387903
 taxonomy:
   file: registry_v1_taxonomy.jsonl.gz
   sha256: 8ddee8e9524dce82f3f865467e597f5aa1f3d0be06d3417dd90eb5dc55c55401
@@ -1933,20 +2198,20 @@ taxonomy:
   source: NCBI Taxonomy dump 2026-12-01
 species_taxa:
   file: registry_v1_species_taxa.jsonl.gz
-  sha256: 083d7509caf9450071d37ce8c812cc4aa8e911323a85386f2bdfb991174eb725
-  bytes: 1121
-  terms: 17
+  sha256: 4dd98093fa6cedd48ffde7b1cd5f32b6b78b0c387b9cfe8e75214132503c4e11
+  bytes: 1369
+  terms: 22
   source: NCBI Taxonomy dump 2026-12-01
 snapshot:
   file: registry_v1_terms.jsonl.gz
-  sha256: dde0debe1f98a0f68817fc7c8bf6f5a20c660ee3ed3392a61448d35451248e97
-  bytes: 9304374
-  terms: 295636
+  sha256: 6bafbaa785fb87dbf02a503502db27424584f590e05a47b4f225b5e04d6422fa
+  bytes: 9358798
+  terms: 297508
   terms_by_type:
     anatomy: 23174
-    assay: 2547
+    assay: 4416
     cell_type: 3689
-    chemical: 62137
+    chemical: 62140
     disease: 31828
     gene: 157289
     phenotype: 14972
@@ -1955,12 +2220,12 @@ snapshot:
     NCBITaxon:9606: 78941
 parents:
   file: registry_v1_parents.tsv.gz
-  sha256: e1db49b3c8a6d190f9005700f461d4eba4a487a82fa6a317bb596e102e178edb
-  bytes: 1384774
-  relations: 333283
+  sha256: b0b74003515be0a2b0982565c27d6ff1b6477592be74d2c940104cb742bfcb99
+  bytes: 1447758
+  relations: 347624
   by_relation:
-    is_a: 309697
-    part_of: 23586
+    is_a: 324029
+    part_of: 23595
 orthologs:
   file: registry_v1_orthologs.tsv.gz
   sha256: 9939909ee616bf13148feed687f4451c2875167e42732899c5b76d811f04b25c
@@ -2443,24 +2708,134 @@ species_files:
         human: 71938
         rice_protein_coding: 24541
         human_protein_coding: 13128
+  fission_yeast:
+    taxon: NCBITaxon:4896
+    terms:
+      file: species/fission_yeast.terms.jsonl.gz
+      sha256: 2dd5bcec4bbc7dd39e1d0e3f417c6cdae5ee3bbae05e8d09675ffd5fb0afd822
+      bytes: 228214
+      genes: 7268
+    orthologs:
+      file: species/fission_yeast.orthologs.tsv.gz
+      sha256: ebeaabf23745f1f040c56f36ce865bc3c3c9b6d32ca108ad1c7aca8c0820a530
+      bytes: 68783
+      source: Ensembl Genomes Pan Compara
+      release: Ensembl Genomes 63
+      taxon: NCBITaxon:4896
+      relations: 11742
+      by_relation_type:
+        many2many: 7959
+        many2one: 348
+        one2many: 1793
+        one2one: 1642
+      by_ensembl_homology_type:
+        ortholog_many2many: 8292
+        ortholog_one2many: 1808
+        ortholog_one2one: 1642
+      by_member_type:
+        protein: 11742
+      genes_with_orthologs:
+        fission_yeast: 3237
+        human: 5278
+      genes_without_ortholog:
+        fission_yeast: 4031
+        human: 73663
+        fission_yeast_protein_coding: 1908
+        human_protein_coding: 14853
+  e_coli:
+    taxon: NCBITaxon:562
+    terms:
+      file: species/e_coli.terms.jsonl.gz
+      sha256: 6a850b0e23d5cff9f2a8d538f06f47c9e1c84d22208871d205250830451827da
+      bytes: 172479
+      genes: 4534
+    orthologs:
+      file: species/e_coli.orthologs.tsv.gz
+      sha256: 73b47cfd20f40e4fa05ea7f8c9290a225e5a627c02114b5c9f1c283cb1067fd4
+      bytes: 21102
+      source: Ensembl Genomes Pan Compara
+      release: Ensembl Genomes 63
+      taxon: NCBITaxon:562
+      relations: 3889
+      by_relation_type:
+        many2many: 3009
+        many2one: 111
+        one2many: 450
+        one2one: 319
+      by_ensembl_homology_type:
+        ortholog_many2many: 3098
+        ortholog_one2many: 472
+        ortholog_one2one: 319
+      by_member_type:
+        protein: 3889
+      genes_with_orthologs:
+        e_coli: 979
+        human: 1401
+      genes_without_ortholog:
+        e_coli: 3555
+        human: 77540
+        e_coli_protein_coding: 3258
+        human_protein_coding: 18730
 exclusions:
   'chebi: term has no name': 288
+  'chmo: duplicate of EFO:0030056 (exact(''tandem mass spectrometry''==''tandem mass spectrometry''))': 1
+  'chmo: duplicate of EFO:0920115 (exact(''Raman imaging''==''Raman Imaging''))': 1
+  'chmo: duplicate of EFO:0920123 (exact(''secondary ion mass spectrometry''==''Secondary Ion Mass Spectrometry''))': 1
+  'chmo: duplicate of OBI:0000470 (norm(''mass spectrometry''==''mass spectrometry assay''))': 1
+  ? 'chmo: duplicate of OBI:0000623 (exact(''nuclear magnetic resonance spectroscopy''==''Nuclear
+    magnetic resonance spectroscopy''))'
+  : 1
+  'chmo: duplicate of OBI:0000623 (norm(''NMR spectroscopy''==''NMR spectroscopy assay''))': 1
+  'chmo: duplicate of OBI:0000916 (acronym(''FACS''==''FACS''))': 1
+  'chmo: duplicate of OBI:0000916 (norm(''flow cytometry''==''flow cytometry assay''))': 1
+  'chmo: duplicate of OBI:0001501 (norm(''fluorescence detection''==''fluorescence detection assay''))': 1
+  'chmo: duplicate of OBI:0001631 (exact(''electron microscopy''==''electron microscopy''))': 1
+  'chmo: duplicate of OBI:0002108 (acronym(''SAXS''==''SAXS''))': 1
+  'chmo: duplicate of OBI:0002119 (exact(''microscopy''==''microscopy''))': 1
+  'chmo: duplicate of OBI:0003097 (xref)': 1
+  'chmo: duplicate of OBI:0003099 (xref)': 1
+  ? 'chmo: duplicate of OBI:0003110 (norm(''gas chromatography-mass spectrometry''==''gas
+    chromatography mass spectrometry assay''))'
+  : 1
+  ? 'chmo: duplicate of OBI:0003741 (norm(''capillary electrophoresis-mass spectrometry''==''capillary
+    electrophoresis mass spectrometry assay''))'
+  : 1
+  'chmo: duplicate of OBI:0003780 (acronym(''ECL''==''ECL''))': 1
+  'chmo: duplicate of OBI:0003829 (norm(''luminescence detection''==''luminescence detection assay''))': 1
+  'chmo: duplicate of OBI:0003854 (exact(''light microscopy assay''==''light microscopy assay''))': 1
+  'chmo: duplicate of OBI:0003855 (norm(''fluorescence microscopy''==''fluorescence microscopy assay''))': 1
+  ? 'chmo: duplicate of OBI:0003856 (norm(''fluorescence laser scanning microscopy''==''fluorescence
+    laser scanning microscopy assay''))'
+  : 1
+  'chmo: duplicate of OBI:0003857 (exact(''confocal fluorescence microscopy assay''==''confocal fluorescence microscopy assay''))': 1
+  ? 'chmo: duplicate of OBI:0003930 (norm(''liquid chromatography-tandem mass spectrometry''==''liquid
+    chromatography-tandem mass spectrometry assay''))'
+  : 1
   'complex_portal: UniProt subunit has no gene in reference GTF': 107
   'ensembl_uniprot_human: gene not in Ensembl 116 GTF': 4677
   'ensembl_uniprot_zebrafish: gene not in Ensembl 116 GTF': 261
-  'famplex_equivalences: equivalence target not in kept set terms': 494
+  'famplex_equivalences: equivalence target not in kept set terms': 475
   'famplex_relations: HGNC identifier does not map to a reference gene': 16
-  'goa_human: GO term obsolete or absent from kept BP/CC subset': 39
-  'goa_human: UniProtKB annotation target has no gene in reference GTF': 1957
-  'goa_human: non-UniProtKB annotation database ComplexPortal': 5497
-  'goa_human: non-UniProtKB annotation database RNAcentral': 5077
+  'goa_human: GO term obsolete or absent from kept GO subset': 87
+  'goa_human: UniProtKB annotation target has no gene in reference GTF': 2804
+  'goa_human: non-UniProtKB annotation database ComplexPortal': 9090
+  'goa_human: non-UniProtKB annotation database RNAcentral': 7092
   'ncbi_gene_info_arabidopsis: LocusTag gene ID not in Ensembl Genomes 63 gene set': 5546
   'ncbi_gene_info_budding_yeast: LocusTag gene ID not in Ensembl Genomes 63 gene set': 465
   'ncbi_gene_info_c_elegans: WormBase gene ID not in Ensembl Genomes 63 gene set': 9
+  'ncbi_gene_info_e_coli: LocusTag gene ID not in Ensembl Genomes 63 gene set': 300
+  'ncbi_gene_info_fission_yeast: PomBase gene ID not in Ensembl Genomes 63 gene set': 5792
   'ncbi_gene_info_fruit_fly: FLYBASE gene ID not in Ensembl Genomes 63 gene set': 7206
   'ncbi_gene_info_rice: LocusTag gene ID not in Ensembl Genomes 63 gene set': 1803
+  'obi: data transformation duplicates wet-lab assay OBI:0003110': 1
   'reactome_gmt: Reactome GMT participant does not map to a reference gene': 3657
   'reactome_gmt: ambiguous gene synonym shared by multiple reference genes': 128
+  'stato: duplicate of OBI:0200061 (exact(''data imputation''==''data imputation''))': 1
+  'stato: duplicate of OBI:0200105 (norm(''Partial Least Square regression''==''partial least square regression analysis''))': 1
+  ? 'stato: duplicate of OBI:0200107 (exact(''Partial Least Square Discriminant Analysis''==''partial
+    least square discriminant analysis''))'
+  : 1
+  'stato: duplicate of OBI:0200176 (exact("Fisher''s exact test"=="Fisher''s exact test"))': 1
   'wbbt: term has no name': 1
 seed_check:
   prefix_not_loaded: 11

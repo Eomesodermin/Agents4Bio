@@ -18,9 +18,13 @@ _STRICT_ONTOLOGY_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"^CL:[0-9]{7}$"),
     re.compile(r"^MP:[0-9]{7}$"),
     re.compile(r"^CHEBI:[0-9]+$"),
+    re.compile(r"^MeSH:D[0-9]+$"),
     re.compile(r"^NCBITaxon:[0-9]+$"),
     re.compile(r"^OBI:[0-9]+$"),
     re.compile(r"^EFO:[0-9]+$"),
+    re.compile(r"^CHMO:[0-9]{7}$"),
+    re.compile(r"^STATO:[0-9]{7}$"),
+    re.compile(r"^NCIT:C[0-9]+$"),
     re.compile(r"^OBA:(?:[0-9]{7}|VT[0-9]{7})$"),
     re.compile(r"^GO:[0-9]{7}$"),
     re.compile(r"^HP:[0-9]{7}$"),
@@ -34,7 +38,7 @@ _STRICT_ONTOLOGY_PATTERNS: tuple[re.Pattern[str], ...] = (
 )
 
 _RESERVED_COLON_PREFIX_RE = re.compile(
-    r"^(?:MONDO|UBERON|PO|WBbt|CL|MP|CHEBI|NCBITaxon|OBI|EFO|OBA|GO|HP|DOID|WBPhenotype|UniProt|CONCEPT|DEF|SIG|"
+    r"^(?:MONDO|UBERON|PO|WBbt|CL|MP|CHEBI|MeSH|NCBITaxon|OBI|EFO|CHMO|STATO|NCIT|OBA|GO|HP|DOID|WBPhenotype|UniProt|CONCEPT|DEF|SIG|"
     r"HGNC|MGI|RGD|ZFIN|SGD|WB|FB|FPLX|UNRESOLVED|PENDING):"
 )
 

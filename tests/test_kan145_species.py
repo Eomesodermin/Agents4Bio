@@ -130,14 +130,26 @@ def _write_sources(sources: Path, cfg: dict) -> None:
             "cl-basic.obo": ("CL:0000001", "test cell", ""),
             "mondo.obo": ("MONDO:0000001", "test disease", ""), "mp.obo": ("MP:0000001", "test phenotype", ""),
             "obi.obo": ("OBI:0000001", "test assay", "is_a: OBI:0000070"),
-            "efo.obo": ("EFO:0000001", "test efo assay", "is_a: OBI:0000070")}
+            "efo.obo": ("EFO:0000001", "test efo assay", "is_a: OBI:0000070"),
+            "chmo.obo": ("CHMO:0001736", "gas chromatography-flame ionisation detection", "is_a: OBI:0000070")}
     for name, (tid, label, extra) in onto.items():
         (raw / name).write_text(OBO.format(id=tid, name=label, extra=extra), encoding="utf-8")
+    (raw / "stato").mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(raw / "stato" / "2026-04-20.zip", "w") as z:
+        z.writestr("2026-04-20/stato.obo", OBO.format(id="STATO:0000108", name="linear regression for analysis of continuous dependent variable", extra="is_a: OBI:0200000"))
+    (raw / "ncit").mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(raw / "ncit" / "Thesaurus_26.11e.FLAT.zip", "w") as z:
+        z.writestr("Thesaurus.txt", "C19815\thttp://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C19815\tC19770\tTdT-Mediated dUTP Nick End Labeling Assay|TUNEL Assay\tA method to detect apoptosis.\tTdT-Mediated dUTP Nick End Labeling Assay\t\tLaboratory Procedure\tCTRP\n")
+    (raw / "mesh").mkdir(parents=True, exist_ok=True)
+    with gzip.open(raw / "mesh" / "desc2026.gz", "wt", encoding="utf-8") as f:
+        f.write('<DescriptorRecordSet><DescriptorRecord><DescriptorUI>D008062</DescriptorUI><DescriptorName><String>Lipofuscin</String></DescriptorName><ConceptList><Concept><TermList><Term><String>Lipofuscin</String></Term></TermList></Concept></ConceptList></DescriptorRecord></DescriptorRecordSet>\n')
     with gzip.open(raw / "chebi.obo.gz", "wt", encoding="utf-8") as f:
         f.write(
             OBO.format(id="CHEBI:1", name="test chemical", extra="subset: 3:STAR")
             + "\n[Term]\nid: CHEBI:5298\nname: genipin\nsubset: 2:STAR\n"
             + "\n[Term]\nid: CHEBI:95010\nname: VER155008\nsubset: 2:STAR\n"
+            + "\n[Term]\nid: CHEBI:135005\nname: milnacipran\nsubset: 2:STAR\n"
+            + "\n[Term]\nid: CHEBI:136040\nname: levomilnacipran\nsubset: 2:STAR\n"
         )
     log = {src["key"]: {"retrieved": "2026-12-02", "bytes": 1, "sha256": builder.sha256(builder._path(sources, src))}
            for src in builder.all_sources(cfg)}
@@ -417,7 +429,7 @@ def default_reg() -> Registry:
 
 
 def test_default_registry_resolves_rat_and_arabidopsis_genes(default_reg: Registry) -> None:
-    assert len(default_reg.gene_table_taxa()) == 15
+    assert len(default_reg.gene_table_taxa()) == 17
     assert {HUMAN, MOUSE, RAT, ARA, ZEBRAFISH} <= set(default_reg.gene_table_taxa())
 
     rat_hits = default_reg.lookup("Tsc2", taxon=RAT)
@@ -446,7 +458,7 @@ def test_default_registry_returns_rat_to_human_ortholog_with_grade(default_reg: 
 
 def test_human_and_mouse_committed_files_match_exact_sha256() -> None:
     expected = {
-        "registry_v1_terms.jsonl.gz": "dde0debe1f98a0f68817fc7c8bf6f5a20c660ee3ed3392a61448d35451248e97",
+        "registry_v1_terms.jsonl.gz": "6bafbaa785fb87dbf02a503502db27424584f590e05a47b4f225b5e04d6422fa",
         "registry_v1_orthologs.tsv.gz": "9939909ee616bf13148feed687f4451c2875167e42732899c5b76d811f04b25c",
     }
     manifest = yaml.safe_load((REPO_ROOT / "registry" / "registry_v1_sources.yaml").read_text(encoding="utf-8"))
@@ -767,7 +779,7 @@ COMMON_NAMES = {"NCBITaxon:9606": "human", "NCBITaxon:10090": "mouse", RAT: "rat
                 ARA: "mouse-ear cress", "NCBITaxon:7227": "fruit fly", "NCBITaxon:6239": "worm", YEAST: "baker's yeast",
                 "NCBITaxon:9823": "pig", "NCBITaxon:9544": "rhesus macaque", "NCBITaxon:9031": "chicken",
                 "NCBITaxon:8364": "tropical clawed frog", "NCBITaxon:9615": "dog", "NCBITaxon:9913": "cow",
-                "NCBITaxon:39947": "Japanese rice"}
+                "NCBITaxon:39947": "Japanese rice", "NCBITaxon:4896": "fission yeast", "NCBITaxon:562": "E. coli"}
 
 
 def _taxa(hits) -> list[str | None]:
@@ -777,7 +789,7 @@ def _taxa(hits) -> list[str | None]:
 def test_every_listed_species_resolves_as_an_organism_on_a_default_load(default_reg: Registry) -> None:
     assert not default_reg.taxonomy_loaded()
     listed = [sp["taxon"] for sp in SPECIES_LIST["species"]]
-    assert len(listed) == 15 and listed[:2] == [HUMAN, MOUSE]
+    assert len(listed) == 17 and listed[:2] == [HUMAN, MOUSE]
     assert default_reg.gene_table_taxa() == listed
     assert set(COMMON_NAMES) == set(listed)
     for sp in SPECIES_LIST["species"]:
@@ -800,16 +812,17 @@ def test_default_registry_reads_the_yeast_strain_as_the_species(default_reg: Reg
 
 
 def test_default_registry_says_why_an_organism_does_not_resolve(default_reg: Registry, capsys) -> None:
-    assert default_reg.get(ECOLI) is None
-    assert default_reg.taxon_note(ECOLI) == f"{ECOLI} {NOT_LOADED}"
-    assert default_reg.lookup_taxon(ECOLI).notices == [f"{ECOLI} {NOT_LOADED}"]
-    hits = default_reg.lookup("dnaA", taxon=ECOLI)
+    unlisted = XENOPUS_LAEVIS
+    assert default_reg.get(unlisted) is None
+    assert default_reg.taxon_note(unlisted) == f"{unlisted} {NOT_LOADED}"
+    assert default_reg.lookup_taxon(unlisted).notices == [f"{unlisted} {NOT_LOADED}"]
+    hits = default_reg.lookup("dnaA", taxon=unlisted)
     assert len(hits) > 0 and any(h["type"] == "disease" for h in hits)
     assert all(h.get("taxon") is None and h["type"] != "gene" for h in hits)
     assert hits.notices == [
-        f"{ECOLI} has no gene table, so no gene of that species can be resolved; any result is "
-        f"a term with no species. {ECOLI} {NOT_LOADED}",
-        f"'dnaA' has more than 10 candidates with taxon {ECOLI} or no taxon; showing 10, best match level first. "
+        f"{unlisted} has no gene table, so no gene of that species can be resolved; any result is "
+        f"a term with no species. {unlisted} {NOT_LOADED}",
+        f"'dnaA' has more than 10 candidates with taxon {unlisted} or no taxon; showing 10, best match level first. "
         "Raise limit to see the rest.",
     ]
     capsys.readouterr()
@@ -829,7 +842,7 @@ def test_no_species_results_come_in_a_fixed_species_order_with_a_notice_on_a_cut
     assert _taxa(tsc2) == [order[i] for i in (0, 1, 2, 3, 5, 7, 8, 9, 10, 11)]
     assert tsc2[0]["id"] == TSC2_H and tsc2[1]["id"] == TSC2_M and tsc2[2]["id"] == TSC2_R
     assert tsc2.notices == [f"'Tsc2' has more than 10 candidates; showing 10, {BY_SPECIES}. Found but not shown for: "
-                            f"Canis lupus familiaris, Bos taurus. {WEAKER} Raise limit or pass a taxon to see the rest."]
+                            f"Canis lupus familiaris, Bos taurus, Schizosaccharomyces pombe. {WEAKER} Raise limit or pass a taxon to see the rest."]
     tp53 = default_reg.lookup("TP53")
     assert _taxa(tp53) == [order[i] for i in (0, 1, 2, 3, 8, 9, 10, 11, 12, 13)]
     assert tp53.notices == [f"'TP53' has more than 10 candidates; showing 10, {BY_SPECIES}. {WEAKER} Raise limit or "
@@ -857,16 +870,16 @@ def test_second_candidates_follow_one_candidate_per_species(default_reg: Registr
 
 def test_lookup_taxon_on_the_default_registry(default_reg: Registry) -> None:
     assert [t["id"] for t in default_reg.lookup_taxon("rat")] == [RAT]
-    assert [t["id"] for t in default_reg.lookup_taxon("yeast")] == [YEAST]
+    assert [t["id"] for t in default_reg.lookup_taxon("yeast")] == [YEAST, "NCBITaxon:4896"]
     assert [t["id"] for t in default_reg.lookup_taxon("559292")] == [YEAST_S288C]
 
 
 def test_ortholog_source_and_release_per_pair_in_the_committed_registry(default_reg: Registry) -> None:
     manifest = yaml.safe_load((REPO_ROOT / "registry" / "registry_v1_sources.yaml").read_text(encoding="utf-8"))
     blocks = {k: e["orthologs"] for k, e in manifest["species_files"].items() if e.get("orthologs")}
-    assert len(blocks) == 13
+    assert len(blocks) == 15
     for key, block in blocks.items():
-        want = ("Ensembl Genomes Pan Compara", "Ensembl Genomes 63") if key in ("arabidopsis", "rice") else \
+        want = ("Ensembl Genomes Pan Compara", "Ensembl Genomes 63") if key in ("arabidopsis", "rice", "fission_yeast", "e_coli") else \
             ("Ensembl Compara", "Ensembl 116")
         assert (block["source"], block["release"]) == want, key
     assert (manifest["orthologs"]["source"], manifest["orthologs"]["release"]) == ("Ensembl Compara", "Ensembl 116")
@@ -885,9 +898,9 @@ def test_committed_manifest_carries_the_licence_note_on_every_source_of_a_specie
     manifest = yaml.safe_load((REPO_ROOT / "registry" / "registry_v1_sources.yaml").read_text(encoding="utf-8"))
     recorded = {s["key"]: s for s in manifest["sources"]}
     noted = {sp["key"] for sp in SPECIES_LIST["species"] if sp.get("licence_note")}
-    assert noted == {"arabidopsis", "fruit_fly", "c_elegans", "budding_yeast", "rice"}
+    assert noted == {"arabidopsis", "fruit_fly", "c_elegans", "budding_yeast", "rice", "fission_yeast", "e_coli"}
     sources = builder.species_sources(SPECIES_LIST)
-    assert sum(1 for s in sources if s.get("licence_note")) == 22
+    assert sum(1 for s in sources if s.get("licence_note")) == 30
     for src in sources:
         assert recorded[src["key"]].get("licence_note") == src.get("licence_note"), src["key"]
     for key in noted:

@@ -1606,7 +1606,7 @@ experiments:
 - experiment_id: itc_control
   context_id: rice_recombinant
   locator: Figure 4E; Table 1
-  assay: UNRESOLVED:isothermal titration calorimetry
+  assay: CHMO:0000683
   reported_n: Table 1 reports three independent titrations; Figure 4 legend reports
     two repeats
   reported_unit: not_reported
@@ -1617,7 +1617,7 @@ experiments:
 - experiment_id: itc_ych
   context_id: rice_recombinant
   locator: Figure 4F; Table 1
-  assay: UNRESOLVED:isothermal titration calorimetry
+  assay: CHMO:0000683
   reported_n: Table 1 reports three independent titrations; Figure 4 legend reports
     two repeats
   reported_unit: not_reported
@@ -1636,7 +1636,7 @@ experiments:
 - experiment_id: itc_mutant
   context_id: rice_recombinant
   locator: Figure 4G; Table 1
-  assay: UNRESOLVED:isothermal titration calorimetry
+  assay: CHMO:0000683
   reported_n: Table 1 reports three independent titrations; Figure 4 legend reports
     two repeats
   reported_unit: not_reported

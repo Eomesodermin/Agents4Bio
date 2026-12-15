@@ -6548,6 +6548,7 @@ claims:
   subject:
     kind: measured_outcome
     label: GTPase activity
+    id: GO:0003924
     measures:
       kind: protein
       label: OsYchF1
@@ -6587,6 +6588,7 @@ claims:
   object:
     kind: measured_outcome
     label: GTPase activity
+    id: GO:0003924
     measures:
       kind: complex
       label: OsYchF1 monomer
@@ -6619,6 +6621,7 @@ claims:
   object:
     kind: measured_outcome
     label: GTPase activity
+    id: GO:0003924
     measures:
       kind: complex
       label: OsYchF1 dimer

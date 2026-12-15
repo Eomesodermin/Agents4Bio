@@ -169,7 +169,7 @@ experiments:
       mode: systemic
 - experiment_id: e04
   locator: Figure 1G-H
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx_mouse_pm
   reported_n: not_reported

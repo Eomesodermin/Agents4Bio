@@ -353,6 +353,7 @@ claims:
   subject:
     kind: measured_outcome
     label: glutathione peroxidase activity
+    id: GO:0004602
     measures:
       kind: protein
       label: glutathione peroxidase enzymes

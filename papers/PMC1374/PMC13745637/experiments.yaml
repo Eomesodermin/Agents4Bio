@@ -133,7 +133,7 @@ experiments:
         label: leaf
 - experiment_id: e02
   locator: Figure 2a
-  assay: UNRESOLVED:confocal microscopy
+  assay: OBI:0003857
   design: controlled_laboratory_experiment
   context_id: ctx_rice_protoplast
   reported_n: not_reported

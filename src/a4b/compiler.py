@@ -2572,7 +2572,7 @@ def materialize_open_core_views(src_dirs: str | Path | list[str | Path], out_vie
     }
 
 
-SET_TYPES = frozenset({"complex", "protein_family", "pathway_or_process", "cellular_component"})
+SET_TYPES = frozenset({"complex", "protein_family", "pathway_or_process", "cellular_component", "molecular_function"})
 REPLICATE_ROLLUP_MODELS = ("m0_author", "m1_replicate_adjusted", "m2_composition_adjusted")
 UNCERTAIN_NORM_FLAGS = frozenset({"large_one_way_shift", "no_defensible_method"})
 _ROLE_PRIORITY = {
@@ -2624,7 +2624,7 @@ def compile_set_evidence(
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Compile member-backed recomputed evidence for a set (`complex`, `protein_family`, `pathway_or_process`,
-    `cellular_component`).
+    `cellular_component`, `molecular_function`).
 
     Enforces three rules:
     1. Recomputed replicate-level observations only (`m0_author`, `m1_replicate_adjusted`, `m2_composition_adjusted`);

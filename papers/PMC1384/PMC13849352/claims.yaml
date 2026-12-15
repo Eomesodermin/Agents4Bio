@@ -167,6 +167,7 @@ claims:
   object:
     kind: measured_outcome
     label: alkaline phosphatase activity
+    id: GO:0004035
     unit: U/g protein
   direction: increase
   context_id: ctx_osteo
@@ -210,6 +211,7 @@ claims:
   object:
     kind: measured_outcome
     label: alkaline phosphatase activity
+    id: GO:0004035
     unit: U/g protein
   direction: increase
   context_id: ctx_osteo
@@ -253,6 +255,7 @@ claims:
   object:
     kind: measured_outcome
     label: alkaline phosphatase activity
+    id: GO:0004035
     unit: U/g protein
   direction: increase
   context_id: ctx_osteo
@@ -296,6 +299,7 @@ claims:
   object:
     kind: measured_outcome
     label: alkaline phosphatase activity
+    id: GO:0004035
     unit: U/g protein
   direction: increase
   context_id: ctx_osteo

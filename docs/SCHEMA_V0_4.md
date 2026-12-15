@@ -53,7 +53,7 @@ A `mode` from a short list:
 - `in_culture`: applied to cells or tissue in a dish.
 - `not_stated`: the paper does not say.
 
-A delivery sits on the model. An experiment's `variable` carries its own delivery unless it repeats one of the perturbations of its context's model. A variable that repeats one carries no delivery, and the model's delivery applies. A drug given to a knockout mouse carries its own.
+A delivery sits on the model. An experiment's `variable` carries its own delivery unless it repeats one of the perturbations of its context's model (or every entry in `variable.components` repeats one). A variable that repeats one carries no delivery, and the model's delivery applies. A drug given to a knockout mouse carries its own.
 
 ### Where the disease is recorded
 
@@ -78,9 +78,9 @@ A context is where a measurement was made. Required fields: `context_id` (unique
 An experiment is one measurement or analysis. Required fields: `experiment_id` (unique within the file), `locator`, `assay`, `design`, `context_id`, `reported_n`, `reported_unit` and `data_availability`. Optional fields: `variable` and `datasets`.
 
 - `locator`: where in the paper the experiment is, as free text such as a figure panel.
-- `assay`: an OBI or EFO assay identifier from the registry, or `UNRESOLVED:` followed by the paper's words for it. Assays are not participants.
+- `assay`: an OBI, EFO, CHMO, STATO or vetted NCIT assay/data-transformation identifier from the registry, or `UNRESOLVED:` followed by the paper's words for it. Assays are not participants.
 - `design`: `randomised_controlled_trial`, `non_randomised_intervention`, `controlled_laboratory_experiment`, `prospective_cohort`, `retrospective_cohort`, `case_control`, `cross_sectional`, `case_series`, `comparative_phylogenetic`, `meta_analysis`, `simulation`, `mendelian_randomisation` or `in_silico_reanalysis`. An analysis of genetic instruments is `design: mendelian_randomisation`. A new analysis of data the paper did not generate is `design: in_silico_reanalysis`.
-- `variable`, when present, is the perturbation the experiment applies: `action` and `entity`, and optionally `detail`, `dose`, `time` and `delivery`.
+- `variable`, when present, is either one perturbation (`action` and `entity`, and optionally `detail`, `dose`, `time` and `delivery`) or a multi-component intervention (`components`, a non-empty list of `{action, entity, detail?, dose?, time?}` perturbations such as co-transfected expression plasmids, plus optional top-level `detail`, `dose`, `time` and `delivery`; top-level `action` and `entity` are omitted when `components` is set, and duplicate components are refused).
 - `reported_n` is a whole number or text, as the paper gives it. `reported_unit` is `donor`, `animal`, `independent_culture`, `litter`, `cage`, `well`, `cell`, `population`, `plant`, `patient`, `event` or `not_reported`. `patient` is for a clinical cohort counted in patients, and `event` for a count of events such as episodes in a recording: `reported_n: 120` with `reported_unit: event`.
 - `data_availability` is `{kind, accession_or_file}`. `kind` is `deposited_accession`, `supplementary_table`, `source_data_file` or `not_deposited`. `accession_or_file` is text or null.
 
@@ -164,7 +164,7 @@ A participant has a `kind`, a `label` as the paper wrote it, and an `id` when on
 | Kind | Identifier | Extra fields |
 | --- | --- | --- |
 | `gene`, `rna`, `protein` | A registry gene identifier of the participant's species (`gene`, `rna`, `protein`); `protein` also accepts a `FamPlex` (`FPLX:*`) or `Complex Portal` (`CPX-*`) identifier for paralog-family or complex readouts. | `form`; `taxon` when the context has a `host_taxon`, declares a co-organism (`co_taxa` or an `organism` perturbation), or names a foreign-species transgene/gene |
-| `chemical` | ChEBI | |
+| `chemical` | ChEBI (or vetted MeSH) | |
 | `disease` | MONDO | |
 | `anatomy` | UBERON, PO (plant anatomy), or WBbt (*C. elegans*) | |
 | `cell_type` | CL | |
@@ -172,17 +172,17 @@ A participant has a `kind`, a `label` as the paper wrote it, and an `id` when on
 | `organism` | NCBI Taxonomy, any species | |
 | `complex` | Optional Complex Portal (`CPX-*`), FamPlex (`FPLX:*`), or GO cellular component (`GO:*`) identifier | |
 | `cell_line` | Optional Cellosaurus (`CVCL_*`) identifier | |
-| `pathway_or_process` | Optional active GO biological process (`GO:*`) or Reactome pathway (`R-HSA-*`) identifier (obsolete `GO:0007568`/`0007569`/`0010149` are refused) | |
+| `pathway_or_process` | Optional active GO biological process or molecular function (`GO:*`) or Reactome pathway (`R-HSA-*`) identifier (obsolete `GO:0007568`/`0007569`/`0010149` are refused) | |
 | `cellular_component` | Optional GO cellular component (`GO:*`) identifier | |
 | `concept` | Optional accepted `CONCEPT:<SLUG>` from `concepts/*.yaml`; omit `id` when pending | Allowed on `claim.subject` / `claim.object` (and `open_question` when `id` is an accepted `CONCEPT:<SLUG>`); forbidden on `perturbation.entity`, `conditions[].entity`, `measured_outcome.measures`, and `method_performance.task.target_entity`. Use `GO:`/`MP:`/`EFO:`/`SIG:` whenever an exact ontology or signature term exists. |
 | `variant`, `exposure` | None yet; entered without an `id` | |
 | `gene_set` | From its named source | `source` and `id`, or `defined_as`; always a short `label` |
-| `measured_outcome` | Optional `OBA`, `EFO` trait/measurement, `MP`, or `GO` biological process identifier | `measures` (another participant), `unit` |
+| `measured_outcome` | Optional `OBA`, `EFO` trait/measurement, `MP`, or active `GO` biological process or molecular function identifier | `measures` (another participant), `unit` |
 | `other` | None | `description`, required |
 
 A participant that fits no kind is entered as `other` with a short description. A kind joins the list once three or more papers have needed it (with `concept` granted a scoping exception under `KAN-160`). Adding a kind is a minor version, and old entries stay valid.
 
-The species of a gene, RNA or protein is its context's `taxon`, or the participant's own `taxon` when the context has a `host_taxon`, declares that species as a co-organism (`co_taxa` or an `organism` perturbation in the context's model or experiment `variable`), or introduces that gene as a foreign-species `overexpression` transgene (in the context's model or experiment `variable`). Its `id` must be one the registry holds for that species. The registry holds the genes of only some species. A gene, RNA or protein of any other species is written with its label and no `id`, and an `id` there is refused.
+The species of a gene, RNA or protein is its context's `taxon`, or the participant's own `taxon` when the context has a `host_taxon`, declares that species as a co-organism (`co_taxa` or an `organism` perturbation in the context's model or experiment `variable`), or introduces that gene as a foreign-species `overexpression` transgene (in the context's model, single-component experiment `variable`, or any `overexpression` item in `variable.components`). Its `id` must be one the registry holds for that species. The registry holds the genes of only some species. A gene, RNA or protein of any other species is written with its label and no `id`, and an `id` there is refused.
 
 A `form` holds `modifications`, an optional `isoform` label, and `relative_to_total: true` for a ratio of the modified form to the total protein (left out otherwise; it needs `modifications`). Each modification has a `type` and, when the paper gives them, a `residue` (one letter) and a `position`. Types: phosphorylation, ubiquitination, sumoylation, hydroxylation, acetylation, glycosylation, methylation, lipidation, cleavage, other. A total readout has no form. Only a `measured_outcome` has `measures`, and only a `measured_outcome` or `phenotype` has a `unit`.
 
@@ -528,7 +528,7 @@ The schema files enforce the fields, the fixed lists, the identifier pattern of 
 - `direction: not_stated` only with `associated_with` or `differs_between`, for the predicates whose direction the schema leaves open;
 - unique `discrepancy_id`, a discrepancy's `kind` matching where its two statements come from, two statements that differ, and every ID in a discrepancy's `claim_ids` a claim in the same file;
 - a gene, RNA or protein participant carrying its own `taxon` where its claim's context has a `host_taxon`;
-- an experiment's `variable` carrying a `delivery` unless it repeats a perturbation of its context's model;
+- an experiment's `variable` carrying a `delivery` unless it repeats a perturbation of its context's model, and non-empty, non-duplicate `variable.components` without top-level `action`/`entity`;
 - on a `method_performance` claim, the finite numbers, p value, interval and `comparison_outcome` checks under "Metrics";
 - identifiers against the registry: each `id` is in the registry with the type its kind expects, a gene identifier belongs to the participant's species, no gene, RNA or protein of a species without a gene table has an `id`, and an assay identifier (an experiment's `assay` and a method task's `assay_ref`) is a registry assay. A participant of kind `method` outside a method claim's `method` and `comparator` is refused. An organism's NCBI Taxonomy identifier and every `taxon` are accepted for any species.
 

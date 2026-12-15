@@ -197,11 +197,11 @@ refuse:
     path: [claims, 6, object, id]
     set: "PENDING:0123456789ab"
     error: ["claims.yaml: $.claims[6].object.id", "an unresolved participant has no id; leave it out and give the label"]
-  - rule: a chemical takes a ChEBI identifier
+  - rule: a chemical takes a ChEBI or MeSH identifier
     file: claims
     path: [claims, 3, subject, entity, id]
     set: "ENSG00000141510"
-    error: ["claims.yaml: $.claims[3].subject.entity.id", "a chemical takes a ChEBI identifier"]
+    error: ["claims.yaml: $.claims[3].subject.entity.id", "a chemical takes a ChEBI or MeSH identifier"]
   - rule: a gene does not take another kind's identifier
     file: claims
     path: [claims, 1, object, id]
@@ -226,7 +226,7 @@ refuse:
     file: claims
     path: [claims, 7, object, id]
     set: "GO:0007568"
-    error: ["claims.yaml: $.claims[7].object.id", "a pathway_or_process takes an active GO biological process identifier (obsolete GO:0007568/0007569/0010149 are refused)"]
+    error: ["claims.yaml: $.claims[7].object.id", "a pathway_or_process takes an active GO biological process or molecular function identifier (obsolete GO:0007568/0007569/0010149 are refused)"]
   - rule: kinds with no identifier source have no id
     file: claims
     path: [claims, 6, subject, entity, id]

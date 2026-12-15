@@ -766,6 +766,7 @@ claims:
   object:
     kind: measured_outcome
     label: glycogen phosphorylase activity
+    id: GO:0008184
     unit: nmol/mg/min
   direction: decrease
   context_id: ctx_muscle_male
@@ -798,6 +799,7 @@ claims:
   object:
     kind: measured_outcome
     label: glycogen phosphorylase activity
+    id: GO:0008184
     unit: nmol/mg/min
   direction: decrease
   context_id: ctx_liver_male

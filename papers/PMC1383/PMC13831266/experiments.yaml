@@ -218,7 +218,7 @@ experiments:
       mode: systemic
 - experiment_id: e06
   locator: Figure 5A
-  assay: UNRESOLVED:flame atomic absorption spectroscopy
+  assay: CHMO:0000243
   design: controlled_laboratory_experiment
   context_id: ctx_leaf
   reported_n: 3
@@ -241,7 +241,7 @@ experiments:
       mode: systemic
 - experiment_id: e07
   locator: Figure 5B
-  assay: UNRESOLVED:flame atomic absorption spectroscopy
+  assay: CHMO:0000243
   design: controlled_laboratory_experiment
   context_id: ctx_root
   reported_n: 3

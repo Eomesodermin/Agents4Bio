@@ -211,7 +211,7 @@ experiments:
       mode: in_culture
 - experiment_id: e08
   locator: Figure 2B
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx_blca_cells
   reported_n: not_reported

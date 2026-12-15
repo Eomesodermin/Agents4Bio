@@ -353,6 +353,7 @@ claims:
   object:
     kind: measured_outcome
     label: alkaline phosphatase activity
+    id: GO:0004035
   direction: decrease
   context_id: ctx2
   claim_type: qualitative_result
@@ -815,6 +816,7 @@ claims:
   object:
     kind: measured_outcome
     label: alkaline phosphatase activity
+    id: GO:0004035
   direction: increase
   context_id: ctx2
   claim_type: qualitative_result
@@ -850,6 +852,7 @@ claims:
   object:
     kind: measured_outcome
     label: alkaline phosphatase activity
+    id: GO:0004035
   direction: decrease
   context_id: ctx2
   claim_type: qualitative_result
@@ -886,6 +889,7 @@ claims:
   object:
     kind: measured_outcome
     label: alkaline phosphatase activity
+    id: GO:0004035
   direction: decrease
   context_id: ctx3
   claim_type: qualitative_result
@@ -919,6 +923,7 @@ claims:
   object:
     kind: measured_outcome
     label: alkaline phosphatase activity
+    id: GO:0004035
   direction: increase
   context_id: ctx3
   claim_type: qualitative_result
@@ -1409,6 +1414,7 @@ claims:
   object:
     kind: measured_outcome
     label: alkaline phosphatase activity
+    id: GO:0004035
   direction: decrease
   context_id: ctx6
   claim_type: qualitative_result

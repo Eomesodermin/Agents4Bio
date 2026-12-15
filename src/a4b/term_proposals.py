@@ -147,12 +147,16 @@ ALLOWED_ONTOLOGY_HOSTS = frozenset({
 
 ONTOLOGY_CURIE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"^CHEBI:[0-9]+$"),
+    re.compile(r"^MeSH:D[0-9]+$"),
     re.compile(r"^MONDO:[0-9]{7}$"),
     re.compile(r"^UBERON:[0-9]{7}$"),
     re.compile(r"^CL:[0-9]{7}$"),
     re.compile(r"^MP:[0-9]{7}$"),
     re.compile(r"^OBI:[0-9]{7}$"),
     re.compile(r"^EFO:[0-9]{7}$"),
+    re.compile(r"^CHMO:[0-9]{7}$"),
+    re.compile(r"^STATO:[0-9]{7}$"),
+    re.compile(r"^NCIT:C[0-9]+$"),
     re.compile(r"^NCBITaxon:[0-9]+$"),
     re.compile(r"^GO:[0-9]{7}$"),
     re.compile(r"^PO:[0-9]{7}$"),
@@ -169,6 +173,8 @@ GENE_CURIE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"^EPlORYSAT[0-9]+$"),
     re.compile(r"^FBgn[0-9]{7}$"),
     re.compile(r"^WBGene[0-9]{8}$"),
+    re.compile(r"^SP[A-Z0-9]+(?:\.[0-9A-Za-z]+)+$"),
+    re.compile(r"^b[0-9]{4}$"),
 )
 
 _TAXON_RE = re.compile(r"^NCBITaxon:[0-9]+$")
@@ -363,6 +369,19 @@ def validate_candidate_curie(
         if taxon is not None and not is_plant_taxon(taxon, reg=reg):
             raise TermProposalError(
                 f"candidate_curie {cleaned!r} (PO) is scoped to plant anatomy, got non-plant taxon {taxon!r}"
+            )
+        return cleaned
+    if cleaned.startswith(("CHMO:", "STATO:", "NCIT:")):
+        assay_pats = (r"^CHMO:[0-9]{7}$", r"^STATO:[0-9]{7}$", r"^NCIT:C[0-9]+$")
+        if kind != "assay" or not any(re.fullmatch(p, cleaned) for p in assay_pats):
+            raise TermProposalError(
+                f"candidate_curie {cleaned!r} does not match an allowed format/v0.4 CURIE pattern for kind {kind!r}"
+            )
+        return cleaned
+    if cleaned.startswith("MeSH:"):
+        if kind != "chemical" or not re.fullmatch(r"^MeSH:D[0-9]+$", cleaned):
+            raise TermProposalError(
+                f"candidate_curie {cleaned!r} does not match an allowed format/v0.4 CURIE pattern for kind {kind!r}"
             )
         return cleaned
     if any(pat.fullmatch(cleaned) for pat in ONTOLOGY_CURIE_PATTERNS):
@@ -1924,6 +1943,9 @@ def extract_unresolved_from_paper(paper_dir: Path) -> tuple[str, str, list[dict[
         if isinstance(var, dict):
             e_taxon = ctx_taxa.get(str(exp.get("context_id") or ""))
             _collect_entity_candidates(var.get("entity"), default_taxon=e_taxon, candidates=raw_candidates)
+            for comp in var.get("components") or []:
+                if isinstance(comp, dict):
+                    _collect_entity_candidates(comp.get("entity"), default_taxon=e_taxon, candidates=raw_candidates)
 
     for claim in claims_doc.get("claims") or []:
         if not isinstance(claim, dict):

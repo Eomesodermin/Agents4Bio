@@ -98,6 +98,7 @@ claims:
   object:
     kind: pathway_or_process
     label: structural constituent of cytoskeleton
+    id: GO:0005200
   direction: present
   context_id: ctx_amyloid_ms
   claim_type: qualitative_result

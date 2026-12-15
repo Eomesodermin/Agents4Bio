@@ -564,6 +564,7 @@ claims:
   object:
     kind: pathway_or_process
     label: iron ion binding
+    id: GO:0005506
   direction: increase
   context_id: ctx3
   claim_type: qualitative_result

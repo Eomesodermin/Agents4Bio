@@ -583,6 +583,7 @@ claims:
   object:
     kind: measured_outcome
     label: superoxide dismutase activity
+    id: GO:0004784
   direction: increase
   context_id: ctx_wt
   claim_type: quantitative_result
@@ -622,6 +623,7 @@ claims:
   object:
     kind: measured_outcome
     label: peroxidase activity
+    id: GO:0004601
   direction: increase
   context_id: ctx_wt
   claim_type: quantitative_result
@@ -1314,6 +1316,7 @@ claims:
   object:
     kind: measured_outcome
     label: superoxide dismutase activity
+    id: GO:0004784
   direction: decrease
   context_id: ctx_wt
   claim_type: quantitative_result

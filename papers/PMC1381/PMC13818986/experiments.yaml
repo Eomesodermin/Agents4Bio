@@ -156,7 +156,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e08
   locator: Figure 3D
-  assay: UNRESOLVED:spectrophotometry
+  assay: CHMO:0000291
   design: controlled_laboratory_experiment
   context_id: mouse_liver
   variable:
@@ -172,7 +172,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e09
   locator: Figure 3E
-  assay: UNRESOLVED:spectrophotometry
+  assay: CHMO:0000291
   design: controlled_laboratory_experiment
   context_id: mouse_liver
   variable:
@@ -220,7 +220,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e12
   locator: Figure 3B
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: mouse_liver
   variable:
@@ -236,7 +236,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e13
   locator: Figure 3C
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: mouse_liver
   variable:
@@ -284,7 +284,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e16
   locator: Figure 4B
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -302,7 +302,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e17
   locator: Figure 4C
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -356,7 +356,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e20
   locator: Figure 4B
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -374,7 +374,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e21
   locator: Figure 4C
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -428,7 +428,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e24
   locator: Figure 5B
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -452,7 +452,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e25
   locator: Figure 5C
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -476,7 +476,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e26
   locator: Figure 5B
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -494,7 +494,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e27
   locator: Figure 5C
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -512,7 +512,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e28
   locator: Figure 5B
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -530,7 +530,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e29
   locator: Figure 5C
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -566,7 +566,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e31
   locator: Figure 7B
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -584,7 +584,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e32
   locator: Figure 7C
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -674,7 +674,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e37
   locator: Figure 7B
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:
@@ -692,7 +692,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13818986.e38
   locator: Figure 7C
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: hepg2
   variable:

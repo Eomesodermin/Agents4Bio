@@ -209,7 +209,7 @@ experiments:
       unit: weeks
 - experiment_id: PMC13336821.e06
   locator: Figure 1F
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx_cro_liver
   reported_n: not reported
@@ -1276,7 +1276,7 @@ experiments:
     detail: CRISPR/Cas9 allele with a 3 bp insertion and a 2 bp deletion in exon 1, giving a premature stop codon and a 20‐amino‐acid product
 - experiment_id: PMC13336821.e63
   locator: Figure 4H
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx_zf_liver
   reported_n: not reported

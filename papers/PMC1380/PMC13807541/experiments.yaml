@@ -216,7 +216,7 @@ experiments:
       label: OsCpn10a
 - experiment_id: e06
   locator: Figure 5A-F
-  assay: UNRESOLVED:scanning electron microscopy
+  assay: CHMO:0000073
   design: controlled_laboratory_experiment
   context_id: ctx_ko_hull
   reported_n: 3
@@ -231,7 +231,7 @@ experiments:
       label: OsCpn10a
 - experiment_id: e07
   locator: Figure 5A-F
-  assay: UNRESOLVED:scanning electron microscopy
+  assay: CHMO:0000073
   design: controlled_laboratory_experiment
   context_id: ctx_oe_hull
   reported_n: 3

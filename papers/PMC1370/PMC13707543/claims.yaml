@@ -332,6 +332,7 @@ claims:
   object:
     kind: rna
     label: csrA
+    id: b2696
   direction: increase
   context_id: ctx_bl21
   claim_type: qualitative_result
@@ -367,6 +368,7 @@ claims:
   object:
     kind: rna
     label: pgaA
+    id: b1024
   direction: decrease
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -405,6 +407,7 @@ claims:
   object:
     kind: rna
     label: csgD
+    id: b1040
   direction: decrease
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -443,6 +446,7 @@ claims:
   object:
     kind: rna
     label: csrA
+    id: b2696
   direction: increase
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -550,6 +554,7 @@ claims:
   object:
     kind: rna
     label: pgaA
+    id: b1024
   direction: decrease
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -588,6 +593,7 @@ claims:
   object:
     kind: rna
     label: csgD
+    id: b1040
   direction: decrease
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -626,6 +632,7 @@ claims:
   object:
     kind: rna
     label: csrA
+    id: b2696
   direction: increase
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -723,10 +730,12 @@ claims:
     entity:
       kind: gene
       label: rpoE
+      id: b2573
   predicate: decreases
   object:
     kind: rna
     label: csgD
+    id: b1040
   direction: decrease
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -753,10 +762,12 @@ claims:
     entity:
       kind: gene
       label: rybB
+      id: rybB
   predicate: decreases
   object:
     kind: rna
     label: csgD
+    id: b1040
   direction: decrease
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -787,6 +798,7 @@ claims:
   object:
     kind: rna
     label: csgD
+    id: b1040
   direction: increase
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -814,10 +826,12 @@ claims:
     entity:
       kind: gene
       label: rybB
+      id: rybB
   predicate: increases
   object:
     kind: rna
     label: csgD
+    id: b1040
   direction: increase
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -855,6 +869,7 @@ claims:
   object:
     kind: rna
     label: csgD
+    id: b1040
   direction: 'null'
   context_id: ctx_bl21
   claim_type: qualitative_result
@@ -878,6 +893,7 @@ claims:
     entity:
       kind: gene
       label: rpoE
+      id: b2573
   notes: csgD expression was not altered by RMF in the rpoE-overexpressing strain.
 - claim_id: PMC13707543.c26
   subject:
@@ -885,6 +901,7 @@ claims:
     entity:
       kind: gene
       label: rpoE
+      id: b2573
   predicate: decreases
   object:
     kind: phenotype
@@ -913,6 +930,7 @@ claims:
     entity:
       kind: gene
       label: rybB
+      id: rybB
   predicate: decreases
   object:
     kind: phenotype
@@ -970,6 +988,7 @@ claims:
     entity:
       kind: gene
       label: rybB
+      id: rybB
   predicate: increases
   object:
     kind: phenotype
@@ -999,6 +1018,7 @@ claims:
     entity:
       kind: gene
       label: csgD
+      id: b1040
   predicate: increases
   object:
     kind: phenotype
@@ -1027,6 +1047,7 @@ claims:
     entity:
       kind: gene
       label: csgD
+      id: b1040
   predicate: decreases
   object:
     kind: phenotype
@@ -1087,6 +1108,7 @@ claims:
     entity:
       kind: gene
       label: csgD
+      id: b1040
   notes: Biofilm of the csgD-overexpressing strain was not affected by RMF.
 - claim_id: PMC13707543.c33
   subject:
@@ -1094,10 +1116,12 @@ claims:
     entity:
       kind: gene
       label: csrA
+      id: b2696
   predicate: decreases
   object:
     kind: rna
     label: pgaA
+    id: b1024
   direction: decrease
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -1124,10 +1148,12 @@ claims:
     entity:
       kind: gene
       label: csrB
+      id: csrB
   predicate: increases
   object:
     kind: rna
     label: pgaA
+    id: b1024
   direction: increase
   context_id: ctx_bl21
   claim_type: quantitative_result
@@ -1164,6 +1190,7 @@ claims:
   object:
     kind: rna
     label: pgaA
+    id: b1024
   direction: 'null'
   context_id: ctx_bl21
   claim_type: qualitative_result
@@ -1186,10 +1213,12 @@ claims:
     entity:
       kind: gene
       label: csrA
+      id: b2696
   - role: with
     entity:
       kind: gene
       label: csrB
+      id: csrB
   notes: pgaA expression in csrA-OE and csrB-OE strains did not change under RMF treatment.
 - claim_id: PMC13707543.c36
   subject:
@@ -1197,6 +1226,7 @@ claims:
     entity:
       kind: gene
       label: csrA
+      id: b2696
   predicate: no_effect_on
   object:
     kind: phenotype
@@ -1256,6 +1286,7 @@ claims:
     entity:
       kind: gene
       label: csrA
+      id: b2696
   notes: csrA overexpression abolished RMF-induced biofilm reduction.
 - claim_id: PMC13707543.c38
   subject:
@@ -1263,6 +1294,7 @@ claims:
     entity:
       kind: gene
       label: csrB
+      id: csrB
   predicate: increases
   object:
     kind: phenotype
@@ -1291,6 +1323,7 @@ claims:
     entity:
       kind: gene
       label: pgaA
+      id: b1024
   predicate: increases
   object:
     kind: phenotype
@@ -1320,6 +1353,7 @@ claims:
     entity:
       kind: gene
       label: pgaA
+      id: b1024
   predicate: decreases
   object:
     kind: phenotype
@@ -1426,6 +1460,7 @@ claims:
   object:
     kind: rna
     label: csgD
+    id: b1040
   direction: 'null'
   context_id: ctx_bl21
   claim_type: qualitative_result
@@ -1449,6 +1484,7 @@ claims:
     entity:
       kind: gene
       label: rybB
+      id: rybB
   notes: csgD expression was not altered by RMF in the rybB-overexpressing strain.
 - claim_id: PMC13707543.c44
   subject:
@@ -1466,6 +1502,7 @@ claims:
   object:
     kind: rna
     label: csgD
+    id: b1040
   direction: 'null'
   context_id: ctx_bl21
   claim_type: qualitative_result
@@ -1506,6 +1543,7 @@ claims:
   object:
     kind: rna
     label: csgD
+    id: b1040
   direction: 'null'
   context_id: ctx_bl21
   claim_type: qualitative_result
@@ -1529,6 +1567,7 @@ claims:
     entity:
       kind: gene
       label: rybB
+      id: rybB
   notes: csgD expression was not altered by RMF in the delta-rybB strain.
 - claim_id: PMC13707543.c46
   subject:
@@ -1568,4 +1607,5 @@ claims:
     entity:
       kind: gene
       label: csgD
+      id: b1040
   notes: Biofilm of the csgD-knockout strain was not affected by RMF.

@@ -494,6 +494,7 @@ claims:
   object:
     kind: pathway_or_process
     label: ATP-dependent protein folding chaperone
+    id: GO:0140662
   direction: present
   context_id: ctx2
   claim_type: qualitative_result

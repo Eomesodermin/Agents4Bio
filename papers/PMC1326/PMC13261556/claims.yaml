@@ -7,6 +7,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: The Keio BW25113 derivative has its endogenous ybjD gene replaced by a kanamycin-resistance
       cassette. This genomic deletion is distinct from the later plasmid-borne re-expression constructs.
   predicate: decreases
@@ -44,6 +45,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: The Keio BW25113 derivative has its endogenous ybjD gene replaced by a kanamycin-resistance
       cassette. This genomic deletion is distinct from the later plasmid-borne re-expression constructs.
   predicate: no_effect_on
@@ -80,6 +82,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: pBAD-driven full-length native E. coli YbjD coding sequence, residues 1-552, maintained in
       selected cultures. Expression is induced with the assay-specific arabinose regimen; no protein-expression
       fold is measured.
@@ -134,6 +137,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: pBAD-driven full-length native E. coli YbjD coding sequence, residues 1-552, maintained in
       selected cultures. Expression is induced with the assay-specific arabinose regimen; no protein-expression
       fold is measured.
@@ -188,6 +192,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: Deletion of the Toprim-encoding portion of the pBAD YbjD construct, leaving residues 1-377.
       This modifies the expressed plasmid coding sequence, not the already deleted endogenous locus.
   predicate: no_effect_on
@@ -245,6 +250,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: Deletion of the ATPase-encoding portion of the pBAD YbjD construct, leaving residues 378-552
       plus a start codon. This is a construct truncation, not a direct assay of catalytic ATPase necessity.
   predicate: increases
@@ -298,6 +304,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: Deletion of the ATPase-encoding portion of the pBAD YbjD construct, leaving residues 378-552
       plus a start codon. This is a construct truncation, not a direct assay of catalytic ATPase necessity.
   predicate: increases
@@ -351,6 +358,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: pBAD-driven native YbjD K35A Walker-A construct. The authors predict impaired ATP binding,
       but no current ATP-binding or ATPase assay validates that biochemical consequence.
   predicate: decreases
@@ -404,6 +412,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: pBAD-driven native YbjD K35A Walker-A construct. The authors predict impaired ATP binding,
       but no current ATP-binding or ATPase assay validates that biochemical consequence.
   predicate: decreases
@@ -457,6 +466,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: pBAD-driven full-length native E. coli YbjD coding sequence, residues 1-552, maintained in
       selected cultures. Expression is induced with the assay-specific arabinose regimen; no protein-expression
       fold is measured.
@@ -511,6 +521,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: pBAD-driven full-length native E. coli YbjD coding sequence, residues 1-552, maintained in
       selected cultures. Expression is induced with the assay-specific arabinose regimen; no protein-expression
       fold is measured.
@@ -565,6 +576,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: pBAD-driven full-length native E. coli YbjD coding sequence, residues 1-552, maintained in
       selected cultures. Expression is induced with the assay-specific arabinose regimen; no protein-expression
       fold is measured.
@@ -621,6 +633,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: pBAD-driven full-length native E. coli YbjD coding sequence, residues 1-552, maintained in
       selected cultures. Expression is induced with the assay-specific arabinose regimen; no protein-expression
       fold is measured.
@@ -677,6 +690,7 @@ claims:
     entity:
       kind: gene
       label: ybjD
+      id: b0876
     detail: K35A substitution in the plasmid-expressed YbjD Walker-A motif. Predicted loss of ATP binding
       is not directly measured, and no protein-level matching is reported.
   predicate: decreases

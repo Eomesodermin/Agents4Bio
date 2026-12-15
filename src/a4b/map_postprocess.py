@@ -146,7 +146,7 @@ _GREEK_REPLACEMENTS: tuple[tuple[str, str], ...] = (
 
 _ID_SUFFIX_RE = re.compile(
     r"^(?:ENS[A-Z]*G[0-9]+|AT[0-9A-Z]+G[0-9]+|Os[0-9]{2}g[0-9]+|ENSRNA[0-9]+|EPlORYSAT[0-9]+|FBgn[0-9]+|"
-    r"(?:MONDO|UBERON|PO|WBbt|CL|MP|CHEBI|NCBITaxon|OBI|EFO|GO|HP|DOID|UniProt):[A-Za-z0-9_.:-]+)$"
+    r"(?:MONDO|UBERON|PO|WBbt|CL|MP|CHEBI|MeSH|NCBITaxon|OBI|EFO|CHMO|STATO|NCIT|GO|HP|DOID|UniProt):[A-Za-z0-9_.:-]+)$"
 )
 _COMMON_TAXON_NAMES: dict[str, str] = {
     "NCBITaxon:9606": "Human",
@@ -1397,6 +1397,12 @@ def collect_unresolved_terms(
         b["occurrence_count"] += 1
         b["resolved_by_alias"] = b["resolved_by_alias"] or aliased
 
+    def _entity_taxon(ent: dict[str, Any], default_taxon: str | None) -> str | None:
+        raw = ent.get("taxon")
+        if isinstance(raw, str) and raw.strip() and raw != MIGRATION_MARKER:
+            return raw.strip()
+        return default_taxon
+
     for entry in entries:
         paper_doc = entry.get("paper") if isinstance(entry.get("paper"), dict) else {}
         if not include_non_reuse and str(paper_doc.get("access_status") or "") != "open_access_reuse":
@@ -1421,7 +1427,7 @@ def collect_unresolved_terms(
             if _is_unresolved_entity(ent):
                 lbl = ent.get("label") or ent.get("defined_as") or ent.get("description") or ent.get("id") or ""
                 if isinstance(lbl, str):
-                    _record(str(ent.get("kind") or ""), lbl, pid, taxon=default_taxon or ent.get("taxon"))
+                    _record(str(ent.get("kind") or ""), lbl, pid, taxon=_entity_taxon(ent, default_taxon))
         claims_doc = entry.get("claims") if isinstance(entry.get("claims"), dict) else {}
         for idx, claim in enumerate(claims_doc.get("claims") or ()):
             default_taxon = None
@@ -1438,7 +1444,7 @@ def collect_unresolved_terms(
                 if _is_unresolved_entity(ent):
                     lbl = ent.get("label") or ent.get("defined_as") or ent.get("description") or ent.get("id") or ""
                     if isinstance(lbl, str):
-                        _record(str(ent.get("kind") or ""), lbl, pid, taxon=default_taxon or ent.get("taxon"))
+                        _record(str(ent.get("kind") or ""), lbl, pid, taxon=_entity_taxon(ent, default_taxon))
 
     rows = [
         {

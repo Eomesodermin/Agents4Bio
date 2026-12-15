@@ -483,7 +483,7 @@
           "maxLength": 500
         },
         "assay": {
-          "description": "An OBI or EFO assay identifier, or UNRESOLVED:<words> as in version 0.1. Assays are not participants, and the note does not restate this field.",
+          "description": "An OBI, EFO, CHMO, STATO, or vetted NCIT assay/data-transformation identifier, or UNRESOLVED:<words> as in version 0.1. Assays are not participants, and the note does not restate this field.",
           "type": "string",
           "minLength": 1,
           "maxLength": 500
@@ -510,12 +510,8 @@
           "maxLength": 200
         },
         "variable": {
-          "description": "The perturbation the experiment applies. It carries its own delivery unless it repeats one of the perturbations of its context's model, whose delivery then applies; a drug given to a knockout mouse carries its own. a4b.schema_v02 checks this, since it reads the model and the context.",
+          "description": "The perturbation the experiment applies, either one perturbation ({action, entity, ...}) or multiple co-applied perturbations ({components: [...]}). It carries its own delivery unless it repeats perturbations of its context's model, whose delivery then applies; a4b.schema_v02 checks this, since it reads the model and the context.",
           "type": "object",
-          "required": [
-            "action",
-            "entity"
-          ],
           "additionalProperties": false,
           "properties": {
             "action": {
@@ -523,6 +519,16 @@
             },
             "entity": {
               "$ref": "claims.schema.json#/$defs/entity"
+            },
+            "components": {
+              "description": "Multiple perturbation components applied together in one experiment (such as co-transfected expression plasmids), each {action, entity, detail?, dose?, time?}.",
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 50,
+              "items": {
+                "$ref": "claims.schema.json#/$defs/perturbation"
+              },
+              "x-reason": "components holds at least one perturbation"
             },
             "detail": {
               "$ref": "claims.schema.json#/$defs/perturbation/properties/detail"
@@ -536,6 +542,29 @@
             "delivery": {
               "$ref": "#/$defs/delivery"
             }
+          },
+          "if": {
+            "required": [
+              "components"
+            ]
+          },
+          "then": {
+            "properties": {
+              "action": {
+                "not": {},
+                "x-reason": "each entry in components carries its own action; omit top-level action when components is set"
+              },
+              "entity": {
+                "not": {},
+                "x-reason": "use either entity for one perturbation or components for multiple perturbations"
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "action",
+              "entity"
+            ]
           },
           "allOf": [
             {

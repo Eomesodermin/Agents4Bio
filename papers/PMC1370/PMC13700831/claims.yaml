@@ -3199,6 +3199,7 @@ claims:
   object:
     kind: pathway_or_process
     label: ion binding
+    id: GO:0043167
   predicate: enriched_in
   direction: increase
   asserted_strength: associational

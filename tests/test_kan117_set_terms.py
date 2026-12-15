@@ -1416,14 +1416,26 @@ def mini_built_inputs(tmp_path_factory):
         "mp.obo": ("MP:0000001", "test phenotype", ""),
         "obi.obo": ("OBI:0000001", "test assay", "is_a: OBI:0000070"),
         "efo.obo": ("EFO:0000001", "test efo assay", "is_a: OBI:0000070"),
+        "chmo.obo": ("CHMO:0001736", "gas chromatography-flame ionisation detection", "is_a: OBI:0000070"),
     }.items():
         plain(fname, [obo.format(id=tid, name=lbl, extra=extra)])
+    (raw / "stato").mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(raw / "stato" / "2026-04-20.zip", "w") as z:
+        z.writestr("2026-04-20/stato.obo", obo.format(id="STATO:0000108", name="linear regression for analysis of continuous dependent variable", extra="is_a: OBI:0200000"))
+    (raw / "ncit").mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(raw / "ncit" / "Thesaurus_26.11e.FLAT.zip", "w") as z:
+        z.writestr("Thesaurus.txt", "C19815\thttp://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C19815\tC19770\tTdT-Mediated dUTP Nick End Labeling Assay|TUNEL Assay\tA method to detect apoptosis.\tTdT-Mediated dUTP Nick End Labeling Assay\t\tLaboratory Procedure\tCTRP\n")
+    (raw / "mesh").mkdir(parents=True, exist_ok=True)
+    with gzip.open(raw / "mesh" / "desc2026.gz", "wt", encoding="utf-8") as f:
+        f.write('<DescriptorRecordSet><DescriptorRecord><DescriptorUI>D008062</DescriptorUI><DescriptorName><String>Lipofuscin</String></DescriptorName><ConceptList><Concept><TermList><Term><String>Lipofuscin</String></Term></TermList></Concept></ConceptList></DescriptorRecord></DescriptorRecordSet>\n')
     gz(
         "chebi.obo.gz",
         [
             obo.format(id="CHEBI:1", name="test chemical", extra="subset: 3:STAR"),
             "[Term]\nid: CHEBI:5298\nname: genipin\nsubset: 2:STAR\n",
             "[Term]\nid: CHEBI:95010\nname: VER155008\nsubset: 2:STAR\n",
+            "[Term]\nid: CHEBI:135005\nname: milnacipran\nsubset: 2:STAR\n",
+            "[Term]\nid: CHEBI:136040\nname: levomilnacipran\nsubset: 2:STAR\n",
         ],
     )
 
@@ -1518,7 +1530,7 @@ def test_builder_parses_set_sources_and_records_unmapped_member_exclusions(mini_
     assert any(k.startswith("complex_portal:") for k in excl_keys), excl_keys
     assert any(k.startswith("goa_human:") for k in excl_keys), excl_keys
     assert any(k.startswith("reactome_gmt:") for k in excl_keys), excl_keys
-    assert "goa_human: GO term obsolete or absent from kept BP/CC subset" in excl_keys
+    assert "goa_human: GO term obsolete or absent from kept GO subset" in excl_keys
     assert "reactome_gmt: ambiguous gene synonym shared by multiple reference genes" in excl_keys
     assert "ensembl_uniprot_human: gene not in Ensembl 116 GTF" in excl_keys
 

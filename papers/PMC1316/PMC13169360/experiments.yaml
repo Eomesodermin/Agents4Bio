@@ -14,11 +14,13 @@ models:
     entity:
       kind: gene
       label: pcp1
+      id: SPAC6G9.06c
     detail: Endogenous pcp1-mCherry:natMX6 spindle-pole-body marker in the source genotype.
   - action: other
     entity:
       kind: gene
       label: atb2
+      id: SPBC800.05c
     detail: The source lists the inherited aurR-pnda3-mCherry-atb2 spindle-marker cassette. It is not
       described as an endogenous atb2 tag, and no expression fold change is measured.
   delivery:
@@ -37,17 +39,20 @@ models:
     entity:
       kind: gene
       label: pcp1
+      id: SPAC6G9.06c
     detail: Endogenous pcp1-mCherry:natMX6 spindle-pole-body marker in the source genotype.
   - action: other
     entity:
       kind: gene
       label: atb2
+      id: SPBC800.05c
     detail: The source lists the inherited aurR-pnda3-mCherry-atb2 spindle-marker cassette. It is not
       described as an endogenous atb2 tag, and no expression fold change is measured.
   - action: knockout
     entity:
       kind: gene
       label: cmp7
+      id: SPBC1604.18c
     detail: Native cmp7::hygMX6 deletion in NASP616; the matched reporter control NASP617 retains cmp7.
   delivery:
     mode: in_culture
@@ -59,6 +64,7 @@ models:
     entity:
       kind: gene
       label: fta3
+      id: SPBP8B7.12c
     detail: NASP56 carries endogenous fta3-mEGFP:kanMX6, as listed in Table 1. It is the shared-pad molecular
       fluorescence standard from prior work; no new Fta3 biological effect is tested.
   delivery:
@@ -143,6 +149,7 @@ experiments:
     entity:
       kind: gene
       label: cmp7
+      id: SPBC1604.18c
     detail: Native cmp7::hygMX6 deletion in NASP616; the matched reporter control NASP617 retains cmp7.
   locator: Figure 1A-B; live-cell fluorescence microscopy; Table 1. NASP616 cmp7 deletion is compared
     with NASP617 under the same tagged-protein imaging workflow. Widefield/deconvolved images score Alx1

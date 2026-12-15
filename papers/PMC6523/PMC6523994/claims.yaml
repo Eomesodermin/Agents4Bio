@@ -1551,6 +1551,7 @@ claims:
     object:
       kind: pathway_or_process
       label: "antioxidant activity"
+      id: GO:0016209
     direction: present
     context_id: ctx_root_hair
     conditions:
@@ -1586,6 +1587,7 @@ claims:
     object:
       kind: pathway_or_process
       label: "peroxidase activity"
+      id: GO:0004601
     direction: present
     context_id: ctx_root_hair
     conditions:

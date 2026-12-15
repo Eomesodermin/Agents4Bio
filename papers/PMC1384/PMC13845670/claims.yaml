@@ -9,6 +9,7 @@ claims:
   object:
     kind: gene
     label: byr4
+    id: SPAC222.10c
   direction: present
   context_id: dna_ts11
   claim_type: qualitative_result
@@ -38,6 +39,7 @@ claims:
   object:
     kind: gene
     label: byr4
+    id: SPAC222.10c
   direction: present
   context_id: dna_ts15
   claim_type: qualitative_result
@@ -65,6 +67,7 @@ claims:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts11, L661F; printed nucleotide change C1981T. No additional reference-coordinate convention
       or functional-null state is inferred.
   predicate: no_effect_on
@@ -102,6 +105,7 @@ claims:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts15, W655R plus Q665-stop replacing the last amino acid. T1963C is printed; the stop-codon
       nucleotide change is not supplied.
   predicate: decreases
@@ -152,6 +156,7 @@ claims:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts15, W655R plus Q665-stop replacing the last amino acid. T1963C is printed; the stop-codon
       nucleotide change is not supplied.
   predicate: decreases
@@ -204,6 +209,7 @@ claims:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts11, L661F; printed nucleotide change C1981T. No additional reference-coordinate convention
       or functional-null state is inferred.
   predicate: increases
@@ -244,6 +250,7 @@ claims:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts15, W655R plus Q665-stop replacing the last amino acid. T1963C is printed; the stop-codon
       nucleotide change is not supplied.
   predicate: no_effect_on
@@ -282,6 +289,7 @@ claims:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts15, W655R plus Q665-stop replacing the last amino acid. T1963C is printed; the stop-codon
       nucleotide change is not supplied.
   predicate: increases
@@ -475,6 +483,7 @@ claims:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts15, W655R plus Q665-stop replacing the last amino acid. T1963C is printed; the stop-codon
       nucleotide change is not supplied.
   predicate: increases
@@ -567,6 +576,7 @@ claims:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts11, L661F; printed nucleotide change C1981T. No additional reference-coordinate convention
       or functional-null state is inferred.
   predicate: increases
@@ -605,6 +615,7 @@ claims:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts11, L661F; printed nucleotide change C1981T. No additional reference-coordinate convention
       or functional-null state is inferred.
   predicate: decreases
@@ -702,6 +713,7 @@ claims:
     entity:
       kind: gene
       label: byr4
+      id: SPAC222.10c
     detail: byr4-ts11, L661F; printed nucleotide change C1981T. No additional reference-coordinate convention
       or functional-null state is inferred.
   predicate: decreases

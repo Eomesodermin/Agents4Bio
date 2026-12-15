@@ -621,7 +621,7 @@ experiments:
       mode: in_culture
 - experiment_id: e_f2e
   locator: Figure 2E
-  assay: UNRESOLVED:fluorescence recovery after photobleaching
+  assay: CHMO:0000065
   design: controlled_laboratory_experiment
   context_id: ctx_hela
   reported_n: 3

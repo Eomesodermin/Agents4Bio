@@ -29,6 +29,15 @@ taxon_aliases:
 - taxon: NCBITaxon:4530
   species: rice
   note: NCBITaxon:4530 is the species Oryza sativa; the rice gene table (IRGSP-1.0) sits under Oryza sativa Japonica Group (NCBITaxon:39947), so it is read as that taxon.
+- taxon: NCBITaxon:284812
+  species: fission_yeast
+  note: NCBITaxon:284812 is the strain Schizosaccharomyces pombe 972h-; the fission yeast gene table sits under the species NCBITaxon:4896, so it is read as that taxon.
+- taxon: NCBITaxon:83333
+  species: e_coli
+  note: NCBITaxon:83333 is the strain Escherichia coli K-12; the E. coli gene table sits under the species NCBITaxon:562, so it is read as that species.
+- taxon: NCBITaxon:511145
+  species: e_coli
+  note: NCBITaxon:511145 is the substrain Escherichia coli str. K-12 substr. MG1655; the E. coli gene table sits under the species NCBITaxon:562, so it is read as that species.
 species:
 - key: human
   taxon: NCBITaxon:9606
@@ -246,6 +255,44 @@ species:
     source: Ensembl Genomes Pan Compara
     release: Ensembl Genomes 63
     urls: ['https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/pan_ensembl/tsv/ensembl-compara/homologies/homo_sapiens/Compara.116.protein_default.homologies.tsv.gz']
+- key: fission_yeast
+  taxon: NCBITaxon:4896
+  scientific_name: Schizosaccharomyces pombe
+  ensembl_name: schizosaccharomyces_pombe
+  core: false
+  assembly: ASM294v2
+  release: Ensembl Genomes 63
+  provider: ensembl_fungi
+  gtf: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/fungi/gtf/schizosaccharomyces_pombe/Schizosaccharomyces_pombe.ASM294v2.63.gtf.gz
+  uniprot: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/fungi/tsv/schizosaccharomyces_pombe/Schizosaccharomyces_pombe.ASM294v2.63.uniprot.tsv.gz
+  ncbi_gene_info: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Fungi/Schizosaccharomyces_pombe.gene_info.gz
+  ncbi_id_from: [PomBase]
+  ncbi_nomenclature_xrefs: [PomBase]
+  licence_checked: '2026-12-13'
+  licence_note: Gene set imported by Ensembl Fungi from PomBase (https://www.pombase.org/), whose curated data are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); redistributed by Ensembl Fungi under its disclaimer.
+  orthologs:
+    source: Ensembl Genomes Pan Compara
+    release: Ensembl Genomes 63
+    urls: ['https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/pan_ensembl/tsv/ensembl-compara/homologies/homo_sapiens/Compara.116.protein_default.homologies.tsv.gz']
+- key: e_coli
+  taxon: NCBITaxon:562
+  scientific_name: Escherichia coli
+  ensembl_name: escherichia_coli_str_k_12_substr_mg1655_gca_000005845
+  core: false
+  assembly: ASM584v2
+  release: Ensembl Genomes 63
+  provider: ensembl_bacteria
+  gtf: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/bacteria/gtf/bacteria_0_collection/escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845.ASM584v2.63.gtf.gz
+  uniprot: https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/bacteria/tsv/bacteria_0_collection/escherichia_coli_str_k_12_substr_mg1655_gca_000005845/Escherichia_coli_str_k_12_substr_mg1655_gca_000005845.ASM584v2.63.uniprot.tsv.gz
+  ncbi_gene_info: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Archaea_Bacteria/Escherichia_coli_str._K-12_substr._MG1655.gene_info.gz
+  ncbi_id_from: locus_tag
+  ncbi_nomenclature_xrefs: [ECOCYC]
+  licence_checked: '2026-12-14'
+  licence_note: Gene set imported by Ensembl Bacteria from INSDC/ENA (U00096.3 / GCA_000005845.2, University of Wisconsin E. coli Genome Project; public INSDC/ENA sequence and annotation record with no reuse restrictions); redistributed by Ensembl Bacteria under its disclaimer.
+  orthologs:
+    source: Ensembl Genomes Pan Compara
+    release: Ensembl Genomes 63
+    urls: ['https://ftp.ensemblgenomes.ebi.ac.uk/pub/release-63/pan_ensembl/tsv/ensembl-compara/homologies/homo_sapiens/Compara.116.protein_default.homologies.tsv.gz']
 set_sources:
   famplex:
     release: '0.0.5'

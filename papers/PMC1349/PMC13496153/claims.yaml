@@ -1053,6 +1053,7 @@ claims:
   object:
     kind: measured_outcome
     label: catalase activity
+    id: GO:0004096
     measures:
       kind: protein
       label: catalase
@@ -1088,6 +1089,7 @@ claims:
   object:
     kind: measured_outcome
     label: catalase activity
+    id: GO:0004096
     measures:
       kind: protein
       label: catalase
@@ -1326,6 +1328,7 @@ claims:
   object:
     kind: pathway_or_process
     label: ubiquitin-protein transferase activity
+    id: GO:0004842
   direction: present
   context_id: ctx_dbdb
   comparison:

@@ -73,7 +73,7 @@ VALID_LICENCE_LAYERS = ("open_core", "share_alike", "restricted", "unreviewed")
 SET_MEMBER_COLS = ["set_id", "gene_id", "member_role", "stoichiometry", "source", "release", "licence", "licence_layer"]
 INDEX_FORMAT = "8"
 _LAYER_RANK = {k: i for i, k in enumerate(VALID_LICENCE_LAYERS)}
-_SET_TERM_TYPES = frozenset({"complex", "protein_family", "pathway_or_process", "cellular_component"})
+_SET_TERM_TYPES = frozenset({"complex", "protein_family", "pathway_or_process", "cellular_component", "molecular_function"})
 _LINK_KINDS = frozenset({"equivalence", "go_annotation"})
 PARENT_RELATIONS = frozenset({"is_a", "part_of"})
 DEFAULT_ANCESTOR_MAX_DEPTH = 64
@@ -257,6 +257,10 @@ CURATED_SYNONYM_BLOCKLIST = frozenset({
     "unknown",
 })
 _GENE_TYPES = frozenset({"gene", "rna", "protein"})
+_CORPUS_PREFERRED_ASSAY_BY_LABEL: dict[str, str] = {
+    "confocal microscopy": "OBI:0003857",
+    "surface plasmon resonance": "OBI:0000923",
+}
 
 
 def _normalize_synonym_guard(value: str) -> str:
@@ -620,7 +624,7 @@ def _load_set_members(conn: sqlite3.Connection, registry_dir: Path, block: dict 
             "LEFT JOIN terms s ON s.id = sm.set_id "
             "LEFT JOIN terms g ON g.id = sm.gene_id "
             "WHERE s.id IS NULL OR g.id IS NULL OR g.type != 'gene' "
-            "OR s.type NOT IN ('complex', 'protein_family', 'pathway_or_process', 'cellular_component') "
+            "OR s.type NOT IN ('complex', 'protein_family', 'pathway_or_process', 'cellular_component', 'molecular_function') "
             "LIMIT 5"
         ).fetchall()
         if bad_refs:
@@ -1235,6 +1239,7 @@ class Registry:
         self._gene_table_taxa_set_cache: frozenset[str] | None = None
         self._taxonomy_loaded_cache: bool | None = None
         self._has_term_parents_table_cache: bool | None = None
+        self._data_transformation_ids_cache: frozenset[str] | None = None
         self.v1_snapshot_sha256 = v1_sha256
         self._label_conflicts = {
             tid for tid, t in self._seed.items()
@@ -1272,6 +1277,7 @@ class Registry:
         self._taxonomy_loaded_cache = None
         self._curated_synonyms_cache = None
         self._has_term_parents_table_cache = None
+        self._data_transformation_ids_cache = None
         self._mondo_exact_synonyms_cache = None
         self._viridiplantae_ranges_cache = _UNSET
         self._has_taxon_parent_edges_cache = None
@@ -1686,7 +1692,10 @@ class Registry:
                     if _accept(term):
                         matched[tid] = term
 
-        out = sorted(matched.values(), key=lambda t: str(t.get("id", "")))
+        out = sorted(
+            matched.values(),
+            key=lambda t: (self._assay_source_tier(str(t.get("id", "")), t.get("type")), str(t.get("id", ""))),
+        )
         cache[cache_key] = copy.deepcopy(out)
         if len(cache) > self._LOOKUP_CACHE_MAXSIZE:
             cache.popitem(last=False)
@@ -1772,7 +1781,64 @@ class Registry:
             raise ValueError(f"kind must be one of {', '.join(valid)}, got {bad[0]!r}")
         return kinds
 
-    def _type_tier(self, term_id: str) -> int:
+    def _data_transformation_ids(self) -> frozenset[str]:
+        """Return OBI:0200000 data-transformation descendants not also under wet-lab OBI:0000070."""
+        if self._data_transformation_ids_cache is not None:
+            return self._data_transformation_ids_cache
+        if not self._has_term_parents_table():
+            self._data_transformation_ids_cache = frozenset()
+            return self._data_transformation_ids_cache
+
+        def _walk_desc(root: str) -> set[str]:
+            seen = {root}
+            frontier = [root]
+            while frontier:
+                nxt: list[str] = []
+                for i in range(0, len(frontier), 400):
+                    chunk = frontier[i : i + 400]
+                    marks = ",".join("?" * len(chunk))
+                    for (cid,) in self._db.execute(
+                        f"SELECT child_id FROM term_parents WHERE parent_id IN ({marks}) AND relation = 'is_a'",
+                        chunk,
+                    ):
+                        if cid not in seen:
+                            seen.add(cid)
+                            nxt.append(cid)
+                frontier = nxt
+            return seen
+
+        dt_ids = {tid for tid in _walk_desc("OBI:0200000") if tid.startswith("OBI:")}
+        if dt_ids:
+            dt_ids -= _walk_desc("OBI:0000070")
+        self._data_transformation_ids_cache = frozenset(dt_ids)
+        return self._data_transformation_ids_cache
+
+    def _assay_source_tier(self, term_id: str, term_type: str | None = None) -> int:
+        """Rank canonical wet-lab OBI/EFO assays (0) ahead of OBI:0200000 data transformations (1) and CHMO/STATO/NCIT (2)."""
+        if term_type is not None and term_type != "assay":
+            return 0
+        if term_id.startswith(("CHMO:", "STATO:", "NCIT:")):
+            return 2
+        if term_id.startswith("OBI:"):
+            if self._has_term_parents_table():
+                return 1 if term_id in self._data_transformation_ids() else 0
+            return 1 if term_id.startswith("OBI:0200") else 0
+        return 0
+
+    def preferred_assay_for_label(self, label: str) -> dict[str, Any] | None:
+        """Return the corpus-preferred canonical assay term for an ambiguous bare label, if available."""
+        if not isinstance(label, str):
+            return None
+        key = normalize_primary_label(label).casefold()
+        tid = _CORPUS_PREFERRED_ASSAY_BY_LABEL.get(key)
+        if tid is None:
+            return None
+        term = self.get(tid)
+        if term is None or term.get("obsolete") or term.get("type") != "assay":
+            return None
+        return term
+
+    def _type_and_assay_tier(self, term_id: str) -> tuple[int, int]:
         seed = self._seed.get(term_id)
         if seed is not None:
             ttype = seed["type"]
@@ -1780,10 +1846,15 @@ class Registry:
             row = self._db.execute("SELECT type FROM terms WHERE id = ?", (term_id,)).fetchone()
             ttype = row[0] if row else ""
         if ttype == "cell_line":
-            return 2
+            return 2, 0
         if ttype in _SET_TERM_TYPES or ttype == "trait":
-            return 1
-        return 0
+            return 1, 0
+        if ttype == "assay":
+            return 0, self._assay_source_tier(term_id, "assay")
+        return 0, 0
+
+    def _type_tier(self, term_id: str) -> int:
+        return self._type_and_assay_tier(term_id)[0]
 
     def _db_rank(self, rank: int, q: str, taxon: str | None, limit: int,
                  kinds: tuple[str, ...] | None = None) -> list[tuple[str, int, str | None, int]]:
@@ -1806,13 +1877,20 @@ class Registry:
             tx_rank_params = [taxon]
         kind_sql = f" AND t.type IN ({','.join('?' * len(kinds))})" if kinds else ""
         tier_expr = (
-            "CASE WHEN t.type IN ('complex','protein_family','pathway_or_process','cellular_component','trait') THEN 1 "
+            "CASE WHEN t.type IN ('complex','protein_family','pathway_or_process','cellular_component','molecular_function','trait') THEN 1 "
             "WHEN t.type = 'cell_line' THEN 2 ELSE 0 END"
         )
+        assay_tier_expr = (
+            "CASE WHEN t.type != 'assay' THEN 0 "
+            "WHEN t.id LIKE 'CHMO:%' OR t.id LIKE 'STATO:%' OR t.id LIKE 'NCIT:%' THEN 2 "
+            "ELSE 0 END"
+        )
         grp_expr = "CASE WHEN t.type = 'gene' THEN t.taxon ELSE NULL END"
+        order_expr = "atr, n, tx_rank, tr, id" if (kinds == ("assay",) and rank >= PREFIX) else "n, tx_rank, tr, atr, id"
         sql = (f"SELECT id, n, grp, tx_rank FROM (SELECT id, n, grp, tx_rank, row_number() OVER "
-               f"(PARTITION BY grp ORDER BY n, tx_rank, tr, id) AS r FROM (SELECT t.id AS id, {grp_expr} AS grp, "
-               f"{tx_rank_sql} AS tx_rank, {tier_expr} AS tr, min(length(k.key)) AS n FROM {src} JOIN terms t ON t.seq = k.seq "
+               f"(PARTITION BY grp ORDER BY {order_expr}) AS r FROM (SELECT t.id AS id, {grp_expr} AS grp, "
+               f"{tx_rank_sql} AS tx_rank, {tier_expr} AS tr, {assay_tier_expr} AS atr, min(length(k.key)) AS n "
+               f"FROM {src} JOIN terms t ON t.seq = k.seq "
                f"WHERE {where}{taxon_sql}{kind_sql} GROUP BY t.id)) WHERE r <= ?")
         params = [*tx_rank_params, *args, *taxon_params, *(kinds or ()), limit]
         return [(r[0], r[1], r[2], r[3]) for r in self._db_rank_exec(sql, params)]
@@ -1932,12 +2010,26 @@ class Registry:
             if len(found) >= limit and rank >= EXACT_AMBIGUOUS_SYNONYM:
                 unsearched = [r for r in levels[i + 1:] if self._has_other(r, q, taxon, set(found), kinds)]
                 break
-        ranked = sorted(found, key=lambda t: (*found[t], self._type_tier(t), t))
+        if kinds == ("assay",):
+            def _rank_key(t: str) -> tuple[Any, ...]:
+                r, n, tx_rank = found[t]
+                tt, at = self._type_and_assay_tier(t)
+                return (r, at, n, tx_rank, tt, t) if r >= PREFIX else (r, n, tx_rank, tt, at, t)
+            ranked = sorted(found, key=_rank_key)
+        else:
+            ranked = sorted(found, key=lambda t: (*found[t], *self._type_and_assay_tier(t), t))
         if taxon:
             out_ids = ranked[:limit]
         else:
             out_ids = self._one_per_species_first(ranked, group, limit)
-        if len(out_ids) < len(found) or overflow or unsearched:
+        if kinds is None or "assay" in kinds:
+            pref = self.preferred_assay_for_label(q)
+            if pref is not None and self._term_taxon_matches(pref.get("taxon"), taxon):
+                pref_id = pref["id"]
+                group.setdefault(pref_id, None)
+                if not out_ids or out_ids[0] != pref_id:
+                    out_ids = [pref_id, *(tid for tid in out_ids if tid != pref_id)][:limit]
+        if len(out_ids) < len(found) or any(tid not in out_ids for tid in found) or overflow or unsearched:
             shown = {group[t] for t in out_ids}
             missed = [self.get(t)["name"] for t in self.gene_table_taxa()
                       if any(group[c] == t for c in found) and t not in shown]
@@ -2622,7 +2714,7 @@ class Registry:
         allowed_layers: Iterable[str] | None = None,
     ) -> list[dict[str, Any]]:
         """Canonical gene members of a set term (`complex`, `protein_family`, `pathway_or_process`,
-        `cellular_component`). Without `taxon` (or when `taxon` is the ortholog reference species, human), returns
+        `cellular_component`, `molecular_function`). Without `taxon` (or when `taxon` is the ortholog reference species, human), returns
         the reference Ensembl gene members directly. With another listed species `taxon`, joins through Ensembl
         Compara orthologs in `registry_v1.sqlite` to return that species' orthologous member genes alongside their
         canonical human counterpart and ortholog confidence grade."""

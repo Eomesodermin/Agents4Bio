@@ -13,10 +13,10 @@ from a4b._cli._common import CommandSpec
 def _add_ingest_table(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
     p_it = sub.add_parser(
         "ingest-table",
-        help="Run Stage 1 declarative table ingest (CSV/TSV/XLSX) and emit canonical SHA-256 fingerprints",
+        help="Run Stage 1 declarative table ingest (CSV/TSV/XLSX/IPYNB) and emit canonical SHA-256 fingerprints",
     )
     p_it.add_argument("spec_yaml", help="YAML file containing a declarative Stage 1 table_spec")
-    p_it.add_argument("input_file", help="Local table file (.csv, .tsv, .txt, .xlsx, .gz, .zip)")
+    p_it.add_argument("input_file", help="Local table file (.csv, .tsv, .txt, .xlsx, .ipynb, .gz, .zip)")
     p_it.add_argument("--claim-evidence", default=None, help="Optional YAML file listing claim_evidence[] rows")
     p_it.add_argument("--out", default=None, help="Optional path to write the resulting table record YAML")
     return p_it

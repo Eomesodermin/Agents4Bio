@@ -2581,6 +2581,7 @@ claims:
   object:
     kind: measured_outcome
     label: catalase activity
+    id: GO:0004096
   direction: decrease
   context_id: ctx_wt
   claim_type: qualitative_result
@@ -2614,6 +2615,7 @@ claims:
   object:
     kind: measured_outcome
     label: catalase activity
+    id: GO:0004096
   direction: increase
   context_id: ctx_ko
   claim_type: qualitative_result
@@ -2667,6 +2669,7 @@ claims:
   object:
     kind: measured_outcome
     label: catalase activity
+    id: GO:0004096
   direction: increase
   context_id: ctx_wt
   claim_type: qualitative_result
@@ -6299,6 +6302,7 @@ claims:
   object:
     kind: measured_outcome
     label: catalase activity
+    id: GO:0004096
   direction: decrease
   context_id: ctx_mle
   claim_type: qualitative_result
@@ -6336,6 +6340,7 @@ claims:
   object:
     kind: measured_outcome
     label: catalase activity
+    id: GO:0004096
   direction: increase
   context_id: ctx_mle
   claim_type: qualitative_result
@@ -8152,6 +8157,7 @@ claims:
   object:
     kind: measured_outcome
     label: catalase activity
+    id: GO:0004096
   direction: increase
   context_id: ctx_mle_oe
   claim_type: qualitative_result
@@ -8199,6 +8205,7 @@ claims:
   object:
     kind: measured_outcome
     label: catalase activity
+    id: GO:0004096
   direction: decrease
   context_id: ctx_mle_oe
   claim_type: qualitative_result

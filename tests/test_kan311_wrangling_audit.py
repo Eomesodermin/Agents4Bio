@@ -5,7 +5,9 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -1890,3 +1892,362 @@ def test_kan311_r5_f4_human_pr_trailers_still_refuse_self_audit(tmp_path: Path) 
         remote_url=str(remote), allow_local_remote=True, stage_runner=_stub_ssa_stage,
     )
     assert chk_ind is not None and chk_ind["verdict"] == "flag"
+
+
+def _commit_with_ident(
+    repo: Path,
+    msg: str,
+    *,
+    author_name: str,
+    author_email: str,
+    committer_name: str | None = None,
+    committer_email: str | None = None,
+) -> str:
+    env = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": author_name,
+        "GIT_AUTHOR_EMAIL": author_email,
+        "GIT_COMMITTER_NAME": committer_name or author_name,
+        "GIT_COMMITTER_EMAIL": committer_email or author_email,
+    }
+    subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", msg], env=env, check=True)
+    return run_git(repo, "rev-parse", "HEAD")
+
+
+@pytest.mark.parametrize(
+    ("codeowners_text", "author_name", "author_email", "committer_name", "committer_email", "add_by_pr", "expected_ind"),
+    [
+        ("/src/ @Harlan144\n", "Harlan Stevens", "27825556+Harlan144@users.noreply.github.com", None, None, True, "merge"),
+        ("/src/ @Harlan144\n", "Harlan Stevens", "27825556+Harlan144@users.noreply.github.com", "GitHub", "@".join(("noreply", "github.com")), True, "merge"),
+        ("/src/ @alice-maint # lead\n/org/ @myorg/team\n", "Alice", "alice-maint@users.noreply.github.com", None, None, True, "merge"),
+        ("/src/ @Harlan144\n", "Harlan Stevens", "27825556+Harlan144@users.noreply.github.com", None, None, False, "merge"),
+        ("/src/ @Harlan144\n", "Test Bot", "user@example.org", None, None, True, "flag"),
+        ("/src/ @Harlan144\n", "Harlan144", "user@example.org", None, None, True, "flag"),
+        ("/src/ @Harlan144\n", "carol-fixer", "505+carol-fixer@users.noreply.github.com", "Harlan Stevens", "27825556+Harlan144@users.noreply.github.com", True, "flag"),
+        ("/src/ @Harlan144\n", "bob-auditor", "42002+bob-auditor@users.noreply.github.com", "Harlan Stevens", "27825556+Harlan144@users.noreply.github.com", True, "fail"),
+        ("/src/ @Harlan144\n", "Harlan Stevens", "27825556+Harlan144@users.noreply.github.com", "Other", "username@example.org", True, "flag"),
+        ("/src/ @Harlan144\n", "Harlan Stevens", "9999999+Harlan144@users.noreply.github.com", None, None, True, "flag"),
+        (None, "Harlan Stevens", "27825556+Harlan144@users.noreply.github.com", None, None, True, "flag"),
+    ],
+)
+def test_kan342_item72a_direct_maintainer_commits_and_fail_closed_cases(
+    tmp_path: Path,
+    codeowners_text: str | None,
+    author_name: str,
+    author_email: str,
+    committer_name: str | None,
+    committer_email: str | None,
+    add_by_pr: bool,
+    expected_ind: str,
+) -> None:
+    remote = init_git_repo(tmp_path / "remote")
+    if codeowners_text is not None:
+        (remote / ".github").mkdir(exist_ok=True)
+        (remote / ".github" / "CODEOWNERS").write_text(codeowners_text, encoding="utf-8")
+    pdir, samples_path = _make_paper_folder(remote, paper_contributor="alice-curator", dataset_id="GSE229549")
+    pdoc = yaml.safe_load((pdir / "paper.yaml").read_text(encoding="utf-8"))
+    pdoc["access_status"] = "open_access_reuse"
+    (pdir / "paper.yaml").write_text(yaml.safe_dump(pdoc, sort_keys=False), encoding="utf-8")
+    run_git(remote, "add", "papers", *([".github"] if codeowners_text is not None else []))
+    run_git(remote, "commit", "-q", "-m", "paper and codeowners")
+    paper_sha = run_git(remote, "rev-parse", "HEAD")
+
+    ds_dir = samples_path.parent
+    manifest_doc = {
+        "schema_version": "0.1",
+        "dataset_id": "GSE229549",
+        "sources": [{
+            "local_name": "samples.tsv",
+            "kind": "contributor_sample_sheet",
+            "url": None,
+            "sha256": compute_samples_sha256(samples_path),
+            "bytes": samples_path.stat().st_size,
+        }],
+    }
+    (ds_dir / "manifest.yaml").write_text(yaml.safe_dump(manifest_doc, sort_keys=False), encoding="utf-8")
+    run_git(remote, "add", "datasets")
+    pulls: dict[str, tuple[str, int]] = {paper_sha: ("alice-curator", 101)}
+    if add_by_pr:
+        run_git(remote, "commit", "-q", "-m", "add dataset")
+        ds_add_sha = run_git(remote, "rev-parse", "HEAD")
+        pulls[ds_add_sha] = ("dana-wrangler", 303)
+        samples_path.write_text(samples_path.read_text(encoding="utf-8") + "S3\tD3\tctrl\tfemale\tB2\n", encoding="utf-8")
+        manifest_doc["sources"][0]["sha256"] = compute_samples_sha256(samples_path)
+        manifest_doc["sources"][0]["bytes"] = samples_path.stat().st_size
+        (ds_dir / "manifest.yaml").write_text(yaml.safe_dump(manifest_doc, sort_keys=False), encoding="utf-8")
+        run_git(remote, "add", "datasets")
+        _commit_with_ident(
+            remote,
+            "direct sync commit",
+            author_name=author_name,
+            author_email=author_email,
+            committer_name=committer_name,
+            committer_email=committer_email,
+        )
+    else:
+        _commit_with_ident(
+            remote,
+            "seed dataset by maintainer",
+            author_name=author_name,
+            author_email=author_email,
+            committer_name=committer_name,
+            committer_email=committer_email,
+        )
+    main_sha = run_git(remote, "rev-parse", "HEAD")
+    cur_sha = compute_samples_sha256(samples_path)
+
+    h_ind, p_ind, f_ind = _stage_audit_pr(
+        remote, pdir, "sample_sheet_audits/bob-auditor.yaml",
+        _audit_payload(samples_sha256=cur_sha, contributor="bob-auditor", contributor_id=42002),
+        pr_num=101, branch="kan342-ind", base_sha=main_sha, author=("bob-auditor", 42002),
+    )
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", str(remote), str(clone)], check=True)
+    api_ind = _MultiPullGateAPI(clone, p_ind, f_ind, f_ind, pulls)
+    chk_ind = gate.run_check(
+        api_ind, clone, 101, "pull_request_target",
+        remote_url=str(remote), allow_local_remote=True, stage_runner=_stub_ssa_stage,
+    )
+    assert chk_ind is not None and chk_ind["verdict"] == expected_ind, chk_ind
+    if expected_ind == "merge":
+        res = gate.run_merge(
+            api_ind, clone, 101, h_ind, "pull_request_target",
+            remote_url=str(remote), allow_local_remote=True, refresh_main=False,
+        )
+        assert res["merged"] == "true"
+    else:
+        with pytest.raises(gate.GateError, match="could not be identified"):
+            gate.run_merge(
+                api_ind, clone, 101, h_ind, "pull_request_target",
+                remote_url=str(remote), allow_local_remote=True, refresh_main=False,
+            )
+
+
+def test_kan342_item72a_maintainer_self_audit_trailers_symlink_and_bad_pr_refused(tmp_path: Path) -> None:
+    remote = init_git_repo(tmp_path / "remote")
+    (remote / ".github").mkdir(exist_ok=True)
+    (remote / ".github" / "CODEOWNERS").write_text("/src/ @Harlan144\n", encoding="utf-8")
+    pdir, samples_path = _make_paper_folder(remote, paper_contributor="alice-curator", dataset_id="GSE229549")
+    pdoc = yaml.safe_load((pdir / "paper.yaml").read_text(encoding="utf-8"))
+    pdoc["access_status"] = "open_access_reuse"
+    (pdir / "paper.yaml").write_text(yaml.safe_dump(pdoc, sort_keys=False), encoding="utf-8")
+    run_git(remote, "add", "papers", ".github")
+    run_git(remote, "commit", "-q", "-m", "paper and codeowners")
+    paper_sha = run_git(remote, "rev-parse", "HEAD")
+
+    run_git(remote, "add", "datasets")
+    run_git(remote, "commit", "-q", "-m", "add dataset")
+    ds_sha = run_git(remote, "rev-parse", "HEAD")
+
+    samples_path.write_text(samples_path.read_text(encoding="utf-8") + "S3\tD3\tctrl\tfemale\tB2\n", encoding="utf-8")
+    run_git(remote, "add", "datasets")
+    maint_sha = _commit_with_ident(
+        remote, "maintainer hotfix",
+        author_name="Harlan Stevens", author_email="Harlan144@users.noreply.github.com",
+    )
+    cur_sha = compute_samples_sha256(samples_path)
+
+    # 1. Maintainer who made direct commit is still refused for self-audit
+    h_self, p_self, f_self = _stage_audit_pr(
+        remote, pdir, "sample_sheet_audits/harlan144.yaml",
+        _audit_payload(samples_sha256=cur_sha, contributor="Harlan144", contributor_id=27825556),
+        pr_num=102, branch="kan342-self", base_sha=maint_sha, author=("Harlan144", 27825556),
+    )
+    h_ind, p_ind, f_ind = _stage_audit_pr(
+        remote, pdir, "sample_sheet_audits/bob-auditor.yaml",
+        _audit_payload(samples_sha256=cur_sha, contributor="bob-auditor", contributor_id=42002),
+        pr_num=103, branch="kan342-ind", base_sha=maint_sha, author=("bob-auditor", 42002),
+    )
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", str(remote), str(clone)], check=True)
+    pulls = {paper_sha: ("alice-curator", 101), ds_sha: ("dana-wrangler", 303)}
+
+    api_self = _MultiPullGateAPI(clone, p_self, f_self, f_self, pulls)
+    chk_self = gate.run_check(
+        api_self, clone, 102, "pull_request_target",
+        remote_url=str(remote), allow_local_remote=True, stage_runner=_stub_ssa_stage,
+    )
+    assert chk_self is not None and chk_self["verdict"] == "fail"
+    with pytest.raises(gate.GateError, match="self-audit refused"):
+        gate.run_merge(
+            api_self, clone, 102, h_self, "pull_request_target",
+            remote_url=str(remote), allow_local_remote=True, refresh_main=False,
+        )
+
+    # 2. Forged/invalid bot PR on maint_sha must NOT fall back to maintainer exemption
+    bad_bot_pr = {
+        "user": {"login": gate.APP_BOT_LOGIN, "id": gate.APP_BOT_ID, "type": "Bot"},
+        "base": {"ref": "main"},
+        "head": {"ref": "not-batch-branch", "repo": {"full_name": "Harlan144/Agents4Bio"}},
+    }
+    api_bad_bot = _BatchAwareGateAPI(clone, p_ind, f_ind, f_ind, pulls, batch_commits={maint_sha: (555, bad_bot_pr)})
+    chk_bad_bot = gate.run_check(
+        api_bad_bot, clone, 103, "pull_request_target",
+        remote_url=str(remote), allow_local_remote=True, stage_runner=_stub_ssa_stage,
+    )
+    assert chk_bad_bot is not None and chk_bad_bot["verdict"] == "flag"
+
+    # 3. Symlinked .github/CODEOWNERS pointing to a valid CODEOWNERS target fails closed
+    sym_codeowners_target = tmp_path / "target_CODEOWNERS"
+    sym_codeowners_target.write_text("* @Harlan144\n", encoding="utf-8")
+    co_path = clone / ".github" / "CODEOWNERS"
+    co_path.unlink()
+    co_path.symlink_to(sym_codeowners_target)
+    assert gate._load_codeowners_maintainers(clone) == frozenset()
+    api_sym = _MultiPullGateAPI(clone, p_ind, f_ind, f_ind, pulls)
+    chk_sym = gate.run_check(
+        api_sym, clone, 103, "pull_request_target",
+        remote_url=str(remote), allow_local_remote=True, stage_runner=_stub_ssa_stage,
+    )
+    assert chk_sym is not None and chk_sym["verdict"] == "flag"
+    with pytest.raises(gate.GateError, match="could not be identified"):
+        gate.run_merge(
+            api_sym, clone, 103, h_ind, "pull_request_target",
+            remote_url=str(remote), allow_local_remote=True, refresh_main=False,
+        )
+
+    # 3b. Symlinked .github directory pointing to a directory containing CODEOWNERS fails closed
+    sym_gh_target = tmp_path / "target_github_dir"
+    sym_gh_target.mkdir()
+    (sym_gh_target / "CODEOWNERS").write_text("* @Harlan144\n", encoding="utf-8")
+    shutil.rmtree(clone / ".github")
+    (clone / ".github").symlink_to(sym_gh_target, target_is_directory=True)
+    assert gate._load_codeowners_maintainers(clone) == frozenset()
+    api_sym_dir = _MultiPullGateAPI(clone, p_ind, f_ind, f_ind, pulls)
+    chk_sym_dir = gate.run_check(
+        api_sym_dir, clone, 103, "pull_request_target",
+        remote_url=str(remote), allow_local_remote=True, stage_runner=_stub_ssa_stage,
+    )
+    assert chk_sym_dir is not None and chk_sym_dir["verdict"] == "flag"
+    with pytest.raises(gate.GateError, match="could not be identified"):
+        gate.run_merge(
+            api_sym_dir, clone, 103, h_ind, "pull_request_target",
+            remote_url=str(remote), allow_local_remote=True, refresh_main=False,
+        )
+
+    # 4. Direct maintainer commit with A4B contributor trailer fails closed
+    remote_tr = init_git_repo(tmp_path / "remote_tr")
+    (remote_tr / ".github").mkdir(exist_ok=True)
+    (remote_tr / ".github" / "CODEOWNERS").write_text("/src/ @Harlan144\n", encoding="utf-8")
+    pdir_tr, samples_tr = _make_paper_folder(remote_tr, paper_contributor="alice-curator", dataset_id="GSE229549")
+    pdoc_tr = yaml.safe_load((pdir_tr / "paper.yaml").read_text(encoding="utf-8"))
+    pdoc_tr["access_status"] = "open_access_reuse"
+    (pdir_tr / "paper.yaml").write_text(yaml.safe_dump(pdoc_tr, sort_keys=False), encoding="utf-8")
+    run_git(remote_tr, "add", "-A")
+    run_git(remote_tr, "commit", "-q", "-m", "base")
+    base_tr = run_git(remote_tr, "rev-parse", "HEAD")
+
+    samples_tr.write_text(samples_tr.read_text(encoding="utf-8") + "S3\tD3\tctrl\tfemale\tB2\n", encoding="utf-8")
+    run_git(remote_tr, "add", "datasets")
+    tr_sha = _commit_with_ident(
+        remote_tr, "sync\n\nA4B-Contributor-Id: 303\nA4B-Source-PR: #5\n",
+        author_name="Harlan Stevens", author_email="27825556+Harlan144@users.noreply.github.com",
+    )
+    sha_tr = compute_samples_sha256(samples_tr)
+    _, p_tr, f_tr = _stage_audit_pr(
+        remote_tr, pdir_tr, "sample_sheet_audits/bob-auditor.yaml",
+        _audit_payload(samples_sha256=sha_tr, contributor="bob-auditor", contributor_id=42002),
+        pr_num=104, branch="kan342-tr", base_sha=tr_sha, author=("bob-auditor", 42002),
+    )
+    clone_tr = tmp_path / "clone_tr"
+    subprocess.run(["git", "clone", "-q", str(remote_tr), str(clone_tr)], check=True)
+    api_tr = _MultiPullGateAPI(clone_tr, p_tr, f_tr, f_tr, {base_tr: ("alice-curator", 101)})
+    chk_tr = gate.run_check(
+        api_tr, clone_tr, 104, "pull_request_target",
+        remote_url=str(remote_tr), allow_local_remote=True, stage_runner=_stub_ssa_stage,
+    )
+    assert chk_tr is not None and chk_tr["verdict"] == "flag"
+
+
+@pytest.mark.parametrize("pr_kind", ["rebase_merged", "unmerged"])
+def test_kan342_item72a_rebase_merged_and_unmerged_prs_never_fallback_to_maintainer(
+    tmp_path: Path, pr_kind: str,
+) -> None:
+    remote = init_git_repo(tmp_path / "remote")
+    (remote / ".github").mkdir(exist_ok=True)
+    (remote / ".github" / "CODEOWNERS").write_text("* @Harlan144\n", encoding="utf-8")
+    pdir, samples_path = _make_paper_folder(remote, paper_contributor="alice-curator", dataset_id="GSE229549")
+    pdoc = yaml.safe_load((pdir / "paper.yaml").read_text(encoding="utf-8"))
+    pdoc["access_status"] = "open_access_reuse"
+    (pdir / "paper.yaml").write_text(yaml.safe_dump(pdoc, sort_keys=False), encoding="utf-8")
+    run_git(remote, "add", "papers", ".github")
+    run_git(remote, "commit", "-q", "-m", "paper and codeowners")
+    paper_sha = run_git(remote, "rev-parse", "HEAD")
+
+    ds_dir = samples_path.parent
+    manifest_doc = {
+        "schema_version": "0.1",
+        "dataset_id": "GSE229549",
+        "sources": [{
+            "local_name": "samples.tsv",
+            "kind": "contributor_sample_sheet",
+            "url": None,
+            "sha256": compute_samples_sha256(samples_path),
+            "bytes": samples_path.stat().st_size,
+        }],
+    }
+    (ds_dir / "manifest.yaml").write_text(yaml.safe_dump(manifest_doc, sort_keys=False), encoding="utf-8")
+    run_git(remote, "add", "datasets")
+    run_git(remote, "commit", "-q", "-m", "add dataset")
+    ds_add_sha = run_git(remote, "rev-parse", "HEAD")
+
+    samples_path.write_text(samples_path.read_text(encoding="utf-8") + "S3\tD3\tctrl\tfemale\tB2\n", encoding="utf-8")
+    manifest_doc["sources"][0]["sha256"] = compute_samples_sha256(samples_path)
+    manifest_doc["sources"][0]["bytes"] = samples_path.stat().st_size
+    (ds_dir / "manifest.yaml").write_text(yaml.safe_dump(manifest_doc, sort_keys=False), encoding="utf-8")
+    run_git(remote, "add", "datasets")
+    commit1_sha = _commit_with_ident(
+        remote, "forged dataset edit in PR",
+        author_name="Harlan Stevens",
+        author_email="27825556+Harlan144@users.noreply.github.com",
+        committer_name="GitHub",
+        committer_email="@".join(("noreply", "github.com")),
+    )
+    if pr_kind == "rebase_merged":
+        (remote / "README.md").write_text("# updated\n", encoding="utf-8")
+        run_git(remote, "add", "README.md")
+        run_git(remote, "commit", "-q", "-m", "second commit in rebase PR")
+        commit2_sha = run_git(remote, "rev-parse", "HEAD")
+        pr_record = {
+            "number": 77,
+            "merged_at": "2026-12-01T00:00:00Z",
+            "merge_commit_sha": commit2_sha,
+            "user": {"login": "bob-auditor", "id": 42002},
+        }
+        base_sha = commit2_sha
+    else:
+        pr_record = {
+            "number": 78,
+            "merged_at": None,
+            "merge_commit_sha": None,
+            "user": {"login": "bob-auditor", "id": 42002},
+        }
+        base_sha = commit1_sha
+
+    cur_sha = compute_samples_sha256(samples_path)
+    h_ind, p_ind, f_ind = _stage_audit_pr(
+        remote, pdir, "sample_sheet_audits/bob-auditor.yaml",
+        _audit_payload(samples_sha256=cur_sha, contributor="bob-auditor", contributor_id=42002),
+        pr_num=105, branch="kan342-pr-guard", base_sha=base_sha, author=("bob-auditor", 42002),
+    )
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", str(remote), str(clone)], check=True)
+    pulls = {paper_sha: ("alice-curator", 101), ds_add_sha: ("dana-wrangler", 303)}
+
+    class _RawPullGateAPI(_MultiPullGateAPI):
+        def list_commit_pulls(self, commit_sha: str) -> list[dict[str, Any]]:
+            if commit_sha == commit1_sha:
+                return [pr_record]
+            return super().list_commit_pulls(commit_sha)
+
+    api = _RawPullGateAPI(clone, p_ind, f_ind, f_ind, pulls)
+    chk = gate.run_check(
+        api, clone, 105, "pull_request_target",
+        remote_url=str(remote), allow_local_remote=True, stage_runner=_stub_ssa_stage,
+    )
+    assert chk is not None and chk["verdict"] == "flag", chk
+    with pytest.raises(gate.GateError, match="could not be identified"):
+        gate.run_merge(
+            api, clone, 105, h_ind, "pull_request_target",
+            remote_url=str(remote), allow_local_remote=True, refresh_main=False,
+        )

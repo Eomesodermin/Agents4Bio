@@ -252,7 +252,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC13655216.e08
   locator: Figure 2J,K
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx_wt_mouse_tubule
   variable:

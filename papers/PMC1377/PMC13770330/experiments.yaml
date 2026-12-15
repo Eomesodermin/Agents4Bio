@@ -364,7 +364,7 @@ experiments:
       mode: in_culture
 - experiment_id: e16
   locator: Figure 4I-J
-  assay: UNRESOLVED:confocal microscopy
+  assay: OBI:0003857
   design: controlled_laboratory_experiment
   context_id: ctx1
   reported_n: not_reported
@@ -415,7 +415,7 @@ experiments:
       mode: in_culture
 - experiment_id: e19
   locator: Figure 4P-Q
-  assay: UNRESOLVED:confocal microscopy
+  assay: OBI:0003857
   design: controlled_laboratory_experiment
   context_id: ctx3
   reported_n: not_reported

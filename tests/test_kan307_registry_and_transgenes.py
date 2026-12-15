@@ -616,12 +616,14 @@ def test_builder_rules_for_po_wbbt_chebi_and_rice(tmp_path: Path) -> None:
     chebi_ok.write_text(
         "format-version: 1.2\ndata-version: test\n\n"
         "[Term]\nid: CHEBI:5298\nname: genipin\nsubset: 2:STAR\n\n"
-        "[Term]\nid: CHEBI:95010\nname: VER155008\nsubset: 2:STAR\n",
+        "[Term]\nid: CHEBI:95010\nname: VER155008\nsubset: 2:STAR\n\n"
+        "[Term]\nid: CHEBI:135005\nname: milnacipran\nsubset: 2:STAR\n\n"
+        "[Term]\nid: CHEBI:136040\nname: levomilnacipran\nsubset: 2:STAR\n",
         encoding="utf-8",
     )
     chebi_terms, _, _ = builder.parse_ontology(chebi_ok, "chebi", builder.Exclusions())
     by_id = {t["id"]: t for t in chebi_terms}
-    assert set(by_id) == {"CHEBI:5298", "CHEBI:95010"}
+    assert set(by_id) == {"CHEBI:5298", "CHEBI:95010", "CHEBI:135005", "CHEBI:136040"}
     assert {"VER155008", "VER-155008", "VER 155008"} <= set(by_id["CHEBI:95010"]["synonyms"])
 
     chebi_bad = tmp_path / "chebi_bad.obo"

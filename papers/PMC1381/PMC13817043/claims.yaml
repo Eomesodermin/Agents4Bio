@@ -1341,6 +1341,7 @@ claims:
   object:
     kind: measured_outcome
     label: superoxide dismutase activity
+    id: GO:0004784
     measures:
       kind: protein
       label: superoxide dismutase
@@ -1385,6 +1386,7 @@ claims:
   object:
     kind: measured_outcome
     label: catalase activity
+    id: GO:0004096
     measures:
       kind: protein
       label: catalase
@@ -1429,6 +1431,7 @@ claims:
   object:
     kind: measured_outcome
     label: glutathione peroxidase activity
+    id: GO:0004602
     measures:
       kind: protein
       label: glutathione peroxidase

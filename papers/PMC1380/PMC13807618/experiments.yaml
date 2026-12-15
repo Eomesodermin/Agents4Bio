@@ -136,7 +136,7 @@ experiments:
       label: OsHY5L2
 - experiment_id: e07
   locator: Figure 4
-  assay: UNRESOLVED:scanning electron microscopy
+  assay: CHMO:0000073
   design: controlled_laboratory_experiment
   context_id: ctx2
   reported_n: 3
@@ -221,7 +221,7 @@ experiments:
       label: OsHY5L2
 - experiment_id: e12
   locator: Table 2
-  assay: UNRESOLVED:differential scanning calorimetry
+  assay: CHMO:0000684
   design: controlled_laboratory_experiment
   context_id: ctx1
   reported_n: 3
@@ -241,7 +241,7 @@ experiments:
       mode: not_stated
 - experiment_id: e13
   locator: Table 2
-  assay: UNRESOLVED:differential scanning calorimetry
+  assay: CHMO:0000684
   design: controlled_laboratory_experiment
   context_id: ctx2
   reported_n: 3

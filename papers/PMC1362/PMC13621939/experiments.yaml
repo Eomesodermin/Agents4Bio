@@ -318,7 +318,7 @@ experiments:
         id: UBERON:0002282
 - experiment_id: e15
   locator: Figure 6A
-  assay: UNRESOLVED:Transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx_mouse_sv_aged
   reported_n: 6

@@ -39,6 +39,7 @@ import re
 import subprocess
 import sys
 import urllib.request
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -61,6 +62,10 @@ PROVIDERS = {
     "ensembl": {"licence": ENSEMBL_LICENCE, "licence_url": "https://www.ensembl.org/info/about/legal/disclaimer.html"},
     "ensembl_plants": {"licence": ENSEMBL_LICENCE,
                        "licence_url": "https://plants.ensembl.org/info/about/legal/disclaimer.html"},
+    "ensembl_fungi": {"licence": ENSEMBL_LICENCE,
+                      "licence_url": "https://fungi.ensembl.org/info/about/legal/disclaimer.html"},
+    "ensembl_bacteria": {"licence": ENSEMBL_LICENCE,
+                         "licence_url": "https://bacteria.ensembl.org/info/about/legal/disclaimer.html"},
     "ncbi": {"licence": NCBI_LICENCE, "licence_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/"},
 }
 LICENCE_CHECKED = "2026-12-02"
@@ -95,6 +100,21 @@ ONTOLOGY_SOURCES = [
      "licence": CC_BY_4, "licence_url": "obo header dcterms/license", "licence_checked": "2026-12-12"},
     {"key": "wbbt", "url": "https://raw.githubusercontent.com/obophenotype/c-elegans-gross-anatomy-ontology/v2025-08-18/wbbt.obo",
      "licence": CC_BY_4, "licence_url": "obo header dcterms:license", "licence_checked": "2026-12-12"},
+    {"key": "chmo", "url": "https://github.com/rsc-ontology/rsc-cmo/releases/download/v2026-10-26/chmo.obo",
+     "licence": CC_BY_4, "licence_url": "obo header dcterms:license", "licence_checked": "2026-12-13"},
+    {"key": "stato", "url": "https://github.com/ISA-tools/stato/releases/download/v2026-04-20/2026-04-20.zip",
+     "subdir": "stato", "licence": "CC BY 3.0", "licence_url": "obo header dcterms:license",
+     "licence_checked": "2026-12-13"},
+    {"key": "ncit", "url": "https://evs.nci.nih.gov/ftp1/NCI_Thesaurus/Thesaurus_26.11e.FLAT.zip",
+     "subdir": "ncit", "release": "26.11e", "licence": CC_BY_4,
+     "licence_url": "https://creativecommons.org/licenses/by/4.0/", "licence_checked": "2026-12-13",
+     "licence_note": 'NCI Thesaurus (NCIt) release 26.11e; "NCI Thesaurus" is a trademark of the National Cancer Institute.'},
+    {"key": "mesh", "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/desc2026.gz",
+     "subdir": "mesh", "release": "MeSH 2026",
+     "licence": "NLM MeSH Terms and Conditions (free public use with attribution)",
+     "licence_url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html",
+     "licence_checked": "2026-12-13",
+     "licence_quote": 'Users of the data agree to: acknowledge NLM as the source of the data by including the phrase "Courtesy of the U.S. National Library of Medicine" in a clear and conspicuous manner, not indicate or imply that NLM has endorsed its products/services/applications.'},
 ]
 for _src in ONTOLOGY_SOURCES:
     _src.setdefault("licence_checked", "2026-12-01")
@@ -112,17 +132,37 @@ ONTOLOGIES = {
              "taxon": "NCBITaxon:6239"},
     "cl": {"prefix": "CL", "type": "cell_type", "rule": "all CL terms"},
     "mondo": {"prefix": "MONDO", "type": "disease", "rule": "all MONDO terms"},
-    "obi": {"prefix": "OBI", "type": "assay", "rule": "OBI terms with is_a ancestor OBI:0000070 (assay)",
-            "ancestor": "OBI:0000070"},
+    "obi": {"prefix": "OBI", "type": "assay",
+            "rule": "OBI terms with is_a ancestor OBI:0000070 (assay) or OBI:0200000 (data transformation)",
+            "ancestors": ("OBI:0000070", "OBI:0200000")},
     "efo": {"prefix": "EFO", "type": "assay", "rule": "EFO terms with is_a ancestor OBI:0000070 (assay)",
             "ancestor": "OBI:0000070"},
+    "chmo": {"prefix": "CHMO", "type": "assay", "rule": "CHMO terms with is_a ancestor OBI:0000070 (assay)",
+             "ancestor": "OBI:0000070"},
+    "stato": {"prefix": "STATO", "type": "assay",
+              "rule": "STATO terms with is_a ancestor OBI:0000070 (assay) or OBI:0200000 (data transformation)",
+              "ancestors": ("OBI:0000070", "OBI:0200000"),
+              "zip_member": "2026-04-20/stato.obo"},
+    "ncit": {"prefix": "NCIT", "type": "assay",
+             "rule": "vetted NCIT assay subset (NCIT:C19815)",
+             "format": "ncit_flat",
+             "zip_member": "Thesaurus.txt",
+             "release": "26.11e",
+             "vetted_ids": {"NCIT:C19815": []}},
     "chebi": {"prefix": "CHEBI", "type": "chemical",
-              "rule": "ChEBI 3-star (manually curated) entities plus vetted 2-star inclusions (CHEBI:5298, CHEBI:95010)",
+              "rule": "ChEBI 3-star (manually curated) entities plus vetted 2-star inclusions (CHEBI:5298, CHEBI:95010, CHEBI:135005, CHEBI:136040)",
               "subset": "3:STAR",
               "include_synonyms": {
                   "CHEBI:5298": [],
                   "CHEBI:95010": ["VER155008", "VER-155008", "VER 155008"],
+                  "CHEBI:135005": [],
+                  "CHEBI:136040": [],
               }},
+    "mesh": {"prefix": "MeSH", "type": "chemical",
+             "rule": "vetted MeSH chemical pigment subset (MeSH:D008062)",
+             "format": "mesh_xml",
+             "release": "MeSH 2026",
+             "vetted_ids": {"MeSH:D008062": []}},
     "mp": {"prefix": "MP", "type": "phenotype", "rule": "all MP terms"},
 }
 KEEP_SCOPES = {"EXACT", "RELATED"}
@@ -327,9 +367,24 @@ def download(sources_dir: Path, cfg: dict, only: str | None = None) -> None:
         log_path.write_text(json.dumps(log, indent=2))
 
 
-def _open_text(path: Path):
+def _open_text(path: Path, *, zip_member: str | None = None):
     if path.is_symlink():
         raise RuntimeError(f"{path} is a symlink; refusing to read it")
+    if zip_member is not None:
+        zf = zipfile.ZipFile(path)
+        raw = zf.open(zip_member)
+        wrapper = io.TextIOWrapper(raw, encoding="utf-8")
+
+        class _ZipText:
+            def __enter__(self):
+                return wrapper
+
+            def __exit__(self, *exc):
+                wrapper.close()
+                raw.close()
+                zf.close()
+
+        return _ZipText()
     if path.suffix == ".gz":
         return io.TextIOWrapper(gzip.open(path, "rb"), encoding="utf-8")
     return open(path, encoding="utf-8")
@@ -539,12 +594,12 @@ def mark_ambiguous(genes: dict[str, dict]) -> dict:
     return dict(stats)
 
 
-def parse_obo(path: Path):
+def parse_obo(path: Path, *, zip_member: str | None = None):
     """Yield (header, None) once, then one dict per [Term] stanza."""
     header: dict[str, list[str]] = collections.defaultdict(list)
     stanza: dict[str, list[str]] | None = None
     kind = "header"
-    with _open_text(path) as f:
+    with _open_text(path, zip_member=zip_member) as f:
         for raw in f:
             line = raw.rstrip("\n")
             if line.startswith("["):
@@ -593,18 +648,131 @@ def _parse_obo_target(raw: str) -> str | None:
     return EFO_ID_RE.sub(r"EFO:\1", parts[0])
 
 
+def _parse_ncit_flat(path: Path, key: str, spec: dict) -> tuple[list[dict], dict, dict]:
+    """Parse vetted active terms from an NCI Thesaurus FLAT zip archive."""
+    vetted = spec["vetted_ids"]
+    wanted_codes = {tid.split(":", 1)[1]: tid for tid in vetted}
+    release = spec.get("release", "?")
+    kept: dict[str, dict] = {}
+    parent_edges: list[tuple[str, str, str]] = []
+    stats = collections.Counter()
+    with _open_text(path, zip_member=spec.get("zip_member", "Thesaurus.txt")) as f:
+        for raw in f:
+            stats["rows"] += 1
+            parts = raw.rstrip("\r\n").split("\t")
+            if len(parts) < 8 or parts[0] not in wanted_codes:
+                continue
+            tid = wanted_codes[parts[0]]
+            status = parts[6].strip()
+            if "obsolete" in status.lower() or "retired" in status.lower():
+                raise RuntimeError(f"{key}: vetted term {tid} has disallowed status {status!r}")
+            raw_syns = [s.strip() for s in parts[3].split("|") if s.strip()]
+            display = parts[5].strip()
+            name = display or (raw_syns[0] if raw_syns else "")
+            if not name:
+                raise RuntimeError(f"{key}: vetted term {tid} has no name")
+            syns = [s for s in [*raw_syns, *vetted[tid]] if s != name]
+            kept[tid] = {
+                "id": tid,
+                "type": spec["type"],
+                "name": name,
+                "source": f"{key} {release}",
+                "synonyms": list(dict.fromkeys(syns)),
+            }
+            for parent_code in parts[2].split("|"):
+                p = parent_code.strip()
+                if p:
+                    parent_edges.append((tid, f"NCIT:{p}", "is_a"))
+    missing = sorted(set(vetted) - kept.keys())
+    if missing:
+        raise RuntimeError(f"{key}: vetted ID(s) missing from {path.name}: {', '.join(missing)}")
+    parent_edges = sorted(set(parent_edges))
+    stats["parents_is_a"] = len(parent_edges)
+    stats["terms"] = len(kept)
+    return (
+        sorted(kept.values(), key=lambda t: t["id"]),
+        dict(stats),
+        {"data_version": release, "header_licence": [], "parents": parent_edges},
+    )
+
+
+def _parse_mesh_xml(path: Path, key: str, spec: dict) -> tuple[list[dict], dict, dict]:
+    """Stream-parse vetted descriptors from an NLM MeSH descriptor XML (.gz or .xml) file."""
+    if path.is_symlink():
+        raise RuntimeError(f"{path} is a symlink; refusing to read it")
+    vetted = spec["vetted_ids"]
+    wanted_uis = {tid.split(":", 1)[1]: tid for tid in vetted}
+    release = spec.get("release", "?")
+    kept: dict[str, dict] = {}
+    stats = collections.Counter()
+    ctx = gzip.open(path, "rb") if path.suffix == ".gz" else open(path, "rb")
+    with ctx as f:
+        for _event, elem in ET.iterparse(f, events=("end",)):
+            if elem.tag != "DescriptorRecord":
+                continue
+            stats["descriptors"] += 1
+            ui = (elem.findtext("DescriptorUI") or "").strip()
+            if ui in wanted_uis:
+                tid = wanted_uis[ui]
+                name = (elem.findtext("DescriptorName/String") or "").strip()
+                if not name:
+                    raise RuntimeError(f"{key}: vetted descriptor {tid} has no DescriptorName")
+                syns = [
+                    s
+                    for term_el in elem.findall(".//ConceptList/Concept/TermList/Term/String")
+                    if (s := (term_el.text or "").strip()) and s != name
+                ]
+                syns.extend(vetted[tid])
+                kept[tid] = {
+                    "id": tid,
+                    "type": spec["type"],
+                    "name": name,
+                    "source": f"{key} {release}",
+                    "synonyms": list(dict.fromkeys(syns)),
+                }
+            elem.clear()
+    missing = sorted(set(vetted) - kept.keys())
+    if missing:
+        raise RuntimeError(f"{key}: vetted ID(s) missing from {path.name}: {', '.join(missing)}")
+    stats["terms"] = len(kept)
+    return (
+        sorted(kept.values(), key=lambda t: t["id"]),
+        dict(stats),
+        {"data_version": release, "header_licence": [], "parents": []},
+    )
+
+
 def parse_ontology(path: Path, key: str, excl: Exclusions) -> tuple[list[dict], dict, dict]:
     spec = ONTOLOGIES[key]
+    fmt = spec.get("format")
+    if fmt == "ncit_flat":
+        return _parse_ncit_flat(path, key, spec)
+    if fmt == "mesh_xml":
+        return _parse_mesh_xml(path, key, spec)
     keep_part_of = spec["type"] == "anatomy"
     include_synonyms = spec.get("include_synonyms", {})
-    stanzas = parse_obo(path)
+    stanzas = parse_obo(path, zip_member=spec.get("zip_member"))
     header = next(stanzas)
     stats = collections.Counter()
     kept: dict[str, dict] = {}
     parents: dict[str, list[str]] = {}
     rel_edges: dict[str, list[tuple[str, str]]] = {}
+    xref_aliases: dict[str, list[str]] = {}
+    collect_assay_xrefs = key in ("obi", "efo")
     for st in stanzas:
         tid = EFO_ID_RE.sub(r"EFO:\1", st["id"][0])
+        if collect_assay_xrefs:
+            found_xrefs: list[str] = []
+            for tag in ("xref", "equivalent_to"):
+                for val in st.get(tag, []):
+                    for m in re.findall(r"(?:CHMO|STATO)[:_][0-9]{7}", val):
+                        found_xrefs.append(m.replace("_", ":"))
+            for val in st.get("property_value", []):
+                if "IAO:0000119" in val:
+                    for m in re.findall(r"(?:CHMO|STATO)[:_][0-9]{7}", val):
+                        found_xrefs.append(m.replace("_", ":"))
+            if found_xrefs:
+                xref_aliases[tid] = list(dict.fromkeys(found_xrefs))
         is_a_targets = [t for v in st.get("is_a", []) if (t := _parse_obo_target(v))]
         parents[tid] = is_a_targets
         edges: list[tuple[str, str]] = [(t, "is_a") for t in is_a_targets]
@@ -648,13 +816,15 @@ def parse_ontology(path: Path, key: str, excl: Exclusions) -> tuple[list[dict], 
         if spec.get("taxon"):
             term["taxon"] = spec["taxon"]
         kept[tid] = term
-    if "ancestor" in spec:
+    ancestors = spec.get("ancestors") or ((spec["ancestor"],) if "ancestor" in spec else ())
+    if ancestors:
         memo: dict[str, set[str]] = {}
-        anc = spec["ancestor"]
+        stat_key = f"not_under_{'_or_'.join(ancestors)}"
         for tid in list(kept):
-            if tid != anc and anc not in _ancestors(parents, tid, memo):
+            anc_set = _ancestors(parents, tid, memo)
+            if tid not in ancestors and not any(a in anc_set for a in ancestors):
                 del kept[tid]
-                stats[f"not_under_{anc}"] += 1
+                stats[stat_key] += 1
     missing_inclusions = sorted(set(include_synonyms) - kept.keys())
     if missing_inclusions:
         raise RuntimeError(f"{key}: named inclusion(s) missing or dropped: {', '.join(missing_inclusions)}")
@@ -671,11 +841,222 @@ def parse_ontology(path: Path, key: str, excl: Exclusions) -> tuple[list[dict], 
     for t in kept.values():
         t["source"] = f"{key} {version}"
     stats["terms"] = len(kept)
+    dt_only_ids: set[str] = set()
+    if key == "obi" and ancestors == ("OBI:0000070", "OBI:0200000"):
+        for tid in kept:
+            anc_set = _ancestors(parents, tid, memo)
+            if tid != "OBI:0000070" and "OBI:0000070" not in anc_set:
+                dt_only_ids.add(tid)
     return (
         sorted(kept.values(), key=lambda t: t["id"]),
         dict(stats),
-        {"data_version": version, "header_licence": lic, "parents": parent_edges},
+        {
+            "data_version": version,
+            "header_licence": lic,
+            "parents": parent_edges,
+            "xref_aliases": xref_aliases,
+            "data_transformation_only_ids": dt_only_ids,
+        },
     )
+
+
+_ASSAY_GENERIC_SUFFIXES = (" assay", " method", " analysis")
+_ASSAY_MODALITY_SUFFIXES = (" spectroscopy", " spectrometry", " microscopy")
+
+
+def _norm_assay_label(label: str, *, strip_generic: bool = True, strip_modality: bool = False) -> str:
+    s = re.sub(r"[\s\-_/]+", " ", label.casefold()).strip()
+    if strip_generic:
+        changed = True
+        while changed:
+            changed = False
+            for suf in _ASSAY_GENERIC_SUFFIXES:
+                if s.endswith(suf):
+                    s = s[:-len(suf)].strip()
+                    changed = True
+    elif s.endswith(" assay"):
+        s = s[:-len(" assay")].strip()
+    if strip_modality:
+        for suf in _ASSAY_MODALITY_SUFFIXES:
+            if s.endswith(suf):
+                s = s[:-len(suf)].strip()
+                break
+    return s
+
+
+def _assay_modality(label: str) -> str | None:
+    s = _norm_assay_label(label)
+    if s.endswith(" microscopy"):
+        return "microscopy"
+    if s.endswith((" spectroscopy", " spectrometry")):
+        return "spectroscopy"
+    return None
+
+
+def _is_short_assay_acronym(label: str) -> bool:
+    compact = re.sub(r"[\s\-_/]+", "", label)
+    return len(compact) <= 4 and label == label.upper() and any(ch.isalpha() for ch in compact)
+
+
+def _assay_word_stems(label: str) -> set[str]:
+    return set(re.findall(r"[a-z]{4,}", label.casefold()))
+
+
+def _repoint_parent_edges(
+    edges: list[tuple[str, str, str]],
+    kept_ids: set[str],
+    redirect: dict[str, str],
+) -> list[tuple[str, str, str]]:
+    out: set[tuple[str, str, str]] = set()
+    for child, parent, rel in edges:
+        if child not in kept_ids:
+            continue
+        if rel == "is_a":
+            seen = {parent}
+            while parent in redirect:
+                nxt = redirect[parent]
+                if nxt in seen:
+                    break
+                seen.add(nxt)
+                parent = nxt
+        if child == parent:
+            continue
+        out.add((child, parent, rel))
+    return sorted(out)
+
+
+def _deduplicate_assay_ontologies(
+    parsed: dict[str, tuple[list[dict], dict, dict]],
+    excl: Exclusions,
+) -> None:
+    """Drop OBI:0200000 collisions and CHMO/STATO terms that duplicate already-kept OBI or EFO assays."""
+    if "obi" not in parsed:
+        return
+    obi_terms, obi_stats, obi_hdr = parsed["obi"]
+    dt_only_ids: set[str] = set(obi_hdr.get("data_transformation_only_ids") or ())
+    efo_terms = parsed["efo"][0] if "efo" in parsed else []
+    wet_obi_terms = [t for t in obi_terms if t["id"] not in dt_only_ids]
+    dt_obi_terms = [t for t in obi_terms if t["id"] in dt_only_ids]
+
+    wet_assay_norm: dict[str, list[dict]] = collections.defaultdict(list)
+    for t in wet_obi_terms + efo_terms:
+        for s in (t["name"], *t.get("synonyms", [])):
+            wet_assay_norm[_norm_assay_label(s, strip_generic=False)].append(t)
+
+    kept_dt_obi: list[dict] = []
+    dt_dropped = 0
+    all_redirects: dict[str, str] = {}
+    for t in dt_obi_terms:
+        hits = wet_assay_norm.get(_norm_assay_label(t["name"], strip_generic=False))
+        if hits:
+            target = hits[0]["id"]
+            excl.add("obi", f"{t['id']}->{target}", f"data transformation duplicates wet-lab assay {target}")
+            all_redirects[t["id"]] = target
+            dt_dropped += 1
+        else:
+            kept_dt_obi.append(t)
+    if dt_dropped:
+        obi_stats["deduplicated_data_transformation"] = dt_dropped
+        obi_terms_new = sorted(wet_obi_terms + kept_dt_obi, key=lambda t: t["id"])
+        obi_stats["terms"] = len(obi_terms_new)
+        kept_obi_set = {t["id"] for t in obi_terms_new}
+        obi_hdr["parents"] = [e for e in obi_hdr.get("parents", ()) if e[0] in kept_obi_set]
+        parsed["obi"] = (obi_terms_new, obi_stats, obi_hdr)
+
+    canonical_oe = wet_obi_terms + efo_terms + kept_dt_obi
+    oe_exact: dict[str, list[tuple[dict, str]]] = collections.defaultdict(list)
+    oe_norm: dict[str, list[tuple[dict, str]]] = collections.defaultdict(list)
+    oe_nomod: dict[str, list[tuple[dict, str]]] = collections.defaultdict(list)
+    for t in canonical_oe:
+        for s in (t["name"], *t.get("synonyms", [])):
+            oe_exact[s.strip().casefold()].append((t, s))
+            oe_norm[_norm_assay_label(s)].append((t, s))
+            oe_nomod[_norm_assay_label(s, strip_modality=True)].append((t, s))
+
+    xref_to_oe: dict[str, str] = {}
+    oe_ids = {t["id"] for t in canonical_oe}
+    for ok in ("obi", "efo"):
+        if ok not in parsed:
+            continue
+        for src_tid, targets in (parsed[ok][2].get("xref_aliases") or {}).items():
+            if src_tid in oe_ids:
+                for ext_id in targets:
+                    xref_to_oe.setdefault(ext_id, src_tid)
+
+    for key in ("chmo", "stato"):
+        if key not in parsed:
+            continue
+        terms, stats, hdr = parsed[key]
+        parents_by_child: dict[str, list[str]] = collections.defaultdict(list)
+        for child, parent, rel in hdr.get("parents", ()):
+            if rel == "is_a":
+                parents_by_child[child].append(parent)
+
+        dup_map: dict[str, tuple[str, str]] = {}
+
+        def _match_non_acronym(t: dict) -> tuple[str, str] | None:
+            tid = t["id"]
+            if tid in xref_to_oe:
+                return xref_to_oe[tid], "xref"
+            for idx, s in enumerate((t["name"], *t.get("synonyms", []))):
+                if _is_short_assay_acronym(s):
+                    continue
+                for ot, os in oe_exact.get(s.strip().casefold(), ()):
+                    return ot["id"], f"exact({s!r}=={os!r})"
+                for ot, os in oe_norm.get(_norm_assay_label(s), ()):
+                    return ot["id"], f"norm({s!r}=={os!r})"
+                if idx == 0:
+                    mod = _assay_modality(s)
+                    for ot, os in oe_nomod.get(_norm_assay_label(s, strip_modality=True), ()):
+                        if ot["id"] in dt_only_ids:
+                            continue
+                        omod = _assay_modality(os)
+                        if mod != omod:
+                            continue
+                        return ot["id"], f"nomod({s!r}=={os!r})"
+            return None
+
+        for t in terms:
+            hit = _match_non_acronym(t)
+            if hit is not None:
+                dup_map[t["id"]] = hit
+
+        for t in terms:
+            tid = t["id"]
+            if tid in dup_map:
+                continue
+            parent_targets = {dup_map[p][0] for p in parents_by_child.get(tid, ()) if p in dup_map}
+            t_words = _assay_word_stems(t["name"])
+            for s in (t["name"], *t.get("synonyms", [])):
+                if not _is_short_assay_acronym(s):
+                    continue
+                cf = s.strip().casefold()
+                nb = _norm_assay_label(s)
+                for ot, os in (*oe_exact.get(cf, ()), *oe_norm.get(nb, ())):
+                    if (t_words & _assay_word_stems(ot["name"])) or (ot["id"] in parent_targets):
+                        dup_map[tid] = (ot["id"], f"acronym({s!r}=={os!r})")
+                        break
+                if tid in dup_map:
+                    break
+
+        if dup_map:
+            kept_terms = [t for t in terms if t["id"] not in dup_map]
+            for t in terms:
+                if t["id"] in dup_map:
+                    target_id, reason = dup_map[t["id"]]
+                    excl.add(key, f"{t['id']}->{target_id}", f"duplicate of {target_id} ({reason})")
+                    all_redirects[t["id"]] = target_id
+            stats["deduplicated_against_obi_efo"] = len(dup_map)
+            stats["terms"] = len(kept_terms)
+            kept_set = {t["id"] for t in kept_terms}
+            hdr["parents"] = [e for e in hdr.get("parents", ()) if e[0] in kept_set]
+            parsed[key] = (kept_terms, stats, hdr)
+
+    if all_redirects:
+        for terms, _stats, hdr in parsed.values():
+            if hdr.get("parents"):
+                kept_set = {t["id"] for t in terms}
+                hdr["parents"] = _repoint_parent_edges(hdr["parents"], kept_set, all_redirects)
 
 
 class _RefGeneResolver:
@@ -1010,7 +1391,11 @@ def parse_go_and_goa(sources_dir: Path, go_entry: dict, goa_entry: dict | None, 
     kept: dict[str, dict] = {}
     parents: dict[str, list[str]] = {}
     part_ofs: dict[str, list[str]] = {}
-    ns_to_type = {"biological_process": "pathway_or_process", "cellular_component": "cellular_component"}
+    ns_to_type = {
+        "biological_process": "pathway_or_process",
+        "cellular_component": "cellular_component",
+        "molecular_function": "molecular_function",
+    }
 
     for st in stanzas:
         tid = st["id"][0]
@@ -1069,7 +1454,10 @@ def parse_go_and_goa(sources_dir: Path, go_entry: dict, goa_entry: dict | None, 
     stats["parent_edges"] = len(parent_edges)
     meta["go"]["release"] = version
     meta["go"]["header_licence"] = hdr_lic
-    meta["go"]["subset_rule"] = "GO biological_process and cellular_component terms; non-obsolete; EXACT and RELATED synonyms"
+    meta["go"]["subset_rule"] = (
+        "GO biological_process, cellular_component, and molecular_function terms; "
+        "non-obsolete; EXACT and RELATED synonyms"
+    )
     meta["go"]["counts"] = dict(stats)
 
     members: list[list[str]] = []
@@ -1096,13 +1484,13 @@ def parse_go_and_goa(sources_dir: Path, go_entry: dict, goa_entry: dict | None, 
                 if ev in ("IEA", "ND"):
                     goa_stats["iea_or_nd_dropped"] += 1
                     continue
-                if aspect not in ("P", "C"):
-                    goa_stats["dropped_molecular_function_aspect"] += 1
+                if aspect not in ("P", "C", "F"):
+                    goa_stats[f"dropped_aspect_{aspect or 'missing'}"] += 1
                     continue
                 if go_id not in kept:
                     if (go_id, acc) not in unkept_go_pairs:
                         unkept_go_pairs.add((go_id, acc))
-                        excl.add(goa_key, f"{go_id}->{db}:{acc}", "GO term obsolete or absent from kept BP/CC subset")
+                        excl.add(goa_key, f"{go_id}->{db}:{acc}", "GO term obsolete or absent from kept GO subset")
                     goa_stats["annotations_to_obsolete_or_unkept_go"] += 1
                     continue
                 if db != "UniProtKB":
@@ -1654,13 +2042,16 @@ def build_parents(
     excl = Exclusions()
     kept_ids: set[str] = set()
     raw_parents: list[tuple[str, str, str]] = []
+    parsed: dict[str, tuple[list[dict], dict, dict]] = {}
     for key in ONTOLOGIES:
         src = by_key[key]
         p = _path(sources_dir, src)
         if not p.exists():
             raise FileNotFoundError(f"{p} missing; run the download step first")
         verify_source(src, p, sha256(p), log, pins or {})
-        terms, _st, hdr = parse_ontology(p, key, excl)
+        parsed[key] = parse_ontology(p, key, excl)
+    _deduplicate_assay_ontologies(parsed, excl)
+    for terms, _st, hdr in parsed.values():
         kept_ids.update(t["id"] for t in terms)
         raw_parents.extend(hdr.get("parents", ()))
     block = _write_parents_file(out_dir, raw_parents, kept_ids)
@@ -1727,14 +2118,23 @@ def build(sources_dir: Path, cfg: dict, out_dir: Path, pins: dict[str, str] | No
                 raise RuntimeError(f"species {sp['key']}: {sp['taxon']} is {names.get(sp['taxon'])!r} in NCBI "
                                    f"Taxonomy, the species list says {sp['scientific_name']!r}")
 
+    parsed: dict[str, tuple[list[dict], dict, dict]] = {}
+    for key in ONTOLOGIES:
+        parsed[key] = parse_ontology(_path(sources_dir, by_key[key]), key, excl)
+    _deduplicate_assay_ontologies(parsed, excl)
     onto_terms: list[dict] = []
     raw_parents: list[tuple[str, str, str]] = []
     for key in ONTOLOGIES:
-        terms, st, hdr = parse_ontology(_path(sources_dir, by_key[key]), key, excl)
-        meta[key]["release"] = hdr["data_version"]
-        meta[key]["header_licence"] = hdr["header_licence"]
-        meta[key]["subset_rule"] = ONTOLOGIES[key]["rule"] + "; native prefix only; obsolete terms dropped; " \
-            "EXACT and RELATED synonyms only, IUPAC systematic names dropped"
+        terms, st, hdr = parsed[key]
+        if hdr["data_version"] and hdr["data_version"] != "?":
+            meta[key]["release"] = hdr["data_version"]
+        if hdr["header_licence"]:
+            meta[key]["header_licence"] = hdr["header_licence"]
+        if ONTOLOGIES[key].get("format"):
+            meta[key]["subset_rule"] = ONTOLOGIES[key]["rule"]
+        else:
+            meta[key]["subset_rule"] = ONTOLOGIES[key]["rule"] + "; native prefix only; obsolete terms dropped; " \
+                "EXACT and RELATED synonyms only, IUPAC systematic names dropped"
         meta[key]["counts"] = st
         onto_terms.extend(terms)
         raw_parents.extend(hdr.get("parents", ()))

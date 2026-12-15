@@ -277,6 +277,7 @@ claims:
   subject:
     kind: chemical
     label: lipofuscin
+    id: MeSH:D008062
   predicate: localizes_to
   object:
     kind: cell_type
@@ -305,6 +306,7 @@ claims:
   subject:
     kind: chemical
     label: lipofuscin
+    id: MeSH:D008062
   predicate: localizes_to
   object:
     kind: anatomy
@@ -334,6 +336,7 @@ claims:
     measures:
       kind: chemical
       label: lipofuscin
+      id: MeSH:D008062
   predicate: differs_between
   object:
     kind: organism
@@ -368,6 +371,7 @@ claims:
   subject:
     kind: chemical
     label: lipofuscin
+    id: MeSH:D008062
   predicate: localizes_to
   object:
     kind: anatomy
@@ -399,6 +403,7 @@ claims:
     measures:
       kind: chemical
       label: lipofuscin
+      id: MeSH:D008062
   predicate: localizes_to
   object:
     kind: anatomy
@@ -429,6 +434,7 @@ claims:
     measures:
       kind: chemical
       label: lipofuscin
+      id: MeSH:D008062
     unit: image gray-value intensity; axis labels px
   predicate: differs_between
   object:
@@ -476,6 +482,7 @@ claims:
   subject:
     kind: chemical
     label: lipofuscin
+    id: MeSH:D008062
   predicate: localizes_to
   object:
     kind: cellular_component
@@ -503,6 +510,7 @@ claims:
   subject:
     kind: chemical
     label: lipofuscin
+    id: MeSH:D008062
   predicate: localizes_to
   object:
     kind: cellular_component

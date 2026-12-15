@@ -34,6 +34,7 @@ claims:
   subject:
     kind: protein
     label: Lam2
+    id: SPBC1778.05c
   predicate: binds
   object:
     kind: complex
@@ -142,6 +143,7 @@ claims:
   subject:
     kind: protein
     label: Lam2
+    id: SPBC1778.05c
   predicate: component_of
   object:
     kind: complex
@@ -243,6 +245,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -351,6 +354,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -387,6 +391,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: decreases
   object:
     kind: measured_outcome
@@ -459,6 +464,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -603,6 +609,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -731,6 +738,7 @@ claims:
   subject:
     kind: protein
     label: Lam2
+    id: SPBC1778.05c
   predicate: localizes_to
   object:
     kind: cellular_component
@@ -799,6 +807,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -830,6 +839,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -869,6 +879,7 @@ claims:
     measures:
       kind: protein
       label: Lam2
+      id: SPBC1778.05c
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -954,6 +965,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -1047,6 +1059,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -1117,6 +1130,7 @@ claims:
     measures:
       kind: protein
       label: Lam2
+      id: SPBC1778.05c
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1171,6 +1185,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1210,6 +1225,7 @@ claims:
     measures:
       kind: protein
       label: Lam2
+      id: SPBC1778.05c
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1304,6 +1320,7 @@ claims:
     measures:
       kind: protein
       label: Gtr1
+      id: SPBC337.13c
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1335,6 +1352,7 @@ claims:
     measures:
       kind: protein
       label: Gtr2
+      id: SPCC777.05
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1358,6 +1376,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1366,6 +1385,7 @@ claims:
     measures:
       kind: protein
       label: Gtr1
+      id: SPBC337.13c
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1389,6 +1409,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1397,6 +1418,7 @@ claims:
     measures:
       kind: protein
       label: Gtr2
+      id: SPCC777.05
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1428,6 +1450,7 @@ claims:
     measures:
       kind: protein
       label: Gtr1
+      id: SPBC337.13c
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1459,6 +1482,7 @@ claims:
     measures:
       kind: protein
       label: Gtr2
+      id: SPCC777.05
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1490,6 +1514,7 @@ claims:
     measures:
       kind: protein
       label: Gtr1
+      id: SPBC337.13c
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1521,6 +1546,7 @@ claims:
     measures:
       kind: protein
       label: Gtr2
+      id: SPCC777.05
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1544,6 +1570,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1552,6 +1579,7 @@ claims:
     measures:
       kind: protein
       label: Gtr1
+      id: SPBC337.13c
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1575,6 +1603,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1583,6 +1612,7 @@ claims:
     measures:
       kind: protein
       label: Gtr2
+      id: SPCC777.05
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -1614,6 +1644,7 @@ claims:
     measures:
       kind: protein
       label: Gtr1
+      id: SPBC337.13c
   direction: increase
   context_id: ctx_spombe
   comparison:
@@ -1645,6 +1676,7 @@ claims:
     measures:
       kind: protein
       label: Gtr2
+      id: SPCC777.05
   direction: increase
   context_id: ctx_spombe
   comparison:
@@ -1677,6 +1709,7 @@ claims:
     measures:
       kind: protein
       label: Mip1
+      id: SPAC57A7.11
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -1698,6 +1731,7 @@ claims:
   subject:
     kind: protein
     label: Mip1
+    id: SPAC57A7.11
   predicate: localizes_to
   object:
     kind: cellular_component
@@ -1730,6 +1764,7 @@ claims:
     measures:
       kind: protein
       label: Mip1
+      id: SPAC57A7.11
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -1753,6 +1788,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -1761,6 +1797,7 @@ claims:
     measures:
       kind: protein
       label: Mip1
+      id: SPAC57A7.11
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -1784,6 +1821,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -1792,6 +1830,7 @@ claims:
     measures:
       kind: protein
       label: Mip1
+      id: SPAC57A7.11
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -1813,10 +1852,12 @@ claims:
   subject:
     kind: protein
     label: Iml1
+    id: SPBC26H8.04c
   predicate: binds
   object:
     kind: protein
     label: Npr2
+    id: SPAC23H3.03c
   direction: present
   context_id: ctx_spombe
   significance: significant
@@ -1839,10 +1880,12 @@ claims:
   subject:
     kind: protein
     label: Npr3
+    id: SPBC543.04
   predicate: binds
   object:
     kind: protein
     label: Npr2
+    id: SPAC23H3.03c
   direction: present
   context_id: ctx_spombe
   significance: significant
@@ -1865,10 +1908,12 @@ claims:
   subject:
     kind: protein
     label: Sea4
+    id: SPAC12G12.01c
   predicate: binds
   object:
     kind: protein
     label: Npr2
+    id: SPAC23H3.03c
   direction: present
   context_id: ctx_spombe
   significance: significant
@@ -1891,10 +1936,12 @@ claims:
   subject:
     kind: protein
     label: Sec13
+    id: SPBC215.15
   predicate: binds
   object:
     kind: protein
     label: Npr2
+    id: SPAC23H3.03c
   direction: present
   context_id: ctx_spombe
   significance: significant
@@ -1917,10 +1964,12 @@ claims:
   subject:
     kind: protein
     label: Sea3
+    id: SPAC11E3.05
   predicate: binds
   object:
     kind: protein
     label: Npr2
+    id: SPAC23H3.03c
   direction: present
   context_id: ctx_spombe
   significance: significant
@@ -1943,10 +1992,12 @@ claims:
   subject:
     kind: protein
     label: Seh1
+    id: SPAC15F9.02
   predicate: binds
   object:
     kind: protein
     label: Npr2
+    id: SPAC23H3.03c
   direction: present
   context_id: ctx_spombe
   significance: significant
@@ -1969,10 +2020,12 @@ claims:
   subject:
     kind: protein
     label: Cct1
+    id: SPBC12D12.03
   predicate: binds
   object:
     kind: protein
     label: Npr2
+    id: SPAC23H3.03c
   direction: present
   context_id: ctx_spombe
   significance: significant
@@ -1995,6 +2048,7 @@ claims:
   subject:
     kind: protein
     label: Iml1
+    id: SPBC26H8.04c
   predicate: component_of
   object:
     kind: complex
@@ -2017,6 +2071,7 @@ claims:
   subject:
     kind: protein
     label: Npr2
+    id: SPAC23H3.03c
   predicate: component_of
   object:
     kind: complex
@@ -2039,6 +2094,7 @@ claims:
   subject:
     kind: protein
     label: Npr3
+    id: SPBC543.04
   predicate: component_of
   object:
     kind: complex
@@ -2063,6 +2119,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -2099,6 +2156,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -2135,6 +2193,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: decreases
   object:
     kind: measured_outcome
@@ -2171,6 +2230,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2207,6 +2267,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2243,6 +2304,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2279,6 +2341,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2313,6 +2376,7 @@ claims:
   subject:
     kind: protein
     label: Iml1
+    id: SPBC26H8.04c
   predicate: localizes_to
   object:
     kind: cellular_component
@@ -2337,6 +2401,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2345,6 +2410,7 @@ claims:
     measures:
       kind: protein
       label: Iml1
+      id: SPBC26H8.04c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2368,6 +2434,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2376,6 +2443,7 @@ claims:
     measures:
       kind: protein
       label: Iml1
+      id: SPBC26H8.04c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2399,6 +2467,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2407,6 +2476,7 @@ claims:
     measures:
       kind: protein
       label: Iml1
+      id: SPBC26H8.04c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2430,6 +2500,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2438,6 +2509,7 @@ claims:
     measures:
       kind: protein
       label: Iml1
+      id: SPBC26H8.04c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2469,6 +2541,7 @@ claims:
     measures:
       kind: protein
       label: Iml1
+      id: SPBC26H8.04c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2501,6 +2574,7 @@ claims:
     measures:
       kind: protein
       label: Iml1
+      id: SPBC26H8.04c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2524,6 +2598,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2532,6 +2607,7 @@ claims:
     measures:
       kind: protein
       label: Gtr1
+      id: SPBC337.13c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2555,6 +2631,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2563,6 +2640,7 @@ claims:
     measures:
       kind: protein
       label: Gtr2
+      id: SPCC777.05
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2586,6 +2664,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2594,6 +2673,7 @@ claims:
     measures:
       kind: protein
       label: Gtr1
+      id: SPBC337.13c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2617,6 +2697,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2625,6 +2706,7 @@ claims:
     measures:
       kind: protein
       label: Gtr2
+      id: SPCC777.05
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2648,6 +2730,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2656,6 +2739,7 @@ claims:
     measures:
       kind: protein
       label: Gtr1
+      id: SPBC337.13c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2679,6 +2763,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2687,6 +2772,7 @@ claims:
     measures:
       kind: protein
       label: Gtr2
+      id: SPCC777.05
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2710,10 +2796,12 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: no_effect_on
   object:
     kind: protein
     label: Gtr1
+    id: SPBC337.13c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2737,10 +2825,12 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: no_effect_on
   object:
     kind: protein
     label: Gtr2
+    id: SPCC777.05
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2764,10 +2854,12 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: no_effect_on
   object:
     kind: protein
     label: Gtr1
+    id: SPBC337.13c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2791,10 +2883,12 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: no_effect_on
   object:
     kind: protein
     label: Gtr2
+    id: SPCC777.05
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2818,10 +2912,12 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: no_effect_on
   object:
     kind: protein
     label: Gtr1
+    id: SPBC337.13c
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2845,10 +2941,12 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: no_effect_on
   object:
     kind: protein
     label: Gtr2
+    id: SPCC777.05
   direction: 'null'
   context_id: ctx_spombe
   comparison:
@@ -2872,6 +2970,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2908,6 +3007,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2944,6 +3044,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -2980,6 +3081,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -3016,6 +3118,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -3052,6 +3155,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -3088,6 +3192,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -3124,6 +3229,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -3160,6 +3266,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -3196,6 +3303,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: Q61L (GTP-locked)
   predicate: decreases
   object:
@@ -3233,6 +3341,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: S16N (GDP-locked)
   predicate: no_effect_on
   object:
@@ -3270,6 +3379,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
     detail: gtr2QL (GTP-locked)
   predicate: no_effect_on
   object:
@@ -3307,6 +3417,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
     detail: gtr2SN (GDP-locked)
   predicate: no_effect_on
   object:
@@ -3344,6 +3455,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: S16N (GDP-locked)
   predicate: no_effect_on
   object:
@@ -3381,6 +3493,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: Q61L (GTP-locked)
   predicate: no_effect_on
   object:
@@ -3418,6 +3531,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: S16N (GDP-locked)
   predicate: increases
   object:
@@ -3455,6 +3569,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: S16N (GDP-locked)
   predicate: increases
   object:
@@ -3492,6 +3607,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: S16N (GDP-locked)
   predicate: increases
   object:
@@ -3529,6 +3645,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
     detail: R854A (GAP-domain arginine finger mutation)
   predicate: decreases
   object:
@@ -4366,6 +4483,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-13 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4403,6 +4521,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-287 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4440,6 +4559,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-13 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4477,6 +4597,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-287 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4514,6 +4635,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-13 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4551,6 +4673,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-287 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4588,6 +4711,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-13 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4625,6 +4749,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-287 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4662,6 +4787,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-13 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4699,6 +4825,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-287 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4736,6 +4863,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-13 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4773,6 +4901,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-287 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4810,6 +4939,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-13 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4847,6 +4977,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-287 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4884,6 +5015,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-13 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4921,6 +5053,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-287 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4958,6 +5091,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-13 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -4995,6 +5129,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-287 temperature-sensitive hypomorphic allele
   predicate: increases
   object:
@@ -5032,6 +5167,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: increases
   object:
     kind: measured_outcome
@@ -5068,6 +5204,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: increases
   object:
     kind: measured_outcome
@@ -5104,6 +5241,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: increases
   object:
     kind: measured_outcome
@@ -5140,6 +5278,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: increases
   object:
     kind: measured_outcome
@@ -5176,6 +5315,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: increases
   object:
     kind: measured_outcome
@@ -5248,6 +5388,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: increases
   object:
     kind: measured_outcome
@@ -5356,6 +5497,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -5392,6 +5534,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -5428,6 +5571,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -5464,6 +5608,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -5664,6 +5809,7 @@ claims:
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -5693,10 +5839,12 @@ claims:
     entity:
       kind: gene
       label: tsc1
+      id: SPAC22F3.13
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -5734,10 +5882,12 @@ claims:
     entity:
       kind: gene
       label: tsc2
+      id: SPAC630.13c
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -5775,11 +5925,13 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: E2221K activating allele
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -5817,11 +5969,13 @@ claims:
     entity:
       kind: gene
       label: rhb1
+      id: SPBC428.16c
     detail: rhb1-DA4 activating allele
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -5859,10 +6013,12 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -5900,10 +6056,12 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -5941,11 +6099,13 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: Q61L (GTP-locked)
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -5983,10 +6143,12 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -6024,11 +6186,13 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: S16N (GDP-locked)
   predicate: no_effect_on
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -6066,11 +6230,13 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: S16N (GDP-locked)
   predicate: decreases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -6108,10 +6274,12 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -6149,10 +6317,12 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -6190,10 +6360,12 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -6231,10 +6403,12 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -6272,10 +6446,12 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -6313,10 +6489,12 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: increases
   object:
     kind: protein
     label: Psk1
+    id: SPCC4G3.08
     form:
       modifications:
       - type: phosphorylation
@@ -6361,6 +6539,7 @@ claims:
   object:
     kind: protein
     label: Sck1
+    id: SPAC1B9.02c
     form:
       modifications:
       - type: phosphorylation
@@ -6399,10 +6578,12 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: increases
   object:
     kind: protein
     label: Sck1
+    id: SPAC1B9.02c
     form:
       modifications:
       - type: phosphorylation
@@ -6439,10 +6620,12 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: increases
   object:
     kind: protein
     label: Sck1
+    id: SPAC1B9.02c
     form:
       modifications:
       - type: phosphorylation
@@ -6479,10 +6662,12 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: increases
   object:
     kind: protein
     label: Sck1
+    id: SPAC1B9.02c
     form:
       modifications:
       - type: phosphorylation
@@ -6519,10 +6704,12 @@ claims:
     entity:
       kind: gene
       label: tsc2
+      id: SPAC630.13c
   predicate: no_effect_on
   object:
     kind: protein
     label: Sck1
+    id: SPAC1B9.02c
     form:
       modifications:
       - type: phosphorylation
@@ -7755,6 +7942,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -7791,6 +7979,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -7827,6 +8016,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: increases
   object:
     kind: measured_outcome
@@ -7869,6 +8059,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: increases
   object:
     kind: measured_outcome
@@ -7911,6 +8102,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: decreases
   object:
     kind: measured_outcome
@@ -7947,6 +8139,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: decreases
   object:
     kind: measured_outcome
@@ -7983,6 +8176,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: increases
   object:
     kind: measured_outcome
@@ -8025,6 +8219,7 @@ claims:
     entity:
       kind: gene
       label: gtr2
+      id: SPCC777.05
   predicate: increases
   object:
     kind: measured_outcome
@@ -8067,6 +8262,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: Q61L (GTP-locked)
   predicate: decreases
   object:
@@ -8104,6 +8300,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: Q61L (GTP-locked)
   predicate: decreases
   object:
@@ -8141,6 +8338,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: Q61L (GTP-locked)
   predicate: increases
   object:
@@ -8184,6 +8382,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
     detail: Q61L (GTP-locked)
   predicate: increases
   object:
@@ -8227,6 +8426,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -8263,6 +8463,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -8299,6 +8500,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: increases
   object:
     kind: measured_outcome
@@ -8341,6 +8543,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: increases
   object:
     kind: measured_outcome
@@ -8383,6 +8586,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -8419,6 +8623,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -8455,6 +8660,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: increases
   object:
     kind: measured_outcome
@@ -8497,6 +8703,7 @@ claims:
     entity:
       kind: gene
       label: npr2
+      id: SPAC23H3.03c
   predicate: increases
   object:
     kind: measured_outcome
@@ -8539,6 +8746,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: decreases
   object:
     kind: measured_outcome
@@ -8575,6 +8783,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: decreases
   object:
     kind: measured_outcome
@@ -8611,6 +8820,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: increases
   object:
     kind: measured_outcome
@@ -8653,6 +8863,7 @@ claims:
     entity:
       kind: gene
       label: npr3
+      id: SPBC543.04
   predicate: increases
   object:
     kind: measured_outcome
@@ -8851,6 +9062,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -8887,6 +9099,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -8923,6 +9136,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: increases
   object:
     kind: measured_outcome
@@ -8965,6 +9179,7 @@ claims:
     entity:
       kind: gene
       label: lam2
+      id: SPBC1778.05c
   predicate: increases
   object:
     kind: measured_outcome
@@ -9319,6 +9534,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -9355,6 +9571,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -9391,6 +9608,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -9427,6 +9645,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -9463,6 +9682,7 @@ claims:
     entity:
       kind: gene
       label: pub1
+      id: SPAC11G7.02
   predicate: increases
   object:
     kind: measured_outcome
@@ -9499,6 +9719,7 @@ claims:
     entity:
       kind: gene
       label: pub1
+      id: SPAC11G7.02
   predicate: decreases
   object:
     kind: measured_outcome
@@ -9541,6 +9762,7 @@ claims:
     entity:
       kind: gene
       label: pub1
+      id: SPAC11G7.02
   predicate: decreases
   object:
     kind: measured_outcome
@@ -9583,6 +9805,7 @@ claims:
     entity:
       kind: gene
       label: pub1
+      id: SPAC11G7.02
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -9619,6 +9842,7 @@ claims:
     entity:
       kind: gene
       label: any1
+      id: SPBC18H10.20c
   predicate: increases
   object:
     kind: measured_outcome
@@ -9655,6 +9879,7 @@ claims:
     entity:
       kind: gene
       label: any1
+      id: SPBC18H10.20c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -9697,6 +9922,7 @@ claims:
     entity:
       kind: gene
       label: any1
+      id: SPBC18H10.20c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -9739,6 +9965,7 @@ claims:
     entity:
       kind: gene
       label: any1
+      id: SPBC18H10.20c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -9775,6 +10002,7 @@ claims:
     entity:
       kind: gene
       label: pub1
+      id: SPAC11G7.02
   predicate: increases
   object:
     kind: measured_outcome
@@ -9811,6 +10039,7 @@ claims:
     entity:
       kind: gene
       label: pub1
+      id: SPAC11G7.02
   predicate: decreases
   object:
     kind: measured_outcome
@@ -9853,6 +10082,7 @@ claims:
     entity:
       kind: gene
       label: pub1
+      id: SPAC11G7.02
   predicate: decreases
   object:
     kind: measured_outcome
@@ -9895,6 +10125,7 @@ claims:
     entity:
       kind: gene
       label: pub1
+      id: SPAC11G7.02
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -9931,6 +10162,7 @@ claims:
     entity:
       kind: gene
       label: any1
+      id: SPBC18H10.20c
   predicate: increases
   object:
     kind: measured_outcome
@@ -9967,6 +10199,7 @@ claims:
     entity:
       kind: gene
       label: any1
+      id: SPBC18H10.20c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -10009,6 +10242,7 @@ claims:
     entity:
       kind: gene
       label: any1
+      id: SPBC18H10.20c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -10051,6 +10285,7 @@ claims:
     entity:
       kind: gene
       label: any1
+      id: SPBC18H10.20c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -10085,6 +10320,7 @@ claims:
   subject:
     kind: protein
     label: Cat1
+    id: SPAC869.11
   predicate: localizes_to
   object:
     kind: cellular_component
@@ -10109,6 +10345,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -10116,6 +10353,7 @@ claims:
     measures:
       kind: protein
       label: Cat1
+      id: SPAC869.11
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -10139,6 +10377,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: decreases
   object:
     kind: measured_outcome
@@ -10146,6 +10385,7 @@ claims:
     measures:
       kind: protein
       label: Cat1
+      id: SPAC869.11
   direction: decrease
   context_id: ctx_spombe
   comparison:
@@ -10169,6 +10409,7 @@ claims:
     entity:
       kind: gene
       label: pub1
+      id: SPAC11G7.02
   predicate: increases
   object:
     kind: measured_outcome
@@ -10176,6 +10417,7 @@ claims:
     measures:
       kind: protein
       label: Cat1
+      id: SPAC869.11
   direction: increase
   context_id: ctx_gtr1_del
   comparison:
@@ -10199,6 +10441,7 @@ claims:
     entity:
       kind: gene
       label: any1
+      id: SPBC18H10.20c
   predicate: increases
   object:
     kind: measured_outcome
@@ -10206,6 +10449,7 @@ claims:
     measures:
       kind: protein
       label: Cat1
+      id: SPAC869.11
   direction: increase
   context_id: ctx_gtr1_del
   comparison:
@@ -10229,6 +10473,7 @@ claims:
     entity:
       kind: gene
       label: pub1
+      id: SPAC11G7.02
   predicate: increases
   object:
     kind: measured_outcome
@@ -10236,6 +10481,7 @@ claims:
     measures:
       kind: protein
       label: Cat1
+      id: SPAC869.11
   direction: increase
   context_id: ctx_iml1_del
   comparison:
@@ -10259,6 +10505,7 @@ claims:
     entity:
       kind: gene
       label: any1
+      id: SPBC18H10.20c
   predicate: increases
   object:
     kind: measured_outcome
@@ -10266,6 +10513,7 @@ claims:
     measures:
       kind: protein
       label: Cat1
+      id: SPAC869.11
   direction: increase
   context_id: ctx_iml1_del
   comparison:
@@ -10369,6 +10617,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-13 temperature-sensitive hypomorphic allele
   predicate: decreases
   object:
@@ -10399,6 +10648,7 @@ claims:
     entity:
       kind: gene
       label: tor2
+      id: SPBC216.07c
     detail: tor2-287 temperature-sensitive hypomorphic allele
   predicate: decreases
   object:
@@ -10429,6 +10679,7 @@ claims:
     entity:
       kind: gene
       label: gtr1
+      id: SPBC337.13c
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -10459,6 +10710,7 @@ claims:
     entity:
       kind: gene
       label: iml1
+      id: SPBC26H8.04c
   predicate: no_effect_on
   object:
     kind: measured_outcome

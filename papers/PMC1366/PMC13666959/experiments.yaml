@@ -208,7 +208,7 @@ experiments:
       mode: in_culture
 - experiment_id: ko_tem
   locator: Supplementary Figure S1b; Methods 4.5
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ko_seedling
   reported_n: 3
@@ -224,7 +224,7 @@ experiments:
     detail: CRISPR/Cas9 frameshift knockout in the Zhonghua 11 background
 - experiment_id: oe_tem
   locator: Supplementary Figure S1b; Methods 4.5
-  assay: UNRESOLVED:transmission electron microscopy
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: oe_leaf
   reported_n: 3

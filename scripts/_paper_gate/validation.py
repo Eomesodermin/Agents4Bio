@@ -3306,6 +3306,7 @@ def _get_contributor_lookup_memo(
         memo.setdefault("commit_pulls", {})
         memo.setdefault("prs", {})
         memo.setdefault("commit_contributors", {})
+        memo.setdefault("submit_batch_maps", {})
         return memo
     existing = getattr(api, "_contributor_lookup_memo", None)
     if (
@@ -3314,11 +3315,13 @@ def _get_contributor_lookup_memo(
         and isinstance(existing.get("prs"), dict)
         and isinstance(existing.get("commit_contributors"), dict)
     ):
+        existing.setdefault("submit_batch_maps", {})
         return existing
     created: dict[str, dict[Any, Any]] = {
         "commit_pulls": {},
         "prs": {},
         "commit_contributors": {},
+        "submit_batch_maps": {},
     }
     try:
         setattr(api, "_contributor_lookup_memo", created)
@@ -3354,10 +3357,26 @@ def _cached_get_pr(
 
 
 _BATCH_BRANCH_PREFIX = "bot/batch-merge-"
+_SUBMIT_BATCH_BRANCH_PREFIX = "bot/batch-merge-submit-"
+_SUBMIT_BATCH_MAX_PAPERS = 25
+_SUBMIT_BATCH_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
+_SUBMIT_PAPER_FOLDER_RE = re.compile(r"^papers/(PMC[0-9]{4})/(PMC[0-9]{1,12})$")
+_SUBMIT_PAPER_TOUCHED_RE = re.compile(r"^papers/(PMC[0-9]{4})/(PMC[0-9]{1,12})/(.+)$")
+_CALLER_PAPER_FOLDER_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})$")
+_CALLER_PAPER_FILE_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})/(.+\.(?:yaml|tsv))$")
+_CALLER_DATASET_FILE_RE = re.compile(r"^datasets/[A-Za-z0-9][A-Za-z0-9_-]{0,127}/(.+\.(?:yaml|tsv))$")
 _TRAILER_CONTRIB_DETECT_RE = re.compile(r"^[ \t]*A4B-Contributor-Id[ \t]*:", re.IGNORECASE)
 _TRAILER_SOURCE_PR_DETECT_RE = re.compile(r"^[ \t]*A4B-Source-PR[ \t]*:", re.IGNORECASE)
+_TRAILER_SOURCE_SUBMIT_DETECT_RE = re.compile(r"^[ \t]*A4B-Source-Submit[ \t]*:", re.IGNORECASE)
+_TRAILER_SUBMIT_PAPER_DETECT_RE = re.compile(r"^[ \t]*A4B-Submit-Paper[ \t]*:", re.IGNORECASE)
+_TRAILER_ANY_A4B_DETECT_RE = re.compile(r"^[ \t]*A4B-", re.IGNORECASE)
+_TRAILER_GENERIC_LINE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9-]*:[ \t]+\S[^\r]*$")
 _TRAILER_CONTRIB_VALID_RE = re.compile(r"^A4B-Contributor-Id:[ \t]*([1-9][0-9]{0,19})[ \t]*$")
 _TRAILER_SOURCE_PR_VALID_RE = re.compile(r"^A4B-Source-PR:[ \t]*#([1-9][0-9]{0,19})[ \t]*$")
+_TRAILER_SOURCE_SUBMIT_VALID_RE = re.compile(r"^A4B-Source-Submit:[ \t]*([A-Za-z0-9._-]{1,80})[ \t]*$")
+_TRAILER_SUBMIT_PAPER_VALID_RE = re.compile(
+    r"^A4B-Submit-Paper:[ \t]*(papers/PMC[0-9]{4}/PMC[0-9]{1,12})[ \t]+([1-9][0-9]{0,19})[ \t]*$"
+)
 _DISALLOWED_TRAILER_ACTOR_IDS = frozenset({
     GHOST_USER_ID,
     APP_BOT_ID,
@@ -3369,6 +3388,16 @@ _BOT_LOGINS = frozenset({
     GITHUB_ACTIONS_BOT_LOGIN,
     READ_APP_BOT_LOGIN,
 })
+_NOREPLY_ID_RE = re.compile(
+    r"^([1-9][0-9]*)\+([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)@users\.noreply\.github\.com$",
+    re.IGNORECASE,
+)
+_NOREPLY_LOGIN_RE = re.compile(
+    r"^([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)@users\.noreply\.github\.com$",
+    re.IGNORECASE,
+)
+_KNOWN_MAINTAINER_IDS: Mapping[str, int] = MappingProxyType({"harlan144": 27825556})
+_MAX_CODEOWNERS_BYTES = 64 * 1024
 
 
 def _read_commit_message(repo_root: Path, commit_sha: str) -> str | None:
@@ -3378,14 +3407,9 @@ def _read_commit_message(repo_root: Path, commit_sha: str) -> str | None:
     return proc.stdout.decode("utf-8", errors="replace")
 
 
-def _has_batch_attribution_trailers(commit_msg: str) -> bool:
-    for line in commit_msg.replace("\r\n", "\n").split("\n"):
-        if _TRAILER_CONTRIB_DETECT_RE.match(line) or _TRAILER_SOURCE_PR_DETECT_RE.match(line):
-            return True
-    return False
-
-
-def _parse_batch_attribution_trailers(commit_msg: str) -> tuple[int, int] | None:
+def _final_commit_paragraph(commit_msg: str) -> list[str] | None:
+    if not isinstance(commit_msg, str):
+        return None
     paragraphs: list[list[str]] = []
     current: list[str] = []
     for line in commit_msg.replace("\r\n", "\n").split("\n"):
@@ -3397,12 +3421,41 @@ def _parse_batch_attribution_trailers(commit_msg: str) -> tuple[int, int] | None
             current.append(line)
     if current:
         paragraphs.append(current)
-    if not paragraphs:
+    return paragraphs[-1] if paragraphs else None
+
+
+def _has_design_b_attribution_trailers(commit_msg: str) -> bool:
+    for line in commit_msg.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        if _TRAILER_CONTRIB_DETECT_RE.match(line) or _TRAILER_SOURCE_PR_DETECT_RE.match(line):
+            return True
+    return False
+
+
+def _has_submit_batch_attribution_trailers(commit_msg: str) -> bool:
+    for line in commit_msg.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        if _TRAILER_SOURCE_SUBMIT_DETECT_RE.match(line) or _TRAILER_SUBMIT_PAPER_DETECT_RE.match(line):
+            return True
+    return False
+
+
+def _has_batch_attribution_trailers(commit_msg: str) -> bool:
+    return _has_design_b_attribution_trailers(commit_msg) or _has_submit_batch_attribution_trailers(commit_msg)
+
+
+def _is_valid_submit_paper_folder(folder: str) -> bool:
+    m = _SUBMIT_PAPER_FOLDER_RE.fullmatch(folder)
+    return m is not None and m.group(1) == m.group(2)[:7]
+
+
+def _parse_batch_attribution_trailers(commit_msg: str) -> tuple[int, int] | None:
+    lines = _final_commit_paragraph(commit_msg)
+    if not lines:
         return None
-    lines = paragraphs[-1]
     contrib_indices: list[int] = []
     source_pr_indices: list[int] = []
     for idx, line in enumerate(lines):
+        if _TRAILER_SOURCE_SUBMIT_DETECT_RE.match(line) or _TRAILER_SUBMIT_PAPER_DETECT_RE.match(line):
+            return None
         if _TRAILER_CONTRIB_DETECT_RE.match(line):
             contrib_indices.append(idx)
         if _TRAILER_SOURCE_PR_DETECT_RE.match(line):
@@ -3421,6 +3474,79 @@ def _parse_batch_attribution_trailers(commit_msg: str) -> tuple[int, int] | None
     if contributor_id <= 0 or contributor_id in _DISALLOWED_TRAILER_ACTOR_IDS or orig_pr <= 0:
         return None
     return contributor_id, orig_pr
+
+
+def parse_submit_batch_attribution_trailers(commit_msg: str) -> tuple[str, dict[str, int]] | None:
+    """Parse strict per-folder attribution trailers from the final non-blank paragraph of `commit_msg`."""
+    lines = _final_commit_paragraph(commit_msg)
+    if not lines:
+        return None
+    batch_ids: list[str] = []
+    folder_map: dict[str, int] = {}
+    for line in lines:
+        if line.startswith((" ", "\t")):
+            return None
+        if _TRAILER_ANY_A4B_DETECT_RE.match(line):
+            if _TRAILER_CONTRIB_DETECT_RE.match(line) or _TRAILER_SOURCE_PR_DETECT_RE.match(line):
+                return None
+            if s_match := _TRAILER_SOURCE_SUBMIT_VALID_RE.fullmatch(line):
+                batch_ids.append(s_match.group(1))
+                if len(batch_ids) > 1:
+                    return None
+                continue
+            if p_match := _TRAILER_SUBMIT_PAPER_VALID_RE.fullmatch(line):
+                folder, cid_text = p_match.group(1), p_match.group(2)
+                if not _is_valid_submit_paper_folder(folder) or folder in folder_map:
+                    return None
+                contributor_id = int(cid_text)
+                if contributor_id <= 0 or contributor_id in _DISALLOWED_TRAILER_ACTOR_IDS:
+                    return None
+                folder_map[folder] = contributor_id
+                if len(folder_map) > _SUBMIT_BATCH_MAX_PAPERS:
+                    return None
+                continue
+            return None
+        if not _TRAILER_GENERIC_LINE_RE.fullmatch(line):
+            return None
+    if len(batch_ids) != 1 or not (1 <= len(folder_map) <= _SUBMIT_BATCH_MAX_PAPERS):
+        return None
+    return batch_ids[0], folder_map
+
+
+def format_submit_batch_attribution_trailers(
+    batch_id: str,
+    paper_contributors: list[tuple[str, int]],
+) -> str:
+    """Format and validate canonical submit-batch attribution trailers."""
+    if not isinstance(batch_id, str) or not _SUBMIT_BATCH_ID_RE.fullmatch(batch_id):
+        raise GateError(f"invalid submit batch id: {batch_id!r}")
+    if isinstance(paper_contributors, (str, bytes)) or not isinstance(paper_contributors, (list, tuple)):
+        raise GateError("paper_contributors must be a sequence of (folder, contributor_id) pairs")
+    if not (1 <= len(paper_contributors) <= _SUBMIT_BATCH_MAX_PAPERS):
+        raise GateError(
+            f"submit batch must contain 1..{_SUBMIT_BATCH_MAX_PAPERS} papers, got {len(paper_contributors)}"
+        )
+    seen: dict[str, int] = {}
+    for entry in paper_contributors:
+        if not isinstance(entry, (tuple, list)) or len(entry) != 2:
+            raise GateError(f"invalid paper contributor entry: {entry!r}")
+        folder, contributor_id = entry
+        if not isinstance(folder, str) or not _is_valid_submit_paper_folder(folder):
+            raise GateError(f"invalid submit paper folder: {folder!r}")
+        if folder in seen:
+            raise GateError(f"duplicate submit paper folder: {folder!r}")
+        if (
+            isinstance(contributor_id, bool)
+            or not isinstance(contributor_id, int)
+            or contributor_id <= 0
+            or contributor_id in _DISALLOWED_TRAILER_ACTOR_IDS
+        ):
+            raise GateError(f"invalid submit paper contributor_id for {folder}: {contributor_id!r}")
+        seen[folder] = contributor_id
+    lines = [f"A4B-Source-Submit: {batch_id}"]
+    for folder in sorted(seen):
+        lines.append(f"A4B-Submit-Paper: {folder} {seen[folder]}")
+    return "\n".join(lines) + "\n"
 
 
 def _is_known_bot_or_ghost_user(user: Any) -> bool:
@@ -3612,7 +3738,99 @@ def _lookup_original_contributor(api: GitHubAPI, repo_root: Path, rel_path: str)
     return _resolve_commit_contributor(api, repo_root, adds[0])
 
 
-def _lookup_file_contributors(api: GitHubAPI, repo_root: Path, rel_path: str) -> tuple[list[tuple[int, str]], bool]:
+def _load_codeowners_maintainers(repo_root: Path) -> frozenset[str]:
+    """Return casefolded GitHub logins declared as individual owners in `.github/CODEOWNERS`."""
+    gh_dir = repo_root / ".github"
+    codeowners = gh_dir / "CODEOWNERS"
+    if gh_dir.is_symlink() or not gh_dir.is_dir() or codeowners.is_symlink():
+        return frozenset()
+    try:
+        st = os.lstat(codeowners)
+    except OSError:
+        return frozenset()
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode) or st.st_size > _MAX_CODEOWNERS_BYTES:
+        return frozenset()
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        fd = os.open(codeowners, flags)
+        with os.fdopen(fd, "rb") as fh:
+            raw = fh.read(_MAX_CODEOWNERS_BYTES + 1)
+    except OSError:
+        return frozenset()
+    if len(raw) > _MAX_CODEOWNERS_BYTES:
+        return frozenset()
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return frozenset()
+    owners: set[str] = set()
+    for line in text.replace("\r\n", "\n").split("\n"):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        tokens = stripped.split()
+        if len(tokens) < 2:
+            continue
+        for tok in tokens[1:]:
+            if tok.startswith("#"):
+                break
+            if tok.startswith("@") and "/" not in tok:
+                login = validate_login(tok[1:])
+                if login is not None:
+                    owners.add(login.casefold())
+    return frozenset(owners)
+
+
+def _match_maintainer_email(email: str, maintainers: frozenset[str]) -> tuple[int | None, str] | None:
+    addr = email.strip()
+    if m := _NOREPLY_ID_RE.fullmatch(addr):
+        login = validate_login(m.group(2))
+        if login is None:
+            return None
+        login_lower = login.casefold()
+        if login_lower not in maintainers:
+            return None
+        uid = int(m.group(1))
+        known_uid = _KNOWN_MAINTAINER_IDS.get(login_lower)
+        if known_uid is not None and uid != known_uid:
+            return None
+        return uid, login
+    if m := _NOREPLY_LOGIN_RE.fullmatch(addr):
+        login = validate_login(m.group(1))
+        if login is not None and login.casefold() in maintainers:
+            return _KNOWN_MAINTAINER_IDS.get(login.casefold()), login
+        return None
+    return None
+
+
+def _resolve_direct_maintainer_commit(
+    repo_root: Path,
+    commit_sha: str,
+    maintainers: frozenset[str],
+) -> tuple[int | None, str] | None:
+    """Resolve `(uid, login)` for a direct commit (no PR/trailers) authored by a CODEOWNERS maintainer."""
+    if not maintainers:
+        return None
+    commit_msg = _read_commit_message(repo_root, commit_sha)
+    if commit_msg is None or _has_batch_attribution_trailers(commit_msg):
+        return None
+    proc = _git(repo_root, "log", "-1", "--format=%an%x00%ae%x00%cn%x00%ce", commit_sha, "--", check=False)
+    if proc.returncode != 0:
+        return None
+    parts = proc.stdout.decode("utf-8", errors="replace").rstrip("\r\n").split("\x00")
+    if len(parts) != 4:
+        return None
+    _, ae, cn, ce = parts
+    author_match = _match_maintainer_email(ae, maintainers)
+    if author_match is None:
+        return None
+    is_github_web_committer = cn.strip() == "GitHub" and ce.strip().casefold().split("@") == ["noreply", "github.com"]
+    if not is_github_web_committer and _match_maintainer_email(ce, maintainers) is None:
+        return None
+    return author_match
+
+
+def _lookup_file_contributors(api: GitHubAPI, repo_root: Path, rel_path: str) -> tuple[list[tuple[int | None, str]], bool]:
     """Return `(contributors, has_unattributed)` for all first-parent commits that added or modified `rel_path`."""
     proc = _git(
         repo_root,
@@ -3630,8 +3848,10 @@ def _lookup_file_contributors(api: GitHubAPI, repo_root: Path, rel_path: str) ->
     shas = proc.stdout.decode("ascii", errors="replace").split()
     if not shas:
         return [], True
-    contributors: list[tuple[int, str]] = []
-    seen: set[tuple[int, str]] = set()
+    memo = _get_contributor_lookup_memo(api)
+    maintainers: frozenset[str] | None = None
+    contributors: list[tuple[int | None, str]] = []
+    seen: set[tuple[int | None, str]] = set()
     unattributed = False
     for sha in shas:
         if not SHA_RE.fullmatch(sha):
@@ -3646,6 +3866,17 @@ def _lookup_file_contributors(api: GitHubAPI, repo_root: Path, rel_path: str) ->
                 contributors.append(pair)
             continue
         if uid is None or login is None:
+            pulls = _cached_list_commit_pulls(api, sha, memo)
+            if not pulls:
+                if maintainers is None:
+                    maintainers = _load_codeowners_maintainers(repo_root)
+                maint = _resolve_direct_maintainer_commit(repo_root, sha, maintainers)
+                if maint is not None:
+                    if maint not in seen:
+                        seen.add(maint)
+                        contributors.append(maint)
+                    continue
+        if uid is None or login is None:
             unattributed = True
             continue
         pair = (uid, login)
@@ -3653,6 +3884,73 @@ def _lookup_file_contributors(api: GitHubAPI, repo_root: Path, rel_path: str) ->
             seen.add(pair)
             contributors.append(pair)
     return contributors, unattributed
+
+
+def _verify_bot_batch_pr_obj(
+    api: GitHubAPI,
+    bot_pr_num: int,
+    commit_sha: str,
+    head_ref: str,
+    lookup_memo: dict[str, dict[Any, Any]],
+) -> bool:
+    bot_pr_obj = _cached_get_pr_or_none(api, bot_pr_num, lookup_memo)
+    if (
+        not isinstance(bot_pr_obj, dict)
+        or bot_pr_obj.get("number") not in (None, bot_pr_num)
+        or bot_pr_obj.get("merge_commit_sha") not in (None, commit_sha)
+        or ("merged_at" in bot_pr_obj and not bot_pr_obj.get("merged_at"))
+        or (bot_pr_obj.get("user") is not None and not _is_app_bot_actor(bot_pr_obj.get("user")))
+        or not _is_app_bot_actor(bot_pr_obj.get("merged_by"))
+    ):
+        return False
+    if "base" in bot_pr_obj:
+        bp_base = bot_pr_obj.get("base")
+        if not isinstance(bp_base, dict) or bp_base.get("ref") != "main":
+            return False
+    if "head" in bot_pr_obj:
+        bp_head = bot_pr_obj.get("head")
+        bp_head_repo = bp_head.get("repo") if isinstance(bp_head, dict) else None
+        if (
+            not isinstance(bp_head, dict)
+            or bp_head.get("ref") != head_ref
+            or not isinstance(bp_head_repo, dict)
+            or bp_head_repo.get("full_name") != api.repo
+        ):
+            return False
+    return True
+
+
+def _submit_batch_touched_paper_folders(repo_root: Path, commit_sha: str) -> set[str] | None:
+    if not SHA_RE.fullmatch(commit_sha):
+        return None
+    proc = _git(
+        repo_root,
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "-z",
+        "-m",
+        "--first-parent",
+        "--root",
+        commit_sha,
+        "--",
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    raw_paths = [p for p in proc.stdout.decode("utf-8", errors="surrogateescape").split("\0") if p]
+    if not raw_paths:
+        return None
+    folders: set[str] = set()
+    for path in raw_paths:
+        if "\\" in path or any(seg in ("", ".", "..") for seg in path.split("/")):
+            return None
+        m = _SUBMIT_PAPER_TOUCHED_RE.fullmatch(path)
+        if m is None or m.group(1) != m.group(2)[:7]:
+            return None
+        folders.add(f"papers/{m.group(1)}/{m.group(2)}")
+    return folders
 
 
 def lookup_original_contributor_id(
@@ -3670,11 +3968,28 @@ def lookup_original_contributor_id(
     ambiguous and returns None.
 
     When the adding commit came from a trusted batch-merge PR authored and merged by `APP_BOT_ID` on
-    `bot/batch-merge-*`, resolve the original contributor from the unique `A4B-Contributor-Id` and
-    `A4B-Source-PR` trailers, cross-checked against `api.get_pr(bot_pr)["merged_by"]["id"]` and
+    `bot/batch-merge-*`, resolve the original contributor either from per-folder `A4B-Source-Submit` +
+    `A4B-Submit-Paper` trailers on `bot/batch-merge-submit-<batch_id>` (bound to the commit's touched paper
+    folders) or from the unique `A4B-Contributor-Id` and `A4B-Source-PR` trailers cross-checked against
     `api.get_pr(orig_pr)["user"]["id"]`.
     """
-    rel_path = path_or_folder if path_or_folder.endswith((".yaml", ".tsv")) else f"{path_or_folder}/paper.yaml"
+    if not isinstance(path_or_folder, str):
+        return None
+    norm_target = path_or_folder.strip("/")
+    if not norm_target or "\\" in norm_target or any(seg in ("", ".", "..") for seg in norm_target.split("/")):
+        return None
+    if m := _CALLER_PAPER_FOLDER_RE.fullmatch(norm_target):
+        rel_path = f"{norm_target}/paper.yaml"
+        norm_folder = norm_target
+    elif m := _CALLER_PAPER_FILE_RE.fullmatch(norm_target):
+        rel_path = norm_target
+        norm_folder = f"papers/{m.group(1)}/{m.group(2)}"
+    elif _CALLER_DATASET_FILE_RE.fullmatch(norm_target):
+        rel_path = norm_target
+        norm_folder = ""
+    else:
+        return None
+
     proc = _git(
         repo_root,
         "log",
@@ -3682,21 +3997,42 @@ def lookup_original_contributor_id(
         "--follow",
         "-M100%",
         "--diff-filter=A",
-        "--format=%H",
+        "--name-only",
+        "-z",
+        "--format=@%H",
         "--",
         rel_path,
         check=False,
     )
     if proc.returncode != 0:
         return None
-    adds = proc.stdout.decode("ascii", errors="replace").split()
-    if len(adds) != 1 or not SHA_RE.fullmatch(adds[0]):
+    records: list[tuple[str, str]] = []
+    cur_sha = ""
+    for tok in proc.stdout.decode("utf-8", errors="surrogateescape").split("\0"):
+        if not tok:
+            continue
+        if tok.startswith("@"):
+            cur_sha = tok[1:].strip()
+            if not SHA_RE.fullmatch(cur_sha):
+                return None
+            continue
+        path_tok = tok[1:] if tok.startswith("\n") else tok
+        if not cur_sha or not path_tok:
+            return None
+        records.append((cur_sha, path_tok))
+    if len(records) != 1:
         return None
-    commit_sha = adds[0]
+    commit_sha, added_rel_path = records[0]
+    added_folder = ""
+    if norm_folder:
+        am = _CALLER_PAPER_FILE_RE.fullmatch(added_rel_path)
+        added_folder = f"papers/{am.group(1)}/{am.group(2)}" if am else ""
+
     lookup_memo = _get_contributor_lookup_memo(api, memo)
     commit_cache = lookup_memo["commit_contributors"]
-    if commit_sha in commit_cache:
-        return commit_cache[commit_sha]
+    cache_key = (commit_sha, norm_folder or rel_path)
+    if cache_key in commit_cache:
+        return commit_cache[cache_key]
 
     pulls = _cached_list_commit_pulls(api, commit_sha, lookup_memo)
     merged_prs = [
@@ -3704,16 +4040,16 @@ def lookup_original_contributor_id(
         if isinstance(p, dict) and p.get("merged_at") and p.get("merge_commit_sha") == commit_sha
     ]
     if len(merged_prs) != 1:
-        commit_cache[commit_sha] = None
+        commit_cache[cache_key] = None
         return None
     pr = merged_prs[0]
     user = pr.get("user")
     if not isinstance(user, dict) or _is_ghost_user(user):
-        commit_cache[commit_sha] = None
+        commit_cache[cache_key] = None
         return None
     uid = user.get("id")
     if isinstance(uid, bool) or not isinstance(uid, int) or uid <= 0:
-        commit_cache[commit_sha] = None
+        commit_cache[cache_key] = None
         return None
 
     head = pr.get("head")
@@ -3727,82 +4063,96 @@ def lookup_original_contributor_id(
 
     if is_bot_actor:
         if not _is_app_bot_actor(user):
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
         base = pr.get("base")
         if not isinstance(base, dict) or base.get("ref") != "main":
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
         if not isinstance(head, dict):
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
         head_repo = head.get("repo")
         if not isinstance(head_repo, dict) or head_repo.get("full_name") != api.repo:
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
         if not isinstance(head_ref, str) or not head_ref.startswith(_BATCH_BRANCH_PREFIX):
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
         bot_pr_num = pr.get("number")
         if isinstance(bot_pr_num, bool) or not isinstance(bot_pr_num, int) or bot_pr_num <= 0:
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
 
+        if head_ref.startswith(_SUBMIT_BATCH_BRANCH_PREFIX):
+            submit_cache = lookup_memo["submit_batch_maps"]
+            if commit_sha in submit_cache:
+                folder_map = submit_cache[commit_sha]
+            else:
+                commit_msg = _read_commit_message(repo_root, commit_sha)
+                if commit_msg is None or _has_design_b_attribution_trailers(commit_msg):
+                    submit_cache[commit_sha] = None
+                    commit_cache[cache_key] = None
+                    return None
+                parsed_submit = parse_submit_batch_attribution_trailers(commit_msg)
+                if parsed_submit is None:
+                    submit_cache[commit_sha] = None
+                    commit_cache[cache_key] = None
+                    return None
+                batch_id, candidate_map = parsed_submit
+                if head_ref != f"{_SUBMIT_BATCH_BRANCH_PREFIX}{batch_id}":
+                    submit_cache[commit_sha] = None
+                    commit_cache[cache_key] = None
+                    return None
+                if not _verify_bot_batch_pr_obj(api, bot_pr_num, commit_sha, head_ref, lookup_memo):
+                    submit_cache[commit_sha] = None
+                    commit_cache[cache_key] = None
+                    return None
+                touched_folders = _submit_batch_touched_paper_folders(repo_root, commit_sha)
+                if touched_folders is None or touched_folders != set(candidate_map.keys()):
+                    submit_cache[commit_sha] = None
+                    commit_cache[cache_key] = None
+                    return None
+                submit_cache[commit_sha] = candidate_map
+                folder_map = candidate_map
+            if not folder_map or not added_folder:
+                commit_cache[cache_key] = None
+                return None
+            resolved_uid = folder_map.get(added_folder)
+            commit_cache[cache_key] = resolved_uid
+            return resolved_uid
+
         commit_msg = _read_commit_message(repo_root, commit_sha)
-        if commit_msg is None:
-            commit_cache[commit_sha] = None
+        if commit_msg is None or _has_submit_batch_attribution_trailers(commit_msg):
+            commit_cache[cache_key] = None
             return None
         parsed = _parse_batch_attribution_trailers(commit_msg)
         if parsed is None:
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
         contributor_id, orig_pr = parsed
         if orig_pr == bot_pr_num:
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
-        bot_pr_obj = _cached_get_pr_or_none(api, bot_pr_num, lookup_memo)
-        if (
-            not isinstance(bot_pr_obj, dict)
-            or bot_pr_obj.get("number") not in (None, bot_pr_num)
-            or bot_pr_obj.get("merge_commit_sha") not in (None, commit_sha)
-            or ("merged_at" in bot_pr_obj and not bot_pr_obj.get("merged_at"))
-            or (bot_pr_obj.get("user") is not None and not _is_app_bot_actor(bot_pr_obj.get("user")))
-            or not _is_app_bot_actor(bot_pr_obj.get("merged_by"))
-        ):
-            commit_cache[commit_sha] = None
+        if not _verify_bot_batch_pr_obj(api, bot_pr_num, commit_sha, head_ref, lookup_memo):
+            commit_cache[cache_key] = None
             return None
-        if "base" in bot_pr_obj:
-            bp_base = bot_pr_obj.get("base")
-            if not isinstance(bp_base, dict) or bp_base.get("ref") != "main":
-                commit_cache[commit_sha] = None
-                return None
-        if "head" in bot_pr_obj:
-            bp_head = bot_pr_obj.get("head")
-            bp_head_repo = bp_head.get("repo") if isinstance(bp_head, dict) else None
-            if (
-                not isinstance(bp_head, dict)
-                or bp_head.get("ref") != head_ref
-                or not isinstance(bp_head_repo, dict)
-                or bp_head_repo.get("full_name") != api.repo
-            ):
-                commit_cache[commit_sha] = None
-                return None
 
         orig_pr_obj = _cached_get_pr_or_none(api, orig_pr, lookup_memo)
         if not isinstance(orig_pr_obj, dict):
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
         if orig_pr_obj.get("number") not in (None, orig_pr):
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
         orig_user = orig_pr_obj.get("user")
         if _is_known_bot_or_ghost_user(orig_user):
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
         if orig_user.get("id") != contributor_id:
-            commit_cache[commit_sha] = None
+            commit_cache[cache_key] = None
             return None
-        commit_cache[commit_sha] = contributor_id
+        commit_cache[cache_key] = contributor_id
         return contributor_id
 
     head_repo = head.get("repo") if isinstance(head, dict) else None
@@ -3812,13 +4162,13 @@ def lookup_original_contributor_id(
         and isinstance(head_ref, str)
         and (head_ref.startswith(_BATCH_BRANCH_PREFIX) or head_ref == "trusted-verifications/update")
     ):
-        commit_cache[commit_sha] = None
+        commit_cache[cache_key] = None
         return None
     commit_msg = _read_commit_message(repo_root, commit_sha)
     if commit_msg is None or _has_batch_attribution_trailers(commit_msg):
-        commit_cache[commit_sha] = None
+        commit_cache[cache_key] = None
         return None
-    commit_cache[commit_sha] = uid
+    commit_cache[cache_key] = uid
     return uid
 
 

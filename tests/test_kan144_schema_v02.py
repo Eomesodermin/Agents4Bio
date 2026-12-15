@@ -145,10 +145,11 @@ def _changed_entry(change: dict[str, Any]) -> dict[str, Any]:
 
 REWORDED_V04 = {
     "gene and rna take a registry gene identifier; protein also takes a FamPlex family or Complex Portal complex identifier",
+    "a chemical takes a ChEBI or MeSH identifier",
     "a phenotype takes an MP, EFO, OBA or WBPhenotype identifier",
     "only a measured outcome has measures",
     "only a measured outcome or phenotype has unit",
-    "a pathway_or_process takes an active GO biological process identifier (obsolete GO:0007568/0007569/0010149 are refused)",
+    "a pathway_or_process takes an active GO biological process or molecular function identifier (obsolete GO:0007568/0007569/0010149 are refused)",
     "a treatment applies an agent or exposure, not a gene, disease, phenotype, concept or outcome",
 }
 
