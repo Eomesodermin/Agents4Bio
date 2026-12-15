@@ -1458,7 +1458,6 @@ claims:
   predicate: no_effect_on
   object:
     kind: rna
-    id: ENSMUSG00000025153
     label: Fas
   direction: 'null'
   context_id: nd
@@ -1778,7 +1777,6 @@ claims:
   predicate: decreases
   object:
     kind: rna
-    id: ENSMUSG00000025153
     label: Fas
   direction: decrease
   context_id: hfd
@@ -2108,7 +2106,6 @@ claims:
   predicate: decreases
   object:
     kind: rna
-    id: ENSMUSG00000025153
     label: Fas
   direction: decrease
   context_id: hfhc
@@ -3531,7 +3528,6 @@ claims:
   predicate: decreases
   object:
     kind: rna
-    id: ENSMUSG00000025153
     label: Fas
   direction: decrease
   context_id: hfd
@@ -3645,7 +3641,6 @@ claims:
   predicate: increases
   object:
     kind: rna
-    id: ENSMUSG00000025153
     label: Fas
   direction: increase
   context_id: hfd
@@ -3786,7 +3781,6 @@ claims:
   predicate: decreases
   object:
     kind: rna
-    id: ENSMUSG00000025153
     label: Fas
   direction: decrease
   context_id: aml12_pa
@@ -3900,7 +3894,6 @@ claims:
   predicate: increases
   object:
     kind: rna
-    id: ENSMUSG00000025153
     label: Fas
   direction: increase
   context_id: aml12_pa

@@ -7735,7 +7735,7 @@ claims:
   predicate: required_for
   object:
     kind: measured_outcome
-    label: osteogenic marker response in LPS-treated MC3T3-E1 cells
+    label: osteogenic response to M-IRW and Txnip silencing (LPS-treated MC3T3-E1)
   direction: present
   context_id: ctx_mc3t3
   claim_type: interpretation

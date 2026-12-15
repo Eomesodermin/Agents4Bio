@@ -153,6 +153,19 @@ experiments:
   data_availability:
     kind: not_deposited
     accession_or_file: null
+  datasets:
+  - dataset_id: GSE35961
+    repository: NCBI GEO
+    use: reused
+    described_as: liver transcriptomic dataset GSE35961
+    source_kind: repository
+    locatable: true
+  - dataset_id: GSE165855
+    repository: NCBI GEO
+    use: reused
+    described_as: liver transcriptomic dataset GSE165855
+    source_kind: repository
+    locatable: true
 - experiment_id: e02
   locator: Figure 1B
   assay: UNRESOLVED:RT-qPCR profiling of Cbx2 mRNA across normal mouse tissues

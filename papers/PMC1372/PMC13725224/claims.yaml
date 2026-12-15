@@ -4825,17 +4825,11 @@ claims:
         label: SlRBP1
 - claim_id: G26.c158
   subject:
-    action: knockdown
+    action: other
     entity:
-      kind: gene
-      label: SlHYL1
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        label: SlRBP1
+      kind: other
+      label: Joint SlHYL1 and SlRBP1 knockdown
+      description: The two transcript interference backgrounds combined
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -5290,17 +5284,11 @@ claims:
     stars: 3
 - claim_id: G26.c170
   subject:
-    action: knockdown
+    action: other
     entity:
-      kind: gene
-      label: SlHYL1
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        label: SlRBP1
+      kind: other
+      label: Joint SlHYL1 and SlRBP1 knockdown
+      description: The two transcript interference backgrounds combined
   predicate: decreases
   object:
     kind: rna
@@ -5356,17 +5344,11 @@ claims:
     stars: 3
 - claim_id: G26.c172
   subject:
-    action: knockdown
+    action: other
     entity:
-      kind: gene
-      label: SlHYL1
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        label: SlRBP1
+      kind: other
+      label: Joint SlHYL1 and SlRBP1 knockdown
+      description: The two transcript interference backgrounds combined
   predicate: decreases
   object:
     kind: rna
@@ -6234,17 +6216,11 @@ claims:
       label: Moneymaker tomato
 - claim_id: G26.c195
   subject:
-    action: knockdown
+    action: other
     entity:
-      kind: gene
-      label: SlHYL1
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        label: SlRBP1
+      kind: other
+      label: Joint SlHYL1 and SlRBP1 knockdown
+      description: The two transcript interference backgrounds combined
   predicate: decreases
   object:
     kind: measured_outcome

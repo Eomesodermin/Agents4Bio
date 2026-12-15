@@ -3542,19 +3542,11 @@ claims:
     stars: 4
 - claim_id: G31.c105
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: rna
-      id: ENSG00000283815
-      label: miR-18a-3p
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        id: ENSG00000106266
-        label: SNX8
+      kind: other
+      label: miR-18a-3p mimic plus SNX8 knockdown
+      description: The combined treatment group with both indicated perturbations.
   predicate: decreases
   object:
     kind: rna
@@ -3661,19 +3653,11 @@ claims:
     stars: 4
 - claim_id: G31.c108
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: rna
-      id: ENSG00000283815
-      label: miR-18a-3p
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        id: ENSG00000106266
-        label: SNX8
+      kind: other
+      label: miR-18a-3p mimic plus SNX8 knockdown
+      description: The combined treatment group with both indicated perturbations.
   predicate: decreases
   object:
     kind: rna

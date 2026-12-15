@@ -542,7 +542,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: cleaved caspase-1 in thymic myeloid and stromal cells
+    label: thymic dendritic/macrophage/fibroblast/mesothelial cell cleaved caspase-1
     measures:
       kind: protein
       id: ENSMUSG00000025888

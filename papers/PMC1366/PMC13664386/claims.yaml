@@ -6574,19 +6574,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c184
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        id: ENSGALG00010024697
-        label: IGF2BP1
+      kind: other
+      label: Combined METTL14 overexpression and IGF2BP1 knockdown
+      description: Joint perturbation tested in ICP2 cells
   predicate: increases
   object:
     kind: rna
@@ -6732,19 +6724,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c188
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        id: ENSGALG00010024655
-        label: IGF2BP2
+      kind: other
+      label: Combined METTL14 overexpression and IGF2BP2 knockdown
+      description: Joint perturbation tested in ICP2 cells
   predicate: no_effect_on
   object:
     kind: rna
@@ -6888,19 +6872,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c192
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        id: ENSGALG00010015166
-        label: YTHDF2
+      kind: other
+      label: Combined METTL14 overexpression and YTHDF2 knockdown
+      description: Joint perturbation tested in ICP2 cells
   predicate: decreases
   object:
     kind: rna
@@ -7046,19 +7022,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c196
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        id: ENSGALG00010015166
-        label: YTHDF2
+      kind: other
+      label: Combined METTL14 overexpression and YTHDF2 knockdown
+      description: Joint perturbation tested in ICP2 cells
   predicate: decreases
   object:
     kind: rna
@@ -7822,19 +7790,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c218
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        id: ENSGALG00010004188
-        label: BMI1
+      kind: other
+      label: Combined METTL14 overexpression and BMI1 knockdown
+      description: Joint perturbation tested in ICP2 cells
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -7963,19 +7923,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c222
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        id: ENSGALG00010004188
-        label: BMI1
+      kind: other
+      label: Combined METTL14 overexpression and BMI1 knockdown
+      description: Joint perturbation tested in ICP2 cells
   predicate: decreases
   object:
     kind: rna
@@ -8110,19 +8062,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c226
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        id: ENSGALG00010004188
-        label: BMI1
+      kind: other
+      label: Combined METTL14 overexpression and BMI1 knockdown
+      description: Joint perturbation tested in ICP2 cells
   predicate: increases
   object:
     kind: rna
@@ -8257,19 +8201,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c230
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: knockdown
-      entity:
-        kind: gene
-        id: ENSGALG00010004188
-        label: BMI1
+      kind: other
+      label: Combined METTL14 overexpression and BMI1 knockdown
+      description: Joint perturbation tested in ICP2 cells
   predicate: no_effect_on
   object:
     kind: rna
@@ -8399,19 +8335,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c234
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: overexpression
-      entity:
-        kind: gene
-        id: ENSGALG00010016433
-        label: TMED3
+      kind: other
+      label: Combined METTL14 overexpression and TMED3 overexpression
+      description: Joint perturbation tested in ICP2 cells
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -8540,19 +8468,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c238
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: overexpression
-      entity:
-        kind: gene
-        id: ENSGALG00010016433
-        label: TMED3
+      kind: other
+      label: Combined METTL14 overexpression and TMED3 overexpression
+      description: Joint perturbation tested in ICP2 cells
   predicate: increases
   object:
     kind: rna
@@ -8687,19 +8607,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c242
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: overexpression
-      entity:
-        kind: gene
-        id: ENSGALG00010016433
-        label: TMED3
+      kind: other
+      label: Combined METTL14 overexpression and TMED3 overexpression
+      description: Joint perturbation tested in ICP2 cells
   predicate: increases
   object:
     kind: rna
@@ -8834,19 +8746,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c246
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: overexpression
-      entity:
-        kind: gene
-        id: ENSGALG00010016433
-        label: TMED3
+      kind: other
+      label: Combined METTL14 overexpression and TMED3 overexpression
+      description: Joint perturbation tested in ICP2 cells
   predicate: no_effect_on
   object:
     kind: rna
@@ -8976,19 +8880,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c250
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: overexpression
-      entity:
-        kind: gene
-        id: ENSGALG00010020382
-        label: MFAP2
+      kind: other
+      label: Combined METTL14 overexpression and MFAP2 overexpression
+      description: Joint perturbation tested in ICP2 cells
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -9117,19 +9013,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c254
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: overexpression
-      entity:
-        kind: gene
-        id: ENSGALG00010020382
-        label: MFAP2
+      kind: other
+      label: Combined METTL14 overexpression and MFAP2 overexpression
+      description: Joint perturbation tested in ICP2 cells
   predicate: increases
   object:
     kind: rna
@@ -9264,19 +9152,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c258
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: overexpression
-      entity:
-        kind: gene
-        id: ENSGALG00010020382
-        label: MFAP2
+      kind: other
+      label: Combined METTL14 overexpression and MFAP2 overexpression
+      description: Joint perturbation tested in ICP2 cells
   predicate: no_effect_on
   object:
     kind: rna
@@ -9409,19 +9289,11 @@ claims:
         id: ENSGALG00010005551
 - claim_id: G30.c262
   subject:
-    action: overexpression
+    action: other
     entity:
-      kind: gene
-      id: ENSGALG00010005551
-      label: METTL14
-  conditions:
-  - role: with
-    entity:
-      action: overexpression
-      entity:
-        kind: gene
-        id: ENSGALG00010020382
-        label: MFAP2
+      kind: other
+      label: Combined METTL14 overexpression and MFAP2 overexpression
+      description: Joint perturbation tested in ICP2 cells
   predicate: increases
   object:
     kind: rna

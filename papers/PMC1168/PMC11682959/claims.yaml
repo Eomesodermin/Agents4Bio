@@ -99,6 +99,7 @@ claims:
       kind: anatomy
       id: UBERON:0006530
       label: seminal fluid
+    detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   predicate: decreases
   object:
     kind: measured_outcome
@@ -128,6 +129,7 @@ claims:
       kind: anatomy
       id: UBERON:0006530
       label: seminal fluid
+    detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   predicate: decreases
   object:
     kind: measured_outcome
@@ -177,6 +179,7 @@ claims:
         kind: anatomy
         id: UBERON:0006530
         label: seminal fluid
+      detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -243,6 +246,7 @@ claims:
         kind: anatomy
         id: UBERON:0006530
         label: seminal fluid
+      detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -285,6 +289,7 @@ claims:
         kind: anatomy
         id: UBERON:0006530
         label: seminal fluid
+      detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -416,6 +421,7 @@ claims:
       kind: anatomy
       id: UBERON:0006530
       label: seminal fluid
+    detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   predicate: decreases
   object:
     kind: measured_outcome
@@ -496,6 +502,7 @@ claims:
         kind: anatomy
         id: UBERON:0006530
         label: seminal fluid
+      detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -531,6 +538,7 @@ claims:
         kind: anatomy
         id: UBERON:0006530
         label: seminal fluid
+      detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -571,6 +579,7 @@ claims:
         kind: anatomy
         id: UBERON:0006530
         label: seminal fluid
+      detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -611,6 +620,7 @@ claims:
         kind: anatomy
         id: UBERON:0006530
         label: seminal fluid
+      detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -630,6 +640,7 @@ claims:
       kind: anatomy
       id: UBERON:0006530
       label: seminal fluid
+    detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -731,6 +742,7 @@ claims:
       kind: anatomy
       id: UBERON:0006530
       label: seminal fluid
+    detail: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   predicate: decreases
   object:
     kind: measured_outcome
@@ -770,7 +782,7 @@ claims:
       kind: anatomy
       id: UBERON:0006530
       label: seminal fluid
-    detail: seminal fluid depleted of CD52 with alemtuzumab-coupled beads
+    detail: donor seminal fluid, cleared of sperm, depleted of CD52 with alemtuzumab-coupled beads
   predicate: no_effect_on
   object:
     kind: measured_outcome
