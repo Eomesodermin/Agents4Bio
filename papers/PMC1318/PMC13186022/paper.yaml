@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13186022"
+kind: research
+pmid: "42164241"
+pmcid: "PMC13186022"
+doi: "10.1016/j.omta.2026.201742"
+title: "Efficacy of intranasal adenovirus vector vaccine is attenuated by type I IFN-induced NK cell activation"
+year: 2026
+journal: "Molecular Therapy Advances"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
