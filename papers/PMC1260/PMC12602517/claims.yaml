@@ -1,0 +1,472 @@
+schema_version: "0.4"
+paper_id: PMC12602517
+claims:
+- claim_id: PMC12602517.c01
+  subject:
+    kind: rna
+    id: ENSG00000077984
+    label: CST7
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: tumour purity of glioblastoma samples
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e01
+  notes: Reanalysis of the TIMER database accessed in March 2025; the authors read the negative purity correlation as CST7 expression tracking immune infiltration rather than tumour cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Publicly available data from TIMER database reveals a correlation of cystatin F gene (CST7) expression in glioblastoma with immune infiltration (negative correlation with tumor purity) ( Figure 1A , left).
+- claim_id: PMC12602517.c02
+  subject:
+    kind: gene_set
+    label: cluster 3 genes
+    defined_as: microglia and macrophage, cytotoxic immune activation and immunosuppression genes of cluster 3
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    id: ENSG00000077984
+    label: CST7
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e01
+  notes: Cluster 3 held the strongest correlations of the three gene clusters; cluster 2, the NK activation, inhibitory receptor and cytokine genes, correlated moderately and the tumour-associated genes of cluster 1 weakly. Purity-adjusted correlations are plotted alongside the raw ones.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Genes in cluster 3, associated with microglia/macrophages, cytotoxic immune cell activation, and immunosuppression signatures (M2 markers or immune checkpoints), had the highest correlation with CST7 expression ( Figure 1A , left).
+- claim_id: PMC12602517.c03
+  subject:
+    kind: protein
+    id: ENSG00000077984
+    label: CST7
+  predicate: expressed_in
+  object:
+    kind: anatomy
+    id: UBERON:0000955
+    label: brain
+  direction: present
+  context_id: ctx_patients
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e02
+  notes: Immunohistochemistry of glioblastoma tissue from two patients, with cystatin F co-staining alongside CD45, LAG3, TIM3, PD1 and DNAM1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: We have confirmed co-expression of cystatin F with immune-related markers (CD45, LAG3, TIM3, PD1 and DNAM1) on a protein level in glioblastoma tissue sections ( Figure 1B ).
+- claim_id: PMC12602517.c04
+  subject:
+    kind: measured_outcome
+    label: NK cell cytotoxicity against K-562 target cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018177
+    label: glioblastoma
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells from healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e03
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Calcein-AM release assay, six healthy donors against six glioblastoma patients, read as lytic units needed to kill 30 per cent of targets. The same patients' NK cells also carried more cystatin F, reported in a supplementary panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: As it was shown for other cancer types (5, 6, 11, 12), NK cells from glioblastoma patients have reduced cytotoxic function against standard target cells K-562 ( Figure 1C ).
+- claim_id: PMC12602517.c05
+  subject:
+    kind: measured_outcome
+    label: cytokine secretion by NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018177
+    label: glioblastoma
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells from healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Multiplex ELISA, five healthy donors against six patients, shown as z-scores across a cytokine panel rather than per-analyte concentrations.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Furthermore, GBM patients' NK cells also secrete a low amount of various cytokines, as analyzed by multiplex ELISA ( Figure 1D ; Supplementary Figure S1D ).
+- claim_id: PMC12602517.c06
+  subject:
+    kind: protein
+    id: ENSG00000136943
+    label: CTSV
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000129
+    label: microglial cell
+  direction: present
+  context_id: ctx_lines
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e05
+  notes: Western blot and immunocytochemistry of the HMC3 microglial line; cathepsin V is the peptidase that converts dimeric cystatin F into the active monomer, which makes this line the right host for the transfection experiment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: We have used the HMC3 microglial cell line (50), that does not express cystatin F on a protein level, however, it expresses cathepsin V, which is crucial for the activation of cystatin F from its dimer to monomer form ( Figures 2A, B ).
+- claim_id: PMC12602517.c07
+  subject:
+    kind: protein
+    id: ENSG00000077984
+    label: CST7
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000129
+    label: microglial cell
+  direction: absent
+  context_id: ctx_lines
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e05
+  notes: The untransfected HMC3 line carries no cystatin F protein, which is why transfection is needed to put cystatin F into the co-culture.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: We have used the HMC3 microglial cell line (50), that does not express cystatin F on a protein level, however, it expresses cathepsin V, which is crucial for the activation of cystatin F from its dimer to monomer form ( Figures 2A, B ).
+- claim_id: PMC12602517.c08
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000077984
+      label: CST7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: monomeric cystatin F in HMC3 microglial cells
+  direction: increase
+  context_id: ctx_hmc3_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: untransfected HMC3 cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e06
+  notes: Expression and conversion to the monomer persisted seven days after transfection; a supplementary panel shows the conversion is limited when the cells are given the cathepsin V inhibitor compound 7, and the transfected cells also release cystatin F into the medium.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: We have transfected the HMC3 cell line with cystatin F and confirmed its expression and activation to the monomeric form even 7 days after transfection ( Figure 2C ).
+- claim_id: PMC12602517.c09
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000077984
+      label: CST7
+    detail: in HMC3 microglial cells added to the co-culture
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of NCH-421k glioblastoma stem cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: control-transfected HMC3 cells in the same co-culture
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e07
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Flow cytometry cytotoxicity assay with two donors only; a supplementary panel confirms the HMC3 cells are not themselves killed by the NK cells, so the loss is not competition for targets.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: NK cells from healthy donors were less effective in eliminating NCH-421k cells in the presence of the transfected HMC3 cell line ( Figure 2D ).
+- claim_id: PMC12602517.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: activation of cystatin F to its monomeric form
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated primary NK cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e08
+  notes: Western blot of the cystatin F dimer to monomer ratio in primary NK cells from two donors; no statistics are given for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: Here we show that compound 7 is effective in reducing cystatin F activation in primary NK cells derived from healthy donors ( Figure 3A ).
+- claim_id: PMC12602517.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+    time:
+      value: 18
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of NCH-421k glioblastoma stem cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e09
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: CFSE and 7-AAD flow cytometry assay against single-cell NCH-421k suspensions, five donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Reduced levels of active cystatin F are reflected in increased cytotoxic potential of NK cells, as they were more effective in eliminating GBM stem cell line NCH-421k, as shown by flow cytometry cytotoxicity assay ( Figure 3B ).
+- claim_id: PMC12602517.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+    time:
+      value: 18
+      unit: hours
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFNG
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: ELISA on supernatants from twelve donors; the drop in IFN-gamma runs opposite to the gain in killing, which the authors do not reconcile in the Results text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Treatment of NK cells with compound 7 also decreased the secretion of IFNγ ( Figure 3B ).
+- claim_id: PMC12602517.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+    time:
+      value: 18
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of tumour cells in NCH-421k spheroids
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated NK cells on the same spheroids
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e11
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Three-day static spheroid co-culture read by confocal z-stacks, six replicates; dead tumour cells scored as loss of CFSE signal against spheroids never exposed to NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: NK cells were more successful in eliminating tumor cells in the spheroids in the presence of compound 7 ( Figure 3C ).
+- claim_id: PMC12602517.c14
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+    time:
+      value: 18
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of tumour cells under interstitial flow
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated NK cells in the same device
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Microfluidic chip with interstitial flow, scored after one day as Cytotox Green signal within segmented tumour areas, with and without 10 per cent matrigel; each point is a field of view rather than an independent culture.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Like in the static model, NK cells were more effective in eliminating tumor cells in the presence of compound 7 ( Figure 3D ).
+- claim_id: PMC12602517.c15
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proliferation of NCH-421k glioblastoma stem cells
+  direction: decrease
+  context_id: ctx_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated NCH-421k cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12602517.e13
+  - PMC12602517.e14
+  - PMC12602517.e15
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Seen in a CFSE flow cytometry assay, in static spheroids and in spheroids inside the perfused chip, the last two read as spheroid surface area normalised to day zero. NCH-421k cells carry cathepsin V themselves, so the inhibitor has a tumour-cell target as well as an NK cell one.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A, Figure 4B, Figure 4C
+    quote: In our experiments we have observed, that treatment of NCH-421k cells with compound 7 affects their proliferation in a standard flow cytometry CFSE proliferation assay ( Figure 4A ), in 3D static conditions ( Figure 4B ), and perfused conditions, when NCH-421k spheroids were incorporated inside the microfluidic device ( Figure 4C ), as measured by decreased spheroid surface area in treated condition compared to DMSO, control condition.

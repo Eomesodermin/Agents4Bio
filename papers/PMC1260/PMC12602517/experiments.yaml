@@ -1,0 +1,363 @@
+schema_version: "0.4"
+paper_id: PMC12602517
+models:
+- model_id: m_hmc3_cf
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000077984
+      label: CST7
+    detail: HMC3 microglial cells transfected with wild-type cystatin F
+  delivery:
+    mode: in_culture
+  models_disease: []
+contexts:
+- context_id: ctx_patients
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000955
+    label: brain
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0018177
+    label: glioblastoma
+- context_id: ctx_nk
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: primary NK cells from healthy donors and from glioblastoma patients
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000129
+    label: microglial cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: HMC3 microglial cell line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_hmc3_cf
+  taxon: NCBITaxon:9606
+  model_id: m_hmc3_cf
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000129
+    label: microglial cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: HMC3 microglial cell line transfected with cystatin F
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_cocult
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: healthy donor NK cells co-cultured with NCH-421k glioblastoma stem cells
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0018177
+    label: glioblastoma
+- context_id: ctx_tumour
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NCH-421k glioblastoma stem cell line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0018177
+    label: glioblastoma
+experiments:
+- experiment_id: PMC12602517.e01
+  locator: Figure 1A
+  assay: UNRESOLVED:TIMER gene expression and immune infiltration correlation analysis
+  design: in_silico_reanalysis
+  context_id: ctx_patients
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: TIMER database, accessed March 2025
+  datasets:
+  - use: reused
+    described_as: TIMER database glioblastoma gene expression, immune infiltration and tumour purity data
+    source_kind: web_tool
+    locatable: false
+- experiment_id: PMC12602517.e02
+  locator: Figure 1B
+  assay: UNRESOLVED:immunohistochemistry of glioblastoma tissue sections
+  design: cross_sectional
+  context_id: ctx_patients
+  reported_n: 2
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12602517.e03
+  locator: Figure 1C
+  assay: UNRESOLVED:calcein-AM release cytotoxicity assay
+  design: cross_sectional
+  context_id: ctx_nk
+  reported_n: 6
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12602517.e04
+  locator: Figure 1D
+  assay: OBI:0000661
+  design: cross_sectional
+  context_id: ctx_nk
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: five healthy donors and six glioblastoma patients
+- experiment_id: PMC12602517.e05
+  locator: Figure 2A, Figure 2B
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12602517.e06
+  locator: Figure 2C
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_hmc3_cf
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12602517.e07
+  locator: Figure 2D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 2
+  reported_unit: donor
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000077984
+      label: CST7
+    detail: HMC3 microglial cells transfected with cystatin F added to the NK and NCH-421k co-culture
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12602517.e08
+  locator: Figure 3A
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 2
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+    time:
+      value: 18
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12602517.e09
+  locator: Figure 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 5
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+    time:
+      value: 18
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12602517.e10
+  locator: Figure 3B
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 12
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+    time:
+      value: 18
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12602517.e11
+  locator: Figure 3C
+  assay: UNRESOLVED:confocal imaging of NK cell killing in tumour spheroids
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 6
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+    time:
+      value: 18
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12602517.e12
+  locator: Figure 3D
+  assay: UNRESOLVED:confocal imaging of NK cell killing in a perfused microfluidic device
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: not reported
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+    time:
+      value: 18
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: each dot is a field of view across the whole microfluidic device
+- experiment_id: PMC12602517.e13
+  locator: Figure 4A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tumour
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12602517.e14
+  locator: Figure 4B
+  assay: UNRESOLVED:imaging of tumour spheroid surface area in static culture
+  design: controlled_laboratory_experiment
+  context_id: ctx_tumour
+  reported_n: 5
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12602517.e15
+  locator: Figure 4C
+  assay: UNRESOLVED:imaging of tumour spheroid surface area in a perfused microfluidic chip
+  design: controlled_laboratory_experiment
+  context_id: ctx_tumour
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: compound 7
+    dose:
+      value: 20
+      unit: uM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
