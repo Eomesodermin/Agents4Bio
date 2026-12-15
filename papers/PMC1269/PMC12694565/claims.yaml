@@ -1,0 +1,139 @@
+schema_version: "0.4"
+paper_id: "PMC12694565"
+claims:
+  - claim_id: PMC12694565.c01
+    subject: {kind: rna, label: MYB, id: ENSG00000118513}
+    predicate: differs_between
+    object: {kind: disease, label: cervical cancer, id: "MONDO:0002974"}
+    direction: increase
+    context_id: ctx_tcga
+    comparison: {type: two_group, comparator: {kind: other, label: "normal cervical tissue", description: "the normal tissue samples of the same TCGA comparison"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    notes: "TCGA differential analysis by t-test; the paper reports only the threshold of 0.05 for this panel."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1A", quote: "T\u2010test results revealed that MYB level was substantially higher in cervical cancer tissues than in normal tissues (Figure 1A)."}
+  - claim_id: PMC12694565.c02
+    subject: {kind: rna, label: MYB, id: ENSG00000118513}
+    predicate: negatively_associated_with
+    object: {kind: rna, label: NCR1, id: ENSG00000189430}
+    direction: decrease
+    context_id: ctx_tcga
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    notes: "Pearson correlation in the TCGA data; KLRB1, CD3E, NKG7, KLRD1 and FCGR3A correlated the same way in the same panel, and no coefficients are given in the text."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1D", quote: "Pearson correlation analysis revealed significant negative correlations between MYB and NK cytotoxicity\u2010related genes KLRB1, CD3E, NKG7, NCR1, KLRD1, and FCGR3A (Figure 1D)."}
+  - claim_id: PMC12694565.c03
+    subject: {action: knockdown, entity: {kind: gene, label: MYB, id: ENSG00000118513}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "NK cell cytotoxicity against cervical cancer cells"}
+    direction: increase
+    context_id: ctx_cocult_siha
+    comparison: {type: two_group, comparator: {kind: other, label: "scrambled siRNA control cells", description: "SiHa cells transfected with the si-NC control"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e03]
+    notes: "IL-2 activated NK92 cells cocultured at an effector to target ratio of 10 to 1 for four hours."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 2E, 2F", quote: "Knockdown of MYB significantly increased NK cytotoxicity, but upregulation of MYB significantly decreased NK cytotoxicity compared to the control (Figure 2E,F)."}
+  - claim_id: PMC12694565.c04
+    subject: {action: overexpression, entity: {kind: gene, label: MYB, id: ENSG00000118513}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "NK cell cytotoxicity against cervical cancer cells"}
+    direction: decrease
+    context_id: ctx_cocult_hela
+    comparison: {type: two_group, comparator: {kind: other, label: "empty vector control cells", description: "HeLa cells transfected with the oe-NC empty vector"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e04]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 2E, 2F", quote: "Knockdown of MYB significantly increased NK cytotoxicity, but upregulation of MYB significantly decreased NK cytotoxicity compared to the control (Figure 2E,F)."}
+  - claim_id: PMC12694565.c05
+    subject: {action: knockdown, entity: {kind: gene, label: MYB, id: ENSG00000118513}}
+    predicate: increases
+    object: {kind: protein, label: IFNG, id: ENSG00000111537}
+    direction: increase
+    context_id: ctx_cocult_siha
+    comparison: {type: two_group, comparator: {kind: other, label: "scrambled siRNA control cells", description: "SiHa cells transfected with the si-NC control"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e03]
+    notes: "Released into the coculture supernatant and measured by ELISA; TNF alpha moved the same way, and perforin and granzyme B rose on immunofluorescence. MYB overexpression in HeLa cells lowered the same factors."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 2G, 2H", quote: "ELISA results reported that compared with the control, levels of cytotoxic factors IFN\u2010\u03b3 and TNF\u2010\u03b1 released from NK cells were significantly elevated in the SiHa group with knockdown of MYB, but NK cell\u2010released IFN\u2010\u03b3 and TNF\u2010\u03b1 levels were significantly decreased in the HeLa group with upregulation of MYB (Figure 2G,H)."}
+  - claim_id: PMC12694565.c06
+    subject: {action: knockdown, entity: {kind: gene, label: MYB, id: ENSG00000118513}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "apoptosis of cervical cancer cells"}
+    direction: increase
+    context_id: ctx_cocult_siha
+    comparison: {type: two_group, comparator: {kind: other, label: "scrambled siRNA control cells", description: "SiHa cells transfected with the si-NC control"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e05]
+    notes: "Flow cytometry after coculture; cleaved caspase-3 and the Bax to Bcl-2 ratio rose on western blot, and MYB overexpression in HeLa cells moved all of these the other way."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2K", quote: "By flow cytometry, the apoptosis rate of SiHa cells with knockdown of MYB was found to be significantly increased, but that of HeLa cells with upregulation of MYB was found to be significantly decreased compared to the control (Figure 2K)."}
+  - claim_id: PMC12694565.c07
+    subject: {kind: rna, label: MYB, id: ENSG00000118513}
+    predicate: positively_associated_with
+    object: {kind: rna, label: SHH, id: ENSG00000164690}
+    direction: increase
+    context_id: ctx_tcga
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e07]
+    notes: "Pearson correlation; PTCH1 and PTCH2 correlated the same way in the same panel."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3A", quote: "MYB expression was positively correlated with PTCH1, PTCH2, and SHH, the marker genes of the hedgehog signaling pathway (Figure 3A)."}
+  - claim_id: PMC12694565.c08
+    subject: {action: knockdown, entity: {kind: gene, label: MYB, id: ENSG00000118513}}
+    predicate: decreases
+    object: {kind: rna, label: PTCH1, id: ENSG00000185920}
+    direction: decrease
+    context_id: ctx_siha
+    comparison: {type: two_group, comparator: {kind: other, label: "scrambled siRNA control cells", description: "SiHa cells transfected with the si-NC control"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e06]
+    notes: "Gli1 and Gli2 mRNA fell in the same panel and the three proteins fell on western blot; MYB overexpression in HeLa cells raised them."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 3B, 3C", quote: "Knockdown of MYB inhibited mRNA expression of PTCH1, Gli1, and Gli2 in SiHa cells, whereas upregulation of MYB exerted an inverse effect in HeLa cells (Figure 3B,C)."}
+  - claim_id: PMC12694565.c09
+    subject: {action: overexpression, entity: {kind: gene, label: MYB, id: ENSG00000118513}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "NK cell cytotoxicity against cervical cancer cells"}
+    direction: decrease
+    context_id: ctx_cocult_hela
+    comparison: {type: two_group, comparator: {kind: other, label: "empty vector plus vehicle control", description: "HeLa cells transfected with oe-NC and given PBS"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    conditions:
+      - {role: abolished_by, entity: {action: treatment, entity: {kind: chemical, label: GANT58}, detail: "hedgehog pathway inhibitor added after transfection"}}
+    backed_by: [e08]
+    notes: "The authors describe the inhibitor as attenuating rather than fully reversing the effect; the same attenuation held for the released cytotoxic factors, target cell apoptosis and the hedgehog factors themselves."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4B", quote: "The toxicity of NK cells with high MYB expression was significantly reduced compared to the oe\u2010NC + PBS group, while this effect was attenuated by adding GANT58 (Figure 4B)."}

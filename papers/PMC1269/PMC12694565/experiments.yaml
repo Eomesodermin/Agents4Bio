@@ -1,0 +1,140 @@
+schema_version: "0.4"
+paper_id: "PMC12694565"
+models: []
+contexts:
+  - context_id: ctx_tcga
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_in_vivo
+    sex: female
+    age_or_stage: adult
+    disease_state: {kind: disease, label: cervical cancer, id: "MONDO:0002974"}
+  - context_id: ctx_siha
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    cell_line: {kind: cell_line, label: "SiHa", id: "CVCL_0032"}
+    sex: female
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: cervical cancer, id: "MONDO:0002974"}
+  - context_id: ctx_hela
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    cell_line: {kind: cell_line, label: "HeLa", id: "CVCL_0030"}
+    sex: female
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: cervical cancer, id: "MONDO:0002974"}
+  - context_id: ctx_cocult_siha
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, label: natural killer cell, id: "CL:0000623"}]
+    model_system: human_cell_line
+    cell_line: {kind: cell_line, label: "SiHa", id: "CVCL_0032"}
+    sex: female
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: cervical cancer, id: "MONDO:0002974"}
+  - context_id: ctx_cocult_hela
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, label: natural killer cell, id: "CL:0000623"}]
+    model_system: human_cell_line
+    cell_line: {kind: cell_line, label: "HeLa", id: "CVCL_0030"}
+    sex: female
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: cervical cancer, id: "MONDO:0002974"}
+experiments:
+  - experiment_id: e01
+    locator: "Figure 1A"
+    assay: "UNRESOLVED:bulk RNA sequencing of tumour and normal tissue"
+    design: in_silico_reanalysis
+    context_id: ctx_tcga
+    reported_n: "not reported"
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+    datasets:
+      - {use: reused, described_as: "TCGA cervical cancer and normal tissue expression data", source_kind: consortium, locatable: false}
+  - experiment_id: e02
+    locator: "Figure 1D"
+    assay: "UNRESOLVED:bulk RNA sequencing of tumour and normal tissue"
+    design: in_silico_reanalysis
+    context_id: ctx_tcga
+    reported_n: "not reported"
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: e03
+    locator: "Figures 2E, 2G, 2I"
+    assay: "UNRESOLVED:lactate dehydrogenase release cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cocult_siha
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: knockdown
+      entity: {kind: gene, label: MYB, id: ENSG00000118513}
+      detail: "small interfering RNA transfection with a scrambled control"
+      delivery: {mode: in_culture}
+  - experiment_id: e04
+    locator: "Figures 2F, 2H, 2J"
+    assay: "UNRESOLVED:lactate dehydrogenase release cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cocult_hela
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: overexpression
+      entity: {kind: gene, label: MYB, id: ENSG00000118513}
+      detail: "pcDNA3.1 MYB construct with an empty vector control"
+      delivery: {mode: in_culture}
+  - experiment_id: e05
+    locator: "Figure 2K"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cocult_siha
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: knockdown
+      entity: {kind: gene, label: MYB, id: ENSG00000118513}
+      detail: "small interfering RNA transfection with a scrambled control"
+      delivery: {mode: in_culture}
+  - experiment_id: e06
+    locator: "Figures 3B, 3D"
+    assay: "UNRESOLVED:RT-qPCR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_siha
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: knockdown
+      entity: {kind: gene, label: MYB, id: ENSG00000118513}
+      detail: "small interfering RNA transfection with a scrambled control"
+      delivery: {mode: in_culture}
+  - experiment_id: e07
+    locator: "Figure 3A"
+    assay: "UNRESOLVED:bulk RNA sequencing of tumour and normal tissue"
+    design: in_silico_reanalysis
+    context_id: ctx_tcga
+    reported_n: "not reported"
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: e08
+    locator: "Figures 4B, 4C"
+    assay: "UNRESOLVED:lactate dehydrogenase release cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cocult_hela
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: overexpression
+      entity: {kind: gene, label: MYB, id: ENSG00000118513}
+      detail: "pcDNA3.1 MYB construct, given alone or with the hedgehog pathway inhibitor GANT58"
+      delivery: {mode: in_culture}
