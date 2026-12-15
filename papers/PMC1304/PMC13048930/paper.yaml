@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13048930"
+kind: research
+pmid: "41652207"
+pmcid: "PMC13048930"
+doi: "10.1007/s00535-026-02349-w"
+title: "Intestinal obstruction impairs the antitumor function of hepatic natural killer cells against colorectal cancer"
+year: 2026
+journal: "Journal of Gastroenterology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

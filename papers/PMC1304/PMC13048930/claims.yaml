@@ -1,0 +1,652 @@
+schema_version: '0.4'
+paper_id: PMC13048930
+claims:
+- claim_id: PMC13048930.c01
+  subject:
+    kind: exposure
+    label: preoperative intestinal obstruction
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: 5-year overall survival after curative resection
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: survival
+    comparator:
+      label: patients without intestinal obstruction
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e01
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: 70.6 per cent against 83.0 per cent at 5 years
+  notes: Log-rank test on 325 obstructed against 1918 non-obstructed patients; median follow-up 49.1 and 47.8 months.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: The 5-year OS rates in the IO and non-IO groups were 70.6% and 83.0%, respectively (p < 0.01; Fig.
+- claim_id: PMC13048930.c02
+  subject:
+    kind: exposure
+    label: preoperative intestinal obstruction
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: 5-year recurrence rate after curative resection
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: survival
+    comparator:
+      label: patients without intestinal obstruction
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e01
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: 30.9 per cent against 21.5 per cent at 5 years
+  notes: Recurrence sites across the whole cohort were liver (173, 7.7 per cent), lung (132, 5.9 per cent), peritoneum (104, 4.6 per cent) and local (46, 2.1 per cent).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: 2A); whereas the 5-year RR in the IO and non-IO groups were 30.9% and 21.5%, respectively (p < 0.01; Fig.
+- claim_id: PMC13048930.c03
+  subject:
+    kind: exposure
+    label: preoperative intestinal obstruction
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: cumulative incidence of liver metastasis
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: survival
+    comparator:
+      label: patients without intestinal obstruction
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e02
+  notes: The liver result is the one the animal work goes on to explain. A subgroup analysis found no difference in liver metastasis between any single preoperative intervention group and the non-obstructed group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: Kaplan-Meier survival curve analysis showed significantly worse liver metastasis and peritoneal dissemination in the IO group than in the non-IO group, while there was no significant difference in lung metastasis and local recurrence between the two groups (Fig.
+- claim_id: PMC13048930.c04
+  subject:
+    kind: exposure
+    label: preoperative intestinal obstruction
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: cumulative incidence of peritoneal dissemination
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: survival
+    comparator:
+      label: patients without intestinal obstruction
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2E
+    quote: Kaplan-Meier survival curve analysis showed significantly worse liver metastasis and peritoneal dissemination in the IO group than in the non-IO group, while there was no significant difference in lung metastasis and local recurrence between the two groups (Fig.
+- claim_id: PMC13048930.c05
+  subject:
+    kind: exposure
+    label: preoperative intestinal obstruction
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: cumulative incidence of lung metastasis
+  direction: 'null'
+  context_id: ctx_patients
+  comparison:
+    type: survival
+    comparator:
+      label: patients without intestinal obstruction
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e02
+  notes: The contrast with the liver and peritoneal results is what makes the authors look for a liver-specific mechanism; the same sentence also reports no difference in local recurrence (Fig. 2F).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: Kaplan-Meier survival curve analysis showed significantly worse liver metastasis and peritoneal dissemination in the IO group than in the non-IO group, while there was no significant difference in lung metastasis and local recurrence between the two groups (Fig.
+- claim_id: PMC13048930.c06
+  subject:
+    kind: exposure
+    label: preoperative intestinal obstruction
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: cumulative incidence of local recurrence
+  direction: 'null'
+  context_id: ctx_patients
+  comparison:
+    type: survival
+    comparator:
+      label: patients without intestinal obstruction
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2F
+    quote: Kaplan-Meier survival curve analysis showed significantly worse liver metastasis and peritoneal dissemination in the IO group than in the non-IO group, while there was no significant difference in lung metastasis and local recurrence between the two groups (Fig.
+- claim_id: PMC13048930.c07
+  subject:
+    kind: exposure
+    label: preoperative intestinal obstruction
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: recurrence of colorectal cancer at any site
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: survival
+    comparator:
+      label: patients without intestinal obstruction
+    adjusted_for:
+    - kind: measured_outcome
+      label: tumour location, pT4, pN stage, adjuvant chemotherapy and operation time
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e03
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+    ci:
+      low: 1.16
+      high: 1.87
+      level: 95
+  magnitude: hazard ratio 1.47
+  notes: Multivariate Cox model with backward elimination. The confidence interval is taken from Table 2; the Results text gives 1.16 to 2.57 for the same hazard ratio, which is recorded as a discrepancy.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'Multivariate analysis identified obstruction (hazard ratio [HR], 1.47; 95% confidence interval [CI], 1.16-2.57; p < 0.01), rectal cancer (HR, 1.46; 95% CI, 1.19-1.79, p < 0.01), pT4 stage (HR, 1.86; 95% CI, 1.52-2.28, p < 0.01), pN stage (pN1: HR, 2.04; 95% CI, 1.62-2.57, p < 0.01; pN2: HR, 3.41; 95% CI, 2.57-4.52, p < 0.01; pN3: HR, 4.35; 95% CI, 2.75-6.90, p < 0.01), absence of adjuvant chemotherapy (HR, 1.97; 95% CI, 1.41-2.73, p < 0.01), and operation time (HR, 1.00; 95% CI, 1.00-1.00, p < 0.01) as independent predictive factors for all recurrence (Table 2).'
+- claim_id: PMC13048930.c08
+  subject:
+    kind: exposure
+    label: preoperative intestinal obstruction
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: liver metastasis after curative resection
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: survival
+    comparator:
+      label: patients without intestinal obstruction
+    adjusted_for:
+    - kind: measured_outcome
+      label: pN stage and adjuvant chemotherapy
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e04
+  reported_stats:
+    p_value: 0.048
+    ci:
+      low: 1.0
+      high: 2.15
+      level: 95
+  magnitude: hazard ratio 1.47
+  notes: The lower bound of the interval sits at 1.00, so the adjusted association with liver metastasis is only marginal. The same text sentence reports that obstruction was not an independent risk factor for lung metastasis or local recurrence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: A sub-analysis of recurrence patterns indicated that obstruction was not an independent risk factor for lung metastasis (Table S2) or local recurrence (Table S4), but it was for liver metastasis (Table 3) and peritoneal dissemination (Table S3).
+- claim_id: PMC13048930.c09
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: five-day anal ligation obstruction model
+      description: five-day anal ligation in C57BL/6J mice to model preoperative intestinal obstruction
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: intestinal diameter
+    unit: mm
+  direction: increase
+  context_id: ctx_mouse_gut
+  comparison:
+    type: two_group
+    comparator:
+      label: unligated control mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: 5.2 (SD 0.6) against 1.7 (SD 0.4) mm
+  notes: Confirms that the ligation model produces obstruction; four mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: The average intestinal diameter was larger in the IO mice than in the control mice (Fig.
+- claim_id: PMC13048930.c10
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: five-day anal ligation obstruction model
+      description: five-day anal ligation in C57BL/6J mice to model preoperative intestinal obstruction
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: proportion of liver NK cells
+  direction: 'null'
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: unligated control mice
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e06
+  magnitude: 12.3 (SD 2.9) against 10.3 (SD 2.5) per cent of cells
+  notes: NK1.1-positive TCR-beta-negative liver NK cells, 8 mice per group; the obstruction changes NK function rather than NK numbers.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: There was no significant difference in the proportion of liver NK cells between the control and IO mice (Fig.
+- claim_id: PMC13048930.c11
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: five-day anal ligation obstruction model
+      description: five-day anal ligation in C57BL/6J mice to model preoperative intestinal obstruction
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: TRAIL and NKp46 on liver NK cells
+  direction: decrease
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: unligated control mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e06
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: TRAIL 19.3 (SD 6.1) against 40.8 (SD 9.6) per cent and NKp46 76.5 (SD 6.8) against 81.8 (SD 3.6) per cent
+  notes: TRAIL is Tnfsf10 and NKp46 is Ncr1. CD69 was also numerically lower (37.5 against 48.6 per cent) but the text does not call that change significant.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C, Fig. 3D
+    quote: The expressions of activation markers, including TRAIL and NKp46, on NK cells were significantly decreased, whereas NKG2D expression was significantly increased in IO mice.
+- claim_id: PMC13048930.c12
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: five-day anal ligation obstruction model
+      description: five-day anal ligation in C57BL/6J mice to model preoperative intestinal obstruction
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000030149
+    label: Klrk1
+  direction: increase
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: unligated control mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e06
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: 37.4 (SD 10.4) against 22.9 (SD 3.9) per cent of liver NK cells
+  notes: NKG2D goes up while the other activation markers go down, so the phenotype is not a uniform loss of activation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C, Fig. 3D
+    quote: The expressions of activation markers, including TRAIL and NKp46, on NK cells were significantly decreased, whereas NKG2D expression was significantly increased in IO mice.
+- claim_id: PMC13048930.c13
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: five-day anal ligation obstruction model
+      description: five-day anal ligation in C57BL/6J mice to model preoperative intestinal obstruction
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of DX5-negative liver-resident NK cells
+  direction: decrease
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: unligated control mice
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e06
+  magnitude: 35.3 (SD 12.9) against 57.5 (SD 10.5) per cent
+  notes: CD49b (DX5)-negative cells are the liver-resident NK subset. The text reports the fall without calling it significant, so no test is recorded here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3E
+    quote: A decrease in the proportion of CD49b (DX5)−NK cells (defined as liver-resident NK cells; lr-NK) was observed in the IO mice (Fig.
+- claim_id: PMC13048930.c14
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: five-day anal ligation obstruction model
+      description: five-day anal ligation in C57BL/6J mice to model preoperative intestinal obstruction
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: TRAIL and NKp46 on liver-resident NK cells
+  direction: decrease
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: unligated control mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e06
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: TRAIL 42.6 (SD 14.0) against 66.8 (SD 6.1) per cent of DX5-negative cells
+  notes: The same sentence reports that TRAIL and CD69 were slightly higher on DX5-positive liver NK cells and on splenic NK cells, so the loss is specific to the liver-resident subset.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3F, Fig. 3G
+    quote: In addition, TRAIL and NKp46 expression in lr-NK cells was remarkably decreased in IO mice compared to that in control mice, whereas TRAIL and CD69 expression in DX5+ liver NK cells and splenic NK cells was slightly increased in IO mice compared to that in control mice (Fig.
+- claim_id: PMC13048930.c15
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: five-day anal ligation obstruction model
+      description: five-day anal ligation in C57BL/6J mice to model preoperative intestinal obstruction
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: activation markers on lung NK cells
+  direction: 'null'
+  context_id: ctx_mouse_lung
+  comparison:
+    type: two_group
+    comparator:
+      label: unligated control mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e07
+  notes: Lung NK cells keep their TRAIL, CD69, NKG2D and NKp46 levels, which matches the absence of an excess of lung metastases in the patient cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3H
+    quote: No significant difference was observed in the markers of lung NK cells between the control and IO mice (Fig.
+- claim_id: PMC13048930.c16
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: five-day anal ligation obstruction model
+      description: five-day anal ligation in C57BL/6J mice to model preoperative intestinal obstruction
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cytotoxicity of liver mononuclear cells against MC38 cells
+  direction: decrease
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: unligated control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e08
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: This is the functional readout behind the paper's title; three mice per group against the syngeneic MC38 colon adenocarcinoma line.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3I
+    quote: Furthermore, the cytotoxicity of liver mononuclear cells (LMNCs) against colon cancer cells (MC38) was lower in IO mice than in control mice (Fig.
+- claim_id: PMC13048930.c17
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: five-day anal ligation obstruction model
+      description: five-day anal ligation in C57BL/6J mice to model preoperative intestinal obstruction
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: hepatic IL-6, IL-1beta and IL-33 mRNA
+  direction: increase
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: unligated control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e09
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Four mice per group by quantitative PCR; IL-1beta mRNA also rose in the colon. The authors note they previously showed IL-33 co-culture suppresses TRAIL on liver NK cells, while recombinant IL-6 or IL-1beta at up to 100 ng/mL left TRAIL unchanged in vitro.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3J
+    quote: Analysis of changes in inflammatory and pro-fibrotic cytokines revealed that mRNA expression of IL-6, IL-1β and IL-33 in the liver was increased in IO mice compared to that in control mice, while IL-1β mRNA expression in the colon was increased in IO mice compared to that in control mice (Fig.
+- claim_id: PMC13048930.c18
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: five-day anal ligation obstruction model
+      description: five-day anal ligation in C57BL/6J mice to model preoperative intestinal obstruction
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: portal vein serum IL-6 concentration
+  direction: increase
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: unligated control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Measured in portal vein serum, the drainage route from gut to liver, in four mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3K
+    quote: The mean serum IL-6 level in the portal vein was higher in the IO mice than in the control mice (Fig.
+- claim_id: PMC13048930.c19
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: five-day anal ligation obstruction model
+      description: five-day anal ligation in C57BL/6J mice to model preoperative intestinal obstruction
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: TRAIL on liver NK and liver-resident NK cells
+  direction: 'null'
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: antibiotic-treated control mice without obstruction
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e11
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: broad-spectrum antibiotic drinking water
+        description: vancomycin, neomycin sulfate, metronidazole and ampicillin given for 4 weeks before and throughout the obstruction to deplete commensal bacteria
+  notes: Depleting the gut microbiota keeps TRAIL expression intact through obstruction, which points at commensal bacteria as the link between the obstructed bowel and the liver NK defect.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3L, Fig. 3M
+    quote: Notably, antibiotic treatment preserved TRAIL expression on both liver NK cells and lr-NK cells following IO (Fig.
+- claim_id: PMC13048930.c20
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: release of intestinal obstruction
+      description: analysis seven days after the five-day anal ligation was discontinued
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: TRAIL on liver NK cells
+  direction: increase
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13048930.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: The authors word this as TRAIL expression improving compared with control mice once the obstruction is released, so the defect looks reversible; no group size is given for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3N
+    quote: Seven days after IO discontinuation, TRAIL expression in liver NK cells improved compared to that in control mice (Fig.
+discrepancies:
+- discrepancy_id: PMC13048930.d01
+  kind: within_paper
+  claim_ids:
+  - PMC13048930.c07
+  statements:
+  - quote: 'Multivariate analysis identified obstruction (hazard ratio [HR], 1.47; 95% confidence interval [CI], 1.16-2.57; p < 0.01), rectal cancer (HR, 1.46; 95% CI, 1.19-1.79, p < 0.01), pT4 stage (HR, 1.86; 95% CI, 1.52-2.28, p < 0.01), pN stage (pN1: HR, 2.04; 95% CI, 1.62-2.57, p < 0.01; pN2: HR, 3.41; 95% CI, 2.57-4.52, p < 0.01; pN3: HR, 4.35; 95% CI, 2.75-6.90, p < 0.01), absence of adjuvant chemotherapy (HR, 1.97; 95% CI, 1.41-2.73, p < 0.01), and operation time (HR, 1.00; 95% CI, 1.00-1.00, p < 0.01) as independent predictive factors for all recurrence (Table 2).'
+    locator:
+      section: Results
+      figure_or_table: Table 2
+  - quote: Table 2 lists the multivariate hazard ratio for Obstruction (+) as 1.47 with a 95 per cent confidence interval of 1.16 to 1.87 and p < 0.01.
+    read_from_figure: true
+    locator:
+      section: Results
+      figure_or_table: Table 2
