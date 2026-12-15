@@ -15,8 +15,7 @@ claims:
     type: survival
     adjusted_for:
     - kind: other
-      label: age at diagnosis
-      id: "EFO:0004918"
+      label: patient age at gastric cancer diagnosis
       description: patient age in years at gastric cancer diagnosis, a Cox model covariate
     - kind: other
       label: sex
@@ -72,8 +71,7 @@ claims:
     type: survival
     adjusted_for:
     - kind: other
-      label: age at diagnosis
-      id: "EFO:0004918"
+      label: patient age at gastric cancer diagnosis
       description: patient age in years at gastric cancer diagnosis, a Cox model covariate
     - kind: other
       label: sex
@@ -129,8 +127,7 @@ claims:
     type: survival
     adjusted_for:
     - kind: other
-      label: age at diagnosis
-      id: "EFO:0004918"
+      label: patient age at gastric cancer diagnosis
       description: patient age in years at gastric cancer diagnosis, a Cox model covariate
     - kind: other
       label: sex
@@ -186,8 +183,7 @@ claims:
     type: survival
     adjusted_for:
     - kind: other
-      label: age at diagnosis
-      id: "EFO:0004918"
+      label: patient age at gastric cancer diagnosis
       description: patient age in years at gastric cancer diagnosis, a Cox model covariate
     - kind: other
       label: sex
