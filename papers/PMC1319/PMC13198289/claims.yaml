@@ -1,0 +1,573 @@
+schema_version: '0.4'
+paper_id: PMC13198289
+claims:
+- claim_id: PMC13198289.c01
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: GAALIE-mutant anti-MICA/B antibody 7C6-GAALIE
+    detail: 7C6 carrying the G236A, A330L and I332E (GAALIE) substitutions in the human IgG1 Fc
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: binding affinity to Fc gamma-activating receptors
+  direction: increase
+  context_id: ctx_cellfree
+  comparison:
+    type: two_group
+    comparator:
+      label: 7C6 with the wild-type human IgG1 Fc
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e01
+  notes: Binding to FcgammaRI, FcgammaRIIa and FcgammaRIIIa (CD64, CD32a, CD16a) measured by plate-based
+    binding assay and fitted by non-linear regression; the low affinity of hIgG1 to the inhibitory receptor
+    FcgammaRIIb was maintained, and the Fc-inert DANA mutant served as negative control.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: By biochemical assays, we validated that GAALIE mutations made 7C6 bind with higher affinity
+      to Fcγ-activating receptors (FcγRI, FcγRIIa, and FcγRIIIa, also known as CD64, CD32a, and CD16a,
+      respectively), while they maintained a low affinity of hIgG1 to the inhibitory receptor (FcγRIIb,
+      CD32b) (Figure 1A).
+- claim_id: PMC13198289.c02
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: soluble MICA/B shed into DU-145 culture supernatant
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e02
+  notes: ELISA on supernatants of the DU-145 prostate cancer line after 24 h with 10 ug/mL antibody; both
+    the GAALIE-mutant and the wild-type IgG1 version inhibited shedding, and the two bound MICA and MICB
+    to a similar extent (Figure 1B).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Both mAbs inhibited the shedding of MICA/B molecules in the supernatants of DU145 prostate
+      cancer cell line (Figure 1C).
+- claim_id: PMC13198289.c03
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: GAALIE-mutant anti-MICA/B antibody 7C6-GAALIE
+    detail: 7C6 carrying the G236A, A330L and I332E (GAALIE) substitutions in the human IgG1 Fc
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: stabilisation of surface MICA/B on human cancer cell lines
+  direction: 'null'
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: 7C6 with the wild-type human IgG1 Fc
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e03
+  notes: Surface MICA/B measured by flow cytometry after 24 h of antibody treatment; the authors describe
+    comparable efficacy for the two Fc versions rather than reporting a test of equivalence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D, Figure 1E
+    quote: Furthermore, 7C6-GAALIE and 7C6-hIgG1 had comparable efficacy in stabilizing surface MICA/B
+      in human cancer cell lines (Figures 1D and 1E).
+- claim_id: PMC13198289.c04
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: GAALIE-mutant anti-MICA/B antibody 7C6-GAALIE
+    detail: 7C6 carrying the G236A, A330L and I332E (GAALIE) substitutions in the human IgG1 Fc
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell degranulation and killing of DU-145 target cells
+  direction: increase
+  context_id: ctx_du145_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: 7C6 with the wild-type human IgG1 Fc
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e04
+  notes: CD107a externalisation and target cell death by flow cytometry at a 5:1 NK-to-target ratio, two
+    donors per panel, two-way ANOVA with Bonferroni's test. Neither antibody killed DU-145 cells without
+    NK cells, and neither amplified the loss of NK cell viability seen in co-culture.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F, Figure 1G
+    quote: Although 7C6-hIgG1 induced NK cell degranulation and target cell killing, 7C6-GAALIE induced
+      these same NK cell effector functions to a greater extent (Figures 1F and 1G).
+- claim_id: PMC13198289.c05
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-human NKG2D blocking antibody
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of CD107a-positive NK cells
+  direction: decrease
+  context_id: ctx_du145_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: control antibody without NKG2D blockade
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e05
+  notes: Degranulation after co-culture with DU-145 cells treated with 7C6 as hIgG1 or GAALIE, two donors,
+    two-way ANOVA with Bonferroni's test; the authors read this as NKG2D contributing alongside Fc engagement.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: Conceptually, 7C6 inhibits MICA/B shedding to promote NKG2D recognition of tumor cells.8 Consistent
+      with that notion, we detected contribution by NKG2D in a degranulation assay, whereby antibody-mediated
+      NKG2D blockade lowered the percentage of CD107a+ NK cells after co-culture with DU-145 cells that
+      were treated with 7C6-hIgG1 or 7C6-GAALIE (Figure 1H).
+- claim_id: PMC13198289.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:61080
+      label: romidepsin
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: surface MICA/B on human cancer cell lines
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: antibody treatment without romidepsin
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e06
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1
+  notes: The authors state that the size of the effect varied between the cell lines tested; MOLM13 is
+    given as a line whose otherwise low MICA/B expression is raised by the combination.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: Romidepsin plus 7C6 as hIgG1 or GAALIE upregulated surface MICA/B expression in human cancer
+      cell lines, although the effects were variable depending on the cell lines tested (Figures 2A and
+      2B).
+- claim_id: PMC13198289.c07
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: GAALIE-mutant anti-MICA/B antibody 7C6-GAALIE
+    detail: 7C6 carrying the G236A, A330L and I332E (GAALIE) substitutions in the human IgG1 Fc
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell-mediated killing of MOLM13 leukaemia cells
+  direction: increase
+  context_id: ctx_aml_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: 7C6 with the wild-type human IgG1 Fc
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e07
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:61080
+        label: romidepsin
+  notes: Target cell death by flow cytometry with three NK cell donors, two-way ANOVA with Bonferroni's
+    test; romidepsin alone did not kill MOLM13 at the tested doses.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: We found that 7C6-GAALIE triggered NK cell-mediated killing of romidepsin-treated MOLM13, whereas
+      7C6-hIgG1 had a minor effect (Figure 2C).
+- claim_id: PMC13198289.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:61080
+      label: romidepsin
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: surface MICA/B on primary AML blasts
+  direction: increase
+  context_id: ctx_aml_primary
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated primary leukaemia cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e08
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: anti-MICA/B antibody 7C6
+  notes: Leukaemia cells from the peripheral blood of four patients with de novo AML, treated for 24 h
+    and read by flow cytometry; two-way ANOVA with Bonferroni's test on technical replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D, Figure 2E
+    quote: Furthermore, romidepsin and 7C6 increased surface MICA/B expression in primary leukemia cells
+      that were isolated from the peripheral blood of four patients with de novo AML (Figures 2D and 2E).
+- claim_id: PMC13198289.c09
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-NK1.1 depleting antibody or anti-mouse NKG2D blocking antibody
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung metastases after intravenous NPK inoculation
+  direction: increase
+  context_id: ctx_npk_b6
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e09
+  notes: Metastases counted three weeks after inoculation by Indian ink infusion and stereomicroscopy;
+    control IgG n = 10, anti-NKG2D n = 9, anti-NK1.1 n = 10, one-way ANOVA with Bonferroni's test. NK
+    cell depletion had the strongest effect, which is how the authors establish that the NPK line is under
+    NK cell control.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C, Figure 3D
+    quote: Antibody-mediated NKG2D blockade and NK cell depletion increased lung metastasis formation
+      after the intravenous inoculation of NPK cells in C57BL/6 wild-type mice, with NK cell depletion
+      having the strongest effect (Figures 3C, 3D, and S7A).
+- claim_id: PMC13198289.c10
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-MICA/B antibody 7C6 as mouse IgG2a
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: lung metastases and serum soluble MICB in the NPK-MICB model
+  direction: decrease
+  context_id: ctx_npkmicb_b6
+  comparison:
+    type: two_group
+    comparator:
+      label: mouse IgG2a isotype-treated mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e11
+  notes: Metastases on day 21 and serum MICB on day 15 with 10 mice per group, two-tailed unpaired Student's
+    t test; survival with 15 mice per group was prolonged by a Mantel-Cox test. 7C6-mIgG2a also stabilised
+    surface MICB on NPK-MICB cells in culture (Figure 3E).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F, Figure 3G, Figure 3H, Figure 3I
+    quote: 7C6-mIgG2a also inhibited the formation of tumors in the lungs, decreased the amount of soluble
+      MICB shed in the sera, and prolonged the survival of wild-type mice after the inoculation with NPK-MICB
+      cells (Figures 3F-3I and S7B).
+- claim_id: PMC13198289.c11
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: Fc-inert DANA-mutant version of the anti-MICA/B antibody 7C6
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: serum soluble MICB in the NPK-MICB model
+  direction: 'null'
+  context_id: ctx_npkmicb_b6
+  comparison:
+    type: two_group
+    comparator:
+      label: mouse IgG2a isotype-treated mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e12
+  notes: In the same experiment 7C6-mIgG2a lowered serum MICB and inhibited metastases while the Fc-inert
+    DANA version did not, and NKG2D blockade interfered with the effect of 7C6-mIgG2a; the authors read
+    this as a requirement for both Fc receptor engagement and NKG2D signalling.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: We confirmed that 7C6-mIgG2a-treated mice had less serum MICB molecules, whereas 7C6-DANA did
+      not significantly decrease the amount of soluble MICB molecules shed in the sera (Figure 4B).
+- claim_id: PMC13198289.c12
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: GAALIE-mutant anti-MICA/B antibody 7C6-GAALIE
+    detail: 7C6 carrying the G236A, A330L and I332E (GAALIE) substitutions in the human IgG1 Fc
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: lung metastases in Fc gamma receptor-humanized mice
+  direction: decrease
+  context_id: ctx_npkmicb_hfcr
+  comparison:
+    type: two_group
+    comparator:
+      label: 7C6 with the wild-type human IgG1 Fc
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e13
+  notes: Isotype n = 11, 7C6-hIgG1 n = 11, 7C6-GAALIE n = 10, pooled from two experiments and compared
+    by two-tailed unpaired Student's t test; both antibodies only trended towards fewer tumours, and the
+    significant reduction was for 7C6-GAALIE against isotype and against 7C6-hIgG1. Serum soluble MICB
+    fell with both antibodies.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C, Figure 4D
+    quote: Although both antibodies had trends to decrease the formation of tumors in the lungs of hFcR
+      mice after the intravenous inoculation with NPK-MICB cells, 7C6-GAALIE significantly decreased the
+      amount of metastasis when compared against isotype or 7C6-hIgG1 (Figures 4C and 4D).
+- claim_id: PMC13198289.c13
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: GAALIE-mutant anti-MICA/B antibody 7C6-GAALIE
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival of Fc gamma receptor-humanized mice
+  direction: increase
+  context_id: ctx_npkmicb_hfcr
+  comparison:
+    type: survival
+    comparator:
+      label: isotype-treated hFcR mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e13
+  notes: Mantel-Cox test on pooled data from two experiments, isotype n = 10, 7C6-hIgG1 n = 11, 7C6-GAALIE
+    n = 10; only the GAALIE version significantly prolonged survival. Lung NK cells from these mice also
+    degranulated more after 7C6-GAALIE treatment (Figure S8B).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4F
+    quote: 7C6-GAALIE significantly prolonged the survival of hFcR mice that were submitted to the prostate
+      cancer metastasis model (Figure 4F).
+- claim_id: PMC13198289.c14
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: B16F10 melanoma metastases in the lungs
+  direction: decrease
+  context_id: ctx_b16_hfcr
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype-treated hFcR mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e14
+  notes: Metastases counted two weeks after tumour inoculation, pooled from two experiments and compared
+    by multiple two-tailed Mann-Whitney tests. The authors call 7C6-GAALIE slightly more efficient than
+    7C6-hIgG1 against B16F10-MICB, with the two similarly effective against B16F10-MICA; neither antibody
+    altered serum kidney or liver biomarkers or organ histology.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A, Figure 5B
+    quote: 7C6-GAALIE was slightly more efficient in inhibiting the formation of B16F10-MICB melanoma
+      metastases in the lungs of hFcR mice compared to 7C6-hIgG1, but both antibodies were similarly effective
+      in inhibiting the formation of B16F10-MICA metastases (Figures 5A, 5B, S9A, and S9B).
+- claim_id: PMC13198289.c15
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: GAALIE-mutant anti-MICA/B antibody 7C6-GAALIE
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: C1498-MICB leukaemia cells in blood and bone marrow
+  direction: decrease
+  context_id: ctx_c1498_hfcr
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype-treated hFcR mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e15
+  notes: Leukaemia cells counted by flow cytometry on day 21 (naive n = 8, isotype n = 13, 7C6-hIgG1 n
+    = 13, 7C6-GAALIE n = 14, multiple two-tailed Mann-Whitney tests). Both antibodies inhibited outgrowth
+    in the blood, but the authors call the effect of 7C6-GAALIE more consistent and statistically confirmed
+    in the bone marrow.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C, Figure 5D
+    quote: In general, both antibodies inhibited leukemia outgrowth in the blood, but the efficacy of
+      7C6-GAALIE was more consistent in the blood and statistically confirmed in the bone marrow (Figures
+      5D, S14A, and S14B).
+- claim_id: PMC13198289.c16
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: GAALIE-mutant anti-MICA/B antibody 7C6-GAALIE
+      taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: MOLM13-MICB leukaemia cells in blood
+  direction: decrease
+  context_id: ctx_molm13_nog
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype-treated mice reconstituted with human NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e16
+  notes: FcResolv hIL-15 NOG mice reconstituted with fresh human NK cells from two donors, read on day
+    17 by flow cytometry (naive n = 7, isotype n = 10, 7C6-hIgG1 n = 10, 7C6-GAALIE n = 10, two-way ANOVA
+    with Bonferroni's test); 7C6-hIgG1 gave only a non-significant trend. The authors note that MOLM13-MICB
+    did not engraft consistently in the bone marrow of these mice.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5E, Figure 5F
+    quote: We found that 7C6-GAALIE significantly reduced the absolute number of leukemia cells in the
+      blood, whereas 7C6-hIgG1 showed only a non-significant trend toward reduction (Figures 5F and S16C).
+- claim_id: PMC13198289.c17
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: GAALIE-mutant anti-MICA/B antibody 7C6-GAALIE
+    detail: 7C6 carrying the G236A, A330L and I332E (GAALIE) substitutions in the human IgG1 Fc
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: antibody-dependent cellular cytotoxicity against cancer cells
+  direction: increase
+  context_id: ctx_du145_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: 7C6 with the wild-type human IgG1 Fc
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13198289.e04
+  - PMC13198289.e07
+  supported_by_claims:
+  - PMC13198289.c04
+  - PMC13198289.c07
+  notes: The authors' overall reading of the in vitro work, namely that Fc optimisation with GAALIE mutations
+    gives the more potent inducer of ADCC while leaving shedding inhibition unchanged.
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: The aggregate of in vitro experiments also consistently demonstrated that 7C6-GAALIE was superior
+      to 7C6-hIgG1 in promoting ADCC against cancer cell lines.
