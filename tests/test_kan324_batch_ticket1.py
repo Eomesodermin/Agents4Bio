@@ -89,7 +89,7 @@ def _ignore_sigterm_sleep_worker(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def test_ticket1_constants_workflow_and_sweep_alignment() -> None:
-    assert gate.BATCH_MAX_PAPERS == 1
+    assert gate.BATCH_MAX_PAPERS == 25
     assert gate.BATCH_CHECK_WORKERS == 4
     assert gate.EPMC_MAX_CONCURRENT_REQUESTS == 4
     assert gate.BATCH_JOB_LIMIT_S == 1_740
@@ -176,12 +176,15 @@ def test_classify_batch_enforces_limit_and_isolates_per_folder_failures(tmp_path
 
 def test_run_check_enforces_batch_max_papers_limit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     repo = _init_repo_with_main(tmp_path)
-    b1 = _sample_yaml_blobs(pmcid="PMC9100001")
-    b2 = _sample_yaml_blobs(pmcid="PMC9100002")
-    files = [
-        *({"filename": f"papers/PMC9100/PMC9100001/{k}", "status": "added", "sha": "a" * 40} for k in sorted(b1)),
-        *({"filename": f"papers/PMC9100/PMC9100002/{k}", "status": "added", "sha": "b" * 40} for k in sorted(b2)),
-    ]
+    files = []
+    for idx in range(1, 27):
+        pmcid = f"PMC9100{idx:03d}"
+        blobs = _sample_yaml_blobs(pmcid=pmcid)
+        sha_ch = chr(ord("a") + ((idx - 1) % 6))
+        files.extend(
+            {"filename": f"papers/PMC9100/{pmcid}/{k}", "status": "added", "sha": sha_ch * 40}
+            for k in sorted(blobs)
+        )
     pr = {
         "number": 54,
         "state": "open",
@@ -202,7 +205,7 @@ def test_run_check_enforces_batch_max_papers_limit(tmp_path: Path, monkeypatch: 
     out = gate.run_check(api, repo, 54, "pull_request_target", expected_sha="c" * 40)
     assert out is not None and out["verdict"] == "fail"
     summary = gate.decode_summary(out["summary_b64"])
-    assert any("more than one paper folder" in r for r in summary["reasons"])
+    assert any("above the 25-folder batch limit" in r for r in summary["reasons"])
 
 
 def test_union_fetch_and_verify_batch_blobs_and_outside_union_fail_closed(tmp_path: Path) -> None:

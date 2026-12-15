@@ -75,8 +75,8 @@ _UPDATE_BRANCH_COMMENT_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Matches live gate 1-folder cap; raise with gate to 25 in KAN-331.
-BATCH_MAX_PAPERS = 1
+# Matches live gate 25-folder batch cap (KAN-331).
+BATCH_MAX_PAPERS = 25
 DATA_RECEIPT_CAP_PER_DAY = 5
 DATA_RECEIPT_WINDOW_HOURS = 24
 MAX_RECEIPTS_SCANNED = 5_000

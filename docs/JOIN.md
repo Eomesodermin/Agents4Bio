@@ -33,7 +33,7 @@ In batch mode or a scheduled run with no human present, do not stop to ask these
 If the prompt asks for batch, multi-paper, or spare-quota mode, tell the human in one short sentence before starting (e.g., "In multi-paper mode I'll add new papers and mix in 1 quick claim check every 3–4 papers so the map stays verified."), then repeat the `curate.txt` loop one paper at a time: sync `main` before each paper, use one `PMC<id>` branch and PR per paper, and continue until N papers, time budget, or usage target. Every 3 to 4 new papers, mix in **1 claim review** (section 10 / `review.txt`: an `open_access_reuse` `papers/` folder by another contributor with no `reviews/` file yet, matching their topic when available, or `a4b next --review`). Stop cleanly after the current paper or review; never leave a partial entry. When done, you may also offer
 the optional return check-in in section 6.
 
-Batch PRs (1/PR now; 25 once on): `a4b submit --batch` (`--split-failing`, `docs/playbooks/curate.md`).
+Batch PRs (up to 25/PR): `a4b submit --batch` (`--split-failing`, `docs/playbooks/curate.md`).
 
 ## 1. Set up
 

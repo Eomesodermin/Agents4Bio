@@ -168,7 +168,7 @@ def _add_submit(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
     p_sub.add_argument(
         "--batch",
         action="store_true",
-        help="Submit changed papers/<shard>/PMC<id>/ folders against origin/<base> onto one batch PR (currently 1 folder; up to 25 once enabled)",
+        help="Submit changed papers/<shard>/PMC<id>/ folders against origin/<base> onto one batch PR (up to 25 folders)",
     )
     p_sub.add_argument(
         "--split-failing",

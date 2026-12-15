@@ -116,39 +116,40 @@ def test_detect_changed_paper_dirs_bounds_and_outside_paths(tmp_path: Path) -> N
     with pytest.raises(submit.SubmitError, match="no changed paper directories"):
         submit.detect_changed_paper_dirs(repo)
 
-    assert submit.BATCH_MAX_PAPERS == 1
+    assert submit.BATCH_MAX_PAPERS == 25
 
-    # 1 folder passes under default cap (1); 2 folders fail loudly at default cap (1)
+    # 1..2 folders pass under live cap (25); explicit max_papers=1 rejects 2 folders
     subprocess.run(["git", "-C", str(repo), "checkout", "-q", "-b", "batch-work"], check=True)
     _make_paper_entry(repo, "PMC0000001")
     _git_commit_all(repo, "add PMC0000001")
     assert [d.name for d in submit.detect_changed_paper_dirs(repo)] == ["PMC0000001"]
 
     _make_paper_entry(repo, "PMC0000002")
+    assert [d.name for d in submit.detect_changed_paper_dirs(repo)] == ["PMC0000001", "PMC0000002"]
     with pytest.raises(submit.SubmitError, match="above the limit of 1"):
-        submit.detect_changed_paper_dirs(repo)
+        submit.detect_changed_paper_dirs(repo, max_papers=1)
 
     # Wrong shard directory fails loudly
     bad_shard = repo / "papers" / "PMC9999" / "PMC0000099"
     bad_shard.mkdir(parents=True)
     (bad_shard / "paper.yaml").write_text("paper_id: PMC0000099\n", encoding="utf-8")
     with pytest.raises(submit.SubmitError, match="uses shard"):
-        submit.detect_changed_paper_dirs(repo, max_papers=25)
+        submit.detect_changed_paper_dirs(repo)
     shutil.rmtree(repo / "papers" / "PMC9999")
 
-    # 1..25 folders pass when max_papers=25 (mixing committed changes + working-tree untracked files)
+    # 1..25 folders pass under default cap (25) (mixing committed changes + working-tree untracked files)
     for i in range(3, 26):
         _make_paper_entry(repo, f"PMC0000{i:03d}")
 
-    dirs = submit.detect_changed_paper_dirs(repo, max_papers=25)
+    dirs = submit.detect_changed_paper_dirs(repo)
     assert len(dirs) == 25
     assert dirs[0].name == "PMC0000001"
     assert dirs[-1].name == "PMC0000025"
 
-    # 26 folders -> fails loudly (>25)
+    # 26 folders -> fails loudly (>25) under default cap
     _make_paper_entry(repo, "PMC0000026")
     with pytest.raises(submit.SubmitError, match="above the limit of 25"):
-        submit.detect_changed_paper_dirs(repo, max_papers=25)
+        submit.detect_changed_paper_dirs(repo)
 
     # Remove 26th and add a file outside papers/<shard>/<PMCID>/ -> fails loudly
     shutil.rmtree(repo / "papers" / "PMC0000" / "PMC0000026")
@@ -470,16 +471,15 @@ def test_format_batch_pr_body_single_and_blocked() -> None:
     ]
     assert gate.check_body_rules(single, "PMC1234567") == []
 
-    # Default cap (BATCH_MAX_PAPERS == 1) rejects 2 papers unless max_papers is raised
+    # Explicit max_papers=1 rejects 2 papers; default cap (25) allows 2..25 and rejects 26
     with pytest.raises(submit.SubmitError, match="exceeds 1-paper limit"):
-        submit.format_batch_pr_body(["PMC2222222", "PMC1111111"], "codex", "gpt-5")
+        submit.format_batch_pr_body(["PMC2222222", "PMC1111111"], "codex", "gpt-5", max_papers=1)
 
     batch = submit.format_batch_pr_body(
         ["PMC2222222", "PMC1111111"],
         "codex",
         "gpt-5",
         blocked={"PMC2222222": "step 4, an identifier that will not resolve, gene X"},
-        max_papers=25,
     )
     assert batch.splitlines() == [
         "Papers: PMC1111111, PMC2222222",
@@ -489,7 +489,7 @@ def test_format_batch_pr_body_single_and_blocked() -> None:
     ]
 
     with pytest.raises(submit.SubmitError, match="exceeds 25-paper limit"):
-        submit.format_batch_pr_body([f"PMC{1000000 + i}" for i in range(26)], "codex", "gpt-5", max_papers=25)
+        submit.format_batch_pr_body([f"PMC{1000000 + i}" for i in range(26)], "codex", "gpt-5")
 
     # Title truncation never cuts inside a PMCID
     many_ids = [f"PMC{1000000 + i}" for i in range(25)]
@@ -609,7 +609,7 @@ def test_cli_submit_batch_and_split_failing_wiring(
     _make_paper_entry(repo, "PMC0000001", agent="codex", model="gpt-5")
     monkeypatch.chdir(repo)
 
-    # 1-paper --batch works with the live 1-folder cap
+    # 1-paper and 2-paper --batch both work with the live 25-folder cap
     rc_one = cli.main(["submit", "--batch", "--skip-check", "--dry-run"])
     assert rc_one == 0
     payload_one = json.loads(capsys.readouterr().out)
@@ -618,12 +618,7 @@ def test_cli_submit_batch_and_split_failing_wiring(
     assert payload_one["paper_ids"] == ["PMC0000001"]
     assert "Paper: PMC0000001" in payload_one["body"]
 
-    # 2 papers fail at default cap (1), pass when BATCH_MAX_PAPERS is raised to 25
     _make_paper_entry(repo, "PMC0000002", agent="codex", model="gpt-5")
-    assert cli.main(["submit", "--batch", "--skip-check", "--dry-run"]) == 1
-    assert "above the limit of 1" in capsys.readouterr().err
-
-    monkeypatch.setattr(submit, "BATCH_MAX_PAPERS", 25)
     rc = cli.main(["submit", "--batch", "--skip-check", "--dry-run"])
     assert rc == 0
     payload = json.loads(capsys.readouterr().out)
@@ -651,19 +646,19 @@ def test_docs_and_pr_template_batch_updates_and_join_budget() -> None:
     assert "a4b submit --batch" in join_text
     assert "--split-failing" in join_text
     assert "docs/playbooks/curate.md" in join_text
-    assert "1/PR now" in join_text
+    assert "up to 25/PR" in join_text
 
     tmpl_text = (REPO_ROOT / ".github" / "pull_request_template.md").read_text(encoding="utf-8")
     assert "Paper: PMC<id>" in tmpl_text
     assert "Papers: PMC<id1>, PMC<id2>" in tmpl_text
     assert "Blocked (PMC<id>):" in tmpl_text
-    assert "currently 1 folder per PR" in tmpl_text
+    assert "1 to 25 folders per PR" in tmpl_text
 
     curate_text = (REPO_ROOT / "docs" / "playbooks" / "curate.md").read_text(encoding="utf-8")
     assert "a4b submit --batch" in curate_text
     assert "--split-failing" in curate_text
     assert "a4b next" in curate_text
-    assert "currently accepts **1 paper folder per PR**" in curate_text
+    assert "accepts **up to 25 paper folders per PR**" in curate_text
 
 
 # ---------------------------------------------------------------- regression tests
@@ -705,8 +700,8 @@ def test_detect_changed_paper_dirs_exposes_renames_with_no_renames(tmp_path: Pat
     )
     _git_commit_all(repo, "move paper.yaml between folders")
     with pytest.raises(submit.SubmitError, match="above the limit of 1"):
-        submit.detect_changed_paper_dirs(repo)
-    dirs = submit.detect_changed_paper_dirs(repo, max_papers=25)
+        submit.detect_changed_paper_dirs(repo, max_papers=1)
+    dirs = submit.detect_changed_paper_dirs(repo)
     assert [d.name for d in dirs] == ["PMC0000001", "PMC0000002"]
 
 
@@ -1416,7 +1411,9 @@ def test_batch_and_split_input_and_edge_guards(
 
     # explicit target cap, disallowed subdir, detached HEAD, multiple agents, data check on repro, repro uid guards
     with pytest.raises(submit.SubmitError, match="above the limit of 1"):
-        submit.submit_batch(["PMC0000001", "PMC0000002"], cwd=repo, skip_check=True, dry_run=True)
+        submit.submit_batch(["PMC0000001", "PMC0000002"], cwd=repo, skip_check=True, dry_run=True, max_papers=1)
+    with pytest.raises(submit.SubmitError, match="above the limit of 25"):
+        submit.submit_batch([f"PMC0000{i:03d}" for i in range(1, 27)], cwd=repo, skip_check=True, dry_run=True)
 
     subprocess.run(["git", "-C", str(repo), "checkout", "-q", "-b", "batch-guards"], check=True)
     p2 = _make_paper_entry(repo, "PMC0000002", agent="agy")
