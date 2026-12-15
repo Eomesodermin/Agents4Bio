@@ -1,0 +1,558 @@
+schema_version: '0.4'
+paper_id: PMC12857420
+claims:
+- subject:
+    kind: cell_type
+    id: CL:0000236
+    label: B cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: inflamed ulcerative colitis colonic mucosa
+    description: colon biopsies taken from endoscopically inflamed regions of ulcerative colitis patients
+  direction: increase
+  context_id: ctx_uc_mucosa
+  comparison:
+    type: two_group
+    comparator:
+      label: non-inflamed ulcerative colitis mucosa
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e01
+  reported_stats:
+    p_value:
+      value: 0.047
+      relation: equal
+  notes: Abundance relative to all immune cells, tested with propeller across five inflamed and five non-inflamed unpaired biopsies.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Relative to all immune cells, the most differentially abundant cell types were MS4A1+ B (P = .047) and CD3D+ T cells (P = .047), which were enriched in inflamed and non-inflamed tissue, respectively (Figure 1E).
+  claim_id: PMC12857420.c01
+- subject:
+    kind: cell_type
+    id: CL:0000084
+    label: T cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: inflamed ulcerative colitis colonic mucosa
+    description: colon biopsies taken from endoscopically inflamed regions of ulcerative colitis patients
+  direction: decrease
+  context_id: ctx_uc_mucosa
+  comparison:
+    type: two_group
+    comparator:
+      label: non-inflamed ulcerative colitis mucosa
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e01
+  reported_stats:
+    p_value:
+      value: 0.047
+      relation: equal
+  notes: T cells were the more abundant subset in non-inflamed tissue; abundance is relative to all immune cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Relative to all immune cells, the most differentially abundant cell types were MS4A1+ B (P = .047) and CD3D+ T cells (P = .047), which were enriched in inflamed and non-inflamed tissue, respectively (Figure 1E).
+  claim_id: PMC12857420.c02
+- subject:
+    kind: measured_outcome
+    label: B cell to T cell ratio in colonic mucosa
+  predicate: differs_between
+  object:
+    kind: other
+    label: inflamed ulcerative colitis colonic mucosa
+    description: colon biopsies taken from endoscopically inflamed regions of ulcerative colitis patients
+  direction: increase
+  context_id: ctx_uc_mucosa
+  comparison:
+    type: two_group
+    comparator:
+      label: non-inflamed ulcerative colitis mucosa
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e01
+  magnitude: about 3 to 1 in inflamed against about 1 to 1 in non-inflamed tissue
+  notes: Replicated in the Uzzan et al. 2022 dataset but not in the Smillie et al. 2019 dataset; the authors report no p value for the ratio itself.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: B cells appear to be more enriched than T cells in inflamed tissues with a B/T cell ratio of ∼3-1 compared to the ∼1-1 ratio observed in non-inflamed tissues, which could be validated in the dataset of Uzzan et al.
+  claim_id: PMC12857420.c03
+- subject:
+    kind: cell_type
+    id: CL:0000236
+    label: B cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: inflamed Crohn disease intestinal mucosa
+    description: colonic and ileal biopsies from inflamed regions in Crohn disease patients in the Martin et al. and Kong et al. datasets
+  direction: not_stated
+  context_id: ctx_cd_mucosa
+  comparison:
+    type: two_group
+    comparator:
+      label: non-inflamed Crohn disease mucosa
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e02
+  notes: The B cell enrichment seen in ulcerative colitis was absent from both colonic and ileal Crohn disease biopsies; no p values are given for the Crohn disease comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: Subsequent analysis of previously published datasets showed that the elevated B cell abundance corroborates earlier observations in UC,10,12 while these differences were not present in either colonic27 or ileal27,28 biopsies from patients with Crohn’s disease (CD) (Figure 1G).
+  claim_id: PMC12857420.c04
+- subject:
+    kind: cell_type
+    id: CL:0000788
+    label: naive B cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: inflamed ulcerative colitis colonic mucosa
+    description: colon biopsies taken from endoscopically inflamed regions of ulcerative colitis patients
+  direction: increase
+  context_id: ctx_uc_mucosa
+  comparison:
+    type: two_group
+    comparator:
+      label: non-inflamed ulcerative colitis mucosa
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e03
+  reported_stats:
+    p_value:
+      value: 0.018
+      relation: equal
+  notes: Abundance relative to the whole B cell lineage; replicated in Uzzan et al. 2022 (P = .002) but not in Smillie et al. 2019 (P = .91).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Comparing B cell and plasma subsets between inflamed and non-inflamed UC tissues, relative to the entire B cell lineage, indicated a significantly higher abundance of naive B cells (P = .018) and IgG plasma cells (P = 4.6 E−03) in the inflamed regions, while IgA plasma cells (P = 3 E−03) show a significantly higher abundance in non-inflamed regions (Figure 2B).
+  claim_id: PMC12857420.c05
+- subject:
+    kind: cell_type
+    id: CL:0000985
+    label: IgG plasma cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: inflamed ulcerative colitis colonic mucosa
+    description: colon biopsies taken from endoscopically inflamed regions of ulcerative colitis patients
+  direction: increase
+  context_id: ctx_uc_mucosa
+  comparison:
+    type: two_group
+    comparator:
+      label: non-inflamed ulcerative colitis mucosa
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e03
+  reported_stats:
+    p_value:
+      value: 0.0046
+      relation: equal
+  notes: Abundance relative to the whole B cell lineage.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Comparing B cell and plasma subsets between inflamed and non-inflamed UC tissues, relative to the entire B cell lineage, indicated a significantly higher abundance of naive B cells (P = .018) and IgG plasma cells (P = 4.6 E−03) in the inflamed regions, while IgA plasma cells (P = 3 E−03) show a significantly higher abundance in non-inflamed regions (Figure 2B).
+  claim_id: PMC12857420.c06
+- subject:
+    kind: cell_type
+    id: CL:0000987
+    label: IgA plasma cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: inflamed ulcerative colitis colonic mucosa
+    description: colon biopsies taken from endoscopically inflamed regions of ulcerative colitis patients
+  direction: decrease
+  context_id: ctx_uc_mucosa
+  comparison:
+    type: two_group
+    comparator:
+      label: non-inflamed ulcerative colitis mucosa
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e03
+  reported_stats:
+    p_value:
+      value: 0.003
+      relation: equal
+  notes: IgA plasma cells were the more abundant subset in non-inflamed tissue; abundance is relative to the whole B cell lineage.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Comparing B cell and plasma subsets between inflamed and non-inflamed UC tissues, relative to the entire B cell lineage, indicated a significantly higher abundance of naive B cells (P = .018) and IgG plasma cells (P = 4.6 E−03) in the inflamed regions, while IgA plasma cells (P = 3 E−03) show a significantly higher abundance in non-inflamed regions (Figure 2B).
+  claim_id: PMC12857420.c07
+- subject:
+    kind: measured_outcome
+    label: pseudotime maturation score of naive B cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: inflamed ulcerative colitis colonic mucosa
+    description: colon biopsies taken from endoscopically inflamed regions of ulcerative colitis patients
+  direction: increase
+  context_id: ctx_uc_mucosa
+  comparison:
+    type: two_group
+    comparator:
+      label: non-inflamed ulcerative colitis mucosa
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e04
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Slingshot pseudotime, which the authors state is a heuristic of relative maturation and not real time; replicated in Smillie et al. (P < .001) but not in Uzzan et al. (P = .14).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Subsequently, through trajectory analyses, naive B cells in inflamed UC tissues presented with a more mature phenotype compared to those in non-inflamed tissues of UC patients based on pseudotime23 (P < 1.0 E−03, Figure 2C).
+  claim_id: PMC12857420.c08
+- subject:
+    kind: other
+    label: naive B cell to CD4 central memory T cell signalling
+    description: differentially active ligand-receptor pairs ranked by aggregated prioritisation score in MultiNicheNet
+  predicate: differs_between
+  object:
+    kind: other
+    label: inflamed ulcerative colitis colonic mucosa
+    description: colon biopsies taken from endoscopically inflamed regions of ulcerative colitis patients
+  direction: increase
+  context_id: ctx_uc_mucosa
+  comparison:
+    type: two_group
+    comparator:
+      label: non-inflamed ulcerative colitis mucosa
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC12857420.e05
+  notes: A prediction from ligand, receptor and downstream gene expression rather than a measured interaction; no naive B cell interactions reached the top 50 pairs in non-inflamed tissue. The same analysis also flagged CD4-positive effector memory, CD8-positive effector memory, MAIT and NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: We identified significant interactions between naive B cells and CD4+ central memory T cell (TCM), CD4+ effector memory T cells (TEM), CD8+ TEM, MAIT, and natural killer (NK) cells in inflamed UC compared to non-inflamed UC (Figure 3A).
+  claim_id: PMC12857420.c09
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: B cell co-transfer at a 1:2 T to B ratio
+      description: 8.0 x 10^5 wild-type BALB/c splenic B cells injected intraperitoneally with 4.0 x 10^5 CD4-positive CD45RB-high T cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: colon density
+  direction: increase
+  context_id: ctx_scid_colitis
+  comparison:
+    type: two_group
+    comparator:
+      label: T cells alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e07
+  notes: Only the one-to-two T to B ratio reached significance; the two-to-one and one-to-one ratios trended the same way without reaching it. The authors report no numeric effect size for either readout.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C, Figure 4D
+    quote: 'In contrast, SCID mice receiving 1T cells and 2B cells ratio, similar to the ratio observed in the patient-derived inflamed UC biopsies (1T : 2-3B cells ratio, Table S3), exhibited significantly exacerbated colitis compared to those receiving T cells alone as evidenced by increased colon density and a higher MCHI.21 While other groups with added B cells indicated a similar trend, the differences were not statistically significant compared to the T cell-only group.'
+  claim_id: PMC12857420.c10
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: B cell co-transfer at a 1:2 T to B ratio
+      description: 8.0 x 10^5 wild-type BALB/c splenic B cells injected intraperitoneally with 4.0 x 10^5 CD4-positive CD45RB-high T cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mouse colitis histology index
+  direction: increase
+  context_id: ctx_scid_colitis
+  comparison:
+    type: two_group
+    comparator:
+      label: T cells alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e07
+  notes: Only the one-to-two T to B ratio reached significance; the two-to-one and one-to-one ratios trended the same way without reaching it. The authors report no numeric effect size for either readout.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C, Figure 4D
+    quote: 'In contrast, SCID mice receiving 1T cells and 2B cells ratio, similar to the ratio observed in the patient-derived inflamed UC biopsies (1T : 2-3B cells ratio, Table S3), exhibited significantly exacerbated colitis compared to those receiving T cells alone as evidenced by increased colon density and a higher MCHI.21 While other groups with added B cells indicated a similar trend, the differences were not statistically significant compared to the T cell-only group.'
+  claim_id: PMC12857420.c11
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: B cell co-transfer at a 1:2 T to B ratio
+      description: 8.0 x 10^5 wild-type BALB/c splenic B cells injected intraperitoneally with 4.0 x 10^5 CD4-positive CD45RB-high T cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: disease activity index
+  direction: 'null'
+  context_id: ctx_scid_colitis
+  comparison:
+    type: two_group
+    comparator:
+      label: T cells alone
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e06
+  notes: The authors describe a non-significant trend towards a higher index with more co-transferred B cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Notably, a trend was observed towards an increased disease activity index (DAI) with co-transfer of more B cells, albeit statistically non-significant.
+  claim_id: PMC12857420.c12
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: B cell co-transfer at a 1:2 T to B ratio
+      description: 8.0 x 10^5 wild-type BALB/c splenic B cells injected intraperitoneally with 4.0 x 10^5 CD4-positive CD45RB-high T cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: body weight loss trajectory
+  direction: 'null'
+  context_id: ctx_scid_colitis
+  comparison:
+    type: two_group
+    comparator:
+      label: T cells alone
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e06
+  notes: All T-cell-inoculated groups lost weight significantly between days 17 and 35; adding B cells did not change that trajectory.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: The addition of B cells to T cell-inoculated groups did not significantly alter the weight loss trajectory (Figure 4A).
+  claim_id: PMC12857420.c13
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: B cell co-transfer at a 1:2 T to B ratio
+      description: 8.0 x 10^5 wild-type BALB/c splenic B cells injected intraperitoneally with 4.0 x 10^5 CD4-positive CD45RB-high T cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: serum and colonic immunoglobulin G concentration
+  direction: increase
+  context_id: ctx_scid_colitis
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type BALB/c mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e08
+  notes: The comparator is the non-diseased wild-type BALB/c donor strain, not the T-cell-only colitis group, so this contrast carries the colitis as well as the B cell transfer.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4F, Figure 4G
+    quote: Determination of the Ig levels in serum and colon homogenates indicated significantly elevated IgG levels in circulation along with the intestine of mice that received 1T-2B cells when compared to non-diseased wild type BALBc mice (donor mice of the transferred T and B cells) (Figure 4F,G).
+  claim_id: PMC12857420.c14
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: B cell co-transfer at a 1:2 T to B ratio
+      description: 8.0 x 10^5 wild-type BALB/c splenic B cells injected intraperitoneally with 4.0 x 10^5 CD4-positive CD45RB-high T cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: circulating immunoglobulin M concentration
+  direction: decrease
+  context_id: ctx_scid_colitis
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type BALB/c mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e08
+  notes: Measured against the non-diseased wild-type BALB/c donor strain; no numeric effect size is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4H-4J
+    quote: In contrast, the colonic and serum IgA levels were not elevated, while circulating IgM levels were significantly decreased.
+  claim_id: PMC12857420.c15
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: B cell co-transfer at a 1:2 T to B ratio
+      description: 8.0 x 10^5 wild-type BALB/c splenic B cells injected intraperitoneally with 4.0 x 10^5 CD4-positive CD45RB-high T cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: serum and colonic immunoglobulin A concentration
+  direction: 'null'
+  context_id: ctx_scid_colitis
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type BALB/c mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e08
+  notes: The authors read the unchanged IgA alongside the lower total B220-positive B cell count as the class-switched cells being more active per cell, which is an inference rather than a measurement.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4H
+    quote: In contrast, the colonic and serum IgA levels were not elevated, while circulating IgM levels were significantly decreased.
+  claim_id: PMC12857420.c16
+- subject:
+    kind: measured_outcome
+    label: B220-positive B cell number in mesenteric lymph nodes
+  predicate: differs_between
+  object:
+    kind: other
+    label: T and B cell co-transfer recipients
+    description: SCID mice that received CD4-positive CD45RB-high T cells together with splenic B cells at any of the three ratios
+  direction: decrease
+  context_id: ctx_scid_colitis
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type BALB/c mice
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4L
+    quote: 'While the total number of B220+ B cells was lower in T : B cell groups compared to wildtype controls (Figure 4L), IgA+ class-switching was most notable in mice inoculated with T : B cells (Figure 4M).'
+  claim_id: PMC12857420.c17
+- subject:
+    kind: measured_outcome
+    label: IgA class-switched fraction of B220-positive B cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: T and B cell co-transfer recipients
+    description: SCID mice that received CD4-positive CD45RB-high T cells together with splenic B cells at any of the three ratios
+  direction: increase
+  context_id: ctx_scid_colitis
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type BALB/c mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e09
+  notes: Highest in the one-to-two T to B ratio group, measured in mesenteric lymph nodes by flow cytometry.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4M
+    quote: 'While the total number of B220+ B cells was lower in T : B cell groups compared to wildtype controls (Figure 4L), IgA+ class-switching was most notable in mice inoculated with T : B cells (Figure 4M).'
+  claim_id: PMC12857420.c18
+- subject:
+    kind: cell_type
+    id: CL:0000236
+    label: B cell
+  predicate: localizes_to
+  object:
+    kind: anatomy
+    id: UBERON:0001155
+    label: colon
+  direction: present
+  context_id: ctx_scid_colitis
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12857420.e10
+  notes: CD19 immunohistochemistry on colon sections from the one-to-two T to B ratio group; the infiltration is shown rather than quantified.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 4K
+    quote: To localize the B cells post-transfer, we observed clear infiltration of CD19+ B cells within inflamed colon tissue through immunohistochemistry, indicating that these cells localize to the colon in the 1T-2B cells group (Figure 4K).
+  claim_id: PMC12857420.c19

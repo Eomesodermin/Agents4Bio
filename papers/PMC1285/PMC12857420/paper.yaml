@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12857420"
+kind: research
+pmid: "41267169"
+pmcid: "PMC12857420"
+doi: "10.1093/ibd/izaf275"
+title: "Mucosal B Cell Expansion and Maturation Contribute to Colitis Pathogenesis"
+year: 2026
+journal: "Inflammatory Bowel Diseases"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

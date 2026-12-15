@@ -1,0 +1,200 @@
+schema_version: "0.4"
+paper_id: "PMC12857420"
+models:
+- model_id: m_scid_transfer
+  taxon: "NCBITaxon:10090"
+  perturbations: []
+  delivery:
+    mode: systemic
+  models_disease:
+  - disease:
+      kind: disease
+      id: "MONDO:0005292"
+      label: colitis
+    quote: "Colitis was induced by transferring 4.0 × 105 CD4+CD45RBhigh cells to SCID mice via intraperitoneal injection."
+contexts:
+- context_id: ctx_uc_mucosa
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000317"
+    label: colonic mucosa
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005101"
+    label: ulcerative colitis
+- context_id: ctx_cd_mucosa
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000317"
+    label: colonic mucosa
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005011"
+    label: Crohn disease
+- context_id: ctx_scid_colitis
+  taxon: "NCBITaxon:10090"
+  model_id: m_scid_transfer
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0001155"
+    label: colon
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: adult
+  strain_or_population: "C.B 17/lcrHsd-Prkcd scid"
+  disease_state:
+    kind: disease
+    id: "MONDO:0005292"
+    label: colitis
+experiments:
+- experiment_id: PMC12857420.e01
+  locator: "Figure 1C-1F"
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_uc_mucosa
+  reported_n: 10
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "see Data Availability statement"
+- experiment_id: PMC12857420.e02
+  locator: "Figure 1G"
+  assay: "EFO:0008913"
+  design: in_silico_reanalysis
+  context_id: ctx_cd_mucosa
+  reported_n: "not reported"
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "Gene Expression Omnibus datasets of Martin et al. and Kong et al."
+- experiment_id: PMC12857420.e03
+  locator: "Figure 2B"
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_uc_mucosa
+  reported_n: 10
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "see Data Availability statement"
+- experiment_id: PMC12857420.e04
+  locator: "Figure 2C"
+  assay: "UNRESOLVED:single-cell pseudotime trajectory inference"
+  design: case_control
+  context_id: ctx_uc_mucosa
+  reported_n: 10
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "see Data Availability statement"
+- experiment_id: PMC12857420.e05
+  locator: "Figure 3A"
+  assay: "UNRESOLVED:ligand-receptor cell-cell communication analysis"
+  design: case_control
+  context_id: ctx_uc_mucosa
+  reported_n: 10
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "see Data Availability statement"
+- experiment_id: PMC12857420.e06
+  locator: "Figure 4A, Figure 4B"
+  assay: "UNRESOLVED:body weight and disease activity index scoring"
+  design: controlled_laboratory_experiment
+  context_id: ctx_scid_colitis
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: co-transfer of resting splenic B cells
+      description: "splenic B cells from wild-type BALB/c donors injected intraperitoneally together with 4.0 x 10^5 CD4-positive CD45RB-high T cells, at two, four or eight times 10^5 B cells"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12857420.e07
+  locator: "Figure 4C, Figure 4D"
+  assay: "UNRESOLVED:colon density and mouse colitis histology index"
+  design: controlled_laboratory_experiment
+  context_id: ctx_scid_colitis
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: co-transfer of resting splenic B cells
+      description: "splenic B cells from wild-type BALB/c donors injected intraperitoneally together with 4.0 x 10^5 CD4-positive CD45RB-high T cells, at two, four or eight times 10^5 B cells"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12857420.e08
+  locator: "Figure 4F-4J"
+  assay: "OBI:0000661"
+  design: controlled_laboratory_experiment
+  context_id: ctx_scid_colitis
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: co-transfer of resting splenic B cells
+      description: "splenic B cells from wild-type BALB/c donors injected intraperitoneally together with 4.0 x 10^5 CD4-positive CD45RB-high T cells, at two, four or eight times 10^5 B cells"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12857420.e09
+  locator: "Figure 4L, Figure 4M"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_scid_colitis
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: co-transfer of resting splenic B cells
+      description: "splenic B cells from wild-type BALB/c donors injected intraperitoneally together with 4.0 x 10^5 CD4-positive CD45RB-high T cells, at two, four or eight times 10^5 B cells"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12857420.e10
+  locator: "Figure 4K"
+  assay: "OBI:0001986"
+  design: controlled_laboratory_experiment
+  context_id: ctx_scid_colitis
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: co-transfer of resting splenic B cells
+      description: "splenic B cells from wild-type BALB/c donors injected intraperitoneally together with 4.0 x 10^5 CD4-positive CD45RB-high T cells, at two, four or eight times 10^5 B cells"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
