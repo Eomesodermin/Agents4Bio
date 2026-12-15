@@ -1,0 +1,504 @@
+schema_version: '0.4'
+paper_id: PMC13768478
+claims:
+- claim_id: PMC13768478.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity at a 1.25:1 effector-to-target ratio
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13768478.e01
+  reported_stats:
+    p_value: 0.03
+  magnitude: change of 1.81 (SD 5.81) against 0.03 (SD 4.25) percentage points
+  notes: Per-protocol population, 50 SH003 against 51 placebo participants, unadjusted independent t-test on the change from
+    baseline. The authors state no E:T ratio was pre-designated and no correction was made across the three ratios.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Consequently, the difference in the change of NK cell activity between the two groups was statistically significant
+      (p = 0.030).
+- claim_id: PMC13768478.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity at a 1.25:1 effector-to-target ratio
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+    adjusted_for:
+    - kind: measured_outcome
+      label: body mass index at baseline
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13768478.e01
+  reported_stats:
+    p_value: 0.044
+  notes: Analysis of covariance with baseline body mass index as covariate, added because the groups differed in BMI at baseline
+    (22.78 against 23.74 kg/m2, p = 0.022). This is the only significant primary-outcome result in the paper and the authors
+    call it preliminary rather than confirmatory.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Even after adjusting for baseline BMI as a covariate, the superiority of SH003 over the placebo remained statistically
+      significant at the 1.25:1 ratio (p = 0.044).
+- claim_id: PMC13768478.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity at a 1.25:1 effector-to-target ratio
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: time_course
+    comparator:
+      label: the same participants at baseline
+    time:
+      label: baseline to week 8
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768478.e01
+  reported_stats:
+    p_value: 0.008
+  magnitude: 14.32 per cent (SD 7.28) at week 8 against 12.51 per cent (SD 7.97) at baseline
+  notes: Paired within-group test in the SH003 arm; the placebo arm showed no such change (p = 0.883). At the 2.5:1 ratio
+    the SH003 arm likewise improved within group (p = 0.046).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: At an E:T ratio of 1.25:1, the SH003 group showed a significant increase in NK cell activity compared to baseline
+      (14.32% ± 7.28% vs.
+- claim_id: PMC13768478.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity at a 2.5:1 effector-to-target ratio
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768478.e01
+  reported_stats:
+    p_value: 0.128
+  notes: Table 2 gives p = 0.128 unadjusted and p = 0.081 after adjustment for body mass index for the change at this ratio;
+    the text records only that the between-group difference was not significant while the adjusted means were numerically
+    higher under SH003.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Although the between‐group difference did not reach statistical significance, ANCOVA adjusting for BMI showed a
+      numerically higher NK cell activity in the SH003 group compared to the placebo group.
+- claim_id: PMC13768478.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity at a 5:1 effector-to-target ratio
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768478.e01
+  reported_stats:
+    p_value: 0.062
+  notes: The p = 0.062 in the text refers to the week-8 level at this ratio; Table 2 reports the change from baseline at the
+    same ratio as p = 0.453 unadjusted and p = 0.336 after adjustment for body mass index.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: At the 5:1 E:T ratio, NK cell activity at Week 8 was higher in the SH003 group without reaching statistical significance
+      (p = 0.062).
+- claim_id: PMC13768478.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity at any tested effector-to-target ratio
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+    adjusted_for:
+    - kind: measured_outcome
+      label: body mass index at baseline
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768478.e02
+  reported_stats:
+    p_value: 0.112
+  notes: Sensitivity analyses in the full analysis set (58 against 57) and the intention-to-treat set (120, last observation
+    carried forward). The reported p value here is the full analysis set at the 1.25:1 ratio; the remaining adjusted p values
+    were 0.463 and 0.987 in the full analysis set and 0.131, 0.600 and 0.970 in the intention-to-treat set. This is why the
+    authors call the per-protocol result of limited robustness.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 3, Table 4
+    quote: 'In both the FAS and ITT analyses, no statistically significant between‐group differences in NK cell cytotoxicity
+      were observed at any E:T ratio after ANCOVA adjustment (FAS: 1.25:1 p = 0.112, 2.5:1 p = 0.463, 5:1 p = 0.987; ITT:
+      1.25:1 p = 0.131, 2.5:1 p = 0.600, 5:1 p = 0.970), in contrast to the per‐protocol finding at the 1.25:1 ratio.'
+- claim_id: PMC13768478.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: serum IL-2, IL-12, IFN-gamma and TNF-alpha levels
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+    adjusted_for:
+    - kind: measured_outcome
+      label: body mass index at baseline
+    - kind: measured_outcome
+      label: baseline value of the cytokine
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768478.e03
+  notes: Adjusted between-group p values in Table 5 were 0.612 for IL-2, 0.883 for IL-12, 0.437 for IFN-gamma and 0.449 for
+    TNF-alpha. The groups differed at baseline in IL-12 (p = 0.044) and IFN-gamma (p = 0.003), so baseline values were added
+    as covariates; the placebo arm fell within group for both of those cytokines.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: There were no statistically significant differences between the SH003 and placebo groups in the change of any measured
+      cytokines from baseline to Week 8.
+- claim_id: PMC13768478.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: WURSS-21 upper respiratory symptom score
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768478.e04
+  notes: Table 6 reports changes of -4.50 (SD 16.99) against -0.69 (SD 8.36) in the total score, p = 0.317 by repeated measures
+    analysis of variance and p = 0.290 after adjustment for body mass index, with the severity and quality-of-life subscores
+    likewise not significant.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: There were no statistically significant differences between the intervention and placebo groups in the changes
+      of total WURSS‐21 scores, including symptom severity and quality of life sub‐scores, at Week 8.
+- claim_id: PMC13768478.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: erythrocyte sedimentation rate
+    unit: mm/h
+  direction: decrease
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+    adjusted_for:
+    - kind: measured_outcome
+      label: body mass index at baseline
+    - kind: measured_outcome
+      label: baseline erythrocyte sedimentation rate
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13768478.e05
+  reported_stats:
+    p_value: 0.045
+  magnitude: change of -4.28 (SD 9.14) against -1.08 (SD 7.65) mm/h
+  notes: The groups differed in baseline sedimentation rate (22.78 against 18.08 mm/h, p = 0.048), and the between-group effect
+    only appears after adjusting for that baseline and for body mass index.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: Although the raw between‐group comparison did not reach statistical significance (p = 0.085), the reduction in
+      ESR became statistically significant when using ANCOVA to account for baseline BMI and baseline ESR as covariates (p
+      = 0.045).
+- claim_id: PMC13768478.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: erythrocyte sedimentation rate
+    unit: mm/h
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768478.e05
+  reported_stats:
+    p_value: 0.085
+  notes: The unadjusted comparison of the change in sedimentation rate; entered separately from the covariate-adjusted result
+    because the two analyses disagree.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: Although the raw between‐group comparison did not reach statistical significance (p = 0.085), the reduction in
+      ESR became statistically significant when using ANCOVA to account for baseline BMI and baseline ESR as covariates (p
+      = 0.045).
+- claim_id: PMC13768478.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: serum C-reactive protein
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768478.e05
+  reported_stats:
+    p_value: 0.381
+  notes: Table 7 gives p = 0.894 unadjusted and p = 0.381 after adjustment for body mass index, with changes of -0.34 against
+    -0.09.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: Regarding inflammatory markers, CRP levels did not show significant differences between the two groups.
+- claim_id: PMC13768478.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: Global Assessment of Recent Stress total score
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768478.e05
+  reported_stats:
+    p_value: 0.386
+  notes: Table 7 gives p = 0.315 unadjusted and p = 0.386 after adjustment for body mass index; both arms kept stable stress
+    scores.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: For the assessment of psychological stress, there were no statistically significant differences in the total GARS
+      scores between the SH003 and placebo groups from baseline to Week 8.
+- claim_id: PMC13768478.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: blood neutrophil count
+  direction: decrease
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768478.e06
+  reported_stats:
+    p_value: 0.043
+  notes: The between-group difference arises from a rise in the placebo arm (p = 0.034) against stable counts under SH003,
+    not from a fall under SH003. All values stayed within the normal reference range and the authors judged the change not
+    clinically meaningful.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Results, Safety Evaluation
+    quote: Neutrophil counts showed a statistically significant within‐group increase in the placebo group (p = 0.034), whereas
+      those in the SH003 group remained stable, resulting in a significant between‐group difference (p = 0.043).
+- claim_id: PMC13768478.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: 2 g per day of a standardized Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii extract
+        for 8 weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: incidence of adverse events
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768478.e06
+  notes: 21 mild to moderate adverse events in 18 of the 120 participants, 10 under SH003 and 11 under placebo, with only
+    one event (localized pruritus, placebo arm) judged possibly related to the study product.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Results, Safety Evaluation
+    quote: No serious adverse events or severe adverse reactions occurred during the trial.
