@@ -30,10 +30,11 @@ from _paper_gate.telemetry import RateLimitTracker, flush_tracker_outputs  # noq
 DEFAULT_REPO = "Harlan144/Agents4Bio"
 DEFAULT_MAX_DISPATCHES_ACTIVE = 4
 DEFAULT_MAX_DISPATCHES_IDLE = 8
-MAX_CONCURRENT_GATES_PER_AUTHOR = 4
-SWEEP_MIN_INTERVAL_S = 120
-SWEEP_INTERVAL_PER_PR_S = 5
-SWEEP_MAX_INTERVAL_S = 300
+MAX_CONCURRENT_GATES_PER_AUTHOR = 8
+SWEEP_MIN_INTERVAL_S = 0
+SWEEP_INTERVAL_PER_PR_S = 0
+SWEEP_MAX_INTERVAL_S = 0
+SWEEP_RATE_LIMIT_RESERVE = 1_500
 SWEEP_RUNS_PER_PAGE = 100
 SWEEP_WORKFLOW_FILE = "paper_gate_sweep.yml"
 GATE_JOB_TIMEOUT_S = 30 * 60
@@ -615,7 +616,7 @@ def _last_dispatch(dispatch_runs: list[dict[str, Any]]) -> tuple[dict[int, datet
 
 
 def sweep_interval_s(open_non_draft_prs: int) -> int:
-    """Minimum gap between sweeps: grows with active open PR count (excluding warm-cached needs-owner) so sweep API spend stays bounded, capped at 300 s."""
+    """Minimum gap between sweeps (0 s now that sweep reads use the 5,000 req/h Read App)."""
     return min(SWEEP_MAX_INTERVAL_S, max(SWEEP_MIN_INTERVAL_S, SWEEP_INTERVAL_PER_PR_S * open_non_draft_prs))
 
 
@@ -896,6 +897,86 @@ def _cached_skip_reason(
     return OUTCOME_REASONS[outcome]
 
 
+def _core_rate_limit_remaining(api: Any) -> int | None:
+    """Return the latest tracked GitHub REST core X-RateLimit-Remaining value, if known."""
+    tracker = getattr(api, "tracker", None)
+    resources = getattr(tracker, "resources", None)
+    if not isinstance(resources, dict):
+        return None
+    core = resources.get("core")
+    if not isinstance(core, dict):
+        return None
+    last = core.get("last")
+    if not isinstance(last, dict):
+        return None
+    remaining = last.get("remaining")
+    if isinstance(remaining, bool) or not isinstance(remaining, int) or remaining < 0:
+        return None
+    return remaining
+
+
+def _below_rate_limit_reserve(api: Any, reserve: int = SWEEP_RATE_LIMIT_RESERVE) -> int | None:
+    """Return remaining core quota if explicitly known and below reserve, else None."""
+    if reserve <= 0:
+        return None
+    remaining = _core_rate_limit_remaining(api)
+    if remaining is not None and remaining < reserve:
+        return remaining
+    return None
+
+
+def _skip_for_rate_limit_reserve(
+    remaining: int,
+    reserve: int,
+    *,
+    stage: str,
+    inspected: int = 0,
+    skipped: list[dict[str, Any]] | None = None,
+    errors: list[dict[str, Any]] | None = None,
+    cache_hits: int = 0,
+    cache_misses: int = 0,
+    state_changed: bool = False,
+) -> dict[str, Any]:
+    print(
+        f"::warning::core rate-limit remaining ({remaining}) is below sweep reserve ({reserve}) {stage}; skipping remaining sweep work",
+        file=sys.stderr,
+    )
+    return {
+        "inspected": inspected,
+        "dispatched": [],
+        "skipped": list(skipped) if skipped else [],
+        "errors": list(errors) if errors else [],
+        "dispatch_capped": False,
+        "effective_max_dispatches": 0,
+        "skipped_rate_limit_reserve": True,
+        "rate_limit_remaining": remaining,
+        "rate_limit_reserve": reserve,
+        "cache_hits": cache_hits,
+        "cache_misses": cache_misses,
+        "state_changed": state_changed,
+    }
+
+
+def _commit_sweep_state(
+    working_state: dict[str, Any],
+    stale_main_state: dict[str, dict[str, Any]],
+    initial_snapshot: str,
+    state: dict[str, Any] | None,
+    *,
+    dry_run: bool,
+) -> bool:
+    if stale_main_state:
+        working_state["stale_main"] = stale_main_state
+    else:
+        working_state.pop("stale_main", None)
+    final_snapshot = json.dumps(working_state, sort_keys=True, separators=(",", ":"))
+    state_changed = (not dry_run) and (final_snapshot != initial_snapshot)
+    if state is not None and not dry_run:
+        state.clear()
+        state.update(working_state)
+    return state_changed
+
+
 def run_sweep(
     api: Any,
     *,
@@ -908,12 +989,15 @@ def run_sweep(
     max_concurrent_per_author: int = MAX_CONCURRENT_GATES_PER_AUTHOR,
     prs: list[dict[str, Any]] | None = None,
     state: dict[str, Any] | None = None,
+    rate_limit_reserve: int = SWEEP_RATE_LIMIT_RESERVE,
 ) -> dict[str, Any]:
     """Inspect open PRs and dispatch paper_gate.yml fairly (author last served first, then PR last served, 1 slot per author).
 
     `prs` is the open PR listing when the caller already read it (main reads it first to size the wait)."""
     current_time = now or datetime.now(timezone.utc)
     if prs is None:
+        if (remaining := _below_rate_limit_reserve(api, rate_limit_reserve)) is not None:
+            return _skip_for_rate_limit_reserve(remaining, rate_limit_reserve, stage="before listing open PRs")
         prs = api.list_open_prs()
     if not isinstance(prs, list):
         raise SweepError("unexpected pull requests listing response")
@@ -921,6 +1005,11 @@ def run_sweep(
     tracker = getattr(api, "tracker", None)
     if tracker is not None:
         tracker.set_papers_count(count_open_non_draft(prs))
+
+    if (remaining := _below_rate_limit_reserve(api, rate_limit_reserve)) is not None:
+        return _skip_for_rate_limit_reserve(
+            remaining, rate_limit_reserve, stage="after listing open PRs", inspected=len(prs)
+        )
 
     working_state = _empty_sweep_state() if state is None else _normalize_sweep_state(state)
     initial_snapshot = json.dumps(working_state, sort_keys=True, separators=(",", ":"))
@@ -984,6 +1073,22 @@ def run_sweep(
             continue
         cache_misses += 1
 
+        if (remaining := _below_rate_limit_reserve(api, rate_limit_reserve)) is not None:
+            state_changed = _commit_sweep_state(
+                working_state, stale_main_state, initial_snapshot, state, dry_run=dry_run
+            )
+            return _skip_for_rate_limit_reserve(
+                remaining,
+                rate_limit_reserve,
+                stage=f"before reading PR #{pr_number}",
+                inspected=len(prs),
+                skipped=skipped,
+                errors=errors,
+                cache_hits=cache_hits,
+                cache_misses=cache_misses,
+                state_changed=state_changed,
+            )
+
         try:
             if hasattr(api, "set_paper_context"):
                 api.set_paper_context(f"PR#{pr_number}")
@@ -999,6 +1104,22 @@ def run_sweep(
                 }
                 skipped.append({"pr_number": pr_number, "reason": reason})
                 continue
+
+            if (remaining := _below_rate_limit_reserve(api, rate_limit_reserve)) is not None:
+                state_changed = _commit_sweep_state(
+                    working_state, stale_main_state, initial_snapshot, state, dry_run=dry_run
+                )
+                return _skip_for_rate_limit_reserve(
+                    remaining,
+                    rate_limit_reserve,
+                    stage=f"before reading PR #{pr_number} files",
+                    inspected=len(prs),
+                    skipped=skipped,
+                    errors=errors,
+                    cache_hits=cache_hits,
+                    cache_misses=cache_misses,
+                    state_changed=state_changed,
+                )
 
             files = api.list_pr_files(pr_number)
             if files and len(files) < 100 and not any(str(f.get("filename") or "").startswith("papers/") for f in files):
@@ -1039,18 +1160,24 @@ def run_sweep(
             if int(key) not in open_pr_numbers:
                 del stale_main_state[key]
 
-    if stale_main_state:
-        working_state["stale_main"] = stale_main_state
-    else:
-        working_state.pop("stale_main", None)
-
-    final_snapshot = json.dumps(working_state, sort_keys=True, separators=(",", ":"))
-    state_changed = (not dry_run) and (final_snapshot != initial_snapshot)
-    if state is not None and not dry_run:
-        state.clear()
-        state.update(working_state)
+    state_changed = _commit_sweep_state(
+        working_state, stale_main_state, initial_snapshot, state, dry_run=dry_run
+    )
 
     if candidates:
+        if (remaining := _below_rate_limit_reserve(api, rate_limit_reserve)) is not None:
+            return _skip_for_rate_limit_reserve(
+                remaining,
+                rate_limit_reserve,
+                stage="before checking active gate runs",
+                inspected=len(prs),
+                skipped=skipped,
+                errors=errors,
+                cache_hits=cache_hits,
+                cache_misses=cache_misses,
+                state_changed=state_changed,
+            )
+
         current_main_sha: str | None = None
         if any(c["reason"] == "checker stale on main" for c in candidates):
             try:
@@ -1086,8 +1213,32 @@ def run_sweep(
                 "cache_misses": cache_misses,
                 "state_changed": state_changed,
             }
+        if (remaining := _below_rate_limit_reserve(api, rate_limit_reserve)) is not None:
+            return _skip_for_rate_limit_reserve(
+                remaining,
+                rate_limit_reserve,
+                stage="after checking active gate runs",
+                inspected=len(prs),
+                skipped=skipped,
+                errors=errors,
+                cache_hits=cache_hits,
+                cache_misses=cache_misses,
+                state_changed=state_changed,
+            )
         cutoff = current_time - timedelta(hours=window_hours)
         dispatch_runs = _ensure_runs_list(api.list_dispatch_workflow_runs(cutoff), "dispatch workflow runs")
+        if (remaining := _below_rate_limit_reserve(api, rate_limit_reserve)) is not None:
+            return _skip_for_rate_limit_reserve(
+                remaining,
+                rate_limit_reserve,
+                stage="before dispatching gate runs",
+                inspected=len(prs),
+                skipped=skipped,
+                errors=errors,
+                cache_hits=cache_hits,
+                cache_misses=cache_misses,
+                state_changed=state_changed,
+            )
         if effective_max_dispatches is None:
             effective_max_dispatches = (
                 DEFAULT_MAX_DISPATCHES_IDLE if not active_runs else DEFAULT_MAX_DISPATCHES_ACTIVE
@@ -1221,15 +1372,9 @@ def run_sweep(
             if _dispatch(cand):
                 skipped.remove({"pr_number": cand["pr_number"], "reason": "author already dispatched this sweep"})
 
-        if stale_main_state:
-            working_state["stale_main"] = stale_main_state
-        else:
-            working_state.pop("stale_main", None)
-        final_snapshot = json.dumps(working_state, sort_keys=True, separators=(",", ":"))
-        state_changed = (not dry_run) and (final_snapshot != initial_snapshot)
-        if state is not None and not dry_run:
-            state.clear()
-            state.update(working_state)
+        state_changed = _commit_sweep_state(
+            working_state, stale_main_state, initial_snapshot, state, dry_run=dry_run
+        )
 
     return {
         "inspected": len(prs),
@@ -1238,6 +1383,8 @@ def run_sweep(
         "errors": errors,
         "dispatch_capped": dispatch_capped,
         "effective_max_dispatches": effective_max_dispatches,
+        "skipped_rate_limit_reserve": False,
+        "rate_limit_remaining": _core_rate_limit_remaining(api),
         "cache_hits": cache_hits,
         "cache_misses": cache_misses,
         "state_changed": state_changed,
@@ -1268,16 +1415,18 @@ def main(argv: list[str] | None = None) -> int:
             if read_token
             else SweepGitHubAPI(args.repo, token=token)
         )
-        prs = api.list_open_prs()
+        prs = None if _below_rate_limit_reserve(api) is not None else api.list_open_prs()
         run_id = os.environ.get("GITHUB_RUN_ID")
-        if run_id:
-            waited = wait_for_min_interval(
-                api, validate_positive_int(run_id, "GITHUB_RUN_ID"),
-                sleep=time.sleep, now_fn=lambda: datetime.now(timezone.utc),
-                min_interval_s=sweep_interval_s(count_sweep_backoff_prs(prs, state)),
-            )
-            if waited > 0:
-                prs = api.list_open_prs()
+        if run_id and prs is not None and _below_rate_limit_reserve(api) is None:
+            min_interval_s = sweep_interval_s(count_sweep_backoff_prs(prs, state))
+            if min_interval_s > 0:
+                waited = wait_for_min_interval(
+                    api, validate_positive_int(run_id, "GITHUB_RUN_ID"),
+                    sleep=time.sleep, now_fn=lambda: datetime.now(timezone.utc),
+                    min_interval_s=min_interval_s,
+                )
+                if waited > 0 and _below_rate_limit_reserve(api) is None:
+                    prs = api.list_open_prs()
         max_disp = validate_positive_int(args.max_dispatches, "max_dispatches") if args.max_dispatches is not None else None
         summary = run_sweep(
             api,

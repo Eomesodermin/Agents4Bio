@@ -912,6 +912,29 @@ def _cross_check_review_identity(raw_bytes: bytes, parsed_doc: Any, *, label: st
     return _cross_check_reader_identity(raw_bytes, parsed_doc, label=label, extractor=extract_review_identity_stdlib)
 
 
+def _cross_check_paper_provenance(raw_bytes: bytes, parsed_doc: Any, *, label: str = "paper.yaml") -> list[str]:
+    """Fail closed if PyYAML (_NoAliasLoader) and extract_paper_ids_regex disagree on provenance.contributor."""
+    if not isinstance(parsed_doc, dict):
+        return [f"{label} must be a YAML mapping"]
+    prov = parsed_doc.get("provenance")
+    if not isinstance(prov, dict):
+        return [f"{label} must contain a provenance mapping"]
+    py_contrib = prov.get("contributor")
+    if type(py_contrib) is not str or not py_contrib:
+        return [f"{label} provenance.contributor must be a non-empty string, got {type(py_contrib).__name__}"]
+    try:
+        paper_text = raw_bytes.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return [f"{label} is not valid UTF-8: {exc}"]
+    std_contrib = extract_paper_ids_regex(paper_text).get("contributor")
+    if type(std_contrib) is not str or std_contrib != py_contrib:
+        return [
+            f"{label} provenance parser mismatch between PyYAML and stdlib extractor "
+            f"(PyYAML={py_contrib!r}, stdlib={std_contrib!r})"
+        ]
+    return []
+
+
 
 def _amendment_content_problems(
     cls: FileClassification, raw_blobs: dict[str, bytes], repo_root: Path, author_id: int, bound_id: int | None,
@@ -3078,6 +3101,10 @@ def run_check(
                 contributor = prov.get("contributor")
                 if not isinstance(contributor, str) or not contributor or contributor == "demo_seed":
                     meta_problems.append("provenance.contributor must be a valid GitHub login and not 'demo_seed'")
+                else:
+                    meta_problems.extend(
+                        _cross_check_paper_provenance(raw_blobs["paper.yaml"], paper_doc, label="paper.yaml")
+                    )
             if contributor is not None:
                 if is_suggestion:
                     if contributor != main_contributor:

@@ -1239,7 +1239,7 @@ def test_kan311_r3_f6_merge_rechecks_samples_sha256(tmp_path: Path) -> None:
     clone_samples = clone / "datasets" / "GSE229549" / "samples.tsv"
     clone_samples.write_text("sample_id\treplicate_unit_id\nS1\tD99\n", encoding="utf-8")
     run_git(clone, "add", "datasets/GSE229549/samples.tsv")
-    run_git(clone, "commit", "-q", "-m", "change samples on main")
+    run_git(clone, "-c", "user.name=Test Bot", "-c", "user.email=user@example.org", "commit", "-q", "-m", "change samples on main")
 
     with pytest.raises(gate.GateError, match="does not match current datasets/GSE229549/samples.tsv on main"):
         gate.run_merge(

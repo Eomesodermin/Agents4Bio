@@ -226,12 +226,11 @@ def test_100_unchanged_open_prs_use_o1_github_api_calls(
     assert warm_summary["state_changed"] is False
     assert gh_out.read_text(encoding="utf-8") == "state_changed=false\n"
 
-    # Exactly 3 calls: 2 pages of /pulls (100 + empty page 2) + 1 /paper_gate_sweep.yml/runs.
-    assert len(server.calls) == 3
+    # Exactly 2 calls: 2 pages of /pulls (100 + empty page 2), with no inter-sweep sleep listing.
+    assert len(server.calls) == 2
     assert [p.split("?")[0] for _, p in server.calls] == [
         "/repos/Harlan144/Agents4Bio/pulls",
         "/repos/Harlan144/Agents4Bio/pulls",
-        "/repos/Harlan144/Agents4Bio/actions/workflows/paper_gate_sweep.yml/runs",
     ]
     assert not any("/comments" in p or "/files" in p or "/dispatches" in p for _, p in server.calls)
 

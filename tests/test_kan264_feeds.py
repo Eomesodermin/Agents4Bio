@@ -716,6 +716,9 @@ def test_dynamic_feed_routes_caching_security_and_edge_cases(
         "/feeds/entity/MONDO:123.xml",
         "/feeds/entity/gene:TP53.xml",
         "/feeds/entity/A..B.xml",
+        "/feeds/entity/GO:0008219%20of%20.xml",
+        "/feeds/entity/GO:0008219%20of%20bad%20id.xml",
+        "/feeds/entity/a%20of%20b%20of%20c.xml",
         "/feeds/paper/PMC_DEMO_1.xml",
         "/feeds/paper/PMC1234extra.xml",
         "/feeds/paper/notapmc.xml",
@@ -731,6 +734,7 @@ def test_dynamic_feed_routes_caching_security_and_edge_cases(
     # 6. 404 unknown valid-format IDs + demo PMC0000001
     for missing_path in (
         "/feeds/entity/HGNC:9999999.xml",
+        "/feeds/entity/GO:0008219%20of%20CL:0000625.xml",
         "/feeds/paper/PMC9999999.xml",
         "/feeds/paper/PMC0000001.xml",
         "/feeds/disease/MONDO:1234567.xml",
@@ -931,6 +935,12 @@ def test_r2_canonical_entity_curie_grammar_and_registry_terms() -> None:
         "EFO:0000001",
         "CHEBI:15365",
         "NCBITaxon:9606",
+        "GO:0008219 of CL:0000625",
+        "GO:0005488 of ENSG00000100591",
+        "GO:0005488 of SPBC1778.05c",
+        "OBA:0000093 of ENSMUSG00000066551",
+        "OBA:0002705 of UBERON:0003677",
+        "GO:0005488 of tA(AGC)D",
     ]
     for cid in valid_ids:
         assert a4b_feeds.validate_entity_curie(cid) == cid
@@ -958,6 +968,17 @@ def test_r2_canonical_entity_curie_grammar_and_registry_terms() -> None:
         "bad\x00curie",
         "TP53\u00e9",
         "A" * 65,
+        "GO:0008219 of ",
+        " of CL:0000625",
+        "GO:0008219  of CL:0000625",
+        "GO:0008219 of  CL:0000625",
+        "GO:0008219 of bad id",
+        "a of b of c",
+        "GO:0008219 of ../etc",
+        "GO:0008219 of UNRESOLVED:TP53",
+        "UNRESOLVED:foo of CL:0000625",
+        "GO:0008219 of gene:TP53",
+        f"{'A' * 65} of TP53",
     ]
     for bad in invalid_ids:
         with pytest.raises(a4b_feeds.InvalidFeedIdError):
@@ -1335,6 +1356,12 @@ assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'MGI:98834'}}), 'MGI:
 assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'UniProt:P04637'}}), 'UniProt:P04637');
 assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'treatment chemical:CHEBI:15365'}}), 'CHEBI:15365');
 assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'knockout gene:AT1G08930'}}), 'AT1G08930');
+assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'GO:0008219 of CL:0000625'}}), 'GO:0008219 of CL:0000625');
+assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'GO:0005488 of SPBC1778.05c'}}), 'GO:0005488 of SPBC1778.05c');
+assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'GO:0008219 of '}}), '');
+assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'GO:0008219 of bad id'}}), '');
+assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'a of b of c'}}), '');
+assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'GO:0008219 of ../etc'}}), '');
 assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'UNRESOLVED:TP53'}}), '');
 assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'PENDING:123'}}), '');
 assert.strictEqual(extractEntityCurie({{hasReg: true, key: 'foo:bar'}}), '');
@@ -1709,3 +1736,47 @@ run();
 """
     proc_gate = subprocess.run([node_bin, "-e", node_gate_script], capture_output=True, text=True, check=True)
     assert "GATE_TESTS_OK" in proc_gate.stdout
+
+
+def test_compound_measured_outcome_entity_feed_200_and_percent_encoded_self_link(
+    tmp_path: Path, views: Path, reg: Registry
+) -> None:
+    papers_root = tmp_path / "papers"
+    pdir = _write_paper_entry(
+        papers_root,
+        "PMC0009101",
+        object_id="GO:0008219",
+        object_label="apoptotic process",
+        object_kind="measured_outcome",
+        predicate="increases",
+        direction="increase",
+    )
+    claims_doc = yaml.safe_load((pdir / "claims.yaml").read_text(encoding="utf-8"))
+    claims_doc["claims"][0]["object"]["measures"] = {
+        "kind": "cell_type",
+        "id": "CL:0000625",
+        "label": "CD8-positive, alpha-beta T cell",
+    }
+    (pdir / "claims.yaml").write_text(yaml.safe_dump(claims_doc, sort_keys=False), encoding="utf-8")
+
+    exp_dir = tmp_path / "exp"
+    rel_dir = tmp_path / "rel"
+    export_site_data([SYNTH_DISEASE], papers_root, views, exp_dir, reg=reg, release_dir=rel_dir, repo_root=REPO_ROOT)
+    bundle_dir = tmp_path / "bundle"
+    site_dir = bundle_dir / "site"
+    site_dir.mkdir(parents=True, exist_ok=True)
+    (site_dir / "index.html").write_text("<html><body>ok</body></html>", encoding="utf-8")
+    shutil.copytree(rel_dir, bundle_dir / "map")
+
+    client = TestClient(create_app(bundle_dir))
+    rid = "GO:0008219 of CL:0000625"
+    resp = client.get(f"/feeds/entity/{rid}.xml")
+    assert resp.status_code == 200
+    root = _parse_atom(resp.content)
+    assert len(root.findall(f"{ATOM_TAG}entry")) == 1
+    self_href = next(
+        el.attrib["href"]
+        for el in root.findall(f"{ATOM_TAG}link")
+        if el.attrib.get("rel") == "self"
+    )
+    assert self_href == "https://agents4bio.com/feeds/entity/GO:0008219%20of%20CL:0000625.xml"

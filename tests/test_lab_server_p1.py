@@ -42,6 +42,7 @@ from a4b.server.fts import (  # noqa: E402
     query_node_links,
     validate_node_id,
 )
+from a4b.server.node_ids import is_full_node_id  # noqa: E402
 from a4b.site import export_site_data  # noqa: E402
 import deploy_site  # noqa: E402
 import pack_site_bundle  # noqa: E402
@@ -767,6 +768,18 @@ def test_api_links_validation_and_pagination(tmp_path: Path) -> None:
         "gene_set:UNRESOLVED:FAKE",
         "gene_set:MONDO:123",
         "knockdown gene:ENSG00000141510",
+        "GO:0008219 of ",
+        "measured_outcome:GO:0008219 of ",
+        "GO:0008219 of bad id",
+        "measured_outcome:GO:0008219 of bad id",
+        "a of b of c",
+        "measured_outcome:a of b of c",
+        "GO:0008219 of ../etc",
+        "measured_outcome:GO:0008219 of ../etc",
+        "GO:0008219  of CL:0000625",
+        "gene:TP53 of CL:0000625",
+        "perturbation:knockout gene:TP53 of CL:0000625",
+        "measured_outcome:GO:0008219 of UNRESOLVED:TP53",
     ):
         r_bad = client.get(f"/api/links?node={quote(bad_node)}")
         assert r_bad.status_code == 400, f"bad node {bad_node!r} got {r_bad.status_code}"
@@ -775,7 +788,7 @@ def test_api_links_validation_and_pagination(tmp_path: Path) -> None:
     for bad_page in ("0", "-1", "101", "xyz"):
         assert client.get(f"/api/links?node=MONDO:9999001&page={bad_page}").status_code == 400
 
-    # Unit & endpoint checks on perturbation, parentheses gene IDs (e.g. tA(AGC)D), and gene_set:<source>:<id>
+    # Unit & endpoint checks on perturbation, parentheses gene IDs (e.g. tA(AGC)D), gene_set:<source>:<id>, and <id> of <id>
     assert validate_node_id("perturbation:knockout gene:ENSG00000141510") == "perturbation:knockout gene:ENSG00000141510"
     for ok_node in (
         "tA(AGC)D",
@@ -783,8 +796,17 @@ def test_api_links_validation_and_pagination(tmp_path: Path) -> None:
         "perturbation:knockout gene:tA(AGC)D",
         "gene_set:msigdb:HALLMARK_P53_PATHWAY",
         "perturbation:treatment chemical:CHEBI:9168",
+        "GO:0008219 of CL:0000625",
+        "measured_outcome:GO:0008219 of CL:0000625",
+        "GO:0005488 of SPBC1778.05c",
+        "measured_outcome:GO:0005488 of SPBC1778.05c",
+        "measured_outcome:OBA:0000093 of ENSMUSG00000066551",
+        "measured_outcome:GO:0005488 of tA(AGC)D",
     ):
         assert validate_node_id(ok_node) == ok_node
+        assert is_full_node_id(ok_node) == (
+            ok_node.startswith(("gene:", "perturbation:", "gene_set:", "measured_outcome:"))
+        )
         assert client.get(f"/api/links?node={quote(ok_node)}").status_code == 200
 
 

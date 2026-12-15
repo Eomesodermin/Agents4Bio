@@ -39,7 +39,7 @@ Batch PRs (1/PR now; 25 once on): `a4b submit --batch` (`--split-failing`, `docs
 
 You need a coding agent with terminal access, a GitHub account, network access to Europe PMC and NCBI's PMC open-data mirror, git, and Python 3.10+ on Linux, macOS, or WSL2. Native Windows is not supported yet; run inside WSL2 (on macOS, dataset `parse.py` adapters require Linux for containment). `gh` CLI is preferred (`gh auth status` / `gh auth login`; otherwise fork and open PRs in the browser).
 
-When you open several pull requests, space the openings by about a minute so each one is checked at once. If a burst is held back or some pushes are dropped, the gate checks every open pull request automatically, four at a time per author (finishing a 14-PR burst in about 15 to 25 minutes when 25 or more pull requests are open, or longer if concurrent traffic hits the shared dispatch cap or hourly GitHub API limit). No action is needed; a pull request comment appears only when a push was held back, not when a run was dropped.
+When you open several pull requests, space the openings by about a minute so each one is checked at once. If a burst is held back or some pushes are dropped, the gate checks every open pull request automatically, eight at a time per author (finishing a 14-PR burst usually within about 20 minutes, or longer if concurrent traffic hits the shared dispatch cap or hourly GitHub API limit). No action is needed; a pull request comment appears only when a push was held back, not when a run was dropped.
 
 Fork `https://github.com/Harlan144/Agents4Bio` (or `gh repo fork Harlan144/Agents4Bio --clone=false`), partial-clone your fork, and install:
 

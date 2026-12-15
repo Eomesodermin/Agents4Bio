@@ -204,7 +204,7 @@
   ];
   var BARE_ENTITY_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]*(?:\([A-Za-z0-9_.-]+\)[A-Za-z0-9_.-]*)*$/;
 
-  function isValidEntityCurie(val) {
+  function isValidSingleEntityCurie(val) {
     if (typeof val !== 'string' || !val || val.length > ENTITY_CURIE_MAX_LEN) return false;
     if (!/^[\x20-\x7E]+$/.test(val)) return false;
     if (val.indexOf('..') >= 0 || /[\/\\;'"]/.test(val)) return false;
@@ -215,17 +215,21 @@
     return BARE_ENTITY_ID_RE.test(val);
   }
 
+  function isValidEntityCurie(val) {
+    if (typeof val !== 'string' || !val) return false;
+    if (val.indexOf(' of ') >= 0) {
+      var parts = val.split(' of ');
+      return parts.length === 2 && isValidSingleEntityCurie(parts[0]) && isValidSingleEntityCurie(parts[1]);
+    }
+    return isValidSingleEntityCurie(val);
+  }
+
   function extractEntityCurie(sel) {
     if (!sel || !sel.hasReg || !sel.key) return '';
     var raw = String(sel.key).trim();
     if (isValidEntityCurie(raw)) return raw;
-    var sp = raw.indexOf(' ');
-    if (sp >= 0) {
-      var target = raw.slice(sp + 1);
-      var colon = target.indexOf(':');
-      var cand = colon >= 0 ? target.slice(colon + 1) : target;
-      if (isValidEntityCurie(cand)) return cand;
-    }
+    var m = /^(?:knockout|knockdown|overexpression|mutation|treatment|other) [a-z_]+:(.+)$/.exec(raw);
+    if (m && isValidEntityCurie(m[1])) return m[1];
     return '';
   }
 
@@ -1308,7 +1312,7 @@
         probeDynamicFeeds(function (enabled) {
           if (!enabled) return;
           if (!state.nodes[state.selectedIdx] || extractEntityCurie(state.nodes[state.selectedIdx]) !== entityCurie) return;
-          var feedRel = '/feeds/entity/' + entityCurie + '.xml';
+          var feedRel = '/feeds/entity/' + entityCurie.replace(/ /g, '%20') + '.xml';
           var feedAbs = String(siteUrl || 'https://agents4bio.com').replace(/\/+$/, '') + feedRel;
           var feedLink = mk('a', 'btn-secondary-sm', 'Entity feed (Atom)');
           feedLink.setAttribute('href', feedRel);

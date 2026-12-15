@@ -57,7 +57,7 @@ def has_unsafe_text_chars(val: str) -> bool:
     return False
 
 
-def _is_valid_registry_or_key(val: str, *, allow_gene_set_source: bool = False) -> bool:
+def _is_valid_single_registry_or_key(val: str, *, allow_gene_set_source: bool = False) -> bool:
     if not val or len(val) > 100 or not val.isascii() or has_unsafe_text_chars(val):
         return False
     if any(p.fullmatch(val) for p in _STRICT_ONTOLOGY_PATTERNS):
@@ -67,6 +67,25 @@ def _is_valid_registry_or_key(val: str, *, allow_gene_set_source: bool = False) 
     if ":" in val:
         return allow_gene_set_source and bool(_GENE_SET_INNER_RE.fullmatch(val))
     return len(val) <= 64 and bool(_BARE_REGISTRY_ID_RE.fullmatch(val))
+
+
+def _is_valid_registry_or_key(
+    val: str,
+    *,
+    allow_gene_set_source: bool = False,
+    allow_compound_of: bool = False,
+) -> bool:
+    if _is_valid_single_registry_or_key(val, allow_gene_set_source=allow_gene_set_source):
+        return True
+    if allow_compound_of and " of " in val:
+        parts = val.split(" of ")
+        if len(parts) != 2:
+            return False
+        return (
+            _is_valid_single_registry_or_key(parts[0], allow_gene_set_source=False)
+            and _is_valid_single_registry_or_key(parts[1], allow_gene_set_source=False)
+        )
+    return False
 
 
 def is_full_node_id(raw_node: str | None) -> bool:
@@ -82,16 +101,24 @@ def is_valid_node_id(raw_node: str | None) -> bool:
     if raw_node is None or not isinstance(raw_node, str):
         return False
     node = raw_node.strip()
-    if not node or len(node) > 128 or not node.isascii() or has_unsafe_text_chars(node):
+    if not node or len(node) > 256 or not node.isascii() or has_unsafe_text_chars(node):
         return False
     if ".." in node or "/" in node or "\\" in node or ";" in node or "'" in node or '"' in node:
         return False
-    if _is_valid_registry_or_key(node, allow_gene_set_source=False):
+    if _is_valid_registry_or_key(node, allow_gene_set_source=False, allow_compound_of=True):
         return True
     m_pert = _PERTURB_NODE_ID_RE.fullmatch(node)
-    if m_pert and _is_valid_registry_or_key(m_pert.group(2), allow_gene_set_source=(m_pert.group(1) == "gene_set")):
+    if m_pert and _is_valid_registry_or_key(
+        m_pert.group(2),
+        allow_gene_set_source=(m_pert.group(1) == "gene_set"),
+        allow_compound_of=False,
+    ):
         return True
     m_node = _NODE_ID_RE.fullmatch(node)
-    if m_node and _is_valid_registry_or_key(m_node.group(2), allow_gene_set_source=(m_node.group(1) == "gene_set")):
+    if m_node and _is_valid_registry_or_key(
+        m_node.group(2),
+        allow_gene_set_source=(m_node.group(1) == "gene_set"),
+        allow_compound_of=(m_node.group(1) == "measured_outcome"),
+    ):
         return True
     return False

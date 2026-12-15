@@ -135,22 +135,32 @@ def validate_mondo_id(raw: str) -> str:
     return raw
 
 
+def _is_valid_single_entity_curie(raw: str) -> bool:
+    return (
+        bool(raw)
+        and len(raw) <= ENTITY_CURIE_MAX_LEN
+        and raw.isascii()
+        and not _node_ids.has_unsafe_text_chars(raw)
+        and ".." not in raw
+        and "/" not in raw
+        and "\\" not in raw
+        and ";" not in raw
+        and "'" not in raw
+        and '"' not in raw
+        and _node_ids._is_valid_registry_or_key(raw, allow_gene_set_source=False, allow_compound_of=False)
+    )
+
+
 def validate_entity_curie(raw: str) -> str:
-    """Validate an entity CURIE or canonical registry identifier against `node_ids` grammar."""
-    if (
-        not isinstance(raw, str)
-        or not raw
-        or len(raw) > ENTITY_CURIE_MAX_LEN
-        or not raw.isascii()
-        or _node_ids.has_unsafe_text_chars(raw)
-        or ".." in raw
-        or "/" in raw
-        or "\\" in raw
-        or ";" in raw
-        or "'" in raw
-        or '"' in raw
-        or not _node_ids._is_valid_registry_or_key(raw, allow_gene_set_source=False)
-    ):
+    """Validate an entity CURIE, registry identifier, or `<id> of <id>` compound key against `node_ids` grammar."""
+    if not isinstance(raw, str) or not raw:
+        raise InvalidFeedIdError("invalid feed identifier")
+    if " of " in raw:
+        parts = raw.split(" of ")
+        if len(parts) != 2 or not (_is_valid_single_entity_curie(parts[0]) and _is_valid_single_entity_curie(parts[1])):
+            raise InvalidFeedIdError("invalid feed identifier")
+        return raw
+    if not _is_valid_single_entity_curie(raw):
         raise InvalidFeedIdError("invalid feed identifier")
     return raw
 
@@ -1009,7 +1019,7 @@ def build_entity_feed_xml(
             feed_id=_tag_uri(f"feed/entity/{clean_curie}"),
             title=f"Agents for Biology — Entity: {entity_label} ({clean_curie})",
             subtitle=f"Structured biological claims involving {entity_label} ({clean_curie}).",
-            self_url=f"{site_base}/feeds/entity/{clean_curie}.xml",
+            self_url=f"{site_base}/feeds/entity/{clean_curie.replace(' ', '%20')}.xml",
             alt_url=f"{site_base}/map/?q={url_quote(clean_curie, safe='')}",
             fallback_updated=built_iso,
             entries=entries,

@@ -1175,6 +1175,7 @@ def test_claims_map_page_observed_disease_edges_and_pages_workflow(
     deploy_job = pages_doc["jobs"]["deploy"]
     assert build_job["permissions"] == {"contents": "read", "pages": "read"}
     assert build_job["if"] == "github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'"
+    assert build_job["timeout-minutes"] >= 45
     assert deploy_job["if"] == "github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'"
     assert deploy_job["needs"] == ["build", "publish-map-release"]
     assert deploy_job["permissions"] == {"pages": "write", "id-token": "write"}

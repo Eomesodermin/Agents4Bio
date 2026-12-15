@@ -649,20 +649,23 @@ def test_fairness_ordering_defeats_comment_and_edit_starvation_probe01() -> None
         },
     )
 
-    # Case A (idle, 8 slots): attacker has 5 PRs (#101..#105) listed BEFORE victim (#106, newest updated_at).
-    # Pass 1 gives attacker 1 slot and victim the 2nd slot on sweep 1; Pass 2 gives attacker 3 more up to cap 4.
+    # Case A (idle, 8 slots): attacker has 9 PRs (#101..#109) listed BEFORE victim (#110, newest updated_at).
+    # Pass 1 gives attacker 1 slot and victim the 2nd slot on sweep 1; Pass 2 fills remaining 6 slots (per-author cap 8).
     prs_idle = [
-        _pr(100 + i, SHA_1, f"Paper: PMC123456{i}\nv1\n", updated_at=NOW - timedelta(hours=6 - i), user=attacker)
-        for i in range(1, 6)
-    ] + [_pr(106, SHA_1, victim_body, updated_at=NOW, user=victim)]
-    api_idle = FakeSweepAPI(prs=prs_idle, comments_by_pr={106: [_sticky_comment(victim_sticky)]})
+        _pr(100 + i, SHA_1, f"Paper: PMC123456{i}\nv1\n", updated_at=NOW - timedelta(hours=10 - i), user=attacker)
+        for i in range(1, 10)
+    ] + [_pr(110, SHA_1, victim_body, updated_at=NOW, user=victim)]
+    api_idle = FakeSweepAPI(prs=prs_idle, comments_by_pr={110: [_sticky_comment(victim_sticky)]})
     out_idle = sweep.run_sweep(api_idle, now=NOW)
-    assert [d["pr_number"] for d in out_idle["dispatched"]] == [101, 106, 102, 103, 104]
-    assert out_idle["skipped"] == [{"pr_number": 105, "reason": "author already dispatched this sweep"}]
+    assert [d["pr_number"] for d in out_idle["dispatched"]] == [101, 110, 102, 103, 104, 105, 106, 107]
+    assert out_idle["skipped"] == [
+        {"pr_number": 108, "reason": "author already dispatched this sweep"},
+        {"pr_number": 109, "reason": "author already dispatched this sweep"},
+    ]
 
-    api_two = FakeSweepAPI(prs=prs_idle, comments_by_pr={106: [_sticky_comment(victim_sticky)]})
+    api_two = FakeSweepAPI(prs=prs_idle, comments_by_pr={110: [_sticky_comment(victim_sticky)]})
     out_two = sweep.run_sweep(api_two, max_dispatches=2, now=NOW)
-    assert [d["pr_number"] for d in out_two["dispatched"]] == [101, 106]
+    assert [d["pr_number"] for d in out_two["dispatched"]] == [101, 110]
     assert any(s == {"pr_number": 102, "reason": "author already dispatched this sweep"} for s in out_two["skipped"])
 
     # Case B (busy, 1 slot per sweep): attacker keeps editing descriptions on #101/#102 and commenting on #103

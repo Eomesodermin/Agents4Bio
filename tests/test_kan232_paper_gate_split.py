@@ -571,7 +571,10 @@ def test_cli_parity_preflight_pushbound_queue_report_roundtrip(
             }
 
         def list_recent_workflow_runs(self, **_kw: Any) -> list[dict[str, Any]]:
-            return [{"id": i, "status": "in_progress", "created_at": "2099-01-01T00:00:00Z"} for i in range(5)]
+            return [
+                {"id": i, "status": "in_progress", "created_at": "2099-01-01T00:00:00Z"}
+                for i in range(gate.MAX_CONCURRENT_GATES_PER_AUTHOR)
+            ]
 
         def list_recent_dispatch_runs(self, **_kw: Any) -> list[dict[str, Any]]:
             return []

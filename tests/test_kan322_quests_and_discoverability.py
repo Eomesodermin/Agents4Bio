@@ -30,6 +30,49 @@ JOIN_MD = REPO_ROOT / "docs" / "JOIN.md"
 pytestmark = pytest.mark.usefixtures("no_network")
 
 
+FLAGSHIP_QUEST_SLUGS = (
+    "cellular-senescence-sasp",
+    "alzheimers-microglia-neuroinflammation",
+    "mitochondrial-dysfunction-uprmt",
+)
+
+
+def _summarize_and_validate_quests(
+    loaded: list[dict[str, Any]],
+    paper_ids: set[str],
+    label: str,
+) -> dict[str, Any]:
+    papers_by_id = {
+        pid: {"paper_id": pid, "title": pid, "url": None, "entry_rel": None, "contributor": None}
+        for pid in sorted(paper_ids)
+    }
+    summary = summarize_quests(loaded, papers_by_id=papers_by_id)
+    validated = web_build._validate_quests_doc(summary, REPO_ROOT, label)
+    schema_raw = json.loads(SITE_SCHEMA.read_text(encoding="utf-8"))
+    sub = {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": schema_raw["$defs"],
+        "$ref": "#/$defs/questsSummary",
+    }
+    assert list(Draft202012Validator(sub).iter_errors(validated)) == []
+    by_slug = {q["slug"]: q for q in loaded}
+    summary_by_slug = {row["slug"]: row for row in validated["quests"]}
+    for slug in FLAGSHIP_QUEST_SLUGS:
+        quest = by_slug[slug]
+        row = summary_by_slug[slug]
+        overlap = set(quest["pmcids"]) & paper_ids
+        remaining = len(quest["pmcids"]) - len(overlap)
+        expected_completed = min(len(overlap), quest["goal_count"])
+        assert row["entered_count"] == len(overlap)
+        assert row["total"] == quest["goal_count"]
+        assert row["completed"] == expected_completed
+        assert row["pct"] == round(100.0 * expected_completed / quest["goal_count"], 1)
+        assert row["status"] == ("completed" if len(overlap) >= quest["goal_count"] else "active")
+        assert sum(1 for target in row["targets"] if target["status"] == "entered") == len(overlap)
+        assert sum(1 for target in row["targets"] if target["status"] == "open") == remaining
+    return validated
+
+
 def test_flagship_50plus_quests_in_real_manifest_and_schema(tmp_path: Path) -> None:
     loaded = load_quests(QUESTS_YAML)
     by_slug = {q["slug"]: q for q in loaded}
@@ -41,18 +84,13 @@ def test_flagship_50plus_quests_in_real_manifest_and_schema(tmp_path: Path) -> N
     assert by_slug["tsc-complex-foundations"]["status"] == "completed"
 
     # At least 2-3 flagship 50+ paper active quests with unique non-overlapping PMCIDs
-    flagship_slugs = (
-        "cellular-senescence-sasp",
-        "alzheimers-microglia-neuroinflammation",
-        "mitochondrial-dysfunction-uprmt",
-    )
-    existing_papers = {p.name for p in (REPO_ROOT / "papers").glob("PMC*/PMC*")}
+    existing_papers = {p.name for p in (REPO_ROOT / "papers").glob("PMC*/PMC*") if p.is_dir()}
     prior_quest_pmcids = {
         pid for slug in ("mtor-nutrient-sensing", "tsc-complex-foundations") for pid in by_slug[slug]["pmcids"]
     }
     seen_flagship_pmcids: set[str] = set()
 
-    for slug in flagship_slugs:
+    for slug in FLAGSHIP_QUEST_SLUGS:
         assert slug in by_slug, f"missing flagship quest {slug!r}"
         q = by_slug[slug]
         assert q["status"] == "active"
@@ -61,25 +99,20 @@ def test_flagship_50plus_quests_in_real_manifest_and_schema(tmp_path: Path) -> N
         assert isinstance(q.get("query"), str) and q["query"].strip()
         q_set = set(q["pmcids"])
         assert len(q_set) == len(q["pmcids"])
-        assert not (q_set & existing_papers), f"{slug} overlaps existing papers/: {sorted(q_set & existing_papers)}"
         assert not (q_set & prior_quest_pmcids), f"{slug} overlaps prior quests"
         assert not (q_set & seen_flagship_pmcids), f"{slug} overlaps another flagship quest"
         seen_flagship_pmcids.update(q_set)
     assert "PMC13655142" not in by_slug["cellular-senescence-sasp"]["pmcids"]
 
     # Full real manifest summarizes and validates cleanly against site_export.schema.json
-    summary = summarize_quests(loaded, papers_by_id={})
-    validated = web_build._validate_quests_doc(summary, REPO_ROOT, "real quests.yaml")
-    schema_raw = json.loads(SITE_SCHEMA.read_text(encoding="utf-8"))
-    sub = {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$defs": schema_raw["$defs"],
-        "$ref": "#/$defs/questsSummary",
-    }
-    assert list(Draft202012Validator(sub).iter_errors(validated)) == []
+    validated = _summarize_and_validate_quests(loaded, set(), "real quests.yaml")
     assert validated["counts"]["total"] >= 5
     assert validated["counts"]["active"] >= 4
     assert validated["counts"]["completed"] >= 1
+
+    # Contributor curation of quest targets in papers/ keeps the manifest and schema valid
+    validated_live = _summarize_and_validate_quests(loaded, existing_papers, "real quests.yaml against papers/")
+    assert validated_live["counts"]["total"] >= 5
 
 
 def test_flagship_quests_remain_valid_against_local_public_snapshot() -> None:
@@ -100,32 +133,7 @@ def test_flagship_quests_remain_valid_against_local_public_snapshot() -> None:
     assert snapshot_papers
 
     loaded = load_quests(QUESTS_YAML)
-    papers_by_id = {
-        pid: {"paper_id": pid, "title": pid, "url": None, "entry_rel": None, "contributor": None}
-        for pid in sorted(snapshot_papers)
-    }
-    summary = summarize_quests(loaded, papers_by_id=papers_by_id)
-    validated = web_build._validate_quests_doc(summary, REPO_ROOT, "real quests.yaml against public_snapshot")
-    by_slug = {q["slug"]: q for q in loaded}
-    summary_by_slug = {row["slug"]: row for row in validated["quests"]}
-
-    for slug in (
-        "cellular-senescence-sasp",
-        "alzheimers-microglia-neuroinflammation",
-        "mitochondrial-dysfunction-uprmt",
-    ):
-        quest = by_slug[slug]
-        row = summary_by_slug[slug]
-        overlap = set(quest["pmcids"]) & snapshot_papers
-        remaining = len(quest["pmcids"]) - len(overlap)
-        expected_completed = min(len(overlap), quest["goal_count"])
-        assert row["entered_count"] == len(overlap)
-        assert row["total"] == quest["goal_count"]
-        assert row["completed"] == expected_completed
-        assert row["pct"] == round(100.0 * expected_completed / quest["goal_count"], 1)
-        assert row["status"] == ("completed" if len(overlap) >= quest["goal_count"] else "active")
-        assert sum(1 for target in row["targets"] if target["status"] == "entered") == len(overlap)
-        assert sum(1 for target in row["targets"] if target["status"] == "open") == remaining
+    _summarize_and_validate_quests(loaded, snapshot_papers, "real quests.yaml against public_snapshot")
 
 
 def test_website_feature_discoverability_across_pages(

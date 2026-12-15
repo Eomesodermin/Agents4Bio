@@ -1214,32 +1214,512 @@ def check_paper_yaml_line_lengths(raw_text: str) -> list[str]:
     return []
 
 
+_PROVENANCE_LINE_RE = re.compile(r"^provenance:(?:[ \t]+(.*)|[ \t]*)$")
+
+
+def _flow_mapping_open_balance(text: str) -> int:
+    """Return remaining open `{` depth if `text` is an unclosed flow prefix, 0 when closed, or -1 on error."""
+    depth = 0
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch in ("'", '"'):
+            end = _scan_quoted_end_stdlib(text, i)
+            if end < 0:
+                return -1
+            i = end + 1
+            continue
+        if ch == "#" and (i == 0 or text[i - 1] in (" ", "\t", "\n")):
+            while i < n and text[i] != "\n":
+                i += 1
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth <= 0:
+                return 0
+        i += 1
+    return depth
+
+
+def _parse_flow_mapping_stdlib(raw_flow: str) -> dict[str, str | None] | None:
+    """Strictly parse a YAML flow mapping `{k: v, ...}` of scalar keys and values; return None on invalid syntax."""
+    s = raw_flow.lstrip(" \t\n")
+    n = len(s)
+    if not s or s[0] != "{":
+        return None
+    i = 1
+    out: dict[str, str | None] = {}
+    need_comma = False
+
+    def _skip_ws_comments(idx: int) -> int:
+        while idx < n:
+            ch = s[idx]
+            if ch in " \t\n":
+                idx += 1
+            elif ch == "#" and (idx == 0 or s[idx - 1] in " \t\n"):
+                while idx < n and s[idx] != "\n":
+                    idx += 1
+            else:
+                break
+        return idx
+
+    while True:
+        i = _skip_ws_comments(i)
+        if i >= n:
+            return None
+        if s[i] == "}":
+            i += 1
+            break
+        if need_comma:
+            if s[i] != ",":
+                return None
+            i = _skip_ws_comments(i + 1)
+            if i >= n:
+                return None
+            if s[i] == "}":
+                i += 1
+                break
+
+        key_quoted = s[i] in ("'", '"')
+        if key_quoted:
+            kend = _scan_quoted_end_stdlib(s, i)
+            if kend < 0:
+                return None
+            try:
+                key = _unquote_yaml_key_stdlib(s[i : kend + 1])
+            except GateError:
+                return None
+            i = kend + 1
+        else:
+            if s[i] in _YAML_FORBIDDEN_START_CHARS or s[i] in ("{", "}", "[", "]", ",", ":", "|", ">", "@", "`"):
+                return None
+            kstart = i
+            while i < n and s[i] not in ":,}{[]\n":
+                if s[i] == "#" and i > kstart and s[i - 1] in " \t":
+                    return None
+                i += 1
+            key = s[kstart:i].strip(" \t")
+        if not key or key in out:
+            return None
+
+        i = _skip_ws_comments(i)
+        if i >= n or s[i] != ":":
+            return None
+        i += 1
+        if not key_quoted and i < n and s[i] not in (" ", "\t", "\n", ",", "}", "#"):
+            return None
+
+        i = _skip_ws_comments(i)
+        if i >= n:
+            return None
+
+        if s[i] in ("{", "[") or s[i] in _YAML_FORBIDDEN_START_CHARS or s[i] in ("|", ">", "@", "`"):
+            return None
+        if s[i] in ("'", '"'):
+            vend = _scan_quoted_end_stdlib(s, i)
+            if vend < 0:
+                return None
+            v_raw = s[i : vend + 1]
+            i = _skip_ws_comments(vend + 1)
+            if i >= n or s[i] not in (",", "}"):
+                return None
+            try:
+                val = _parse_yaml_scalar_stdlib(v_raw, field_name=f"provenance.{key}")
+            except GateError:
+                return None
+        elif s[i] in (",", "}"):
+            val = None
+        else:
+            vstart = i
+            while i < n:
+                ch = s[i]
+                if ch in (",", "}", "\n"):
+                    break
+                if ch in ("{", "[", "]", "'", '"', "!", "&", "*"):
+                    return None
+                if ch == "#" and i > vstart and s[i - 1] in " \t":
+                    break
+                i += 1
+            v_raw = s[vstart:i].strip(" \t")
+            if i < n and s[i] not in (",", "}"):
+                i = _skip_ws_comments(i)
+                if i >= n or s[i] not in (",", "}"):
+                    return None
+            if ": " in v_raw or v_raw.endswith(":"):
+                return None
+            if v_raw in ("", "null", "Null", "NULL", "~", "None"):
+                val = None
+            else:
+                try:
+                    val = _parse_yaml_scalar_stdlib(v_raw, field_name=f"provenance.{key}")
+                except GateError:
+                    return None
+
+        out[key] = val
+        need_comma = True
+
+    while i < n:
+        ch = s[i]
+        if ch in " \t\n":
+            i += 1
+        elif ch == "#" and s[i - 1] in " \t\n":
+            while i < n and s[i] != "\n":
+                i += 1
+        else:
+            return None
+    return out
+
+
+def _extract_top_scalar_value(rest: str) -> tuple[bool, str | None]:
+    """Parse a top-level scalar value for `extract_paper_ids_regex`, returning `(ok, value)`."""
+    s = rest.lstrip(" \t")
+    if not s or s.startswith("#"):
+        return True, None
+    if s[0] in ("'", '"'):
+        end = _scan_quoted_end_stdlib(s, 0)
+        if end < 0:
+            return False, None
+        trailing = s[end + 1 :].lstrip(" \t")
+        if trailing and not trailing.startswith("#"):
+            return False, None
+        inner = s[1:end].replace("''", "'") if s[0] == "'" else s[1:end]
+        val = inner.strip(" \t")
+        return True, None if val in ("", "null", "None", "~") else val
+    if "#" in s:
+        s = s.split("#", 1)[0]
+    s = s.strip(" \t")
+    if "'" in s or '"' in s:
+        return False, None
+    return True, None if s in ("", "null", "None", "~") else s
+
+
+def _advance_flow_depth(text: str, depth: int, in_quote: str | None) -> tuple[int, str | None]:
+    """Track YAML flow collection depth and quoted-string state across a line."""
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if in_quote is not None:
+            if in_quote == '"' and ch == "\\":
+                i += 2
+                continue
+            if ch == in_quote:
+                if in_quote == "'" and i + 1 < n and text[i + 1] == "'":
+                    i += 2
+                    continue
+                in_quote = None
+            i += 1
+            continue
+        if ch in ("'", '"') and (i == 0 or text[i - 1] in (" ", "\t", "[", "{", ",", ":")):
+            in_quote = ch
+        elif ch == "#" and (i == 0 or text[i - 1] in (" ", "\t")):
+            break
+        elif ch in ("{", "["):
+            depth += 1
+        elif ch in ("}", "]"):
+            depth = max(0, depth - 1)
+        i += 1
+    return depth, in_quote
+
+
 def extract_paper_ids_regex(raw_text: str) -> dict[str, str | None]:
     """Linear line-by-line scalar extraction from paper.yaml (used by stdlib-only `merge`)."""
     out: dict[str, str | None] = {k: None for k in _YAML_SCALAR_RE}
     found: set[str] = set()
+    block_scalar_indent: int | None = None
+    in_quote: str | None = None
+    ext_flow_depth = 0
+    seen_doc_content = False
+    seen_doc_end = False
+    seen_top_key = False
+    seen_provenance = False
+    in_provenance = False
+    prov_indent: int | None = None
+    seen_prov_contributor = False
+    contributor_invalid = False
+    flow_lines: list[str] | None = None
+    flow_chars = 0
+
+    def _fail_contributor() -> None:
+        nonlocal contributor_invalid
+        contributor_invalid = True
+        out["contributor"] = None
+
+    def _apply_flow_provenance(joined: str) -> None:
+        nonlocal contributor_invalid
+        parsed = _parse_flow_mapping_stdlib(joined)
+        if parsed is None:
+            contributor_invalid = True
+            out["contributor"] = None
+            return
+        if not contributor_invalid:
+            c_val = parsed.get("contributor")
+            out["contributor"] = c_val if isinstance(c_val, str) and c_val else None
+
+    def _start_provenance_flow(first_chunk: str) -> None:
+        nonlocal contributor_invalid, flow_lines, flow_chars
+        parsed = _parse_flow_mapping_stdlib(first_chunk)
+        if parsed is not None:
+            if not contributor_invalid:
+                c_val = parsed.get("contributor")
+                out["contributor"] = c_val if isinstance(c_val, str) and c_val else None
+        elif _flow_mapping_open_balance(first_chunk) > 0:
+            flow_lines = [first_chunk]
+            flow_chars = len(first_chunk)
+        else:
+            contributor_invalid = True
+            out["contributor"] = None
+
+    def _scan_line_state(text: str, base_indent: int) -> None:
+        nonlocal block_scalar_indent, ext_flow_depth, in_quote
+        scan = text
+        while scan in ("-", "?") or scan.startswith(("- ", "? ")):
+            scan = scan[1:].lstrip(" \t")
+        if not scan or scan.startswith("#"):
+            return
+
+        rhs = scan
+        if scan[0] in ("'", '"'):
+            q_end = _scan_quoted_end_stdlib(scan, 0)
+            if q_end < 0:
+                in_quote = scan[0]
+                return
+            after_q = scan[q_end + 1 :].lstrip(" \t")
+            if not after_q.startswith(":"):
+                return
+            rhs = after_q[1:].lstrip(" \t")
+        elif scan[0] not in ("{", "[", "!", "&", "*", "|", ">"):
+            m_kv = re.search(r":(?: |\t|$)", scan)
+            if m_kv is not None:
+                rhs = scan[m_kv.end() :].lstrip(" \t")
+
+        while rhs and rhs[0] in ("!", "&"):
+            parts = rhs.split(None, 1)
+            rhs = parts[1].lstrip(" \t") if len(parts) > 1 else ""
+        if not rhs or rhs.startswith("#"):
+            return
+
+        rhs_clean = _strip_yaml_comment_stdlib(rhs).strip(" \t")
+        if rhs_clean and rhs_clean[0] in ("|", ">") and re.fullmatch(r"[|>][+-]?\d*[+-]?", rhs_clean):
+            block_scalar_indent = base_indent
+            return
+        if rhs[0] in ("'", '"', "{", "["):
+            ext_flow_depth, in_quote = _advance_flow_depth(rhs, ext_flow_depth, in_quote)
+
     for line in raw_text.splitlines():
-        if not line or ":" not in line or len(line) > MAX_PAPER_YAML_LINE_CHARS:
+        if not line:
             continue
-        for key, pat in _YAML_SCALAR_RE.items():
-            if key in found:
+        if len(line) > MAX_PAPER_YAML_LINE_CHARS:
+            if flow_lines is not None:
+                flow_lines = None
+                _fail_contributor()
+            if in_quote is not None or ext_flow_depth > 0:
+                _fail_contributor()
+            continue
+
+        if in_quote is not None:
+            if line.strip(" \t"):
+                if not line.startswith(" "):
+                    _fail_contributor()
+                ext_flow_depth, in_quote = _advance_flow_depth(line, ext_flow_depth, in_quote)
+            continue
+
+        raw_stripped = line.lstrip(" ")
+        stripped = raw_stripped.rstrip(" \t")
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(line) - len(raw_stripped)
+
+        if ext_flow_depth > 0:
+            if indent == 0:
+                _fail_contributor()
+            ext_flow_depth, in_quote = _advance_flow_depth(stripped, ext_flow_depth, None)
+            continue
+
+        if block_scalar_indent is not None:
+            if indent > block_scalar_indent:
                 continue
-            m = pat.match(line)
-            if not m:
+            block_scalar_indent = None
+
+        if flow_lines is not None:
+            if indent == 0 and not stripped.startswith("}"):
+                flow_lines = None
+                contributor_invalid = True
+                out["contributor"] = None
+            else:
+                flow_lines.append(stripped)
+                flow_chars += len(stripped) + 1
+                if len(flow_lines) > 32 or flow_chars > MAX_PAPER_YAML_LINE_CHARS * 4:
+                    flow_lines = None
+                    contributor_invalid = True
+                    out["contributor"] = None
+                    continue
+                joined = "\n".join(flow_lines)
+                bal = _flow_mapping_open_balance(joined)
+                if bal == 0:
+                    flow_lines = None
+                    _apply_flow_provenance(joined)
+                elif bal < 0:
+                    flow_lines = None
+                    contributor_invalid = True
+                    out["contributor"] = None
                 continue
-            rest = m.group(1)
-            if "#" in rest:
-                rest = rest.split("#", 1)[0]
-            rest = rest.strip(" \t")
-            if len(rest) >= 2 and rest[0] == rest[-1] and rest[0] in ("'", '"'):
-                rest = rest[1:-1].strip(" \t")
-            if "'" in rest or '"' in rest:
+
+        if indent == 0:
+            in_provenance = False
+            if stripped.startswith("%"):
+                _fail_contributor()
                 continue
-            out[key] = None if rest in ("", "null", "None", "~") else rest
-            found.add(key)
-            break
-        if len(found) == len(_YAML_SCALAR_RE):
-            break
+            if stripped == "---" or stripped.startswith("--- "):
+                after_marker = stripped[3:].lstrip(" \t")
+                if (after_marker and not after_marker.startswith("#")) or seen_doc_content:
+                    _fail_contributor()
+                continue
+            if stripped == "..." or stripped.startswith("... "):
+                after_marker = stripped[3:].lstrip(" \t")
+                if after_marker and not after_marker.startswith("#"):
+                    _fail_contributor()
+                seen_doc_end = True
+                continue
+            if seen_doc_end:
+                _fail_contributor()
+                continue
+            seen_doc_content = True
+
+            if stripped.startswith("- ") or stripped == "-":
+                if not seen_top_key:
+                    _fail_contributor()
+                _scan_line_state(stripped, 0)
+                continue
+
+            if stripped[0] in ("'", '"', "?", "-", "{", "[", "!", "&", "*", "@", "`", ":", "|", ">"):
+                _fail_contributor()
+                _scan_line_state(stripped, 0)
+                continue
+
+            m_colon = re.search(r":(?: |\t|$)", stripped)
+            if m_colon is not None and stripped[: m_colon.start()] != stripped[: m_colon.start()].rstrip(" \t"):
+                _fail_contributor()
+                _scan_line_state(stripped, 0)
+                continue
+            if m_colon is not None:
+                seen_top_key = True
+
+            m_prov = _PROVENANCE_LINE_RE.match(line)
+            if m_prov:
+                if seen_provenance:
+                    contributor_invalid = True
+                    out["contributor"] = None
+                    continue
+                seen_provenance = True
+                rest = (m_prov.group(1) or "").strip(" \t")
+                if not rest or rest.startswith("#"):
+                    in_provenance = True
+                    prov_indent = None
+                    continue
+                if rest.startswith("{"):
+                    _start_provenance_flow(rest)
+                    continue
+                contributor_invalid = True
+                out["contributor"] = None
+                _scan_line_state(stripped, 0)
+                continue
+
+            _scan_line_state(stripped, 0)
+
+            for key, pat in _YAML_SCALAR_RE.items():
+                if key == "contributor" or key in found:
+                    continue
+                m = pat.match(line)
+                if not m:
+                    continue
+                ok, val = _extract_top_scalar_value(m.group(1))
+                if not ok:
+                    continue
+                out[key] = val
+                found.add(key)
+                break
+            continue
+
+        if not in_provenance:
+            _scan_line_state(stripped, indent)
+            continue
+
+        if prov_indent is None:
+            prov_indent = indent
+            if stripped.startswith("{"):
+                in_provenance = False
+                _start_provenance_flow(stripped)
+                continue
+        elif indent < prov_indent:
+            in_provenance = False
+            _scan_line_state(stripped, indent)
+            continue
+        elif indent > prov_indent:
+            _scan_line_state(stripped, indent)
+            continue
+
+        if stripped == "-" or stripped.startswith("- "):
+            contributor_invalid = True
+            out["contributor"] = None
+            in_provenance = False
+            _scan_line_state(stripped, indent)
+            continue
+
+        try:
+            sub_kv = _split_mapping_line_stdlib(stripped, lineno=0)
+        except GateError:
+            contributor_invalid = True
+            out["contributor"] = None
+            _scan_line_state(stripped, indent)
+            continue
+        if sub_kv is None:
+            contributor_invalid = True
+            out["contributor"] = None
+            _scan_line_state(stripped, indent)
+            continue
+
+        sub_key_raw, sub_rest = sub_kv
+        try:
+            sub_key = _unquote_yaml_key_stdlib(sub_key_raw)
+        except GateError:
+            contributor_invalid = True
+            out["contributor"] = None
+            _scan_line_state(stripped, indent)
+            continue
+
+        prev_quote = in_quote
+        prev_flow = ext_flow_depth
+        prev_block = block_scalar_indent
+        _scan_line_state(stripped, indent)
+        if block_scalar_indent != prev_block or in_quote != prev_quote or ext_flow_depth != prev_flow:
+            if sub_key == "contributor":
+                contributor_invalid = True
+                out["contributor"] = None
+            continue
+
+        if sub_key == "contributor":
+            if seen_prov_contributor:
+                contributor_invalid = True
+                out["contributor"] = None
+                continue
+            seen_prov_contributor = True
+            if contributor_invalid:
+                continue
+            try:
+                val = _parse_yaml_scalar_stdlib(sub_rest, field_name="provenance.contributor")
+            except GateError:
+                contributor_invalid = True
+                out["contributor"] = None
+            else:
+                out["contributor"] = val if val else None
+
+    if flow_lines is not None or in_quote is not None or ext_flow_depth > 0:
+        out["contributor"] = None
+
     return out
 
 
@@ -1416,33 +1896,6 @@ def extract_data_provenance_stdlib(
         if m is None:
             return None
         return text[: m.start()].strip(" "), text[m.start() + 1 :]
-
-    def _advance_flow_depth(text: str, depth: int, in_quote: str | None) -> tuple[int, str | None]:
-        i = 0
-        n = len(text)
-        while i < n:
-            ch = text[i]
-            if in_quote is not None:
-                if in_quote == '"' and ch == "\\":
-                    i += 2
-                    continue
-                if ch == in_quote:
-                    if in_quote == "'" and i + 1 < n and text[i + 1] == "'":
-                        i += 2
-                        continue
-                    in_quote = None
-                i += 1
-                continue
-            if ch in ("'", '"'):
-                in_quote = ch
-            elif ch == "#" and (i == 0 or text[i - 1] == " "):
-                break
-            elif ch in ("{", "["):
-                depth += 1
-            elif ch in ("}", "]"):
-                depth = max(0, depth - 1)
-            i += 1
-        return depth, in_quote
 
     for bad, label in (
         ("\r", "carriage return"),

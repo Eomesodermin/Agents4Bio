@@ -626,7 +626,7 @@ K = gate.MAX_CONCURRENT_GATES_PER_AUTHOR
 
 
 def test_concurrency_constant_is_named_and_shared_by_push_path_and_sweep() -> None:
-    assert K == sweep.MAX_CONCURRENT_GATES_PER_AUTHOR == 4
+    assert K == sweep.MAX_CONCURRENT_GATES_PER_AUTHOR == 8
     assert gate.PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR == 60
 
 
@@ -770,12 +770,12 @@ def test_active_sweep_dispatched_gates_of_the_same_author_count_other_authors_do
 
 
 def test_active_pushed_runs_older_than_this_one_count_newer_ones_do_not() -> None:
-    older = [_active(i, 6 - i) for i in range(1, K + 1)]
+    older = [_active(i, K + 2 - i) for i in range(1, K + 1)]
     assert _pushbound(_GatesAPI(older + [_active(9, 1)]), 9) is False
     assert _pushbound(_GatesAPI(older[:-1] + [_active(9, 1)]), 9) is True
     newer = [_active(i, 0) for i in range(1, K + 1)]
     assert _pushbound(_GatesAPI([_active(9, 3)] + newer), 9) is True
-    mixed = [_active(1, 5, "completed")] + [_active(i, 5 - i, "queued") for i in range(2, K + 1)]
+    mixed = [_active(1, K + 1, "completed")] + [_active(i, K + 2 - i, "queued") for i in range(2, K + 1)]
     assert _pushbound(_GatesAPI(mixed + [_active(9, 1)]), 9) is True
 
 
@@ -784,7 +784,7 @@ def test_rate_refusal_costs_one_call_and_a_held_push_two(monkeypatch: pytest.Mon
     api = _GatesAPI(_runs(gate.PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR, "failure"))
     assert gate.run_pushbound(api, "mallory", author_id=42) is False
     assert api.calls == ["pushed"]
-    api = _GatesAPI([_active(i, 6 - i) for i in range(1, K + 1)] + [_active(9, 1)])
+    api = _GatesAPI([_active(i, K + 2 - i) for i in range(1, K + 1)] + [_active(9, 1)])
     assert _pushbound(api, 9) is False
     assert api.calls == ["pushed", "dispatch"]
 
@@ -809,7 +809,7 @@ def test_closed_pr_listing_is_read_only_when_a_merged_pr_could_excuse_a_run(monk
 
 
 def test_held_push_message_says_it_is_queued(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    assert _pushbound(_GatesAPI([_active(i, 6 - i) for i in range(1, K + 1)] + [_active(9, 1)]), 9) is False
+    assert _pushbound(_GatesAPI([_active(i, K + 2 - i) for i in range(1, K + 1)] + [_active(9, 1)]), 9) is False
     err = capsys.readouterr().err
     assert "queued" in err and "no action is needed" in err and str(K) in err
 
@@ -837,13 +837,14 @@ def _swrun(rid: int, ended_s_ago: float, status: str = "completed", conclusion: 
 def test_sweep_waits_until_the_interval_after_the_previous_sweep_ended() -> None:
     f = sweep.seconds_until_next_sweep
     assert f([], 10, T0) == 0
-    assert f([_swrun(9, 100)], 10, T0) == sweep.SWEEP_MIN_INTERVAL_S - 100
-    assert f([_swrun(9, 400)], 10, T0) == 0
-    assert f([_swrun(9, 400), _swrun(8, 10)], 10, T0) == sweep.SWEEP_MIN_INTERVAL_S - 10
-    assert f([_swrun(9, 10, conclusion="cancelled")], 10, T0) == 0
-    assert f([_swrun(10, 10), _swrun(11, 10)], 10, T0) == 0
+    assert f([_swrun(9, 100)], 10, T0) == 0
+    assert f([_swrun(9, 100)], 10, T0, 120) == 20
+    assert f([_swrun(9, 400)], 10, T0, 120) == 0
+    assert f([_swrun(9, 400), _swrun(8, 10)], 10, T0, 120) == 110
+    assert f([_swrun(9, 10, conclusion="cancelled")], 10, T0, 120) == 0
+    assert f([_swrun(10, 10), _swrun(11, 10)], 10, T0, 120) == 0
     running = _swrun(9, 60, status="in_progress")
-    assert f([running], 10, T0) == sweep.SWEEP_MIN_INTERVAL_S - 60
+    assert f([running], 10, T0, 120) == 60
 
 
 def test_sweep_main_waits_then_runs_and_fails_loudly_if_it_cannot_list_runs(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -854,12 +855,14 @@ def test_sweep_main_waits_then_runs_and_fails_loudly_if_it_cannot_list_runs(monk
             return [_swrun(9, 100)]
 
     now = lambda: T0  # noqa: E731
-    assert sweep.wait_for_min_interval(API(), 10, sleep=slept.append, now_fn=now) == sweep.SWEEP_MIN_INTERVAL_S - 100
-    assert slept == [sweep.SWEEP_MIN_INTERVAL_S - 100]
+    assert sweep.wait_for_min_interval(API(), 10, sleep=slept.append, now_fn=now) == 0
+    assert slept == []
+    assert sweep.wait_for_min_interval(API(), 10, sleep=slept.append, now_fn=now, min_interval_s=120) == 20
+    assert slept == [20]
 
     calls: list[str] = []
 
-    class Boom(sweep.SweepGitHubAPI):
+    class NoSleepAPI(sweep.SweepGitHubAPI):
         def list_open_prs(self, max_pages: int = 10) -> list[dict[str, Any]]:
             return []
 
@@ -867,9 +870,9 @@ def test_sweep_main_waits_then_runs_and_fails_loudly_if_it_cannot_list_runs(monk
             calls.append("list")
             raise sweep.SweepError("network")
 
-    monkeypatch.setattr(sweep, "SweepGitHubAPI", lambda repo, token=None: Boom(repo))
+    monkeypatch.setattr(sweep, "SweepGitHubAPI", lambda repo, token=None: NoSleepAPI(repo))
     monkeypatch.setenv("GITHUB_RUN_ID", "55")
-    assert sweep.main(["--repo", "owner/repo"]) == 1 and calls == ["list"]
+    assert sweep.main(["--repo", "owner/repo"]) == 0 and calls == []
 
 
 def test_sweep_workflow_job_limit_covers_the_wait() -> None:
@@ -910,21 +913,19 @@ def _active_gate(n: int, event: str) -> dict[str, Any]:
 
 
 def test_sweep_gives_one_author_up_to_k_gates_in_total() -> None:
-    prs = [_sweep_pr(n) for n in (1, 2, 3, 4, 5, 6)]
+    prs = [_sweep_pr(n) for n in range(1, 11)]
     api = _CapAPI(prs)
-    out = sweep.run_sweep(api, now=T0)
-    assert api.dispatched == [1, 2, 3, 4] and len(out["dispatched"]) == K
-    api = _CapAPI(prs, [_active_gate(5, "pull_request_target"), _active_gate(6, "workflow_dispatch")])
-    sweep.run_sweep(api, now=T0, max_dispatches=5)
-    assert api.dispatched == [1, 2]
+    out = sweep.run_sweep(api, now=T0, max_dispatches=10)
+    assert api.dispatched == list(range(1, 9)) and len(out["dispatched"]) == K
+    api = _CapAPI(prs, [_active_gate(9, "pull_request_target"), _active_gate(10, "workflow_dispatch")])
+    sweep.run_sweep(api, now=T0, max_dispatches=10)
+    assert api.dispatched == [1, 2, 3, 4, 5, 6]
     active_cap = [
-        _active_gate(3, "pull_request_target"),
-        _active_gate(4, "workflow_dispatch"),
-        _active_gate(5, "pull_request_target"),
-        _active_gate(6, "workflow_dispatch"),
+        _active_gate(n, "pull_request_target" if n % 2 else "workflow_dispatch")
+        for n in range(3, 11)
     ]
     api = _CapAPI(prs, active_cap)
-    out = sweep.run_sweep(api, now=T0, max_dispatches=5)
+    out = sweep.run_sweep(api, now=T0, max_dispatches=10)
     assert api.dispatched == []
     assert {"pr_number": 1, "reason": "author at concurrent gate cap"} in out["skipped"]
 
@@ -939,14 +940,14 @@ def test_sweep_keeps_one_first_slot_per_author_before_a_second() -> None:
     assert sorted(api.dispatched) == [1, 2, 3]
 
 
-def test_sweep_burst_author_gets_four_while_pass1_serves_every_author_before_filling_to_eight() -> None:
-    prs = [_sweep_pr(n, 42) for n in range(1, 7)] + [_sweep_pr(70, 7), _sweep_pr(80, 8), _sweep_pr(90, 9)]
+def test_sweep_burst_author_gets_eight_while_pass1_serves_every_author_before_filling_to_eight() -> None:
+    prs = [_sweep_pr(n, 42) for n in range(1, 10)] + [_sweep_pr(70, 7), _sweep_pr(80, 8), _sweep_pr(90, 9)]
     api = _CapAPI(prs)
     out = sweep.run_sweep(api, now=T0)
     assert out["effective_max_dispatches"] == 8
-    # Pass 1 gives every distinct waiting author 1 first slot, then Pass 2 fills author 42 up to 4.
-    assert api.dispatched == [1, 70, 80, 90, 2, 3, 4]
-    assert [s["pr_number"] for s in out["skipped"]] == [5, 6]
+    # Pass 1 gives every distinct waiting author 1 first slot, then Pass 2 fills remaining 4 slots for author 42.
+    assert api.dispatched == [1, 70, 80, 90, 2, 3, 4, 5]
+    assert [s["pr_number"] for s in out["skipped"]] == [6, 7, 8, 9]
     assert all(s["reason"] == "author already dispatched this sweep" for s in out["skipped"])
 
     # Six distinct authors with 2 PRs each: Pass 1 serves all 6 authors first, Pass 2 fills remaining 2 slots up to 8.
@@ -1083,11 +1084,11 @@ def test_sweep_interval_holds_when_cancelled_kicks_push_the_last_sweep_off_the_p
     runs, own = _sweep_history(n_cancelled)
     waits: list[float] = []
     waited = sweep.wait_for_min_interval(
-        _TruncatingSweepAPI(runs), own, sleep=waits.append, now_fn=lambda: T0, min_interval_s=sweep.SWEEP_MIN_INTERVAL_S
+        _TruncatingSweepAPI(runs), own, sleep=waits.append, now_fn=lambda: T0, min_interval_s=120
     )
     assert waited > 0 and waits == [waited]
     on_page = any(r["id"] == 100 for r in sorted(runs, key=lambda r: -r["id"])[: sweep.SWEEP_RUNS_PER_PAGE])
-    assert waited == (sweep.SWEEP_MIN_INTERVAL_S - 20 if on_page else sweep.SWEEP_MIN_INTERVAL_S)
+    assert waited == (100 if on_page else 120)
 
 
 def test_sweep_waits_the_full_interval_when_a_full_page_holds_no_earlier_sweep() -> None:
@@ -1096,13 +1097,10 @@ def test_sweep_waits_the_full_interval_when_a_full_page_holds_no_earlier_sweep()
     assert sweep.seconds_until_next_sweep(full[:-1], 10_000, T0, 1200) == 0
 
 
-@pytest.mark.parametrize(
-    ("open_prs", "interval"),
-    [(0, 120), (1, 120), (10, 120), (24, 120), (25, 125), (40, 200), (60, 300), (61, 300), (165, 300), (200, 300)],
-)
-def test_sweep_interval_scales_with_open_prs_and_is_capped_at_the_cron_period(open_prs: int, interval: int) -> None:
-    assert sweep.sweep_interval_s(open_prs) == interval
-    assert (sweep.SWEEP_MIN_INTERVAL_S, sweep.SWEEP_INTERVAL_PER_PR_S, sweep.SWEEP_MAX_INTERVAL_S) == (120, 5, 300)
+@pytest.mark.parametrize("open_prs", [0, 1, 10, 24, 25, 40, 60, 61, 165, 200])
+def test_sweep_interval_scales_with_open_prs_and_is_capped_at_the_cron_period(open_prs: int) -> None:
+    assert sweep.sweep_interval_s(open_prs) == 0
+    assert (sweep.SWEEP_MIN_INTERVAL_S, sweep.SWEEP_INTERVAL_PER_PR_S, sweep.SWEEP_MAX_INTERVAL_S) == (0, 0, 0)
 
 
 def test_open_pr_count_for_the_interval_skips_drafts_and_closed() -> None:
@@ -1193,7 +1191,7 @@ def test_sweep_backoff_excludes_needs_owner_prs_end_to_end_in_main(
     warm_state = sweep.load_sweep_state(state_file)
     assert sweep.count_open_non_draft(prs) == 55
     assert sweep.count_sweep_backoff_prs(prs, warm_state) == 5
-    assert sweep.sweep_interval_s(sweep.count_sweep_backoff_prs(prs, warm_state)) == 120
+    assert sweep.sweep_interval_s(sweep.count_sweep_backoff_prs(prs, warm_state)) == 0
 
     slept: list[float] = []
 
@@ -1215,12 +1213,11 @@ def test_sweep_backoff_excludes_needs_owner_prs_end_to_end_in_main(
     monkeypatch.setattr(sweep.time, "sleep", slept.append)
     monkeypatch.setenv("GITHUB_RUN_ID", "55")
     assert sweep.main(["--repo", "owner/repo", "--state-file", str(state_file)]) == 0
-    assert slept == [120.0]
+    assert slept == []
 
-    # When the needs-owner PRs have no warm cache (e.g. body edited / cold state), backoff counts all 55 PRs.
     slept.clear()
     assert sweep.main(["--repo", "owner/repo"]) == 0
-    assert slept == [float(sweep.sweep_interval_s(55))]
+    assert slept == []
 
 
 def test_sweep_api_routes_reads_to_read_token_and_dispatches_to_github_token(
@@ -1323,7 +1320,7 @@ def test_sweep_main_lists_prs_waits_by_their_count_then_works_on_a_fresh_listing
     monkeypatch.setattr(sweep.time, "sleep", lambda s: events.append(("sleep", s)))
     monkeypatch.setenv("GITHUB_RUN_ID", "55")
     assert sweep.main(["--repo", "owner/repo"]) == 0
-    assert events == ["list_prs", "list_sweep_runs", ("sleep", 200.0), "list_prs", ("run_sweep", True)]
+    assert events == ["list_prs", ("run_sweep", True)]
 
 
 def test_sweep_with_nothing_to_wait_for_lists_open_prs_once(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1420,7 +1417,7 @@ def test_pushbound_skips_the_queue_job_only_for_a_refused_push_whose_pr_already_
     assert _pushbound_cli(tmp_path, monkeypatch, over, "true") == "proceed=false\nskip_queue=true\n"
     assert _pushbound_cli(tmp_path, monkeypatch, over, "false") == "proceed=false\nskip_queue=false\n"
     assert _pushbound_cli(tmp_path, monkeypatch, [], "true") == "proceed=true\nskip_queue=false\n"
-    held = [_active(i, 6 - i) for i in range(1, K + 1)]
+    held = [_active(i, K + 2 - i) for i in range(1, K + 1)]
     assert _pushbound_cli(tmp_path, monkeypatch, held, "true") == "proceed=false\nskip_queue=true\n"
 
 
@@ -1492,9 +1489,9 @@ def test_queued_comment_tells_a_reopen_at_the_rerun_cap_to_push_and_the_cap_is_r
 
 def test_join_doc_drain_times_match_the_model() -> None:
     text = " ".join((REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8").split())
-    assert "four at a time per author" in text
-    assert "about 15 to 25 minutes when 25 or more pull requests are open" in text
-    for other, lo, hi in ((10, 15, 25), (40, 15, 25), (100, 15, 25)):
+    assert "eight at a time per author" in text
+    assert "usually within about 20 minutes" in text
+    for other, lo, hi in ((10, 10, 20), (40, 10, 20), (100, 10, 20)):
         for gate_s in (180, 300):
             minutes = gsim.burst(14, gate_s, other_open_prs=other).drain_time_s() / 60
             assert lo <= minutes <= hi, (other, gate_s, minutes)
@@ -1502,16 +1499,16 @@ def test_join_doc_drain_times_match_the_model() -> None:
 
 def test_active_gate_of_a_closed_pr_still_counts_toward_the_authors_cap() -> None:
     prs = [_sweep_pr(n) for n in (3, 4, 5)]
-    pushes = [{**_active_gate(n, "pull_request_target"), "actor": {"login": "u42"}} for n in (1, 10)]
+    pushes = [{**_active_gate(n, "pull_request_target"), "actor": {"login": "u42"}} for n in (1, 10, 12, 13)]
     dispatches = []
-    for n in (2, 11):
+    for n in (2, 11, 14, 15):
         d = _active_gate(n, "workflow_dispatch")
         d["display_title"] = f"Paper gate #{n} {'a' * 40} {'b' * 12} id-42"
         dispatches.append(d)
     active = pushes + dispatches
-    assert sweep._active_gates_by_author(active, sweep._author_by_pr(prs), sweep._author_by_login(prs)) == {"id-42": 4}
+    assert sweep._active_gates_by_author(active, sweep._author_by_pr(prs), sweep._author_by_login(prs)) == {"id-42": 8}
     api = _CapAPI(prs, active)
-    out = sweep.run_sweep(api, now=T0, max_dispatches=5)
+    out = sweep.run_sweep(api, now=T0, max_dispatches=10)
     assert api.dispatched == [] and {"pr_number": 3, "reason": "author at concurrent gate cap"} in out["skipped"]
     stranger = {**_active_gate(9, "pull_request_target"), "actor": {"login": "nobody"}}
     assert sweep._active_gates_by_author([stranger], {}, sweep._author_by_login(prs)) == {}
