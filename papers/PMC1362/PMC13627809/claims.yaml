@@ -1,0 +1,566 @@
+schema_version: '0.4'
+paper_id: PMC13627809
+claims:
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: perceived stress on the STAI state scale
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 90
+      unit: minutes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e01
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: F(3,71) = 17.99 across the protocol, Cohen d = 0.90 from baseline to after the preparation phase
+  notes: Within-subject design with no unexposed control group; the score rose from baseline to after the preparation phase, stayed elevated through the task and fell below baseline at the 90-minute recovery point (d = -1.77).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1
+    quote: Perceived stress levels varied across the protocol (F3,71 = 17.99, p < .001, ηp2 = .43, Fig.
+  claim_id: PMC13627809.c01
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: increases
+  object:
+    kind: chemical
+    id: CHEBI:17650
+    label: cortisol
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 5
+      unit: minutes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e02
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: F(2,49) = 20.71, rising from 262.42 to 378.39 nmol/L at 5 minutes, Cohen d = 1.78
+  notes: Plasma cortisol was measured at only the first three timepoints; it fell again by 30 minutes (d = -0.82). Sessions were held at the same time of day to control for diurnal variation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: Cortisol varied significantly over time (F2,49 = 20.71, p < .001, ηp2 = .46, Fig.
+  claim_id: PMC13627809.c02
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: blood lymphocyte count
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 5
+      unit: minutes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e03
+  notes: All measured cell counts rose immediately after the stressor and then returned towards baseline; the text gives no per-cell-type statistics, pointing instead to Supplementary Tables S1-S3.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B-2E
+    quote: As shown in Fig. 2B–E, all cell counts increased immediately after stress, before returning toward baseline.
+  claim_id: PMC13627809.c03
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: blood neutrophil count
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 30
+      max: 60
+      unit: minutes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e03
+  notes: A second rise between 30 and 60 minutes after the stressor, which no other cell count showed. No numeric estimate is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: As shown in Fig. 2B–E, all cell counts increased immediately after stress, before returning toward baseline.
+  claim_id: PMC13627809.c04
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 5
+      unit: minutes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e04
+  reported_stats:
+    p_adjust: 0.001
+  magnitude: cubic spline component 2.490
+  notes: 'Detected only by the cubic time model: a transient peak immediately after the stressor that returned to baseline at later samples. The reported log2 fold change is a spline component, which the authors state has no straightforward biological interpretation, so it is recorded as a magnitude rather than an effect size. P values are Benjamini-Hochberg adjusted. The Human Protein Atlas assigns this gene to the NK-cell and T-cell cytotoxicity cluster, but expression was measured in whole blood, so the claim is not cell-type resolved.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: "NKG7\tNK-cells & T-cells - Adaptive immunity: Cytotoxicity\tFast\tCubic\t2.490\t< .001"
+  claim_id: PMC13627809.c05
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000181036
+    label: FCRL6
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 5
+      unit: minutes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e04
+  reported_stats:
+    p_adjust: 0.001
+  magnitude: cubic spline component 2.801
+  notes: 'Detected only by the cubic time model: a transient peak immediately after the stressor that returned to baseline at later samples. The reported log2 fold change is a spline component, which the authors state has no straightforward biological interpretation, so it is recorded as a magnitude rather than an effect size. P values are Benjamini-Hochberg adjusted. The Human Protein Atlas assigns this gene to the NK-cell and T-cell cytotoxicity cluster, but expression was measured in whole blood, so the claim is not cell-type resolved.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: "FCRL6\tNK-cells & T-cells - Adaptive immunity: Cytotoxicity\tFast\tCubic\t2.801\t< .001"
+  claim_id: PMC13627809.c06
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000137441
+    label: FGFBP2
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 5
+      unit: minutes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e04
+  reported_stats:
+    p_adjust: 0.002
+  magnitude: cubic spline component 2.929
+  notes: 'Detected only by the cubic time model: a transient peak immediately after the stressor that returned to baseline at later samples. The reported log2 fold change is a spline component, which the authors state has no straightforward biological interpretation, so it is recorded as a magnitude rather than an effect size. P values are Benjamini-Hochberg adjusted. The Human Protein Atlas assigns this gene to the NK-cell and T-cell cytotoxicity cluster, but expression was measured in whole blood, so the claim is not cell-type resolved.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: "FGFBP2\tNK-cells & T-cells - Adaptive immunity: Cytotoxicity\tFast\tCubic\t2.929\t.002"
+  claim_id: PMC13627809.c07
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000115523
+    label: GNLY
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 90
+      unit: minutes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e04
+  reported_stats:
+    p_adjust: 0.014
+  magnitude: -0.005 log2 counts per million per minute
+  notes: 'Significant in both the linear and the cubic model: expression peaked just after the stressor and then fell below baseline, which produced the negative linear slope. The log2 fold change is per minute from the linear model. P values are Benjamini-Hochberg adjusted. The Human Protein Atlas assigns this gene to the NK-cell and T-cell cytotoxicity cluster, but expression was measured in whole blood, so the claim is not cell-type resolved.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: "GNLY\tNK-cells & T-cells - Adaptive immunity: Cytotoxicity\tFast\tBoth\t−.005\t.014"
+  claim_id: PMC13627809.c08
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000145649
+    label: GZMA
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 90
+      unit: minutes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e04
+  reported_stats:
+    p_adjust: 0.014
+  magnitude: -0.003 log2 counts per million per minute
+  notes: 'Significant in both the linear and the cubic model: expression peaked just after the stressor and then fell below baseline, which produced the negative linear slope. The log2 fold change is per minute from the linear model. P values are Benjamini-Hochberg adjusted. The Human Protein Atlas assigns this gene to the NK-cell and T-cell cytotoxicity cluster, but expression was measured in whole blood, so the claim is not cell-type resolved.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: "GZMA\tNK-cells & T-cells - Adaptive immunity: Cytotoxicity\tFast\tBoth\t−.003\t.014"
+  claim_id: PMC13627809.c09
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000275302
+    label: CCL4
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 90
+      unit: minutes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e04
+  reported_stats:
+    p_adjust: 0.026
+  magnitude: -0.004 log2 counts per million per minute
+  notes: 'Significant in both the linear and the cubic model: expression peaked just after the stressor and then fell below baseline, which produced the negative linear slope. The log2 fold change is per minute from the linear model. P values are Benjamini-Hochberg adjusted. The Human Protein Atlas assigns this gene to the NK-cell and T-cell cytotoxicity cluster, but expression was measured in whole blood, so the claim is not cell-type resolved.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: "CCL4\tNK-cells & T-cells - Adaptive immunity: Cytotoxicity\tFast\tBoth\t−.004\t.026"
+  claim_id: PMC13627809.c10
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000171049
+    label: FPR2
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 90
+      unit: minutes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e04
+  reported_stats:
+    p_adjust: 0.014
+  magnitude: 0.004 log2 counts per million per minute
+  notes: 'Detected only by the linear time model: a gradual change over 90 minutes with no transient spike. The log2 fold change is per minute. P values are Benjamini-Hochberg adjusted. The Human Protein Atlas assigns this gene to a neutrophil cluster.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: "FPR2\tNeutrophils - Chemotaxis & Apoptosis\tSlow\tLinear\t.004\t.014"
+  claim_id: PMC13627809.c11
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000180871
+    label: CXCR2
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 90
+      unit: minutes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e04
+  reported_stats:
+    p_adjust: 0.017
+  magnitude: 0.004 log2 counts per million per minute
+  notes: 'Detected only by the linear time model: a gradual change over 90 minutes with no transient spike. The log2 fold change is per minute. P values are Benjamini-Hochberg adjusted. The Human Protein Atlas assigns this gene to a neutrophil cluster.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: "CXCR2\tNeutrophils - Innate immunity signal integration\tSlow\tLinear\t.004\t.017"
+  claim_id: PMC13627809.c12
+- subject:
+    action: other
+    entity:
+      kind: exposure
+      label: Trier Social Stress Test
+    detail: simulated job interview before a two-person panel followed by an unprepared mental arithmetic task
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000103569
+    label: AQP9
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 90
+      unit: minutes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e04
+  reported_stats:
+    p_adjust: 0.014
+  magnitude: 0.004 log2 counts per million per minute
+  notes: 'Detected only by the linear time model: a gradual change over 90 minutes with no transient spike. The log2 fold change is per minute. P values are Benjamini-Hochberg adjusted. The Human Protein Atlas assigns this gene to a neutrophil cluster.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: "AQP9\tNeutrophils - Chemotaxis & Apoptosis\tSlow\tLinear\t.004\t.014"
+  claim_id: PMC13627809.c13
+- subject:
+    kind: gene_set
+    label: stress-responsive blood genes
+    defined_as: the 54 genes differentially expressed over time after the Trier Social Stress Test at FDR below 0.05 in at least one model
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0043312
+    label: neutrophil degranulation
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: background gene set
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e05
+  notes: One of 20 enriched driver terms; the others centred on granzyme-mediated cytotoxicity and cytolytic granules and vesicles. Full statistics are in Supplementary Table S6, not in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: Gene set enrichment analysis (GSEA) highlighted 20 enriched driver terms related to granzyme-mediated cytotoxicity, cytolytic granules and vesicles, and neutrophil degranulation (Fig.
+  claim_id: PMC13627809.c14
+- subject:
+    kind: gene
+    id: ENSG00000163508
+    label: EOMES
+  predicate: component_of
+  object:
+    kind: gene_set
+    label: cytotoxic T and NK cell stress-response cluster
+    defined_as: the transcription factor and target gene cluster containing GZMA, GZMB, PLAUR and CCL4 with the transcription factors STAT4, EOMES and PRDM1
+  direction: present
+  context_id: ctx_blood
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e06
+  notes: A clustering assignment from transcription factor enrichment analysis rather than a measured interaction; the second cluster was myeloid and neutrophil related, carrying CXCR2, FPR2 and AQP9 with STAT5B, NFIL3 and ARNTL. EOMES was among the top transcription factors the authors group under IL-12 family signalling.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5
+    quote: Clustering of TFs and target genes separated two distinct clusters (Fig.
+  claim_id: PMC13627809.c15
+- subject:
+    kind: gene_set
+    label: stress-responsive blood genes
+    defined_as: the 54 genes differentially expressed over time after the Trier Social Stress Test at FDR below 0.05 in at least one model
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0002228
+    label: natural killer cell mediated immunity
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: random expectation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13627809.e07
+  notes: STRING protein-protein interaction analysis found more interaction among the differentially expressed genes than random expectation, splitting into two networks; the regulation of extrathymic T-cell differentiation, cytolytic granule and cytotoxic T-cell pyroptosis terms came from the same analysis. No numeric enrichment statistic is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6
+    quote: Protein-protein interaction analysis using STRING revealed significant enrichment above random expectation, indicating functional relatedness among the differently expressed genes (Fig.
+  claim_id: PMC13627809.c16
+- subject:
+    kind: measured_outcome
+    label: fast-responding gene expression trajectory
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: lymphocyte cell count trajectory
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 90
+      unit: minutes
+  significance: asserted_without_test
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13627809.e03
+  - PMC13627809.e04
+  supported_by_claims:
+  - PMC13627809.c03
+  - PMC13627809.c05
+  - PMC13627809.c08
+  notes: The authors draw this by comparing two figure panels by eye; no correlation statistic is reported. They note the slow-responding neutrophil genes did not track neutrophil counts the same way, so the parallel is specific to the cytotoxic set.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C, Fig. 3
+    quote: Overall, fast responding genes were associated with cytotoxic T-cell and NK-cell activity, and their gene expression trajectories mirrored that of lymphocyte cell counts (compare Fig.
+  claim_id: PMC13627809.c17

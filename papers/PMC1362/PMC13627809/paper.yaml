@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13627809"
+kind: research
+pmid: "42824708"
+pmcid: "PMC13627809"
+doi: "10.1016/j.bbih.2026.101365"
+title: "Fast and slow gene expression changes in blood following acute social stress"
+year: 2026
+journal: "Brain, Behavior, & Immunity - Health"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
