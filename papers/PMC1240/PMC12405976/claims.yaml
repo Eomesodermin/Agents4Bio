@@ -1,0 +1,673 @@
+schema_version: '0.4'
+paper_id: PMC12405976
+claims:
+- claim_id: PMC12405976.c01
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of NK cells in the lung
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Consistent with previous studies [37, 38, 39], we observed that uninfected Rag2−/− mice had significantly more AMs, inflammatory monocytes, neutrophils, and NK cells in their lungs compared with Wt mice (Figure 1B ; for gating strategy, see Figure S1 ).
+- claim_id: PMC12405976.c02
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of neutrophils in the lung
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Consistent with previous studies [37, 38, 39], we observed that uninfected Rag2−/− mice had significantly more AMs, inflammatory monocytes, neutrophils, and NK cells in their lungs compared with Wt mice (Figure 1B ; for gating strategy, see Figure S1 ).
+- claim_id: PMC12405976.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: total number of cells in the lung
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Both Wt and Rag2−/− mice had similar numbers of total lung cells (Figure 1A ).
+- claim_id: PMC12405976.c04
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: weight loss after RSV infection
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: while no weight loss was observed in the Rag2−/− mice or the PBS controls (Figure 1C ).
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+- claim_id: PMC12405976.c05
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: RSV L gene copy number in lung tissue
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+    time:
+      value: 7
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Despite the lack of weight loss, RSV‐infected Rag2−/− mice had significantly higher RSV L gene copy numbers as quantified by RT‐qPCR on day 7 p.i.
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+- claim_id: PMC12405976.c06
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: duration of detectable infectious RSV in the lung
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: By using the RSV immunoplaque assay, it was confirmed that the infected Rag2−/− mice were harboring infectious virus for much longer than Wt mice, as live virus was still detectable 7 months p.i.
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+  magnitude: live virus still detectable 7 months post-infection in Rag2-/- mice
+- claim_id: PMC12405976.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of neutrophils in the lung
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: RSV‐infected Rag2−/− mice had significantly more neutrophils compared with the RSV‐infected Wt mice throughout the infection (Figure 2D ).
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+- claim_id: PMC12405976.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of NK cells in the lung
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: The NK cell numbers were significantly higher in the RSV‐infected Rag2−/− mice compared with the RSV‐infected Wt mice throughout the infection.
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+- claim_id: PMC12405976.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: time to peak lung NK cell number after RSV infection
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2G
+    quote: NK cells were recruited into the lungs of RSV‐infected Rag2−/− mice earlier, at 18 h p.i.
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+  magnitude: NK cells recruited from 18 h and peaking at day 2 post-infection in Rag2-/- mice versus day 2 and peak at day 4 in wild-type mice
+  notes: The earlier recruitment is read from the kinetics in Figure 2G and 2H; the authors report no statistical test of the difference in timing.
+- claim_id: PMC12405976.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of alveolar macrophages in the lung
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Both RSV‐infected Wt and Rag2−/− mice had similar numbers of total cells and AMs in the lungs throughout the infection (Figure 2B , C ).
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+- claim_id: PMC12405976.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: decreases
+  object:
+    kind: rna
+    label: Ifna5
+    id: ENSMUSG00000096682
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Ifna5 expression was significantly higher in the Wt compared with the Rag2−/− mice (Figure 3C ), but Ifnb and the ISGs, Mx1 and Viperin, were expressed to the same levels in the lungs of Wt and Rag2−/− infected mice (Figure 3D-F ).
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+- claim_id: PMC12405976.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Ifnb1
+    id: ENSMUSG00000048806
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Ifna5 expression was significantly higher in the Wt compared with the Rag2−/− mice (Figure 3C ), but Ifnb and the ISGs, Mx1 and Viperin, were expressed to the same levels in the lungs of Wt and Rag2−/− infected mice (Figure 3D-F ).
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+- claim_id: PMC12405976.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: increases
+  object:
+    kind: protein
+    label: interferon gamma
+    id: ENSMUSG00000055170
+    taxon: NCBITaxon:10090
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+    time:
+      value: 18
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3G
+    quote: in RSV‐infected Rag2−/− mice (Figure 2F ), they also showed more IFN‐γ at 18 h p.i.
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+  notes: IFN-gamma measured in bronchoalveolar lavage fluid by ELISA at 18 h post-infection.
+- claim_id: PMC12405976.c14
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of CD107a+ degranulating lung NK cells
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: We observed that the number of NK cells that showed degranulation was significantly higher in Rag2−/− mice compared with Wt mice (Figure 4A , B ; Figure S7 ).
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+- claim_id: PMC12405976.c15
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of granzyme B-positive lung NK cells
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: However, the frequency of CD107a+ NK cells were similar or lower in RSV‐infected Rag2−/− mice compared with Wt mice (Figure 4B ; Figure S7 ), and the frequency of IFN‐γ producing NK cells were similar in RSV‐infected Rag2−/− mice compared with Wt mice (Figure 4C ; Figure S7 ), while the frequency of GrzmB producing NK cells were higher in RSV‐infected Rag2−/− mice compared with Wt mice (Figure 4D ).
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+- claim_id: PMC12405976.c16
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Rag2
+      id: ENSMUSG00000032864
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-producing lung NK cells
+  direction: 'null'
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: wild-type C57BL/6 mice
+      description: C57BL/6 mice with an intact adaptive immune system, treated and analysed in parallel
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: However, the frequency of CD107a+ NK cells were similar or lower in RSV‐infected Rag2−/− mice compared with Wt mice (Figure 4B ; Figure S7 ), and the frequency of IFN‐γ producing NK cells were similar in RSV‐infected Rag2−/− mice compared with Wt mice (Figure 4C ; Figure S7 ), while the frequency of GrzmB producing NK cells were higher in RSV‐infected Rag2−/− mice compared with Wt mice (Figure 4D ).
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+- claim_id: PMC12405976.c17
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      label: natural killer cell
+      id: CL:0000623
+    detail: NK cells depleted in vivo with an anti-NK1.1 antibody
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: RSV L gene copy number in lung tissue
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-depleted RSV-infected mice
+      description: RSV-infected Wt and Rag2-/- mice that did not receive the anti-NK1.1 depleting antibody
+    time:
+      value: 7
+      unit: days
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: organism
+        label: respiratory syncytial virus
+      detail: intranasal primary RSV infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4G
+    quote: Interestingly, despite no detectable gene expression of IFN‐γ in the lungs of NK cell‐depleted Rag2−/− mice (Figure S8B ), there were no differences in weight loss (Figure S8A ) or RSV L gene copy numbers as quantified by RT‐qPCR on days 2 and 7 p.i.
+- claim_id: PMC12405976.c18
+  subject:
+    kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: control of primary RSV infection in the lung
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-depleted RSV-infected mice
+      description: RSV-infected Rag2-/- mice that did not receive the anti-NK1.1 depleting antibody
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  supported_by_claims:
+  - PMC12405976.c17
+  notes: The authors conclude NK cells are dispensable for virus control; recorded as an absence of association because the depletion experiment shows no difference rather than a positive causal effect.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4G
+    quote: Altogether, these results indicate that although NK cells are recruited earlier to the lungs, they are dispensable for virus control during primary RSV infection in Rag2−/− mice.
