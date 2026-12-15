@@ -1,0 +1,529 @@
+schema_version: '0.4'
+paper_id: PMC12984458
+claims:
+- claim_id: PMC12984458.c01
+  subject:
+    kind: measured_outcome
+    label: NK cell proportion among CD45-positive cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: HPV-positive head and neck squamous cell carcinoma
+    description: the ten HPV-positive tumours of the discovery cohort, HPV status taken from the original p16 immunohistochemistry
+      annotations
+  direction: decrease
+  context_id: ctx_scrna
+  comparison:
+    type: two_group
+    comparator:
+      label: HPV-negative head and neck squamous cell carcinoma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e01
+  notes: Dendritic cells, macrophages and monocytes were also significantly lower in HPV-positive tumours, while B and plasma
+    cells were higher and T cell subsets did not differ. No p value is given in the text. The authors note that HPV status
+    is almost completely confounded with anatomical subsite in this cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F, Figure 1G
+    quote: In contrast, proportions of dendritic cells, macrophages, monocytes, and NK cells were significantly lower in HPV+
+      samples (Figure 1F,G).
+- claim_id: PMC12984458.c02
+  subject:
+    kind: gene_set
+    label: genes upregulated in NK cells of HPV-positive tumours
+    defined_as: differentially expressed genes higher in NK cells from HPV-positive than from HPV-negative HNSCC
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: antigen presentation and adaptive immune response
+  direction: increase
+  context_id: ctx_scrna
+  comparison:
+    type: two_group
+    comparator:
+      label: genes upregulated in NK cells of HPV-negative tumours
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e02
+  notes: Genes upregulated in NK cells of HPV-negative tumours were instead associated with innate immunity and antiviral
+    responses. Enrichment statistics are not quoted in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: Functional enrichment analysis of DEGs in NK cells from HPV+ versus HPV− HNSCC revealed that genes upregulated
+      in HPV+ NK cells were enriched for pathways related to antigen presentation, adaptive immune response, and T cell activation.
+- claim_id: PMC12984458.c03
+  subject:
+    kind: gene_set
+    label: marker genes of the cell-killing NK subset
+    defined_as: genes marking the cell-killing NK cell cluster among the four NK subsets resolved by re-clustering
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: cell lysis and apoptosis
+  direction: increase
+  context_id: ctx_scrna
+  comparison:
+    type: multi_level
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e03
+  notes: Re-clustering of 7932 NK cells gave four subsets. In the same annotation the adaptive NK subset was enriched for
+    adaptive immunity pathways, the virus-responsive subset for C-type lectin receptor signalling and defence responses, and
+    the CD56-bright subset for cell-cycle processes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B, Figure 2C
+    quote: 'Functional annotation revealed specialized profiles: the cell-killing subset was enriched in cytotoxicity-related
+      terms (e.g., cell lysis, apoptosis); the adaptive NK subset showed enrichment for adaptive immunity pathways; the virus-responsive
+      subset was linked to C-type lectin receptor signaling and defense responses'
+- claim_id: PMC12984458.c04
+  subject:
+    kind: measured_outcome
+    label: CytoTRACE differentiation status of virus-responsive NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: HPV-negative head and neck squamous cell carcinoma
+    description: the eighteen HPV-negative tumours of the discovery cohort
+  direction: decrease
+  context_id: ctx_scrna
+  comparison:
+    type: two_group
+    comparator:
+      label: HPV-positive head and neck squamous cell carcinoma
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e04
+  notes: Pseudotime trajectories were otherwise similar between the two groups, with CD56-bright NK cells at the origin and
+    cell-killing NK cells at the terminus in both.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Developmental potential analysis using CytoTRACE further indicated that the virus-responsive NK subset in HPV−
+      tumors exhibited lower differentiation status than its HPV+ counterpart (Figure 2E).
+- claim_id: PMC12984458.c05
+  subject:
+    kind: measured_outcome
+    label: expression of tissue-residency markers in NK subsets
+  predicate: differs_between
+  object:
+    kind: other
+    label: cell-killing NK cell subset
+    description: the cell-killing NK cell cluster of the four subsets resolved by re-clustering
+  direction: decrease
+  context_id: ctx_scrna
+  comparison:
+    type: multi_level
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e05
+  notes: Markers assessed were ITGA1, CXCR6, ITGAE and RGS1. The authors read the low expression as a putative circulating-like
+    phenotype rather than as proof that these cells come from blood.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: The cell-killing NK subset showed the lowest expression of these markers, suggesting a putative circulating-like
+      phenotype (Figure 3A).
+- claim_id: PMC12984458.c06
+  subject:
+    kind: gene
+    id: ENSG00000168329
+    label: CX3CR1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_scrna
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e05
+  notes: Among the chemokine receptors examined, CX3CR1 was the one highly expressed in the cell-killing NK subset, and more
+    so in HPV-positive tumours.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Among chemokine receptors, CX3CR1 was highly expressed in cell-killing NK cells, particularly in HPV+ tumors (Figure
+      3B).
+- claim_id: PMC12984458.c07
+  subject:
+    kind: gene
+    id: ENSG00000168329
+    label: CX3CR1
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: NK cell infiltration score
+  direction: increase
+  context_id: ctx_bulk
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e06
+  notes: The ligand CX3CL1 showed the same positive correlation with NK cell infiltration in the bulk transcriptomic data.
+    Correlation coefficients and p values are shown in the figure rather than stated in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Consistent with a role in NK cell trafficking, both CX3CR1 and its ligand CX3CL1 correlated positively with NK
+      cell infiltration scores in bulk transcriptomic data (Figure 3C).
+- claim_id: PMC12984458.c08
+  subject:
+    kind: measured_outcome
+    label: proportion of CX3CR1-positive cell-killing NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: HPV-positive head and neck squamous cell carcinoma
+    description: the ten HPV-positive tumours of the discovery cohort
+  direction: increase
+  context_id: ctx_scrna
+  comparison:
+    type: two_group
+    comparator:
+      label: HPV-negative head and neck squamous cell carcinoma
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e05
+  magnitude: about 95 per cent of the cell-killing subset in HPV-positive tumours
+  notes: The text describes the difference as marked and gives no statistical test for it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: The proportion of CX3CR1+ cells within this subset was markedly higher in HPV+ HNSCC (~95%) compared to HPV− tumors
+      (Figure 3E).
+- claim_id: PMC12984458.c09
+  subject:
+    kind: gene
+    id: ENSG00000006210
+    label: CX3CL1
+  predicate: differs_between
+  object:
+    kind: other
+    label: HPV-positive head and neck squamous cell carcinoma
+    description: HPV-positive tumours in the bulk transcriptomic cohort
+  direction: increase
+  context_id: ctx_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: HPV-negative head and neck squamous cell carcinoma
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e06
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: CX3CR1 was likewise elevated in HPV-positive tumours in the same panel; the figure legend gives p < 0.001 for the
+    comparisons shown, which also include normal tissue.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F
+    quote: Bulk-tissue analysis confirmed elevated expression of both CX3CR1 and CX3CL1 in HPV+ HNSCC (Figure 3F).
+- claim_id: PMC12984458.c10
+  subject:
+    kind: gene
+    id: ENSG00000180644
+    label: PRF1
+  predicate: differs_between
+  object:
+    kind: other
+    label: CX3CR1-positive cell-killing NK cells
+    description: the CX3CR1-positive fraction of the cell-killing NK subset
+  direction: increase
+  context_id: ctx_scrna
+  comparison:
+    type: two_group
+    comparator:
+      label: CX3CR1-negative cell-killing NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e05
+  notes: GZMM behaved like PRF1, while the CX3CR1-negative fraction instead showed higher TIGIT, PDCD1 and CTLA4. No test
+    statistics are given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3G
+    quote: The CX3CR1+ subset exhibited higher expression of cytotoxicity-related genes (PRF1, GZMM), whereas the CX3CR1−
+      subset showed upregulation of inhibitory/exhaustion markers (TIGIT, PDCD1, CTLA4) (Figure 3G).
+- claim_id: PMC12984458.c11
+  subject:
+    kind: measured_outcome
+    label: infiltration of CX3CR1-positive cell-killing NK cells
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival in HPV-positive HNSCC
+  direction: increase
+  context_id: ctx_bulk
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low infiltration of CX3CR1-positive cell-killing NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e07
+  notes: Kaplan-Meier analysis; no comparable association was seen in the HPV-negative cohort. The text states the improvement
+    is significant without quoting a log-rank p value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3H, Figure 3I
+    quote: Clinically, high infiltration of CX3CR1+ cell-killing NK cells was associated with significantly improved overall
+      survival in HPV+ HNSCC patients.
+- claim_id: PMC12984458.c12
+  subject:
+    kind: measured_outcome
+    label: interaction frequency between NK cells and tumour cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: HPV-negative head and neck squamous cell carcinoma
+    description: the eighteen HPV-negative tumours of the discovery cohort
+  direction: decrease
+  context_id: ctx_scrna
+  comparison:
+    type: two_group
+    comparator:
+      label: HPV-positive head and neck squamous cell carcinoma
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e08
+  notes: Inferred from ligand-receptor analysis, not measured directly. In HPV-negative tumours the inhibitory HLA-E to CD94-NKG2A/C
+    axis was enriched, and the CLEC2B/C/D to KLRB1 axis between tumour cells and cell-killing NK cells was predominantly found
+    in HPV-negative disease.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A, Figure 4B
+    quote: Cell-cell communication analysis revealed a reduced overall interaction frequency between NK cells and tumor cells
+      in HPV− tumors compared with HPV+ tumors (Figure 4A).
+- claim_id: PMC12984458.c13
+  subject:
+    kind: gene
+    id: ENSG00000111796
+    label: KLRB1
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: HPV status of the tumour
+    description: HPV-positive against HPV-negative status of head and neck squamous cell carcinoma
+  direction: 'null'
+  context_id: ctx_scrna
+  comparison:
+    type: two_group
+    comparator:
+      label: HPV-positive head and neck squamous cell carcinoma
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e09
+  notes: KLRB1 expression on NK cells also showed no prognostic association in the survival analysis of Figure 4F. The authors
+    report both as absent differences without quoting statistics.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C, Figure 4D, Figure 4E
+    quote: While KLRB1 expression on NK cells did not differ between HPV− and HPV+ tumors (Figure 4C-E) and showed no prognostic
+      association (Figure 4F), expression of the ligands CLEC2C and CLEC2D was significantly upregulated on tumor cells in
+      the HPV− cohort (Figure 4G).
+- claim_id: PMC12984458.c14
+  subject:
+    kind: gene
+    id: ENSG00000069493
+    label: CLEC2D
+  predicate: differs_between
+  object:
+    kind: other
+    label: HPV-negative head and neck squamous cell carcinoma
+    description: the eighteen HPV-negative tumours of the discovery cohort
+  direction: increase
+  context_id: ctx_scrna
+  comparison:
+    type: two_group
+    comparator:
+      label: HPV-positive head and neck squamous cell carcinoma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e09
+  notes: CLEC2C, which the registry lists as CD69, behaved the same way in the single-cell data. Both are ligands of KLRB1
+    in the interaction analysis.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4G
+    quote: While KLRB1 expression on NK cells did not differ between HPV− and HPV+ tumors (Figure 4C-E) and showed no prognostic
+      association (Figure 4F), expression of the ligands CLEC2C and CLEC2D was significantly upregulated on tumor cells in
+      the HPV− cohort (Figure 4G).
+- claim_id: PMC12984458.c15
+  subject:
+    kind: protein
+    id: ENSG00000069493
+    label: CLEC2D
+  predicate: differs_between
+  object:
+    kind: other
+    label: HPV-negative head and neck squamous cell carcinoma
+    description: the five HPV-negative tumours of the independent validation cohort
+  direction: increase
+  context_id: ctx_ihc
+  comparison:
+    type: two_group
+    comparator:
+      label: HPV-positive tumours of the validation cohort
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e11
+  notes: Immunohistochemistry on ten archival tumours, five per group, with CLEC2C showing the same pattern and CD69 used
+    as a positive control. The authors note that the HPV-positive cases of this cohort are all laryngeal, an atypical subsite
+    distribution. No quantification or test is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4H
+    quote: Immunohistochemistry (IHC) confirmed higher protein levels of CLEC2C and CLEC2D in HPV− tissues (Figure 4H).
+- claim_id: PMC12984458.c16
+  subject:
+    kind: gene
+    id: ENSG00000069493
+    label: CLEC2D
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival in TCGA head and neck cancer
+  direction: decrease
+  context_id: ctx_bulk
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low CLEC2D expression
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e10
+  notes: CLEC2C showed no significant association with prognosis in the same analysis. No log-rank p value is quoted in the
+    text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4I
+    quote: Analysis of TCGA-HNSC data further indicated that high CLEC2D expression correlated with poor prognosis, whereas
+      CLEC2C showed no significant association (Figure 4I).
+- claim_id: PMC12984458.c17
+  subject:
+    kind: measured_outcome
+    label: abundance of CX3CR1-positive KLRB1-low NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: HPV-positive head and neck squamous cell carcinoma
+    description: the ten HPV-positive tumours of the discovery cohort
+  direction: increase
+  context_id: ctx_scrna
+  comparison:
+    type: two_group
+    comparator:
+      label: HPV-negative head and neck squamous cell carcinoma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e12
+  notes: HPV-negative tumours instead held a higher frequency of CX3CR1-positive KLRB1-high NK cells. Functional enrichment
+    linked the KLRB1-low subset to adaptive immunity and T cell activation and the KLRB1-high subset to TNF production and
+    platelet activation. No p value is quoted.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A, Figure 5B, Figure 5C
+    quote: The CX3CR1+KLRB1dim subset was significantly more abundant in HPV+ HNSCC (Figure 5C).
+- claim_id: PMC12984458.c18
+  subject:
+    kind: measured_outcome
+    label: infiltration of CX3CR1-positive KLRB1-low NK cells
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of HNSCC patients
+  direction: increase
+  context_id: ctx_bulk
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low infiltration of this subset
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12984458.e13
+  notes: The CX3CR1-positive KLRB1-high subset showed no prognostic association in the same analysis. Survival statistics
+    are shown in the figure and not quoted in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: Clinically, higher infiltration of CX3CR1+KLRB1dim NK cells correlated with improved patient survival, while the
+      CX3CR1+KLRB1high subset showed no prognostic association (Figure 5E).
