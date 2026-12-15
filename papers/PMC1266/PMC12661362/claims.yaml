@@ -1,0 +1,788 @@
+schema_version: '0.4'
+paper_id: PMC12661362
+claims:
+- claim_id: PMC12661362.c01
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: CD38
+    id: ENSG00000004468
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_value: 0.0039
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1c-e
+    quote: Compared to DMSO vehicle control, pomalidomide did not change the distribution of CD8+ T-cell subsets (Fig. 1a and b) but strongly induced CD8+ T-cell activation with significant increases in HLA-DR, CD38 and CD25 (Fig. 1c and d), and 2.5-fold increases in the co-expression of HLA-DR and CD38 within all CD8+ T-cell memory subsets (p = 0.0039, p = 0.0039, and p = 0.0039, respectively; Fig. 1e), consistent with previously published observations of pomalidomide activating T-cells.
+  notes: HLA-DR and CD25 also rose; co-expression of HLA-DR and CD38 increased 2.5-fold in all memory subsets.
+- claim_id: PMC12661362.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: distribution of CD8+ T-cell memory subsets
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1a, b
+    quote: Compared to DMSO vehicle control, pomalidomide did not change the distribution of CD8+ T-cell subsets (Fig. 1a and b) but strongly induced CD8+ T-cell activation with significant increases in HLA-DR, CD38 and CD25 (Fig. 1c and d), and 2.5-fold increases in the co-expression of HLA-DR and CD38 within all CD8+ T-cell memory subsets (p = 0.0039, p = 0.0039, and p = 0.0039, respectively; Fig. 1e), consistent with previously published observations of pomalidomide activating T-cells.
+- claim_id: PMC12661362.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: activation of memory CD8+ T-cell subsets
+  direction: increase
+  context_id: ctx1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: HIV Gag, Nef or CEF overlapping peptide pool
+        description: antigenic co-stimulation of PBMC for 72 h
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: Notably, the pomalidomide stimulatory effects were most pronounced in the presence of antigen, as observed with both of the examined HIV peptide pools (Gag and Nef), and the CEF peptide pool, inducing stronger activation of memory CD8+ T-cell subsets than DMSO (Fig. 1f).
+  notes: Synergy was scored with a Bliss Independence model on HLA-DR+CD38+ activation.
+- claim_id: PMC12661362.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 13
+      unit: days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of tetramer+ HIV-specific CD8+ T-cells
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_value: 0.0156
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: Pomalidomide treatment, compared to DMSO, led to a substantial expansion of HIV-specific CD8+ T-cells with a 4.01-fold-increase in the frequency of HIV-specific CD8+ T-cells (p = 0.0156; Fig. 2b) with no decrease in viability (Figure S1b).
+  notes: A 4.01-fold rise in frequency and a 9.26-fold rise in absolute tetramer+ cell number were reported.
+- claim_id: PMC12661362.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 13
+      unit: days
+  predicate: decreases
+  object:
+    kind: protein
+    label: PD-1
+    id: ENSG00000188389
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_value: 0.0156
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2f
+    quote: 'Within the tetramer+ CD8+ TEM population, pomalidomide significantly altered the IC expression profile, with reduced co-expression of all three measured ICs: PD-1, TIGIT and TIM-3 (p = 0.0326; Fig. 2d and e), driven by a distinct reduction of PD-1 expression (p = 0.0156; Fig. 2f).'
+  notes: Co-expression of PD-1, TIGIT and TIM-3 on tetramer+ effector memory cells was also reduced (p = 0.0326).
+- claim_id: PMC12661362.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 13
+      unit: days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: HIV-specific lysis of peptide-loaded CD4+ T-cells
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_value: 0.0039
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2i
+    quote: We observed a significant increase in HIV-specific CD8+ T-cell killing by the pomalidomide-treated CD8+ T-cell pool, with a 1.69-fold (p = 0.0039), 2.15-fold (p = 0.0039), and 2.53-fold (p = 0.0039) increase of killing at E:T ratios 4:1, 2:1, and 1:1, respectively (Fig. 2i).
+  notes: Killing rose 1.69-, 2.15- and 2.53-fold at E:T ratios of 4:1, 2:1 and 1:1, with effector input normalised to total CD8+ T-cells.
+- claim_id: PMC12661362.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 13
+      unit: days
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: per-cell cytolytic capacity of HIV-specific CD8+ T-cells
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2n
+    quote: Aligning with the intracellular cytokine profiling, we found pomalidomide treatment did not alter the cytolytic capacity of HIV-specific CD8+ T-cells on a per-cell basis (Fig. 2n), therefore showing that the increased killing capacity following pomalidomide treatment was a result of the expansion of HIV-specific cytotoxic CD8+ T-cells, rather than their individual killing capacity.
+  notes: Authors conclude the extra killing comes from expansion of the HIV-specific pool rather than per-cell cytotoxicity.
+- claim_id: PMC12661362.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 13
+      unit: days
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: degranulation (CD107a+) of tetramer+ CD8+ T-cells
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2j
+    quote: This profile was accompanied by no alteration in the proportion of HIV-specific CD8+ T-cells that underwent degranulation (Fig. 2j), which were the majority of tetramer+ CD8+ T-cells.
+- claim_id: PMC12661362.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 13
+      unit: days
+  predicate: increases
+  object:
+    kind: gene
+    label: CTSG
+    id: ENSG00000100448
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: A consistent expression profile of the top 30 most significant genes was observed across the 6 donors (Figure S3a), with Cathepsin G (CTSG) and Chromosome 15 Open Reading Frame 48 (C15orf48) displaying the most dramatic upregulation (Fig. 3c).
+  notes: C15orf48 showed a comparable upregulation; differential expression used an FDR below 0.05.
+- claim_id: PMC12661362.c10
+  subject:
+    kind: gene_set
+    defined_as: genes differentially expressed in pomalidomide-treated tetramer+ HIV-specific CD8+ T-cells
+    label: pomalidomide DEGs in HIV-specific CD8+ T-cells
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: cell cycle and DNA replication (KEGG)
+  direction: present
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: Kyoto Encyclopedia of Genes and Genomes (KEGG) Pathway analysis revealed that whilst a large portion of differentially expressed genes were associated with metabolic pathways, pathways associated with carbon metabolism, cell cycle, and DNA replication were most strongly upregulated with pomalidomide treatment, with a clear upregulation of genes in the G1, S, G2 and M phase of the cell cycle, aligning with the greater proliferative profile observed in functional assays (Fig. 3d, S3b-e).
+  notes: Carbon metabolism was enriched in the same analysis, with upregulated G1, S, G2 and M phase genes.
+- claim_id: PMC12661362.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 13
+      unit: days
+  predicate: increases
+  object:
+    kind: gene
+    label: MYB
+    id: ENSG00000118513
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_adjust: 3.84e-20
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 3e, f
+    quote: MYB and BATF3 were identified as two significantly enriched regulators in pomalidomide-treated HIV-specific CD8+ T-cells (Fig. 3e and f).
+  notes: MYB rose 3.56-fold and BATF3 3.36-fold; both regulons were enriched in the RTN analysis (Table 1).
+- claim_id: PMC12661362.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 13
+      unit: days
+  predicate: decreases
+  object:
+    kind: gene_set
+    defined_as: genes classically upregulated in the core CD8+ T-cell exhaustion profile
+    label: core exhaustion profile
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_value: 0.0135
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3h
+    quote: The transcriptional profile of pomalidomide-treated HIV-specific CD8+ T-cells showed a downregulation of genes classically upregulated in exhaustion (p = 0.0135; Fig. 3h, Figure S3f and g), thus demonstrating that the reduced expression of ICs, in particular PD-1, in pomalidomide-expanded HIV-specific CD8+ T-cells occurred concurrently with a reduction in features of exhaustion at the transcriptional level.
+- claim_id: PMC12661362.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell lysis of K562 target cells
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_value: 0.0039
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: 'Following 48 h of pomalidomide treatment, NK-mediated killing activity increased compared to DMSO, with a relative increase in the lysis of K562 cells by 34% (p = 0.0039), 34% (p = 0.0039), and 26% (p = 0.0039) at 20:1, 10:1, and 5:1 E:T ratios (PBMC: K562), respectively (Fig. 4c).'
+  notes: Relative lysis rose 34%, 34% and 26% at 20:1, 10:1 and 5:1 PBMC:K562 ratios.
+- claim_id: PMC12661362.c14
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of HIV-infected autologous CD4+ T-cells
+  direction: increase
+  context_id: ctx3
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_value: 0.0164
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4f
+    quote: 'Pomalidomide at 0.25 μM significantly enhanced killing of HIV-infected target cells, measured as a reduction in GFP expression, with a median increase in killing capacity of 1.87-fold (p = 0.0164) at 1:1 and 1.36-fold (p = 0.0232) at 1:2 E:T ratios of NK cells: CD4+ T-cells (Fig. 4f).'
+  notes: Killing rose 1.87-fold at a 1:1 and 1.36-fold at a 1:2 NK:CD4 ratio, measured as loss of GFP+ infected cells.
+- claim_id: PMC12661362.c15
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: anti-HIV antibody-dependent cellular cytotoxicity
+  direction: 'null'
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: not_significant
+  reported_stats:
+    p_value: 0.0781
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4i
+    quote: We found that pomalidomide did not significantly increase anti-HIV ADCC (p = 0.0781; Fig. 4i).
+  notes: Measured against LAV/8E5 target cells with immunoglobulin from people living with HIV.
+- claim_id: PMC12661362.c16
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of CD56-negative CD16+ NK cells
+  direction: decrease
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_value: 0.0039
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5b
+    quote: Pomalidomide significantly reduced the CD56−CD16+ NK cell subset population by 3.0-fold (p = 0.0039), with a corresponding significant increase in the proportion of the CD56dimCD16+ cytotoxic NK cell subset (p = 0.0039; Fig. 5b).
+  notes: A 3.0-fold reduction of the dysfunctional subset with a matching rise in the CD56dim CD16+ cytotoxic subset.
+- claim_id: PMC12661362.c17
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+  predicate: decreases
+  object:
+    kind: protein
+    label: TIGIT
+    id: ENSG00000181847
+  direction: decrease
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_value: 0.0039
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e18
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 5d, e
+    quote: Similar to CD8+ T-cells, pomalidomide reduced the expression of TIGIT, an inhibitory receptor for CD155/PVR that exerts negative regulation of CD8+ T and NK cell functional activity, on CD56dimCD16+ and CD56−CD16+ NK cells (p = 0.0039 and p = 0.0078, respectively; Fig. 5d and e).
+  notes: Reduced on CD56dim CD16+ (p = 0.0039) and CD56-negative CD16+ (p = 0.0078) NK cells; DNAM-1 fell slightly on the cytotoxic subset.
+- claim_id: PMC12661362.c18
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: NKp44
+    id: ENSG00000096264
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_value: 0.0039
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e18
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: Within all NK cell populations, the NK cell activation marker, NKp44, was upregulated (p = 0.0039), with a concomitant reduction in the activation marker, NKp30 (p = 0.0039; Fig. 5d).
+  notes: NKp30 fell in the same analysis (p = 0.0039).
+- claim_id: PMC12661362.c19
+  subject:
+    kind: measured_outcome
+    label: fold change in NK cell lysis of K562 cells
+  predicate: negatively_associated_with
+  object:
+    kind: protein
+    label: TIGIT
+    id: ENSG00000181847
+  direction: decrease
+  context_id: ctx2
+  comparison:
+    type: continuous
+  significance: significant
+  reported_stats:
+    p_value: 0.0285
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e19
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5f
+    quote: Furthermore, a positive correlation between enhanced NK cell-mediated killing of K562 cells and TIGIT downregulation in the cytotoxic CD56dimCD16+ NK cell subset was observed (p = 0.0285; Fig. 5f), indicating that pomalidomide-driven TIGIT downregulation in the CD56dimCD16+ NK cell subset may support the pro-cytotoxic DNAM-1-CD155 interaction and enhance NK cell cytotoxicity.
+  notes: Authors report a positive correlation between enhanced killing and the degree of TIGIT downregulation on CD56dim CD16+ NK cells, i.e. more killing with less TIGIT.
+- claim_id: PMC12661362.c20
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD107a+TNF-alpha+ polyfunctional CD56dim CD16+ NK cells
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_value: 0.0078
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e20
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5h
+    quote: Pomalidomide treatment of PBMC significantly enhanced CD56dimCD16+ cytotoxic NK cell polyfunctionality by 1.9-fold when exposed to K562 cells (p = 0.0078; Fig. 5h).
+  notes: A 1.9-fold rise on K562 exposure; the CD56-negative CD16+ and CD56bright CD16-negative subsets also rose (both p = 0.0078).
+- claim_id: PMC12661362.c21
+  subject:
+    kind: measured_outcome
+    label: fold change in CD56dim CD16+ NK cell polyfunctionality
+  predicate: not_associated_with
+  object:
+    kind: protein
+    label: TIGIT
+    id: ENSG00000181847
+  direction: 'null'
+  context_id: ctx2
+  comparison:
+    type: continuous
+  significance: not_significant
+  reported_stats:
+    p_value: 0.3811
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e21
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5i
+    quote: There was, however, no correlation observed between the observed TIGIT downregulation and the improved polyfunctionality within the CD56dimCD16+ cytotoxic NK cells following pomalidomide treatment (p = 0.3811; Fig. 5i), suggesting these two mechanisms operate independently to support NK cell cytotoxicity.
+- claim_id: PMC12661362.c22
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pomalidomide
+      id: CHEBI:72690
+    dose:
+      value: 0.25
+      unit: uM
+    time:
+      value: 13
+      unit: days
+  predicate: increases
+  object:
+    kind: gene
+    label: BATF3
+    id: ENSG00000123685
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  reported_stats:
+    p_adjust: 0.0010563
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: MYB and BATF3 were identified as two significantly enriched regulators in pomalidomide-treated HIV-specific CD8+ T-cells (Fig. 3e and f).
+  notes: Table 1 lists the BATF3 regulon (size 115) with an adjusted p-value of 0.0010563 and a dES of 1.44; BATF3 transcript itself rose 3.36-fold.
