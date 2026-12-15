@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13597543"
+kind: research
+pmid: "41995841"
+pmcid: "PMC13597543"
+doi: "10.1007/s00066-026-02522-3"
+title: "Radiotherapy and DNA damage response inhibitors modestly sensitize HNSCC to NK cell killing, with ATM inhibition more effective than ATR inhibition"
+year: 2026
+journal: "Strahlentherapie Und Onkologie"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
