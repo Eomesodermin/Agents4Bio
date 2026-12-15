@@ -1,0 +1,208 @@
+schema_version: "0.4"
+paper_id: PMC13602807
+models:
+- model_id: m_ccl4_aclf
+  taxon: "NCBITaxon:10090"
+  perturbations:
+  - action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:27385"
+      label: tetrachloromethane
+    detail: "10 per cent CCL4 at 5 mL/kg intraperitoneally twice weekly for 8 weeks, then one sub-lethal 50 per cent dose at 8 mL/kg"
+  delivery:
+    mode: systemic
+  models_disease:
+  - disease:
+      kind: disease
+      id: "MONDO:0100192"
+      label: liver failure
+    quote: "Murine ACLF was induced by carbon tetrachloride (CCL4), followed by MSC treatment."
+contexts:
+- context_id: ctx_patients
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  model_system: human_in_vivo
+  strain_or_population: "hepatitis B virus-related acute-on-chronic liver failure, 21 patients given allogeneic BM-MSCs and 14 on standard medical treatment"
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0100192"
+    label: liver failure
+- context_id: ctx_mouse_aclf
+  taxon: "NCBITaxon:10090"
+  model_id: m_ccl4_aclf
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002107"
+    label: liver
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  - kind: anatomy
+    id: "UBERON:0002106"
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  model_system: animal_in_vivo
+  strain_or_population: "BALB/c"
+  sex: male
+  age_or_stage: "4 to 6 weeks old"
+  disease_state:
+    kind: disease
+    id: "MONDO:0100192"
+    label: liver failure
+- context_id: ctx_coculture
+  taxon: "NCBITaxon:10090"
+  model_id: m_ccl4_aclf
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002107"
+    label: liver
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  - kind: cell_type
+    id: "CL:0000134"
+    label: mesenchymal stem cell
+  model_system: animal_primary_ex_vivo
+  strain_or_population: "BALB/c liver NKp46-positive DX5-negative and DX5-positive NK cells sorted from ACLF and normal mice"
+  sex: male
+  age_or_stage: "4 to 6 weeks old"
+  disease_state: null
+experiments:
+- experiment_id: PMC13602807.e01
+  locator: "Figure 1A, Figure 1B"
+  assay: "OBI:0000916"
+  design: non_randomised_intervention
+  context_id: ctx_patients
+  reported_n: 35
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "MSC group n = 21, standard treatment group n = 14, 13 healthy volunteer controls"
+- experiment_id: PMC13602807.e02
+  locator: "Figure 1C, Figure 1D, Figure 1E, Figure 1F"
+  assay: "OBI:0000916"
+  design: prospective_cohort
+  context_id: ctx_patients
+  reported_n: 35
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13602807.e03
+  locator: "Figure 2A, Figure 2B, Figure 2C, Figure 2D, Figure 2E, Figure 2F"
+  assay: "OBI:0000916"
+  design: non_randomised_intervention
+  context_id: ctx_patients
+  reported_n: 35
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13602807.e04
+  locator: "Figure 3A, Figure 3B, Figure 3C, Figure 3D, Figure 3E"
+  assay: "UNRESOLVED:survival follow-up, serum liver chemistry and liver histology"
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_aclf
+  reported_n: 10
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000134"
+      label: mesenchymal stem cell
+    detail: "0.5 x 10^6 bone-marrow MSCs by tail vein one hour after the sub-lethal CCL4 dose, against saline"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13602807.e05
+  locator: "Figure 3F, Figure 3G, Figure 3H"
+  assay: "UNRESOLVED:BrdU immunofluorescence and ex vivo GFP fluorescence imaging"
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_aclf
+  reported_n: 10
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000134"
+      label: mesenchymal stem cell
+    detail: "0.5 x 10^6 bone-marrow MSCs by tail vein, GFP-transgenic donor MSCs for the homing experiment"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13602807.e06
+  locator: "Figure 4A, Figure 4B, Figure 4C, Figure 4D, Figure 4E, Figure 4F"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_aclf
+  reported_n: 6
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000134"
+      label: mesenchymal stem cell
+    detail: "0.5 x 10^6 bone-marrow MSCs by tail vein, analysed 48 h later, against saline and untreated ACLF mice"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13602807.e07
+  locator: "Figure 5A, Figure 5B, Figure 5E, Figure 5F"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_coculture
+  reported_n: 12
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000134"
+      label: mesenchymal stem cell
+    detail: "co-culture of sorted liver NK subsets with MSCs at a 1:1 ratio for 48 h, against NK cells cultured alone"
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13602807.e08
+  locator: "Figure 5C, Figure 5D"
+  assay: "OBI:0000661"
+  design: controlled_laboratory_experiment
+  context_id: ctx_coculture
+  reported_n: 6
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: plate-bound anti-NKp46 antibody
+      description: agonistic anti-NKp46 antibody clone 29A1.4 coated on the plate with 10 ng/mL IL-15, on NK subsets sorted from MSC- or saline-treated ACLF mice
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
