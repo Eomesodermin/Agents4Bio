@@ -1,0 +1,147 @@
+schema_version: "0.4"
+paper_id: "PMC12772509"
+claims:
+  - claim_id: PMC12772509.c01
+    subject: {action: other, entity: {kind: other, label: "BCG Danish vaccination", description: "subcutaneous BCG Danish vaccination of the left shoulder, draining to the left prescapular lymph node"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "frequency of NKp46-positive cells in the lymph node"}
+    direction: increase
+    context_id: ctx_ln
+    comparison: {type: two_group, comparator: {kind: other, label: "naive contralateral lymph node", description: "the right prescapular lymph node of the same calf, which did not drain the vaccination site"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    magnitude: "1.95% versus 1.31% of cells"
+    notes: "All calf groups taken together; the authors call the difference relatively small."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1a", quote: "A higher frequency of NKp46+ cells was observed overall in LN post-BCG vaccination (P < 0.001), though the overall difference compared with the na\u00efve contralateral LN was relatively small [BCG vaccination x\u00af = 1.95% (CI: 0.9-4.1), contralateral x\u00af = 1.31% (CI: 0.6-2.8)]."}
+  - claim_id: PMC12772509.c02
+    subject: {action: other, entity: {kind: other, label: "BCG Danish vaccination", description: "subcutaneous BCG Danish vaccination of the left shoulder, draining to the left prescapular lymph node"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "frequency of NKp46-positive cells in the lymph node"}
+    direction: increase
+    context_id: ctx_ln
+    comparison: {type: two_group, comparator: {kind: other, label: "naive contralateral lymph node", description: "the right prescapular lymph node of the same calf in the same group"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    notes: "Groups G1.1 and G1.2, that is 24 and 48 hours after a single vaccination. In the boosted groups G2.1 and G2.2 the same comparison gave p above 0.071, which the authors read as a lower effect."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 2", quote: "When analyzing the groups separately, it was evident that BCG had a significant impact on the frequency of NK cells in the vaccine-draining LN compared with the na\u00efve contralateral LN following the primary vaccination in G1.1 and G1.2 (P < 0.001), but a lower effect was seen in animals boosted with BCG (G2.1 and G2.2; P > 0.071, Table 2)."}
+  - claim_id: PMC12772509.c03
+    subject: {action: other, entity: {kind: other, label: "BCG Danish vaccination", description: "the five calf groups, that is unvaccinated, 24 or 48 hours after one vaccination and 24 or 48 hours after a booster"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "frequency of NKp46-positive cells in the lymph node"}
+    direction: "null"
+    context_id: ctx_ln
+    comparison: {type: multi_level}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: 0.117}
+    notes: "Comparison between the five calf groups overall; the right and left lymph nodes compared separately gave p values of 0.258 and 0.452."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1a", quote: "There were no differences observed between the five groups overall (P = 0.117, x\u00af = 0.5-4.6%), or between groups when comparing the right (P = 0.258, x\u00af = 0.6-37%) or left LN (P = 0.452, x\u00af = 0.5-3.2%)."}
+  - claim_id: PMC12772509.c04
+    subject: {action: other, entity: {kind: other, label: "BCG Danish vaccination", description: "subcutaneous BCG Danish vaccination of the left shoulder, draining to the left prescapular lymph node"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "frequency of CD2-positive cells in the lymph node"}
+    direction: "null"
+    context_id: ctx_ln
+    comparison: {type: two_group, comparator: {kind: other, label: "naive contralateral lymph node", description: "the right prescapular lymph node of the same calf"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e02]
+    notes: "The authors note that the relationship between calf group and lymph node was variable for CD2, and that DAPI staining likewise showed no consistent association with vaccination status."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1b", quote: "Overall, BCG did not significantly affect the frequency of CD2 expression, although the relationship between calf group and LN was variable (Table 2)."}
+  - claim_id: PMC12772509.c05
+    subject: {action: other, entity: {kind: other, label: "BCG Danish vaccination", description: "the five calf groups and the draining versus contralateral lymph node comparison"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "aggregation of NKp46 expression between lymph node cells"}
+    direction: "null"
+    context_id: ctx_ln
+    comparison: {type: multi_level}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e03]
+    reported_stats: {p_value: 0.134}
+    notes: "Aggregation read as the negative binomial k, where a low k means high aggregation. Left versus right lymph node gave p of 0.294, and within G1.1, G2.1 and G2.2 p was above 0.102."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2a", quote: "No overall significant differences were observed in the aggregation of NKp46 expression in cells between the five groups (x\u00afk = 0.16-0.43, P = 0.134) or whether the left or right LN was being considered (x\u00afk = 0.29 and 0.32, P = 0.294)."}
+  - claim_id: PMC12772509.c06
+    subject: {action: other, entity: {kind: other, label: "BCG Danish vaccination", description: "a single BCG Danish vaccination with the lymph node taken 48 hours later, group G1.2"}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "aggregation of NKp46 expression between lymph node cells"}
+    direction: decrease
+    context_id: ctx_ln
+    comparison: {type: two_group, comparator: {kind: other, label: "naive contralateral lymph node", description: "the right prescapular lymph node of the same G1.2 calves"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e03]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    magnitude: "k of 0.54 versus 0.25"
+    notes: "The only group in which aggregation differed; a higher k means less aggregation, so the draining node showed relatively less aggregation of NKp46 expression."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 3", quote: "The only difference observed was relatively less aggregation of NKp46 expression in the BCG-draining LN in G1.2 [x\u00afk = 0.54 (CI: 0.39-0.74)], compared with the na\u00efve, contralateral LN [x\u00afk = 0.25 (CI: 0.18-0.36), P < 0.001]."}
+  - claim_id: PMC12772509.c07
+    subject: {kind: measured_outcome, label: "spatial clustering of cells by Moran's I"}
+    predicate: differs_between
+    object: {kind: other, label: "NKp46-positive cells in naive lymph nodes", description: "NKp46-positive cells of the naive prescapular lymph node, set against CD2-positive cells and the total DAPI-stained population of the same nodes"}
+    direction: decrease
+    context_id: ctx_ln
+    comparison: {type: two_group, comparator: {kind: other, label: "CD2-positive cells in the same lymph nodes", description: "CD2-positive cells, with Moran's I of 0.64, and the total cell population, with 0.59"}}
+    significance: asserted_without_test
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e04]
+    magnitude: "Moran's I of 0.25 versus 0.64"
+    notes: "Reported as a description of the naive node, with no test quoted for this contrast; the authors also note high variability between samples from the same calves."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3a", quote: "3a] were less clustered within the LN than CD2+ cells [x\u00af I = 0.64 (CI: 0.57-0.71), Fig."}
+  - claim_id: PMC12772509.c08
+    subject: {action: other, entity: {kind: other, label: "BCG Danish vaccination", description: "vaccinated versus non-vaccinated calves and draining versus contralateral lymph nodes"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "clustering of NKp46-positive cells by Moran's I"}
+    direction: "null"
+    context_id: ctx_ln
+    comparison: {type: multi_level}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e04]
+    reported_stats: {p_at_most: 0.276}
+    notes: "p above 0.276 between vaccinated and non-vaccinated animals and above 0.122 between the draining and contralateral nodes; the same held for CD2-positive and DAPI-stained cells."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3a", quote: "Overall, no significant differences were observed between non-vaccinated and BCG-vaccinated animals (x\u00af NKp46+ I = 0.23-0.41; x\u00af CD2+ I = 0.60-0.65, x\u00af DAPI+ I = 0.54-0.56; P > 0.276), or between BCG-draining LN and the na\u00efve contralateral LN (x\u00af NKp46 I = 0.29-0.32; x\u00af CD2 I = 0.61-0.64, x\u00af DAPI I = 0.54-0.55; P > 0.122)."}
+  - claim_id: PMC12772509.c09
+    subject: {action: other, entity: {kind: other, label: "BCG Danish vaccination", description: "subcutaneous BCG Danish vaccination of the left shoulder, draining to the left prescapular lymph node"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "frequency of NKp46-positive cells by lymph node region"}
+    direction: "null"
+    context_id: ctx_ln_regions
+    comparison: {type: two_group, comparator: {kind: other, label: "naive contralateral lymph node", description: "the right prescapular lymph node of the same calf, scored in cortex and medulla alike"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e05]
+    notes: "By immunohistochemistry. The authors report that differences between cortex and medulla and between the draining and contralateral node did appear in vaccinated animals and varied with group at p below 0.001, but that no consistent alteration in NK cell frequency by region followed vaccination. In non-vaccinated animals cortex and medulla did not differ, at p of 0.057, nor did left and right nodes, at p of 0.123."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4", quote: "No consistent alterations were detected in the frequency of NK cells following BCG vaccination when considering their location in the cortex or medulla of the LN (Table 4, Fig."}
