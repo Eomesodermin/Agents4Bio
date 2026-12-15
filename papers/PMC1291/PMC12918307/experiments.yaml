@@ -1,0 +1,284 @@
+schema_version: '0.4'
+paper_id: PMC12918307
+models:
+- model_id: m_ko
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: DNM1L
+      id: ENSG00000087470
+      taxon: NCBITaxon:9606
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_car
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: CD70-directed CAR with co-expressed IL-15
+      description: CAR messenger RNA encoding a CD70-directed chimeric antigen receptor together with IL-15, electroporated into NK-92 cells
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_ko_car
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: DNM1L
+      id: ENSG00000087470
+      taxon: NCBITaxon:9606
+  - action: other
+    entity:
+      kind: other
+      label: CD70-directed CAR with co-expressed IL-15
+      description: CAR messenger RNA encoding a CD70-directed chimeric antigen receptor together with IL-15, electroporated into NK-92 cells
+  delivery:
+    mode: in_culture
+  models_disease: []
+contexts:
+- context_id: ctx_nk92
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  cell_line:
+    kind: cell_line
+    label: NK-92
+    id: "CVCL_2142"
+  disease_state: null
+- context_id: ctx_ko
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  model_id: m_ko
+  cell_line:
+    kind: cell_line
+    label: NK-92
+    id: "CVCL_2142"
+  disease_state: null
+- context_id: ctx_car
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  model_id: m_car
+  cell_line:
+    kind: cell_line
+    label: NK-92
+    id: "CVCL_2142"
+  disease_state: null
+- context_id: ctx_ko_car
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  model_id: m_ko_car
+  cell_line:
+    kind: cell_line
+    label: NK-92
+    id: "CVCL_2142"
+  disease_state: null
+- context_id: ctx_tcga
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_micro
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_organoid_or_stem
+  sex: not_reported
+  age_or_stage: adult
+  model_id: m_ko_car
+  disease_state:
+    kind: disease
+    id: MONDO:0005184
+    label: pancreatic ductal adenocarcinoma
+experiments:
+- experiment_id: PMC12918307.e01
+  locator: Figure 1A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e02
+  locator: Figure 1B, Figure 1D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e03
+  locator: Figure 1C
+  assay: UNRESOLVED:3D confocal mitochondrial imaging
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 4
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e04
+  locator: Figure 1E, Figure 1F, Figure 1G
+  assay: UNRESOLVED:bulk RNA sequencing
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e05
+  locator: Figure 1H, Figure 1I
+  assay: UNRESOLVED:SCENITH protein translation assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e06
+  locator: Figure 2A
+  assay: UNRESOLVED:hypoxia gene signature scoring
+  design: in_silico_reanalysis
+  context_id: ctx_tcga
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e07
+  locator: Figure 2D
+  assay: UNRESOLVED:impedance-based real-time cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_car
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e08
+  locator: Figure 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e09
+  locator: Figure 3C
+  assay: UNRESOLVED:3D confocal mitochondrial imaging
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 4
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e10
+  locator: Figure 3F, Figure 3G
+  assay: UNRESOLVED:cell growth curve
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e11
+  locator: Figure 4A
+  assay: UNRESOLVED:3D confocal mitochondrial imaging
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko
+  reported_n: 4
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e12
+  locator: Figure 4B, Figure 4C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e13
+  locator: Figure 4D, Figure 4E, Figure 4F
+  assay: UNRESOLVED:bulk RNA sequencing
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e14
+  locator: Figure 5A
+  assay: UNRESOLVED:impedance-based real-time cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_car
+  reported_n: 7
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12918307.e15
+  locator: Figure 5B, Figure 5C
+  assay: UNRESOLVED:microtumor confocal image quantification
+  design: controlled_laboratory_experiment
+  context_id: ctx_micro
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

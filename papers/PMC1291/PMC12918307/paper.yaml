@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12918307"
+kind: research
+pmid: "41706678"
+pmcid: "PMC12918307"
+doi: "10.1080/13510002.2026.2626181"
+title: "DRP1 depletion protects NK cells from hypoxia-induced dysfunction"
+year: 2026
+journal: "Redox Report : Communications in Free Radical Research"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
