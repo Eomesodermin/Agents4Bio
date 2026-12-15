@@ -1,0 +1,501 @@
+schema_version: '0.4'
+paper_id: PMC13506782
+claims:
+- claim_id: PMC13506782.c01
+  subject:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  predicate: expressed_in
+  object:
+    kind: other
+    label: NK/T cell compartment
+    description: merged compartment of NK cells and T cells annotated in the integrated PBMC UMAP
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e01
+  notes: NKG7 was one of four markers (with CD3D, CD3E and TRAC) used to call the merged NK/T compartment; the feature plots show its expression there. No quantitative comparison of NKG7 between sepsis and control is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: NK/T cells displayed high levels of CD3D, CD3E, TRAC and NKG7, while the myeloid compartment was enriched for LYZ, S100A8, CTSS and CD14.
+- claim_id: PMC13506782.c02
+  subject:
+    kind: measured_outcome
+    label: proportion of myeloid cells among PBMCs
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13506782.e02
+  reported_stats:
+    p_adjust: 0.013
+  notes: Pilot study with two septic patients and two healthy controls; the authors state the compositional results are exploratory and hypothesis-generating.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, Figure 1D
+    quote: Quantitative comparison of cell-type proportions suggested an increase in the myeloid compartment and a reduction in the NK/T compartment in septic patients compared with HC, with FDR values of 0.013 for both comparisons.
+- claim_id: PMC13506782.c03
+  subject:
+    kind: measured_outcome
+    label: proportion of NK and T cells among PBMCs
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13506782.e02
+  reported_stats:
+    p_adjust: 0.013
+  notes: Pilot study with two septic patients and two healthy controls; the authors state the compositional results are exploratory and hypothesis-generating.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, Figure 1D
+    quote: Quantitative comparison of cell-type proportions suggested an increase in the myeloid compartment and a reduction in the NK/T compartment in septic patients compared with HC, with FDR values of 0.013 for both comparisons.
+- claim_id: PMC13506782.c04
+  subject:
+    kind: measured_outcome
+    label: proportion of B cells among PBMCs
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e02
+  reported_stats:
+    p_adjust: 0.896
+  notes: Pilot study with two septic patients and two healthy controls; the authors state the compositional results are exploratory and hypothesis-generating.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, Figure 1D
+    quote: In contrast, B cells and platelets showed only modest compositional variation, with FDR values of 0.896 and 0.995, respectively.
+- claim_id: PMC13506782.c05
+  subject:
+    kind: measured_outcome
+    label: proportion of platelets among PBMCs
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e02
+  reported_stats:
+    p_adjust: 0.995
+  notes: Pilot study with two septic patients and two healthy controls; the authors state the compositional results are exploratory and hypothesis-generating.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, Figure 1D
+    quote: In contrast, B cells and platelets showed only modest compositional variation, with FDR values of 0.896 and 0.995, respectively.
+- claim_id: PMC13506782.c06
+  subject:
+    kind: gene_set
+    label: genes ranked by sepsis versus control fold-change in NK cells
+    defined_as: all genes ranked by the sepsis versus healthy control fold-change within the NK subset, used as the input to pre-ranked GSEA
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0034341
+    label: response to type II interferon
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e04
+  notes: Pre-ranked GSEA of GO biological-process sets; the authors report FDR thresholds as asterisks only, down to FDR < 0.001, for the NK/T subpopulations.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: 'Consistently in the same compartment, the Gene Ontology Biological Process (GO: BP) heatmap highlighted the enrichment of defense and interferon-associated processes, including defense response to virus (GO:0051607)/other organisms (GO:0098542) (*FDR<0.05, **FDR<0.01; ***FDR<0.001) and response to IFN Type II (GO:0034341) (*FDR<0.05, **FDR<0.01; ***FDR<0.001) (Figure 2B; Supplementary Table 2).'
+- claim_id: PMC13506782.c07
+  subject:
+    kind: gene_set
+    label: genes ranked by sepsis versus control fold-change in NK cells
+    defined_as: all genes ranked by the sepsis versus healthy control fold-change within the NK subset, used as the input to pre-ranked GSEA
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0051607
+    label: defense response to virus
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: 'Consistently in the same compartment, the Gene Ontology Biological Process (GO: BP) heatmap highlighted the enrichment of defense and interferon-associated processes, including defense response to virus (GO:0051607)/other organisms (GO:0098542) (*FDR<0.05, **FDR<0.01; ***FDR<0.001) and response to IFN Type II (GO:0034341) (*FDR<0.05, **FDR<0.01; ***FDR<0.001) (Figure 2B; Supplementary Table 2).'
+- claim_id: PMC13506782.c08
+  subject:
+    kind: gene_set
+    label: genes ranked by sepsis versus control fold-change in NK cells
+    defined_as: all genes ranked by the sepsis versus healthy control fold-change within the NK subset, used as the input to pre-ranked GSEA
+  predicate: enriched_in
+  object:
+    kind: gene_set
+    label: Hallmark interferon alpha and interferon gamma response gene sets
+    defined_as: the MSigDB hallmark IFN-alpha response and IFN-gamma response gene sets used in pre-ranked GSEA
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e04
+  notes: Reported as the most prominent positively enriched hallmark theme, strongest in the NK/T compartment, at FDR < 0.001 for all its subpopulations.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Within the Hallmark collection, interferon-related gene sets (IFN-α and IFN-γ) were among the most prominent positively enriched themes, particularly evident within the NK/T compartment (for all subpopulation *** FDR<0.001) (Figure 2A; Supplementary Table 2).
+- claim_id: PMC13506782.c09
+  subject:
+    kind: gene_set
+    label: genes ranked by sepsis versus control fold-change in PBMC subsets
+    defined_as: all genes ranked by the sepsis versus healthy control fold-change within each annotated PBMC subset, used as the input to pre-ranked GSEA
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0045333
+    label: cellular respiration
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e03
+  notes: Reported alongside hallmark oxidative phosphorylation and the ATP-synthesis and electron-transport GO terms, across multiple PBMC subsets.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: 'Hallmark OXPHOS showed positive enrichment across multiple subsets, a pattern reinforced in GO: BP by the coordinated enrichment of ATP synthesis (GO:0042773) (*FDR<0.05, ***FDR<0.001), coupled electron transport chain (GO:0022900) (*FDR<0.05, ***FDR<0.001), mitochondrial electron transport (GO:0006120) (including NADH to ubiquinone and cytochrome C to oxygen) (*FDR<0.05, ***FDR<0.001), and cellular respiration (GO:0045333) (*FDR<0.05, **FDR<0.01; ***FDR<0.001) (Figure 2B; Supplementary Table 2).'
+- claim_id: PMC13506782.c10
+  subject:
+    kind: gene_set
+    label: genes ranked by sepsis versus control fold-change in PBMC subsets
+    defined_as: all genes ranked by the sepsis versus healthy control fold-change within each annotated PBMC subset, used as the input to pre-ranked GSEA
+  predicate: enriched_in
+  object:
+    kind: gene_set
+    label: Hallmark TNF-alpha signalling via NF-kB gene set
+    defined_as: the MSigDB hallmark TNFA_SIGNALING_VIA_NFKB gene set used in pre-ranked GSEA
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e03
+  notes: Negatively enriched in every subset except the proliferating T cells and plasmablasts.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: We also observed that, TNF-α signaling (via NFKB) appeared to be negatively enriched in all except the T-proliferating and Plasmablast groups (**FDR<0.01; ***FDR<0.001).
+- claim_id: PMC13506782.c11
+  subject:
+    kind: gene
+    id: ENSG00000231389
+    label: HLA-DPA1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+  direction: decrease
+  context_id: ctx_mono
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e05
+  reported_stats:
+    p_adjust: 1.24e-05
+  magnitude: log2 fold-change = -2.121
+  notes: Donor-level pseudobulk DESeq2 on classical monocytes with two donors per group; the authors call the analysis exploratory.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: 'Consistently, in the exploratory pseudobulk analysis, HLA-DPA1, HLA-DPB1 and HLA-DRB1 showed reduced expression in classical monocytes from septic patients compared with HC: HLA-DPA1 (log2FC = -2.121, FDR = 1.24 × 10-5), HLA-DPB1 (log2FC = -2.005, FDR = 5.25 × 10-5), and HLA-DRB1 (log2FC = -1.407, FDR = 0.0269).'
+- claim_id: PMC13506782.c12
+  subject:
+    kind: gene
+    id: ENSG00000223865
+    label: HLA-DPB1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+  direction: decrease
+  context_id: ctx_mono
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e05
+  reported_stats:
+    p_adjust: 5.25e-05
+  magnitude: log2 fold-change = -2.005
+  notes: Donor-level pseudobulk DESeq2 on classical monocytes with two donors per group; the authors call the analysis exploratory.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: 'Consistently, in the exploratory pseudobulk analysis, HLA-DPA1, HLA-DPB1 and HLA-DRB1 showed reduced expression in classical monocytes from septic patients compared with HC: HLA-DPA1 (log2FC = -2.121, FDR = 1.24 × 10-5), HLA-DPB1 (log2FC = -2.005, FDR = 5.25 × 10-5), and HLA-DRB1 (log2FC = -1.407, FDR = 0.0269).'
+- claim_id: PMC13506782.c13
+  subject:
+    kind: gene
+    id: ENSG00000196126
+    label: HLA-DRB1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+  direction: decrease
+  context_id: ctx_mono
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e05
+  reported_stats:
+    p_adjust: 0.0269
+  magnitude: log2 fold-change = -1.407
+  notes: Donor-level pseudobulk DESeq2 on classical monocytes with two donors per group; the authors call the analysis exploratory.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: 'Consistently, in the exploratory pseudobulk analysis, HLA-DPA1, HLA-DPB1 and HLA-DRB1 showed reduced expression in classical monocytes from septic patients compared with HC: HLA-DPA1 (log2FC = -2.121, FDR = 1.24 × 10-5), HLA-DPB1 (log2FC = -2.005, FDR = 5.25 × 10-5), and HLA-DRB1 (log2FC = -1.407, FDR = 0.0269).'
+- claim_id: PMC13506782.c14
+  subject:
+    kind: gene
+    id: ENSG00000143546
+    label: S100A8
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+  direction: increase
+  context_id: ctx_mono
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e05
+  magnitude: pseudobulk mean 5197.3 counts per million in controls and 15003.8 in sepsis
+  notes: No test statistic is given for S100A8 in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: In contrast, the pro-inflammatory myeloid-associated transcripts S100A8 and S100A9 showed increased pseudobulk CPM values in sepsis compared with HC, from 5197.3 to 15003.8 and from 8683.6 to 17264.9, respectively.
+- claim_id: PMC13506782.c15
+  subject:
+    kind: gene
+    id: ENSG00000196126
+    label: HLA-DRB1
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005229
+    label: bacterial infectious disease with sepsis
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control donors
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e07
+  - PMC13506782.e06
+  notes: Unlike classical monocytes, NK and other NK/T subsets showed positive but non-significant log2 fold-changes for HLA-DPA1, HLA-DPB1 and HLA-DRB1, with FDR-adjusted p values from 0.784 to 1.000; the authors read these as descriptive trends only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: However, none of these comparisons reached statistical significance after FDR correction, with adjusted p-values ranging from 0.784 to 1.000.
+- claim_id: PMC13506782.c16
+  subject:
+    kind: gene
+    label: oqxA
+  predicate: occurs_in
+  object:
+    kind: organism
+    id: NCBITaxon:573
+    label: Klebsiella pneumoniae
+  direction: present
+  context_id: ctx_kp
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e08
+  notes: Efflux-pump gene detected by whole-genome sequencing of blood-culture isolate ME28324, alongside blaSHV-33, blaSHV-1, oqxB, fosA and tet(D).
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: pneumoniae isolate carried the intrinsic blaSHV-related genes, as well as oqxA/oqxB and fosA.
+- claim_id: PMC13506782.c17
+  subject:
+    kind: gene
+    label: blaLEN-13
+  predicate: occurs_in
+  object:
+    kind: organism
+    id: NCBITaxon:244366
+    label: Klebsiella variicola
+  direction: present
+  context_id: ctx_kv
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e09
+  notes: Intrinsic beta-lactamase gene of blood-culture isolate ME10423; the isolate tested susceptible to all antibiotics in the panel and scored 0 for canonical virulence determinants.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: variicola isolate harboured the intrinsic blaLEN-13 gene, alongside oqxA/oqxB and fosA.
+- claim_id: PMC13506782.c18
+  subject:
+    kind: gene
+    label: vgrG
+  predicate: occurs_in
+  object:
+    kind: organism
+    id: NCBITaxon:573
+    label: Klebsiella pneumoniae
+  direction: present
+  context_id: ctx_kp
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13506782.e08
+  notes: Type VI secretion system component encoded by both isolates together with multiple tss genes.
+  rests_on: text
+  locator:
+    section: Results
+    quote: The type VI secretion system (T6SS) components vgrG and multiple tss genes were encoded by both isolates, suggesting a potential role in interbacterial competition and host interaction.

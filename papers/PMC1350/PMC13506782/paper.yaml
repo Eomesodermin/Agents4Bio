@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13506782"
+kind: research
+pmid: "42656611"
+pmcid: "PMC13506782"
+doi: "10.3389/fcimb.2026.1911804"
+title: "Parallel single-cell host immune profiling and pathogen genomic characterization in Klebsiella-associated sepsis: a pilot study"
+year: 2026
+journal: "Frontiers in Cellular and Infection Microbiology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
