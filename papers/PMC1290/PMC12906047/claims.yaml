@@ -1,0 +1,582 @@
+schema_version: '0.4'
+paper_id: PMC12906047
+claims:
+- claim_id: PMC12906047.c01
+  subject:
+    kind: rna
+    id: ENSG00000204520
+    label: MICA
+  predicate: expressed_in
+  object:
+    kind: other
+    label: ovarian cancer tumour tissue
+    description: ovarian cancer samples in TCGA, queried through the GEPIA web tool
+  direction: present
+  context_id: ctx_tcga
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: In the context of ovarian cancer tissue samples, as derived from TCGA data, relative expression of MICA, MICB, and ULBP1-4 mRNA was observed (Fig.
+  significance: not_tested
+  notes: Entered for MICA as the representative ligand; the same panel shows MICB and ULBP1 to ULBP4 mRNA in the same tissue, and the authors give no quantitative comparison against normal ovary.
+- claim_id: PMC12906047.c02
+  subject:
+    kind: protein
+    id: ENSG00000131015
+    label: ULBP2
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: OVCAR-3, OVCAR-4, OVCAR-5, OVCAR-8 and NCI/ADR-RES ovarian cancer cells
+  direction: present
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: ULBP2 and ULBP2/5/6 showed the highest prevalence and surface expression levels among the tested cell lines, whereas ULBP1 was undetectable (Fig.
+  significance: not_tested
+  notes: Surface staining; the antibody used for ULBP5 and ULBP6 also recognises ULBP2, so the ULBP2/5/6 signal cannot be assigned to one ligand.
+- claim_id: PMC12906047.c03
+  subject:
+    kind: protein
+    id: ENSG00000111981
+    label: ULBP1
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: OVCAR-3, OVCAR-4, OVCAR-5, OVCAR-8 and NCI/ADR-RES ovarian cancer cells
+  direction: absent
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: ULBP2 and ULBP2/5/6 showed the highest prevalence and surface expression levels among the tested cell lines, whereas ULBP1 was undetectable (Fig.
+  significance: not_tested
+  notes: ULBP1 mRNA was detected in every line by PCR, so the authors read the missing surface protein as post-transcriptional regulation.
+- claim_id: PMC12906047.c04
+  subject:
+    kind: measured_outcome
+    label: NKG2D ligand molecules per cell
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: OVCAR-3 cells
+  direction: increase
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E
+    quote: The number of NKG2DL molecules ranged from 3830 (OVCAR-4) to 7771 (OVCAR-3) (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: OVCAR-4 cells
+  significance: not_reported
+  magnitude: 7771 against 3830 molecules per cell
+  notes: The two ends of the panel's range; the authors picked three lines spanning it for the functional work.
+- claim_id: PMC12906047.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: binding of the fusion protein to NK cells within PBMCs
+  direction: increase
+  context_id: ctx_pbmc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: While NKG2D-WT demonstrated detectable binding to NK cells, NKG2D-ADCC exhibited significantly enhanced binding, consistent with its engineered increased affinity for CD16 (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein with a wild-type IgG1 Fc
+  significance: significant
+- claim_id: PMC12906047.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell activation markers and PBMC viability without tumour cells
+  direction: 'null'
+  context_id: ctx_pbmc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: The investigation revealed that neither NKG2D-targeting construct induced NK cell activation nor affected PBMCs viability.
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control
+  significance: not_significant
+  notes: 'This is the off-target safety read-out: PBMCs alone, no target cells, CD69 and CD25 with a viable cell count.'
+- claim_id: PMC12906047.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: IFN-gamma in PBMC culture supernatant without tumour cells
+  direction: 'null'
+  context_id: ctx_pbmc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: Consequently, no IFN-γ secretion was detected in culture supernatants under these conditions (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control
+  significance: not_significant
+- claim_id: PMC12906047.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: binding of the fusion protein to OVCAR-4, OVCAR-5 and OVCAR-8 cells
+  direction: 'null'
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: Binding analysis revealed comparable binding of both NKG2D-WT and NKG2D-ADCC to the ovarian cancer cell lines OVCAR-4, OVCAR-5, and OVCAR-8 (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein with a wild-type IgG1 Fc
+  significance: not_reported
+  notes: Expected, since the Fc substitutions change the CD16 side of the molecule and not the NKG2D side that binds the tumour.
+- claim_id: PMC12906047.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: viability and metabolic activity of ovarian cancer cells
+  direction: 'null'
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2E
+    quote: However, no reduction in cell viability (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated ovarian cancer cells
+  significance: not_significant
+  notes: 'Tumour cells alone, no effector cells, 72 h: the authors are ruling out direct antibody-mediated killing of the kind reported for trastuzumab. Panel 2F is the matching metabolic read-out.'
+- claim_id: PMC12906047.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000110848
+    label: CD69
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: Treatment with NKG2D-ADCC significantly increased CD69 expression on NK cells compared to both NKG2D-WT and isotype control, indicating robust activation (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein and isotype control
+  significance: significant
+  notes: Surface CD69 on NK cells after 24 h of co-culture with ovarian cancer cells at an E:T ratio of 10:1.
+- claim_id: PMC12906047.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000134460
+    label: IL2RA
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: Treatment with NKG2D-ADCC resulted in a pronounced upregulation of CD25 expression on NK cells, exceeding levels induced by NKG2D-WT and control conditions (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein and isotype control
+  significance: not_reported
+  notes: IL2RA is the gene for CD25. The text calls the rise pronounced but names no test for this panel.
+- claim_id: PMC12906047.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma in co-culture supernatant
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: Consistent with this, we observed a significant increase in IFN-γ secretion upon treatment with NKG2D-ADCC (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein and isotype control
+  significance: significant
+- claim_id: PMC12906047.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: granzyme A released into co-culture supernatant
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: Treatment with NKG2D-ADCC resulted in a significantly elevated release of granzyme A (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein and isotype control
+  significance: significant
+  notes: One of four effector molecules measured in the same 6 h supernatants; the sentence quoted names all four panels. None was released under the isotype control.
+- claim_id: PMC12906047.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: granzyme B released into co-culture supernatant
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A, Fig. 4B
+    quote: Treatment with NKG2D-ADCC resulted in a significantly elevated release of granzyme A (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein and isotype control
+  significance: significant
+  notes: One of four effector molecules measured in the same 6 h supernatants; the sentence quoted names all four panels. None was released under the isotype control.
+- claim_id: PMC12906047.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: perforin released into co-culture supernatant
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A, Fig. 4C
+    quote: Treatment with NKG2D-ADCC resulted in a significantly elevated release of granzyme A (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein and isotype control
+  significance: significant
+  notes: One of four effector molecules measured in the same 6 h supernatants; the sentence quoted names all four panels. None was released under the isotype control.
+- claim_id: PMC12906047.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: granulysin released into co-culture supernatant
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A, Fig. 4D
+    quote: Treatment with NKG2D-ADCC resulted in a significantly elevated release of granzyme A (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein and isotype control
+  significance: significant
+  notes: One of four effector molecules measured in the same 6 h supernatants; the sentence quoted names all four panels. None was released under the isotype control.
+- claim_id: PMC12906047.c17
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lysis of ovarian cancer cells after 24 h of co-culture
+    unit: percent
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A
+    quote: Treatment with NKG2D-ADCC resulted in significantly enhanced tumor cell lysis compared to the wildtype Fc fusion protein (NKG2D-WT), which demonstrated only modest effects (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein
+  significance: significant
+  magnitude: on average 54% lysis in OVCAR-4, 59% in OVCAR-5 and 55% in OVCAR-8
+- claim_id: PMC12906047.c18
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lysis of ovarian cancer cells after 72 h of co-culture
+    unit: percent
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: These findings were further supported by the 72-hour assays, in which NKG2D-ADCC continued to mediate substantial tumor cell killing, reaching 60% in OVCAR-4, 52% in OVCAR-5, and 70% in OVCAR-8 (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein
+  significance: not_reported
+  magnitude: 60% lysis in OVCAR-4, 52% in OVCAR-5 and 70% in OVCAR-8
+  notes: The text gives no test for the 72 h panel, only the percentages.
+- claim_id: PMC12906047.c19
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-ADCC fusion protein
+      description: NKG2D extracellular domain fused to an S239D/I332E Fc-optimised human IgG1 that binds CD16 with higher affinity
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: sustained lysis of ovarian cancer cells by impedance
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12906047.e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: Moreover, long-term killing was confirmed using real-time impedance-based assays, revealing sustained and potent lysis of ovarian cancer cells exclusively in the presence of NKG2D-ADCC, whereas NKG2D-WT showed markedly reduced efficacy (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG2D-WT fusion protein
+  significance: not_reported
+  notes: Impedance traces over days at 5 ug/mL, with no cytotoxicity under the isotype control.

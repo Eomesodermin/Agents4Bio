@@ -1,0 +1,295 @@
+schema_version: "0.4"
+paper_id: PMC12906047
+models: []
+contexts:
+- context_id: ctx_tcga
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000992
+    label: ovary
+  cell_type: []
+  model_system: human_in_vivo
+  sex: female
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0008170
+    label: ovarian cancer
+- context_id: ctx_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: female
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0008170
+    label: ovarian cancer
+- context_id: ctx_pbmc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_cocult
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC12906047.e01
+  locator: Fig. 1B
+  assay: UNRESOLVED:reanalysis of tumour mRNA expression with GEPIA
+  design: in_silico_reanalysis
+  context_id: ctx_tcga
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: TCGA ovarian cancer mRNA expression queried through the GEPIA web tool
+    source_kind: web_tool
+    locatable: false
+- experiment_id: PMC12906047.e02
+  locator: Fig. 1C
+  assay: UNRESOLVED:RT-PCR of NKG2D ligand mRNA relative to RPL13
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12906047.e03
+  locator: Fig. 1D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12906047.e04
+  locator: Fig. 1E
+  assay: UNRESOLVED:QIFIKIT quantification of surface molecules per cell
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12906047.e05
+  locator: Fig. 2A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  reported_n: 5
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-Ig fusion protein
+      description: extracellular domain of NKG2D fused to a wild-type human IgG1 Fc (NKG2D-WT) or to an S239D/I332E Fc-optimised IgG1 (NKG2D-ADCC)
+    dose:
+      value: 10
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12906047.e06
+  locator: Fig. 2B, Fig. 2C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  reported_n: 5
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-Ig fusion protein
+      description: NKG2D-WT or NKG2D-ADCC given to PBMCs for 24 h in the absence of tumour cells
+    dose:
+      value: 10
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12906047.e07
+  locator: Fig. 2D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: not reported
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-Ig fusion protein
+      description: NKG2D-WT or NKG2D-ADCC stained on ovarian cancer cell lines
+    dose:
+      value: 10
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12906047.e08
+  locator: Fig. 2E, Fig. 2F
+  assay: UNRESOLVED:ATP and water-soluble tetrazolium viability assays
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 2
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-Ig fusion protein
+      description: NKG2D-WT or NKG2D-ADCC on tumour cells for 72 h without effector cells
+    dose:
+      value: 10
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12906047.e09
+  locator: Fig. 3A, Fig. 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-Ig fusion protein
+      description: NKG2D-WT, NKG2D-ADCC or isotype control added to PBMC and ovarian cancer cell co-cultures at an E:T ratio of 10:1 for 24 h
+    dose:
+      value: 10
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12906047.e10
+  locator: Fig. 3C
+  assay: UNRESOLVED:enzyme-linked immunosorbent assay for IFN-gamma
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-Ig fusion protein
+      description: NKG2D-WT, NKG2D-ADCC or isotype control in co-culture for 24 h
+    dose:
+      value: 10
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12906047.e11
+  locator: Fig. 4A, Fig. 4B, Fig. 4C, Fig. 4D
+  assay: UNRESOLVED:bead-based multiplex assay of cytotoxic effector molecules
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-Ig fusion protein
+      description: NKG2D-WT, NKG2D-ADCC or isotype control in co-culture at an E:T ratio of 10:1 for 6 h
+    dose:
+      value: 10
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12906047.e12
+  locator: Fig. 5A, Fig. 5B
+  assay: UNRESOLVED:flow cytometry-based tumour cell lysis assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-Ig fusion protein
+      description: NKG2D-WT, NKG2D-ADCC or isotype control in co-culture at an E:T ratio of 10:1 for 24 h or 72 h
+    dose:
+      value: 10
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12906047.e13
+  locator: Fig. 5C
+  assay: UNRESOLVED:real-time impedance cytotoxicity analysis
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: NKG2D-Ig fusion protein
+      description: NKG2D-WT, NKG2D-ADCC or isotype control at 5 ug/mL with PBMCs added 24 h after target cell seeding
+    dose:
+      value: 5
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
