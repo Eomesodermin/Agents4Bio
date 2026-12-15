@@ -1,0 +1,93 @@
+schema_version: "0.4"
+paper_id: "PMC13332092"
+models: []
+contexts:
+  - context_id: ctx_nk
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, label: "natural killer cell", id: "CL:0000623"}]
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: healthy
+  - context_id: ctx_tumour
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    cell_line: {kind: cell_line, label: "A549, H1975, SK-OV-3 and A375 tumour cell lines"}
+    disease_state: null
+experiments:
+  - experiment_id: e01
+    locator: "Fig. 1a,b"
+    assay: "UNRESOLVED:ELISA and flow cytometry of virus transgene products"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tumour
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: treatment, entity: {kind: other, label: "ONCOS-102 or ONCOS-204 oncolytic adenovirus", description: "AdV5/3-D24-E3-based oncolytic adenoviruses carrying a GM-CSF (ONCOS-102) or ICOS-L (ONCOS-204) transgene"}, delivery: {mode: in_culture}}
+  - experiment_id: e02
+    locator: "Fig. 1c"
+    assay: "UNRESOLVED:flow cytometry of surface EGFR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tumour
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e03
+    locator: "Fig. 1d-f"
+    assay: "UNRESOLVED:flow cytometry of bispecific antibody binding and CD107a"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 3
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: treatment, entity: {kind: other, label: "EGFRxCD16 bispecific antibody", description: "custom-made bispecific antibody engaging EGFR on tumour cells and CD16 on NK cells"}, delivery: {mode: in_culture}}
+  - experiment_id: e04
+    locator: "Fig. 2a-k"
+    assay: "UNRESOLVED:flow cytometry of NK cell surface receptors"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 6
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: treatment, entity: {kind: other, label: "EGFRxCD16 bispecific antibody", description: "250 ng/mL EGFRxCD16 bispecific antibody during 24 h co-culture with EGFR-positive tumour cells"}, delivery: {mode: in_culture}}
+  - experiment_id: e05
+    locator: "Fig. 3a-f"
+    assay: "UNRESOLVED:intracellular flow cytometry of NK cell effector molecules"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 6
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: treatment, entity: {kind: other, label: "EGFRxCD16 bispecific antibody", description: "250 ng/mL EGFRxCD16 bispecific antibody during 4 h co-culture with EGFR-positive tumour cells"}, delivery: {mode: in_culture}}
+  - experiment_id: e06
+    locator: "Fig. 4a-i"
+    assay: "UNRESOLVED:flow cytometry of NK cell phenotype and function"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 6
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: treatment, entity: {kind: other, label: "co-culture with oncolytic virus-infected tumour cells", description: "NK cells co-cultured with tumour cells pre-infected with ONCOS-102, ONCOS-204 or vehicle adenovirus"}, delivery: {mode: in_culture}}
+  - experiment_id: e07
+    locator: "Fig. 5a-h"
+    assay: "UNRESOLVED:flow cytometry of NK cell phenotype and function"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 6
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: treatment, entity: {kind: other, label: "OV-infected tumour cells plus EGFRxCD16 bispecific antibody", description: "NK cells co-cultured with ONCOS-102-, ONCOS-204- or vehicle-infected tumour cells in the presence of 250 ng/mL EGFRxCD16 bispecific antibody"}, delivery: {mode: in_culture}}
+  - experiment_id: e08
+    locator: "Fig. 6a-e"
+    assay: "UNRESOLVED:tumour cell viability killing assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tumour
+    reported_n: 6
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: treatment, entity: {kind: other, label: "EGFRxCD16 bispecific antibody combined with oncolytic virus infection", description: "24 h co-culture of sorted NK cells with tumour cells infected by ONCOS-102, ONCOS-204 or vehicle adenovirus, with or without the EGFRxCD16 bispecific antibody"}, delivery: {mode: in_culture}}
