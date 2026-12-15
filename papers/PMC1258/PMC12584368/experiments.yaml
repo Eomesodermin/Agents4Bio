@@ -1,0 +1,332 @@
+schema_version: '0.4'
+paper_id: PMC12584368
+models: []
+contexts:
+- context_id: ctx_468
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000310
+    label: breast
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: female
+  age_or_stage: not_applicable
+  cell_line:
+    kind: cell_line
+    id: CVCL_0419
+    label: MDA-MB-468
+  disease_state:
+    kind: disease
+    id: MONDO:0005494
+    label: triple-negative breast carcinoma
+- context_id: ctx_231
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000310
+    label: breast
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: female
+  age_or_stage: not_applicable
+  cell_line:
+    kind: cell_line
+    id: CVCL_0062
+    label: MDA-MB-231
+  disease_state:
+    kind: disease
+    id: MONDO:0005494
+    label: triple-negative breast carcinoma
+- context_id: ctx_mcf7
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000310
+    label: breast
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: female
+  age_or_stage: not_applicable
+  cell_line:
+    kind: cell_line
+    id: CVCL_0031
+    label: MCF-7
+  disease_state:
+    kind: disease
+    id: MONDO:0007254
+    label: breast cancer
+- context_id: ctx_cc468
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000310
+    label: breast
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  sex: female
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0005494
+    label: triple-negative breast carcinoma
+- context_id: ctx_cc231
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000310
+    label: breast
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  sex: female
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0005494
+    label: triple-negative breast carcinoma
+experiments:
+- experiment_id: PMC12584368.e01
+  locator: Fig. 1A, Fig. 1B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_468
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12584368.e02
+  locator: Fig. 1A, Fig. 1B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_231
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12584368.e03
+  locator: Fig. 2A
+  assay: OBI:0003583
+  design: controlled_laboratory_experiment
+  context_id: ctx_468
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: EGF
+      id: ENSG00000138798
+      taxon: NCBITaxon:9606
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12584368.e04
+  locator: Fig. 2B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_468
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: EGF
+      id: ENSG00000138798
+      taxon: NCBITaxon:9606
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12584368.e05
+  locator: Fig. 2B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_231
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: EGF
+      id: ENSG00000138798
+      taxon: NCBITaxon:9606
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12584368.e06
+  locator: Fig. 3A
+  assay: OBI:0003583
+  design: controlled_laboratory_experiment
+  context_id: ctx_468
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+    dose:
+      value: 20
+      unit: uM
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12584368.e07
+  locator: Fig. 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_468
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+    dose:
+      value: 20
+      unit: uM
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12584368.e08
+  locator: Fig. 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_231
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+    dose:
+      value: 20
+      unit: uM
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12584368.e09
+  locator: Fig. 3C, Fig. 3D
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_468
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+    dose:
+      value: 20
+      unit: uM
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12584368.e10
+  locator: Fig. 4A
+  assay: OBI:0003583
+  design: controlled_laboratory_experiment
+  context_id: ctx_cc468
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+    dose:
+      value: 20
+      unit: uM
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12584368.e11
+  locator: Fig. 4A
+  assay: OBI:0003583
+  design: controlled_laboratory_experiment
+  context_id: ctx_cc231
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+    dose:
+      value: 20
+      unit: uM
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12584368.e12
+  locator: Fig. 4B, Fig. 4C
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_cc468
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: cannabidiol
+      id: CHEBI:69478
+    dose:
+      value: 20
+      unit: uM
+    delivery:
+      mode: in_culture
