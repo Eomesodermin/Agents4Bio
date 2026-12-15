@@ -1,0 +1,500 @@
+schema_version: '0.4'
+paper_id: PMC13589088
+claims:
+- claim_id: PMC13589088.c01
+  subject:
+    kind: measured_outcome
+    label: number and intensity of intercellular interactions
+  predicate: differs_between
+  object:
+    kind: other
+    label: atherosclerotic plaque regions
+    description: carotid artery atherosclerotic plaque samples from the GSE155512 and GSE159677 single-cell datasets
+  direction: increase
+  context_id: ctx_plaque
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-plaque artery regions
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e01
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  notes: CellChat-style inference from the integrated single-cell data of nine samples; the panel marks p below 0.01 with asterisks and no exact value is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: The number and intensity of intercellular interactions were significantly elevated in the AS plaques (Fig.
+- claim_id: PMC13589088.c02
+  subject:
+    kind: measured_outcome
+    label: number of interactions of vascular endothelial cells with other cell types
+  predicate: differs_between
+  object:
+    kind: other
+    label: atherosclerotic plaque regions
+    description: carotid artery atherosclerotic plaque samples from the GSE155512 and GSE159677 single-cell datasets
+  direction: increase
+  context_id: ctx_plaque
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-plaque artery regions
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e01
+  notes: Macrophages instead showed the largest rise in interaction intensity; endothelial cells, macrophages, smooth muscle cells and T cells changed most on both measures. The interaction counts are inferred from expression, not measured.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B, Fig. 2C
+    quote: VECs presented a significant increase in the number of interactions with other cell types, whereas macrophages presented a marked increase in the intensity of these interactions (Fig.
+- claim_id: PMC13589088.c03
+  subject:
+    kind: gene_set
+    label: genes upregulated in plaque T cells
+    defined_as: the 66 genes more highly expressed in T cells of atherosclerotic plaque regions than in T cells of adjacent regions
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: ribosome and spliceosome pathways
+  direction: increase
+  context_id: ctx_plaque
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent non-plaque artery regions
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e02
+  notes: The authors call this enrichment unique to T cells among the four cell types examined; endothelial cells were enriched in immune pathways, smooth muscle cells in viral response pathways and macrophages in lipid metabolism and ferroptosis. No enrichment statistic is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: T cells were uniquely enriched in the ribosomal and spliceosome pathways (Fig.
+- claim_id: PMC13589088.c04
+  subject:
+    kind: other
+    label: narciclasine
+    description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+  predicate: binds
+  object:
+    kind: protein
+    label: VCAM1
+    id: ENSG00000162692
+    taxon: NCBITaxon:9606
+  direction: present
+  context_id: ctx_cellfree
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e03
+  reported_stats:
+    approximate: true
+  magnitude: equilibrium dissociation constant 3.5 plus or minus 0.21 micromolar
+  notes: Surface plasmon resonance with a 1:1 Langmuir fit (chi squared 1.74); enthalpy-driven binding with an association rate of 2.3e3 per molar per second. Micromolar affinity, which the authors do not compare against any reference compound.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6J, Fig. 6L
+    quote: Thermodynamic profiling revealed enthalpy-driven binding (ΔH° = −22.8 ± 1.5 kJ/mol for VCAM-1 and -25.6 ± 1.3 kJ/mol for ICAM-1) and micromolar binding affinities (KD = 3.5 ± 0.21 μM and 2.8 ± 0.3 μM) (Table S8), which is consistent with the hydrogen bonding patterns predicted via simulation.
+- claim_id: PMC13589088.c05
+  subject:
+    kind: other
+    label: narciclasine
+    description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+  predicate: binds
+  object:
+    kind: protein
+    label: ICAM1
+    id: ENSG00000090339
+    taxon: NCBITaxon:9606
+  direction: present
+  context_id: ctx_cellfree
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e03
+  reported_stats:
+    approximate: true
+  magnitude: equilibrium dissociation constant 2.8 plus or minus 0.3 micromolar
+  notes: Same surface plasmon resonance experiment, chi squared 2.05; the docking and molecular dynamics panels of the same figure are computational predictions and are not entered as claims.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6K, Fig. 6L
+    quote: Thermodynamic profiling revealed enthalpy-driven binding (ΔH° = −22.8 ± 1.5 kJ/mol for VCAM-1 and -25.6 ± 1.3 kJ/mol for ICAM-1) and micromolar binding affinities (KD = 3.5 ± 0.21 μM and 2.8 ± 0.3 μM) (Table S8), which is consistent with the hydrogen bonding patterns predicted via simulation.
+- claim_id: PMC13589088.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: oxidized low-density lipoprotein
+      description: oxidized low-density lipoprotein used to model atherosclerotic injury in endothelial cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: capillary tube length formed by endothelial cells
+  direction: decrease
+  context_id: ctx_huvec
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated control cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e04
+  reported_stats:
+    p_value: 5.42e-08
+  magnitude: 12.52 plus or minus 1.85 against 63.96 plus or minus 5.06
+  notes: One-way ANOVA across the three arms, five independent cultures; the p value quoted in the legend covers the whole comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7B
+    quote: Vascular tube formation assays revealed that narciclasine treatment significantly alleviated ox-LDL-induced endothelial damage, with capillary lengths comparable to those in the control group (Fig.
+- claim_id: PMC13589088.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: capillary tube length formed by endothelial cells
+  direction: increase
+  context_id: ctx_huvec
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given oxidised low-density lipoprotein alone
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e04
+  reported_stats:
+    p_value: 5.42e-08
+  magnitude: 57.90 plus or minus 4.84 against 12.52 plus or minus 1.85
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: oxidized low-density lipoprotein
+        description: oxidized low-density lipoprotein used to model atherosclerotic injury in endothelial cells
+  notes: Narciclasine restored tube length to near the untreated level under oxidised LDL. Same ANOVA as the previous claim.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7B
+    quote: Vascular tube formation assays revealed that narciclasine treatment significantly alleviated ox-LDL-induced endothelial damage, with capillary lengths comparable to those in the control group (Fig.
+- claim_id: PMC13589088.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: oxidized low-density lipoprotein
+      description: oxidized low-density lipoprotein used to model atherosclerotic injury in endothelial cells
+  predicate: increases
+  object:
+    kind: rna
+    label: ICAM1
+    id: ENSG00000090339
+  direction: increase
+  context_id: ctx_huvec
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated control cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e05
+  reported_stats:
+    p_value: 3.5e-10
+  magnitude: 2.58 plus or minus 0.15 fold against control
+  notes: Quantitative PCR in HUVECs, four independent cultures; VCAM1 rose in the same way (2.28-fold, p = 2.55e-9).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7C
+    quote: qPCR and immunofluorescence analysis demonstrated that ox-LDL markedly increased VCAM-1 and ICAM-1 expression in HUVECs, whereas narciclasine treatment significantly reduced their expression levels, restoring them to near-control levels (Fig.
+- claim_id: PMC13589088.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+  predicate: decreases
+  object:
+    kind: rna
+    label: ICAM1
+    id: ENSG00000090339
+  direction: decrease
+  context_id: ctx_huvec
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given oxidised low-density lipoprotein alone
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e05
+  reported_stats:
+    p_value: 3.5e-10
+  magnitude: 0.63 plus or minus 0.02 against 2.58 plus or minus 0.15
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: oxidized low-density lipoprotein
+        description: oxidized low-density lipoprotein used to model atherosclerotic injury in endothelial cells
+  notes: Narciclasine took ICAM1 message below the untreated control level.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7C
+    quote: qPCR and immunofluorescence analysis demonstrated that ox-LDL markedly increased VCAM-1 and ICAM-1 expression in HUVECs, whereas narciclasine treatment significantly reduced their expression levels, restoring them to near-control levels (Fig.
+- claim_id: PMC13589088.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+  predicate: decreases
+  object:
+    kind: rna
+    label: VCAM1
+    id: ENSG00000162692
+  direction: decrease
+  context_id: ctx_huvec
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given oxidised low-density lipoprotein alone
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e05
+  reported_stats:
+    p_value: 2.55e-09
+  magnitude: 0.73 plus or minus 0.04 against 2.28 plus or minus 0.14
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: oxidized low-density lipoprotein
+        description: oxidized low-density lipoprotein used to model atherosclerotic injury in endothelial cells
+  notes: Quantitative PCR, four independent cultures.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7C
+    quote: qPCR and immunofluorescence analysis demonstrated that ox-LDL markedly increased VCAM-1 and ICAM-1 expression in HUVECs, whereas narciclasine treatment significantly reduced their expression levels, restoring them to near-control levels (Fig.
+- claim_id: PMC13589088.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ICAM-1 immunofluorescence intensity
+  direction: decrease
+  context_id: ctx_huvec
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given oxidised low-density lipoprotein alone
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e06
+  reported_stats:
+    p_value: 0.0036
+  magnitude: 13.59 plus or minus 0.74 against 55.89 plus or minus 2.01
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: oxidized low-density lipoprotein
+        description: oxidized low-density lipoprotein used to model atherosclerotic injury in endothelial cells
+  notes: Protein-level confirmation of the message result, six independent cultures; VCAM-1 behaved the same way (5.78 against 34.56, p = 0.0024).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7E
+    quote: qPCR and immunofluorescence analysis demonstrated that ox-LDL markedly increased VCAM-1 and ICAM-1 expression in HUVECs, whereas narciclasine treatment significantly reduced their expression levels, restoring them to near-control levels (Fig.
+- claim_id: PMC13589088.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: atherosclerotic plaque area of the whole aorta
+  direction: decrease
+  context_id: ctx_mouse_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS-treated high-fat-diet mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e07
+  reported_stats:
+    p_value: 0.0004
+  magnitude: 5.16 plus or minus 0.66 against 12.27 plus or minus 1.02
+  notes: Oil Red O staining of whole aortas from high-fat-diet ApoE knockout mice, four animals per group; normal-diet controls were at 3.2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 8B
+    quote: 8A, B) revealed alleviation of plaque accumulation, compared to HFD-fed ApoE−/− mice that received PBS.
+- claim_id: PMC13589088.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: necrotic core area of the aortic root
+  direction: decrease
+  context_id: ctx_mouse_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS-treated high-fat-diet mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e08
+  reported_stats:
+    p_value: 0.0002
+  magnitude: 0.033 plus or minus 0.0036 against 0.52 plus or minus 0.015
+  notes: Aortic root sections; lipid-rich area fell in the same animals (1.84 against 2.74, p = 0.0015), a smaller effect than the necrotic core.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 8E
+    quote: Moreover, HE and Oil Red O staining of aortic root sections revealed that narciclasine administration significantly reduced the necrotic core size and lipid accumulation compared with those in the PBS-treated group (Fig.
+- claim_id: PMC13589088.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+  predicate: decreases
+  object:
+    kind: rna
+    label: Vcam1
+    id: ENSMUSG00000027962
+  direction: decrease
+  context_id: ctx_mouse_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS-treated high-fat-diet mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e09
+  reported_stats:
+    p_value: 0.001
+  magnitude: 1.25 plus or minus 0.03 against 3.42 plus or minus 0.17
+  notes: Quantitative PCR on aortic tissue of four mice per group; Icam1 message fell in the same way (1.18 against 2.84, p = 0.001).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 8G
+    quote: Furthermore, the gene and protein expression levels of VCAM-1 and ICAM-1 were markedly lower in narciclasine-treated mice than in PBS-treated controls (Fig.
+- claim_id: PMC13589088.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: narciclasine
+      description: narciclasine, an Amaryllidaceae alkaloid identified by Connectivity Map screening
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ICAM-1 immunohistochemical staining in the aortic root
+  direction: decrease
+  context_id: ctx_mouse_aorta
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS-treated high-fat-diet mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13589088.e10
+  reported_stats:
+    p_value: 0.0066
+  magnitude: 2.54 plus or minus 0.108 against 3.73 plus or minus 0.11
+  notes: VCAM-1 staining fell in the same sections (2.72 against 4.56, p = 0.001). Notably the PBS and normal-diet control groups did not differ in either stain, so the drug effect here sits below the untreated baseline.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 8K
+    quote: Furthermore, the gene and protein expression levels of VCAM-1 and ICAM-1 were markedly lower in narciclasine-treated mice than in PBS-treated controls (Fig.
