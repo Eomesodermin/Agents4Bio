@@ -1,0 +1,522 @@
+schema_version: "0.4"
+paper_id: PMC12626996
+claims:
+- claim_id: PMC12626996.c01
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low dose in chow, started at 90 days of age after symptom onset (intervention regimen)
+    dose:
+      value: 5
+      unit: mg/kg per day
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival of SOD1 G93A ALS mice
+    unit: days
+  direction: increase
+  context_id: ctx_mice
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated SOD1 G93A mice on normal chow
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e01
+  reported_stats:
+    p_value: 0.02
+  magnitude: 6.2 day increase in survival
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Low-dose tofacitinib significantly extended survival of ALS mice compared to untreated control ALS mice in the intervention (6.2 day increase; p = 0.02) and cycle (7.3 day increase, p = 0.004) regimens and showed a trend towards improvement in the prevention regimen (p = 0.06; Figure 1B ).
+- claim_id: PMC12626996.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low dose in chow on alternate weeks from 60 days of age (cycle regimen)
+    dose:
+      value: 5
+      unit: mg/kg per day
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival of SOD1 G93A ALS mice
+    unit: days
+  direction: increase
+  context_id: ctx_mice
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated SOD1 G93A mice on normal chow
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e01
+  reported_stats:
+    p_value: 0.004
+  magnitude: 7.3 day increase in survival
+  notes: The third low-dose regimen, prevention from 60 days, only trended towards longer survival at p = 0.06 and is not entered as a separate finding.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Low-dose tofacitinib significantly extended survival of ALS mice compared to untreated control ALS mice in the intervention (6.2 day increase; p = 0.02) and cycle (7.3 day increase, p = 0.004) regimens and showed a trend towards improvement in the prevention regimen (p = 0.06; Figure 1B ).
+- claim_id: PMC12626996.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: high dose in chow, prevention, intervention or cycle regimen
+    dose:
+      value: 30
+      unit: mg/kg per day
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: survival of SOD1 G93A ALS mice
+    unit: days
+  direction: "null"
+  context_id: ctx_mice
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated SOD1 G93A mice on normal chow
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e01
+  notes: The authors add that the high-dose prevention and intervention arms trended towards shorter survival and were discontinued after the first cohort, which is why the dose-response here is not monotonic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: In contrast, no high-dose tofacitinib regimen increased ALS mouse survival, with prevention and intervention paradigms trending towards a decrease in survival.
+- claim_id: PMC12626996.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low dose, all three regimens pooled
+    dose:
+      value: 5
+      unit: mg/kg per day
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival of SOD1 G93A ALS mice
+    unit: days
+  direction: increase
+  context_id: ctx_mice
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated SOD1 G93A mice on normal chow
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e02
+  notes: Pooling was justified by the authors finding no difference between regimens within either dose.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: 'Results were consistent in this combined analysis: low-dose, but not high-dose, tofacitinib significantly increased survival ( Figure 1E ).'
+- claim_id: PMC12626996.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low dose in chow
+    dose:
+      value: 5
+      unit: mg/kg per day
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: age at the change point of body weight decline
+    unit: days
+  direction: increase
+  context_id: ctx_mice
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated SOD1 G93A mice on normal chow
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e03
+  magnitude: onset of weight loss delayed by 7.6 days
+  notes: Change point of the decline curve from a linear mixed model, so a later change point means a later onset of weight loss.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Low-dose tofacitinib significantly delayed the onset of weight loss (7.6 days) in ALS mice but did not impact agility or grip strength ( Figure 2A ).
+- claim_id: PMC12626996.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low dose in chow
+    dose:
+      value: 5
+      unit: mg/kg per day
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: change point of grip strength and rotarod decline
+  direction: "null"
+  context_id: ctx_mice
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated SOD1 G93A mice on normal chow
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e03
+  notes: In the supplementary sex-split analysis the authors do see a delayed grip strength change point in male mice on high-dose prevention or cycling, which is not entered here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Low-dose tofacitinib significantly delayed the onset of weight loss (7.6 days) in ALS mice but did not impact agility or grip strength ( Figure 2A ).
+- claim_id: PMC12626996.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low or high dose in chow, all regimens
+    dose:
+      label: 5 or 30 mg/kg per day
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: motor neuron number in lumbar spinal cord sections
+  direction: "null"
+  context_id: ctx_cord
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e04
+  notes: Counted at the terminal endpoint, so this is an end-stage measure and says nothing about motor neuron numbers earlier in disease.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Tofacitinib did not affect the number of motor neurons in lumbar spinal cord sections ( Figure 2C ) nor NMJ counts in the tibialis anterior or gastrocnemius ( Figure 2D ).
+- claim_id: PMC12626996.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low or high dose in chow, all regimens
+    dose:
+      label: 5 or 30 mg/kg per day
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: neuromuscular junction counts in tibialis anterior and gastrocnemius
+  direction: "null"
+  context_id: ctx_mice
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Tofacitinib did not affect the number of motor neurons in lumbar spinal cord sections ( Figure 2C ) nor NMJ counts in the tibialis anterior or gastrocnemius ( Figure 2D ).
+- claim_id: PMC12626996.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low or high dose in chow
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total number of NK cells in peripheral blood
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: dose_response
+    dose:
+      min: 5
+      max: 30
+      unit: mg/kg per day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e06
+  notes: Measured at end-stage disease by flow cytometry; the panel marks significance with stars from a Kruskal-Wallis test with Dunn's post-hoc and Bonferroni correction, and the text gives no p value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Tofacitinib significantly reduced the total number of NK cells in peripheral blood in a dose-dependent manner ( Figure 3 ).
+- claim_id: PMC12626996.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low or high dose in chow
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total number of CD8-positive T cells in peripheral blood
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: dose_response
+    dose:
+      min: 5
+      max: 30
+      unit: mg/kg per day
+  significance: nominal
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e06
+  notes: The authors call the dose-dependent fall similar to that of NK cells but say the low-dose reduction did not reach significance, so the effect rests on the high-dose arm.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: CD8+ T cells were similarly affected in a dose-dependent manner, though the reduction of CD8+ T cells with low-dose tofacitinib did not reach significance.
+- claim_id: PMC12626996.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low dose in chow
+    dose:
+      value: 5
+      unit: mg/kg per day
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of NK cells among spinal cord immune cells
+  direction: increase
+  context_id: ctx_cord
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated SOD1 G93A mice on normal chow
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e07
+  notes: The authors call this surprising, since the same treatment lowers NK cell numbers in blood; it is the result the paper's NK cell-independent reading rests on.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Surprisingly, low-dose tofacitinib increased the proportion of NK cells in the spinal cord compared to untreated ALS mice ( Figure 4A ).
+- claim_id: PMC12626996.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low or high dose in chow, all regimens
+    dose:
+      label: 5 or 30 mg/kg per day
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: proportions of other infiltrating immune cells and microglia in spinal cord
+  direction: "null"
+  context_id: ctx_cord
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e07
+  notes: Entered as one grouped null for the remaining populations in the panel, which the authors report only as an absence of differences.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: There were no other differences in proportions of infiltrating immune cells or microglia, and no effect of sex or regimen was observed ( Supplementary Figure S5 ).
+- claim_id: PMC12626996.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low or high dose in chow, all regimens
+    dose:
+      label: 5 or 30 mg/kg per day
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: microglial size and CD11c and F4/80 surface staining
+  direction: "null"
+  context_id: ctx_cord
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e08
+  notes: Microglial size was read as forward scatter on the flow cytometer.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Microglial activation was also evaluated, and tofacitinib did not affect microglial size - assessed using FSC - or surface expression of activation markers CD11c and F4/80 ( Figure 4B ).
+- claim_id: PMC12626996.c14
+  subject:
+    kind: other
+    label: SOD1 G93A genotype
+    description: carrying the mutant human SOD1 transgene rather than being a wild-type littermate
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: clustering of spinal cord transcriptomes in principal component analysis
+  direction: not_stated
+  context_id: ctx_cord
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated wild-type littermates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e09
+  magnitude: over 40% of the variation
+  notes: Within the ALS mice neither treatment nor sex separated the clusters, so genotype dominates the transcriptome at this depth.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Unsurprisingly, genotype, i.e., WT vs SOD1 G93A, most strongly influenced clustering contributing to over 40% of variation ( Figure 5A ).
+- claim_id: PMC12626996.c15
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low dose in chow
+    dose:
+      value: 5
+      unit: mg/kg per day
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: spinal cord expression of Gata1, Fcnb, Ctsg, Btnl10 and Elane
+  direction: decrease
+  context_id: ctx_cord
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated SOD1 G93A mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e09
+  notes: These are five of the 80 genes the authors say low-dose but not high-dose treatment reversed; reversal here means back towards the wild-type level, and the three they checked by qPCR were raised in untreated ALS mice. Differential expression used a cutoff of p below 0.05 and an absolute log2 fold-change above 1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: We found that 80 DEGs were reversed by low-dose treatment but not high-dose treatment, including Gata1, Fcnb, Ctsg, Btnl10, and Elane ( Figure 5D ).
+- claim_id: PMC12626996.c16
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:71200
+      label: tofacitinib
+    detail: low dose in chow
+    dose:
+      value: 5
+      unit: mg/kg per day
+  predicate: decreases
+  object:
+    kind: pathway_or_process
+    label: inflammatory signalling and coagulation pathways
+  direction: decrease
+  context_id: ctx_cord
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated SOD1 G93A mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12626996.e09
+  notes: Gene set enrichment analysis; these pathways were raised in untreated ALS spinal cords against wild-type and were brought back down by treatment. The text gives no enrichment statistics, which sit in a supplementary table.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: In untreated ALS spinal cords, multiple pathways associated with inflammation were upregulated compared to WT mice, and tofacitinib reversed many of these dysregulated pathways, including those associated with cytokine-cytokine receptor interaction, platelet activation, neutrophil extracellular trap formation, and complement and coagulation cascades ( Figure 5E , Supplementary Table S4 ).
