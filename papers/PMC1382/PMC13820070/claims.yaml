@@ -5104,7 +5104,7 @@ claims:
   object:
     kind: protein
     label: ACC
-    id: ENSMUSG00000020532
+    id: FPLX:ACC
     form:
       modifications:
       - type: phosphorylation

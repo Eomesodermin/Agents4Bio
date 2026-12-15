@@ -5,7 +5,7 @@ claims:
   subject:
     kind: protein
     label: FSH
-    id: ENSG00000204256
+    id: FPLX:FSH
   predicate: differs_between
   object:
     kind: phenotype
@@ -37,7 +37,7 @@ claims:
   subject:
     kind: protein
     label: LH
-    id: ENSG00000083444
+    id: FPLX:LH
   predicate: differs_between
   object:
     kind: phenotype
@@ -133,7 +133,7 @@ claims:
   subject:
     kind: protein
     label: FSH
-    id: ENSG00000204256
+    id: FPLX:FSH
   predicate: differs_between
   object:
     kind: phenotype
@@ -165,7 +165,7 @@ claims:
   subject:
     kind: protein
     label: LH
-    id: ENSG00000083444
+    id: FPLX:LH
   predicate: differs_between
   object:
     kind: phenotype
@@ -1401,7 +1401,7 @@ claims:
   object:
     kind: protein
     label: FSH
-    id: ENSG00000204256
+    id: FPLX:FSH
   direction: decrease
   context_id: ctx3
   claim_type: quantitative_result
@@ -1471,7 +1471,7 @@ claims:
   object:
     kind: protein
     label: FSH
-    id: ENSG00000204256
+    id: FPLX:FSH
   direction: increase
   context_id: ctx3
   claim_type: quantitative_result
@@ -1541,7 +1541,7 @@ claims:
   object:
     kind: protein
     label: LH
-    id: ENSG00000083444
+    id: FPLX:LH
   direction: increase
   context_id: ctx3
   claim_type: quantitative_result

@@ -953,7 +953,7 @@ claims:
   object:
     kind: protein
     label: PP2A
-    id: ENSG00000119383
+    id: FPLX:PPP2
   direction: increase
   context_id: ctx1
   claim_type: qualitative_result
@@ -982,7 +982,7 @@ claims:
   object:
     kind: protein
     label: PP2A
-    id: ENSG00000119383
+    id: FPLX:PPP2
   direction: decrease
   context_id: ctx1
   claim_type: qualitative_result

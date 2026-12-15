@@ -53,9 +53,9 @@ claims:
       unit: h
   predicate: decreases
   object:
-    kind: protein
+    kind: complex
     label: PFK-1
-    id: ENSG00000152556
+    id: GO:0005945
   direction: decrease
   context_id: ctx1
   claim_type: quantitative_result

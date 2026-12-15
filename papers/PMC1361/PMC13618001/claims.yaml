@@ -407,7 +407,6 @@ claims:
     entity:
       kind: gene
       label: NFκB
-      id: ENSMUSG00000028163
     detail: NF-κB siRNA
   predicate: decreases
   object:

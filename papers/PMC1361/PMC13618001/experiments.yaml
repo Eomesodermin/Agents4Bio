@@ -294,7 +294,6 @@ experiments:
     entity:
       kind: gene
       label: NFκB
-      id: ENSMUSG00000028163
     detail: NF-κB siRNA
     delivery:
       mode: in_culture

@@ -1946,7 +1946,7 @@ claims:
   object:
     kind: protein
     label: PKA
-    id: ENSMUSG00000005469
+    id: FPLX:PKA
     form:
       modifications:
       - type: phosphorylation

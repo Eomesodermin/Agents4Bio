@@ -522,7 +522,7 @@ claims:
   object:
     kind: protein
     label: IL-23
-    id: ENSMUSG00000025383
+    id: FPLX:IL23
   direction: decrease
   context_id: ctx_mouse_pfdn2_ko
   claim_type: qualitative_result
@@ -744,7 +744,7 @@ claims:
   object:
     kind: protein
     label: IL-23
-    id: ENSMUSG00000025383
+    id: FPLX:IL23
   direction: increase
   context_id: ctx_mouse_pfdn2_ko
   claim_type: qualitative_result

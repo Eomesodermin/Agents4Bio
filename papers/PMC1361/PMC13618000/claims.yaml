@@ -1025,7 +1025,7 @@ claims:
   object:
     kind: protein
     label: NF-κB
-    id: ENSMUSG00000024927
+    id: FPLX:NFkappaB
   direction: 'null'
   context_id: cx_hipp
   comparison:
@@ -1061,7 +1061,7 @@ claims:
   object:
     kind: protein
     label: p-NF-κB
-    id: ENSMUSG00000024927
+    id: FPLX:NFkappaB
     form:
       modifications:
       - type: phosphorylation
@@ -1101,7 +1101,7 @@ claims:
   object:
     kind: protein
     label: p-NF-κB/NF-κB
-    id: ENSMUSG00000024927
+    id: FPLX:NFkappaB
     form:
       modifications:
       - type: phosphorylation

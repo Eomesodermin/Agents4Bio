@@ -5388,7 +5388,7 @@ claims:
   object:
     kind: protein
     label: ACC
-    id: ENSG00000278540
+    id: FPLX:ACC
     form:
       modifications:
       - type: phosphorylation
@@ -5428,7 +5428,7 @@ claims:
   object:
     kind: protein
     label: ACC
-    id: ENSG00000278540
+    id: FPLX:ACC
     form:
       modifications:
       - type: phosphorylation
@@ -5476,7 +5476,7 @@ claims:
   object:
     kind: protein
     label: ACC
-    id: ENSG00000278540
+    id: FPLX:ACC
     form:
       modifications:
       - type: phosphorylation

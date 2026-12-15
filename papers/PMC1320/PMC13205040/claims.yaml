@@ -303,7 +303,7 @@ claims:
   object:
     kind: protein
     label: PDH
-    id: ENSG00000164951
+    id: FPLX:PDH
   direction: decrease
   context_id: ctx1
   claim_type: qualitative_result

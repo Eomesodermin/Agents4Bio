@@ -1070,7 +1070,7 @@ claims:
       modifications:
       - type: phosphorylation
       relative_to_total: true
-    id: ENSMUSG00000041417
+    id: FPLX:PI3K
   direction: decrease
   context_id: ctx9
   claim_type: qualitative_result

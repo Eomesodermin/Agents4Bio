@@ -365,7 +365,7 @@ claims:
       modifications:
       - type: phosphorylation
       relative_to_total: true
-    id: ENSMUSG00000041417
+    id: FPLX:PI3K
   direction: decrease
   context_id: ctx1
   claim_type: quantitative_result
@@ -626,7 +626,7 @@ claims:
       modifications:
       - type: phosphorylation
       relative_to_total: true
-    id: ENSMUSG00000041417
+    id: FPLX:PI3K
   direction: increase
   context_id: ctx2
   claim_type: quantitative_result
@@ -870,7 +870,7 @@ claims:
       modifications:
       - type: phosphorylation
       relative_to_total: true
-    id: ENSMUSG00000041417
+    id: FPLX:PI3K
   direction: increase
   context_id: ctx2
   claim_type: quantitative_result

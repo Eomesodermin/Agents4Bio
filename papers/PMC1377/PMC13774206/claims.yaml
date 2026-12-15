@@ -1100,7 +1100,7 @@ claims:
   subject:
     kind: protein
     label: PP2A
-    id: ENSG00000119383
+    id: FPLX:PPP2
   predicate: mediates
   object:
     kind: protein

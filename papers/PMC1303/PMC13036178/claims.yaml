@@ -1191,7 +1191,7 @@ claims:
   object:
     kind: protein
     label: AMPK
-    id: ENSG00000132356
+    id: FPLX:AMPK
   direction: decrease
   context_id: ctx_beas2b
   comparison:
@@ -1225,7 +1225,7 @@ claims:
   object:
     kind: protein
     label: p-AMPK (Thr172)
-    id: ENSG00000132356
+    id: FPLX:AMPK
     form:
       modifications:
       - type: phosphorylation
@@ -1264,7 +1264,7 @@ claims:
   object:
     kind: protein
     label: p-AMPK (Thr172)
-    id: ENSG00000132356
+    id: FPLX:AMPK
     form:
       modifications:
       - type: phosphorylation
@@ -1303,7 +1303,7 @@ claims:
   object:
     kind: protein
     label: AMPK
-    id: ENSG00000132356
+    id: FPLX:AMPK
   direction: 'null'
   context_id: ctx_beas2b
   comparison:
@@ -1337,7 +1337,7 @@ claims:
   object:
     kind: protein
     label: p-AMPK (Thr172)
-    id: ENSG00000132356
+    id: FPLX:AMPK
     form:
       modifications:
       - type: phosphorylation

@@ -603,7 +603,7 @@ claims:
   object:
     kind: protein
     label: PI3K
-    id: ENSG00000145675
+    id: FPLX:PI3K
     form:
       modifications:
       - type: phosphorylation
@@ -1851,7 +1851,7 @@ claims:
   object:
     kind: protein
     label: PI3K
-    id: ENSG00000145675
+    id: FPLX:PI3K
     form:
       modifications:
       - type: phosphorylation
@@ -2114,7 +2114,7 @@ claims:
   object:
     kind: protein
     label: PI3K
-    id: ENSG00000145675
+    id: FPLX:PI3K
     form:
       modifications:
       - type: phosphorylation
@@ -2370,7 +2370,7 @@ claims:
   object:
     kind: protein
     label: PI3K
-    id: ENSG00000145675
+    id: FPLX:PI3K
     form:
       modifications:
       - type: phosphorylation
