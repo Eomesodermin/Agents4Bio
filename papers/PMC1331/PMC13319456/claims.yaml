@@ -1,0 +1,188 @@
+schema_version: "0.4"
+paper_id: "PMC13319456"
+claims:
+  - claim_id: PMC13319456.c01
+    subject: {action: other, entity: {kind: other, label: "cryopreservation of NK cells", description: "freezing primary human NK cells in CryoStor 10, FM-01 or FBS with 10% DMSO"}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "NK cell viability at 0 h post-thaw", unit: percent}
+    direction: decrease
+    context_id: ctx_nk
+    comparison: {type: two_group, comparator: {label: "fresh NK cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e01]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 1A", quote: "Compared with fresh cells, the viability of all cryopreserved groups declined significantly at 0 h post-thaw, and no significant differences in cell viability were observed among the three cryomedia (FM-01: 87.17% ±8.80%, FBS: 85.45% ±12.90%, CS10: 84.73% ±9.15%) (Fig."}
+  - claim_id: PMC13319456.c02
+    subject: {action: other, entity: {kind: other, label: "cryopreservation of NK cells", description: "freezing primary human NK cells in CryoStor 10, FM-01 or FBS with 10% DMSO"}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "NK cell cytotoxicity against tumour lines", unit: percent}
+    direction: decrease
+    context_id: ctx_nk
+    comparison: {type: two_group, comparator: {label: "fresh NK cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e02]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 1F-1H", quote: "Against both hematological and solid tumor cell lines, a consistent trend was observed: the cytotoxic activity of the three groups of cryopreserved cells was significantly lower than that of the fresh group, with FM-01 showing better cytotoxic effects than the other two groups (Fig."}
+  - claim_id: PMC13319456.c03
+    subject: {action: other, entity: {kind: other, label: "freeze-thaw of NK cells", description: "cryopreservation and thawing of primary human NK cells"}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "mitochondrial membrane potential (JC-1 ratio)"}
+    direction: decrease
+    context_id: ctx_nk
+    comparison: {type: two_group, comparator: {label: "fresh NK cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e03]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 2F", quote: "Our results revealed a significant decrease in the JC-1 ratio in NK cells after thawing compared to the fresh group, indicating a substantial reduction in MMP (Fig."}
+  - claim_id: PMC13319456.c04
+    subject: {action: treatment, entity: {kind: chemical, label: "Z-VAD-FMK or necrostatin-1"}, dose: {value: 50, unit: uM}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "NK cell recovery after cryopreservation", unit: percent}
+    direction: increase
+    context_id: ctx_nk
+    comparison: {type: two_group, comparator: {label: "FM-01 cryomedium without inhibitor"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e04]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 3A", quote: "Our results indicated that Disulfiram slightly improve recovery relative to the FM-01 control group, whereas supplementation with 50 μM Z-VAD-FMK (41.13 ± 1.493%) or NEC-1 (35.75 ± 2.363%) significantly enhanced recovery compared with the control (23.50 ± 1.000%) (Fig."}
+  - claim_id: PMC13319456.c05
+    subject: {action: treatment, entity: {kind: chemical, label: "necrostatin-1 plus Z-VAD-FMK"}, dose: {value: 50, unit: uM}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "NK cell killing of K562, Nalm-6 and SKOV3", unit: percent}
+    direction: increase
+    context_id: ctx_nk
+    comparison: {type: two_group, comparator: {label: "FM-01 cryomedium control"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e05]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 3J-3L", quote: "Furthermore, in serial killing assays using the Cellcyte X system, NK cells in the NZ group exhibited significantly enhanced killing of K562, Nalm-6, and SKOV3 tumor cells compared with the FM-01 control group (Fig."}
+  - claim_id: PMC13319456.c06
+    subject: {action: other, entity: {kind: other, label: "post-thaw centrifugation at increasing relative centrifugal force", description: "thawed NK cells spun at a range of centrifugation speeds before assay"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "NK cell death rate after thawing", unit: percent}
+    direction: increase
+    context_id: ctx_nk
+    comparison: {type: dose_response, dose: {label: "increasing relative centrifugal force"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e06]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 4A and 4B", quote: "The results demonstrated that as RCF increase, the cell death rate detected immediately after thawing rises, with apoptosis showing the most pronounced increases (Fig."}
+  - claim_id: PMC13319456.c07
+    subject: {action: other, entity: {kind: other, label: "post-thaw centrifugation at increasing relative centrifugal force", description: "thawed NK cells spun at a range of centrifugation speeds before LysoTracker Red staining"}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "LysoTracker Red fluorescence intensity"}
+    direction: decrease
+    context_id: ctx_nk
+    comparison: {type: dose_response, dose: {label: "increasing relative centrifugal force"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e07]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 4F", quote: "We also used LysoTracker Red dye to stain NK cells, which showed decreased fluorescence intensity under higher centrifugation parameters, further indicating aggravated lysosomal damage (Fig."}
+  - claim_id: PMC13319456.c08
+    subject: {action: treatment, entity: {kind: chemical, label: "L-leucyl-L-leucine methyl ester"}, dose: {value: 15, unit: uM}, time: {value: 30, unit: min}}
+    predicate: increases
+    object: {kind: protein, label: G3BP1, id: ENSG00000145907}
+    direction: increase
+    context_id: ctx_nk
+    comparison: {type: two_group, comparator: {label: "untreated cryopreserved NK cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e08]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 5E", quote: "For quantitative validation, flow cytometry results confirmed the expression of G3BP1 protein was significantly elevated (Fig."}
+    notes: "The authors read elevated G3BP1 as enhanced stress granule formation."
+  - claim_id: PMC13319456.c09
+    subject: {action: treatment, entity: {kind: chemical, label: "L-leucyl-L-leucine methyl ester"}, dose: {value: 15, unit: uM}, time: {value: 30, unit: min}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "NK cell killing of K562, Nalm-6 and SKOV3", unit: percent}
+    direction: increase
+    context_id: ctx_nk
+    comparison: {type: two_group, comparator: {label: "untreated cryopreserved NK cells"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 5I-5K", quote: "Finally, the cytotoxic activity of both LLOMe-pretreated and untreated NK cells was assessed in killing assays using three tumor cell lines K562, Nalm-6 and SKOV3 as targets, LLOMe-pretreated NK cells displayed markedly enhanced cytotoxic efficiency (Fig."}
+  - claim_id: PMC13319456.c10
+    subject: {action: treatment, entity: {kind: chemical, label: "ISRIB"}, dose: {value: 1, unit: uM}, time: {value: 1, unit: h}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "NK cell recovery after cryopreservation", unit: percent}
+    direction: decrease
+    context_id: ctx_nk
+    comparison: {type: two_group, comparator: {label: "LLOMe pretreatment without ISRIB"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e10]
+    conditions: [{role: with, entity: {action: treatment, entity: {kind: chemical, label: "L-leucyl-L-leucine methyl ester"}}}]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 6F-6H", quote: "Pretreating NK cells with ISRIB prior to cryopreservation suppressed SG formation and reversed the beneficial impact of LLOMe, leading to a reduced recovery rate and elevated levels of cell death (Fig."}
+  - claim_id: PMC13319456.c11
+    subject: {action: treatment, entity: {kind: other, label: "LLOMe-pretreated or inhibitor-supplemented cryopreserved NK cells", description: "cryopreserved NK cells given to K562-luciferase-bearing NCG mice"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "tumour control and survival of leukaemia-bearing mice"}
+    direction: increase
+    context_id: ctx_mouse
+    comparison: {type: two_group, comparator: {label: "FM-01 or CS10 cryopreserved NK cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e11]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 7B-7E", quote: "The LLOMe and NZ group cryopreserved NK cells achieved significantly improved tumor control, expansion in the peripheral blood, and survival compared to FM-01 and CS10 cryopreserved NK cells (Fig."}
+    notes: "Median survival was 40.5 days for the NZ group and 42.5 days for the LLOMe group versus 28.5 days (FM-01) and 29.5 days (CS10)."
+  - claim_id: PMC13319456.c12
+    subject: {action: other, entity: {kind: other, label: "freeze-thaw of NK cells", description: "cryopreservation and thawing of primary human NK cells"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "caspase-3/7 activation signal"}
+    direction: increase
+    context_id: ctx_nk
+    comparison: {type: two_group, comparator: {label: "fresh NK cells"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e03]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 2G", quote: "Freeze-thawed NK cells also showed a marked increase in activation signal from CellEvent™ Caspase-3/7 (Fig."}
+  - claim_id: PMC13319456.c13
+    subject: {action: treatment, entity: {kind: chemical, label: "Z-VAD-FMK or necrostatin-1"}, dose: {value: 50, unit: uM}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "caspase-3/7 activity in thawed NK cells"}
+    direction: decrease
+    context_id: ctx_nk
+    comparison: {type: two_group, comparator: {label: "FM-01 cryomedium control"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e04]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 3E", quote: "Flow cytometry analysis revealed that caspase-3/7 activity was significantly reduced in the three inhibitor-treated groups compared to the FM-01 control group (Fig."}
