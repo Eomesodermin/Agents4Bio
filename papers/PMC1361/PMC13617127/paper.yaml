@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13617127"
+kind: research
+pmid: "42807502"
+pmcid: "PMC13617127"
+doi: "10.3389/fimmu.2026.1889149"
+title: "Disease-modifying therapies are associated with improved olfactory function via NK cell- microbiota interactions in multiple sclerosis"
+year: 2026
+journal: "Frontiers in Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
