@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13396887"
+kind: research
+pmid: "42499540"
+pmcid: "PMC13396887"
+doi: "10.1002/cti2.70116"
+title: "High IL‐10 levels during CRS are negatively associated with NK‐cell recovery after CAR‐T cell therapy"
+year: 2026
+journal: "Clinical & Translational Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
