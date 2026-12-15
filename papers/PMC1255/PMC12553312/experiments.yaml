@@ -1,0 +1,61 @@
+schema_version: "0.4"
+paper_id: "PMC12553312"
+models: []
+contexts:
+  - context_id: ctx_pca
+    taxon: "NCBITaxon:9606"
+    anatomy: [{kind: anatomy, id: "UBERON:0000178", label: blood}]
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: human_in_vivo
+    sex: male
+    age_or_stage: adult
+    disease_state: {kind: disease, id: "MONDO:0008315", label: prostate cancer}
+experiments:
+  - experiment_id: e01
+    locator: "Table 2"
+    assay: "UNRESOLVED:whole blood interferon-gamma release assay for NK cell activity"
+    design: cross_sectional
+    context_id: ctx_pca
+    reported_n: 150
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: e02
+    locator: "Figure 2"
+    assay: "UNRESOLVED:whole blood interferon-gamma release assay for NK cell activity"
+    design: prospective_cohort
+    context_id: ctx_pca
+    reported_n: 150
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: e03
+    locator: "Figure 3"
+    assay: "UNRESOLVED:whole blood interferon-gamma release assay for NK cell activity"
+    design: prospective_cohort
+    context_id: ctx_pca
+    reported_n: 150
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: e04
+    locator: "Figure 4"
+    assay: "UNRESOLVED:whole blood interferon-gamma release assay for NK cell activity"
+    design: prospective_cohort
+    context_id: ctx_pca
+    reported_n: 114
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: e05
+    locator: "Figure 5"
+    assay: "UNRESOLVED:whole blood interferon-gamma release assay for NK cell activity"
+    design: case_series
+    context_id: ctx_pca
+    reported_n: 6
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: e06
+    locator: "Figure 1"
+    assay: "UNRESOLVED:scheduled serial blood sampling for NK cell activity and PSA"
+    design: prospective_cohort
+    context_id: ctx_pca
+    reported_n: 150
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
