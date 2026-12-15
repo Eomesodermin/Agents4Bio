@@ -2300,6 +2300,26 @@ def _check_entity_in_registry(
         ]
     if override_err:
         return [override_err]
+    if strict_unresolved and kind in GENE_KINDS and term.get("type") == "gene":
+        label = entity.get("label")
+        if isinstance(label, str) and hasattr(reg, "complex_standin_matches"):
+            cpx_matches = reg.complex_standin_matches(label, term)
+            if cpx_matches:
+                ids_text = ", ".join(repr(t["id"]) for t in cpx_matches[:5])
+                if kind == "protein":
+                    guidance = (
+                        "use a complex/family id (FPLX:/CPX-) or kind 'complex' "
+                        "(or name the specific subunit gene)"
+                    )
+                else:
+                    guidance = (
+                        "use kind 'complex' (with CPX-/FPLX:/GO: or no id if uncatalogued) "
+                        "or kind 'protein' with a complex id (FPLX:/CPX-), or name the specific subunit gene"
+                    )
+                return [
+                    f"{path_str}.id: {tid!r} ({term.get('name')}) is a single-gene stand-in "
+                    f"for multi-subunit complex {label!r} ({ids_text}); {guidance}"
+                ]
     return []
 
 

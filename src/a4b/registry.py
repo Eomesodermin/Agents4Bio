@@ -1240,6 +1240,9 @@ class Registry:
         self._taxonomy_loaded_cache: bool | None = None
         self._has_term_parents_table_cache: bool | None = None
         self._data_transformation_ids_cache: frozenset[str] | None = None
+        self._go_complex_ids_cache: frozenset[str] | None = None
+        self._complex_human_members_cache: collections.OrderedDict[str, frozenset[str]] = collections.OrderedDict()
+        self._gene_human_orthologs_cache: collections.OrderedDict[str, frozenset[str]] = collections.OrderedDict()
         self.v1_snapshot_sha256 = v1_sha256
         self._label_conflicts = {
             tid for tid, t in self._seed.items()
@@ -1278,6 +1281,9 @@ class Registry:
         self._curated_synonyms_cache = None
         self._has_term_parents_table_cache = None
         self._data_transformation_ids_cache = None
+        self._go_complex_ids_cache = None
+        self._complex_human_members_cache.clear()
+        self._gene_human_orthologs_cache.clear()
         self._mondo_exact_synonyms_cache = None
         self._viridiplantae_ranges_cache = _UNSET
         self._has_taxon_parent_edges_cache = None
@@ -1812,6 +1818,208 @@ class Registry:
             dt_ids -= _walk_desc("OBI:0000070")
         self._data_transformation_ids_cache = frozenset(dt_ids)
         return self._data_transformation_ids_cache
+
+    def _go_complex_ids(self) -> frozenset[str]:
+        """Return GO:0032991 protein-containing complex is_a descendants and '<name> complex' CC terms."""
+        if self._go_complex_ids_cache is not None:
+            return self._go_complex_ids_cache
+        found: set[str] = set()
+        if self._has_term_parents_table():
+            seen = {"GO:0032991"}
+            frontier = ["GO:0032991"]
+            while frontier:
+                nxt: list[str] = []
+                for i in range(0, len(frontier), 400):
+                    chunk = frontier[i : i + 400]
+                    marks = ",".join("?" * len(chunk))
+                    for (cid,) in self._db.execute(
+                        f"SELECT child_id FROM term_parents WHERE parent_id IN ({marks}) AND relation = 'is_a'",
+                        chunk,
+                    ):
+                        if cid.startswith("GO:") and cid not in seen:
+                            seen.add(cid)
+                            nxt.append(cid)
+                frontier = nxt
+            if self._db.execute("SELECT 1 FROM terms WHERE id = 'GO:0032991'").fetchone() is not None:
+                found.update(seen)
+        for (cid,) in self._db.execute(
+            "SELECT id FROM terms WHERE type = 'cellular_component' "
+            "AND LOWER(json_extract(record, '$.name')) LIKE '% complex'"
+        ):
+            found.add(cid)
+        self._go_complex_ids_cache = frozenset(found)
+        return self._go_complex_ids_cache
+
+    def _complex_human_member_ids(self, complex_id: str) -> frozenset[str]:
+        """Return distinct gene IDs recorded as members of complex_id (ignoring licence layers)."""
+        cache = self._complex_human_members_cache
+        if complex_id in cache:
+            cache.move_to_end(complex_id)
+            return cache[complex_id]
+        if not self._has_table("set_members"):
+            return frozenset()
+        if complex_id.startswith("GO:") and self._has_term_parents_table():
+            rows = self._db.execute(
+                "WITH RECURSIVE go_desc(id) AS ("
+                "  SELECT ? "
+                "  UNION "
+                "  SELECT tp.child_id FROM term_parents tp JOIN go_desc d ON tp.parent_id = d.id "
+                "  WHERE tp.child_id LIKE 'GO:%' AND tp.relation IN ('is_a', 'part_of')"
+                ") "
+                "SELECT DISTINCT sm.gene_id FROM set_members sm "
+                "JOIN go_desc d ON sm.set_id = d.id "
+                "WHERE d.id = ? OR sm.member_role = 'annotated_gene'",
+                [complex_id, complex_id],
+            ).fetchall()
+        else:
+            rows = self._db.execute(
+                "SELECT DISTINCT gene_id FROM set_members WHERE set_id = ?",
+                [complex_id],
+            ).fetchall()
+        members = frozenset(r[0] for r in rows if r[0])
+        cache[complex_id] = members
+        if len(cache) > self._LOOKUP_CACHE_MAXSIZE:
+            cache.popitem(last=False)
+        return members
+
+    def _gene_human_ortholog_ids(self, gene_id: str) -> frozenset[str]:
+        """Return reference human ortholog gene IDs for a non-human gene ID."""
+        cache = self._gene_human_orthologs_cache
+        if gene_id in cache:
+            cache.move_to_end(gene_id)
+            return cache[gene_id]
+        if not self._has_table("orthologs"):
+            return frozenset()
+        rows = self._db.execute(
+            "SELECT DISTINCT human_gene FROM orthologs WHERE gene = ?",
+            [gene_id],
+        ).fetchall()
+        orths = frozenset(r[0] for r in rows if r[0])
+        cache[gene_id] = orths
+        if len(cache) > self._LOOKUP_CACHE_MAXSIZE:
+            cache.popitem(last=False)
+        return orths
+
+    _COMPLEX_PTM_PREFIX_RE = re.compile(
+        r"^(?:p-|phospho[-\s]+|dephospho[-\s]+|total\s+|cleaved[-\s]+|active\s+|acetyl(?:ated)?[-\s]+)+",
+        re.IGNORECASE,
+    )
+    _COMPLEX_REL_TOTAL_RE = re.compile(r"\s+relative\s+to\s+total\b.*$", re.IGNORECASE)
+    _COMPLEX_PTM_SITE_PAREN_RE = re.compile(
+        r"\s*\(\s*(?:(?:p-)?(?:Ser|Thr|Tyr|Lys|Arg|His|Cys|Asp|Glu|Asn|Gln|Met|Ala|Gly|Val|Leu|Ile|Phe|Trp|Pro|[STYKR])"
+        r"\d+(?:\s*[/,]\s*(?:Ser|Thr|Tyr|[STYKR])?\d+)*)\s*\)\s*$",
+        re.IGNORECASE,
+    )
+
+    def complex_standin_matches(self, label: str, gene_term: Mapping[str, Any]) -> list[dict[str, Any]]:
+        """Return multi-subunit complex terms when ``label`` names a complex but ``gene_term`` is a single gene."""
+        gene_id = str(gene_term.get("id") or "")
+        if not gene_id or gene_term.get("type") != "gene":
+            return []
+        clean = normalize_primary_label(label)
+        if not clean:
+            return []
+
+        base_cands = [clean]
+        stripped_rel = self._COMPLEX_REL_TOTAL_RE.sub("", clean).strip()
+        if stripped_rel and stripped_rel not in base_cands:
+            base_cands.append(stripped_rel)
+        if "/" in clean:
+            parts = [p.strip() for p in clean.split("/", 1)]
+            if len(parts) == 2 and parts[0] and parts[1]:
+                a = self._COMPLEX_PTM_PREFIX_RE.sub("", self._COMPLEX_PTM_SITE_PAREN_RE.sub("", parts[0]).strip()).strip()
+                b = self._COMPLEX_PTM_PREFIX_RE.sub("", self._COMPLEX_PTM_SITE_PAREN_RE.sub("", parts[1]).strip()).strip()
+                if a and a.casefold() == b.casefold() and a not in base_cands:
+                    base_cands.append(a)
+        for base in list(base_cands):
+            stripped_site = self._COMPLEX_PTM_SITE_PAREN_RE.sub("", base).strip()
+            if stripped_site and stripped_site not in base_cands:
+                base_cands.append(stripped_site)
+        for base in list(base_cands):
+            stripped_pfx = self._COMPLEX_PTM_PREFIX_RE.sub("", base).strip()
+            if stripped_pfx and stripped_pfx not in base_cands:
+                base_cands.append(stripped_pfx)
+
+        base_keys = {c.casefold() for c in base_cands if c}
+        gene_prim = normalize_primary_label(str(gene_term.get("name") or "")).casefold()
+        if gene_prim and gene_prim in base_keys:
+            return []
+
+        search_cands = list(base_cands)
+        for c in base_cands:
+            if c.casefold().endswith(" complex"):
+                stem = c[: -len(" complex")].strip()
+                if stem and stem not in search_cands:
+                    search_cands.append(stem)
+
+        search_keys = {c.casefold() for c in search_cands if c}
+        sql_keys = sorted(
+            {k for c in search_cands for k in (c.lower(), c.casefold()) if k}
+            | {" ".join(label.split()).lower()}
+        )
+        if not sql_keys:
+            return []
+
+        marks = ",".join("?" * len(sql_keys))
+        candidate_ids = [
+            tid
+            for (tid,) in self._db.execute(
+                f"SELECT DISTINCT t.id FROM keys k JOIN terms t ON t.seq = k.seq "
+                f"WHERE k.key IN ({marks}) AND k.rank <= ? AND t.type IN ('complex', 'cellular_component') "
+                f"ORDER BY t.id",
+                [*sql_keys, EXACT_SYNONYM],
+            )
+        ]
+        for tid, sterm in self._seed.items():
+            if sterm.get("type") in ("complex", "cellular_component") and tid not in candidate_ids:
+                names = [sterm.get("name"), *(sterm.get("synonyms") or ())]
+                if any(isinstance(n, str) and normalize_primary_label(n).casefold() in search_keys for n in names):
+                    candidate_ids.append(tid)
+        if not candidate_ids:
+            return []
+
+        go_complexes: frozenset[str] | None = None
+        gene_orths: frozenset[str] | None = None
+        matches: list[tuple[int, int, str, dict[str, Any]]] = []
+        for cid in candidate_ids:
+            if cid in self._label_conflicts and cid not in self._seed:
+                continue
+            c_term = self.get(cid)
+            if c_term is None or c_term.get("obsolete"):
+                continue
+            c_type = c_term.get("type")
+            if c_type == "cellular_component":
+                if go_complexes is None:
+                    go_complexes = self._go_complex_ids()
+                if cid not in go_complexes:
+                    continue
+            elif c_type != "complex":
+                continue
+
+            c_prim = normalize_primary_label(str(c_term.get("name") or "")).casefold()
+            is_prim = bool(c_prim and c_prim in search_keys)
+            is_syn = any(
+                isinstance(s, str) and normalize_primary_label(s).casefold() in search_keys
+                for s in (c_term.get("synonyms") or ())
+            )
+            if not (is_prim or is_syn):
+                continue
+
+            members = self._complex_human_member_ids(cid)
+            if len(members) < 2:
+                continue
+            is_member = gene_id in members
+            if not is_member:
+                if gene_orths is None:
+                    gene_orths = self._gene_human_ortholog_ids(gene_id)
+                is_member = bool(gene_orths & members)
+            if not (is_member or is_prim):
+                continue
+
+            matches.append((0 if c_type == "complex" else 1, 0 if is_prim else 1, cid, c_term))
+
+        matches.sort(key=lambda item: (item[0], item[1], item[2]))
+        return [item[3] for item in matches]
 
     def _assay_source_tier(self, term_id: str, term_type: str | None = None) -> int:
         """Rank canonical wet-lab OBI/EFO assays (0) ahead of OBI:0200000 data transformations (1) and CHMO/STATO/NCIT (2)."""
