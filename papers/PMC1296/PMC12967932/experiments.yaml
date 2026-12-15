@@ -1,0 +1,264 @@
+schema_version: "0.4"
+paper_id: "PMC12967932"
+models:
+  - model_id: m_shSTING
+    taxon: "NCBITaxon:9606"
+    perturbations:
+      - {action: knockdown, entity: {kind: gene, label: STING1, id: ENSG00000184584}}
+    delivery: {mode: in_culture}
+    models_disease:
+      - {disease: {kind: disease, label: acute myeloid leukemia, id: "MONDO:0018874"}, quote: "Human NK92 MI cells and human acute myeloid leukemia (AML) cell line HL60 were obtained from Shanghai Institute of Biochemistry and Cell Biology, Chinese Academy of Sciences (Shanghai, China); human AML cell lines KG-1α and Kasumi-1 were purchased from ATCC (American Type Culture Collection) (Manassas, VA)."}
+  - model_id: m_shIRF3
+    taxon: "NCBITaxon:9606"
+    perturbations:
+      - {action: knockdown, entity: {kind: gene, label: IRF3, id: ENSG00000126456}}
+    delivery: {mode: in_culture}
+    models_disease:
+      - {disease: {kind: disease, label: acute myeloid leukemia, id: "MONDO:0018874"}, quote: "Human NK92 MI cells and human acute myeloid leukemia (AML) cell line HL60 were obtained from Shanghai Institute of Biochemistry and Cell Biology, Chinese Academy of Sciences (Shanghai, China); human AML cell lines KG-1α and Kasumi-1 were purchased from ATCC (American Type Culture Collection) (Manassas, VA)."}
+contexts:
+  - context_id: ctx_pat_bm
+    taxon: "NCBITaxon:9606"
+    anatomy: [{kind: anatomy, label: bone marrow, id: "UBERON:0002371"}]
+    cell_type: []
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: {kind: disease, label: acute myeloid leukemia, id: "MONDO:0018874"}
+  - context_id: ctx_pat_pub
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: acute myeloid leukemia, id: "MONDO:0018874"}
+  - context_id: ctx_lsc
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    cell_line: {kind: cell_line, label: "KG-1a-derived CD34+CD38- leukemia stem cells"}
+    sex: not_reported
+    age_or_stage: not_reported
+  - context_id: ctx_shSTING
+    taxon: "NCBITaxon:9606"
+    model_id: m_shSTING
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    cell_line: {kind: cell_line, label: "KG-1a-derived CD34+CD38- leukemia stem cells"}
+    sex: not_reported
+    age_or_stage: not_reported
+  - context_id: ctx_shIRF3
+    taxon: "NCBITaxon:9606"
+    model_id: m_shIRF3
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    cell_line: {kind: cell_line, label: "KG-1a-derived CD34+CD38- leukemia stem cells"}
+    sex: not_reported
+    age_or_stage: not_reported
+  - context_id: ctx_prim_lsc
+    taxon: "NCBITaxon:9606"
+    anatomy: [{kind: anatomy, label: bone marrow, id: "UBERON:0002371"}]
+    cell_type: []
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: {kind: disease, label: acute myeloid leukemia, id: "MONDO:0018874"}
+  - context_id: ctx_donor_cells
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: null
+  - context_id: ctx_hek
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    cell_line: {kind: cell_line, label: HEK293T, id: "CVCL_0063"}
+    sex: not_reported
+    age_or_stage: not_reported
+experiments:
+  - experiment_id: e01
+    locator: "Figures 1A, B"
+    assay: "OBI:0000916"
+    design: cross_sectional
+    context_id: ctx_pat_bm
+    reported_n: "not reported"
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: e02
+    locator: "Figures 1C-G"
+    assay: "UNRESOLVED:Kaplan-Meier overall survival analysis"
+    design: retrospective_cohort
+    context_id: ctx_pat_pub
+    reported_n: "not reported"
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+    datasets:
+      - {use: reused, described_as: "Kaplan Meier plotter AML overall survival data from TCGA", source_kind: web_tool, locatable: false}
+  - experiment_id: e03
+    locator: "Figure 2A"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lsc
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+  - experiment_id: e04
+    locator: "Figures 2B, C"
+    assay: "UNRESOLVED:lactate dehydrogenase release cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lsc
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable: {action: other, entity: {kind: protein, label: KLRK1, id: ENSG00000213809}, detail: "antibody blockade of the NKG2D receptor on NK92 MI effector cells", delivery: {mode: in_culture}}
+  - experiment_id: e05
+    locator: "Figure 3A"
+    assay: "UNRESOLVED:quantitative real-time RT-PCR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lsc
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable: {action: treatment, entity: {kind: chemical, label: talazoparib tosylate}, time: {value: 24, unit: hours}, delivery: {mode: in_culture}}
+  - experiment_id: e06
+    locator: "Figure 3B"
+    assay: "UNRESOLVED:quantitative real-time RT-PCR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_prim_lsc
+    reported_n: 4
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+    variable: {action: treatment, entity: {kind: chemical, label: talazoparib tosylate}, dose: {value: 1, unit: uM}, time: {value: 24, unit: hours}, delivery: {mode: in_culture}}
+  - experiment_id: e07
+    locator: "Figure 3C"
+    assay: "UNRESOLVED:lactate dehydrogenase release cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lsc
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable: {action: treatment, entity: {kind: chemical, label: talazoparib tosylate}, dose: {value: 1, unit: uM}, time: {value: 24, unit: hours}, delivery: {mode: in_culture}}
+  - experiment_id: e08
+    locator: "Figure 3D"
+    assay: "UNRESOLVED:gene expression microarray"
+    design: in_silico_reanalysis
+    context_id: ctx_pat_pub
+    reported_n: "not reported"
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE127200"}
+    datasets:
+      - {dataset_id: "GSE127200", repository: "GEO", use: reused, described_as: "AML patient microarray data set used for PARP1-NKG2D ligand correlation", source_kind: repository, locatable: true}
+  - experiment_id: e09
+    locator: "Figure 3E"
+    assay: "UNRESOLVED:quantitative real-time RT-PCR"
+    design: cross_sectional
+    context_id: ctx_pat_bm
+    reported_n: 19
+    reported_unit: patient
+    data_availability: {kind: supplementary_table, accession_or_file: "Supplementary Table S1"}
+  - experiment_id: e10
+    locator: "Figures 3F, G"
+    assay: "OBI:0000854"
+    design: case_control
+    context_id: ctx_donor_cells
+    reported_n: 5
+    reported_unit: donor
+    data_availability: {kind: not_deposited}
+  - experiment_id: e11
+    locator: "Figure 3H"
+    assay: "UNRESOLVED:Kaplan-Meier overall survival analysis"
+    design: retrospective_cohort
+    context_id: ctx_pat_pub
+    reported_n: "not reported"
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+    datasets:
+      - {use: reused, described_as: "UALCAN AML patient survival data stratified by PARP1 expression", source_kind: web_tool, locatable: false}
+  - experiment_id: e12
+    locator: "Figure 4B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lsc
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable: {action: knockdown, entity: {kind: gene, label: PARP1, id: ENSG00000143799}, detail: "stable shRNA knockdown of PARP1", delivery: {mode: in_culture}}
+  - experiment_id: e13
+    locator: "Figure 4C"
+    assay: "EFO:0022944"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lsc
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable: {action: treatment, entity: {kind: chemical, label: talazoparib tosylate}, dose: {value: 1, unit: uM}, time: {value: 6, unit: hours}, delivery: {mode: in_culture}}
+  - experiment_id: e14
+    locator: "Figures 4D, E"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lsc
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable: {action: treatment, entity: {kind: chemical, label: talazoparib tosylate}, dose: {value: 1, unit: uM}, time: {value: 6, unit: hours}, delivery: {mode: in_culture}}
+  - experiment_id: e15
+    locator: "Figure 4F"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lsc
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable: {action: treatment, entity: {kind: chemical, label: CGK733}, detail: "ATM inhibitor co-treatment with PARP inhibitor", dose: {value: 1, unit: uM}, time: {value: 6, unit: hours}, delivery: {mode: in_culture}}
+  - experiment_id: e16
+    locator: "Figures 5A, B"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lsc
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable: {action: treatment, entity: {kind: chemical, label: talazoparib tosylate}, dose: {value: 1, unit: uM}, time: {value: 6, unit: hours}, delivery: {mode: in_culture}}
+  - experiment_id: e17
+    locator: "Figure 5C"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_prim_lsc
+    reported_n: 4
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+    variable: {action: treatment, entity: {kind: chemical, label: talazoparib tosylate}, dose: {value: 1, unit: uM}, time: {value: 6, unit: hours}, delivery: {mode: in_culture}}
+  - experiment_id: e18
+    locator: "Figure 5F"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_shSTING
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable: {action: treatment, entity: {kind: chemical, label: talazoparib tosylate}, dose: {value: 1, unit: uM}, time: {value: 6, unit: hours}, delivery: {mode: in_culture}}
+  - experiment_id: e19
+    locator: "Figure 5G"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_shIRF3
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable: {action: treatment, entity: {kind: chemical, label: talazoparib tosylate}, dose: {value: 1, unit: uM}, time: {value: 6, unit: hours}, delivery: {mode: in_culture}}
+  - experiment_id: e20
+    locator: "Figure 5H"
+    assay: "OBI:0002082"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable: {action: overexpression, entity: {kind: gene, label: IRF3, id: ENSG00000126456}, detail: "constitutively active IRF3/5D expression plasmid", delivery: {mode: in_culture}}
