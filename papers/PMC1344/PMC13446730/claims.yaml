@@ -1,0 +1,602 @@
+schema_version: '0.4'
+paper_id: PMC13446730
+claims:
+- claim_id: PMC13446730.c01
+  subject:
+    kind: gene
+    id: ENSMUSG00000055170
+    label: Ifng
+  predicate: differs_between
+  object:
+    kind: other
+    label: subcutaneous Bl-Eng2 vaccination
+    description: mice vaccinated subcutaneously with Blastomyces endoglucanase 2, the route that confers resistance
+  direction: increase
+  context_id: ctx_wt_bl
+  comparison:
+    type: two_group
+    comparator:
+      label: intranasally vaccinated mice
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e01
+  notes: Single-cell RNA sequencing of Bl-Eng2 tetramer-positive T cells; the authors give no test or p value for this comparison
+    in the text.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 1A
+    quote: We observed that the percentage of tetramer+ T cells expressing IFNγ is higher in SC vaccinated mice than in IN
+      vaccinated mice (Fig 1A), underscoring IFNγ as a correlate of resistance [10].
+- claim_id: PMC13446730.c02
+  subject:
+    kind: gene
+    id: ENSMUSG00000025929
+    label: Il17a
+  predicate: differs_between
+  object:
+    kind: other
+    label: intranasal Bl-Eng2 vaccination
+    description: mice vaccinated intranasally with Blastomyces endoglucanase 2, the route that does not confer resistance
+  direction: increase
+  context_id: ctx_wt_bl
+  comparison:
+    type: two_group
+    comparator:
+      label: subcutaneously vaccinated mice
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e01
+  notes: The authors call this result surprising, since the intranasal route is the non-protective one.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 1A
+    quote: Surprisingly, IL-17 expressing T cells were more abundant in IN vaccinated mice.
+- claim_id: PMC13446730.c03
+  subject:
+    kind: gene
+    id: ENSMUSG00000004612
+    label: Nkg7
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000545
+    label: T-helper 1 cell
+  direction: present
+  context_id: ctx_wt_bl
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e01
+  notes: Across 16 single-cell clusters Nkg7 tracked with interferon-gamma expression and was found mainly in subcutaneously
+    vaccinated mice, in NK-like Th1 cells, type 1 interferon signature cells and clusters 1, 3, 4 and 5 of the Th1/Th17 spectrum.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 1B
+    quote: Among16 distinct clusters of cells, NKG7 was expressed mainly in SC vaccinated mice by T cells that expressed IFN-γ,
+      e.g., NK-like Th1 cells (nTh1 cells), type1 interferon signature (Tis) cells, and clusters 1, 3, 4 and 5 of the Th1/Th17
+      cell spectrum (Fig 1B) [10].
+- claim_id: PMC13446730.c04
+  subject:
+    kind: gene
+    id: ENSMUSG00000004612
+    label: Nkg7
+  predicate: differs_between
+  object:
+    kind: other
+    label: Bl-Eng2 tetramer-positive CD4 T cells
+    description: vaccine-antigen-specific tetramer-positive lung CD4-positive T cells from reporter mice
+  direction: increase
+  context_id: ctx_rep_bl
+  comparison:
+    type: two_group
+    comparator:
+      label: total CD4-positive T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read out as the frequency of membrane reporter-positive cells in NKG7-cre by mTmG mice vaccinated with GCP-Bl-Eng2;
+    dot plots concatenate 5 mice per group from two independent experiments, two-way ANOVA against all other groups.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 1C
+    quote: Tetramer+ T cells showed elevated NKG7, denoted by increased frequency of reporter+ cells vs.
+- claim_id: PMC13446730.c05
+  subject:
+    kind: gene
+    id: ENSMUSG00000055170
+    label: Ifng
+  predicate: differs_between
+  object:
+    kind: other
+    label: NKG7 reporter-positive CD4 T cells
+    description: lung CD4-positive T cells marked by the NKG7 reporter after GCP-Bl-Eng2 vaccination and challenge
+  direction: increase
+  context_id: ctx_rep_bl
+  comparison:
+    type: two_group
+    comparator:
+      label: reporter-negative and total CD4-positive T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: 'The converse of the previous claim: interferon-gamma production concentrates in the cells that have expressed Nkg7.'
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 1D
+    quote: Likewise, the frequency of IFNγ+ T cells was increased among NKG7 reporter+ cells compared to reporter- T cells
+      and total CD4+ T cells (Fig 1D).
+- claim_id: PMC13446730.c06
+  subject:
+    kind: gene
+    id: ENSMUSG00000055170
+    label: Ifng
+  predicate: differs_between
+  object:
+    kind: other
+    label: NKG7 reporter-positive memory CD4 T cells
+    description: lung CD4-positive T cells marked by the NKG7 reporter six months after vaccination with attenuated Coccidioides
+      posadasii spores
+  direction: increase
+  context_id: ctx_rep_cocci
+  comparison:
+    type: two_group
+    comparator:
+      label: total CD4-positive T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e03
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: about 3-fold higher frequency
+  notes: Shows the link holds for a large polyclonal memory population recalled six months after vaccination, not only for
+    the narrow Bl-Eng2-specific effector population. The authors report the same roughly threefold difference in a Histoplasma
+    model in S2 Fig.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 1E
+    quote: In the Coccidioides model, NKG7+ reporter T cells expressed IFNγ at ≈3-fold higher frequency than total CD4+ T
+      cells (Figs 1E, S1D).
+- claim_id: PMC13446730.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung colony forming units after challenge
+  direction: increase
+  context_id: ctx_ko_bl
+  comparison:
+    type: two_group
+    comparator:
+      label: vaccinated wild-type controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: several log10 higher
+  notes: Global Nkg7-null mice vaccinated with GCP-Bl-Eng2 and challenged with wild-type Blastomyces dermatitidis yeast; at
+    least 10 mice per group, two-tailed Mann-Whitney test. The same sentence covers the Coccidioides arm in Fig 2B.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 2A
+    quote: CFU values were several logs higher in vaccinated NKG7-/- than controls (Fig 2A,2B).
+- claim_id: PMC13446730.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung colony forming units after challenge
+  direction: increase
+  context_id: ctx_ko_cocci
+  comparison:
+    type: two_group
+    comparator:
+      label: vaccinated wild-type controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: several log10 higher
+  notes: The Coccidioides posadasii arm of the same experiment, with vaccination by attenuated Delta-cps1 spores and challenge
+    with wild-type arthroconidia.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 2B
+    quote: CFU values were several logs higher in vaccinated NKG7-/- than controls (Fig 2A,2B).
+- claim_id: PMC13446730.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-positive lung CD4 T cells
+  direction: decrease
+  context_id: ctx_rag_transfer
+  comparison:
+    type: two_group
+    comparator:
+      label: control-edited NKG7-positive T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e06
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: 70 per cent fewer IFN-gamma-positive cells
+  notes: CRISPR editing of Nkg7 in naive CD4-positive T cells gave at least 63.3 per cent cleavage (Fig 2C); edited or control
+    cells were transferred into Rag1-null mice vaccinated with attenuated BAD1-null yeast, so the T cell population is polyclonal.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 2D
+    quote: Among vaccine-induced CD4+ T cells recruited to lungs after challenge, editing of NKG7 (Fig 2D) reduced IFNγ+ cells
+      by 70%.
+- claim_id: PMC13446730.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: survival after fungal challenge
+  direction: decrease
+  context_id: ctx_rag_transfer
+  comparison:
+    type: survival
+    comparator:
+      label: recipients of control-edited NKG7-positive T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e07
+  notes: Recipients of NKG7-negative T cells died as quickly as unvaccinated susceptible mice, so loss of Nkg7 in the transferred
+    T cells removed the benefit of vaccination entirely. Five mice per group in a single experiment.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 2E
+    quote: Vaccinated mice that received NKG7-negative T cells also died much faster after challenge than mice that received
+      NKG7-positive T cells (Fig 2E).
+- claim_id: PMC13446730.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung colony forming units after challenge
+  direction: increase
+  context_id: ctx_rag_transfer
+  comparison:
+    type: two_group
+    comparator:
+      label: recipients of control-edited NKG7-positive T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e08
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Lung burden at day 7 after challenge, 5 mice per group, single experiment.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 2F
+    quote: NKG7-negative recipients also showed significantly more lung CFU (Fig 2F) than NKG7-positive controls.
+- claim_id: PMC13446730.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-positive lung CD4 T cells
+  direction: decrease
+  context_id: ctx_cond_cocci
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4-CreERT2-negative floxed controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e09
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Tamoxifen-induced deletion of Nkg7 in CD4-positive T cells of mice vaccinated with GCP-Cp-Eng2; western blot in Fig
+    3A confirms loss of NKG7 protein in splenic CD4 T cells.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 3C, Fig 3D
+    quote: Moreover, the frequency of IFNγ+ T cells was sharply reduced in the mice that lacked NKG7 expression in CD4+ T
+      cells compared to controls (Fig 3C, 3D).
+- claim_id: PMC13446730.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: expansion of tetramer-positive and IL-17-producing T cells
+  direction: 'null'
+  context_id: ctx_cond_cocci
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4-CreERT2-negative floxed controls
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e09
+  notes: 'The defect is specific to Th1 differentiation: antigen-specific expansion and the Th17 arm are unchanged in the
+    Coccidioides vaccination model.'
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 3B, Fig 3C, Fig 3D
+    quote: Despite this defect in Th1 cell differentiation, the expansion of tetramer+ (Figs 3B, S4B) and IL-17 producing
+      T cells was similar in T cells lacking NKG7 compared to controls (Fig 3C, 3D).
+- claim_id: PMC13446730.c14
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung colony forming units after challenge
+  direction: increase
+  context_id: ctx_cond_cocci
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4-CreERT2-negative floxed controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Lung burden at day 6 after challenge, 5 mice per group, two-tailed Mann-Whitney test.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 3E
+    quote: Vaccinated mice with NKG7-deficient T cells had higher lung CFU than those with NKG7-sufficient T cells (Fig 3E).
+- claim_id: PMC13446730.c15
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-positive memory CD4 T cells
+  direction: decrease
+  context_id: ctx_cond_bl_memory
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4-CreERT2-negative floxed controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e11
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Mice vaccinated with GCP-Bl-Eng2 plus GLA and rested six months before challenge, the regimen that converts plastic
+    Th17 cells into polyfunctional Th1 memory cells. Overall tetramer-positive expansion was similar between the groups (Fig
+    4A).
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 4B, Fig 4C
+    quote: Despite similar overall expansion of tetramer+ cells in the groups (Figs 4A, S4C), the frequency of IFNγ+ T cells
+      was lower in mice with CD4+ T cells lacking NKG7 compared to controls (Fig 4B, 4C).
+- claim_id: PMC13446730.c16
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: polyfunctional share of IFN-gamma-positive T cells
+  direction: decrease
+  context_id: ctx_cond_bl_memory
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4-CreERT2-negative floxed controls
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e11
+  reported_stats:
+    numerator: 56
+    denominator: 100
+  magnitude: 56 per cent against 70 per cent polyfunctional
+  notes: Polyfunctional means co-expression of GM-CSF and TNF alongside interferon-gamma. The text gives the two percentages
+    without a separate test for this comparison.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 4B, Fig 4C
+    quote: Additionally, 70% of the IFN-γ positive T cells from Cre-negative control mice were polyfunctional and expressed
+      GM-CSF and TNF, whereas only 56% of IFNγ+ T cells from Cre-positive (NKG7-deficient) mice were polyfunctional (Fig 4B,
+      4C).
+- claim_id: PMC13446730.c17
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of IL-17-producing memory T cells
+  direction: increase
+  context_id: ctx_cond_bl_memory
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4-CreERT2-negative floxed controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e11
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: With interferon-gamma down and IL-17 up, the authors report the ratio of the two populations skews toward IL-17 when
+    Nkg7 is absent. This differs from the Coccidioides model, where the Th17 arm was unchanged.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 4B, Fig 4C
+    quote: The frequency of IL-17 producing T cells conversely increased in NKG7-deficient mice compared to NKG7-sufficient
+      controls (Fig 4B, 4C).
+- claim_id: PMC13446730.c18
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung colony forming units after challenge
+  direction: increase
+  context_id: ctx_cond_bl_memory
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4-CreERT2-negative floxed controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13446730.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Lung burden 14 days after challenge of six-month memory mice, 10 mice per group, two-tailed Mann-Whitney test.
+  rests_on: both
+  locator:
+    section: Results & discussion
+    figure_or_table: Fig 4D
+    quote: Finally, lung CFU were significantly higher in conditional NKG7-deficient mice compared to NKG7-sufficient controls
+      after infection (Fig 4D), again indicating that NKG7 regulated expression of Th1 cell differentiation is required for
+      antifungal vaccine resistance.

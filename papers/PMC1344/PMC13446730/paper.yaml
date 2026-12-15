@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13446730"
+kind: research
+pmid: "42536677"
+pmcid: "PMC13446730"
+doi: "10.1371/journal.ppat.1014187"
+title: "Natural Killer Cell Granule Protein (NKG7) promotes the development of vaccine-induced anti-fungal Th1 cells"
+year: 2026
+journal: "PLOS Pathogens"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
