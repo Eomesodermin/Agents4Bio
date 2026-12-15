@@ -1,0 +1,538 @@
+schema_version: '0.4'
+paper_id: PMC13416078
+claims:
+- claim_id: PMC13416078.c01
+  subject:
+    kind: measured_outcome
+    label: peripheral blood total NK cell count
+  predicate: differs_between
+  object:
+    kind: other
+    label: SARIFA-positive colorectal cancer
+    description: tumours with at least one gland or cluster of five tumour cells directly adjacent to adipocytes at the invasion
+      front without intervening stroma or inflammatory infiltrate
+  direction: decrease
+  context_id: ctx_crc
+  comparison:
+    type: two_group
+    comparator:
+      label: SARIFA-negative colorectal cancer patients
+  significance: significant
+  reported_stats:
+    p_value: 0.002
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e01
+  magnitude: 89 versus 187 cells per microlitre
+  notes: Preoperative values restricted to UICC stages I-III; the authors note this subgroup analysis updates previously published
+    stage I-IV data for the same cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: As we have previously shown for this cohort for CRC patients of UICC stages I-IV15, preoperative total NK-cell
+      counts were markedly reduced in SARIFA-positive patients compared with SARIFA negative (89 cells µl-1 vs.
+- claim_id: PMC13416078.c02
+  subject:
+    kind: measured_outcome
+    label: peripheral blood total NK cell count
+  predicate: differs_between
+  object:
+    kind: other
+    label: SARIFA-positive colorectal cancer
+    description: tumours with at least one gland or cluster of five tumour cells directly adjacent to adipocytes at the invasion
+      front without intervening stroma or inflammatory infiltrate
+  direction: decrease
+  context_id: ctx_crc
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched healthy blood donors
+  significance: significant
+  reported_stats:
+    p_value: 0.0002
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e01
+  magnitude: 89 versus 226 cells per microlitre
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: As we have previously shown for this cohort for CRC patients of UICC stages I-IV15, preoperative total NK-cell
+      counts were markedly reduced in SARIFA-positive patients compared with SARIFA negative (89 cells µl-1 vs.
+- claim_id: PMC13416078.c03
+  subject:
+    kind: measured_outcome
+    label: peripheral blood CD56dim CD16bright NK cell count
+  predicate: differs_between
+  object:
+    kind: other
+    label: SARIFA-positive colorectal cancer
+    description: tumours with at least one gland or cluster of five tumour cells directly adjacent to adipocytes at the invasion
+      front without intervening stroma or inflammatory infiltrate
+  direction: decrease
+  context_id: ctx_crc
+  comparison:
+    type: two_group
+    comparator:
+      label: SARIFA-negative colorectal cancer patients
+  significance: significant
+  reported_stats:
+    p_value: 0.004
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e01
+  magnitude: 5 cells per microlitre in SARIFA-positive versus 14 in SARIFA-negative
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: Significant differences between the two CRC subgroups were likewise observed within NK-cell subsets, including
+      CD56dimCD16bright and CD56 + CD16+ populations (14 cells µl-1 vs.
+- claim_id: PMC13416078.c04
+  subject:
+    kind: measured_outcome
+    label: peripheral blood CD56-positive CD16-positive NK cell count
+  predicate: differs_between
+  object:
+    kind: other
+    label: SARIFA-positive colorectal cancer
+    description: tumours with at least one gland or cluster of five tumour cells directly adjacent to adipocytes at the invasion
+      front without intervening stroma or inflammatory infiltrate
+  direction: decrease
+  context_id: ctx_crc
+  comparison:
+    type: two_group
+    comparator:
+      label: SARIFA-negative colorectal cancer patients
+  significance: significant
+  reported_stats:
+    p_value: 0.0009
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e01
+  magnitude: 61 cells per microlitre in SARIFA-positive versus 151 in SARIFA-negative
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: Significant differences between the two CRC subgroups were likewise observed within NK-cell subsets, including
+      CD56dimCD16bright and CD56 + CD16+ populations (14 cells µl-1 vs.
+- claim_id: PMC13416078.c05
+  subject:
+    kind: measured_outcome
+    label: peripheral blood CD56bright CD16dim NK cell count
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: SARIFA-positive colorectal cancer
+    description: tumours with at least one gland or cluster of five tumour cells directly adjacent to adipocytes at the invasion
+      front without intervening stroma or inflammatory infiltrate
+  direction: 'null'
+  context_id: ctx_crc
+  comparison:
+    type: two_group
+    comparator:
+      label: SARIFA-negative colorectal cancer patients and healthy donors
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e01
+  magnitude: 11 versus 11 cells per microlitre against SARIFA-negative and 11 versus 15 against healthy donors
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: CD56brightCD16dim cells did not differ significantly between the SARIFA-positive and -negative cohort and healthy
+      individuals (11 cells µl-1 vs.
+- claim_id: PMC13416078.c06
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: surgical resection of the primary tumour
+      description: guideline-conform colorectal cancer surgery without neoadjuvant therapy; blood drawn 7-10 days and six
+        months after the operation
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: peripheral blood total NK cell count
+  direction: decrease
+  context_id: ctx_crc
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 10
+      unit: days
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: SARIFA-negative colorectal cancer
+      description: tumours with a pronounced stromal reaction at the invasion front preventing direct tumour cell to adipocyte
+        contact
+  significance: significant
+  reported_stats:
+    p_value: 0.0004
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e02
+  magnitude: 187 to 117 cells per microlitre
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: Total NK cells in SARIFA-negative patients significantly decreased after surgery (187 cells µl-1 vs.
+- claim_id: PMC13416078.c07
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: surgical resection of the primary tumour
+      description: guideline-conform colorectal cancer surgery without neoadjuvant therapy; blood drawn 7-10 days and six
+        months after the operation
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: counts of all three NK cell subsets
+  direction: decrease
+  context_id: ctx_crc
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 10
+      unit: days
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: SARIFA-negative colorectal cancer
+      description: tumours with a pronounced stromal reaction at the invasion front preventing direct tumour cell to adipocyte
+        contact
+  significance: significant
+  reported_stats:
+    p_at_most: 0.009
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e02
+  magnitude: CD56dim CD16bright 14 to 9, CD56+CD16+ 150 to 68 and CD56bright CD16dim 11 to 8 cells per microlitre
+  notes: Reported p-values were 0.009 for CD56dim CD16bright, below 0.001 for CD56-positive CD16-positive and below 0.0001
+    for CD56bright CD16dim, all within the SARIFA-negative cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B-3D
+    quote: As well the cellular subsets of CD56dimCD16bright, CD56 + CD16+ and CD56brightCD16dim NK cells showed significant
+      decreases immediately after surgery (14 cells µl-1 vs.
+- claim_id: PMC13416078.c08
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: surgical resection of the primary tumour
+      description: guideline-conform colorectal cancer surgery without neoadjuvant therapy; blood drawn 7-10 days and six
+        months after the operation
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: peripheral blood total NK cell count
+  direction: 'null'
+  context_id: ctx_crc
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 10
+      unit: days
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: SARIFA-positive colorectal cancer
+      description: tumours with at least one gland or cluster of five tumour cells directly adjacent to adipocytes at the
+        invasion front without intervening stroma or inflammatory infiltrate
+  significance: not_significant
+  reported_stats:
+    p_value: 0.158
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e02
+  magnitude: 89 to 93 cells per microlitre
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: In contrast, in SARIFA-positive patients, total NK cell counts remained largely unchanged pre- and postoperatively
+      (89 cells µl-1 vs.
+- claim_id: PMC13416078.c09
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: surgical resection of the primary tumour
+      description: guideline-conform colorectal cancer surgery without neoadjuvant therapy; blood drawn 7-10 days and six
+        months after the operation
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: peripheral blood CD56-positive CD16-positive NK cell count
+  direction: increase
+  context_id: ctx_crc
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 10
+      unit: days
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: SARIFA-positive colorectal cancer
+      description: tumours with at least one gland or cluster of five tumour cells directly adjacent to adipocytes at the
+        invasion front without intervening stroma or inflammatory infiltrate
+  significance: significant
+  reported_stats:
+    p_value: 0.002
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e02
+  magnitude: 61 to 81 cells per microlitre
+  notes: The authors report no significant postoperative change for CD56dim CD16bright or CD56bright CD16dim cells in the
+    SARIFA-positive cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: CD56 + CD16+ cells significantly increased postoperatively in SARIFA-positive patients (61 cells µl-1 vs.
+- claim_id: PMC13416078.c10
+  subject:
+    kind: measured_outcome
+    label: peripheral blood CD56-positive CD16-positive NK cell count
+  predicate: differs_between
+  object:
+    kind: other
+    label: SARIFA-positive colorectal cancer
+    description: tumours with at least one gland or cluster of five tumour cells directly adjacent to adipocytes at the invasion
+      front without intervening stroma or inflammatory infiltrate
+  direction: decrease
+  context_id: ctx_crc
+  comparison:
+    type: two_group
+    comparator:
+      label: SARIFA-negative colorectal cancer patients
+    time:
+      value: 6
+      unit: months
+  significance: significant
+  reported_stats:
+    p_value: 0.007
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e02
+  magnitude: 88 versus 214 cells per microlitre six months after surgery
+  notes: Paired six-month samples were available for 17 of 28 SARIFA-negative and 8 of 12 SARIFA-positive patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: However, at the follow-up measurements a significant difference remained for the largest subgroup of CD56 + CD16+
+      NK cells between SARIFA-positive and SARIFA-negative patients (88 cells µl-1 vs.
+- claim_id: PMC13416078.c11
+  subject:
+    kind: measured_outcome
+    label: peripheral blood total NK cell count
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: SARIFA-positive colorectal cancer
+    description: tumours with at least one gland or cluster of five tumour cells directly adjacent to adipocytes at the invasion
+      front without intervening stroma or inflammatory infiltrate
+  direction: 'null'
+  context_id: ctx_crc
+  comparison:
+    type: two_group
+    comparator:
+      label: SARIFA-negative colorectal cancer patients
+    time:
+      value: 6
+      unit: months
+  significance: not_significant
+  reported_stats:
+    p_value: 0.065
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e02
+  magnitude: 117 versus 251 cells per microlitre
+  notes: The authors describe this as a trend towards lower values in SARIFA-positive patients; CD56dim CD16bright cells showed
+    the same non-significant trend at p = 0.057.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: Total NK cells and CD56dimCD16bright NK cells showed a trend towards lower values in SARIFA positive patients at
+      the six months follow up, not reaching statistical significance (117 cells µl-1 vs.
+- claim_id: PMC13416078.c12
+  subject:
+    kind: measured_outcome
+    label: plasma IL-5, IL-6 and IL-8 levels
+  predicate: differs_between
+  object:
+    kind: other
+    label: the early postoperative timepoint
+    description: plasma sampled 7-10 days after resection compared with the preoperative sample in the whole colorectal cancer
+      cohort
+  direction: not_stated
+  context_id: ctx_crc
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 10
+      unit: days
+  significance: nominal
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e03
+  notes: Whole cohort regardless of SARIFA status. The authors applied no correction for multiple comparisons across the 22
+    mediators and present these p-values as nominal, uncorrected and hypothesis-generating; the text does not state the direction
+    of change, so none is recorded here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: We observed significant differences in IL-5, IL-6 and IL-8 levels in the total CRC-cohort regardless of SARIFA
+      status pre- vs.
+- claim_id: PMC13416078.c13
+  subject:
+    kind: measured_outcome
+    label: plasma IL-4, IL-5, IL-6, IL-8 and sCD137 levels
+  predicate: differs_between
+  object:
+    kind: other
+    label: the early postoperative timepoint in SARIFA-negative patients
+    description: plasma sampled 7-10 days after resection compared with the preoperative sample within the SARIFA-negative
+      cohort
+  direction: not_stated
+  context_id: ctx_crc
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 10
+      unit: days
+  significance: nominal
+  reported_stats:
+    p_at_most: 0.046
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e03
+  notes: Reported p-values 0.028 for IL-4, 0.013 for IL-5, 0.026 for IL-6, 0.038 for IL-8 and 0.046 for sCD137, uncorrected
+    for multiple testing.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: Significant differences pre- and postoperatively were likewise observed for IL-4, IL-5, IL-6, IL-8 and sCD137 in
+      the SARIFA negative cohort (p = 0.028, p = 0.013, p = 0.026, p = 0.038 and p = 0.046, respectively).
+- claim_id: PMC13416078.c14
+  subject:
+    kind: protein
+    label: PRF1
+    id: ENSG00000180644
+  predicate: differs_between
+  object:
+    kind: other
+    label: the early postoperative timepoint in SARIFA-positive patients
+    description: plasma sampled 7-10 days after resection compared with the preoperative sample within the SARIFA-positive
+      cohort
+  direction: not_stated
+  context_id: ctx_crc
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 10
+      unit: days
+  significance: nominal
+  reported_stats:
+    p_value: 0.028
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e03
+  notes: Perforin was the only one of the 22 mediators to differ in the SARIFA-positive cohort. The authors state this uncorrected
+    nominal difference may in part be a false positive and should be read as exploratory.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: In the SARIFA positive cohort, only perforin differed significantly at the two timepoints (p = 0.028).
+- claim_id: PMC13416078.c15
+  subject:
+    kind: protein
+    label: IL4
+    id: ENSG00000113520
+  predicate: differs_between
+  object:
+    kind: other
+    label: SARIFA-positive colorectal cancer
+    description: tumours with at least one gland or cluster of five tumour cells directly adjacent to adipocytes at the invasion
+      front without intervening stroma or inflammatory infiltrate
+  direction: decrease
+  context_id: ctx_crc
+  comparison:
+    type: two_group
+    comparator:
+      label: SARIFA-negative colorectal cancer patients
+    time:
+      min: 7
+      max: 10
+      unit: days
+  significance: nominal
+  reported_stats:
+    p_value: 0.029
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13416078.e03
+  notes: Only difference in mediators between the two groups at either timepoint; the authors report it as an uncorrected
+    nominal value that may be a false positive.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Fig. 2
+    quote: Regarding differences in interleukine levels between SARIFA-negative and -positive patients pre- and postoperatively,
+      we did not observe significantly different levels of inflammatory mediators except for lower IL-4 in SARIFA-positive
+      patients compared with SARIFA-negative patients (p = 0.029) at the postoperative timepoint (Supplementary Fig.
