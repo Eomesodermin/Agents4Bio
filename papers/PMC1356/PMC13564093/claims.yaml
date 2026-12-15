@@ -67,7 +67,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: size and intensity of m24 foci marking high-affinity LFA-1 on primary NK cells
+    label: size and intensity of high-affinity LFA-1 (m24) NK foci
   direction: decrease
   context_id: ctx_primary_nk
   comparison:

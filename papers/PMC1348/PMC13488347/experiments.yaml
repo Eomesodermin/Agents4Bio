@@ -106,7 +106,7 @@ experiments:
     action: other
     entity:
       kind: exposure
-      label: pooled CRISPR knockout library of 62,952 sgRNAs against 20,984 bovine protein-coding genes
+      label: genome-wide bovine CRISPR knockout sgRNA library (62,952 sgRNAs)
     dose:
       value: 20
       unit: MOI

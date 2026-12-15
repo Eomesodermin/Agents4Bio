@@ -68,7 +68,7 @@ claims:
 - claim_id: PMC13564572.c03
   subject:
     kind: measured_outcome
-    label: frequency of NKG2A+ and NKG2C+ NK cells among peripheral blood NK cells across donors
+    label: peripheral blood NKG2A+ and NKG2C+ NK cell frequency across donors
     measures:
       kind: cell_type
       id: CL:0000623

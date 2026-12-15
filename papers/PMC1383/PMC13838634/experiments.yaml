@@ -133,7 +133,7 @@ experiments:
 - experiment_id: metastatic_cna
   context_id: nsclc
   locator: Fig. 5a,b,d,e
-  assay: UNRESOLVED:copy-number and expression analysis with paired bulk DNA and single-nucleus RNA sequencing
+  assay: UNRESOLVED:paired bulk DNA-seq and single-nucleus RNA-seq
   design: in_silico_reanalysis
   reported_n: 1
   reported_unit: patient

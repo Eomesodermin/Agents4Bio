@@ -351,7 +351,7 @@ claims:
   predicate: differs_between
   object:
     kind: cell_type
-    label: peripheral blood mononuclear cells of visceral leishmaniasis patients before drug treatment
+    label: pre-treatment visceral leishmaniasis patient PBMCs
   direction: increase
   context_id: ctx_vl_pbmc
   comparison:
@@ -377,7 +377,7 @@ claims:
   predicate: differs_between
   object:
     kind: cell_type
-    label: peripheral blood mononuclear cells of visceral leishmaniasis patients before drug treatment
+    label: pre-treatment visceral leishmaniasis patient PBMCs
   direction: increase
   context_id: ctx_vl_pbmc
   comparison:
@@ -403,7 +403,7 @@ claims:
   predicate: differs_between
   object:
     kind: cell_type
-    label: peripheral blood mononuclear cells of visceral leishmaniasis patients before drug treatment
+    label: pre-treatment visceral leishmaniasis patient PBMCs
   direction: increase
   context_id: ctx_vl_pbmc
   comparison:
@@ -429,7 +429,7 @@ claims:
   predicate: differs_between
   object:
     kind: cell_type
-    label: peripheral blood mononuclear cells of visceral leishmaniasis patients before drug treatment
+    label: pre-treatment visceral leishmaniasis patient PBMCs
   direction: increase
   context_id: ctx_vl_pbmc
   comparison:
@@ -546,7 +546,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: the increase in antigen-specific IFN-gamma production caused by type I IFN blockade
+    label: type I IFN-blockade gain in antigen-specific IFN-gamma
     measures:
       kind: protein
       id: ENSG00000111537
@@ -581,7 +581,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: parasite-specific IFN-gamma production in patient blood 5 days after Ambisome treatment
+    label: parasite-specific blood IFN-gamma 5 d post-Ambisome
     measures:
       kind: protein
       id: ENSG00000111537
@@ -982,7 +982,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: number of antigen-specific CD4+ T cells and Th1 cells in the spleen and liver
+    label: splenic and hepatic antigen-specific CD4+ T and Th1 counts
   direction: increase
   context_id: ctx_ko_spl
   comparison:
@@ -1211,7 +1211,7 @@ claims:
   predicate: required_for
   object:
     kind: measured_outcome
-    label: control of hepatic parasite growth in the absence of type I IFN signalling
+    label: hepatic parasite growth control without type I IFN signalling
     measures:
       kind: organism
       label: Leishmania donovani
@@ -1240,7 +1240,7 @@ claims:
   predicate: required_for
   object:
     kind: measured_outcome
-    label: control of hepatic parasite growth in the absence of type I IFN signalling
+    label: hepatic parasite growth control without type I IFN signalling
     measures:
       kind: organism
       label: Leishmania donovani
@@ -1338,7 +1338,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: number of marginal zone macrophages in the spleen on day 14 after infection
+    label: splenic marginal zone macrophage count at day 14
   direction: decrease
   context_id: ctx_ko_spl
   comparison:

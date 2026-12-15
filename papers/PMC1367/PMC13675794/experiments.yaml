@@ -224,7 +224,7 @@ experiments:
     action: other
     entity:
       kind: other
-      label: 'Mechanical lysis paradigm5: microbeads, vortexing, bead beating and tip sonication'
+      label: mechanical lysis paradigm 5 (microbeads, vortexing, bead beating, sonication)
       description: Physical processing of pooled worm extracts after common freeze–thaw treatment.
     detail: Each sample pools500 wild-type N2 animals from a plate; independently grown population origins
       are not explicitly defined. Sodium-hypochlorite synchronization, overnight hatching in S-Basal,
@@ -475,7 +475,7 @@ experiments:
     action: other
     entity:
       kind: other
-      label: 'Mechanical lysis paradigm5: microbeads, vortexing, bead beating and tip sonication'
+      label: mechanical lysis paradigm 5 (microbeads, vortexing, bead beating, sonication)
       description: Physical processing of pooled worm extracts after common freeze–thaw treatment.
     detail: Each sample pools500 wild-type N2 animals from a plate; independently grown population origins
       are not explicitly defined. Sodium-hypochlorite synchronization, overnight hatching in S-Basal,
@@ -504,7 +504,7 @@ experiments:
     action: other
     entity:
       kind: other
-      label: 'Mechanical lysis paradigm5: microbeads, vortexing, bead beating and tip sonication'
+      label: mechanical lysis paradigm 5 (microbeads, vortexing, bead beating, sonication)
       description: Physical processing of pooled worm extracts after common freeze–thaw treatment.
     detail: Each sample pools500 wild-type N2 animals from a plate; independently grown population origins
       are not explicitly defined. Sodium-hypochlorite synchronization, overnight hatching in S-Basal,

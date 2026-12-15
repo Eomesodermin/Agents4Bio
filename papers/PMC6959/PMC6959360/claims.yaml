@@ -877,7 +877,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: binding of Annexin V to regulatory T cells after 24 hours of culture
+    label: Annexin V binding to cultured Tregs (24 h)
   direction: increase
   context_id: ctx_tko_treg_culture
   comparison:
@@ -939,7 +939,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: body weight as a share of the starting weight on day 7 of treatment
+    label: relative body weight at day 7
   direction: increase
   context_id: ctx_colitis_mouse
   comparison:
@@ -2908,7 +2908,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: number of Bach2-bound sites at which IRF4 is found
+    label: Bach2-bound sites co-occupied by IRF4
   direction: increase
   context_id: ctx_itreg_bach2
   comparison:
@@ -3036,7 +3036,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: share of the differentially open sites that are specific to regulatory T cells
+    label: Treg-specific fraction of differentially open chromatin sites
   direction: 'null'
   context_id: ctx_itreg_bach2
   comparison:

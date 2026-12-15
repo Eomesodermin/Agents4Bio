@@ -383,7 +383,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: fog-1(q785) goa-1(n1134); sheath GOA-1 rescue group
+    label: fog-1(q785) goa-1(n1134) sheath GOA-1 rescue group
     description: The specified inherited compound genotype/reporter group; this comparison changes more
       than one genetic feature and is not attributed to a single isolated mutation.
   direction: increase
@@ -423,7 +423,7 @@ claims:
 - claim_id: PMC13535775.c10
   subject:
     kind: other
-    label: fog-1(q785) goa-1(n1134); sheath GOA-1 rescue group
+    label: fog-1(q785) goa-1(n1134) sheath GOA-1 rescue group
     description: The specified inherited compound genotype/reporter group; this comparison changes more
       than one genetic feature and is not attributed to a single isolated mutation.
   predicate: not_associated_with
@@ -518,7 +518,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: fog-1(q785) goa-1(n1134); sheath GOA-1 rescue group
+    label: fog-1(q785) goa-1(n1134) sheath GOA-1 rescue group
     description: The specified inherited compound genotype/reporter group; this comparison changes more
       than one genetic feature and is not attributed to a single isolated mutation.
   direction: decrease
@@ -558,7 +558,7 @@ claims:
 - claim_id: PMC13535775.c13
   subject:
     kind: other
-    label: fog-1(q785) goa-1(n1134); sheath GOA-1 rescue group
+    label: fog-1(q785) goa-1(n1134) sheath GOA-1 rescue group
     description: The specified inherited compound genotype/reporter group; this comparison changes more
       than one genetic feature and is not attributed to a single isolated mutation.
   predicate: not_associated_with
@@ -1023,7 +1023,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: penetrance of differentiated oocyte-like germ-cell hyperaccumulation/tumour phenotype at A2
+    label: oocyte-like germ-cell tumor penetrance at A2
     unit: fraction of animals
   direction: increase
   context_id: goa_oma_a2
@@ -1066,7 +1066,7 @@ claims:
 - claim_id: PMC13535775.c24
   subject:
     kind: measured_outcome
-    label: hyperaccumulation of large differentiated oocyte-like germ cells in a younger tumour example
+    label: oocyte-like germ-cell hyperaccumulation in younger tumor
   predicate: occurs_in
   object:
     kind: organism

@@ -217,7 +217,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: 8-week-old induced-diabetes mice
+    label: 8-week-old diabetic mice
     description: Age-specific diabetic group in the myocardial staining comparison.
   direction: decrease
   context_id: npas_early_induced_diabetes_myocardium
@@ -256,7 +256,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: 12-week-old induced-diabetes mice
+    label: 12-week-old diabetic mice
     description: Age-specific diabetic group in the myocardial staining comparison.
   direction: decrease
   context_id: npas_early_induced_diabetes_myocardium
@@ -295,7 +295,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: 16-week-old induced-diabetes mice
+    label: 16-week-old diabetic mice
     description: Age-specific diabetic group in the myocardial staining comparison.
   direction: decrease
   context_id: npas_early_induced_diabetes_myocardium

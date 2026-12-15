@@ -3932,9 +3932,9 @@ claims:
     id: ENSG00000198919
   predicate: binds
   object:
-    kind: other
+    kind: chemical
+    id: CHEBI:84491
     label: poly(I:C)
-    description: synthetic double-stranded RNA that mimics viral double-stranded RNA
   direction: present
   context_id: ctx_hek
   significance: not_reported
@@ -3979,9 +3979,9 @@ claims:
     id: ENSG00000107201
   predicate: binds
   object:
-    kind: other
+    kind: chemical
+    id: CHEBI:84491
     label: poly(I:C)
-    description: synthetic double-stranded RNA that mimics viral double-stranded RNA
   direction: present
   context_id: ctx_hek
   significance: not_reported
@@ -4824,9 +4824,9 @@ claims:
   subject:
     action: treatment
     entity:
-      kind: other
+      kind: chemical
+      id: CHEBI:84491
       label: poly(I:C)
-      description: synthetic double-stranded RNA that mimics viral double-stranded RNA
     dose:
       min: 2
       max: 8
@@ -4870,7 +4870,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: size of the dsRNA-induced change in the circular dichroism spectrum of purified DZIP3
+    label: dsRNA-induced circular dichroism shift of purified DZIP3
     measures:
       kind: protein
       label: DZIP3
@@ -4904,7 +4904,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: size of the dsRNA-induced change in the circular dichroism spectrum of purified DZIP3
+    label: dsRNA-induced circular dichroism shift of purified DZIP3
     measures:
       kind: protein
       label: DZIP3
@@ -4938,7 +4938,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: size of the dsRNA-induced change in the circular dichroism spectrum of purified DZIP3
+    label: dsRNA-induced circular dichroism shift of purified DZIP3
     measures:
       kind: protein
       label: DZIP3
@@ -6834,7 +6834,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: amount of RIG-I messenger RNA left after blocking transcription with actinomycin D
+    label: remaining RIG-I mRNA after actinomycin D chase
     measures:
       kind: rna
       label: RIG-I

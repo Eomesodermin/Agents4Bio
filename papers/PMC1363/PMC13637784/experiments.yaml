@@ -205,7 +205,7 @@ experiments:
       mode: in_culture
 - experiment_id: e06
   locator: Figure 3A-B
-  assay: UNRESOLVED:immunohistochemistry (IHC) of CD68 and glomerular CD68-positive macrophage quantification
+  assay: UNRESOLVED:CD68 immunohistochemistry and glomerular macrophage quantification
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 5
@@ -497,7 +497,7 @@ experiments:
       mode: in_culture
 - experiment_id: e23
   locator: Figure 7E-F
-  assay: UNRESOLVED:immunohistochemistry (IHC) of CD68 and glomerular CD68-positive macrophage quantification
+  assay: UNRESOLVED:CD68 immunohistochemistry and glomerular macrophage quantification
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 5
@@ -613,7 +613,7 @@ experiments:
       mode: in_culture
 - experiment_id: e30
   locator: Figure 8E-F
-  assay: UNRESOLVED:immunohistochemistry (IHC) of CD68 and glomerular CD68-positive macrophage quantification
+  assay: UNRESOLVED:CD68 immunohistochemistry and glomerular macrophage quantification
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 5

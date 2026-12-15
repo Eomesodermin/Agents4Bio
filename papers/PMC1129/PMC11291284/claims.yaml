@@ -277,7 +277,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: ILC2- and ILC3-annotated cells against CD56bright- and CD56dim-annotated NK cells
+    label: ILC2/ILC3 vs CD56bright/CD56dim NK cell clusters
     description: the innate lymphoid cell annotations against the NK cell annotations of the same datasets
   direction: increase
   context_id: ctx_tink
@@ -623,7 +623,7 @@ claims:
   predicate: enriched_in
   object:
     kind: pathway_or_process
-    label: TGF-beta signalling, hypoxia, reactive oxygen species, glycolysis, cholesterol homeostasis, fatty acid metabolism and mTORC1 signalling
+    label: TGF-beta, hypoxia, ROS, glycolysis, cholesterol, fatty acid, mTORC1 pathways
   direction: increase
   context_id: ctx_tink
   comparison:

@@ -780,7 +780,7 @@ claims:
 - claim_id: PMC13741015.c21
   subject:
     kind: measured_outcome
-    label: internal AGR-1 reporter punctum number in a 50 square micrometre anterior pharyngeal region
+    label: internal AGR-1 reporter puncta in anterior pharyngeal 50 um2
     measures:
       kind: protein
       label: AGR-1
@@ -828,7 +828,7 @@ claims:
 - claim_id: PMC13741015.c22
   subject:
     kind: measured_outcome
-    label: internal AGR-1 reporter punctum number in a 50 square micrometre anterior pharyngeal region
+    label: internal AGR-1 reporter puncta in anterior pharyngeal 50 um2
     measures:
       kind: protein
       label: AGR-1
@@ -876,7 +876,7 @@ claims:
 - claim_id: PMC13741015.c23
   subject:
     kind: measured_outcome
-    label: internal AGR-1 reporter punctum number in a 50 square micrometre anterior pharyngeal region
+    label: internal AGR-1 reporter puncta in anterior pharyngeal 50 um2
     measures:
       kind: protein
       label: AGR-1
@@ -996,7 +996,7 @@ claims:
 - claim_id: PMC13741015.c26
   subject:
     kind: pathway_or_process
-    label: combined local pharyngeal AGR-1 production and preferential pharyngeal basement-membrane binding
+    label: local pharyngeal AGR-1 synthesis and basement-membrane binding
   predicate: increases
   object:
     kind: measured_outcome
@@ -1128,7 +1128,7 @@ claims:
 - claim_id: PMC13741015.c30
   subject:
     kind: pathway_or_process
-    label: nonoptimal tissue-dependent post-translational modification of ectopically produced AGR-1
+    label: suboptimal tissue-dependent PTM of ectopic AGR-1
   predicate: increases
   object:
     kind: pathway_or_process

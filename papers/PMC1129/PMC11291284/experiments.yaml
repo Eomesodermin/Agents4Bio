@@ -322,7 +322,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: interferon-gamma pre-treatment of A549 target cells for 24 hours, with or without an anti-NKG2A antibody
+      label: 24-h IFN-gamma A549 pre-treatment +/- anti-NKG2A antibody
     delivery:
       mode: in_culture
   reported_n: 5

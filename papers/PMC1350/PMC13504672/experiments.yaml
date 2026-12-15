@@ -164,7 +164,7 @@ experiments:
       mode: in_culture
 - experiment_id: e06
   locator: Figure 1I-J
-  assay: UNRESOLVED:Western blot for DHCR24, gamma-H2AX, and p-ATM across doxorubicin exposure durations
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -518,7 +518,7 @@ experiments:
       mode: in_culture
 - experiment_id: e28
   locator: Figure 5D-F
-  assay: UNRESOLVED:thapsigargin-releasable endoplasmic reticulum calcium Fluo4-AM flow cytometry assay
+  assay: UNRESOLVED:thapsigargin-releasable ER calcium Fluo4-AM flow cytometry
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -535,7 +535,7 @@ experiments:
       mode: in_culture
 - experiment_id: e29
   locator: Figure 5D-F
-  assay: UNRESOLVED:thapsigargin-releasable endoplasmic reticulum calcium Fluo4-AM flow cytometry assay
+  assay: UNRESOLVED:thapsigargin-releasable ER calcium Fluo4-AM flow cytometry
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -553,7 +553,7 @@ experiments:
       mode: in_culture
 - experiment_id: e30
   locator: Figure 5G
-  assay: UNRESOLVED:thapsigargin-releasable endoplasmic reticulum calcium Fluo4-AM flow cytometry assay in doxorubicin-treated HUVECs
+  assay: UNRESOLVED:thapsigargin-releasable ER calcium Fluo4-AM flow cytometry
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -589,7 +589,7 @@ experiments:
       mode: in_culture
 - experiment_id: e32
   locator: Figure 6B-D
-  assay: UNRESOLVED:Fluo4-AM intracellular and endoplasmic reticulum calcium assay in DHCR24-silenced HUVECs
+  assay: UNRESOLVED:Fluo4-AM intracellular and ER calcium assay
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -607,7 +607,7 @@ experiments:
       mode: in_culture
 - experiment_id: e33
   locator: Figure 6E
-  assay: UNRESOLVED:Western blot for p-ATM, gamma-H2AX, p-IRE1, IRE1, VDAC, and MCU in DHCR24-silenced HUVECs
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -643,7 +643,7 @@ experiments:
       mode: in_culture
 - experiment_id: e35
   locator: Figure S1A-D
-  assay: UNRESOLVED:senescence phenotyping (p16 and SIRT1 Western blot, SA-beta-gal staining, and cell proliferation)
+  assay: UNRESOLVED:Western blot, SA-beta-gal staining, and proliferation assay
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -735,7 +735,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e41
   locator: Figure S3E-F
-  assay: UNRESOLVED:RNA-sequencing differential expression clustering and RT-qPCR validation of CDK1, CyclinA2, and CyclinB1
+  assay: UNRESOLVED:RNA-seq differential expression and RT-qPCR validation
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -753,7 +753,7 @@ experiments:
       mode: in_culture
 - experiment_id: e42
   locator: Figure S4A-F
-  assay: UNRESOLVED:senescence marker Western blot, SA-beta-gal staining, and cell proliferation assay in doxorubicin-treated HUVECs
+  assay: UNRESOLVED:Western blot, SA-beta-gal staining, and proliferation assay
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3

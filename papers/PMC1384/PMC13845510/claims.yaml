@@ -95,7 +95,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: transcript levels of the lsr operon gene cluster (lsrK, lsrR, lsrA, lsrC, lsrD, lsrB, lsrF and lsrG)
+    label: lsr operon (lsrK/lsrR/lsrACDBFG) transcript levels
   direction: decrease
   context_id: ctx_kp43_wt
   claim_type: quantitative_result
@@ -772,7 +772,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: transcript levels of the capsular polysaccharide synthesis genes galF, wzi, wza, wzb, wcaJ, gnd, manB and udg
+    label: capsular polysaccharide gene (galF-udg) transcript levels
   direction: increase
   context_id: ctx_kp43_eng
   claim_type: quantitative_result
@@ -805,7 +805,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: transcript levels of the capsular polysaccharide synthesis genes galF, wzi, wza, wzb, wcaJ, gnd, manB and udg
+    label: capsular polysaccharide gene (galF-udg) transcript levels
   direction: decrease
   context_id: ctx_kp43_eng
   claim_type: quantitative_result
@@ -978,7 +978,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: transcript levels of the capsular polysaccharide synthesis genes galF, wzi, wza, wzb, wcaJ, gnd, manB and udg
+    label: capsular polysaccharide gene (galF-udg) transcript levels
   direction: decrease
   context_id: ctx_kp43_eng
   claim_type: quantitative_result

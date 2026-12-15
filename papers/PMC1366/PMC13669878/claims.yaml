@@ -6,7 +6,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: radiotherapy at 10 Gy combined with adoptive transfer of expanded human NK cells
+      label: 10 Gy radiotherapy plus expanded human NK cell transfer
   predicate: decreases
   object:
     kind: measured_outcome
@@ -114,7 +114,7 @@ claims:
 - claim_id: PMC13669878.c05
   subject:
     kind: measured_outcome
-    label: abundance of classical complement pathway proteins, including C1q subunits, C2, C4, C5, C8 and C9
+    label: classical complement proteins (C1q, C2, C4, C5, C8, C9) abundance
   predicate: increases
   object:
     kind: pathway_or_process

@@ -1932,7 +1932,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: half-life of Septin2 protein after translation was blocked
+    label: Septin2 protein half-life after translation block
     measures:
       kind: protein
       id: ENSG00000168385
@@ -2516,7 +2516,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: half-life of Septin2 protein after translation was blocked
+    label: Septin2 protein half-life after translation block
     measures:
       kind: protein
       id: ENSG00000168385

@@ -1281,11 +1281,19 @@ claims:
     stars: 3
 - claim_id: G27.c036
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1490,11 +1498,19 @@ claims:
   notes: The plotted ABCB1 single-knockout group has no cyclosporin A label.
 - claim_id: G27.c041
   subject:
-    action: other
+    action: treatment
     entity:
-      kind: other
-      label: Febuxostat-treated ABCB1 single knockout
-      description: Caco-2 ABCB1 single-knockout cells treated with febuxostat
+      kind: chemical
+      id: CHEBI:31596
+      label: febuxostat
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000085563
+        label: ABCB1
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1532,11 +1548,19 @@ claims:
     against WT. The caption groups the two inhibitors together.
 - claim_id: G27.c042
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1890,11 +1914,19 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c051
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -1929,11 +1961,19 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c052
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -1968,11 +2008,19 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c053
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -2239,11 +2287,19 @@ claims:
     not computable.
 - claim_id: G27.c060
   subject:
-    action: other
+    action: treatment
     entity:
-      kind: other
-      label: Febuxostat-treated ABCB1 single knockout
-      description: Caco-2 ABCB1 single-knockout cells treated with febuxostat
+      kind: chemical
+      id: CHEBI:31596
+      label: febuxostat
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000085563
+        label: ABCB1
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -2278,11 +2334,19 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c061
   subject:
-    action: other
+    action: treatment
     entity:
-      kind: other
-      label: Febuxostat-treated ABCB1 single knockout
-      description: Caco-2 ABCB1 single-knockout cells treated with febuxostat
+      kind: chemical
+      id: CHEBI:31596
+      label: febuxostat
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000085563
+        label: ABCB1
   predicate: associated_with
   object:
     kind: measured_outcome
@@ -2316,11 +2380,19 @@ claims:
     below the lower limit of quantification.
 - claim_id: G27.c062
   subject:
-    action: other
+    action: treatment
     entity:
-      kind: other
-      label: Febuxostat-treated ABCB1 single knockout
-      description: Caco-2 ABCB1 single-knockout cells treated with febuxostat
+      kind: chemical
+      id: CHEBI:31596
+      label: febuxostat
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000085563
+        label: ABCB1
   predicate: associated_with
   object:
     kind: measured_outcome
@@ -2354,11 +2426,19 @@ claims:
     not computable.
 - claim_id: G27.c063
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -2393,11 +2473,19 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c064
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: associated_with
   object:
     kind: measured_outcome
@@ -2432,11 +2520,19 @@ claims:
     below the lower limit of quantification.
 - claim_id: G27.c065
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: associated_with
   object:
     kind: measured_outcome
@@ -2660,11 +2756,19 @@ claims:
   notes: The tested 60-min apical concentration and the table's efflux ratio are distinct readouts.
 - claim_id: G27.c071
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: no_effect_on
   object:
     kind: measured_outcome
@@ -3172,11 +3276,19 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c084
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -3211,11 +3323,19 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c085
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -3250,11 +3370,19 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c086
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -3523,11 +3651,19 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c093
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -3562,11 +3698,19 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c094
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -3601,11 +3745,19 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c095
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Caco-2 cells with both ABCB1 and ABCG2 knocked out
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -3640,11 +3792,26 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c096
   subject:
-    action: other
+    action: treatment
     entity:
-      kind: other
-      label: Probenecid-treated ABCB1/ABCG2 double knockout
-      description: Caco-2 ABCB1/ABCG2 double-knockout cells treated with probenecid
+      kind: chemical
+      id: CHEBI:8426
+      label: probenecid
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000085563
+        label: ABCB1
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -3679,11 +3846,26 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c097
   subject:
-    action: other
+    action: treatment
     entity:
-      kind: other
-      label: Probenecid-treated ABCB1/ABCG2 double knockout
-      description: Caco-2 ABCB1/ABCG2 double-knockout cells treated with probenecid
+      kind: chemical
+      id: CHEBI:8426
+      label: probenecid
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000085563
+        label: ABCB1
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -3718,11 +3900,26 @@ claims:
   notes: The panel table reports these values without a comparative test for this readout.
 - claim_id: G27.c098
   subject:
-    action: other
+    action: treatment
     entity:
-      kind: other
-      label: Probenecid-treated ABCB1/ABCG2 double knockout
-      description: Caco-2 ABCB1/ABCG2 double-knockout cells treated with probenecid
+      kind: chemical
+      id: CHEBI:8426
+      label: probenecid
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000085563
+        label: ABCB1
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: differs_between
   object:
     kind: measured_outcome
@@ -3891,11 +4088,19 @@ claims:
     limit in Table S6.
 - claim_id: G27.c103
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Combined loss of ABCB1 and ABCG2 in Caco-2 cells
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: decreases
   object:
     kind: measured_outcome
@@ -4049,11 +4254,19 @@ claims:
     knockout_ic50: 22
 - claim_id: G27.c107
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Combined loss of ABCB1 and ABCG2 in Caco-2 cells
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: decreases
   object:
     kind: measured_outcome
@@ -4129,11 +4342,19 @@ claims:
     stars: 2
 - claim_id: G27.c109
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCC1/ABCC2 double knockout
-      description: Combined loss of ABCC1 and ABCC2 in Caco-2 cells
+      kind: gene
+      id: ENSG00000103222
+      label: ABCC1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000023839
+        label: ABCC2
   predicate: decreases
   object:
     kind: measured_outcome
@@ -4168,11 +4389,19 @@ claims:
     stars: 2
 - claim_id: G27.c110
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Combined loss of ABCB1 and ABCG2 in Caco-2 cells
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: decreases
   object:
     kind: measured_outcome
@@ -4361,11 +4590,19 @@ claims:
     knockout_ic50: 56
 - claim_id: G27.c115
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCB1/ABCG2 double knockout
-      description: Combined loss of ABCB1 and ABCG2 in Caco-2 cells
+      kind: gene
+      id: ENSG00000085563
+      label: ABCB1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000118777
+        label: ABCG2
   predicate: increases
   object:
     kind: measured_outcome
@@ -4398,11 +4635,19 @@ claims:
     stars: 1
 - claim_id: G27.c116
   subject:
-    action: other
+    action: knockout
     entity:
-      kind: other
-      label: ABCC1/ABCC2 double knockout
-      description: Combined loss of ABCC1 and ABCC2 in Caco-2 cells
+      kind: gene
+      id: ENSG00000103222
+      label: ABCC1
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSG00000023839
+        label: ABCC2
   predicate: decreases
   object:
     kind: measured_outcome

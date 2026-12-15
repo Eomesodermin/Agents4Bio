@@ -57,7 +57,7 @@ claims:
 - claim_id: PMC13354730.c03
   subject:
     kind: measured_outcome
-    label: proportion of HLA-class-II-negative iNK cells among CD56+ NK cells in bone marrow, liver, lung and spleen
+    label: HLA-class-II-negative iNK cell share of CD56+ NK cells across organs
     measures:
       kind: cell_type
       id: CL:0000623

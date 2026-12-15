@@ -1176,8 +1176,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1205,8 +1204,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: increases
   object:
     kind: measured_outcome
@@ -1249,8 +1247,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: increases
   object:
     kind: measured_outcome
@@ -1292,8 +1289,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: increases
   object:
     kind: measured_outcome
@@ -1335,8 +1331,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: decreases
   object:
     kind: chemical
@@ -1378,8 +1373,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: decreases
   object:
     kind: chemical
@@ -1421,8 +1415,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: increases
   object:
     kind: protein
@@ -1464,8 +1457,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: increases
   object:
     kind: protein
@@ -1507,8 +1499,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: decreases
   object:
     kind: chemical
@@ -1689,8 +1680,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: decreases
   object:
     kind: protein
@@ -1736,8 +1726,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: increases
   object:
     kind: protein
@@ -1777,8 +1766,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
   predicate: increases
   object:
     kind: protein
@@ -1818,7 +1806,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1850,7 +1838,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1879,7 +1867,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1908,7 +1896,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: increases
   object:
     kind: chemical
@@ -1938,7 +1926,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: increases
   object:
     kind: chemical
@@ -1968,7 +1956,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: decreases
   object:
     kind: protein
@@ -1997,7 +1985,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: decreases
   object:
     kind: protein
@@ -2026,7 +2014,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: increases
   object:
     kind: protein
@@ -2060,7 +2048,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: decreases
   object:
     kind: protein
@@ -2090,7 +2078,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: increases
   object:
     kind: organism
@@ -2120,7 +2108,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: increases
   object:
     kind: organism
@@ -2150,7 +2138,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
   predicate: increases
   object:
     kind: organism

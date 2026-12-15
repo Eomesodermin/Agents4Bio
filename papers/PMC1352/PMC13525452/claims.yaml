@@ -54,7 +54,7 @@ claims:
 - claim_id: PMC13525452.c02
   subject:
     kind: measured_outcome
-    label: Behaviorally scored percentage of time sleeping in the three hours before collection
+    label: behaviorally scored sleep percentage in final 3 h pre-collection
     unit: percent
   predicate: differs_between
   object:

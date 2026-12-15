@@ -1655,7 +1655,7 @@ claims:
   predicate: negatively_associated_with
   object:
     kind: measured_outcome
-    label: reliance on succinate and respiratory complex II for electron entry and ATP production
+    label: succinate/complex II reliance for electron entry and ATP synthesis
     measures:
       kind: complex
       label: mitochondrial respiratory complex II

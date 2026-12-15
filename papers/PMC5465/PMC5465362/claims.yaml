@@ -231,7 +231,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: gamma-delta T17 cells that had entered the central nervous system
+    label: CNS-infiltrating gamma-delta T17 cells
     description: IL-17A-marked gamma-delta T cells recovered from the central nervous system at onset and at peak of experimental autoimmune encephalomyelitis
   direction: decrease
   context_id: ctx_yfp_eae_cns
@@ -259,7 +259,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: splenic gamma-delta T17 cells that had taken up BrdU
+    label: BrdU+ splenic gamma-delta T17 cells
     description: gamma-delta T17 cells that divided after immunization, marked by BrdU uptake from day 3 and read at day 8
   direction: decrease
   context_id: ctx_wt_eae_spleen
@@ -289,7 +289,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: gamma-delta T17 cells of the inguinal lymph node that had taken up BrdU
+    label: BrdU+ inguinal lymph node gamma-delta T17 cells
     description: gamma-delta T17 cells that divided after immunization, marked by BrdU uptake from day 3 and read at day 8
   direction: decrease
   context_id: ctx_wt_eae_iln
@@ -694,7 +694,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: surface CCR2 and CCR6 on gamma-delta T-cell subsets other than gamma-delta T17 cells
+    label: surface CCR2 and CCR6 on non-T17 gamma-delta T subsets
     measures:
       kind: protein
       id: ENSMUSG00000049103
@@ -1265,7 +1265,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: ratio of transferred Ccr2-deficient to wild-type gamma-delta T17 cells in the tumour, normalized to the input mix
+    label: input-normalized Ccr2-KO/WT gamma-delta T17 ratio in tumor
     measures:
       kind: cell_type
       id: CL:0000798
@@ -1303,7 +1303,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: ratio of transferred Ccr2-deficient to wild-type Vgamma4-positive gamma-delta T17 cells in the tumour, normalized to the input mix
+    label: input-normalized Ccr2-KO/WT Vgamma4+ gamma-delta T17 tumor ratio
     measures:
       kind: cell_type
       label: Vgamma4-positive gamma-delta T17 cells
@@ -1340,7 +1340,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: ratio of transferred Ccr2-deficient to wild-type Vgamma6-positive gamma-delta T17 cells in the tumour, normalized to the input mix
+    label: input-normalized Ccr2-KO/WT Vgamma6+ gamma-delta T17 tumor ratio
     measures:
       kind: cell_type
       label: Vgamma6-positive gamma-delta T17 cells
@@ -1377,7 +1377,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: ratio of transferred Ccr2-deficient to wild-type gamma-delta T17 cells in the central nervous system, normalized to the input mix
+    label: input-normalized Ccr2-KO/WT gamma-delta T17 ratio in CNS
     measures:
       kind: cell_type
       id: CL:0000798
@@ -1415,7 +1415,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: ratio of transferred Ccr2-deficient to wild-type gamma-delta T17 cells in the central nervous system, normalized to the input mix
+    label: input-normalized Ccr2-KO/WT gamma-delta T17 ratio in CNS
     measures:
       kind: cell_type
       id: CL:0000798
@@ -1758,7 +1758,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: ratio of transferred Ccr2-deficient to wild-type gamma-delta T17 cells in the nasal passage, normalized to the input mix
+    label: input-normalized Ccr2-KO/WT gamma-delta T17 ratio in nasal passage
     measures:
       kind: cell_type
       id: CL:0000798
@@ -2133,7 +2133,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: transferred gamma-delta T17 cells recovered from the dermis, as a percentage of the cells given
+    label: 'dermal recovery of transferred gamma-delta T17 (% input)'
     measures:
       kind: cell_type
       id: CL:0000798
@@ -2171,7 +2171,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: transferred gamma-delta T17 cells recovered from blood, as a percentage of the cells given
+    label: 'blood recovery of transferred gamma-delta T17 (% input)'
     measures:
       kind: cell_type
       id: CL:0000798
@@ -2209,7 +2209,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: ratio of Vgamma4-positive to Vgamma6-positive transferred gamma-delta T17 cells recovered from the dermis
+    label: dermal Vgamma4+/Vgamma6+ transferred gamma-delta T17 ratio
     measures:
       kind: cell_type
       label: Vgamma4-positive gamma-delta T17 cells
@@ -3226,7 +3226,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: transferred gamma-delta T17 cells recovered from the dermis, as a percentage of the cells given
+    label: 'dermal recovery of transferred gamma-delta T17 (% input)'
     measures:
       kind: cell_type
       id: CL:0000798
@@ -3267,7 +3267,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: transferred gamma-delta T17 cells recovered from the dermis, as a percentage of the cells given
+    label: 'dermal recovery of transferred gamma-delta T17 (% input)'
     measures:
       kind: cell_type
       id: CL:0000798
@@ -3305,7 +3305,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: transferred gamma-delta T17 cells recovered from skin-draining lymph nodes, as a percentage of the cells given
+    label: 'skin-dLN recovery of transferred gamma-delta T17 (% input)'
     measures:
       kind: cell_type
       id: CL:0000798
@@ -3346,7 +3346,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: transferred gamma-delta T17 cells recovered from skin-draining lymph nodes, as a percentage of the cells given
+    label: 'skin-dLN recovery of transferred gamma-delta T17 (% input)'
     measures:
       kind: cell_type
       id: CL:0000798
@@ -3384,7 +3384,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: transferred gamma-delta T17 cells recovered from blood, as a percentage of the cells given
+    label: 'blood recovery of transferred gamma-delta T17 (% input)'
     measures:
       kind: cell_type
       id: CL:0000798
@@ -3425,7 +3425,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: transferred gamma-delta T17 cells recovered from blood, as a percentage of the cells given
+    label: 'blood recovery of transferred gamma-delta T17 (% input)'
     measures:
       kind: cell_type
       id: CL:0000798
@@ -3534,7 +3534,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: ratio of Ccr6-transduced to control-transduced gamma-delta T17 cells in uninflamed dermis, normalized to the input mix
+    label: input-normalized Ccr6/control gamma-delta T17 ratio in dermis
     measures:
       kind: cell_type
       id: CL:0000798
@@ -3573,7 +3573,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: ratio of Ccr6-transduced to control-transduced gamma-delta T17 cells in the tumour, normalized to the input mix
+    label: input-normalized Ccr6/control gamma-delta T17 ratio in tumor
     measures:
       kind: cell_type
       id: CL:0000798
@@ -3612,7 +3612,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: ratio of Ccr6-transduced to control-transduced gamma-delta T17 cells in the nasal passage, normalized to the input mix
+    label: input-normalized Ccr6/control gamma-delta T17 ratio in nasal passage
     measures:
       kind: cell_type
       id: CL:0000798
@@ -3651,7 +3651,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: ratio of Ccr6-transduced to control-transduced gamma-delta T17 cells in uninflamed dermis, normalized to the input mix
+    label: input-normalized Ccr6/control gamma-delta T17 ratio in dermis
     measures:
       kind: cell_type
       id: CL:0000798
@@ -3690,7 +3690,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: ratio of Ccr6-transduced to control-transduced gamma-delta T17 cells in the central nervous system, normalized to the input mix
+    label: input-normalized Ccr6/control gamma-delta T17 ratio in CNS
     measures:
       kind: cell_type
       id: CL:0000798

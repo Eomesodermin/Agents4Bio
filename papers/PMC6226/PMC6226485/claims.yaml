@@ -319,7 +319,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: fold change in MAIT cell number in the lung relative to uninfected mice
+    label: lung MAIT cell count fold change vs uninfected
     measures:
       kind: cell_type
       id: CL:0000940
@@ -358,7 +358,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: fold change in MAIT cell number in the lung relative to uninfected mice
+    label: lung MAIT cell count fold change vs uninfected
     measures:
       kind: cell_type
       id: CL:0000940
@@ -394,7 +394,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: fold change in MAIT cell number in the lung relative to uninfected mice
+    label: lung MAIT cell count fold change vs uninfected
     measures:
       kind: cell_type
       id: CL:0000940
@@ -429,7 +429,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: fold change in MAIT cell number in the lung relative to uninfected mice
+    label: lung MAIT cell count fold change vs uninfected
     measures:
       kind: cell_type
       id: CL:0000940
@@ -465,7 +465,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: fold change in MAIT cell number in the lung relative to uninfected mice
+    label: lung MAIT cell count fold change vs uninfected
     measures:
       kind: cell_type
       id: CL:0000940
@@ -1114,7 +1114,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: numbers of neutrophils, eosinophils, dendritic cells, NK cells and gamma-delta T cells in the lung
+    label: lung neutrophil, eosinophil, DC, NK, and gamma-delta T counts
   direction: "null"
   context_id: ctx_mr1_lung_pr8
   comparison:

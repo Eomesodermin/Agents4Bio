@@ -9,7 +9,7 @@ claims:
   predicate: differs_between
   object:
     kind: measured_outcome
-    label: 'clinical markers of inflammation: C-reactive protein, lactate dehydrogenase, D-dimer and ferritin'
+    label: clinical inflammation markers (CRP, LDH, D-dimer, ferritin)
   direction: increase
   context_id: ctx_cohort
   comparison:
@@ -316,7 +316,7 @@ claims:
   predicate: differs_between
   object:
     kind: measured_outcome
-    label: frequencies of KI67-positive and HLA-DR-positive CD38-positive non-naive CD8 T cells
+    label: KI67+ and HLA-DR+ CD38+ non-naive CD8 T cell frequencies
   direction: increase
   context_id: ctx_cohort
   comparison:
@@ -452,7 +452,7 @@ claims:
   predicate: differs_between
   object:
     kind: measured_outcome
-    label: abundance of activated, proliferating CD27-positive HLA-DR-positive CD38-positive KI67-positive PD-1-positive CD8 clusters, and of EMRA-like CX3CR1-positive clusters
+    label: activated proliferating CD8 and EMRA-like CX3CR1+ clusters
   direction: increase
   context_id: ctx_cohort
   comparison:
@@ -481,7 +481,7 @@ claims:
   predicate: differs_between
   object:
     kind: measured_outcome
-    label: abundance of activated CD4 clusters expressing HLA-DR, CD38, PD-1, KI67 and CD95, and of CXCR5-positive circulating T follicular helper clusters
+    label: activated CD4 (HLA-DR+ CD38+ PD-1+ KI67+ CD95+) and cTfh clusters
   direction: increase
   context_id: ctx_cohort
   comparison:
@@ -595,7 +595,7 @@ claims:
   predicate: not_associated_with
   object:
     kind: measured_outcome
-    label: the proportion of CD8 T cells producing interferon-gamma after polyclonal stimulation
+    label: IFN-gamma+ CD8 T cell share after polyclonal stimulation
   direction: 'null'
   context_id: ctx_stim
   comparison:
@@ -705,7 +705,7 @@ claims:
   predicate: differs_between
   object:
     kind: measured_outcome
-    label: CXCR5 and IgD expression on B cells, and the frequency of CD27-positive CD38-positive CD138-positive KI67-positive plasmablasts
+    label: B-cell CXCR5/IgD expression and CD27+ CD38+ CD138+ KI67+ plasmablasts
   direction: decrease
   context_id: ctx_cohort
   comparison:
@@ -762,7 +762,7 @@ claims:
   predicate: differs_between
   object:
     kind: measured_outcome
-    label: abundance of naive and switched memory B cell clusters, and of T-bet-positive memory B cell and plasmablast clusters
+    label: naive/switched memory, T-bet+ memory B, and plasmablast clusters
   direction: increase
   context_id: ctx_cohort
   comparison:
@@ -791,7 +791,7 @@ claims:
   predicate: differs_between
   object:
     kind: measured_outcome
-    label: frequencies of HLA-DR-positive CD38-positive and KI67-positive non-naive CD4 T cells and KI67-positive non-naive CD8 T cells
+    label: HLA-DR+ CD38+ and KI67+ non-naive CD4 and CD8 T cell frequencies
   direction: increase
   context_id: ctx_cohort
   comparison:
@@ -854,7 +854,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: the trajectory of activated T cell populations between day 0 and day 7
+    label: activated T cell trajectory (day 0 to day 7)
     description: whether a patient's population increased, stayed stable or decreased beyond the variation seen in healthy individuals
   direction: increase
   context_id: ctx_cohort
@@ -914,7 +914,7 @@ claims:
 - claim_id: PMC7402624.c33
   subject:
     kind: measured_outcome
-    label: the change in responding CD4 and CD8 T cell populations between day 0 and day 7
+    label: day 0 to day 7 change in responding CD4/CD8 T cells
   predicate: negatively_associated_with
   object:
     kind: measured_outcome
@@ -1003,7 +1003,7 @@ claims:
   predicate: positively_associated_with
   object:
     kind: measured_outcome
-    label: ferritin, high-sensitivity C-reactive protein, IL-6, coinfection, APACHE III score, acute kidney disease and mortality
+    label: ferritin, hsCRP, IL-6, coinfection, APACHE III, AKI, mortality
   direction: increase
   context_id: ctx_cohort
   comparison:
@@ -1053,7 +1053,7 @@ claims:
   predicate: negatively_associated_with
   object:
     kind: measured_outcome
-    label: eosinophil count, non-steroidal anti-inflammatory drug use and subsequent remdesivir treatment
+    label: eosinophil count, NSAID use, and subsequent remdesivir
   direction: decrease
   context_id: ctx_cohort
   comparison:

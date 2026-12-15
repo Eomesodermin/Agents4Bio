@@ -167,7 +167,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e02
   locator: Figure 1B
-  assay: UNRESOLVED:Transcriptomic analysis of ATP13A2 mRNA expression across Braak stages in human SNc (GSE49036)
+  assay: UNRESOLVED:microarray transcriptomic reanalysis (GSE49036)
   design: in_silico_reanalysis
   context_id: ctx_2
   reported_n: not reported
@@ -211,7 +211,7 @@ experiments:
       mode: in_culture
 - experiment_id: e05
   locator: Figure 1E-F
-  assay: UNRESOLVED:Immunofluorescence staining and fluorescence intensity quantification of ATP13A2 in SNc
+  assay: EFO:0022944
   design: controlled_laboratory_experiment
   context_id: ctx_4
   reported_n: 6
@@ -292,7 +292,7 @@ experiments:
       id: ENSMUSG00000036622
 - experiment_id: e10
   locator: Figure 2C-D
-  assay: UNRESOLVED:Tyrosine hydroxylase immunohistochemistry and stereological counts of dopaminergic neurons in SNc
+  assay: UNRESOLVED:immunohistochemistry and stereological neuron counting
   design: controlled_laboratory_experiment
   context_id: ctx_6
   reported_n: 6
@@ -308,7 +308,7 @@ experiments:
       id: ENSMUSG00000036622
 - experiment_id: e11
   locator: Figure 2E-F
-  assay: UNRESOLVED:Tyrosine hydroxylase immunohistochemistry and optical density quantification of dopaminergic fibers in striatum
+  assay: UNRESOLVED:immunohistochemistry and optical density quantification
   design: controlled_laboratory_experiment
   context_id: ctx_7
   reported_n: 6
@@ -324,7 +324,7 @@ experiments:
       id: ENSMUSG00000036622
 - experiment_id: e12
   locator: Table 1
-  assay: UNRESOLVED:HPLC with electrochemical detection of striatal dopamine, DOPAC, and HVA concentrations
+  assay: UNRESOLVED:HPLC with electrochemical detection
   design: controlled_laboratory_experiment
   context_id: ctx_7
   reported_n: 15
@@ -357,7 +357,7 @@ experiments:
       mode: in_culture
 - experiment_id: e14
   locator: Figure 3B-C
-  assay: UNRESOLVED:GFAP immunofluorescence staining and stereological quantification of astrocytes in SNc
+  assay: UNRESOLVED:immunofluorescence staining and stereological quantification
   design: controlled_laboratory_experiment
   context_id: ctx_6
   reported_n: 6
@@ -390,7 +390,7 @@ experiments:
       mode: in_culture
 - experiment_id: e16
   locator: Figure 3E-G
-  assay: UNRESOLVED:Transmission electron microscopy quantification of individual mitochondrial area and proportion of damaged mitochondria in midbrain
+  assay: CHMO:0000080
   design: controlled_laboratory_experiment
   context_id: ctx_8
   reported_n: 3
@@ -406,7 +406,7 @@ experiments:
       id: ENSMUSG00000036622
 - experiment_id: e17
   locator: Figure 3H-I
-  assay: UNRESOLVED:MitoSOX Red fluorescence microscopy quantification of mitochondrial superoxide in primary astrocytes
+  assay: UNRESOLVED:MitoSOX Red fluorescence microscopy superoxide assay
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: 6
@@ -422,7 +422,7 @@ experiments:
       id: ENSMUSG00000036622
 - experiment_id: e18
   locator: Figure 4A-G
-  assay: UNRESOLVED:Western blot analysis of mitochondrial dynamics proteins (p-Drp1, Drp1, Fis1, OPA1, Mfn1, Mfn2) in midbrain
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_8
   reported_n: 4
@@ -438,7 +438,7 @@ experiments:
       id: ENSMUSG00000036622
 - experiment_id: e19
   locator: Figure 4H-I
-  assay: UNRESOLVED:Double immunofluorescence staining and quantification of Drp1-positive GFAP astrocytes in SNc
+  assay: EFO:0022944
   design: controlled_laboratory_experiment
   context_id: ctx_6
   reported_n: 6
@@ -454,7 +454,7 @@ experiments:
       id: ENSMUSG00000036622
 - experiment_id: e20
   locator: Figure 5A-B
-  assay: UNRESOLVED:Western blot analysis of ATP13A2 protein levels following lentiviral siRNA knockdown in C8-D1A astrocytes
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_10
   reported_n: not reported
@@ -472,7 +472,7 @@ experiments:
       mode: in_culture
 - experiment_id: e21
   locator: Figure 5C-I
-  assay: UNRESOLVED:Western blot analysis of mitochondrial dynamics proteins (p-Drp1, Drp1, Fis1, OPA1, Mfn1, Mfn2) in C8-D1A astrocytes
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_10
   reported_n: 4
@@ -490,7 +490,7 @@ experiments:
       mode: in_culture
 - experiment_id: e22
   locator: Figure 5J-K
-  assay: UNRESOLVED:JC-1 fluorescence microscopy quantification of mitochondrial membrane potential in C8-D1A astrocytes
+  assay: UNRESOLVED:JC-1 fluorescence microscopy membrane potential assay
   design: controlled_laboratory_experiment
   context_id: ctx_10
   reported_n: 6
@@ -508,7 +508,7 @@ experiments:
       mode: in_culture
 - experiment_id: e23
   locator: Figure 5L-M
-  assay: UNRESOLVED:TMRM fluorescence microscopy quantification of mitochondrial membrane potential in C8-D1A astrocytes
+  assay: UNRESOLVED:TMRM fluorescence microscopy membrane potential assay
   design: controlled_laboratory_experiment
   context_id: ctx_10
   reported_n: 4
@@ -526,7 +526,7 @@ experiments:
       mode: in_culture
 - experiment_id: e24
   locator: Figure 5N-O
-  assay: UNRESOLVED:DCFH-DA flow cytometry quantification of intracellular ROS levels in C8-D1A astrocytes
+  assay: UNRESOLVED:DCFH-DA flow cytometry ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_10
   reported_n: 4
@@ -561,7 +561,7 @@ experiments:
       mode: in_culture
 - experiment_id: e26
   locator: Figure 6C-J
-  assay: UNRESOLVED:Western blot analysis of mitochondrial dynamics proteins (p-Drp1, Drp1, Fis1, OPA1, Mfn1, Mfn2) following Mdivi-1 treatment
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_11
   reported_n: 4
@@ -578,7 +578,7 @@ experiments:
       mode: in_culture
 - experiment_id: e27
   locator: Figure 6K-L
-  assay: UNRESOLVED:DCFH-DA flow cytometry quantification of intracellular ROS levels following Mdivi-1 treatment
+  assay: UNRESOLVED:DCFH-DA flow cytometry ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_11
   reported_n: 4
@@ -595,7 +595,7 @@ experiments:
       mode: in_culture
 - experiment_id: e28
   locator: Figure 7A-B
-  assay: UNRESOLVED:Western blot analysis of ATP13A2 protein levels following lentiviral Atp13a2 overexpression
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_11
   reported_n: 4
@@ -613,7 +613,7 @@ experiments:
       mode: in_culture
 - experiment_id: e29
   locator: Figure 7C-I
-  assay: UNRESOLVED:Western blot analysis of mitochondrial dynamics proteins (p-Drp1, Drp1, Fis1, OPA1, Mfn1, Mfn2) following Atp13a2 overexpression
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_11
   reported_n: 4
@@ -631,7 +631,7 @@ experiments:
       mode: in_culture
 - experiment_id: e30
   locator: Figure 7J-K
-  assay: UNRESOLVED:DCFH-DA flow cytometry quantification of intracellular ROS levels following Atp13a2 overexpression
+  assay: UNRESOLVED:DCFH-DA flow cytometry ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_11
   reported_n: 4
@@ -649,7 +649,7 @@ experiments:
       mode: in_culture
 - experiment_id: e31
   locator: Figure 7L
-  assay: UNRESOLVED:Quant-iT PicoGreen fluorescence assay of extracellular double-stranded DNA in culture supernatants
+  assay: UNRESOLVED:Quant-iT PicoGreen dsDNA fluorescence assay
   design: controlled_laboratory_experiment
   context_id: ctx_10
   reported_n: not reported
@@ -685,7 +685,7 @@ experiments:
       mode: in_culture
 - experiment_id: e33
   locator: Figure 7O-Q
-  assay: UNRESOLVED:ELISA quantification of extracellular IL-1beta, IL-6, and TNF-alpha in culture supernatants
+  assay: UNRESOLVED:supernatant cytokine ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_10
   reported_n: not reported

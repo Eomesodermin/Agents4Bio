@@ -1022,7 +1022,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: gene_set
-    label: clinical signs, body weight, body temperature, electrocardiogram, haematology, coagulation, clinical chemistry and urinary parameters
+    label: clinical signs, body weight, temperature, ECG, hematology, chemistry, urinalysis
     defined_as: the safety readouts of the repeat-dose toxicity study
   direction: 'null'
   context_id: ctx_nhp

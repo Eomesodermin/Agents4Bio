@@ -468,7 +468,7 @@ experiments:
       id: ENSMUSG00000028150
 - experiment_id: e02
   locator: Figure 1b-f
-  assay: UNRESOLVED:Serum AST and ALT colorimetric assay, H&E granuloma area quantification, hepatic hydroxyproline assay, and liver egg burden count
+  assay: UNRESOLVED:serum ALT/AST, H&E granuloma, hydroxyproline, and egg count
   design: controlled_laboratory_experiment
   context_id: ctx_02
   reported_n: 5
@@ -545,7 +545,7 @@ experiments:
       mode: in_culture
 - experiment_id: e07
   locator: Figure 1k
-  assay: UNRESOLVED:Survival analysis of S. japonicum-infected mice treated with anti-IL-17A neutralizing antibody
+  assay: OBI:0000699
   design: controlled_laboratory_experiment
   context_id: ctx_01
   reported_n: 10
@@ -562,7 +562,7 @@ experiments:
       mode: in_culture
 - experiment_id: e08
   locator: Figure 1l
-  assay: UNRESOLVED:Survival analysis of S. japonicum-infected mice treated with anti-IL-23p19 neutralizing antibody
+  assay: OBI:0000699
   design: controlled_laboratory_experiment
   context_id: ctx_01
   reported_n: 10
@@ -579,7 +579,7 @@ experiments:
       mode: in_culture
 - experiment_id: e09
   locator: Figure 2a
-  assay: UNRESOLVED:Flow cytometric analysis of IL-17RE protein expression across hepatic cell populations
+  assay: OBI:0000916
   design: controlled_laboratory_experiment
   context_id: ctx_01
   reported_n: 5
@@ -589,7 +589,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e10
   locator: Figure 2b-e
-  assay: UNRESOLVED:Serum ALT and AST colorimetric assay, hepatic hydroxyproline assay, and liver egg burden count
+  assay: UNRESOLVED:serum ALT/AST, hepatic hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_06
   reported_n: 5
@@ -605,7 +605,7 @@ experiments:
       id: ENSMUSG00000043088
 - experiment_id: e11
   locator: Figure 2f-i
-  assay: UNRESOLVED:Serum ALT and AST colorimetric assay, hepatic hydroxyproline assay, and liver egg burden count
+  assay: UNRESOLVED:serum ALT/AST, hepatic hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_07
   reported_n: 5
@@ -637,7 +637,7 @@ experiments:
       id: ENSMUSG00000043088
 - experiment_id: e13
   locator: Figure 2k-n
-  assay: UNRESOLVED:Serum ALT and AST colorimetric assay, hepatic hydroxyproline assay, and liver egg burden count
+  assay: UNRESOLVED:serum ALT/AST, hepatic hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_08
   reported_n: 5
@@ -653,7 +653,7 @@ experiments:
       id: ENSMUSG00000043088
 - experiment_id: e14
   locator: Figure 2o-r
-  assay: UNRESOLVED:Flow cytometric analysis of IL-2 production in hepatic CD4+ T cells and CD69 expression on hepatic NK cells
+  assay: OBI:0000916
   design: controlled_laboratory_experiment
   context_id: ctx_08
   reported_n: 5
@@ -669,7 +669,7 @@ experiments:
       id: ENSMUSG00000043088
 - experiment_id: e15
   locator: Figure 3a-d
-  assay: UNRESOLVED:Serum AST and ALT colorimetric assay, hepatic hydroxyproline assay, and liver egg burden count
+  assay: UNRESOLVED:serum ALT/AST, hepatic hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_10
   reported_n: 5
@@ -685,7 +685,7 @@ experiments:
       id: ENSMUSG00000046108
 - experiment_id: e16
   locator: Figure 3e-f
-  assay: UNRESOLVED:qRT-PCR of Il17c mRNA and ELISA of IL-17C protein across spleen, skin, intestine, lung, and liver
+  assay: UNRESOLVED:qRT-PCR and ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_01
   reported_n: 5
@@ -702,7 +702,7 @@ experiments:
       mode: in_culture
 - experiment_id: e17
   locator: Figure 3g-h
-  assay: UNRESOLVED:qRT-PCR and flow cytometry analysis of Il17c mRNA and IL-17C protein in hepatocytes versus infiltrating hepatic immune cells
+  assay: UNRESOLVED:qRT-PCR and flow cytometry
   design: controlled_laboratory_experiment
   context_id: ctx_01
   reported_n: 5
@@ -728,7 +728,7 @@ experiments:
       id: ENSMUSG00000061311
 - experiment_id: e19
   locator: Figure 3j
-  assay: UNRESOLVED:qRT-PCR analysis of hepatic Il17c mRNA expression following CD4+ T cell adoptive transfer
+  assay: UNRESOLVED:qRT-PCR
   design: controlled_laboratory_experiment
   context_id: ctx_12
   reported_n: 5
@@ -745,7 +745,7 @@ experiments:
       mode: in_culture
 - experiment_id: e20
   locator: Figure 3k
-  assay: UNRESOLVED:ELISA of IL-17C protein secretion by primary hepatocytes stimulated with TNF-alpha, IL-17A, or both
+  assay: UNRESOLVED:cytokine ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_14
   reported_n: 5
@@ -762,7 +762,7 @@ experiments:
       mode: in_culture
 - experiment_id: e21
   locator: Figure 4a-h
-  assay: UNRESOLVED:Flow cytometric analysis of CD69 and CD25 activation markers on hepatic CD4+ T, CD8+ T, NK, and NKT cells
+  assay: OBI:0000916
   design: controlled_laboratory_experiment
   context_id: ctx_07
   reported_n: 5
@@ -794,7 +794,7 @@ experiments:
       id: ENSMUSG00000046108
 - experiment_id: e23
   locator: Figure 4k-l
-  assay: UNRESOLVED:qRT-PCR of Il2 mRNA and ELISA of IL-2 protein secretion in wild-type hepatic CD4+ T cells
+  assay: UNRESOLVED:qRT-PCR and ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_15
   reported_n: not reported
@@ -811,7 +811,7 @@ experiments:
       mode: in_culture
 - experiment_id: e24
   locator: Figure 4k-l
-  assay: UNRESOLVED:qRT-PCR of Il2 mRNA and ELISA of IL-2 protein secretion in Il17re-/- hepatic CD4+ T cells
+  assay: UNRESOLVED:qRT-PCR and ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_16
   reported_n: not reported
@@ -828,7 +828,7 @@ experiments:
       mode: in_culture
 - experiment_id: e25
   locator: Figure 4m
-  assay: UNRESOLVED:ELISA of IL-2 secretion in rIL-17C-stimulated hepatic CD4+ T cells following ACT1 siRNA knockdown and ACT1 rescue
+  assay: UNRESOLVED:cytokine ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_15
   reported_n: not reported
@@ -845,7 +845,7 @@ experiments:
       mode: in_culture
 - experiment_id: e26
   locator: Figure 4n-o
-  assay: UNRESOLVED:Phospho-flow cytometry of NF-kB p65 and ERK1/2 phosphorylation in rIL-17C-stimulated hepatic CD4+ T cells
+  assay: UNRESOLVED:phospho-flow cytometry
   design: controlled_laboratory_experiment
   context_id: ctx_15
   reported_n: 5
@@ -862,7 +862,7 @@ experiments:
       mode: in_culture
 - experiment_id: e27
   locator: Figure 4p
-  assay: UNRESOLVED:ELISA of IL-2 secretion in rIL-17C-stimulated hepatic CD4+ T cells treated with BAY 11-7082 or SCH772984
+  assay: UNRESOLVED:cytokine ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_15
   reported_n: not reported
@@ -879,7 +879,7 @@ experiments:
       mode: in_culture
 - experiment_id: e28
   locator: Figure 4q
-  assay: UNRESOLVED:ChIP-qPCR analysis of NF-kB p65 binding to the Il2 promoter in hepatic CD4+ T cells
+  assay: UNRESOLVED:ChIP-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_15
   reported_n: not reported
@@ -896,7 +896,7 @@ experiments:
       mode: in_culture
 - experiment_id: e29
   locator: Figure 5a-h
-  assay: UNRESOLVED:Flow cytometric analysis of hepatic lymphocyte subsets, mature CD11b+CD27- NK cells, and NK cell TRAIL, IFN-gamma, and granzyme B expression
+  assay: OBI:0000916
   design: controlled_laboratory_experiment
   context_id: ctx_07
   reported_n: 5
@@ -912,7 +912,7 @@ experiments:
       id: ENSMUSG00000046108
 - experiment_id: e30
   locator: Figure 5i-j
-  assay: UNRESOLVED:Flow cytometric analysis of NK cell CD69 activation and CFSE proliferation in CD4+ T cell conditioned supernatant with or without anti-IL-2
+  assay: UNRESOLVED:flow cytometry activation and CFSE proliferation assay
   design: controlled_laboratory_experiment
   context_id: ctx_17
   reported_n: 5
@@ -930,7 +930,7 @@ experiments:
       mode: in_culture
 - experiment_id: e31
   locator: Figure 5k
-  assay: UNRESOLVED:Flow cytometric cleaved Caspase-3 cytotoxicity assay of conditioned NK cells against CFSE-labeled primary hepatocytes
+  assay: UNRESOLVED:flow cytometry cleaved Caspase-3 cytotoxicity assay
   design: controlled_laboratory_experiment
   context_id: ctx_18
   reported_n: 5
@@ -948,7 +948,7 @@ experiments:
       mode: in_culture
 - experiment_id: e32
   locator: Figure 5l-p
-  assay: UNRESOLVED:Survival analysis, serum ALT and AST, hepatic hydroxyproline, and liver egg burden following Ad5-IL-17C or Ad5-GFP administration
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_19
   reported_n: 5
@@ -966,7 +966,7 @@ experiments:
       mode: in_culture
 - experiment_id: e33
   locator: Figure 5q-x
-  assay: UNRESOLVED:Flow cytometry of hepatic NK cell numbers, CD69, and TRAIL, plus survival, serum ALT and AST, hepatic hydroxyproline, and egg burden
+  assay: UNRESOLVED:flow cytometry, survival, ALT/AST, hydroxyproline, and egg count
   design: controlled_laboratory_experiment
   context_id: ctx_07
   reported_n: 5
@@ -983,7 +983,7 @@ experiments:
       mode: in_culture
 - experiment_id: e34
   locator: Figure 6a-e
-  assay: UNRESOLVED:Survival, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected wild-type mice after NK cell depletion
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_01
   reported_n: 5
@@ -1000,7 +1000,7 @@ experiments:
       mode: in_culture
 - experiment_id: e35
   locator: Figure 6a-e
-  assay: UNRESOLVED:Survival, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected Il17c-/- mice after NK cell depletion
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_07
   reported_n: 5
@@ -1017,7 +1017,7 @@ experiments:
       mode: in_culture
 - experiment_id: e36
   locator: Figure 6f-j
-  assay: UNRESOLVED:Survival, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected wild-type mice after TRAIL neutralization
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_01
   reported_n: 5
@@ -1034,7 +1034,7 @@ experiments:
       mode: in_culture
 - experiment_id: e37
   locator: Figure 6f-j
-  assay: UNRESOLVED:Survival, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected Il17c-/- mice after TRAIL neutralization
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_07
   reported_n: 5
@@ -1051,7 +1051,7 @@ experiments:
       mode: in_culture
 - experiment_id: e38
   locator: Figure 6k-o
-  assay: UNRESOLVED:Survival, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected Tnfsf10fl/flxNcr1Cre mice after Ad5-IL-17C injection
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_20
   reported_n: 5
@@ -1069,7 +1069,7 @@ experiments:
       mode: in_culture
 - experiment_id: e39
   locator: Figure 6k-o
-  assay: UNRESOLVED:Survival, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected Tnfsf10fl/flxNcr1Wt control mice after Ad5-IL-17C injection
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_01
   reported_n: 5
@@ -1087,7 +1087,7 @@ experiments:
       mode: in_culture
 - experiment_id: e40
   locator: Figure 7a-d
-  assay: UNRESOLVED:Serum ALT and AST, hepatic hydroxyproline, and liver egg burden following therapeutic anti-IL-17RE treatment initiated at 4 weeks post-infection
+  assay: UNRESOLVED:serum ALT/AST, hepatic hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_01
   reported_n: 5
@@ -1104,7 +1104,7 @@ experiments:
       mode: in_culture
 - experiment_id: e41
   locator: Figure 7e-j
-  assay: UNRESOLVED:Serum ALT and AST, hepatic hydroxyproline, liver egg burden, and flow cytometry of hepatic NK cell CD69 and TRAIL after therapeutic anti-IL-17RE initiated at 8 weeks post-infection
+  assay: UNRESOLVED:serum ALT/AST, hydroxyproline, egg count, and flow cytometry
   design: controlled_laboratory_experiment
   context_id: ctx_21
   reported_n: 5
@@ -1121,7 +1121,7 @@ experiments:
       mode: in_culture
 - experiment_id: e42
   locator: Figure 7k
-  assay: UNRESOLVED:ELISA of circulating serum IL-17C levels in schistosomiasis hepatic fibrosis patients versus healthy donors
+  assay: UNRESOLVED:serum cytokine ELISA
   design: case_control
   context_id: ctx_22
   reported_n: 15
@@ -1131,7 +1131,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e43
   locator: Supplementary Figure 2d-h
-  assay: UNRESOLVED:Survival, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected Il17refl/flxCD1dCre mice
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_09
   reported_n: 5
@@ -1147,7 +1147,7 @@ experiments:
       id: ENSMUSG00000043088
 - experiment_id: e44
   locator: Supplementary Figure 2i-m
-  assay: UNRESOLVED:Survival, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected Rag1-/- recipients after adoptive transfer of WT or Il17re-/- CD4+ T cells
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_12
   reported_n: 5
@@ -1164,7 +1164,7 @@ experiments:
       mode: in_culture
 - experiment_id: e45
   locator: Supplementary Figure 3c-g
-  assay: UNRESOLVED:Survival, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected Il17cfl/flxVillinCre mice
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_11
   reported_n: 5
@@ -1180,7 +1180,7 @@ experiments:
       id: ENSMUSG00000046108
 - experiment_id: e46
   locator: Supplementary Figure 3k-p
-  assay: UNRESOLVED:Hepatic Il17c mRNA, liver IL-17C ELISA, serum ALT and AST, hepatic hydroxyproline, and liver egg burden after dual anti-TNF-alpha and anti-IL-17A neutralization
+  assay: UNRESOLVED:qRT-PCR, ELISA, serum ALT/AST, hydroxyproline, and egg count
   design: controlled_laboratory_experiment
   context_id: ctx_01
   reported_n: 5
@@ -1197,7 +1197,7 @@ experiments:
       mode: in_culture
 - experiment_id: e47
   locator: Supplementary Figure 3q-v
-  assay: UNRESOLVED:Hepatic Il17c mRNA, liver IL-17C ELISA, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected Tnffl/flxIl17afl/flxCD4Cre mice
+  assay: UNRESOLVED:qRT-PCR, ELISA, serum ALT/AST, hydroxyproline, and egg count
   design: controlled_laboratory_experiment
   context_id: ctx_13
   reported_n: 5
@@ -1214,7 +1214,7 @@ experiments:
       mode: in_culture
 - experiment_id: e48
   locator: Supplementary Figure 4m-n
-  assay: UNRESOLVED:qRT-PCR of Il2 mRNA and ELISA of IL-2 secretion in wild-type lymph node CD4+ T cells stimulated with rIL-17C
+  assay: UNRESOLVED:qRT-PCR and ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_23
   reported_n: 5
@@ -1231,7 +1231,7 @@ experiments:
       mode: in_culture
 - experiment_id: e49
   locator: Supplementary Figure 4m-n
-  assay: UNRESOLVED:qRT-PCR of Il2 mRNA and ELISA of IL-2 secretion in Il17re-/- lymph node CD4+ T cells stimulated with rIL-17C
+  assay: UNRESOLVED:qRT-PCR and ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_24
   reported_n: 5
@@ -1248,7 +1248,7 @@ experiments:
       mode: in_culture
 - experiment_id: e50
   locator: Supplementary Figure 4p-q
-  assay: UNRESOLVED:qRT-PCR validation and IL-2 ELISA in rIL-17C-stimulated hepatic CD4+ T cells after Il17ra siRNA knockdown
+  assay: UNRESOLVED:qRT-PCR and ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_15
   reported_n: 5
@@ -1266,7 +1266,7 @@ experiments:
       mode: in_culture
 - experiment_id: e51
   locator: Supplementary Figure 5l-p
-  assay: UNRESOLVED:Survival, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected Il2fl/flxCD4Cre mice
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_19
   reported_n: 5
@@ -1282,7 +1282,7 @@ experiments:
       id: ENSMUSG00000027720
 - experiment_id: e52
   locator: Supplementary Figure 6e-i
-  assay: UNRESOLVED:Survival, serum ALT and AST, hepatic hydroxyproline, and liver egg burden in infected Tnfsf10fl/flxNcr1Cre mice
+  assay: UNRESOLVED:survival, serum ALT/AST, hydroxyproline, and egg burden assay
   design: controlled_laboratory_experiment
   context_id: ctx_20
   reported_n: 5
@@ -1298,7 +1298,7 @@ experiments:
       id: ENSMUSG00000039304
 - experiment_id: e53
   locator: Supplementary Figure 7e
-  assay: UNRESOLVED:Spearman correlation analysis between serum IL-17C levels and ultrasonographic hepatic fibrosis stage
+  assay: UNRESOLVED:Spearman correlation analysis
   design: cross_sectional
   context_id: ctx_22
   reported_n: 15

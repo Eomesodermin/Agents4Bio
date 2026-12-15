@@ -5442,7 +5442,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: controls with high maternal glucose
+    label: control cases with high maternal glucose
     description: fetuses without malformation whose mothers had a raised plasma glucose, the group the paper writes HG-Con
   direction: increase
   context_id: ctx_human_brain
@@ -5475,7 +5475,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: controls with high maternal glucose
+    label: control cases with high maternal glucose
     description: fetuses without malformation whose mothers had a raised plasma glucose, the group the paper writes HG-Con
   direction: increase
   context_id: ctx_human_brain
@@ -5504,7 +5504,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: controls with high maternal glucose
+    label: control cases with high maternal glucose
     description: fetuses without malformation whose mothers had a raised plasma glucose, the group the paper writes HG-Con
   direction: increase
   context_id: ctx_human_brain

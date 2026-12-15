@@ -63,7 +63,7 @@ claims:
 - claim_id: PMC13796927.c03
   subject:
     kind: measured_outcome
-    label: frequency of human CD56+ CD3- NK cells among human CD45+ cells in peripheral blood two days after the second infusion
+    label: blood human CD56+ CD3- NK share of CD45+ (2d post-infusion)
     measures:
       kind: cell_type
       id: CL:0000623
@@ -93,7 +93,7 @@ claims:
 - claim_id: PMC13796927.c04
   subject:
     kind: measured_outcome
-    label: frequency of human CD56+ CD3- NK cells in peripheral blood over time after the final infusion
+    label: blood human CD56+ CD3- NK cell frequency post-final infusion
     measures:
       kind: cell_type
       id: CL:0000623
@@ -155,7 +155,7 @@ claims:
 - claim_id: PMC13796927.c06
   subject:
     kind: measured_outcome
-    label: number of rebounding viral RNA barcodes across plasma, spleen, bone marrow and liver
+    label: rebounding viral RNA barcode count across plasma and tissues
   predicate: differs_between
   object:
     kind: other
@@ -236,7 +236,7 @@ claims:
 - claim_id: PMC13796927.c09
   subject:
     kind: measured_outcome
-    label: fraction of viral RNA barcodes shared between pairs of organs within an animal
+    label: within-animal inter-organ shared viral RNA barcode fraction
   predicate: no_effect_on
   object:
     kind: other
@@ -263,7 +263,7 @@ claims:
 - claim_id: PMC13796927.c10
   subject:
     kind: other
-    label: D1D2 CAR-NK cell treatment during antiretroviral therapy and early treatment interruption
+    label: D1D2 CAR-NK treatment during ART and early ATI
     description: Two infusions of five million D1D2 CAR-NK cells given one week before and on the day of analytic treatment interruption.
   predicate: decreases
   object:

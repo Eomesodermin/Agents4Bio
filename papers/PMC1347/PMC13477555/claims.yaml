@@ -6,8 +6,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: lipogenic adipogenic medium containing 4-percent calf serum, insulin5 micrograms/mL and D-biotin1
-        micromolar
+      label: biotin-sufficient lipogenic medium
   predicate: increases
   object:
     kind: measured_outcome
@@ -53,8 +52,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: non-lipogenic differentiation medium with dialyzed calf serum, insulin5 micrograms/mL and
-        no added biotin
+      label: dialyzed-serum nonlipogenic medium
   predicate: decreases
   object:
     kind: measured_outcome
@@ -105,8 +103,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: non-lipogenic differentiation medium with dialyzed calf serum, insulin5 micrograms/mL and
-        no added biotin
+      label: dialyzed-serum nonlipogenic medium
   predicate: decreases
   object:
     kind: measured_outcome
@@ -157,8 +154,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: non-lipogenic differentiation medium with dialyzed calf serum, insulin5 micrograms/mL and
-        no added biotin
+      label: dialyzed-serum nonlipogenic medium
   predicate: decreases
   object:
     kind: measured_outcome
@@ -206,8 +202,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: non-lipogenic differentiation medium with dialyzed calf serum, insulin5 micrograms/mL and
-        no added biotin
+      label: dialyzed-serum nonlipogenic medium
   predicate: decreases
   object:
     kind: measured_outcome
@@ -255,8 +250,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: non-lipogenic differentiation medium with dialyzed calf serum, insulin5 micrograms/mL and
-        no added biotin
+      label: dialyzed-serum nonlipogenic medium
   predicate: decreases
   object:
     kind: measured_outcome
@@ -336,8 +330,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: non-lipogenic differentiation medium with dialyzed calf serum, insulin5 micrograms/mL and
-        no added biotin
+      label: dialyzed-serum nonlipogenic medium
   predicate: decreases
   object:
     kind: measured_outcome
@@ -491,8 +484,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: non-lipogenic differentiation medium with dialyzed calf serum, insulin5 micrograms/mL and
-        no added biotin
+      label: dialyzed-serum nonlipogenic medium
   predicate: decreases
   object:
     kind: measured_outcome
@@ -539,8 +531,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: non-lipogenic differentiation medium with dialyzed calf serum, insulin5 micrograms/mL and
-        no added biotin
+      label: dialyzed-serum nonlipogenic medium
   predicate: decreases
   object:
     kind: measured_outcome
@@ -591,8 +582,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: non-lipogenic differentiation medium with dialyzed calf serum, insulin5 micrograms/mL and
-        no added biotin
+      label: dialyzed-serum nonlipogenic medium
   predicate: decreases
   object:
     kind: measured_outcome
@@ -784,8 +774,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: lipogenic adipogenic medium containing 4-percent calf serum, insulin5 micrograms/mL and D-biotin1
-        micromolar
+      label: biotin-sufficient lipogenic medium
   predicate: increases
   object:
     kind: measured_outcome
@@ -837,8 +826,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: non-lipogenic differentiation medium with dialyzed calf serum, insulin5 micrograms/mL and
-        no added biotin
+      label: dialyzed-serum nonlipogenic medium
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1096,8 +1084,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: lipogenic adipogenic medium containing 4-percent calf serum, insulin5 micrograms/mL and D-biotin1
-        micromolar
+      label: biotin-sufficient lipogenic medium
   predicate: increases
   object:
     kind: measured_outcome
@@ -1149,8 +1136,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: non-lipogenic differentiation medium with dialyzed calf serum, insulin5 micrograms/mL and
-        no added biotin
+      label: dialyzed-serum nonlipogenic medium
   predicate: decreases
   object:
     kind: measured_outcome

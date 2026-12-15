@@ -693,7 +693,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: fatty acid transmembrane transport, fatty acid metabolism, and fatty acid degradation pathways
+    label: fatty acid transport, metabolism, and degradation pathways
   direction: increase
   context_id: ctx_5
   comparison:

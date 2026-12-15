@@ -237,6 +237,7 @@ claims:
   predicate: enriched_in
   object:
     kind: pathway_or_process
+    id: GO:0006412
     label: translation
   direction: present
   context_id: ctx_hnscc_til

@@ -1726,7 +1726,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GO Molecular Function enrichment for collagen modification enzymatic activity among differentially expressed genes
+    label: 'GO MF enrichment: collagen modification enzymatic activity'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -1756,7 +1756,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GO Molecular Function enrichment for collagen modification enzymatic activity among differentially expressed genes
+    label: 'GO MF enrichment: collagen modification enzymatic activity'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -1786,7 +1786,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: UP_KW_BIOLOGICAL_PROCESS enrichment for cell cycle and apoptosis terms among differentially expressed genes
+    label: 'UniProt KW BP enrichment: cell cycle and apoptosis'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -1816,7 +1816,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: UP_KW_BIOLOGICAL_PROCESS enrichment for rRNA processing among differentially expressed genes
+    label: 'UniProt KW BP enrichment: rRNA processing'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -1846,7 +1846,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: UP_KW_BIOLOGICAL_PROCESS enrichment for protein transport among differentially expressed genes
+    label: 'UniProt KW BP enrichment: protein transport'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -1876,7 +1876,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: UP_KW_BIOLOGICAL_PROCESS enrichment for ribosome biogenesis among differentially expressed genes
+    label: 'UniProt KW BP enrichment: ribosome biogenesis'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -1906,7 +1906,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: UP_KW_BIOLOGICAL_PROCESS enrichment for autophagy among differentially expressed genes
+    label: 'UniProt KW BP enrichment: autophagy'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -1936,7 +1936,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: UP_KW_BIOLOGICAL_PROCESS enrichment for electron transport among differentially expressed genes
+    label: 'UniProt KW BP enrichment: electron transport'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -1966,7 +1966,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: UP_KW_BIOLOGICAL_PROCESS enrichment for respiratory chain among differentially expressed genes
+    label: 'UniProt KW BP enrichment: respiratory chain'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -1996,7 +1996,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: UP_KW_BIOLOGICAL_PROCESS enrichment for antiviral defense among differentially expressed genes
+    label: 'UniProt KW BP enrichment: antiviral defense'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2026,7 +2026,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: UP_KW_BIOLOGICAL_PROCESS enrichment for rRNA processing among differentially expressed genes
+    label: 'UniProt KW BP enrichment: rRNA processing'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2056,7 +2056,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GOTERM_BP_DIRECT enrichment for cell migration among differentially expressed genes
+    label: 'GO BP enrichment: cell migration'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2086,7 +2086,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GOTERM_BP_DIRECT enrichment for negative regulation of extrinsic apoptotic signaling pathway among differentially expressed genes
+    label: 'GO BP enrichment: negative regulation of extrinsic apoptosis'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2116,7 +2116,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GOTERM_BP_DIRECT enrichment for proton motive force-driven mitochondrial ATP synthesis among differentially expressed genes
+    label: 'GO BP enrichment: mitochondrial proton-driven ATP synthesis'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2146,7 +2146,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GOTERM_BP_DIRECT enrichment for response to oxidative stress among differentially expressed genes
+    label: 'GO BP enrichment: response to oxidative stress'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2206,7 +2206,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GOTERM_BP_DIRECT enrichment for proton transmembrane transport among differentially expressed genes
+    label: 'GO BP enrichment: proton transmembrane transport'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2236,7 +2236,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GOTERM_BP_DIRECT enrichment for cellular response to oxidative stress among differentially expressed genes
+    label: 'GO BP enrichment: cellular response to oxidative stress'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2266,7 +2266,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GOTERM_BP_DIRECT enrichment for aerobic respiration among differentially expressed genes
+    label: 'GO BP enrichment: aerobic respiration'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2296,7 +2296,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GOTERM_BP_DIRECT enrichment for mitochondrial electron transport among differentially expressed genes
+    label: 'GO BP enrichment: mitochondrial electron transport'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2326,7 +2326,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GOTERM_BP_DIRECT enrichment for rRNA processing among differentially expressed genes
+    label: 'GO BP enrichment: rRNA processing'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2356,7 +2356,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GOTERM_BP_DIRECT enrichment for regulation of G1/S transition of mitotic cell cycle among differentially expressed genes
+    label: 'GO BP enrichment: regulation of mitotic G1/S transition'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2386,7 +2386,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: GOTERM_BP_DIRECT enrichment for apoptotic process among differentially expressed genes
+    label: 'GO BP enrichment: apoptotic process'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2416,7 +2416,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: KEGG_PATHWAY enrichment for metabolic pathways among differentially expressed genes
+    label: 'KEGG enrichment: metabolic pathways'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2446,7 +2446,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: KEGG_PATHWAY enrichment for metabolic pathways among differentially expressed genes
+    label: 'KEGG enrichment: metabolic pathways'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2476,7 +2476,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: KEGG_PATHWAY enrichment for Parkinson disease among differentially expressed genes
+    label: 'KEGG enrichment: Parkinson disease'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2536,7 +2536,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: KEGG_PATHWAY enrichment for chemical carcinogenesis-reactive oxygen species among differentially expressed genes
+    label: 'KEGG enrichment: chemical carcinogenesis-ROS'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2566,7 +2566,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: KEGG_PATHWAY enrichment for oxidative phosphorylation among differentially expressed genes
+    label: 'KEGG enrichment: oxidative phosphorylation'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2596,7 +2596,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: KEGG_PATHWAY enrichment for amyotrophic lateral sclerosis among differentially expressed genes
+    label: 'KEGG enrichment: amyotrophic lateral sclerosis'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:
@@ -2626,7 +2626,7 @@ claims:
   predicate: associated_with
   object:
     kind: measured_outcome
-    label: KEGG_PATHWAY enrichment for pathways of neurodegeneration-multiple diseases among differentially expressed genes
+    label: 'KEGG enrichment: neurodegeneration pathways'
   direction: not_stated
   context_id: ctx_all_cells
   comparison:

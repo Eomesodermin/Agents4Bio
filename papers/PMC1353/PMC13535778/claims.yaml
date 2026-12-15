@@ -564,7 +564,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: magnitude of the LEA-1 reporter reduction associated with joint alg-3/alg-4 mutation
+    label: LEA-1 reporter reduction in alg-3/alg-4
     measures:
       kind: protein
       label: endogenously tagged mNeonGreen::3xFLAG::AID*::LEA-1
@@ -606,7 +606,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: magnitude of the LEA-1 reporter reduction associated with joint alg-3/alg-4 mutation
+    label: LEA-1 reporter reduction in alg-3/alg-4
     measures:
       kind: protein
       label: endogenously tagged mNeonGreen::3xFLAG::AID*::LEA-1

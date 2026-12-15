@@ -96,9 +96,9 @@ claims:
   subject:
     action: treatment
     entity:
-      kind: other
+      kind: anatomy
+      id: UBERON:0006530
       label: seminal fluid
-      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   predicate: decreases
   object:
     kind: measured_outcome
@@ -125,9 +125,9 @@ claims:
   subject:
     action: treatment
     entity:
-      kind: other
+      kind: anatomy
+      id: UBERON:0006530
       label: seminal fluid
-      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   predicate: decreases
   object:
     kind: measured_outcome
@@ -174,9 +174,9 @@ claims:
     entity:
       action: treatment
       entity:
-        kind: other
+        kind: anatomy
+        id: UBERON:0006530
         label: seminal fluid
-        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -228,7 +228,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: proliferation of Jurkat CD4-positive T-cell leukaemia cells measured by tritiated thymidine uptake
+    label: 'Jurkat CD4+ T cell proliferation ([3H]-thymidine uptake)'
   direction: increase
   context_id: ctx_jurkat
   comparison:
@@ -240,9 +240,9 @@ claims:
     entity:
       action: treatment
       entity:
-        kind: other
+        kind: anatomy
+        id: UBERON:0006530
         label: seminal fluid
-        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -282,9 +282,9 @@ claims:
     entity:
       action: treatment
       entity:
-        kind: other
+        kind: anatomy
+        id: UBERON:0006530
         label: seminal fluid
-        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -413,9 +413,9 @@ claims:
   subject:
     action: treatment
     entity:
-      kind: other
+      kind: anatomy
+      id: UBERON:0006530
       label: seminal fluid
-      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   predicate: decreases
   object:
     kind: measured_outcome
@@ -493,9 +493,9 @@ claims:
     entity:
       action: treatment
       entity:
-        kind: other
+        kind: anatomy
+        id: UBERON:0006530
         label: seminal fluid
-        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -528,9 +528,9 @@ claims:
     entity:
       action: treatment
       entity:
-        kind: other
+        kind: anatomy
+        id: UBERON:0006530
         label: seminal fluid
-        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -568,9 +568,9 @@ claims:
     entity:
       action: treatment
       entity:
-        kind: other
+        kind: anatomy
+        id: UBERON:0006530
         label: seminal fluid
-        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -608,9 +608,9 @@ claims:
     entity:
       action: treatment
       entity:
-        kind: other
+        kind: anatomy
+        id: UBERON:0006530
         label: seminal fluid
-        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal
@@ -627,13 +627,13 @@ claims:
   subject:
     action: treatment
     entity:
-      kind: other
+      kind: anatomy
+      id: UBERON:0006530
       label: seminal fluid
-      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: number of interferon gamma ELISpots formed by purified CD4-positive T cells stimulated through the T-cell receptor
+    label: purified CD4+ T cell IFN-gamma ELISpots upon TCR stimulation
     measures:
       kind: protein
       id: ENSG00000111537
@@ -702,7 +702,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: number of interferon gamma ELISpots formed by PBMCs responding to anti-CD3/CD28 beads
+    label: PBMC IFN-gamma ELISpots upon anti-CD3/CD28 stimulation
     measures:
       kind: protein
       id: ENSG00000111537
@@ -728,13 +728,13 @@ claims:
   subject:
     action: treatment
     entity:
-      kind: other
+      kind: anatomy
+      id: UBERON:0006530
       label: seminal fluid
-      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
   predicate: decreases
   object:
     kind: measured_outcome
-    label: number of viable natural killer cells after 96 hours of IL-15 driven expansion
+    label: viable NK cell count after 96-h IL-15 expansion
   direction: decrease
   context_id: ctx_nk
   comparison:
@@ -767,14 +767,14 @@ claims:
   subject:
     action: treatment
     entity:
-      kind: other
+      kind: anatomy
+      id: UBERON:0006530
       label: seminal fluid
-      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
     detail: seminal fluid depleted of CD52 with alemtuzumab-coupled beads
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: number of viable natural killer cells after 96 hours of IL-15 driven expansion
+    label: viable NK cell count after 96-h IL-15 expansion
   direction: 'null'
   context_id: ctx_nk
   comparison:

@@ -498,7 +498,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: hsp-4-promoter GFP fluorescence signal per animal on the reported logarithmic scale
+    label: hsp-4-promoter GFP fluorescence signal per animal
     measures:
       kind: gene
       label: hsp-4 promoter
@@ -563,7 +563,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: hsp-4-promoter GFP fluorescence signal per animal on the reported logarithmic scale
+    label: hsp-4-promoter GFP fluorescence signal per animal
     measures:
       kind: gene
       label: hsp-4 promoter
@@ -628,7 +628,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: hsp-4-promoter GFP fluorescence signal per animal on the reported logarithmic scale
+    label: hsp-4-promoter GFP fluorescence signal per animal
     measures:
       kind: gene
       label: hsp-4 promoter
@@ -689,7 +689,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: hsp-4-promoter GFP fluorescence signal per animal on the reported logarithmic scale
+    label: hsp-4-promoter GFP fluorescence signal per animal
     measures:
       kind: gene
       label: hsp-4 promoter
@@ -749,7 +749,7 @@ claims:
 - claim_id: PMC13778708.c14
   subject:
     kind: measured_outcome
-    label: hsp-4-promoter GFP fluorescence signal per animal on the reported logarithmic scale
+    label: hsp-4-promoter GFP fluorescence signal per animal
     measures:
       kind: gene
       label: hsp-4 promoter
@@ -820,7 +820,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: hsp-4-promoter GFP fluorescence signal per animal on the reported logarithmic scale
+    label: hsp-4-promoter GFP fluorescence signal per animal
     measures:
       kind: gene
       label: hsp-4 promoter
@@ -885,7 +885,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: hsp-4-promoter GFP fluorescence signal per animal on the reported logarithmic scale
+    label: hsp-4-promoter GFP fluorescence signal per animal
     measures:
       kind: gene
       label: hsp-4 promoter
@@ -947,7 +947,7 @@ claims:
 - claim_id: PMC13778708.c17
   subject:
     kind: measured_outcome
-    label: hsp-4-promoter GFP fluorescence signal per animal on the reported logarithmic scale
+    label: hsp-4-promoter GFP fluorescence signal per animal
     measures:
       kind: gene
       label: hsp-4 promoter
@@ -1022,7 +1022,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: hsp-4-promoter GFP fluorescence signal per animal on the reported logarithmic scale
+    label: hsp-4-promoter GFP fluorescence signal per animal
     measures:
       kind: gene
       label: hsp-4 promoter

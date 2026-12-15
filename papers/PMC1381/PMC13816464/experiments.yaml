@@ -145,7 +145,7 @@ experiments:
       mode: in_culture
 - experiment_id: e07
   locator: Figure 2D,E
-  assay: UNRESOLVED:Correlation analysis of AMIGO2 expression and OXPHOS pathway activity in patient datasets
+  assay: UNRESOLVED:expression and OXPHOS pathway correlation analysis
   design: in_silico_reanalysis
   context_id: ctx_1
   reported_n: not reported
@@ -173,7 +173,7 @@ experiments:
       mode: in_culture
 - experiment_id: e09
   locator: Figure 2K-R
-  assay: UNRESOLVED:ATP production, NAD+/NADH ratio, mitochondrial membrane potential, and ROS assays
+  assay: UNRESOLVED:ATP, NAD+/NADH, mitochondrial membrane potential, and ROS assays
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -227,7 +227,7 @@ experiments:
       mode: in_culture
 - experiment_id: e12
   locator: Figure 3K
-  assay: UNRESOLVED:Western blot analysis of ETS1 and COX6B2 after AMIGO2 overexpression with PI3K inhibitor
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -245,7 +245,7 @@ experiments:
       mode: in_culture
 - experiment_id: e13
   locator: Figure 4G-J
-  assay: UNRESOLVED:Dual-luciferase reporter and ChIP-qPCR assays for ETS1 binding to COX6B2 promoter
+  assay: UNRESOLVED:Dual-luciferase reporter and ChIP-qPCR assays
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -263,7 +263,7 @@ experiments:
       mode: in_culture
 - experiment_id: e14
   locator: Figure 5A-H
-  assay: UNRESOLVED:Metabolic and mitochondrial function assays after AMIGO2 overexpression with ETS1 knockdown
+  assay: UNRESOLVED:Metabolic and mitochondrial function assays
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3

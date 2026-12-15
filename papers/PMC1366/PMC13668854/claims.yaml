@@ -4,7 +4,7 @@ claims:
 - claim_id: PMC13668854.c01
   subject:
     kind: measured_outcome
-    label: killing of hBCMA-NALM6 target cells by bicistronic CD19/BCMA CAR-mbIL-15 NK cells, averaged over five effector-to-target ratios
+    label: 'hBCMA-NALM6 killing by CAR-mbIL-15 NK cells (mean across 5 E:T ratios)'
     measures:
       kind: cell_type
       id: CL:0000623
@@ -35,7 +35,7 @@ claims:
 - claim_id: PMC13668854.c02
   subject:
     kind: measured_outcome
-    label: IFN-gamma and granzyme B in supernatants of NK cells cocultured with hBCMA-NALM6 target cells
+    label: supernatant IFN-gamma and granzyme B in hBCMA-NALM6 coculture
     measures:
       kind: cell_type
       id: CL:0000623
@@ -66,7 +66,7 @@ claims:
 - claim_id: PMC13668854.c03
   subject:
     kind: measured_outcome
-    label: TNF-alpha, IFN-gamma and granzyme B in supernatants of NK cells cocultured with hBCMA-NALM6 target cells
+    label: supernatant TNF-alpha, IFN-gamma, granzyme B in hBCMA-NALM6 coculture
     measures:
       kind: cell_type
       id: CL:0000623
@@ -131,7 +131,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: CREM transcript level in NK cells and in bicistronic CD19/BCMA CAR-mbIL-15 NK cells
+    label: CREM mRNA level in NK and CD19/BCMA CAR-mbIL-15 NK cells
     measures:
       kind: gene
       id: ENSG00000095794
@@ -164,7 +164,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: killing of hBCMA-NALM6 target cells by bicistronic CD19/BCMA CAR-mbIL-15 NK cells, averaged over the tested effector-to-target ratios
+    label: 'hBCMA-NALM6 killing by CAR-mbIL-15 NK cells (mean across E:T ratios)'
     measures:
       kind: cell_type
       id: CL:0000623

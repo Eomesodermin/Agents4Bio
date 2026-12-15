@@ -963,7 +963,7 @@ claims:
   - role: only_in
     entity:
       kind: other
-      label: the control groups, which are the Integrin β3 wild-type cells and the scramble vector cells
+      label: Integrin β3 wild-type and scramble control cells
       description: the two groups with ST6Gal1 left alone
   significance: not_tested
   notes: After the shift to 37 °C.

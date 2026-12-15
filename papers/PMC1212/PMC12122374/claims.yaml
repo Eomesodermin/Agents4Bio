@@ -444,7 +444,7 @@ claims:
 - claim_id: PMC12122374.c16
   subject:
     kind: other
-    label: the CAR-NK cell dose and the percentage of CAR-positive cells in the product
+    label: CAR-NK dose and CAR-positive product percentage
     description: the assigned dose level and the transduction level of each patient's infusion product
   predicate: not_associated_with
   object:
@@ -501,7 +501,7 @@ claims:
 - claim_id: PMC12122374.c18
   subject:
     kind: measured_outcome
-    label: proliferation and persistence of CAR-NK cells, measured as CAR copies by digital droplet PCR
+    label: CAR-NK proliferation and persistence (ddPCR CAR copies)
   predicate: associated_with
   object:
     kind: measured_outcome
@@ -916,6 +916,7 @@ claims:
 - claim_id: PMC12122374.c33
   subject:
     kind: gene
+    id: ENSG00000114423
     label: CBLB
   predicate: differs_between
   object:

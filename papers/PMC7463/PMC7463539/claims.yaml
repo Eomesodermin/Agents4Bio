@@ -195,8 +195,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: normalised total cohort number, the authors' estimate of how many NK cells
-      survive in culture
+    label: normalised total cohort number
     measures:
       kind: cell_type
       id: CL:0000623
@@ -363,8 +362,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: percentage of human melanoma target cells scored as dying or dead after
-      a four-hour co-culture
+    label: dying/dead human melanoma target cell share (4-h co-culture)
     measures:
       kind: cell_line
       label: A375
@@ -626,8 +624,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: pathway_or_process
-    label: NK cell activation through NKp46 as the route by which heparin holds back
-      melanoma colonies in the lung
+    label: NKp46-dependent NK cell activation mediating heparin anti-metastatic effect
   direction: 'null'
   context_id: ctx_lung_rag_ncr1nk
   comparison:

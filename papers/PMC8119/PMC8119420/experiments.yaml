@@ -327,7 +327,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: transfer of LCMV-Armstrong-derived P14 cells into LCMV-Cl13 or LCMV-Arm infected recipients
+      label: LCMV-Arm P14 transfer into LCMV-Cl13 or LCMV-Arm recipients
     delivery:
       mode: systemic
   reported_n: 13 to 15
@@ -344,7 +344,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: transfer of LCMV-Cl13-derived P14 cells into LCMV-Arm or LCMV-Cl13 infected recipients
+      label: LCMV-Cl13 P14 transfer into LCMV-Arm or LCMV-Cl13 recipients
     delivery:
       mode: systemic
   reported_n: 9 to 10
@@ -361,7 +361,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: transfer of LCMV-Cl13-derived P14 cells into recipients infected with wild-type Cl13 or the GP V35A mutant Cl13
+      label: LCMV-Cl13 P14 transfer into WT or GP V35A Cl13 recipients
     delivery:
       mode: systemic
   reported_n: 15 to 18

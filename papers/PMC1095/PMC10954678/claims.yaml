@@ -733,9 +733,9 @@ claims:
     comparator:
       label: young zebrafish (3.5–7 months)
     adjusted_for:
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000483
       label: epithelium
-      description: Saccule, utricle and lagena factor in the two-way ANOVA.
   notes: Age main effect across saccule, utricle and lagena. BrdU incorporation reports cell proliferation,
     without establishing the fate or identity of the dividing cells. Authors suggest reduced homeostatic
     proliferation contributes to age-related hair-cell loss; this interpretation is not an experimental
@@ -880,9 +880,9 @@ claims:
     comparator:
       label: young zebrafish (3.5–7 months)
     adjusted_for:
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000483
       label: epithelium
-      description: Saccule, utricle and lagena in the two-way ANOVA.
   notes: Omnibus age null. Figure 4 legend separately prints F(1,175)=0.003 and P=0.96; the disagreement
     is retained in discrepancy d01 without combining that F with the Results P. TUNEL-positive cells are
     not identified specifically as hair cells.
@@ -1639,9 +1639,9 @@ claims:
     comparator:
       label: young Tg(mpeg1:YFP) zebrafish
     adjusted_for:
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000483
       label: epithelium
-      description: Saccule, utricle and lagena in the two-way ANOVA.
   notes: Omnibus age effect, not three significant within-organ effects. Source saccular example means
     are young 18±9.2 versus old 34±25.1, with marked old-group variability; these do not supersede the
     corrected post-hoc nulls. YFP identifies macrophages, not an independently measured activation state.
@@ -1854,9 +1854,9 @@ claims:
     comparator:
       label: male killifish in the same age class
     adjusted_for:
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000483
       label: epithelium
-      description: Inner-ear epithelium factor in the two-way ANOVA.
   conditions:
   - role: under
     entity:
@@ -1905,9 +1905,9 @@ claims:
     comparator:
       label: male killifish in the same age class
     adjusted_for:
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000483
       label: epithelium
-      description: Inner-ear epithelium factor in the two-way ANOVA.
   conditions:
   - role: under
     entity:
@@ -1953,9 +1953,9 @@ claims:
   comparison:
     type: multi_level
     adjusted_for:
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000483
       label: epithelium
-      description: Saccule, utricle and lagena factor in the two-way model.
   notes: Categorical comparison of three age classes; sexes pooled, but middle-aged animals are males
     only. The readout is summed fixed-area bundle counts, not total organ hair-cell number. The separate
     male saccular continuous-age slope is retained and is not contradicted by this broader null.
@@ -2690,10 +2690,9 @@ claims:
     comparator:
       label: male zebrafish within the same age stratum
     adjusted_for:
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000483
       label: epithelium
-      description: Saccule, utricle and lagena as the other factor in the two-way ANOVA, conducted separately
-        within each age stratum.
   conditions:
   - role: under
     entity:
@@ -2745,10 +2744,9 @@ claims:
     comparator:
       label: male zebrafish within the same age stratum
     adjusted_for:
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000483
       label: epithelium
-      description: Saccule, utricle and lagena as the other factor in the two-way ANOVA, conducted separately
-        within each age stratum.
   conditions:
   - role: under
     entity:
@@ -2800,10 +2798,9 @@ claims:
     comparator:
       label: male zebrafish within the same age stratum
     adjusted_for:
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000483
       label: epithelium
-      description: Saccule, utricle and lagena as the other factor in the two-way ANOVA, conducted separately
-        within each age stratum.
   conditions:
   - role: under
     entity:

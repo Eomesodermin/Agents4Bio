@@ -211,7 +211,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e03
   locator: Figure 1C
-  assay: UNRESOLVED:bioinformatic prioritization of survival-associated genes by clinical immunotherapy relevance (CIDE)
+  assay: UNRESOLVED:bioinformatic survival gene prioritization (CIDE)
   design: in_silico_reanalysis
   context_id: ctx_crc_public
   reported_n: not reported
@@ -221,7 +221,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e04
   locator: Figure 2A
-  assay: UNRESOLVED:correlation analysis of top candidate genes with tumor immune cell infiltration (TIMER 3)
+  assay: UNRESOLVED:candidate gene and immune infiltration correlation (TIMER 3)
   design: in_silico_reanalysis
   context_id: ctx_crc_public
   reported_n: not reported
@@ -231,7 +231,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e05
   locator: Figure 2B
-  assay: UNRESOLVED:differential C2orf76 expression analysis in colorectal cancer vs normal colon tissue (GEPIA)
+  assay: UNRESOLVED:differential gene expression analysis (GEPIA)
   design: in_silico_reanalysis
   context_id: ctx_crc_public
   reported_n: not reported
@@ -241,7 +241,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e06
   locator: Figure 2C
-  assay: UNRESOLVED:correlation analysis between C2orf76 expression and CD8+ T-cell infiltration (TIMER 3)
+  assay: UNRESOLVED:gene expression and immune infiltration correlation (TIMER 3)
   design: in_silico_reanalysis
   context_id: ctx_crc_public
   reported_n: not reported
@@ -251,7 +251,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e07
   locator: Figure 2D
-  assay: UNRESOLVED:Kaplan-Meier survival analysis by C2orf76 expression stratified by TP53 mutation status
+  assay: OBI:0200088
   design: in_silico_reanalysis
   context_id: ctx_crc_public
   reported_n: not reported
@@ -693,7 +693,7 @@ experiments:
       mode: in_culture
 - experiment_id: e40
   locator: Figure 14A-B
-  assay: UNRESOLVED:gamma-H2AX immunofluorescence staining for DNA double-strand breaks under cisplatin treatment
+  assay: EFO:0022944
   design: controlled_laboratory_experiment
   context_id: ctx_hct116_ko
   reported_n: 3
@@ -711,7 +711,7 @@ experiments:
       mode: in_culture
 - experiment_id: e41
   locator: Figure 14C-D
-  assay: UNRESOLVED:YO-PRO-1 and propidium iodide fluorescence cell death staining assay under cisplatin treatment
+  assay: UNRESOLVED:YO-PRO-1 and propidium iodide cell death fluorescence assay
   design: controlled_laboratory_experiment
   context_id: ctx_hct116_ko
   reported_n: 3

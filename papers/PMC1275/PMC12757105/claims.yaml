@@ -473,7 +473,7 @@ claims:
   - claim_id: PMC12757105.c17
     subject:
       kind: measured_outcome
-      label: proportion of somatic APC mutations within the mutation cluster region (codons 1286-1513)
+      label: somatic APC mutation share in mutation cluster region (1286-1513)
       measures:
         kind: gene
         label: APC

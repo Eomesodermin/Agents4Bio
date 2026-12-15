@@ -11,7 +11,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: frequency among CD45-positive CD3-negative CD19-negative cells in the small intestinal lamina propria
+    label: SI lamina propria frequency among CD45+ CD3- CD19- cells
   direction: increase
   context_id: ctx_ko_silp
   comparison:
@@ -47,7 +47,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: frequency among CD45-positive CD3-negative CD19-negative cells in the small intestinal lamina propria
+    label: SI lamina propria frequency among CD45+ CD3- CD19- cells
   direction: increase
   context_id: ctx_ko_silp
   comparison:
@@ -83,7 +83,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: frequency of ILC2 among CD45-positive CD3-negative CD19-negative cells in the small intestinal lamina propria
+    label: SI lamina propria ILC2 share of CD45+ CD3- CD19- cells
   direction: decrease
   context_id: ctx_ko_silp
   comparison:
@@ -114,7 +114,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: frequency of NKp46-positive ILC3 among CD45-positive CD3-negative CD19-negative cells in the small intestinal lamina propria
+    label: SI lamina propria NKp46+ ILC3 share of CD45+ CD3- CD19- cells
   direction: decrease
   context_id: ctx_ko_silp
   comparison:
@@ -174,7 +174,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: total number of ILC2, double negative ILC3, NKp46-positive ILC3 and CCR6-positive ILC3 in the small intestinal lamina propria
+    label: SI lamina propria ILC2, DN, NKp46+, CCR6+ ILC3 counts
   direction: decrease
   context_id: ctx_ko_silp
   comparison:
@@ -466,7 +466,7 @@ claims:
   predicate: expressed_in
   object:
     kind: cell_type
-    label: ILC1, ILC2 and ILC3 of the small intestinal lamina propria, colon, lung and adipose tissue
+    label: ILC1, ILC2, ILC3 of SI lamina propria, colon, lung, adipose
   direction: present
   context_id: ctx_wt_silp
   comparison:
@@ -519,7 +519,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: frequencies of ILC2 and of each ILC3 subset in the neonatal small intestinal lamina propria
+    label: neonatal SI lamina propria ILC2 and ILC3 subset frequencies
   direction: decrease
   context_id: ctx_ko_silp_neo
   comparison:
@@ -603,7 +603,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: total numbers of ILC2 and ILC3 in the neonatal small intestinal lamina propria
+    label: neonatal SI lamina propria ILC2 and ILC3 counts
   direction: decrease
   context_id: ctx_ko_silp_neo
   comparison:
@@ -631,7 +631,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: total numbers of NK cells and ILC1 in the neonatal small intestinal lamina propria
+    label: neonatal SI lamina propria NK and ILC1 counts
   direction: 'null'
   context_id: ctx_ko_silp_neo
   comparison:
@@ -659,7 +659,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: frequencies of NK cells, ILC2, double negative ILC3 and NKp46-positive ILC3 in the neonatal colon
+    label: neonatal colon NK, ILC2, DN ILC3, NKp46+ ILC3 frequencies
   direction: decrease
   context_id: ctx_ko_colon_neo
   comparison:
@@ -743,7 +743,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: total numbers of ILC2, double negative ILC3 and NKp46-positive ILC3 in the neonatal colon
+    label: neonatal colon ILC2, DN ILC3, and NKp46+ ILC3 counts
   direction: decrease
   context_id: ctx_ko_colon_neo
   comparison:
@@ -773,7 +773,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: total numbers of NK cells, ILC1 and CCR6-positive ILC3 in the neonatal colon
+    label: neonatal colon NK, ILC1, and CCR6+ ILC3 counts
   direction: 'null'
   context_id: ctx_ko_colon_neo
   comparison:
@@ -801,7 +801,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: frequency of ST2-positive KLRG1-positive cells among GATA3-high ILC2 of the small intestinal lamina propria
+    label: ST2+ KLRG1+ share of SI lamina propria GATA3-high ILC2
   direction: decrease
   context_id: ctx_ko_silp
   comparison:
@@ -831,7 +831,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: frequency of ST2-negative KLRG1-negative cells among GATA3-high ILC2 of the small intestinal lamina propria
+    label: ST2- KLRG1- share of SI lamina propria GATA3-high ILC2
   direction: increase
   context_id: ctx_ko_silp
   comparison:
@@ -861,7 +861,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: frequency of ST2-negative KLRG1-positive cells among GATA3-high ILC2 of the small intestinal lamina propria
+    label: ST2- KLRG1+ share of SI lamina propria GATA3-high ILC2
   direction: 'null'
   context_id: ctx_ko_silp
   comparison:
@@ -1395,7 +1395,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: Bcl-2 protein level in the other ILC subsets of the small intestinal lamina propria
+    label: Bcl-2 level in other SI lamina propria ILC subsets
     measures:
       kind: protein
       id: ENSMUSG00000057329
@@ -1999,7 +1999,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: total numbers of NK cells and ILC1 in the small intestinal lamina propria
+    label: SI lamina propria NK cell and ILC1 counts
   direction: decrease
   context_id: ctx_il15_silp
   comparison:
@@ -2062,7 +2062,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: frequencies and total numbers of ILC subsets in the small intestinal lamina propria and colon
+    label: SI lamina propria and colon ILC subset frequencies and counts
   direction: 'null'
   context_id: ctx_dko_silp
   comparison:
@@ -2090,7 +2090,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: frequency and total number of restricted NK cell progenitors in the bone marrow
+    label: bone marrow restricted NK progenitor frequency and count
   direction: decrease
   context_id: ctx_dko_bm
   comparison:
@@ -2119,7 +2119,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: frequency and total number of restricted NK cell progenitors in the bone marrow
+    label: bone marrow restricted NK progenitor frequency and count
   direction: 'null'
   context_id: ctx_ko_bm
   comparison:
@@ -2212,7 +2212,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: frequency and total number of ILC2 in the colon, lung and gonadal adipose tissue
+    label: ILC2 frequency and count in colon, lung, gonadal fat
   direction: 'null'
   context_id: ctx_dko_colon
   comparison:
@@ -2334,7 +2334,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: frequency and number of CCR6-positive ILC3 in the small intestinal lamina propria
+    label: SI lamina propria CCR6+ ILC3 frequency and count
   direction: decrease
   context_id: ctx_dko_silp
   comparison:

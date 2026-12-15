@@ -28,7 +28,7 @@ claims:
   - claim_id: PMC12596990.c02
     subject:
       kind: measured_outcome
-      label: "white mucosal patch appearance with distinct mucosal pattern on near-focus imaging"
+      label: white mucosal patch with distinct near-focus mucosal pattern
     predicate: marker_of
     object:
       kind: disease

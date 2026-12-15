@@ -96,7 +96,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: proportion of Sca-1-negative c-Kit-positive myeloid progenitors in the lineage-negative compartment
+    label: Sca-1- c-Kit+ myeloid progenitor share of Lin- compartment
   direction: increase
   context_id: ctx_bm_mx
   comparison:
@@ -242,7 +242,7 @@ claims:
   predicate: decreases
   object:
     kind: other
-    label: the LSK, early lymphoid progenitor and Rag1/GFP-positive common lymphoid progenitor populations of the bone marrow
+    label: bone marrow LSK, ELP, and Rag1/GFP+ CLP populations
     description: the three progenitor populations of Figures 1 and 2, measured again 28 and 42 days after polyIC
   direction: decrease
   context_id: ctx_bm_mx_late
@@ -276,7 +276,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: other
-    label: the proportion and absolute number of LSK cells and of lymphoid-primed multipotent progenitors in the bone marrow
+    label: bone marrow LSK and LMPP proportion and absolute number
     description: two populations, each read as a proportion and as an absolute number, in Supplementary Figures S4A to S4D
   direction: 'null'
   context_id: ctx_bm_rag1cre
@@ -334,7 +334,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: proportion of all-lymphocyte progenitors within the common lymphoid progenitor compartment
+    label: all-lymphocyte progenitor share of CLP compartment
   direction: increase
   context_id: ctx_bm_rag1cre
   comparison:
@@ -363,7 +363,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: other
-    label: the frequency of biased lymphocyte progenitors and of committed pro-B and pre-B cells
+    label: biased lymphocyte progenitor, pro-B, and pre-B cell frequencies
     description: the biased lymphocyte progenitor fraction of the common lymphoid progenitor compartment and the pro-B and pre-B stages, the latter shown as data not shown
   direction: 'null'
   context_id: ctx_bm_rag1cre
@@ -392,7 +392,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: surface IL-7R fluorescence intensity on all-lymphocyte and biased lymphocyte progenitors
+    label: surface IL-7R fluorescence on ALP and BLP progenitors
     measures:
       kind: gene
       id: ENSMUSG00000003882
@@ -455,7 +455,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: B cell clonogenic frequency of lymphoid-primed multipotent progenitors in limiting dilution culture
+    label: LMPP B-cell clonogenic frequency in limiting dilution
   direction: decrease
   context_id: ctx_clonogenic
   comparison:
@@ -485,7 +485,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: B cell clonogenic frequency of common lymphoid progenitors in limiting dilution culture
+    label: CLP B-cell clonogenic frequency in limiting dilution
   direction: decrease
   context_id: ctx_clonogenic
   comparison:
@@ -738,7 +738,7 @@ claims:
   predicate: decreases
   object:
     kind: other
-    label: the multipotent progenitor, B cell and dendritic cell lineage gene signatures of LSK cells
+    label: LSK multipotent progenitor, B-cell, and DC gene signatures
     description: the haemosphere.org lineage signatures tested against the expression changes after Spi1 deletion in the barcode plot
   direction: decrease
   context_id: ctx_lsk_array

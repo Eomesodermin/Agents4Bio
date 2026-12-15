@@ -42,7 +42,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: retroviral transduction with a bicistronic CD19/BCMA CAR carrying membrane-bound IL-15
+      label: bicistronic CD19/BCMA CAR-mbIL-15 retroviral transduction
     delivery:
       mode: in_culture
   reported_n: 3
@@ -59,7 +59,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: retroviral transduction with a bicistronic CD19/BCMA CAR carrying membrane-bound IL-15
+      label: bicistronic CD19/BCMA CAR-mbIL-15 retroviral transduction
     delivery:
       mode: in_culture
   reported_n: 3

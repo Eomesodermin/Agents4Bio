@@ -33,7 +33,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: acute thymic injury by irradiation, dexamethasone, cyclophosphamide or lipopolysaccharide
+      label: acute thymic injury (irradiation, DEX, CTX, or LPS)
   predicate: increases
   object:
     kind: measured_outcome
@@ -65,7 +65,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: acute thymic injury by irradiation, dexamethasone, cyclophosphamide or lipopolysaccharide
+      label: acute thymic injury (irradiation, DEX, CTX, or LPS)
   predicate: increases
   object:
     kind: measured_outcome
@@ -95,7 +95,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: acute thymic injury by irradiation, dexamethasone, cyclophosphamide or lipopolysaccharide
+      label: acute thymic injury (irradiation, DEX, CTX, or LPS)
   predicate: increases
   object:
     kind: measured_outcome
@@ -515,7 +515,7 @@ claims:
   predicate: expressed_in
   object:
     kind: cell_type
-    label: mesothelial cells, capsular fibroblasts, type 1 classical dendritic cells and macrophages of the thymus
+    label: thymic mesothelial cells, capsular fibroblasts, cDC1, and macrophages
   direction: present
   context_id: ctx_wt
   comparison:
@@ -542,7 +542,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: cleaved caspase-1 in thymic dendritic cells, macrophages, fibroblasts and mesothelial cells
+    label: cleaved caspase-1 in thymic myeloid and stromal cells
     measures:
       kind: protein
       id: ENSMUSG00000025888

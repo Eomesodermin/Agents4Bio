@@ -353,7 +353,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: other
-    label: the five candidate miRNAs that did not validate
+    label: five non-validated candidate miRNAs
     description: miR-514a-3p, miR-509-3-5p, miR-1269a, miR-122b-3p and miR-10523-5p, the other five sequencing candidates taken to RT-qPCR
   direction: 'null'
   context_id: ctx_mcf7
@@ -2990,7 +2990,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: luciferase activity of a reporter carrying the IFNB1 coding sequence (293-637 bp)
+    label: IFNB1 coding sequence (293-637 bp) luciferase reporter activity
     measures:
       kind: rna
       label: IFNB1
@@ -3860,7 +3860,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: the senescence-associated secretory phenotype of therapy-induced senescent luminal breast cancer cells
+    label: SASP of therapy-induced senescent luminal breast cancer cells
   direction: decrease
   context_id: ctx_mcf7
   comparison:

@@ -220,7 +220,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC4689786.e06
   locator: Figure 1E
-  assay: UNRESOLVED:in vitro adipogenic and osteogenic differentiation with Oil Red O and Alizarin Red S staining
+  assay: UNRESOLVED:adipogenic/osteogenic differentiation, Oil Red O and Alizarin Red S
   design: controlled_laboratory_experiment
   context_id: ctx_msc_ko
   variable:

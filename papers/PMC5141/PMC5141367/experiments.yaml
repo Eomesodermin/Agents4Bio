@@ -188,7 +188,7 @@ experiments:
     action: treatment
     entity:
       kind: protein
-      label: netrin-4 variants, chimeric fragments and agrin fusions titrated against the laminin gamma 1 short arm
+      label: netrin-4 variants, chimeras, and agrin fusions
     delivery:
       mode: in_culture
   reported_n: 3
@@ -198,7 +198,7 @@ experiments:
     accession_or_file: null
 - experiment_id: PMC5141367.e04
   locator: Figure 2b, Figure 2c, Supplementary Figure 5, Supplementary Table 1
-  assay: UNRESOLVED:dynamic light scattering, analytical ultracentrifugation, small-angle X-ray scattering and rotary shadowing
+  assay: UNRESOLVED:DLS, analytical ultracentrifugation, SAXS, and rotary shadowing
   design: controlled_laboratory_experiment
   context_id: ctx_cf
   variable:
@@ -222,7 +222,7 @@ experiments:
     action: treatment
     entity:
       kind: protein
-      label: netrin-4, its laminin-binding mutant, or laminin beta 1 and gamma 1 short-arm fragments added before polymerisation
+      label: netrin-4, mutant, or laminin beta-1/gamma-1 fragments
     delivery:
       mode: in_culture
   reported_n: not reported
@@ -273,7 +273,7 @@ experiments:
     action: treatment
     entity:
       kind: protein
-      label: full-length netrin-4 or its laminin-binding mutant, at molar ratios to laminin 111 of 1 to 0.4, 1 to 1.8, 1 to 7 and 1 to 28
+      label: netrin-4 or laminin-binding mutant (molar ratios to laminin 111)
     delivery:
       mode: in_culture
   reported_n: 5
@@ -290,7 +290,7 @@ experiments:
     action: treatment
     entity:
       kind: protein
-      label: netrin-4, netrin-4 with the laminin gamma 1 short-arm fragment, or the laminin-binding mutant, at 28 nanomolar for 24 hours
+      label: netrin-4, gamma-1 complex, or mutant (28 nM, 24 h)
     delivery:
       mode: in_culture
   reported_n: 5
@@ -307,7 +307,7 @@ experiments:
     action: treatment
     entity:
       kind: protein
-      label: netrin-4 at 0, 200 or 1,000 nanomolar, its laminin-binding mutants, chimeric fragments, agrin fusions, or netrin-4 pre-incubated with the laminin gamma 1 short-arm fragment
+      label: netrin-4 variants, chimeras, agrin fusions, or gamma-1 pre-mix
     delivery:
       mode: in_culture
   reported_n: 5
@@ -358,7 +358,7 @@ experiments:
     action: treatment
     entity:
       kind: protein
-      label: full-length netrin-4 or its laminin-binding mutant, replaced every 48 hours over 6 days
+      label: netrin-4 or laminin-binding mutant (replaced q48h for 6 d)
     delivery:
       mode: in_culture
   reported_n: 5
@@ -375,7 +375,7 @@ experiments:
     action: treatment
     entity:
       kind: protein
-      label: full-length netrin-4 or its laminin-binding mutant, 48 hours before FITC-dextran injection
+      label: netrin-4 or laminin-binding mutant (48 h pre-FITC-dextran)
     delivery:
       mode: site_delivered
       site:

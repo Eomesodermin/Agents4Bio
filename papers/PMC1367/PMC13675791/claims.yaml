@@ -64,7 +64,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: Chemotaxis index toward Carolina mantle slug (Philomycus carolinianus) mucus ethanol extract
+    label: chemotaxis index toward Philomycus carolinianus mucus extract
   direction: 'null'
   context_id: worm_chemotaxis
   claim_type: quantitative_result
@@ -267,8 +267,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: Concentration-dependent chemotaxis index toward Carolina mantle slug (Philomycus carolinianus)
-      mucus ethanol extract
+    label: concentration-dependent chemotaxis to P. carolinianus mucus
   direction: 'null'
   context_id: worm_chemotaxis
   claim_type: qualitative_result

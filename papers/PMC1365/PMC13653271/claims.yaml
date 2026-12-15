@@ -650,7 +650,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: Worms with enlarged CAR-1 condensates near the germline loop and/or distal germline
+    label: worms with enlarged CAR-1 condensates in loop/distal germline
     measures:
       kind: protein
       label: CAR-1

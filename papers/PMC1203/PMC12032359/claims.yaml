@@ -453,7 +453,7 @@ claims:
   predicate: enriched_in
   object:
     kind: pathway_or_process
-    label: KEGG Cell Adhesion Molecules / GOMF Immune Receptor Activity / Chemokine Signaling
+    label: Cell Adhesion Molecules / Immune Receptor Activity / Chemokine Signaling
   direction: increase
   context_id: ctx_duo_fap
   comparison:

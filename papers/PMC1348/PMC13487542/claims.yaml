@@ -185,7 +185,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: animals displaying gonad compression adjacent to the intestine (intestinal proximity)
+    label: animals with gonad compression adjacent to intestine
     unit: percent
   direction: increase
   context_id: morph_control

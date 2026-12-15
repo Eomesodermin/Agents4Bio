@@ -7,9 +7,8 @@ models:
   - action: treatment
     entity:
       kind: exposure
-      label: a diet with 60% of energy from fat for four weeks followed by one intraperitoneal injection
-        of streptozotocin at 40 mg/kg
-    detail: mice with fasting blood glucose at or above 11.1 mM counted as diabetic
+      label: 'high-fat diet (60% fat) plus STZ (40 mg/kg)'
+    detail: 60% fat diet for 4 weeks followed by single i.p. STZ 40 mg/kg; mice with fasting blood glucose at or above 11.1 mM counted as diabetic
   delivery:
     mode: systemic
   models_disease:
@@ -82,7 +81,7 @@ contexts:
 experiments:
 - experiment_id: PMC13820070.x01
   locator: Figure 1B, Figure 1C, Figure 1D
-  assay: UNRESOLVED:fasting blood glucose, intraperitoneal glucose tolerance and insulin tolerance testing
+  assay: UNRESOLVED:fasting glucose, IPGTT, and ITT
   design: controlled_laboratory_experiment
   context_id: ctx_mouse_dm
   variable:
@@ -344,8 +343,8 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
+    detail: ampicillin, neomycin, metronidazole and vancomycin in drinking water
     delivery:
       mode: systemic
   reported_n: 6
@@ -355,15 +354,15 @@ experiments:
     accession_or_file: shown in the paper's figures only
 - experiment_id: PMC13820070.x14
   locator: Figure 3C, Figure 3E, Figure 3G
-  assay: UNRESOLVED:fasting blood glucose, intraperitoneal glucose tolerance and insulin tolerance testing
+  assay: UNRESOLVED:fasting glucose, IPGTT, and ITT
   design: controlled_laboratory_experiment
   context_id: ctx_mouse_dm
   variable:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
+    detail: ampicillin, neomycin, metronidazole and vancomycin in drinking water
     delivery:
       mode: systemic
   reported_n: 6
@@ -380,8 +379,8 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
+    detail: ampicillin, neomycin, metronidazole and vancomycin in drinking water
     delivery:
       mode: systemic
   reported_n: 6
@@ -398,8 +397,8 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
+    detail: ampicillin, neomycin, metronidazole and vancomycin in drinking water
     delivery:
       mode: systemic
   reported_n: 6
@@ -416,8 +415,8 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
+    detail: ampicillin, neomycin, metronidazole and vancomycin in drinking water
     delivery:
       mode: systemic
   reported_n: 6
@@ -455,8 +454,8 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
+    detail: ampicillin, neomycin, metronidazole and vancomycin in drinking water
     delivery:
       mode: systemic
   reported_n: 3
@@ -466,14 +465,14 @@ experiments:
     accession_or_file: shown in the paper's figures only
 - experiment_id: PMC13820070.x20
   locator: Figure 4B, Figure 4C, Figure 4D, Figure 4E, Figure 4F, Figure 4G
-  assay: UNRESOLVED:fasting blood glucose, intraperitoneal glucose tolerance and insulin tolerance testing
+  assay: UNRESOLVED:fasting glucose, IPGTT, and ITT
   design: controlled_laboratory_experiment
   context_id: ctx_mouse_dm
   variable:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
     delivery:
       mode: systemic
   reported_n: 6
@@ -490,7 +489,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
     delivery:
       mode: systemic
   reported_n: 6
@@ -507,7 +506,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
     delivery:
       mode: systemic
   reported_n: 6
@@ -524,7 +523,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
     delivery:
       mode: systemic
   reported_n: 6
@@ -541,7 +540,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
     delivery:
       mode: systemic
   reported_n: 6
@@ -558,7 +557,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: oral transfer of faecal microbiota prepared from mangiferin-treated diabetic donor mice
+      label: oral FMT from mangiferin-treated diabetic donors
     delivery:
       mode: systemic
   reported_n: 3
@@ -568,7 +567,7 @@ experiments:
     accession_or_file: shown in the paper's figures only
 - experiment_id: PMC13820070.x26
   locator: Figure 5B, Figure 5D, Figure 5F
-  assay: UNRESOLVED:fasting blood glucose, intraperitoneal glucose tolerance and insulin tolerance testing
+  assay: UNRESOLVED:fasting glucose, IPGTT, and ITT
   design: controlled_laboratory_experiment
   context_id: ctx_mouse_dm
   variable:
@@ -585,7 +584,7 @@ experiments:
     accession_or_file: shown in the paper's figures only
 - experiment_id: PMC13820070.x27
   locator: Figure 5B, Figure 5D, Figure 5F
-  assay: UNRESOLVED:fasting blood glucose, intraperitoneal glucose tolerance and insulin tolerance testing
+  assay: UNRESOLVED:fasting glucose, IPGTT, and ITT
   design: controlled_laboratory_experiment
   context_id: ctx_mouse_dm
   variable:
@@ -996,7 +995,7 @@ experiments:
     accession_or_file: shown in the paper's figures only
 - experiment_id: PMC13820070.x47
   locator: Figure 6W, Figure 6X
-  assay: UNRESOLVED:extracellular flux analysis of oxygen consumption and extracellular acidification
+  assay: UNRESOLVED:extracellular flux OCR and ECAR analysis
   design: controlled_laboratory_experiment
   context_id: ctx_hep
   variable:
@@ -1148,7 +1147,7 @@ experiments:
     accession_or_file: shown in the paper's figures only
 - experiment_id: PMC13820070.x55
   locator: Figure 7G, Figure 7H
-  assay: UNRESOLVED:extracellular flux analysis of oxygen consumption and extracellular acidification
+  assay: UNRESOLVED:extracellular flux OCR and ECAR analysis
   design: controlled_laboratory_experiment
   context_id: ctx_hep
   variable:
@@ -1247,7 +1246,7 @@ experiments:
     accession_or_file: shown in the paper's figures only
 - experiment_id: PMC13820070.x60
   locator: Figure 8D, Figure 8E, Figure 8F
-  assay: UNRESOLVED:fluorimetric assays of reactive oxygen species, ATP and mitochondrial membrane potential
+  assay: UNRESOLVED:fluorimetric ROS, ATP, and membrane potential assays
   design: controlled_laboratory_experiment
   context_id: ctx_hep
   variable:
@@ -1268,7 +1267,7 @@ experiments:
     accession_or_file: shown in the paper's figures only
 - experiment_id: PMC13820070.x61
   locator: Figure 8D, Figure 8E, Figure 8F
-  assay: UNRESOLVED:fluorimetric assays of reactive oxygen species, ATP and mitochondrial membrane potential
+  assay: UNRESOLVED:fluorimetric ROS, ATP, and membrane potential assays
   design: controlled_laboratory_experiment
   context_id: ctx_hep
   variable:
@@ -1384,7 +1383,7 @@ experiments:
     accession_or_file: shown in the paper's figures only
 - experiment_id: PMC13820070.x67
   locator: Figure 9A, Figure 9C, Figure 9E
-  assay: UNRESOLVED:fasting blood glucose, intraperitoneal glucose tolerance and insulin tolerance testing
+  assay: UNRESOLVED:fasting glucose, IPGTT, and ITT
   design: controlled_laboratory_experiment
   context_id: ctx_mouse_dm
   variable:
@@ -1409,7 +1408,7 @@ experiments:
     accession_or_file: shown in the paper's figures only
 - experiment_id: PMC13820070.x68
   locator: Figure 9A, Figure 9C, Figure 9E
-  assay: UNRESOLVED:fasting blood glucose, intraperitoneal glucose tolerance and insulin tolerance testing
+  assay: UNRESOLVED:fasting glucose, IPGTT, and ITT
   design: controlled_laboratory_experiment
   context_id: ctx_mouse_dm
   variable:
@@ -1544,8 +1543,8 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: broad-spectrum antibiotic cocktail of ampicillin, neomycin, metronidazole and vancomycin
-        given in drinking water
+      label: broad-spectrum antibiotic cocktail
+    detail: ampicillin, neomycin, metronidazole and vancomycin in drinking water
     delivery:
       mode: systemic
   reported_n: 6
@@ -1555,7 +1554,7 @@ experiments:
     accession_or_file: shown in the paper's figures only
 - experiment_id: PMC13820070.x74
   locator: Figure 7G
-  assay: UNRESOLVED:extracellular flux analysis of oxygen consumption and extracellular acidification
+  assay: UNRESOLVED:extracellular flux OCR and ECAR analysis
   design: controlled_laboratory_experiment
   context_id: ctx_hep
   variable:

@@ -864,7 +864,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: adoptive transfer of sorted regulatory T cells into hosts emptied of their own
+      label: Treg adoptive transfer into lymphopenic hosts
     detail: 200,000 CD4+Foxp3+ cells given to diphtheria-toxin-treated receptor-transgenic hosts, read one week later
     delivery:
       mode: systemic
@@ -882,7 +882,7 @@ experiments:
     action: treatment
     entity:
       kind: exposure
-      label: adoptive transfer of sorted regulatory T cells into hosts emptied of their own
+      label: Treg adoptive transfer into lymphopenic hosts
     detail: 200,000 CD4+Foxp3+ cells given to diphtheria-toxin-treated receptor-transgenic hosts, read one week later
     delivery:
       mode: systemic

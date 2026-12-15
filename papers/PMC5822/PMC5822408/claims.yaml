@@ -878,7 +878,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: other
-    label: the Table 1 rows whose frequency did not change by day 14
+    label: Table 1 subsets with unchanged frequency at day 14
     description: CD56-positive CD127-positive ILC1s, NK cells, invariant natural killer T cells, mucosal-associated invariant T cells, IFN-gamma-producing CD56-positive CD127-positive ILC1s, IL-13-producing ILC2s, IL-22-producing ILC3s, IFN-gamma-producing NK cells, IFN-gamma-producing invariant natural killer T cells and IFN-gamma-producing mucosal-associated invariant T cells, as frequencies
   direction: 'null'
   context_id: ctx_human_blood
@@ -910,7 +910,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: other
-    label: the Table 1 rows whose cell number did not change by day 14
+    label: Table 1 subsets with unchanged cell number at day 14
     description: CD56-positive CD127-positive ILC1s, ILC3s, NK cells, mucosal-associated invariant T cells, IFN-gamma-producing CD56-negative CD127-positive ILC1s, IFN-gamma-producing CD56-positive CD127-positive ILC1s, IL-13-producing ILC2s, IL-22-producing ILC3s, IFN-gamma-producing NK cells, IFN-gamma-producing invariant natural killer T cells and IFN-gamma-producing mucosal-associated invariant T cells, as cell numbers
   direction: 'null'
   context_id: ctx_human_blood

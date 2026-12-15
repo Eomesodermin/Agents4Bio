@@ -150,9 +150,9 @@ experiments:
   variable:
     action: treatment
     entity:
-      kind: other
+      kind: anatomy
+      id: UBERON:0006530
       label: seminal fluid
-      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
     detail: individual seminal fluid samples serially diluted into a 7 day CFSE dye dilution culture of tetanus-stimulated PBMCs
     delivery:
       mode: in_culture
@@ -169,9 +169,9 @@ experiments:
   variable:
     action: treatment
     entity:
-      kind: other
+      kind: anatomy
+      id: UBERON:0006530
       label: seminal fluid
-      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
     detail: individual seminal fluid samples added to an 18 hour interferon gamma ELISpot of tetanus-stimulated PBMCs
     delivery:
       mode: in_culture
@@ -244,9 +244,9 @@ experiments:
   variable:
     action: treatment
     entity:
-      kind: other
+      kind: anatomy
+      id: UBERON:0006530
       label: seminal fluid
-      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
     detail: the soluble supernatant and the reconstituted prostasome pellet of ultracentrifuged seminal fluid, against uncentrifuged seminal fluid
     delivery:
       mode: in_culture
@@ -319,9 +319,9 @@ experiments:
   variable:
     action: treatment
     entity:
-      kind: other
+      kind: anatomy
+      id: UBERON:0006530
       label: seminal fluid
-      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
     detail: seminal fluid at a final dilution of 1 in 20 added to purified CD4-positive T cells stimulated with anti-CD3/CD28 beads
     delivery:
       mode: in_culture
@@ -357,9 +357,9 @@ experiments:
   variable:
     action: treatment
     entity:
-      kind: other
+      kind: anatomy
+      id: UBERON:0006530
       label: seminal fluid
-      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
     detail: seminal fluid at a 1 in 10 dilution, depleted or not depleted of CD52, added to IL-15 expansion cultures of purified NK cells for 96 hours
     delivery:
       mode: in_culture

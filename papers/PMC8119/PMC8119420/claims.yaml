@@ -45,7 +45,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: EGR2 protein level in antigen-specific CD8+ T cells at day 5 after infection
+    label: EGR2 level in antigen-specific CD8+ T cells (day 5)
     measures:
       kind: protein
       label: EGR2
@@ -76,7 +76,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: EGR2 protein level in antigen-specific CD8+ T cells from day 8 after infection
+    label: EGR2 level in antigen-specific CD8+ T cells (day 8+)
     measures:
       kind: protein
       label: EGR2
@@ -393,7 +393,7 @@ claims:
     action: treatment
     entity:
       kind: exposure
-      label: transfer into recipients infected with the GP33-41 V35A mutant of LCMV Clone 13
+      label: transfer into LCMV Cl13 GP33-41 V35A-infected recipients
   predicate: decreases
   object:
     kind: measured_outcome
@@ -471,7 +471,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: number of GP33-41- and GP276-286-specific CD8+ T cells at day 20 after infection
+    label: GP33-41 and GP276-286 CD8+ T cell count at day 20
   direction: decrease
   context_id: ctx_cko
   comparison:
@@ -641,7 +641,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: proportion of tetramer-positive CD8+ T cells expressing five or more inhibitory receptors
+    label: 'tetramer+ CD8+ T cell share with >=5 inhibitory receptors'
   direction: decrease
   context_id: ctx_cko
   comparison:
@@ -672,7 +672,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: proportion of tetramer-positive CD8+ T cells expressing two to three inhibitory receptors
+    label: tetramer+ CD8+ T cell share with 2-3 inhibitory receptors
   direction: increase
   context_id: ctx_cko
   comparison:
@@ -1172,7 +1172,7 @@ claims:
   predicate: differs_between
   object:
     kind: cell_type
-    label: virus-specific CD8+ T cells of Egr2 conditional knockout mice
+    label: virus-specific CD8+ T cells
   direction: increase
   context_id: ctx_cko
   comparison:
@@ -1255,7 +1255,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: proportion of tetramer-positive cells that are TCF1-positive and TIM3-negative
+    label: TCF1+ TIM3- share of tetramer-positive cells
   direction: increase
   context_id: ctx_cko
   comparison:
@@ -1431,7 +1431,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: proportion of Slamf6-positive TCF1-positive cells among PD-1-high CD8+ tumour infiltrating lymphocytes
+    label: Slamf6+ TCF1+ share of PD-1-high CD8+ TILs
   direction: increase
   context_id: ctx_cd8cko_b16
   comparison:
@@ -1463,7 +1463,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: number of GP33-41- and GP276-286-specific IFN-gamma-positive CD8+ T cells after PD-L1 blockade
+    label: GP33-41/GP276-286 IFN-gamma+ CD8+ T count post-PD-L1 blockade
   direction: decrease
   context_id: ctx_cko
   comparison:
@@ -1503,7 +1503,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: proportion of TIM3-negative TCF1-positive cells among tetramer-positive CD8+ T cells after PD-L1 blockade
+    label: TIM3- TCF1+ share of tetramer+ CD8+ T cells post-PD-L1 blockade
   direction: increase
   context_id: ctx_cko
   comparison:
@@ -1534,7 +1534,7 @@ claims:
   predicate: increases
   object:
     kind: gene_set
-    label: proportions of TNF-alpha-positive and TNF-alpha-positive IL-2-positive cells among GP276-286-specific IFN-gamma-positive CD8+ T cells after PD-L1 blockade
+    label: TNF-alpha+ and TNF-alpha+ IL-2+ shares of GP276-286 IFN-gamma+ CD8+ T cells
     defined_as: the genes the authors name in the quoted sentence
   direction: increase
   context_id: ctx_cko
@@ -1649,7 +1649,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: percentage and number of CD101-positive terminally differentiated exhausted CD8+ T cells
+    label: CD101+ terminally exhausted CD8+ T cell share and count
   direction: decrease
   context_id: ctx_cko
   comparison:
@@ -1765,7 +1765,7 @@ claims:
   predicate: increases
   object:
     kind: gene_set
-    label: the effector-associated genes Fos, Jun, Junb, Ly6c2, Id2 and Gzmb, differentially expressed in all four exhausted clusters
+    label: effector-associated genes (Fos, Jun, Junb, Ly6c2, Id2, Gzmb)
     defined_as: the genes the authors name in the quoted sentence
   direction: increase
   context_id: ctx_cko
@@ -1847,7 +1847,7 @@ claims:
   predicate: differs_between
   object:
     kind: cell_type
-    label: TCF1-negative virus-specific CD8+ T cells of Egr2 conditional knockout mice
+    label: TCF1-negative virus-specific CD8+ T cells
   direction: increase
   context_id: ctx_cko
   comparison:
@@ -1875,7 +1875,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: EOMES protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    label: EOMES level in TCF1+ and TCF1- tetramer+ CD8+ T cells
     measures:
       kind: protein
       id: ENSMUSG00000032446
@@ -1910,7 +1910,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: TIGIT protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    label: TIGIT level in TCF1+ and TCF1- tetramer+ CD8+ T cells
     measures:
       kind: protein
       id: ENSMUSG00000071552
@@ -1945,7 +1945,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: FR4 protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    label: FR4 level in TCF1+ and TCF1- tetramer+ CD8+ T cells
     measures:
       kind: protein
       id: ENSMUSG00000031933
@@ -1980,7 +1980,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: Ly6C protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    label: Ly6C level in TCF1+ and TCF1- tetramer+ CD8+ T cells
     measures:
       kind: protein
       id: ENSMUSG00000022584
@@ -2015,7 +2015,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: Ly6A protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    label: Ly6A level in TCF1+ and TCF1- tetramer+ CD8+ T cells
     measures:
       kind: protein
       id: ENSMUSG00000075602
@@ -2050,7 +2050,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: GzmB protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    label: GzmB level in TCF1+ and TCF1- tetramer+ CD8+ T cells
     measures:
       kind: protein
       id: ENSMUSG00000015437
@@ -2085,7 +2085,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: CD160 protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    label: CD160 level in TCF1+ and TCF1- tetramer+ CD8+ T cells
     measures:
       kind: protein
       id: ENSMUSG00000038304
@@ -2702,7 +2702,7 @@ claims:
   predicate: enriched_in
   object:
     kind: cellular_component
-    label: open chromatin regions specific to Egr2 conditional knockout cells
+    label: cKO-specific open chromatin regions
   direction: increase
   context_id: ctx_cko
   comparison:
@@ -2758,7 +2758,7 @@ claims:
   predicate: differs_between
   object:
     kind: cell_type
-    label: progenitor exhausted CD8+ T cells of Egr2 conditional knockout mice
+    label: cKO progenitor exhausted CD8+ T cells
   direction: increase
   context_id: ctx_cko
   comparison:

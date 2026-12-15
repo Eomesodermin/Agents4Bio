@@ -335,7 +335,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: CLA-1 fluorescent reporter punctum number in the anterior 50 micrometres of ventral nerve cord
+    label: CLA-1 reporter puncta in anterior 50 um ventral nerve cord
     measures:
       kind: protein
       label: CLA-1
@@ -514,7 +514,7 @@ claims:
   predicate: modifies
   object:
     kind: pathway_or_process
-    label: PAT-3 interaction with kindlin UNC-112 or other modulators during integrin activation
+    label: PAT-3 interaction with UNC-112/modulators in integrin activation
   direction: present
   context_id: spine_y804e
   claim_type: interpretation

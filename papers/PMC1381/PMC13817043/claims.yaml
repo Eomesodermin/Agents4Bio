@@ -978,7 +978,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: distance swum in the target quadrant, as a share of the whole path
+    label: target-quadrant swim distance share
     unit: '%'
   direction: decrease
   context_id: ctx_mouse_behaviour

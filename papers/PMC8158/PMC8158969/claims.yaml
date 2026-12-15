@@ -738,7 +738,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: fraction of spike-specific memory B cells that recognise the receptor binding domain
+    label: RBD-binding fraction of spike-specific memory B cells
   direction: increase
   context_id: ctx_naive_b
   comparison:
@@ -767,7 +767,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: fraction of spike-specific memory B cells that recognise the receptor binding domain
+    label: RBD-binding fraction of spike-specific memory B cells
   direction: 'null'
   context_id: ctx_rec_b
   comparison:
@@ -872,9 +872,10 @@ claims:
     quote: In our cohort of SARS-CoV-2 naïve vaccinees, there were no associations between sex and antibody or memory B cell responses (Fig.
 - claim_id: PMC8158969.c31
   subject:
-    kind: other
+    kind: phenotype
+    id: EFO:0000246
     label: age
-    description: age of the vaccinee in years
+    unit: year
   predicate: not_associated_with
   object:
     kind: measured_outcome
@@ -897,9 +898,10 @@ claims:
     quote: While there was no association between age and anti-spike IgG after the first immunization (i.e., pre-boost), there was a trend toward a negative relationship between age and pre-boost RBD-specific IgG (Fig.
 - claim_id: PMC8158969.c32
   subject:
-    kind: other
+    kind: phenotype
+    id: EFO:0000246
     label: age
-    description: age of the vaccinee in years
+    unit: year
   predicate: negatively_associated_with
   object:
     kind: measured_outcome
@@ -922,9 +924,10 @@ claims:
     quote: While there was no association between age and anti-spike IgG after the first immunization (i.e., pre-boost), there was a trend toward a negative relationship between age and pre-boost RBD-specific IgG (Fig.
 - claim_id: PMC8158969.c33
   subject:
-    kind: other
+    kind: phenotype
+    id: EFO:0000246
     label: age
-    description: age of the vaccinee in years
+    unit: year
   predicate: negatively_associated_with
   object:
     kind: gene_set
@@ -948,9 +951,10 @@ claims:
     quote: Antibody for both spike and RBD had a similarly negative, but statistically insignificant, correlation with age after the second vaccine dose (Fig.
 - claim_id: PMC8158969.c34
   subject:
-    kind: other
+    kind: phenotype
+    id: EFO:0000246
     label: age
-    description: age of the vaccinee in years
+    unit: year
   predicate: negatively_associated_with
   object:
     kind: measured_outcome

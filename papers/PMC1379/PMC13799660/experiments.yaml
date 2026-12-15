@@ -76,7 +76,7 @@ contexts:
 experiments:
 - experiment_id: e01
   locator: Figure 1A-B
-  assay: UNRESOLVED:DCFH-DA fluorescent probe assay and fluorescence microscopy for intracellular ROS levels
+  assay: UNRESOLVED:DCFH-DA fluorescence microscopy ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -110,7 +110,7 @@ experiments:
       mode: in_culture
 - experiment_id: e03
   locator: Figure 2A-D
-  assay: UNRESOLVED:Whole-transcriptome RNA sequencing for differential mRNA, lncRNA, and miRNA expression
+  assay: EFO:0008896
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -127,7 +127,7 @@ experiments:
       mode: in_culture
 - experiment_id: e04
   locator: Figure 3A-D
-  assay: UNRESOLVED:Gene Ontology (GO) functional enrichment analysis of differentially expressed mRNAs
+  assay: UNRESOLVED:Gene Ontology functional enrichment analysis
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -161,7 +161,7 @@ experiments:
       mode: in_culture
 - experiment_id: e06
   locator: Figure 5A-D
-  assay: UNRESOLVED:NF-kB signaling pathway mRNA clustering and Mir22hg/miR-365-2-5p/iNOS ceRNA network construction
+  assay: UNRESOLVED:pathway mRNA clustering and ceRNA network analysis
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -178,7 +178,7 @@ experiments:
       mode: in_culture
 - experiment_id: e07
   locator: Figure 6B
-  assay: UNRESOLVED:Dual-luciferase reporter assay for miR-365-2-5p targeting of wild-type and mutant iNOS 3'UTR and Mir22hg
+  assay: UNRESOLVED:Dual-luciferase reporter assay
   design: controlled_laboratory_experiment
   context_id: ctx_4
   reported_n: 3
@@ -195,7 +195,7 @@ experiments:
       mode: in_culture
 - experiment_id: e08
   locator: Figure 6C
-  assay: UNRESOLVED:RNA fluorescence in situ hybridization (FISH) with DAPI nuclear counterstaining for Mir22hg subcellular localization
+  assay: UNRESOLVED:RNA FISH with DAPI nuclear counterstaining
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -223,7 +223,7 @@ experiments:
       mode: in_culture
 - experiment_id: e10
   locator: Figure 7B-C
-  assay: UNRESOLVED:DCFH-DA fluorescent probe assay and fluorescence microscopy for intracellular ROS levels
+  assay: UNRESOLVED:DCFH-DA fluorescence microscopy ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -295,7 +295,7 @@ experiments:
       mode: in_culture
 - experiment_id: e14
   locator: Figure 8A-B
-  assay: UNRESOLVED:DCFH-DA fluorescent probe assay and fluorescence microscopy for intracellular ROS levels
+  assay: UNRESOLVED:DCFH-DA fluorescence microscopy ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -367,7 +367,7 @@ experiments:
       mode: in_culture
 - experiment_id: e18
   locator: Figure 9A-B
-  assay: UNRESOLVED:DCFH-DA fluorescent probe assay and fluorescence microscopy for intracellular ROS levels in miR-365-2-5p and Mir22hg co-knockdown rescue
+  assay: UNRESOLVED:DCFH-DA fluorescence microscopy ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -384,7 +384,7 @@ experiments:
       mode: in_culture
 - experiment_id: e19
   locator: Figure 9C
-  assay: UNRESOLVED:Griess colorimetric assay for supernatant nitric oxide (NO) levels in miR-365-2-5p and Mir22hg co-knockdown rescue
+  assay: UNRESOLVED:Griess colorimetric nitric oxide assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -401,7 +401,7 @@ experiments:
       mode: in_culture
 - experiment_id: e20
   locator: Figure 9D
-  assay: UNRESOLVED:RT-qPCR for iNOS, NQO1, Nrf2, and HO-1 mRNA expression in miR-365-2-5p and Mir22hg co-knockdown rescue
+  assay: UNRESOLVED:RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -418,7 +418,7 @@ experiments:
       mode: in_culture
 - experiment_id: e21
   locator: Figure 9E-F
-  assay: UNRESOLVED:Western blot for iNOS, Nrf2, HO-1, and NQO1 protein expression in miR-365-2-5p and Mir22hg co-knockdown rescue
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -435,7 +435,7 @@ experiments:
       mode: in_culture
 - experiment_id: e22
   locator: Figure 9G-H
-  assay: UNRESOLVED:DCFH-DA fluorescent probe assay and fluorescence microscopy for intracellular ROS levels in miR-365-2-5p and Mir22hg co-overexpression rescue
+  assay: UNRESOLVED:DCFH-DA fluorescence microscopy ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -452,7 +452,7 @@ experiments:
       mode: in_culture
 - experiment_id: e23
   locator: Figure 9I
-  assay: UNRESOLVED:Griess colorimetric assay for supernatant nitric oxide (NO) levels in miR-365-2-5p and Mir22hg co-overexpression rescue
+  assay: UNRESOLVED:Griess colorimetric nitric oxide assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -469,7 +469,7 @@ experiments:
       mode: in_culture
 - experiment_id: e24
   locator: Figure 9J
-  assay: UNRESOLVED:RT-qPCR for iNOS, Nrf2, HO-1, and NQO1 mRNA expression in miR-365-2-5p and Mir22hg co-overexpression rescue
+  assay: UNRESOLVED:RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -486,7 +486,7 @@ experiments:
       mode: in_culture
 - experiment_id: e25
   locator: Figure 9K-L
-  assay: UNRESOLVED:Western blot for iNOS, NQO1, Nrf2, and HO-1 protein expression in miR-365-2-5p and Mir22hg co-overexpression rescue
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -503,7 +503,7 @@ experiments:
       mode: in_culture
 - experiment_id: e26
   locator: Figure 10A-B
-  assay: UNRESOLVED:DCFH-DA fluorescent probe assay and fluorescence microscopy for intracellular ROS levels in miR-365-2-5p and Mir22hg co-knockdown rescue
+  assay: UNRESOLVED:DCFH-DA fluorescence microscopy ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -520,7 +520,7 @@ experiments:
       mode: in_culture
 - experiment_id: e27
   locator: Figure 10C
-  assay: UNRESOLVED:Griess colorimetric assay for supernatant nitric oxide (NO) levels in miR-365-2-5p and Mir22hg co-knockdown rescue
+  assay: UNRESOLVED:Griess colorimetric nitric oxide assay
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -537,7 +537,7 @@ experiments:
       mode: in_culture
 - experiment_id: e28
   locator: Figure 10D
-  assay: UNRESOLVED:RT-qPCR for iNOS, NQO1, Nrf2, and HO-1 mRNA expression in miR-365-2-5p and Mir22hg co-knockdown rescue
+  assay: UNRESOLVED:RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -554,7 +554,7 @@ experiments:
       mode: in_culture
 - experiment_id: e29
   locator: Figure 10E-F
-  assay: UNRESOLVED:Western blot for iNOS, HO-1, NQO1, and Nrf2 protein expression in miR-365-2-5p and Mir22hg co-knockdown rescue
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -571,7 +571,7 @@ experiments:
       mode: in_culture
 - experiment_id: e30
   locator: Figure 10G-H
-  assay: UNRESOLVED:DCFH-DA fluorescent probe assay and fluorescence microscopy for intracellular ROS levels in miR-365-2-5p and Mir22hg co-overexpression rescue
+  assay: UNRESOLVED:DCFH-DA fluorescence microscopy ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -588,7 +588,7 @@ experiments:
       mode: in_culture
 - experiment_id: e31
   locator: Figure 10I
-  assay: UNRESOLVED:Griess colorimetric assay for supernatant nitric oxide (NO) levels in miR-365-2-5p and Mir22hg co-overexpression rescue
+  assay: UNRESOLVED:Griess colorimetric nitric oxide assay
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -605,7 +605,7 @@ experiments:
       mode: in_culture
 - experiment_id: e32
   locator: Figure 10J
-  assay: UNRESOLVED:RT-qPCR for iNOS, NQO1, Nrf2, and HO-1 mRNA expression in miR-365-2-5p and Mir22hg co-overexpression rescue
+  assay: UNRESOLVED:RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -622,7 +622,7 @@ experiments:
       mode: in_culture
 - experiment_id: e33
   locator: Figure 10K-L
-  assay: UNRESOLVED:Western blot for iNOS, HO-1, NQO1, and Nrf2 protein expression in miR-365-2-5p and Mir22hg co-overexpression rescue
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -656,7 +656,7 @@ experiments:
       mode: in_culture
 - experiment_id: e35
   locator: Figure 11C
-  assay: UNRESOLVED:Immunohistochemistry (IHC) for iNOS, NQO1, Nrf2, and HO-1 protein abundance in mouse lung tissue
+  assay: OBI:0001986
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: 10
@@ -673,7 +673,7 @@ experiments:
       mode: in_culture
 - experiment_id: e36
   locator: Figure 11D
-  assay: UNRESOLVED:RT-qPCR for iNOS, NQO1, Nrf2, HO-1, Mir22hg, and miR-365-2-5p transcript abundance in mouse lung tissue
+  assay: UNRESOLVED:RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: 10

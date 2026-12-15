@@ -73,7 +73,7 @@ claims:
   predicate: not_associated_with
   object:
     kind: other
-    label: the proposed netrin-1 receptors DCC, neogenin, UNC5A to UNC5D, A2b, DSCAM and integrins
+    label: netrin-1 receptors (DCC, neogenin, UNC5A-D, A2b, DSCAM, integrins)
     description: the receptor ectodomains that netrin-4 was tested against in solid-phase and biolayer interferometry assays
   direction: 'null'
   context_id: ctx_cf
@@ -385,7 +385,7 @@ claims:
   predicate: decreases
   object:
     kind: other
-    label: pre-existing laminin 111 networks and the ternary node complex of the laminin alpha 1, beta 1 and gamma 1 chains
+    label: laminin 111 networks and ternary node complex
     description: laminin polymerised in vitro before the protein under test was added
   direction: decrease
   context_id: ctx_cf_lm
@@ -414,7 +414,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: other
-    label: pre-existing laminin 111 networks and the ternary node complex of the laminin alpha 1, beta 1 and gamma 1 chains
+    label: laminin 111 networks and ternary node complex
     description: laminin polymerised in vitro before the protein under test was added
   direction: 'null'
   context_id: ctx_cf_lm
@@ -799,7 +799,7 @@ claims:
     action: treatment
     entity:
       kind: protein
-      label: the chimeric fragments carrying the netrin-4 laminin-binding domains on a laminin gamma 1 backbone
+      label: netrin-4/laminin gamma 1 chimeric fragments
   predicate: decreases
   object:
     kind: measured_outcome
@@ -1060,7 +1060,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: pericyte attachment to the endothelium and the vascular basement membrane along endothelial cells and pericytes
+    label: pericyte attachment to endothelium and vascular basement membrane
   direction: decrease
   context_id: ctx_cam
   comparison:

@@ -6,7 +6,7 @@ claims:
     action: other
     entity:
       kind: exposure
-      label: owner present while food is available
+      label: owner present with food available
   predicate: increases
   object:
     kind: measured_outcome
@@ -40,7 +40,7 @@ claims:
     action: other
     entity:
       kind: exposure
-      label: food present while owner is present
+      label: food present with owner present
   predicate: increases
   object:
     kind: measured_outcome

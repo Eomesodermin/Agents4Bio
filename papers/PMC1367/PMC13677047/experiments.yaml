@@ -145,7 +145,7 @@ contexts:
 experiments:
 - experiment_id: e01
   locator: Figure 1A
-  assay: UNRESOLVED:Differential gene expression reanalysis of liver transcriptomic datasets (GSE35961 and GSE165855)
+  assay: UNRESOLVED:transcriptomic differential gene expression reanalysis
   design: in_silico_reanalysis
   context_id: ctx_1
   reported_n: not reported
@@ -165,7 +165,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e03
   locator: Figure 1C
-  assay: UNRESOLVED:RT-qPCR and western blot analysis of hepatic CBX2 expression in db/db versus control mice
+  assay: UNRESOLVED:RT-qPCR and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 6
@@ -175,7 +175,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e04
   locator: Figure 1D
-  assay: UNRESOLVED:RT-qPCR and western blot analysis of hepatic CBX2 expression in ob/ob versus control mice
+  assay: UNRESOLVED:RT-qPCR and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_4
   reported_n: 6
@@ -185,7 +185,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e05
   locator: Figure 1E
-  assay: UNRESOLVED:RT-qPCR and western blot analysis of hepatic CBX2 expression in HFD-fed versus control mice
+  assay: UNRESOLVED:RT-qPCR and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: 6
@@ -202,7 +202,7 @@ experiments:
       mode: in_culture
 - experiment_id: e06
   locator: Figure 1F
-  assay: UNRESOLVED:RT-qPCR and western blot analysis of hepatic CBX2 expression in HFHC-fed versus control mice
+  assay: UNRESOLVED:RT-qPCR and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_6
   reported_n: 6
@@ -219,7 +219,7 @@ experiments:
       mode: in_culture
 - experiment_id: e07
   locator: Figure 1G
-  assay: UNRESOLVED:Measurement of CBX2 expression in primary mouse hepatocytes treated with palmitic acid and oleic acid
+  assay: UNRESOLVED:gene and protein expression analysis
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -236,7 +236,7 @@ experiments:
       mode: in_culture
 - experiment_id: e08
   locator: Figure 1H
-  assay: UNRESOLVED:Measurement of CBX2 expression in primary mouse hepatocytes treated with high glucose and high insulin
+  assay: UNRESOLVED:gene and protein expression analysis
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -253,7 +253,7 @@ experiments:
       mode: in_culture
 - experiment_id: e09
   locator: Figure 1I
-  assay: UNRESOLVED:Immunohistochemical staining of CBX2 protein in human MASLD and healthy control liver sections
+  assay: OBI:0001986
   design: case_control
   context_id: ctx_7
   reported_n: not reported
@@ -335,7 +335,7 @@ experiments:
       mode: in_culture
 - experiment_id: e14
   locator: Figure 2J-K
-  assay: UNRESOLVED:Western blot analysis of insulin-stimulated hepatic AKT and GSK-3beta phosphorylation
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: 8
@@ -353,7 +353,7 @@ experiments:
       mode: in_culture
 - experiment_id: e15
   locator: Figure 3A-C
-  assay: UNRESOLVED:Liver gross morphology, liver-to-body weight ratio, and H&E and Oil Red O staining
+  assay: UNRESOLVED:liver morphology, organ weight ratio, H&E, and Oil Red O
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: not reported
@@ -371,7 +371,7 @@ experiments:
       mode: in_culture
 - experiment_id: e16
   locator: Figure 3D-E
-  assay: UNRESOLVED:Biochemical quantification of hepatic triglyceride and total cholesterol contents
+  assay: UNRESOLVED:hepatic triglyceride and cholesterol biochemical assay
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: not reported
@@ -425,7 +425,7 @@ experiments:
       mode: in_culture
 - experiment_id: e19
   locator: Figure 3M-O
-  assay: UNRESOLVED:RNA-seq differential gene expression and GO/KEGG pathway enrichment analysis in liver tissue
+  assay: UNRESOLVED:RNA-seq differential expression and GO/KEGG enrichment
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: not reported
@@ -443,7 +443,7 @@ experiments:
       mode: in_culture
 - experiment_id: e20
   locator: Figure 3P-R
-  assay: UNRESOLVED:RT-qPCR and western blot analysis of hepatic fatty acid synthesis, transport, and oxidation genes and proteins
+  assay: UNRESOLVED:RT-qPCR and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: not reported
@@ -461,7 +461,7 @@ experiments:
       mode: in_culture
 - experiment_id: e21
   locator: Figure 3S-T
-  assay: UNRESOLVED:RT-qPCR of proinflammatory cytokine transcripts and western blot of NF-kB and JNK phosphorylation in liver
+  assay: UNRESOLVED:RT-qPCR and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: not reported
@@ -515,7 +515,7 @@ experiments:
       mode: in_culture
 - experiment_id: e24
   locator: Figure 4G-H
-  assay: UNRESOLVED:Western blot analysis of insulin-stimulated hepatic AKT and GSK-3beta phosphorylation in HFHC-fed mice
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_6
   reported_n: not reported
@@ -533,7 +533,7 @@ experiments:
       mode: in_culture
 - experiment_id: e25
   locator: Figure 5A-C
-  assay: UNRESOLVED:Liver morphology, liver-to-body weight ratio, and H&E and Oil Red O staining in HFHC-fed mice
+  assay: UNRESOLVED:liver morphology, organ weight ratio, H&E, and Oil Red O
   design: controlled_laboratory_experiment
   context_id: ctx_6
   reported_n: not reported
@@ -605,7 +605,7 @@ experiments:
       mode: in_culture
 - experiment_id: e29
   locator: Figure 5L
-  assay: UNRESOLVED:Immunohistochemical staining of F4/80-positive macrophages in liver sections from HFHC-fed mice
+  assay: OBI:0001986
   design: controlled_laboratory_experiment
   context_id: ctx_6
   reported_n: not reported
@@ -623,7 +623,7 @@ experiments:
       mode: in_culture
 - experiment_id: e30
   locator: Figure 5M-Q
-  assay: UNRESOLVED:RT-qPCR and western blot analysis of lipogenic, fatty acid oxidation, and inflammatory genes and NF-kB/JNK phosphorylation in HFHC-fed mouse livers
+  assay: UNRESOLVED:RT-qPCR and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_6
   reported_n: not reported
@@ -641,7 +641,7 @@ experiments:
       mode: in_culture
 - experiment_id: e31
   locator: Figure 6B-D
-  assay: UNRESOLVED:Food intake, body weight progression, and fasting blood glucose measurement in HFD-fed Cbx2LKO mice
+  assay: UNRESOLVED:food intake, body weight, and fasting glucose measurement
   design: controlled_laboratory_experiment
   context_id: ctx_8
   reported_n: 8
@@ -677,7 +677,7 @@ experiments:
       mode: in_culture
 - experiment_id: e33
   locator: Figure 6G-H
-  assay: UNRESOLVED:Western blot analysis of insulin-stimulated hepatic AKT and GSK-3beta phosphorylation in HFD-fed Cbx2LKO mice
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_8
   reported_n: 8
@@ -695,7 +695,7 @@ experiments:
       mode: in_culture
 - experiment_id: e34
   locator: Figure 7A-C
-  assay: UNRESOLVED:Liver morphology, H&E, Oil Red O, F4/80 immunohistochemistry, and liver-to-body weight ratio in HFD-fed Cbx2LKO mice
+  assay: UNRESOLVED:liver morphology, weight ratio, H&E, Oil Red O, and IHC
   design: controlled_laboratory_experiment
   context_id: ctx_8
   reported_n: not reported
@@ -731,7 +731,7 @@ experiments:
       mode: in_culture
 - experiment_id: e36
   locator: Figure 7F-K
-  assay: UNRESOLVED:Serum biochemical quantification of TG, TC, FFA, ALT, AST, and TNFalpha in HFD-fed Cbx2LKO mice
+  assay: UNRESOLVED:serum TG, TC, FFA, ALT, AST, and TNFalpha assays
   design: controlled_laboratory_experiment
   context_id: ctx_8
   reported_n: not reported
@@ -749,7 +749,7 @@ experiments:
       mode: in_culture
 - experiment_id: e37
   locator: Figure 7L-P
-  assay: UNRESOLVED:RT-qPCR and western blot analysis of inflammatory, lipogenic, and fatty acid oxidation markers and NF-kB/JNK phosphorylation in HFD-fed Cbx2LKO livers
+  assay: UNRESOLVED:RT-qPCR and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_8
   reported_n: not reported
@@ -767,7 +767,7 @@ experiments:
       mode: in_culture
 - experiment_id: e38
   locator: Figure 8A-G
-  assay: UNRESOLVED:Oil Red O staining, cellular TG assay, RT-qPCR of lipid metabolism genes, and western blot of AKT/GSK-3beta and NF-kB/JNK phosphorylation in PA/OA-treated primary hepatocytes
+  assay: UNRESOLVED:Oil Red O, cellular TG assay, RT-qPCR, and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -785,7 +785,7 @@ experiments:
       mode: in_culture
 - experiment_id: e39
   locator: Figure 8H-N
-  assay: UNRESOLVED:Oil Red O staining, cellular TG assay, RT-qPCR of lipid metabolism genes, and western blot of AKT/GSK-3beta and NF-kB/JNK phosphorylation in PA/OA-treated primary hepatocytes
+  assay: UNRESOLVED:Oil Red O, cellular TG assay, RT-qPCR, and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -803,7 +803,7 @@ experiments:
       mode: in_culture
 - experiment_id: e40
   locator: Figure 8O-P
-  assay: UNRESOLVED:Oil Red O staining and intracellular TG quantification in Cbx2LKO primary mouse hepatocytes with adenoviral CBX2 re-expression
+  assay: UNRESOLVED:Oil Red O staining and intracellular TG assay
   design: controlled_laboratory_experiment
   context_id: ctx_10
   reported_n: not reported
@@ -839,7 +839,7 @@ experiments:
       mode: in_culture
 - experiment_id: e42
   locator: Figure 9B
-  assay: UNRESOLVED:Colorimetric quantification of intracellular calcium concentration in primary mouse hepatocytes
+  assay: UNRESOLVED:intracellular calcium colorimetric assay
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -857,7 +857,7 @@ experiments:
       mode: in_culture
 - experiment_id: e43
   locator: Figure 9C
-  assay: UNRESOLVED:Colorimetric quantification of intracellular calcium concentration in primary mouse hepatocytes
+  assay: UNRESOLVED:intracellular calcium colorimetric assay
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -875,7 +875,7 @@ experiments:
       mode: in_culture
 - experiment_id: e44
   locator: Figure 9D
-  assay: UNRESOLVED:Fluo-4 AM fluorescence imaging of intracellular calcium levels in Cbx2LKO primary mouse hepatocytes
+  assay: UNRESOLVED:Fluo-4 AM intracellular calcium fluorescence imaging
   design: controlled_laboratory_experiment
   context_id: ctx_10
   reported_n: not reported
@@ -893,7 +893,7 @@ experiments:
       mode: in_culture
 - experiment_id: e45
   locator: Figure 9E,G
-  assay: UNRESOLVED:RT-qPCR and western blot analysis of CaMKK2 expression in primary mouse hepatocytes
+  assay: UNRESOLVED:RT-qPCR and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -911,7 +911,7 @@ experiments:
       mode: in_culture
 - experiment_id: e46
   locator: Figure 9F,H
-  assay: UNRESOLVED:RT-qPCR and western blot analysis of CaMKK2 expression in primary mouse hepatocytes
+  assay: UNRESOLVED:RT-qPCR and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -929,7 +929,7 @@ experiments:
       mode: in_culture
 - experiment_id: e47
   locator: Figure 9I
-  assay: UNRESOLVED:Western blot analysis of CaMKK2, AMPK/ACC phosphorylation, and PPARalpha/CPT-1a in CBX2-overexpressing primary hepatocytes treated with EDTA
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -946,7 +946,7 @@ experiments:
       mode: in_culture
 - experiment_id: e48
   locator: Figure 9J
-  assay: UNRESOLVED:Western blot analysis of CaMKK2, AMPK/ACC phosphorylation, and PPARalpha/CPT-1a in CBX2-knockdown primary hepatocytes supplemented with CaCl2
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -963,7 +963,7 @@ experiments:
       mode: in_culture
 - experiment_id: e49
   locator: Figure 9K
-  assay: UNRESOLVED:Western blot analysis of AMPK and ACC phosphorylation in CBX2-overexpressing primary hepatocytes treated with CaMKK2 inhibitor STO-609
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -980,7 +980,7 @@ experiments:
       mode: in_culture
 - experiment_id: e50
   locator: Figure 9L-M
-  assay: UNRESOLVED:Western blot of AMPK/ACC phosphorylation and biochemical quantification of intracellular TG content in CBX2-overexpressing primary hepatocytes treated with siAMPK
+  assay: UNRESOLVED:Western blot and intracellular TG biochemical assay
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -997,7 +997,7 @@ experiments:
       mode: in_culture
 - experiment_id: e51
   locator: Figure 9N-O
-  assay: UNRESOLVED:Western blot of AMPK/ACC phosphorylation and biochemical quantification of intracellular TG content in CBX2-knockdown primary hepatocytes treated with AMPK activator A-769662
+  assay: UNRESOLVED:Western blot and intracellular TG biochemical assay
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -1014,7 +1014,7 @@ experiments:
       mode: in_culture
 - experiment_id: e52
   locator: Figure 9P
-  assay: UNRESOLVED:Western blot analysis of hepatic CaMKK2 expression and AMPK and ACC phosphorylation in HFD-fed mice
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: not reported
@@ -1032,7 +1032,7 @@ experiments:
       mode: in_culture
 - experiment_id: e53
   locator: Figure 9Q
-  assay: UNRESOLVED:Western blot analysis of hepatic CaMKK2 expression and AMPK and ACC phosphorylation in HFHC-fed mice
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_6
   reported_n: not reported
@@ -1050,7 +1050,7 @@ experiments:
       mode: in_culture
 - experiment_id: e54
   locator: Figure 9R
-  assay: UNRESOLVED:Western blot analysis of hepatic CaMKK2 expression and AMPK and ACC phosphorylation in HFD-fed Cbx2LKO mice
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_8
   reported_n: not reported
@@ -1068,7 +1068,7 @@ experiments:
       mode: in_culture
 - experiment_id: e55
   locator: Figure 9S
-  assay: UNRESOLVED:RT-qPCR analysis of calcium channel gene expression including Orai1 in primary mouse hepatocytes
+  assay: UNRESOLVED:RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -1086,7 +1086,7 @@ experiments:
       mode: in_culture
 - experiment_id: e56
   locator: Figure 9T
-  assay: UNRESOLVED:RT-qPCR analysis of calcium channel gene expression including Orai1 in primary mouse hepatocytes
+  assay: UNRESOLVED:RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -1122,7 +1122,7 @@ experiments:
       mode: in_culture
 - experiment_id: e58
   locator: Figure 9V-W
-  assay: UNRESOLVED:ChIP-qPCR analysis of H3K4me3 enrichment at the Orai1 promoter in primary mouse hepatocytes
+  assay: UNRESOLVED:ChIP-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_9
   reported_n: not reported
@@ -1140,7 +1140,7 @@ experiments:
       mode: in_culture
 - experiment_id: e59
   locator: Figure S6-S7
-  assay: UNRESOLVED:Metabolic, histological, biochemical, RT-qPCR, and western blot assessment of AAV-shCbx2-mediated hepatic CBX2 knockdown in HFD-fed mice
+  assay: UNRESOLVED:metabolic, histological, biochemical, RT-qPCR, and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: not reported
@@ -1158,7 +1158,7 @@ experiments:
       mode: in_culture
 - experiment_id: e60
   locator: Figure S3-S4
-  assay: UNRESOLVED:Glucose tolerance, insulin tolerance, steatosis, and inflammatory assessment upon AAV-Cbx2 liver overexpression in db/db mice
+  assay: UNRESOLVED:GTT, ITT, histology, and inflammatory assessment
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported

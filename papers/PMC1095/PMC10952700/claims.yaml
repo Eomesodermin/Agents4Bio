@@ -460,7 +460,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: contribution to the NK cell compartment of spleen and lung after adoptive transfer
+    label: post-transfer contribution to spleen and lung NK compartment
   direction: decrease
   context_id: ctx_tr_gc
   comparison:
@@ -679,7 +679,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: abundance of the uncharacterised lineage-negative 2B4-intermediate CD27-intermediate bone marrow population
+    label: abundance of Lin- 2B4int CD27int bone marrow population
   direction: decrease
   context_id: ctx_ko_bm
   comparison:

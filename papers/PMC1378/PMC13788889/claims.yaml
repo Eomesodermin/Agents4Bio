@@ -1959,6 +1959,7 @@ claims:
   predicate: enriched_in
   object:
     kind: pathway_or_process
+    id: GO:0030198
     label: Extracellular matrix organization
   direction: present
   context_id: snx_early_sgbs_mature_adipocytes
@@ -2338,6 +2339,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
+    id: GO:0036440
     label: Citrate synthase activity
     unit: nmol/min/mg protein, relative to negative control
   direction: 'null'
@@ -2654,6 +2656,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
+    id: GO:0036440
     label: Citrate synthase activity
     unit: nmol/min/mg protein, relative to negative control
   direction: increase
@@ -2688,6 +2691,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
+    id: GO:0036440
     label: Citrate synthase activity
     unit: nmol/min/mg protein, relative to negative control
   direction: 'null'
@@ -3538,11 +3542,19 @@ claims:
     stars: 4
 - claim_id: G31.c105
   subject:
-    action: other
+    action: overexpression
     entity:
-      kind: other
-      label: miR-18a-3p mimic plus SNX8 knockdown
-      description: The combined treatment group with both indicated perturbations.
+      kind: rna
+      id: ENSG00000283815
+      label: miR-18a-3p
+  conditions:
+  - role: with
+    entity:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000106266
+        label: SNX8
   predicate: decreases
   object:
     kind: rna
@@ -3649,11 +3661,19 @@ claims:
     stars: 4
 - claim_id: G31.c108
   subject:
-    action: other
+    action: overexpression
     entity:
-      kind: other
-      label: miR-18a-3p mimic plus SNX8 knockdown
-      description: The combined treatment group with both indicated perturbations.
+      kind: rna
+      id: ENSG00000283815
+      label: miR-18a-3p
+  conditions:
+  - role: with
+    entity:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000106266
+        label: SNX8
   predicate: decreases
   object:
     kind: rna
@@ -4018,6 +4038,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
+    id: GO:0036440
     label: Citrate synthase activity
   direction: 'null'
   context_id: snx_late_sgbs

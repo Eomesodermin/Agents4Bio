@@ -138,7 +138,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: percentage of co-inoculated EGFP+ mesenchymal stem cells recovered from the tumour
+    label: recovered co-inoculated EGFP+ MSC percentage in tumor
     measures:
       kind: cell_type
       id: CL:0000134

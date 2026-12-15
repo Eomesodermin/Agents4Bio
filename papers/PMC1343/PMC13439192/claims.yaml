@@ -198,7 +198,7 @@ claims:
       action: overexpression
       entity: {kind: gene, id: ENSG00000126581, label: BECN1}
     predicate: increases
-    object: {kind: pathway_or_process, label: autophagy}
+    object: {kind: pathway_or_process, id: 'GO:0006914', label: autophagy}
     direction: increase
     context_id: ctx_atg_nk
     comparison:
@@ -421,7 +421,7 @@ claims:
       quote: "Furthermore, ATG-NK cells exhibited higher LysoTracker staining intensity than control NK cells under both resting and degranulation conditions."
 
   - claim_id: PMC13439192.c19
-    subject: {kind: pathway_or_process, label: autophagy}
+    subject: {kind: pathway_or_process, id: 'GO:0006914', label: autophagy}
     predicate: increases
     object: {kind: measured_outcome, label: storage of lytic granules in resting NK cells}
     direction: increase

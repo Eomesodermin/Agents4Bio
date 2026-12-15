@@ -14,7 +14,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: Intestinal Phsp-6::GFP fluorescence as a mitochondrial unfolded-protein-response reporter
+    label: 'intestinal Phsp-6::GFP UPRmt fluorescence'
     unit: arbitrary units
   direction: increase
   context_id: hermaphrodite
@@ -69,7 +69,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: Intestinal Phsp-6::GFP fluorescence as a mitochondrial unfolded-protein-response reporter
+    label: 'intestinal Phsp-6::GFP UPRmt fluorescence'
     unit: arbitrary units
   direction: increase
   context_id: hermaphrodite
@@ -126,7 +126,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: Intestinal Phsp-6::GFP fluorescence as a mitochondrial unfolded-protein-response reporter
+    label: 'intestinal Phsp-6::GFP UPRmt fluorescence'
     unit: arbitrary units
   direction: increase
   context_id: hermaphrodite
@@ -184,7 +184,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: Intestinal Phsp-6::GFP fluorescence as a mitochondrial unfolded-protein-response reporter
+    label: 'intestinal Phsp-6::GFP UPRmt fluorescence'
     unit: arbitrary units
   direction: increase
   context_id: hermaphrodite
@@ -243,7 +243,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: Intestinal Phsp-6::GFP fluorescence as a mitochondrial unfolded-protein-response reporter
+    label: 'intestinal Phsp-6::GFP UPRmt fluorescence'
     unit: arbitrary units
   direction: 'null'
   context_id: female
@@ -294,7 +294,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: Intestinal Phsp-6::GFP fluorescence as a mitochondrial unfolded-protein-response reporter
+    label: 'intestinal Phsp-6::GFP UPRmt fluorescence'
     unit: arbitrary units
   direction: 'null'
   context_id: female
@@ -345,7 +345,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: Intestinal Phsp-6::GFP fluorescence as a mitochondrial unfolded-protein-response reporter
+    label: 'intestinal Phsp-6::GFP UPRmt fluorescence'
     unit: arbitrary units
   direction: 'null'
   context_id: female
@@ -397,7 +397,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: Intestinal Phsp-6::GFP fluorescence as a mitochondrial unfolded-protein-response reporter
+    label: 'intestinal Phsp-6::GFP UPRmt fluorescence'
     unit: arbitrary units
   direction: increase
   context_id: female

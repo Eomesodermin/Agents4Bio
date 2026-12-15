@@ -195,7 +195,7 @@ experiments:
       id: ENSMUSG00000028581
 - experiment_id: e07
   locator: Figure 2C-D
-  assay: UNRESOLVED:Biochemical quantification of serum cTnI and LDH and ELISA of IL-1beta, IL-6, and TNFalpha
+  assay: UNRESOLVED:serum cTnI/LDH biochemical assay and cytokine ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 7
@@ -243,7 +243,7 @@ experiments:
       id: ENSMUSG00000028581
 - experiment_id: e10
   locator: Figure S1A-B
-  assay: UNRESOLVED:Western blot of LAPTM5 and cell injury assays (CCK-8 viability, LDH release, caspase-3 activity, DNA fragmentation)
+  assay: UNRESOLVED:Western blot, CCK-8, LDH, caspase-3, and DNA fragmentation assays
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported
@@ -261,7 +261,7 @@ experiments:
       mode: in_culture
 - experiment_id: e11
   locator: Figure S1C-F
-  assay: UNRESOLVED:Seahorse mitochondrial respiration, MitoTracker morphology, MitoSOX ROS, and JC-1 membrane potential assays
+  assay: UNRESOLVED:Seahorse OCR, MitoTracker, MitoSOX ROS, and JC-1 assays
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported
@@ -315,7 +315,7 @@ experiments:
       mode: in_culture
 - experiment_id: e14
   locator: Figure 3C-D
-  assay: UNRESOLVED:Biochemical quantification of serum cTnI and LDH and ELISA of IL-1beta, IL-6, and TNFalpha
+  assay: UNRESOLVED:serum cTnI/LDH biochemical assay and cytokine ELISA
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 7
@@ -369,7 +369,7 @@ experiments:
       mode: in_culture
 - experiment_id: e17
   locator: Figure S2A-B
-  assay: UNRESOLVED:Western blot of LAPTM5 and cell injury assays (CCK-8 viability, LDH release, caspase-3 activity, DNA fragmentation)
+  assay: UNRESOLVED:Western blot, CCK-8, LDH, caspase-3, and DNA fragmentation assays
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported
@@ -387,7 +387,7 @@ experiments:
       mode: in_culture
 - experiment_id: e18
   locator: Figure S2C-F
-  assay: UNRESOLVED:Seahorse mitochondrial respiration, MitoTracker morphology, MitoSOX ROS, and JC-1 membrane potential assays
+  assay: UNRESOLVED:Seahorse OCR, MitoTracker, MitoSOX ROS, and JC-1 assays
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported
@@ -421,7 +421,7 @@ experiments:
       id: ENSMUSG00000028581
 - experiment_id: e20
   locator: Figure 4B
-  assay: UNRESOLVED:Mitochondrial fractionation and Western blot of PINK1, Parkin, FUNDC1, BNIP3, LC3-II, and p62
+  assay: UNRESOLVED:mitochondrial fractionation and Western blot
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 7
@@ -437,7 +437,7 @@ experiments:
       id: ENSMUSG00000028581
 - experiment_id: e21
   locator: Figure 4C
-  assay: UNRESOLVED:Mitochondrial fractionation and Western blot of LC3-II and p62 with chloroquine flux assay
+  assay: UNRESOLVED:mitochondrial fractionation, Western blot, and autophagy flux assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 7
@@ -455,7 +455,7 @@ experiments:
       mode: in_culture
 - experiment_id: e22
   locator: Figure 4D-E
-  assay: UNRESOLVED:Transmission electron microscopy of mitophagy and mitochondrial fractionation Western blot of PINK1, Parkin, FUNDC1, BNIP3, LC3-II, and p62
+  assay: UNRESOLVED:TEM mitophagy imaging and mitochondrial fractionation Western blot
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 7
@@ -473,7 +473,7 @@ experiments:
       mode: in_culture
 - experiment_id: e23
   locator: Figure 4F
-  assay: UNRESOLVED:Mitochondrial fractionation and Western blot of LC3-II and p62 with chloroquine flux assay
+  assay: UNRESOLVED:mitochondrial fractionation, Western blot, and autophagy flux assay
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 7
@@ -547,7 +547,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e28
   locator: Figure 5A-B
-  assay: UNRESOLVED:Co-immunoprecipitation and Western blot of LAPTM5-NEDD4 and NEDD4-LC3 interactions
+  assay: UNRESOLVED:co-immunoprecipitation and Western blot
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported
@@ -645,7 +645,7 @@ experiments:
       mode: in_culture
 - experiment_id: e34
   locator: Figure 5I
-  assay: UNRESOLVED:Co-immunoprecipitation and Western blot of LAPTM5, NEDD4, and LC3 under bafilomycin A1
+  assay: UNRESOLVED:co-immunoprecipitation and Western blot
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported
@@ -663,7 +663,7 @@ experiments:
       mode: in_culture
 - experiment_id: e35
   locator: Figure 5J
-  assay: UNRESOLVED:Co-immunoprecipitation and Western blot of LAPTM5, NEDD4, and LC3 under bafilomycin A1
+  assay: UNRESOLVED:co-immunoprecipitation and Western blot
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported
@@ -681,7 +681,7 @@ experiments:
       mode: in_culture
 - experiment_id: e36
   locator: Figure S5A-E
-  assay: UNRESOLVED:Cell injury assays, mitochondrial assessment, and mt-Keima mitophagy imaging under bafilomycin A1
+  assay: UNRESOLVED:cell injury, mitochondrial, and mt-Keima mitophagy assays
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported
@@ -771,7 +771,7 @@ experiments:
       mode: in_culture
 - experiment_id: e41
   locator: Figure S7A-D
-  assay: UNRESOLVED:Cell injury assays (viability, LDH release, caspase-3 activity, DNA fragmentation)
+  assay: UNRESOLVED:cell viability, LDH release, caspase-3, and DNA fragmentation assays
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported
@@ -789,7 +789,7 @@ experiments:
       mode: in_culture
 - experiment_id: e42
   locator: Figure S7E-H
-  assay: UNRESOLVED:Cell injury assays (viability, LDH release, caspase-3 activity, DNA fragmentation)
+  assay: UNRESOLVED:cell viability, LDH release, caspase-3, and DNA fragmentation assays
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported

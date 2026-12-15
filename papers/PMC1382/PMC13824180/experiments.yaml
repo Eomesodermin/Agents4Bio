@@ -54,7 +54,7 @@ contexts:
   model_system: human_cell_line
   cell_line:
     kind: cell_line
-    label: the FHC normal colon epithelial line beside the colorectal cancer lines HT29, SW480, HCT116 and SW620
+    label: FHC normal colon and CRC lines (HT29, SW480, HCT116, SW620)
   sex: not_reported
   age_or_stage: cultured cell lines
 - context_id: ctx_sw620

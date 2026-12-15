@@ -64,6 +64,7 @@ claims:
   predicate: increases
   object:
     kind: rna
+    id: ENSMUSG00000031762
     label: Mt2
   direction: increase
   context_id: aml

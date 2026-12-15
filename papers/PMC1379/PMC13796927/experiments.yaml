@@ -19,7 +19,7 @@ models:
   - action: treatment
     entity:
       kind: other
-      label: barcoded CCR5-tropic HIV NFNSX infection followed by antiretroviral therapy and analytic treatment interruption
+      label: barcoded HIV NFNSX infection, ART, and analytic treatment interruption
       description: CD34-NSG humanized mice were infected with a barcoded CCR5-tropic NFNSX HIV strain, given raltegravir, emtricitabine and tenofovir disoproxil fumarate by oral feed for 6 weeks, then taken off therapy.
   delivery:
     mode: systemic
@@ -151,7 +151,7 @@ experiments:
     accession_or_file: source data file accompanying the article
 - experiment_id: PMC13796927.e04
   locator: Fig 2b, Fig 3a, Fig 3b
-  assay: UNRESOLVED:plasma HIV RNA quantification by RT-PCR with time to viral rebound after analytic treatment interruption
+  assay: UNRESOLVED:plasma HIV RNA RT-PCR and viral rebound monitoring
   design: controlled_laboratory_experiment
   context_id: ctx_mouse_plasma
   variable:

@@ -14,7 +14,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: CD107a degranulation and IFN-gamma secretion by PMA-activated iPSC-derived NK cells
+    label: CD107a degranulation and IFN-gamma secretion in PMA-stimulated iPSC-NK
     measures:
       kind: cell_type
       id: CL:0000623
@@ -119,7 +119,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: ATP content and NAD/NADH ratio of lactate-exposed iPSC-derived NK cells, and their mitochondrial membrane potential
+    label: ATP, NAD/NADH ratio, and mitochondrial potential in iPSC-NK cells
     measures:
       kind: cell_type
       id: CL:0000623
@@ -152,7 +152,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: killing of U87 and SKOV3 tumor cells by iPSC-derived NK cells under 15 mM lactic acid
+    label: U87 and SKOV3 killing by iPSC-NK cells in 15 mM lactate
     measures:
       kind: cell_type
       id: CL:0000623
@@ -218,7 +218,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: number of human NK cells recovered from U87 tumors 72 hours after intratumoral injection
+    label: intratumoral human NK cell recovery at 72 h
     measures:
       kind: cell_type
       id: CL:0000623
@@ -280,7 +280,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: growth and endpoint weight of subcutaneous U87 tumors in mice treated with iPSC-derived NK cells
+    label: subcutaneous U87 tumor growth and endpoint weight
   direction: decrease
   context_id: ctx_u87_xeno
   comparison:

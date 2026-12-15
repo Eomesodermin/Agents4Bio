@@ -453,7 +453,7 @@ claims:
 - claim_id: PMC10294809.c12
   subject:
     kind: measured_outcome
-    label: ratio of mitochondrial fatty acids with 2 or 3 double bonds to those with 4 or 6 double bonds
+    label: mitochondrial fatty acid ratio (2-3 vs 4-6 double bonds)
     unit: ratio
   predicate: differs_between
   object:
@@ -492,7 +492,7 @@ claims:
 - claim_id: PMC10294809.c13
   subject:
     kind: measured_outcome
-    label: ratio of mitochondrial fatty acids with 2 or 3 double bonds to those with 4 or 6 double bonds
+    label: mitochondrial fatty acid ratio (2-3 vs 4-6 double bonds)
     unit: ratio
   predicate: differs_between
   object:

@@ -2547,6 +2547,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
+    id: GO:0004035
     label: alkaline phosphatase activity
     unit: fold of untreated control
   direction: decrease
@@ -2588,6 +2589,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
+    id: GO:0004035
     label: alkaline phosphatase activity
     unit: fold of untreated control
   direction: increase
@@ -2639,6 +2641,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
+    id: GO:0004035
     label: alkaline phosphatase activity
     unit: fold of untreated control
   direction: increase
@@ -2691,6 +2694,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
+    id: GO:0004035
     label: alkaline phosphatase activity
     unit: fold of untreated control
   direction: increase
@@ -2745,6 +2749,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
+    id: GO:0004035
     label: alkaline phosphatase activity
     unit: fold of untreated control
   direction: increase
@@ -2797,6 +2802,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
+    id: GO:0004035
     label: alkaline phosphatase activity
     unit: fold of untreated control
   direction: increase
@@ -3642,7 +3648,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: treatment-related histopathological abnormality in the heart, liver, spleen, lung and kidney
+    label: treatment-related histopathology in heart, liver, spleen, lung, kidney
   direction: 'null'
   comparison:
     type: two_group
@@ -7729,7 +7735,7 @@ claims:
   predicate: required_for
   object:
     kind: measured_outcome
-    label: the osteogenic marker response to M-IRW and to Txnip knockdown in LPS-treated MC3T3-E1 cells
+    label: osteogenic marker response in LPS-treated MC3T3-E1 cells
   direction: present
   context_id: ctx_mc3t3
   claim_type: interpretation

@@ -1478,11 +1478,17 @@ experiments:
   data_availability:
     kind: not_deposited
   variable:
-    action: other
-    entity:
-      kind: other
-      label: miR-18a-3p mimic plus SNX8 knockdown
-      description: The combined treatment group with both indicated perturbations.
+    components:
+    - action: overexpression
+      entity:
+        kind: rna
+        id: ENSG00000283815
+        label: miR-18a-3p
+    - action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000106266
+        label: SNX8
     delivery:
       mode: in_culture
 - experiment_id: snx_mid_G31.e081
@@ -1529,11 +1535,17 @@ experiments:
   data_availability:
     kind: not_deposited
   variable:
-    action: other
-    entity:
-      kind: other
-      label: miR-18a-3p mimic plus SNX8 knockdown
-      description: The combined treatment group with both indicated perturbations.
+    components:
+    - action: overexpression
+      entity:
+        kind: rna
+        id: ENSG00000283815
+        label: miR-18a-3p
+    - action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000106266
+        label: SNX8
     delivery:
       mode: in_culture
 - experiment_id: snx_mid_G31.e084

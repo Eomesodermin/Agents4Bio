@@ -795,7 +795,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: frequency of Nkg7-reporter-positive the remaining CD4+ T cells measured without restimulation
+    label: Nkg7-reporter+ frequency in unstimulated CD4+ T cells
     measures:
       kind: cell_type
       id: CL:0000624

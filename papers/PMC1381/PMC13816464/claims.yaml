@@ -9,7 +9,7 @@ claims:
   predicate: differs_between
   object:
     kind: anatomy
-    label: choriocarcinoma tissues vs normal controls
+    label: choriocarcinoma tissue
   direction: increase
   context_id: ctx_1
   comparison:

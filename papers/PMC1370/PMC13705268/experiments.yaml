@@ -78,7 +78,7 @@ contexts:
 experiments:
 - experiment_id: e01
   locator: Figure 1A-H, Supplementary Figure S2, Supplementary Table S1
-  assay: UNRESOLVED:Kaplan-Meier overall survival analysis stratified by median PLOD3 mRNA expression across human cancer cohorts using KMplotter, GEPIA3, and R2
+  assay: OBI:0200088
   design: in_silico_reanalysis
   context_id: ctx_cancers
   reported_n: not reported
@@ -98,7 +98,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e03
   locator: Figure 2A
-  assay: UNRESOLVED:Western blot analysis of endogenous PLOD3 protein levels 4 days after siPLOD3 transfection
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_hela
   reported_n: not reported
@@ -116,7 +116,7 @@ experiments:
       mode: in_culture
 - experiment_id: e04
   locator: Figure 2A
-  assay: UNRESOLVED:Western blot analysis of endogenous PLOD3 protein levels 4 days after siPLOD3 transfection
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_ht1080
   reported_n: not reported
@@ -134,7 +134,7 @@ experiments:
       mode: in_culture
 - experiment_id: e05
   locator: Figure 2A
-  assay: UNRESOLVED:Western blot analysis of endogenous PLOD3 protein levels 4 days after siPLOD3 transfection
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_hct116
   reported_n: not reported
@@ -152,7 +152,7 @@ experiments:
       mode: in_culture
 - experiment_id: e06
   locator: Figure 2B
-  assay: UNRESOLVED:Western blot analysis of PLOD3-3xFLAG and total PLOD3 protein levels 2 days after pCMV-PLOD3-3xFLAG transfection
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_hela
   reported_n: not reported
@@ -170,7 +170,7 @@ experiments:
       mode: in_culture
 - experiment_id: e07
   locator: Figure 2B
-  assay: UNRESOLVED:Western blot analysis of PLOD3-3xFLAG and total PLOD3 protein levels 2 days after pCMV-PLOD3-3xFLAG transfection
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_ht1080
   reported_n: not reported
@@ -188,7 +188,7 @@ experiments:
       mode: in_culture
 - experiment_id: e08
   locator: Figure 2B
-  assay: UNRESOLVED:Western blot analysis of PLOD3-3xFLAG and total PLOD3 protein levels 2 days after pCMV-PLOD3-3xFLAG transfection
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_hct116
   reported_n: not reported
@@ -530,7 +530,7 @@ experiments:
       mode: in_culture
 - experiment_id: e27
   locator: Figure 6A
-  assay: UNRESOLVED:Annexin V-Alexa Fluor 647 and PI flow cytometry apoptosis assay (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:Annexin V and PI flow cytometry apoptosis assay
   design: controlled_laboratory_experiment
   context_id: ctx_hela
   reported_n: 3
@@ -566,7 +566,7 @@ experiments:
       mode: in_culture
 - experiment_id: e29
   locator: Figure 6B
-  assay: UNRESOLVED:Annexin V-Alexa Fluor 647 and PI flow cytometry apoptosis assay (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:Annexin V and PI flow cytometry apoptosis assay
   design: controlled_laboratory_experiment
   context_id: ctx_ht1080
   reported_n: 3
@@ -602,7 +602,7 @@ experiments:
       mode: in_culture
 - experiment_id: e31
   locator: Figure 6C
-  assay: UNRESOLVED:Annexin V-Alexa Fluor 647 and PI flow cytometry apoptosis assay (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:Annexin V and PI flow cytometry apoptosis assay
   design: controlled_laboratory_experiment
   context_id: ctx_hct116
   reported_n: 3
@@ -638,7 +638,7 @@ experiments:
       mode: in_culture
 - experiment_id: e33
   locator: Figure 7A
-  assay: UNRESOLVED:JC-1 dye red-to-green fluorescence ratio flow cytometry assay for relative mitochondrial membrane potential (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:JC-1 flow cytometry mitochondrial membrane potential assay
   design: controlled_laboratory_experiment
   context_id: ctx_hela
   reported_n: 3
@@ -656,7 +656,7 @@ experiments:
       mode: in_culture
 - experiment_id: e34
   locator: Figure 7A
-  assay: UNRESOLVED:JC-1 dye red-to-green fluorescence ratio flow cytometry assay for relative mitochondrial membrane potential
+  assay: UNRESOLVED:JC-1 flow cytometry mitochondrial membrane potential assay
   design: controlled_laboratory_experiment
   context_id: ctx_hela
   reported_n: 3
@@ -674,7 +674,7 @@ experiments:
       mode: in_culture
 - experiment_id: e35
   locator: Figure 7B
-  assay: UNRESOLVED:JC-1 dye red-to-green fluorescence ratio flow cytometry assay for relative mitochondrial membrane potential (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:JC-1 flow cytometry mitochondrial membrane potential assay
   design: controlled_laboratory_experiment
   context_id: ctx_ht1080
   reported_n: 3
@@ -692,7 +692,7 @@ experiments:
       mode: in_culture
 - experiment_id: e36
   locator: Figure 7B
-  assay: UNRESOLVED:JC-1 dye red-to-green fluorescence ratio flow cytometry assay for relative mitochondrial membrane potential
+  assay: UNRESOLVED:JC-1 flow cytometry mitochondrial membrane potential assay
   design: controlled_laboratory_experiment
   context_id: ctx_ht1080
   reported_n: 3
@@ -710,7 +710,7 @@ experiments:
       mode: in_culture
 - experiment_id: e37
   locator: Figure 7C
-  assay: UNRESOLVED:JC-1 dye red-to-green fluorescence ratio flow cytometry assay for relative mitochondrial membrane potential (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:JC-1 flow cytometry mitochondrial membrane potential assay
   design: controlled_laboratory_experiment
   context_id: ctx_hct116
   reported_n: 3
@@ -728,7 +728,7 @@ experiments:
       mode: in_culture
 - experiment_id: e38
   locator: Figure 7C
-  assay: UNRESOLVED:JC-1 dye red-to-green fluorescence ratio flow cytometry assay for relative mitochondrial membrane potential
+  assay: UNRESOLVED:JC-1 flow cytometry mitochondrial membrane potential assay
   design: controlled_laboratory_experiment
   context_id: ctx_hct116
   reported_n: 3
@@ -746,7 +746,7 @@ experiments:
       mode: in_culture
 - experiment_id: e39
   locator: Figure 8A, Figure 8D
-  assay: UNRESOLVED:DCFH-DA (2,7-Dichlorodihydrofluorescein diacetate) flow cytometry assay for intracellular ROS levels (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:DCFH-DA flow cytometry ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_hela
   reported_n: 3
@@ -764,7 +764,7 @@ experiments:
       mode: in_culture
 - experiment_id: e40
   locator: Figure 8A, Figure 8D
-  assay: UNRESOLVED:DCFH-DA (2,7-Dichlorodihydrofluorescein diacetate) flow cytometry assay for intracellular ROS levels
+  assay: UNRESOLVED:DCFH-DA flow cytometry ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_hela
   reported_n: 3
@@ -782,7 +782,7 @@ experiments:
       mode: in_culture
 - experiment_id: e41
   locator: Figure 8B, Figure 8D
-  assay: UNRESOLVED:DCFH-DA (2,7-Dichlorodihydrofluorescein diacetate) flow cytometry assay for intracellular ROS levels (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:DCFH-DA flow cytometry ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_ht1080
   reported_n: 3
@@ -800,7 +800,7 @@ experiments:
       mode: in_culture
 - experiment_id: e42
   locator: Figure 8B, Figure 8D
-  assay: UNRESOLVED:DCFH-DA (2,7-Dichlorodihydrofluorescein diacetate) flow cytometry assay for intracellular ROS levels
+  assay: UNRESOLVED:DCFH-DA flow cytometry ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_ht1080
   reported_n: 3
@@ -818,7 +818,7 @@ experiments:
       mode: in_culture
 - experiment_id: e43
   locator: Figure 8C, Figure 8D
-  assay: UNRESOLVED:DCFH-DA (2,7-Dichlorodihydrofluorescein diacetate) flow cytometry assay for intracellular ROS levels (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:DCFH-DA flow cytometry ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_hct116
   reported_n: 3
@@ -836,7 +836,7 @@ experiments:
       mode: in_culture
 - experiment_id: e44
   locator: Figure 8C, Figure 8D
-  assay: UNRESOLVED:DCFH-DA (2,7-Dichlorodihydrofluorescein diacetate) flow cytometry assay for intracellular ROS levels
+  assay: UNRESOLVED:DCFH-DA flow cytometry ROS assay
   design: controlled_laboratory_experiment
   context_id: ctx_hct116
   reported_n: 3
@@ -854,7 +854,7 @@ experiments:
       mode: in_culture
 - experiment_id: e45
   locator: Figure 9B
-  assay: UNRESOLVED:Luminometric intracellular ATP quantification assay (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:Luminometric intracellular ATP quantification assay
   design: controlled_laboratory_experiment
   context_id: ctx_hela
   reported_n: 3
@@ -890,7 +890,7 @@ experiments:
       mode: in_culture
 - experiment_id: e47
   locator: Figure 9C
-  assay: UNRESOLVED:Luminometric intracellular ATP quantification assay (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:Luminometric intracellular ATP quantification assay
   design: controlled_laboratory_experiment
   context_id: ctx_ht1080
   reported_n: 3
@@ -926,7 +926,7 @@ experiments:
       mode: in_culture
 - experiment_id: e49
   locator: Figure 9D
-  assay: UNRESOLVED:Luminometric intracellular ATP quantification assay (including pCMV-PLOD3-3xFLAG rescue)
+  assay: UNRESOLVED:Luminometric intracellular ATP quantification assay
   design: controlled_laboratory_experiment
   context_id: ctx_hct116
   reported_n: 3
@@ -962,7 +962,7 @@ experiments:
       mode: in_culture
 - experiment_id: e51
   locator: Table 1, Table 2, Table 3, Supplementary Figure S5
-  assay: UNRESOLVED:Global RNA-seq differential gene expression, GO, and KEGG pathway enrichment analysis
+  assay: UNRESOLVED:RNA-seq differential expression and GO/KEGG enrichment
   design: controlled_laboratory_experiment
   context_id: ctx_all_cells
   reported_n: not reported
@@ -980,7 +980,7 @@ experiments:
       mode: in_culture
 - experiment_id: e52
   locator: Figure 10, Table 1, Table 2, Table 3, Supplementary Figure S5
-  assay: UNRESOLVED:Global RNA-seq differential gene expression, GSEA, GO, and KEGG pathway enrichment analysis
+  assay: UNRESOLVED:RNA-seq differential expression, GSEA, and GO/KEGG enrichment
   design: controlled_laboratory_experiment
   context_id: ctx_all_cells
   reported_n: not reported

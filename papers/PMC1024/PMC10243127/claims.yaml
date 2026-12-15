@@ -1111,7 +1111,7 @@ claims:
   predicate: differs_between
   object:
     kind: other
-    label: regulatory, effector memory CD8-positive, terminally differentiated CD8-positive and non-VD2 gamma delta T cells
+    label: regulatory, effector memory CD8+, TEMRA, and non-VD2 gamma-delta T cells
     description: the four CD3-positive populations in which the authors found the highest score of co-inhibitory molecules
   direction: increase
   context_id: ctx_sc_t

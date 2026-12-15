@@ -30,9 +30,9 @@ claims:
   comparison:
     type: multi_level
     adjusted_for:
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000479
       label: tissue
-      description: Other term retained in this reported model.
     - kind: other
       label: species-by-tissue interaction
       description: Other term retained in this reported model.
@@ -55,10 +55,9 @@ claims:
     unit: Euclidean distance of standardized metabolite profiles
   predicate: differs_between
   object:
-    kind: other
+    kind: anatomy
+    id: UBERON:0000479
     label: tissue
-    description: PERMANOVA model term; species and tissue are factors; body size is the reported size
-      covariate.
   direction: not_stated
   context_id: ctx_both
   claim_type: quantitative_result
@@ -127,9 +126,9 @@ claims:
     - kind: other
       label: species
       description: Other term retained in this reported model.
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000479
       label: tissue
-      description: Other term retained in this reported model.
     - kind: other
       label: body size
       description: Other term retained in this reported model.
@@ -174,9 +173,9 @@ claims:
     - kind: other
       label: species
       description: Other term retained in this reported model.
-    - kind: other
+    - kind: anatomy
+      id: UBERON:0000479
       label: tissue
-      description: Other term retained in this reported model.
     - kind: other
       label: species-by-tissue interaction
       description: Other term retained in this reported model.

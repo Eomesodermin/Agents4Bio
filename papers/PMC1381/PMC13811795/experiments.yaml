@@ -124,7 +124,7 @@ experiments:
       mode: in_culture
 - experiment_id: e02
   locator: Figure 1B,C
-  assay: UNRESOLVED:reciprocal co-immunoprecipitation and immunoblotting of tagged YTHDF1 and PCV2 Cap
+  assay: UNRESOLVED:co-immunoprecipitation and immunoblotting
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: not reported
@@ -177,7 +177,7 @@ experiments:
       mode: in_culture
 - experiment_id: e05
   locator: Figure 1F
-  assay: UNRESOLVED:confocal immunofluorescence microscopy of endogenous YTHDF1 and PCV2 Cap colocalization
+  assay: OBI:0003857
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: not reported
@@ -187,7 +187,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e06
   locator: Figure S1C,D
-  assay: UNRESOLVED:endogenous co-immunoprecipitation and immunoblotting of PCV2 Cap with YTHDF2 and YTHDF3
+  assay: UNRESOLVED:co-immunoprecipitation and immunoblotting
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: not reported
@@ -204,7 +204,7 @@ experiments:
       mode: in_culture
 - experiment_id: e07
   locator: Figure 2A
-  assay: UNRESOLVED:immunoblotting of PCV2 Cap and YTHDF1 protein levels at 36 and 48 hpi
+  assay: OBI:0001978
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -240,7 +240,7 @@ experiments:
       mode: in_culture
 - experiment_id: e09
   locator: Figure 2C
-  assay: UNRESOLVED:immunoblotting of PCV2 Cap and YTHDF1 protein levels at 36 and 48 hpi
+  assay: OBI:0001978
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -294,7 +294,7 @@ experiments:
       mode: in_culture
 - experiment_id: e12
   locator: Figure 2E
-  assay: UNRESOLVED:immunofluorescence staining of PCV2 Cap at 48 hpi following YTHDF1 overexpression
+  assay: EFO:0022944
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -330,7 +330,7 @@ experiments:
       mode: in_culture
 - experiment_id: e14
   locator: Figure 2F,G
-  assay: UNRESOLVED:immunoblotting and RT-qPCR time course of endogenous YTHDF1 expression at 12, 24, 36, and 48 hpi
+  assay: UNRESOLVED:immunoblotting and RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -383,7 +383,7 @@ experiments:
       mode: in_culture
 - experiment_id: e17
   locator: Figure 3D
-  assay: UNRESOLVED:co-immunoprecipitation and immunoblotting of truncated YTHDF1 constructs with Myc-Cap
+  assay: UNRESOLVED:co-immunoprecipitation and immunoblotting
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -393,7 +393,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e18
   locator: Figure 3E,F
-  assay: UNRESOLVED:cycloheximide chase assay and immunoblotting of Myc-Cap stability with truncated YTHDF1 variants
+  assay: UNRESOLVED:cycloheximide chase assay and immunoblotting
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -403,7 +403,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e19
   locator: Figure 3G
-  assay: UNRESOLVED:immunoblotting of PCV2 Cap and YTHDF1 at 48 hpi with wild-type or truncated YTHDF1
+  assay: OBI:0001978
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -413,7 +413,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e20
   locator: Figure 4A,B
-  assay: UNRESOLVED:cycloheximide chase assay and immunoblotting quantification of Myc-Cap stability with wild-type or K401A/Y403A YTHDF1
+  assay: UNRESOLVED:cycloheximide chase assay and immunoblotting
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -423,7 +423,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e21
   locator: Figure 4C
-  assay: UNRESOLVED:co-immunoprecipitation and immunoblotting of Myc-Cap with wild-type or K401A/Y403A YTHDF1
+  assay: UNRESOLVED:co-immunoprecipitation and immunoblotting
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -433,7 +433,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e22
   locator: Figure 4D
-  assay: UNRESOLVED:immunoblotting of PCV2 Cap and YTHDF1 in cells expressing wild-type or K401A/Y403A YTHDF1
+  assay: OBI:0001978
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -470,7 +470,7 @@ experiments:
       mode: in_culture
 - experiment_id: e25
   locator: Figure 5B
-  assay: UNRESOLVED:m6A RNA dot blot analysis of global cellular m6A methylation across SAH concentrations
+  assay: UNRESOLVED:m6A RNA dot blot assay
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -487,7 +487,7 @@ experiments:
       mode: in_culture
 - experiment_id: e26
   locator: Figure 5C
-  assay: UNRESOLVED:immunoblotting of PCV2 Cap protein and RT-qPCR of PCV2 Cap mRNA across SAH concentrations
+  assay: UNRESOLVED:immunoblotting and RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -575,7 +575,7 @@ experiments:
       mode: in_culture
 - experiment_id: e31
   locator: Figure 5H
-  assay: UNRESOLVED:RNase A/T1 digestion co-immunoprecipitation and immunoblotting of FLAG-YTHDF1 and Myc-Cap
+  assay: UNRESOLVED:RNase A/T1 co-immunoprecipitation and immunoblotting
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -592,7 +592,7 @@ experiments:
       mode: in_culture
 - experiment_id: e32
   locator: Figure 5I
-  assay: UNRESOLVED:co-immunoprecipitation and immunoblotting of FLAG-YTHDF1 and Myc-Cap following FTO overexpression
+  assay: UNRESOLVED:co-immunoprecipitation and immunoblotting
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -610,7 +610,7 @@ experiments:
       mode: in_culture
 - experiment_id: e33
   locator: Figure 5J
-  assay: UNRESOLVED:co-immunoprecipitation and immunoblotting of FLAG-YTHDF1 and Myc-Cap following METTL3 knockdown
+  assay: UNRESOLVED:co-immunoprecipitation and immunoblotting
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -628,7 +628,7 @@ experiments:
       mode: in_culture
 - experiment_id: e34
   locator: Figure 6A,B
-  assay: UNRESOLVED:endogenous anti-YTHDF1 RNA immunoprecipitation (RIP) with RT-qPCR and RT-PCR for PCV2 Cap mRNA
+  assay: UNRESOLVED:RNA immunoprecipitation (RIP) with RT-qPCR and RT-PCR
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -638,7 +638,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e35
   locator: Figure 6C
-  assay: UNRESOLVED:actinomycin D chase assay and RT-qPCR of PCV2 Cap mRNA stability following YTHDF1 knockdown
+  assay: UNRESOLVED:actinomycin D chase and RT-qPCR mRNA stability assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -656,7 +656,7 @@ experiments:
       mode: in_culture
 - experiment_id: e36
   locator: Figure 6D
-  assay: UNRESOLVED:actinomycin D chase assay and RT-qPCR of PCV2 Cap mRNA stability following YTHDF1 overexpression
+  assay: UNRESOLVED:actinomycin D chase and RT-qPCR mRNA stability assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -674,7 +674,7 @@ experiments:
       mode: in_culture
 - experiment_id: e37
   locator: Figure 6E
-  assay: UNRESOLVED:anti-Myc RNA immunoprecipitation (RIP) and RT-qPCR of PCV2 Cap mRNA with wild-type or K401A/Y403A YTHDF1
+  assay: UNRESOLVED:RNA immunoprecipitation (RIP) and RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -684,7 +684,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e38
   locator: Figure 6F
-  assay: UNRESOLVED:actinomycin D chase assay and RT-qPCR of PCV2 Cap mRNA stability with wild-type or K401A/Y403A YTHDF1
+  assay: UNRESOLVED:actinomycin D chase and RT-qPCR mRNA stability assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -694,7 +694,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e39
   locator: Figure 6G
-  assay: UNRESOLVED:m6A RNA dot blot time course of global cellular m6A levels at 12, 24, 36, and 48 hpi
+  assay: UNRESOLVED:m6A RNA dot blot assay
   design: controlled_laboratory_experiment
   context_id: ctx_1
   reported_n: 3
@@ -711,7 +711,7 @@ experiments:
       mode: in_culture
 - experiment_id: e40
   locator: Figure 6H
-  assay: UNRESOLVED:m6A RNA immunoprecipitation (m6A-RIP) and RT-qPCR of PCV2 Cap mRNA at 48 hpi
+  assay: UNRESOLVED:m6A-RIP and RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -731,7 +731,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e42
   locator: Figure 6J
-  assay: UNRESOLVED:SELECT single-base elongation and ligation qPCR assay for site-specific m6A modification at PCV2 Cap mRNA positions A209, A508, A558, and A629
+  assay: UNRESOLVED:SELECT single-base elongation and ligation qPCR assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -741,7 +741,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e43
   locator: Figure 6L
-  assay: UNRESOLVED:dual-luciferase reporter assay of wild-type and m6A-site-mutated PCV2 Cap reporters with YTHDF1 overexpression
+  assay: UNRESOLVED:dual-luciferase reporter assay
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 3
@@ -751,7 +751,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e44
   locator: Figure S2A
-  assay: UNRESOLVED:m6A immunoprecipitation sequencing (MeRIP-seq) mapping of m6A enrichment peaks on PCV2 Cap mRNA
+  assay: EFO:0008803
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: not reported
@@ -771,7 +771,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e46
   locator: Figure 7C
-  assay: UNRESOLVED:immunoblotting of PCV2 Cap protein and TCID50 viral growth curve assay comparing PCV2WT and PCV2A508T
+  assay: UNRESOLVED:immunoblotting and TCID50 viral growth curve assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -781,7 +781,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e47
   locator: Figure 7D,F
-  assay: UNRESOLVED:actinomycin D chase assay and RT-qPCR of Cap mRNA stability in PCV2WT- and PCV2A508T-infected cells with YTHDF1 knockdown
+  assay: UNRESOLVED:actinomycin D chase and RT-qPCR mRNA stability assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -799,7 +799,7 @@ experiments:
       mode: in_culture
 - experiment_id: e48
   locator: Figure 7E,G
-  assay: UNRESOLVED:actinomycin D chase assay and RT-qPCR of Cap mRNA stability in PCV2WT- and PCV2A508T-infected cells with YTHDF1 overexpression
+  assay: UNRESOLVED:actinomycin D chase and RT-qPCR mRNA stability assay
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -817,7 +817,7 @@ experiments:
       mode: in_culture
 - experiment_id: e49
   locator: Figure 7H
-  assay: UNRESOLVED:immunoblotting of PCV2 Cap protein in PCV2WT- and PCV2A508T-infected cells with YTHDF1 overexpression
+  assay: OBI:0001978
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -835,7 +835,7 @@ experiments:
       mode: in_culture
 - experiment_id: e50
   locator: Figure 7I
-  assay: UNRESOLVED:immunoblotting of PCV2 Cap protein in PCV2WT- and PCV2A508T-infected cells with YTHDF1 knockdown
+  assay: OBI:0001978
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -853,7 +853,7 @@ experiments:
       mode: in_culture
 - experiment_id: e51
   locator: Figure 7J
-  assay: UNRESOLVED:anti-YTHDF1 RNA immunoprecipitation (RIP) and RT-qPCR of PCV2A508T Cap mRNA at 48 hpi
+  assay: UNRESOLVED:RNA immunoprecipitation (RIP) and RT-qPCR
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 3
@@ -863,7 +863,7 @@ experiments:
     accession_or_file: null
 - experiment_id: e52
   locator: Figure 8B
-  assay: UNRESOLVED:immunoblotting of PCV2 Cap protein at 12 and 24 hpi in PCV2WT-infected peritoneal macrophages from YTHDF1-WT and YTHDF1-cKO mice
+  assay: OBI:0001978
   design: controlled_laboratory_experiment
   context_id: ctx_4
   reported_n: 3
@@ -879,7 +879,7 @@ experiments:
       id: ENSMUSG00000038848
 - experiment_id: e53
   locator: Figure 8C
-  assay: UNRESOLVED:immunoblotting of PCV2 Cap protein at 24 hpi in PCV2WT- and PCV2A508T-infected peritoneal macrophages from YTHDF1-WT and YTHDF1-cKO mice
+  assay: OBI:0001978
   design: controlled_laboratory_experiment
   context_id: ctx_4
   reported_n: 3
@@ -895,7 +895,7 @@ experiments:
       id: ENSMUSG00000038848
 - experiment_id: e54
   locator: Figure 8D
-  assay: UNRESOLVED:actinomycin D chase assay and RT-qPCR of Cap mRNA stability in PCV2WT- and PCV2A508T-infected peritoneal macrophages from YTHDF1-WT and YTHDF1-cKO mice
+  assay: UNRESOLVED:actinomycin D chase and RT-qPCR mRNA stability assay
   design: controlled_laboratory_experiment
   context_id: ctx_4
   reported_n: 3
@@ -911,7 +911,7 @@ experiments:
       id: ENSMUSG00000038848
 - experiment_id: e55
   locator: Figure 8E
-  assay: UNRESOLVED:qPCR quantification of PCV2 genomic DNA copy numbers in lymph nodes, spleens, lungs, and kidneys at 28 days post-infection
+  assay: UNRESOLVED:viral genomic DNA qPCR quantification
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: 3
@@ -927,7 +927,7 @@ experiments:
       id: ENSMUSG00000038848
 - experiment_id: e56
   locator: Figure 8F,G
-  assay: UNRESOLVED:histopathological examination and blinded pathological scoring of lung, spleen, and kidney tissues at 28 days post-infection
+  assay: UNRESOLVED:histopathological examination and pathological scoring
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: 5

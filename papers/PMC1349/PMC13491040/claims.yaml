@@ -737,7 +737,7 @@ claims:
 - claim_id: PMC13491040.c21
   subject:
     kind: measured_outcome
-    label: detectable hub activity of the endogenous-control GluRIIA-T2A-GAL4/RedStinger reporter
+    label: detectable hub activity of GluRIIA-T2A-GAL4/RedStinger reporter
     measures:
       kind: gene
       label: GluRIIA

@@ -40,7 +40,7 @@ experiments:
     accession_or_file: data shown in the article figures and tables only
 - experiment_id: PMC13564572.e02
   locator: Table 2, Figure 3
-  assay: UNRESOLVED:GMP-compliant NK-cell manufacturing run with CD3 depletion, CD56 enrichment and 14-day ex vivo expansion
+  assay: UNRESOLVED:NK-cell manufacturing with CD3 depletion and CD56 enrichment
   design: case_series
   context_id: ctx_gmp_product
   reported_n: 3

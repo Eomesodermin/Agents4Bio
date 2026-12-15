@@ -360,7 +360,7 @@ claims:
   predicate: expressed_in
   object:
     kind: anatomy
-    label: ectopic anterior patches short of the anterior edge in the E11.5 forelimb bud
+    label: ectopic anterior E11.5 forelimb-bud patches
   direction: present
   context_id: e115_fore_mutant
   claim_type: qualitative_result

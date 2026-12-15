@@ -2606,8 +2606,7 @@ claims:
       action: other
       entity:
         kind: exposure
-        label: 'Separate conditions: malate + glutamate + ADP; malate + glutamate + succinate; malate
-          + glutamate + succinate + ADP; succinate; succinate + rotenone; succinate + rotenone + ADP'
+        label: six mitochondrial substrate/effector conditions
       detail: Separate substrate/effector conditions, not a single combined treatment; abbreviations are
         expanded in the condition label.
   - role: with
@@ -3087,7 +3086,7 @@ claims:
       action: other
       entity:
         kind: exposure
-        label: 'Separate conditions: malate + glutamate + succinate + ADP; succinate + rotenone + ADP'
+        label: two mitochondrial substrate/effector conditions
       detail: Separate substrate/effector conditions, not a single combined treatment; abbreviations are
         expanded in the condition label.
   - role: with

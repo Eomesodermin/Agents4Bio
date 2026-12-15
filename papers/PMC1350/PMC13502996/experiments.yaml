@@ -131,7 +131,7 @@ experiments:
       mode: in_culture
 - experiment_id: e04
   locator: Figure 4
-  assay: UNRESOLVED:Patch-clamp recording of action potentials and early after-depolarization incidence in cultured myocytes
+  assay: UNRESOLVED:patch-clamp action potential and EAD recording
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 10
@@ -149,7 +149,7 @@ experiments:
       mode: in_culture
 - experiment_id: e05
   locator: Figure 5
-  assay: UNRESOLVED:Patch-clamp recording of sodium current and western blot for Nav1.5 protein in cultured myocytes
+  assay: UNRESOLVED:sodium current patch-clamp and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 10
@@ -167,7 +167,7 @@ experiments:
       mode: in_culture
 - experiment_id: e06
   locator: Figure 6
-  assay: UNRESOLVED:Patch-clamp recording of calcium current, calcium imaging, and western blot for calcium handling proteins
+  assay: UNRESOLVED:calcium patch-clamp, calcium imaging, and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_2
   reported_n: 10
@@ -185,7 +185,7 @@ experiments:
       mode: in_culture
 - experiment_id: e07
   locator: Figure 7
-  assay: UNRESOLVED:Patch-clamp recording of calcium current and western blot for calcium handling proteins in cultured myocytes
+  assay: UNRESOLVED:calcium current patch-clamp and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 10
@@ -203,7 +203,7 @@ experiments:
       mode: in_culture
 - experiment_id: e08
   locator: Figure 8
-  assay: UNRESOLVED:Patch-clamp recording of action potentials with ETV1 manipulation and FGF23 treatment
+  assay: OBI:0002177
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 9
@@ -220,7 +220,7 @@ experiments:
       mode: in_culture
 - experiment_id: e09
   locator: Figure 9
-  assay: UNRESOLVED:Patch-clamp recording of sodium current and western blot for Nav1.5 with ETV1 manipulation and FGF23 treatment
+  assay: UNRESOLVED:sodium current patch-clamp and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_3
   reported_n: 8
@@ -237,7 +237,7 @@ experiments:
       mode: in_culture
 - experiment_id: e10
   locator: Figure 10
-  assay: UNRESOLVED:Intra-oesophageal burst pacing for AF susceptibility and patch-clamp recording of action potentials in KO mice
+  assay: UNRESOLVED:intra-oesophageal burst pacing and action potential patch-clamp
   design: controlled_laboratory_experiment
   context_id: ctx_4
   reported_n: 8
@@ -255,7 +255,7 @@ experiments:
       mode: in_culture
 - experiment_id: e11
   locator: Figure 11
-  assay: UNRESOLVED:Patch-clamp recording of sodium current and western blot for Nav1.5 in KO myocytes with FGF23 treatment
+  assay: UNRESOLVED:sodium current patch-clamp and western blot
   design: controlled_laboratory_experiment
   context_id: ctx_5
   reported_n: 10

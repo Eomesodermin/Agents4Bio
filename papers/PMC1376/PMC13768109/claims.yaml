@@ -175,7 +175,7 @@ claims:
   predicate: not_associated_with
   object:
     kind: measured_outcome
-    label: assignment of splenic NK cells to the cytotoxic rather than the naive-like subset
+    label: cytotoxic vs naive-like splenic NK cell subset assignment
     measures:
       kind: cell_type
       id: CL:0000623
@@ -1916,6 +1916,7 @@ claims:
   predicate: enriched_in
   object:
     kind: pathway_or_process
+    id: GO:0004386
     label: helicase activity
   direction: increase
   context_id: ctx_vko_spleen
@@ -2113,6 +2114,7 @@ claims:
   predicate: enriched_in
   object:
     kind: pathway_or_process
+    id: GO:0043039
     label: tRNA aminoacylation
   direction: decrease
   context_id: ctx_vko_spleen
@@ -2765,7 +2767,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
-    label: module scores for DNA damage response, IKK-NF-kappa-B, TBK1-type I interferon and AIM2 gene sets
+    label: DDR, IKK-NF-kappa-B, TBK1-type I IFN, and AIM2 module scores
     measures:
       kind: cell_type
       id: CL:0000623
@@ -3825,7 +3827,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: frequencies of PD-1+, TIM-3+ and TIGIT+ cells among tumour-infiltrating CD4+ T cells
+    label: PD-1+, TIM-3+, and TIGIT+ shares of intratumoral CD4+ T cells
     measures:
       kind: cell_type
       id: CL:0000624
@@ -3857,7 +3859,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
-    label: frequencies of PD-1+, TIM-3+ and TIGIT+ cells among tumour-infiltrating CD8+ T cells
+    label: PD-1+, TIM-3+, and TIGIT+ shares of intratumoral CD8+ T cells
     measures:
       kind: cell_type
       id: CL:0000625

@@ -771,7 +771,7 @@ claims:
 - claim_id: PMC10288377.c24
   subject:
     kind: measured_outcome
-    label: on-treatment modified Glasgow prognostic score measured 6 weeks after the start of treatment
+    label: on-treatment modified Glasgow prognostic score at week 6
   predicate: predicts
   object:
     kind: measured_outcome
@@ -796,7 +796,7 @@ claims:
 - claim_id: PMC10288377.c25
   subject:
     kind: measured_outcome
-    label: on-treatment modified Glasgow prognostic score measured 6 weeks after the start of treatment
+    label: on-treatment modified Glasgow prognostic score at week 6
   predicate: predicts
   object:
     kind: measured_outcome

@@ -383,7 +383,7 @@ claims:
   predicate: enriched_in
   object:
     kind: pathway_or_process
-    label: class II major histocompatibility complex presentation, T cell costimulation and the regulation of T cell activation and proliferation
+    label: MHC-II presentation, T cell costimulation, activation, and proliferation
   direction: present
   context_id: ctx_bm_h
   comparison:
@@ -583,7 +583,7 @@ claims:
   predicate: enriched_in
   object:
     kind: pathway_or_process
-    label: chemokine and cytokine responses, cytokine production and cytokine-mediated signaling
+    label: chemokine/cytokine responses, production, and signaling
   direction: present
   context_id: ctx_bm_h
   comparison:
@@ -1435,7 +1435,7 @@ claims:
 - claim_id: PMC8093261.c52
   subject:
     kind: measured_outcome
-    label: frequency of interferon gamma producing NK cells after stimulation with phorbol myristate acetate and ionomycin
+    label: IFN-gamma+ NK cell frequency after PMA/ionomycin stimulation
     measures:
       kind: protein
       id: ENSG00000111537

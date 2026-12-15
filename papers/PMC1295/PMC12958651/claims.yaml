@@ -266,7 +266,7 @@ claims:
   - claim_id: PMC12958651.c09
     subject:
       kind: other
-      label: serious adverse events requiring hospitalization other than sudden death and colorectal cancer
+      label: non-cancer/non-sudden-death hospitalization serious adverse events
       description: "serious adverse events requiring hospitalization apart from the one sudden death and two colorectal cancer cases"
     predicate: occurs_in
     object: {kind: disease, label: familial adenomatous polyposis, id: MONDO:0021055}
