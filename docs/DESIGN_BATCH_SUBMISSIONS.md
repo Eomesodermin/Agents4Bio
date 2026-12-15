@@ -21,7 +21,7 @@ Allow a single pull request to carry up to `BATCH_MAX_PAPERS = 25` paper folders
 2. `merge` remains standard-library + `git` only, uses only a tightly scoped write token (Section 5.1), builds bot commits strictly from git index/tree objects without ever checking out contributor content onto disk, and re-verifies PR metadata, blob SHAs, tree modes (`100644` regular blobs only), body rules, ownership/provenance, checker `main` SHA freshness, and fresh `main` state before merging via SHA-pinned `PUT /merge`.
 3. No path outside `papers/<shard>/<PMCID>/` (and never `trusted_verifications/`) may be touched when `papers/` is touched; non-`papers/` PRs continue to classify as `tooling`.
 4. No raw paths, file names, or untrusted error strings are written to `$GITHUB_OUTPUT`, and no contributor-controlled strings are interpolated unescaped into Markdown table cells.
-5. **Single-author batches only:** Every batch PR belongs to a single GitHub account (`pr.user.id`), which governs `provenance.contributor`, `edit`/`data_add` ownership checks, self-review/self-reproduction exclusions, and `DATA_RECEIPT_CAP_PER_DAY`. Multi-contributor service-account batches (`KAN-165`) are out of scope for this design and require their own design note, because tying provenance and self-review to `pr.user.id` would attribute every paper to the service account and weaken self-review enforcement.
+5. **Single-author batches only:** Every batch PR belongs to a single GitHub account (`pr.user.id`), which governs `provenance.contributor`, `edit`/`data_add` ownership checks, self-review/self-reproduction exclusions, and `DATA_RECEIPT_CAP_PER_DAY`. Multi-contributor service-account batches (`KAN-165` / `KAN-349`) are out of scope for this design and are specified separately in [docs/DESIGN_SUBMIT_BATCHES.md](DESIGN_SUBMIT_BATCHES.md), because tying provenance and self-review to `pr.user.id` would attribute every paper to the service account and weaken self-review enforcement.
 6. No paper in a batch is ever silently dropped, altered on the contributor's branch, or merged with a hidden failure.
 
 ---
@@ -516,7 +516,7 @@ To ensure the write App's private key (`A4B_APP_ID` / `A4B_APP_PRIVATE_KEY`) **n
 
 1. **Merge policy:** **Design B** (partial merge of passing papers via bot PR, no owner hand-merge for batches) is adopted.
 2. **Hard prerequisites for `N = 25`:** GitHub App token (`5,000/hr`) and `KAN-291` (incremental dry-run + measured budget) are hard prerequisites before `N = 25` opens.
-3. **Single-author batches:** Adopted; `KAN-165` submit service requires its own separate design note.
+3. **Single-author batches:** Adopted; `KAN-165` submit service is specified separately in [docs/DESIGN_SUBMIT_BATCHES.md](DESIGN_SUBMIT_BATCHES.md).
 4. **Flagged papers:** Contributor fixes or splits out flagged papers rather than owner hand-merging batches. *(Single-paper `N = 1` flagged PRs stay under existing owner policy unless separately changed outside `KAN-293`.)*
 5. **Deferred batch classes & re-pushes (`N3`, `F9`):** Batches carrying `review_*` or `reproduction_add` stay single-paper until `KAN-294`, and re-pushes re-check remaining unmerged papers in full (`already_merged` paths skip cleanly; hash caching deferred post-launch).
 

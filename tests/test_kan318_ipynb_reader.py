@@ -333,7 +333,9 @@ def test_ipynb_static_html_csv_and_markdown_outputs(tmp_path: Path) -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_github_repository_uri_source_verification_and_reproduction(tmp_path: Path) -> None:
+def test_github_repository_uri_source_verification_and_reproduction(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     assert validate_source_uri(RAW_GH_URI, "paper_named_repository", "GitHub")
     sha = "0123456789abcdef0123456789abcdef01234567"
     for bad_uri in (
@@ -372,8 +374,14 @@ def test_github_repository_uri_source_verification_and_reproduction(tmp_path: Pa
         "https://github.com/example-lab/hydra-test</ext-link>.</p></body></article>"
     ).encode("utf-8")
 
+    gh_calls: list[tuple[str, str, str]] = []
+    monkeypatch.setattr(
+        "a4b.data_tables.verify_github_commit_reachable",
+        lambda owner, repo, csha, **kw: gh_calls.append((owner, repo, csha)),
+    )
     chk = check_data_entry(pdir, repo_root=REPO_ROOT, verify_sources=True, source_fetcher=lambda _: xml_ok)
     assert chk["passed"], chk["errors"]
+    assert gh_calls == [("example-lab", "hydra-test", sha)]
 
     xml_missing = xml_ok.replace(b"example-lab/hydra-test", b"other-lab/other-repo")
     chk_fail = check_data_entry(pdir, repo_root=REPO_ROOT, verify_sources=True, source_fetcher=lambda _: xml_missing)
@@ -739,6 +747,7 @@ def test_github_accession_must_match_raw_uri_owner_and_repo(
         opener.open = lambda req, timeout=None: _OkResp()  # type: ignore[method-assign]
         return opener
 
+    monkeypatch.setattr("a4b.data_tables.verify_github_commit_reachable", lambda *a, **k: None)
     monkeypatch.setattr(urllib.request, "build_opener", _capture_opener)
     fetch_allowlisted_source(
         RAW_GH_URI,
@@ -782,7 +791,10 @@ def test_github_accession_must_match_raw_uri_owner_and_repo(
     assert any("does not match GitHub accession" in e for e in vres["errors"])
 
 
-def test_github_accession_rejects_suffix_and_partial_matches(tmp_path: Path) -> None:
+def test_github_accession_rejects_suffix_and_partial_matches(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("a4b.data_tables.verify_github_commit_reachable", lambda *a, **k: None)
     acc = "lab/hydra"
     uri = f"https://raw.githubusercontent.com/{acc}/0123456789abcdef0123456789abcdef01234567/x.ipynb"
     nb_path = tmp_path / "x.ipynb"
