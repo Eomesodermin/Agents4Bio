@@ -1,0 +1,220 @@
+schema_version: '0.4'
+paper_id: PMC13478253
+models: []
+contexts:
+- context_id: ctx_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  strain_or_population: the multiple myeloma lines RPMI8226 and MM1S and the solid tumour lines 786-O and SKOV3
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_nk
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: primary NK cells from healthy blood donors
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_cocult
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: primary donor NK cells co-cultured with the tumour cell lines
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC13478253.e01
+  locator: Figure 1A, Figure 1B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: oncolytic HSV1716 carrying dsRed
+      description: the ICP34.5-deleted oncolytic herpes simplex virus 1 HSV1716 expressing dsRed, given at a multiplicity of infection of 1
+    time:
+      label: 24 and 48 hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13478253.e02
+  locator: Figure 1C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: oncolytic HSV1716 carrying dsRed
+      description: HSV1716-dsRed at a multiplicity of infection of 1, read 24 hours after infection
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13478253.e03
+  locator: Figure 2A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: HSV1716 infection of the target cells
+      description: target cells infected with HSV1716-dsRed at a multiplicity of infection of 1 for 24 hours before a four hour co-culture
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13478253.e04
+  locator: Figure 2B, Figure 2C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 5
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: HSV1716 infection of the target cells
+      description: target cells infected with HSV1716-dsRed at a multiplicity of infection of 1 before a four hour co-culture
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13478253.e05
+  locator: Figure 3A, Figure 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with HSV1716-infected target cells
+      description: NK cells put on HSV1716-infected RPMI8226 or 786-O cells, or given conditioned medium or virus directly at a multiplicity of infection of 1 or 10
+    time:
+      label: 8 and 24 hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13478253.e06
+  locator: Figure 3C
+  assay: UNRESOLVED:quantitative PCR of viral DNA copy number
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with HSV1716-infected target cells
+      description: compared with conditioned medium or viral supernatant given to NK cells without target-cell contact
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13478253.e07
+  locator: Figure 3D, Figure 3E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: HSV1716 infection of NK cells
+      description: NK cells scored as infected after co-culture with HSV1716-infected target cells, against mock-infected NK cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13478253.e08
+  locator: Figure 4A
+  assay: UNRESOLVED:live-cell imaging killing assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 6
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: HSV1716 infection of NK cells
+      description: NK cells co-cultured 24 hours with HSV1716-infected 786-O cells, then isolated and put on uninfected mKate2-labelled 786-O targets
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13478253.e09
+  locator: Figure 5B, Figure 5C
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 2
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: HSV1716 infection of NK cells
+      description: FACS-sorted dsRed-positive NK cells from co-culture, against tumour-exposed and baseline NK cells of the same donors
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE338854
+  datasets:
+  - dataset_id: GSE338854
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA sequencing of HSV1716-infected, tumour-exposed and baseline NK cells from two healthy donors
+    source_kind: repository
+    locatable: true
