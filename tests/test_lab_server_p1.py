@@ -932,6 +932,7 @@ def test_real_papers_export_focal_svg_and_registry_nodes_pass_api_links(
     reg_nodes = [nd for nd in cm["nodes"] if nd.get("has_registry_id")]
     pert_nodes = [nd for nd in reg_nodes if str(nd["id"]).startswith("perturbation:")]
     assert len(pert_nodes) >= 1
+    assert any(" of " in str(nd["id"]) for nd in reg_nodes)
     for nd in reg_nodes:
         nid = str(nd["id"])
         assert validate_node_id(nid) == nid
