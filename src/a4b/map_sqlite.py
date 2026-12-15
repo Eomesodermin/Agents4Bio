@@ -6,11 +6,11 @@ from a4b._common import (
     SAFE_ENTRY_REL_RE as _SAFE_ENTRY_REL_RE,
     collect_paper_first_commit_timestamps,
 )
+from a4b._release import sha256_file as _sha256_file
 from a4b._sqlite import sqlite3
 import csv
 from datetime import datetime, timezone
 import getpass
-import hashlib
 from importlib import resources
 import importlib.util
 import json
@@ -252,14 +252,6 @@ def _namespace_for_registry_id(registry_id: str | None) -> str | None:
     if registry_id.startswith("ENS"):
         return "Ensembl"
     return None
-
-
-def _sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def _load_json_no_symlink(path: Path, label: str) -> Any:

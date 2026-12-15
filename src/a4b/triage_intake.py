@@ -26,7 +26,7 @@ import urllib.parse
 import urllib.request
 
 from a4b._sqlite import sqlite3
-from a4b.map_sqlite import _load_leak_matcher, _runtime_forbidden_tokens
+from a4b.map_sqlite import _runtime_forbidden_tokens
 from a4b.registry import (
     CURATED_SYNONYM_BLOCKLIST,
     Registry,
@@ -35,9 +35,12 @@ from a4b.registry import (
     validate_curated_synonyms_doc,
 )
 from a4b.term_proposals import (
+    DEFAULT_SPECIES_THRESHOLD,
     GENE_CURIE_PATTERNS,
     GENE_KINDS,
     GITHUB_API,
+    MAJOR_MODEL_ORGANISM_TAXA,
+    MAJOR_MODEL_THRESHOLD,
     MAX_ISSUE_BODY_CHARS,
     MAX_ISSUE_PAGES,
     MAX_PROPOSALS_PER_ISSUE,
@@ -62,14 +65,15 @@ from a4b.term_proposals import (
     assert_no_leaks,
     compute_dedup_keys,
     is_blocklisted_label,
+    load_unresolved_candidates_from_sqlite as _load_unresolved_candidates_from_sqlite,
+    merged_pmcids as _merged_pmcids,
     normalize_term_label,
     parse_issue_metadata,
     sanitize_error_message,
+    species_rebuild_threshold,
     validate_official_uri,
 )
 
-DEFAULT_SPECIES_THRESHOLD = 3
-MAJOR_MODEL_THRESHOLD = 2
 DEFAULT_STALE_PR_HOURS = 48.0
 MAX_JSON_INPUT_BYTES = 16 * 1024 * 1024
 MAX_MD_CELL_CHARS = 120
@@ -78,23 +82,6 @@ MAX_MD_ROWS_PER_SECTION = 40
 SUMMARY_MARKER = "<!-- a4b-intake-triage-summary -->"
 SUMMARY_LABEL = "intake-triage"
 SUMMARY_TITLE = "[Intake triage] Daily GitHub issues and unresolved-term summary"
-
-# Major genetic model organisms not yet in registry/species.yaml that qualify at >= 2 papers.
-MAJOR_MODEL_ORGANISM_TAXA = frozenset({
-    "NCBITaxon:4530",
-    "NCBITaxon:4896",
-    "NCBITaxon:4577",
-    "NCBITaxon:8355",
-    "NCBITaxon:562",
-    "NCBITaxon:83333",
-    "NCBITaxon:1423",
-    "NCBITaxon:224308",
-    "NCBITaxon:44689",
-    "NCBITaxon:3055",
-    "NCBITaxon:5141",
-    "NCBITaxon:6238",
-    "NCBITaxon:105023",
-})
 
 EXTRA_ONTOLOGY_CURIE_PATTERNS: tuple[re.Pattern[str], ...] = (
     *ONTOLOGY_CURIE_PATTERNS,
@@ -273,74 +260,11 @@ def load_json_records(path: Path, *, what: str = "issues JSON") -> list[dict[str
 
 def load_unresolved_candidates_from_sqlite(db_path: Path) -> list[dict[str, Any]]:
     """Read ranked `unresolved_term_candidates` from a regular `a4b_map.sqlite` file."""
-    name = db_path.name
-    try:
-        st = os.lstat(db_path)
-    except FileNotFoundError as exc:
-        raise IntakeTriageError(f"map SQLite DB not found: {name}") from exc
-    except OSError as exc:
-        raise IntakeTriageError(f"cannot stat {name}: {type(exc).__name__}") from exc
-    if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode):
-        raise IntakeTriageError(f"{name} must be a regular file, not a symlink or special file")
-
-    conn: sqlite3.Connection | None = None
-    try:
-        resolved_uri = "file:" + urllib.parse.quote(str(db_path.resolve()), safe="/:") + "?mode=ro"
-        conn = sqlite3.connect(resolved_uri, uri=True)
-        row = conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name='unresolved_term_candidates'"
-        ).fetchone()
-        if row is None:
-            raise IntakeTriageError(f"{name} has no 'unresolved_term_candidates' table")
-        cols = {
-            r[1]
-            for r in conn.execute("PRAGMA table_info(unresolved_term_candidates)").fetchall()
-        }
-        required = {"kind", "canonical_label", "sample_label", "paper_count", "occurrence_count", "suggested_action"}
-        missing = sorted(required - cols)
-        if missing:
-            raise IntakeTriageError(f"{name} unresolved_term_candidates missing columns: {missing}")
-        rows = conn.execute(
-            "SELECT kind, canonical_label, sample_label, paper_count, occurrence_count, suggested_action "
-            "FROM unresolved_term_candidates "
-            "ORDER BY paper_count DESC, occurrence_count DESC, kind ASC, canonical_label ASC"
-        ).fetchall()
-    except sqlite3.Error as exc:
-        raise IntakeTriageError(f"failed reading {name}: {exc}") from exc
-    finally:
-        if conn is not None:
-            conn.close()
-
-    return [
-        {
-            "kind": str(r[0]),
-            "canonical_label": str(r[1]),
-            "sample_label": str(r[2]),
-            "paper_count": int(r[3]),
-            "occurrence_count": int(r[4]),
-            "suggested_action": str(r[5] or ""),
-        }
-        for r in rows
-    ]
-
-
-def _merged_pmcids(papers_root: Path | None) -> set[str]:
-    if papers_root is None or not papers_root.is_dir():
-        return set()
-    found: set[str] = set()
-    for path in papers_root.glob("PMC*/PMC*/paper.yaml"):
-        found.add(path.parent.name)
-    return found
-
-
-def species_rebuild_threshold(
-    taxon: str | None,
-    *,
-    major_model_taxa: frozenset[str] = MAJOR_MODEL_ORGANISM_TAXA,
-) -> int:
-    if taxon and taxon in major_model_taxa:
-        return MAJOR_MODEL_THRESHOLD
-    return DEFAULT_SPECIES_THRESHOLD
+    return _load_unresolved_candidates_from_sqlite(
+        db_path,
+        error_cls=IntakeTriageError,
+        sqlite_mod=sqlite3,
+    )
 
 
 def _is_summary_issue(issue: dict[str, Any]) -> bool:

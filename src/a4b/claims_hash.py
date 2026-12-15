@@ -10,11 +10,14 @@ from __future__ import annotations
 import datetime
 import hashlib
 import json
+import re
 from typing import Any
 
 import yaml
 
 from a4b.yaml_bounds import BoundedSafeLoader
+
+_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 class ClaimsHashError(ValueError):
@@ -73,3 +76,14 @@ def claims_content_sha256(raw: bytes, sort: bool = True) -> str:
         raise
     except Exception as exc:
         raise ClaimsHashError(f"claims.yaml cannot be parsed for its content hash: {type(exc).__name__}: {exc}") from exc
+
+
+def claims_doc_is_current(doc: dict[str, Any], claims_raw: bytes) -> bool:
+    """Content-hash freshness check against primary ``claims.yaml`` bytes."""
+    content = doc.get("claims_content_sha256")
+    if isinstance(content, str) and _HEX64_RE.fullmatch(content):
+        try:
+            return claims_content_sha256(claims_raw) == content
+        except ClaimsHashError:
+            return False
+    return doc.get("claims_sha256") == hashlib.sha256(claims_raw).hexdigest()

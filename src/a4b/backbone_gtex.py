@@ -17,6 +17,7 @@ import pyarrow as pa
 
 from a4b._common import (
     assert_no_symlink_components,
+    det_id as _det_id,
     is_forbidden_backbone_filename,
     prepare_out_dir,
     require_open_core_source,
@@ -62,11 +63,6 @@ _ENSG_RE = re.compile(r"^(ENSG[0-9]{11})(?:\.[0-9]+)?$")
 _RSID_RE = re.compile(r"^rs[0-9]+$", re.IGNORECASE)
 _GTEX_NON_B38_RE = re.compile(r"(?:^|_)(?:b(?!38(?:$|_))[0-9]+|hg1[89]|grch37)(?:$|_)", re.IGNORECASE)
 _GTEX_VAR_RE = re.compile(r"^(?:chr)?([0-9]{1,2}|X|Y|MT|M)_([0-9]+)_([ACGTN]+)_([ACGTN]+)(?:_b38)?$", re.IGNORECASE)
-
-
-def _det_id(prefix: str, *parts: Any) -> str:
-    payload = "|".join("" if p is None else str(p) for p in parts).encode("utf-8")
-    return prefix + hashlib.sha1(payload).hexdigest()[:20]
 
 
 def check_gtex_source_file(path: str | Path) -> Path:

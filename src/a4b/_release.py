@@ -256,13 +256,26 @@ def atomic_temp_path(
     *,
     prefix: str | None = None,
     suffix: str = "",
-    mode: int = 0o644,
+    mode: int | None = 0o644,
 ) -> Iterator[Path]:
     """Yield a temp path beside ``dest``, atomically replacing ``dest`` on normal exit."""
     with temp_file_path(dest.parent, prefix=prefix or f".{dest.name}.", suffix=suffix) as tmp:
         yield tmp
-        os.chmod(tmp, mode)
+        if mode is not None:
+            os.chmod(tmp, mode)
         os.replace(tmp, dest)
+
+
+def atomic_write_bytes(
+    dest: Path,
+    data: bytes,
+    *,
+    suffix: str = "",
+    mode: int | None = 0o644,
+) -> None:
+    """Atomically write raw bytes to ``dest``."""
+    with atomic_temp_path(dest, suffix=suffix, mode=mode) as tmp:
+        tmp.write_bytes(data)
 
 
 def atomic_write_text(dest: Path, content: str) -> None:

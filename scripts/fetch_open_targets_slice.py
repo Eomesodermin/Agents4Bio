@@ -247,13 +247,6 @@ def _fetch_target_credible_sets_detailed(
     return filtered_doc, dropped, dropped_examples
 
 
-def _fetch_target_credible_sets(
-    client: Client, gene: str, max_rows: int
-) -> tuple[dict, dict[str, int]]:
-    filtered_doc, dropped, _examples = _fetch_target_credible_sets_detailed(client, gene, max_rows)
-    return filtered_doc, dropped
-
-
 def fetch(
     disease_id: str,
     out_root: Path,

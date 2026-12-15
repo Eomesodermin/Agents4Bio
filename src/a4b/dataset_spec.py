@@ -29,9 +29,7 @@ from a4b._common import import_datasets_module, read_regular_file, sanitize_csv_
 from a4b.contributors import LEADERBOARD_EXCLUDED_CONTRIBUTORS, _normalise_contributor_name
 from a4b.data_fetch import (
     DataFetchError,
-    MAX_COMMITTED_SAMPLE_SHEET_BYTES,
-    MAX_REMOTE_ARCHIVE_MEMBER_BYTES,
-    MAX_STAGED_FILE_BYTES,
+    size_tier_cap as _size_tier_cap,
     validate_safe_relative_name,
 )
 from a4b.registry import find_repo_root
@@ -358,14 +356,6 @@ def _validate_regex_replace(pattern: str, repl: str, *, max_groups: int = 1) -> 
     except (re.error, IndexError) as exc:
         raise DatasetSpecError(f"Invalid regex_replace.repl {repl!r} for pattern {pattern!r}: {exc}") from exc
     return compiled, repl
-
-
-def _size_tier_cap(kind: str | None) -> int:
-    if kind == "contributor_sample_sheet":
-        return MAX_COMMITTED_SAMPLE_SHEET_BYTES
-    if kind == "remote_archive_member":
-        return MAX_REMOTE_ARCHIVE_MEMBER_BYTES
-    return MAX_STAGED_FILE_BYTES
 
 
 def _safe_resolve_regular(base_dir: Path, rel_name: str, *, max_bytes: int, label: str) -> bytes:

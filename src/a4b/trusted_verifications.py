@@ -17,6 +17,7 @@ from typing import Any
 import subprocess
 
 from a4b import check_paper
+from a4b._release import atomic_write_bytes
 from a4b.claims_hash import ClaimsHashError, claims_content_sha256
 from a4b.kan116_exclusions import (
     LEGACY_EXCLUSIONS_REL_PATH,
@@ -415,15 +416,7 @@ def _rotate_non_explicit_targets(
 
 def _write_bytes_atomic(dest: Path, raw: bytes) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(prefix=f".{dest.name}.", suffix=".tmp", dir=dest.parent)
-    tmp_path = Path(tmp_name)
-    try:
-        with os.fdopen(fd, "wb") as fh:
-            fh.write(raw)
-        os.replace(tmp_path, dest)
-    except Exception:
-        tmp_path.unlink(missing_ok=True)
-        raise
+    atomic_write_bytes(dest, raw, suffix=".tmp", mode=None)
 
 
 def _restore_artifact_state(

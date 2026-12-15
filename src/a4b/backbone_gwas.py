@@ -17,6 +17,7 @@ import pyarrow as pa
 
 from a4b._common import (
     assert_no_symlink_components,
+    det_id as _det_id,
     is_forbidden_backbone_filename,
     prepare_out_dir,
     require_open_core_source,
@@ -54,11 +55,6 @@ _CANON_CPRA_RE = re.compile(
     re.IGNORECASE,
 )
 _MULTI_SNP_RE = re.compile(r"(?:\s+x\s+|×|[;,])", re.IGNORECASE)
-
-
-def _det_id(prefix: str, *parts: Any) -> str:
-    payload = "|".join("" if p is None else str(p) for p in parts).encode("utf-8")
-    return prefix + hashlib.sha1(payload).hexdigest()[:20]
 
 
 def normalise_gwas_trait_uris(raw_uri: str) -> list[str]:

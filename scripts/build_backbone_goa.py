@@ -8,7 +8,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import sys
 import tempfile
 import time
@@ -19,16 +18,9 @@ import yaml
 
 from a4b._common import BACKBONE_PINS_FILE, USER_AGENT, read_regular_file
 from a4b.backbone_goa import GOA_UPSTREAM_URL, UniProtGeneResolver, build_goa_tables
+from a4b.backbone_pins import validate_sha256_hex as _validate_sha256_hex
 
 MAX_GOA_DOWNLOAD_BYTES = 256 * 1024 * 1024
-_SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
-
-
-def _validate_sha256_hex(value: str, label: str = "sha256") -> str:
-    cleaned = value.strip().lower()
-    if not _SHA256_RE.match(cleaned):
-        raise ValueError(f"Invalid {label} (expected 64 hex chars): {value!r}")
-    return cleaned
 
 
 def load_goa_pin(pins_file: Path | None = None) -> tuple[str, str | None]:

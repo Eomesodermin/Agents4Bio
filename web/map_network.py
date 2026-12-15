@@ -12,19 +12,36 @@ import sys
 from typing import Any, Callable
 
 
-def _get_node_id_validator() -> Callable[[str | None], bool] | None:
-    mod = sys.modules.get("a4b.server.node_ids")
-    if mod is not None and hasattr(mod, "is_valid_node_id"):
-        return mod.is_valid_node_id
-    path = Path(__file__).resolve().parents[1] / "src" / "a4b" / "server" / "node_ids.py"
+def _load_a4b_module(mod_name: str, *rel_parts: str) -> Any | None:
+    """Load an `a4b` module by path without mutating `sys.path`."""
+    mod = sys.modules.get(mod_name)
+    if mod is not None:
+        return mod
+    path = Path(__file__).resolve().parents[1].joinpath("src", "a4b", *rel_parts)
     if path.is_file():
-        spec = importlib.util.spec_from_file_location("a4b.server.node_ids", path)
+        spec = importlib.util.spec_from_file_location(mod_name, path)
         if spec is not None and spec.loader is not None:
             loaded = importlib.util.module_from_spec(spec)
-            sys.modules["a4b.server.node_ids"] = loaded
+            sys.modules[mod_name] = loaded
             spec.loader.exec_module(loaded)
-            return loaded.is_valid_node_id
+            return loaded
     return None
+
+
+def _get_node_id_validator() -> Callable[[str | None], bool] | None:
+    mod = _load_a4b_module("a4b.server.node_ids", "server", "node_ids.py")
+    if mod is not None and hasattr(mod, "is_valid_node_id"):
+        return mod.is_valid_node_id
+    return None
+
+
+def _get_formatting_module() -> Any:
+    mod = _load_a4b_module("a4b._formatting", "_formatting.py")
+    if mod is not None:
+        return mod
+    import a4b._formatting as formatting_mod
+
+    return formatting_mod
 
 MAP_NETWORK_SCHEMA_VERSION = 1
 MAP_NETWORK_MAX_NODES = 1500
@@ -818,75 +835,16 @@ def build_layered_map_network_payloads(
     }
 
 
-_KNOWN_RAW_KINDS = frozenset(
-    {
-        "perturbation",
-        "gene",
-        "rna",
-        "protein",
-        "chemical",
-        "disease",
-        "anatomy",
-        "cell_type",
-        "phenotype",
-        "organism",
-        "complex",
-        "variant",
-        "cell_line",
-        "exposure",
-        "pathway_or_process",
-        "cellular_component",
-        "gene_set",
-        "measured_outcome",
-        "concept",
-        "other",
-    }
-)
-_MODALITY_DISPLAY = {"rna": "RNA", "protein": "protein"}
-_UNDIRECTED_CLAIM_DIRECTIONS = {
-    "increase": "positive correlation",
-    "decrease": "negative correlation",
-    "null": "no association",
-}
-_UNDIRECTED_LABEL_FALLBACKS = {
-    "an increase": "positive correlation",
-    "increase": "positive correlation",
-    "a decrease": "negative correlation",
-    "decrease": "negative correlation",
-    "no change": "no association",
-    "null": "no association",
-}
-
-
 def _node_modality_suffix(node_id: str) -> str:
-    first, sep, rest = node_id.partition(":")
-    if not sep:
-        return ""
-    if first in _KNOWN_RAW_KINDS:
-        raw_kind, raw_key = first, rest
-    else:
-        raw_kind, sep2, raw_key = rest.partition(":")
-        if not sep2:
-            return ""
-    if raw_kind in _MODALITY_DISPLAY:
-        return _MODALITY_DISPLAY[raw_kind]
-    if raw_kind == "perturbation":
-        _, sp, target_part = raw_key.partition(" ")
-        if sp and ":" in target_part:
-            target_kind = target_part.split(":", 1)[0]
-            if target_kind in _MODALITY_DISPLAY:
-                return _MODALITY_DISPLAY[target_kind]
-    return ""
+    return _get_formatting_module().node_modality_suffix(node_id)
 
 
 def _claim_direction_text(cl: dict[str, Any], *, directed: bool) -> str:
-    lbl = str(cl.get("direction_label") or "")
-    if directed:
-        return lbl
-    raw = str(cl.get("direction") or "").strip()
-    if raw in _UNDIRECTED_CLAIM_DIRECTIONS:
-        return _UNDIRECTED_CLAIM_DIRECTIONS[raw]
-    return _UNDIRECTED_LABEL_FALLBACKS.get(lbl.strip().lower(), lbl)
+    return _get_formatting_module().claim_direction_text(
+        cl.get("direction"),
+        cl.get("direction_label"),
+        directed=directed,
+    )
 
 
 def build_map_links_payload(

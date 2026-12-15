@@ -15,7 +15,11 @@ import yaml
 from a4b._common import read_regular_file, write_bytes_new
 from a4b.charset import scan_bytes, scan_parsed_values
 from a4b.claim_identity import blind_pass_finding_key
-from a4b.claims_hash import ClaimsHashError, claims_content_sha256
+from a4b.claims_hash import (
+    ClaimsHashError,
+    claims_content_sha256,
+    claims_doc_is_current as blind_pass_is_current,
+)
 from a4b.contributors import _entry_contributor_key, _normalise_contributor_name
 from a4b.data_tables import MAX_CLAIMS_YAML_BYTES, _read_regular_file_bounded, _safe_load_no_aliases
 from a4b.grounding import (
@@ -43,7 +47,6 @@ MAX_DATA_YAML_BYTES = 256 * 1024
 OPEN_ACCESS_REUSE = "open_access_reuse"
 EMPTY_SENTENCE_SHA256 = sentence_sha256("")
 _GITHUB_LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
-_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 _EFFECT_PREDICATES = frozenset({"increases", "decreases", "no_effect_on"})
 _ASSOCIATION_PREDICATES = frozenset({
@@ -881,17 +884,6 @@ def _blind_pass_grounding_problems(doc: dict[str, Any], paper_text: str) -> list
                     f"claims[{idx}]: no sentence in the paper matches sentence_sha256 {sha_clean[:12]}... and its short_anchor"
                 )
     return problems
-
-
-def blind_pass_is_current(doc: dict[str, Any], claims_raw: bytes) -> bool:
-    """Content-hash freshness check against primary claims.yaml."""
-    content = doc.get("claims_content_sha256")
-    if isinstance(content, str) and _HEX64_RE.fullmatch(content):
-        try:
-            return claims_content_sha256(claims_raw) == content
-        except ClaimsHashError:
-            return False
-    return doc.get("claims_sha256") == hashlib.sha256(claims_raw).hexdigest()
 
 
 def build_blind_pass_record(

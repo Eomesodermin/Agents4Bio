@@ -83,7 +83,6 @@ from _paper_gate.validation import (
     check_soft_limits,
     claims_content_sha256,
     classify_batch_pr_files,
-    classify_pr_files,
     count_receipts_by_id,
     extract_blind_pass_identity_stdlib,
     extract_confirmation_identity_stdlib,

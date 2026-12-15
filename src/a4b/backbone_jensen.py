@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import collections
-from collections.abc import Mapping
 import csv
 import hashlib
 import io
@@ -23,6 +22,7 @@ from a4b._common import (
     JENSEN_TISSUES_KNOWLEDGE_CODE_ALLOWLIST,
     JENSEN_TISSUES_KNOWLEDGE_SOURCE_ALLOWLIST,
     assert_no_symlink_components,
+    det_id as _det_id,
     prepare_out_dir,
     require_open_core_source,
     require_upstream_release,
@@ -64,11 +64,6 @@ _JENSEN_TISSUES_KNOWLEDGE_CODES = JENSEN_TISSUES_KNOWLEDGE_CODE_ALLOWLIST
 
 _GO_ID_RE = re.compile(r"^GO:[0-9]{7}$")
 _EXPR_VALUE_UNIT_RE = re.compile(r"^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*([A-Za-z0-9_/%.-]+)?\s*$")
-
-
-def _det_id(prefix: str, *parts: Any) -> str:
-    payload = "|".join("" if p is None else str(p) for p in parts).encode("utf-8")
-    return prefix + hashlib.sha1(payload).hexdigest()[:20]
 
 
 def _resolve_ensp_provider(

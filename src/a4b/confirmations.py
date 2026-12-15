@@ -36,7 +36,11 @@ import yaml
 
 from a4b._common import read_regular_file
 from a4b.charset import scan_bytes, scan_parsed_values
-from a4b.claims_hash import ClaimsHashError, claims_content_sha256
+from a4b.claims_hash import (
+    ClaimsHashError,
+    claims_content_sha256,
+    claims_doc_is_current as _confirmation_is_current,
+)
 from a4b.contributors import _entry_contributor_key, _normalise_contributor_name
 from a4b.grounding import (
     MAX_ANCHOR_WORDS,
@@ -399,17 +403,6 @@ def check_confirmation(
                 )
 
     return problems
-
-
-def _confirmation_is_current(doc: dict[str, Any], claims_raw: bytes) -> bool:
-    """Content-hash freshness check (matching KAN-216 content-only freshness)."""
-    content = doc.get("claims_content_sha256")
-    if isinstance(content, str) and _HEX64_RE.fullmatch(content):
-        try:
-            return claims_content_sha256(claims_raw) == content
-        except ClaimsHashError:
-            return False
-    return doc.get("claims_sha256") == hashlib.sha256(claims_raw).hexdigest()
 
 
 def _expected_sha_map(claims: list[dict[str, Any]]) -> dict[str, str]:

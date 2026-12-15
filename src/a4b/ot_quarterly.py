@@ -30,6 +30,7 @@ from a4b._common import (
     releases_equivalent,
     validate_quarterly_release,
 )
+from a4b._release import atomic_write_bytes
 from a4b.compiler import _check_contributed_layers, compile_edge_views
 from a4b.imports import (
     ID_COLUMN,
@@ -365,32 +366,14 @@ def _merge_contributed_tables(
     return merged, len(rows)
 
 
+def _write_bytes_atomic(path: Path, data: bytes) -> None:
+    atomic_write_bytes(path, data, suffix=".tmp")
+
+
 def _write_json_atomic(path: Path, payload: Any) -> bytes:
     data = (json.dumps(payload, indent=2, sort_keys=False) + "\n").encode("utf-8")
-    fd, tmp_str = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
-    os.close(fd)
-    tmp = Path(tmp_str)
-    try:
-        tmp.write_bytes(data)
-        os.chmod(tmp, 0o644)
-        os.replace(tmp, path)
-    finally:
-        if tmp.exists():
-            tmp.unlink()
+    _write_bytes_atomic(path, data)
     return data
-
-
-def _write_bytes_atomic(path: Path, data: bytes) -> None:
-    fd, tmp_str = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
-    os.close(fd)
-    tmp = Path(tmp_str)
-    try:
-        tmp.write_bytes(data)
-        os.chmod(tmp, 0o644)
-        os.replace(tmp, path)
-    finally:
-        if tmp.exists():
-            tmp.unlink()
 
 
 def _swap_dir_atomic(staged_dir: Path, dest_dir: Path) -> None:

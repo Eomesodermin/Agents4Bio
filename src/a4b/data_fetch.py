@@ -31,6 +31,21 @@ MAX_COMMITTED_SAMPLE_SHEET_BYTES = 1 * 1024 * 1024  # 1 MiB (committed inside da
 MAX_REMOTE_ARCHIVE_MEMBER_BYTES = 512 * 1024 * 1024  # 512 MiB (extracted member staged in --input-dir)
 MAX_STAGED_FILE_BYTES = 2 * 1024 * 1024 * 1024  # 2 GiB (staged file under --input-dir)
 
+
+def size_tier_cap(
+    kind: str | None,
+    *,
+    sample_cap: int | None = None,
+    remote_cap: int | None = None,
+    staged_cap: int | None = None,
+) -> int:
+    """Return the byte size cap corresponding to a staged dataset source ``kind``."""
+    if kind == "contributor_sample_sheet":
+        return MAX_COMMITTED_SAMPLE_SHEET_BYTES if sample_cap is None else sample_cap
+    if kind == "remote_archive_member":
+        return MAX_REMOTE_ARCHIVE_MEMBER_BYTES if remote_cap is None else remote_cap
+    return MAX_STAGED_FILE_BYTES if staged_cap is None else staged_cap
+
 DEFAULT_INITIAL_TAIL_BYTES = 4096
 DEFAULT_MAX_TAIL_BYTES = 128 * 1024
 DEFAULT_MAX_CD_BYTES = 32 * 1024 * 1024

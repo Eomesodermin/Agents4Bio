@@ -8,6 +8,7 @@ import csv
 import datetime
 import errno
 import fcntl
+import hashlib
 import importlib
 from importlib import resources
 import io
@@ -920,8 +921,11 @@ def collect_paper_first_commit_timestamps(
         if len(parts) < 2 or parts[-1] != "paper.yaml":
             continue
         rel_dir = "/".join(parts[:-1])
-        erel = safe_entry_rel(f"papers/{rel_dir}")
+        raw_erel = f"papers/{rel_dir}"
+        erel = safe_entry_rel(raw_erel)
         if erel is None:
+            continue
+        if include_bare_rel and erel != raw_erel:
             continue
         keys = (rel_dir, erel) if include_bare_rel else (erel,)
         for key in keys:
@@ -984,3 +988,9 @@ def epmc_request_slot() -> Iterator[None]:
             fcntl.flock(acquired_fd, fcntl.LOCK_UN)
         finally:
             os.close(acquired_fd)
+
+
+def det_id(prefix: str, *parts: Any) -> str:
+    """Return a deterministic 20-hex SHA-1 ID with ``prefix`` over pipe-joined parts."""
+    payload = "|".join("" if p is None else str(p) for p in parts).encode("utf-8")
+    return prefix + hashlib.sha1(payload).hexdigest()[:20]

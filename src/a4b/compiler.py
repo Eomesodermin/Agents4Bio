@@ -19,7 +19,6 @@ import numpy as np
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
-import yaml
 
 from a4b._common import CHEMBL_ID_RE, normalise_chebi_id, normalise_chembl_id
 from a4b.claim_identity import (  # noqa: F401
@@ -1914,11 +1913,6 @@ def _drug_source_ids(rows: list[dict[str, Any]], drug: str) -> list[str]:
     if CHEMBL_ID_RE.fullmatch(drug):
         return [drug]
     return []
-
-
-def _drug_source_id(rows: list[dict[str, Any]], drug: str) -> str | None:
-    ids = _drug_source_ids(rows, drug)
-    return ids[0] if ids else None
 
 
 def _drug_matches_candidates(drug_entry: dict[str, Any], candidates: set[str]) -> bool:

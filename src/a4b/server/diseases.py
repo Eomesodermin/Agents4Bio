@@ -14,9 +14,7 @@ import math
 import os
 from pathlib import Path
 import re
-import shutil
 import socket
-import stat
 import tempfile
 import threading
 import time
@@ -32,6 +30,7 @@ from a4b._common import (
     is_open_core_source as _is_open_core_source,
     load_open_core_source_table,
     normalise_ot_drug_provider,
+    read_regular_file,
 )
 from a4b._sqlite import sqlite3
 from a4b.server.fts import (
@@ -200,25 +199,14 @@ def _normalise_curie(raw: str | None) -> str | None:
 
 def _read_regular_file(path: Path, *, max_bytes: int | None = None) -> bytes:
     """Read a regular file without following symlinks, enforcing an optional byte limit."""
-    if path.is_symlink():
-        raise ValueError(f"{path} is a symlink; refused")
     try:
-        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        return read_regular_file(
+            path,
+            max_bytes=max_bytes,
+            size_error=lambda _sz: ValueError(f"{path} exceeds byte limit of {max_bytes}"),
+        )
     except OSError as exc:
         raise ValueError(f"cannot open {path}: {exc}") from exc
-    try:
-        st = os.fstat(fd)
-        if not stat.S_ISREG(st.st_mode):
-            raise ValueError(f"{path} is not a regular file; refused")
-        if max_bytes is not None and st.st_size > max_bytes:
-            raise ValueError(f"{path} exceeds byte limit of {max_bytes}")
-        with os.fdopen(fd, "rb", closefd=False) as fh:
-            data = fh.read(max_bytes + 1) if max_bytes is not None else fh.read()
-        if max_bytes is not None and len(data) > max_bytes:
-            raise ValueError(f"{path} exceeds byte limit of {max_bytes}")
-        return data
-    finally:
-        os.close(fd)
 
 
 def _safe_child_dir(parent: Path, child_name: str, *, root_resolved: Path) -> Path:

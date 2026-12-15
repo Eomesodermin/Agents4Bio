@@ -88,7 +88,6 @@ from _paper_gate.common import (
     BODY_PAPER_RE,
     DATASET_CONTRAST_REL_RE,
     DATASET_FIXTURE_REL_RE,
-    DATASET_ID_RE,
     DATASET_PATH_RE,
     DATASET_SPEC_AUTO_MERGE,
     TITLE_PMC_RE,

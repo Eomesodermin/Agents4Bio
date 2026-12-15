@@ -68,6 +68,7 @@ from a4b.data_fetch import (
     MAX_COMMITTED_SAMPLE_SHEET_BYTES,
     MAX_REMOTE_ARCHIVE_MEMBER_BYTES,
     MAX_STAGED_FILE_BYTES,
+    size_tier_cap,
     validate_remote_url,
     validate_safe_relative_name,
 )
@@ -82,7 +83,6 @@ from a4b.dataset_spec import (
 )
 from a4b.registry import Registry, find_repo_root
 from a4b.schema_validator import load_and_validate
-from a4b.yaml_bounds import bounded_load
 
 
 TECH_SUFFIX_RE = re.compile(r"([_.-](?:l|lane|rep|tech|run|lib)[0-9]+)$", re.IGNORECASE)
@@ -2508,11 +2508,12 @@ def _summarize_manifest_defects(manifest: dict[str, Any]) -> tuple[list[dict[str
 
 
 def _size_tier_cap(kind: str | None) -> int:
-    if kind == "contributor_sample_sheet":
-        return MAX_COMMITTED_SAMPLE_SHEET_BYTES
-    if kind == "remote_archive_member":
-        return MAX_REMOTE_ARCHIVE_MEMBER_BYTES
-    return MAX_STAGED_FILE_BYTES
+    return size_tier_cap(
+        kind,
+        sample_cap=MAX_COMMITTED_SAMPLE_SHEET_BYTES,
+        remote_cap=MAX_REMOTE_ARCHIVE_MEMBER_BYTES,
+        staged_cap=MAX_STAGED_FILE_BYTES,
+    )
 
 
 def _verify_regular_source_file(

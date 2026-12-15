@@ -15,7 +15,6 @@ import tempfile
 from typing import Any
 
 from a4b._common import (
-    BACKBONE_LICENCE_TABLE,
     EVIDENCE_CHANNELS,
     FORBIDDEN_OPEN_CORE_CHANNELS,
     GO_OPEN_CORE_CODES,

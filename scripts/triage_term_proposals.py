@@ -25,10 +25,12 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from a4b._sqlite import sqlite3  # noqa: E402
 from a4b.registry import Registry, find_repo_root, validate_curated_synonyms_doc  # noqa: E402
 from a4b.term_proposals import (  # noqa: E402
+    DEFAULT_SPECIES_THRESHOLD,
     GENE_KINDS,
+    MAJOR_MODEL_ORGANISM_TAXA,
+    MAJOR_MODEL_THRESHOLD,
     PROPOSAL_TYPES,
     REGISTRY_TYPE_BY_KIND,
     UPSTREAM_REPO,
@@ -38,30 +40,13 @@ from a4b.term_proposals import (  # noqa: E402
     assert_no_leaks,
     fetch_term_proposal_issues,
     is_blocklisted_label,
+    load_unresolved_candidates_from_sqlite as _load_unresolved_candidates_from_sqlite,
+    merged_pmcids as _merged_pmcids,
     normalize_term_label,
     parse_issue_metadata,
     sanitize_error_message,
+    species_rebuild_threshold,
 )
-
-DEFAULT_SPECIES_THRESHOLD = 3
-MAJOR_MODEL_THRESHOLD = 2
-
-# Major genetic model organisms not yet in registry/species.yaml that qualify at >= 2 papers.
-MAJOR_MODEL_ORGANISM_TAXA = frozenset({
-    "NCBITaxon:4530",    # Oryza sativa
-    "NCBITaxon:4896",    # Schizosaccharomyces pombe
-    "NCBITaxon:4577",    # Zea mays
-    "NCBITaxon:8355",    # Xenopus laevis
-    "NCBITaxon:562",     # Escherichia coli
-    "NCBITaxon:83333",   # Escherichia coli K-12
-    "NCBITaxon:1423",    # Bacillus subtilis
-    "NCBITaxon:224308",  # Bacillus subtilis subsp. subtilis str. 168
-    "NCBITaxon:44689",   # Dictyostelium discoideum
-    "NCBITaxon:3055",    # Chlamydomonas reinhardtii
-    "NCBITaxon:5141",    # Neurospora crassa
-    "NCBITaxon:6238",    # Caenorhabditis briggsae
-    "NCBITaxon:105023",  # Nothobranchius furzeri
-})
 
 _TAXON_RE = re.compile(r"^NCBITaxon:[0-9]+$")
 
@@ -97,73 +82,7 @@ def load_issues_from_json(path: Path) -> list[dict[str, Any]]:
 
 
 def load_unresolved_candidates_from_sqlite(db_path: Path) -> list[dict[str, Any]]:
-    name = db_path.name
-    try:
-        st = os.lstat(db_path)
-    except FileNotFoundError as exc:
-        raise TriageError(f"map SQLite DB not found: {name}") from exc
-    except OSError as exc:
-        raise TriageError(f"cannot stat {name}: {type(exc).__name__}") from exc
-    if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode):
-        raise TriageError(f"{name} must be a regular file, not a symlink")
-
-    conn: sqlite3.Connection | None = None
-    try:
-        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-        row = conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name='unresolved_term_candidates'"
-        ).fetchone()
-        if row is None:
-            raise TriageError(f"{name} has no 'unresolved_term_candidates' table")
-        cols = {
-            r[1]
-            for r in conn.execute("PRAGMA table_info(unresolved_term_candidates)").fetchall()
-        }
-        required = {"kind", "canonical_label", "sample_label", "paper_count", "occurrence_count", "suggested_action"}
-        missing = sorted(required - cols)
-        if missing:
-            raise TriageError(f"{name} unresolved_term_candidates missing columns: {missing}")
-        rows = conn.execute(
-            "SELECT kind, canonical_label, sample_label, paper_count, occurrence_count, suggested_action "
-            "FROM unresolved_term_candidates "
-            "ORDER BY paper_count DESC, occurrence_count DESC, kind ASC, canonical_label ASC"
-        ).fetchall()
-    except sqlite3.Error as exc:
-        raise TriageError(f"failed reading {name}: {exc}") from exc
-    finally:
-        if conn is not None:
-            conn.close()
-
-    return [
-        {
-            "kind": str(r[0]),
-            "canonical_label": str(r[1]),
-            "sample_label": str(r[2]),
-            "paper_count": int(r[3]),
-            "occurrence_count": int(r[4]),
-            "suggested_action": str(r[5] or ""),
-        }
-        for r in rows
-    ]
-
-
-def _merged_pmcids(papers_root: Path | None) -> set[str]:
-    if papers_root is None or not papers_root.is_dir():
-        return set()
-    found: set[str] = set()
-    for path in papers_root.glob("PMC*/PMC*/paper.yaml"):
-        found.add(path.parent.name)
-    return found
-
-
-def species_rebuild_threshold(
-    taxon: str | None,
-    *,
-    major_model_taxa: frozenset[str] = MAJOR_MODEL_ORGANISM_TAXA,
-) -> int:
-    if taxon and taxon in major_model_taxa:
-        return MAJOR_MODEL_THRESHOLD
-    return DEFAULT_SPECIES_THRESHOLD
+    return _load_unresolved_candidates_from_sqlite(db_path, error_cls=TriageError)
 
 
 def _evaluate_candidate(

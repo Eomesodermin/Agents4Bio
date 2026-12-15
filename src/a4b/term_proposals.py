@@ -24,6 +24,7 @@ import urllib.request
 import yaml
 
 from a4b import catalogue
+from a4b._sqlite import sqlite3
 from a4b.concepts import (
     CONCEPT_ID_RE,
     has_forbidden_chars as _concept_has_forbidden_chars,
@@ -245,20 +246,7 @@ class _RefuseRedirect(urllib.request.HTTPRedirectHandler):
         raise urllib.error.HTTPError(req.full_url, code, f"redirect to {newurl!r} not followed", headers, fp)
 
 
-def _has_forbidden_chars(text: str, *, allow_newlines: bool = False) -> bool:
-    for ch in text:
-        if ch == "\n":
-            if not allow_newlines:
-                return True
-            continue
-        if ch in ("\r", "\t"):
-            return True
-        cp = ord(ch)
-        if cp < 32 or cp == 127:
-            return True
-        if unicodedata.category(ch) in _FORBIDDEN_CATEGORIES:
-            return True
-    return False
+_has_forbidden_chars = _concept_has_forbidden_chars
 
 
 def _clean_single_line(value: Any, label: str, *, required: bool = True, max_len: int = 500) -> str | None:
@@ -2475,3 +2463,103 @@ def _suggest_from_paper(
         res["dedup_warning"] = dedup_err
     assert_json_no_leaks(res, "suggest_term output", repo_root=repo_root)
     return res
+
+
+DEFAULT_SPECIES_THRESHOLD = 3
+MAJOR_MODEL_THRESHOLD = 2
+
+# Major genetic model organisms not yet in registry/species.yaml that qualify at >= 2 papers.
+MAJOR_MODEL_ORGANISM_TAXA = frozenset({
+    "NCBITaxon:4530",    # Oryza sativa
+    "NCBITaxon:4896",    # Schizosaccharomyces pombe
+    "NCBITaxon:4577",    # Zea mays
+    "NCBITaxon:8355",    # Xenopus laevis
+    "NCBITaxon:562",     # Escherichia coli
+    "NCBITaxon:83333",   # Escherichia coli K-12
+    "NCBITaxon:1423",    # Bacillus subtilis
+    "NCBITaxon:224308",  # Bacillus subtilis subsp. subtilis str. 168
+    "NCBITaxon:44689",   # Dictyostelium discoideum
+    "NCBITaxon:3055",    # Chlamydomonas reinhardtii
+    "NCBITaxon:5141",    # Neurospora crassa
+    "NCBITaxon:6238",    # Caenorhabditis briggsae
+    "NCBITaxon:105023",  # Nothobranchius furzeri
+})
+
+
+def species_rebuild_threshold(
+    taxon: str | None,
+    *,
+    major_model_taxa: frozenset[str] = MAJOR_MODEL_ORGANISM_TAXA,
+) -> int:
+    """Return minimum distinct papers before requesting a new species gene table."""
+    if taxon and taxon in major_model_taxa:
+        return MAJOR_MODEL_THRESHOLD
+    return DEFAULT_SPECIES_THRESHOLD
+
+
+def merged_pmcids(papers_root: Path | None) -> set[str]:
+    """Collect PMCID directory names present under ``papers_root``."""
+    if papers_root is None or not papers_root.is_dir():
+        return set()
+    found: set[str] = set()
+    for path in papers_root.glob("PMC*/PMC*/paper.yaml"):
+        found.add(path.parent.name)
+    return found
+
+
+def load_unresolved_candidates_from_sqlite(
+    db_path: Path,
+    *,
+    error_cls: type[Exception] = TermProposalError,
+    sqlite_mod: Any = sqlite3,
+) -> list[dict[str, Any]]:
+    """Read ranked ``unresolved_term_candidates`` from a regular ``a4b_map.sqlite`` file."""
+    name = db_path.name
+    try:
+        st = os.lstat(db_path)
+    except FileNotFoundError as exc:
+        raise error_cls(f"map SQLite DB not found: {name}") from exc
+    except OSError as exc:
+        raise error_cls(f"cannot stat {name}: {type(exc).__name__}") from exc
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode):
+        raise error_cls(f"{name} must be a regular file, not a symlink or special file")
+
+    conn = None
+    try:
+        resolved_uri = "file:" + urllib.parse.quote(str(db_path.resolve()), safe="/:") + "?mode=ro"
+        conn = sqlite_mod.connect(resolved_uri, uri=True)
+        row = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='unresolved_term_candidates'"
+        ).fetchone()
+        if row is None:
+            raise error_cls(f"{name} has no 'unresolved_term_candidates' table")
+        cols = {
+            r[1]
+            for r in conn.execute("PRAGMA table_info(unresolved_term_candidates)").fetchall()
+        }
+        required = {"kind", "canonical_label", "sample_label", "paper_count", "occurrence_count", "suggested_action"}
+        missing = sorted(required - cols)
+        if missing:
+            raise error_cls(f"{name} unresolved_term_candidates missing columns: {missing}")
+        rows = conn.execute(
+            "SELECT kind, canonical_label, sample_label, paper_count, occurrence_count, suggested_action "
+            "FROM unresolved_term_candidates "
+            "ORDER BY paper_count DESC, occurrence_count DESC, kind ASC, canonical_label ASC"
+        ).fetchall()
+    except sqlite_mod.Error as exc:
+        raise error_cls(f"failed reading {name}: {exc}") from exc
+    finally:
+        if conn is not None:
+            conn.close()
+
+    return [
+        {
+            "kind": str(r[0]),
+            "canonical_label": str(r[1]),
+            "sample_label": str(r[2]),
+            "paper_count": int(r[3]),
+            "occurrence_count": int(r[4]),
+            "suggested_action": str(r[5] or ""),
+        }
+        for r in rows
+    ]

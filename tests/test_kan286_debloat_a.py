@@ -19,6 +19,7 @@ from a4b import _common, _formatting, feeds, map_sqlite  # noqa: E402
 from a4b.server import fts  # noqa: E402
 import web.build as web_build  # noqa: E402
 import web.gamification as web_gami  # noqa: E402
+import web.map_network as web_map_network  # noqa: E402
 
 
 def test_formatting_imports_and_web_build_work_without_fastapi() -> None:
@@ -70,6 +71,7 @@ def test_modality_and_direction_helpers_match_web_and_fts() -> None:
     for nid in ("gene:HGNC:1", "rna:HGNC:1", "protein:HGNC:1", "perturbation:inhibitor protein:HGNC:1"):
         assert _formatting.node_modality_suffix(nid) == web_build._node_modality_suffix(nid)
         assert _formatting.node_modality_suffix(nid) == fts._node_modality_suffix(nid)
+        assert _formatting.node_modality_suffix(nid) == web_map_network._node_modality_suffix(nid)
 
     for direction, label in (
         ("increase", "an increase"),
@@ -85,6 +87,17 @@ def test_modality_and_direction_helpers_match_web_and_fts() -> None:
                 {"direction": direction, "direction_label": label},
                 directed=directed,
             ) == expected
+            assert web_map_network._claim_direction_text(
+                {"direction": direction, "direction_label": label},
+                directed=directed,
+            ) == expected
+
+    # Direct non-self-referential checks for direction fallback normalization and modality order
+    assert _formatting.claim_direction_text("", "  An Increase ", directed=False) == "positive correlation"
+    assert _formatting.claim_direction_text("", "A Decrease", directed=False) == "negative correlation"
+    assert _formatting.claim_direction_text("", "No Change", directed=False) == "no association"
+    assert _formatting.claim_direction_text("other", "custom", directed=False) == "custom"
+    assert fts._bundle_modality_suffix({"protein", "rna", "gene"}) == "gene / RNA / protein"
 
 
 def test_context_and_variant_note_parity_and_edge_cases() -> None:
@@ -111,8 +124,19 @@ def test_context_and_variant_note_parity_and_edge_cases() -> None:
     assert ctx_txt == fts._format_context_summary(ctx, labels)
     assert "human" in ctx_txt
     assert "host: mouse" in ctx_txt
-    assert "rare subtype (unresolved)" in ctx_txt
-    assert "(unresolved)" in ctx_txt
+    assert _formatting.resolve_ctx_label("UNRESOLVED:") == "(unresolved)"
+    assert _formatting.resolve_ctx_label("UNRESOLVED:   ") == "(unresolved)"
+    assert _formatting.format_model_perturbation(["overexpression", "UNRESOLVED:", None]) == "(unresolved) overexpression"
+    assert _formatting.shorten("abcd", 4) == "abcd"
+    assert _formatting.shorten("abcde", 4) == "a..."
+    assert _formatting.shorten("abc   def", 8) == "abc..."
+    assert _formatting.format_context_summary({"strain_or_population": ["  C57BL/6J   mice ", ""]}) == "C57BL/6J mice"
+    assert _formatting.extract_entity_label({"id": "HGNC:99999", "label": "Custom Gene"}, {}) == "Custom Gene"
+    assert _formatting.format_quantity({"value": 0, "unit": "nM"}) == "0 nM"
+    assert _formatting.format_quantity({"value": 0}) == "0"
+    assert _formatting.format_entity_details({"unit": "nM"}) == ["unit: nM"]
+    assert _formatting.flatten_leaves({"description": "ignored", "node": "ignored", "extra": "kept"}) == ["extra: kept"]
+    assert _formatting.flatten_leaves({"zeta": 1, "alpha": 2}) == ["alpha: 2", "zeta: 1"]
 
     # Empty context summary stays distinct from feeds._format_context_summary
     assert _formatting.format_context_summary({}) == "context: general"
@@ -173,6 +197,10 @@ def test_context_and_variant_note_parity_and_edge_cases() -> None:
     with pytest.raises(ValueError):
         web_build._link_variant_note({"context": {}, "key": "{not json"})
     assert fts._link_variant_note("{not json", "context: general", labels) == "no cell line, anatomy or model recorded"
+    assert (
+        fts._link_variant_note(json.dumps(["effect_on", [], "{}", None]), "context: general", labels)
+        == "no cell line, anatomy or model recorded"
+    )
 
     # Long variant notes are shortened identically to <= 600 chars with '...'
     long_cond = json.dumps({"role": "condition", "entity": {"label": "X" * 700}})
@@ -183,10 +211,12 @@ def test_context_and_variant_note_parity_and_edge_cases() -> None:
     assert len(long_web) <= 600
     assert long_web.endswith("...")
 
-    # parse_pipeline_json passes plain text and malformed JSON through literally
+    # parse_pipeline_json passes plain text, malformed JSON, and overly deep JSON through literally
     assert _formatting.parse_pipeline_json("plain text") == "plain text"
     assert _formatting.parse_pipeline_json("{bad json") == "{bad json"
     assert _formatting.parse_pipeline_json('{"a": 1}') == {"a": 1}
+    deep_json = "[" * 50000 + "]" * 50000
+    assert _formatting.parse_pipeline_json(deep_json) == deep_json
 
 
 def test_collect_paper_first_commit_timestamps_shared_behavior(tmp_path: Path) -> None:
@@ -235,12 +265,29 @@ def test_collect_paper_first_commit_timestamps_shared_behavior(tmp_path: Path) -
     subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True, env=env2)
     subprocess.run(["git", "-C", str(repo), "commit", "-m", "Edit paper"], check=True, env=env2, capture_output=True)
 
+    sym_repo_papers = tmp_path / "sym_repo_papers"
+    sym_repo_papers.symlink_to(papers)
+    assert _common.collect_paper_first_commit_timestamps(sym_repo_papers) == ({}, False)
+    assert _common.collect_paper_first_commit_timestamps(sym_repo_papers, include_bare_rel=True) == ({}, False)
+
+    # F1: trailing-whitespace folder must not fold onto stripped papers/S/PMC1 in include_bare_rel mode
+    space_dir = papers / "S" / "PMC1 "
+    space_dir.mkdir(parents=True)
+    (space_dir / "paper.yaml").write_text("paper_id: PMC1\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True, env=env2)
+    subprocess.run(["git", "-C", str(repo), "commit", "-m", "Add trailing space folder"], check=True, env=env2, capture_output=True)
+
     gami_ts, gami_ok = web_gami.collect_paper_first_commit_timestamps(papers)
     assert gami_ok is True
-    assert gami_ts == {"papers/PMC10/PMC1000010": int(t_first.timestamp())}
+    assert gami_ts == {
+        "papers/PMC10/PMC1000010": int(t_first.timestamp()),
+        "papers/S/PMC1": int(t_second.timestamp()),
+    }
 
     sqlite_ts, sqlite_ok = _common.collect_paper_first_commit_timestamps(papers, include_bare_rel=True)
     assert sqlite_ok is True
+    assert "papers/S/PMC1" not in sqlite_ts
+    assert "S/PMC1 " not in sqlite_ts
     assert sqlite_ts == {
         "PMC10/PMC1000010": int(t_first.timestamp()),
         "papers/PMC10/PMC1000010": int(t_first.timestamp()),

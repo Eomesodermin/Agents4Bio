@@ -32,6 +32,7 @@ from typing import Any
 import unicodedata
 import weakref
 
+from a4b.concepts import _edit_distance_1
 from a4b.registry import Registry, find_repo_root
 from a4b.schema_v02 import CLAIM_OPTIONAL_ID_KINDS, REGISTRY_TYPE_BY_KIND, fixed_list, safe_yaml_load
 
@@ -217,31 +218,6 @@ def canonicalize_surface_label(label: str) -> str:
     if is_blocklisted_or_short(out):
         return folded
     return out
-
-
-def _edit_distance_1(a: str, b: str) -> bool:
-    """Return True if `a` and `b` are within Levenshtein distance 1 (used only to reject risky aliases in CI)."""
-    if a == b:
-        return False
-    la, lb = len(a), len(b)
-    if abs(la - lb) > 1:
-        return False
-    if la == lb:
-        return sum(ca != cb for ca, cb in zip(a, b)) == 1
-    if la > lb:
-        a, b = b, a
-        la, lb = lb, la
-    i = j = diffs = 0
-    while i < la and j < lb:
-        if a[i] == b[j]:
-            i += 1
-            j += 1
-        else:
-            diffs += 1
-            if diffs > 1:
-                return False
-            j += 1
-    return True
 
 
 def validate_map_aliases_doc(doc: Any) -> dict[tuple[str, str], str]:

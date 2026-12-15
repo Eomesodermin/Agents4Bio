@@ -8,7 +8,6 @@ from pathlib import Path
 import stat
 import sys
 import traceback
-from typing import Any
 
 
 def main(argv: list[str]) -> int:
