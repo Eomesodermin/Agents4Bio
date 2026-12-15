@@ -275,7 +275,11 @@ jobs:
   check-stored-papers:
     name: check stored paper entries
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -325,10 +329,32 @@ jobs:
           fi
       - name: Check every stored paper entry under papers/
         if: steps.scope.outputs.run == 'true'
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_TOTAL: "6"
         run: |
+          if ! [[ "$SHARD_TOTAL" =~ ^[1-9][0-9]*$ ]] || ! [[ "$SHARD_INDEX" =~ ^[0-9]+$ ]] || [ "$SHARD_INDEX" -ge "$SHARD_TOTAL" ]; then
+            echo "::error::Invalid shard configuration SHARD_INDEX=$SHARD_INDEX SHARD_TOTAL=$SHARD_TOTAL" >&2
+            exit 1
+          fi
           python -m a4b.kan116_exclusions --repo-root . --validate-only
-          failed=0
+          all_dirs=()
           while IFS= read -r d; do
+            all_dirs+=("$d")
+          done < <(find papers \( -name paper.yaml -o -name experiments.yaml -o -name claims.yaml \) -exec dirname {} \; | LC_ALL=C sort -u)
+          total=${#all_dirs[@]}
+          if [ "$total" -eq 0 ]; then
+            echo "::error::No stored paper entries found under papers/" >&2
+            exit 1
+          fi
+          checked=0
+          failed=0
+          for i in "${!all_dirs[@]}"; do
+            if [ $((i % SHARD_TOTAL)) -ne "$SHARD_INDEX" ]; then
+              continue
+            fi
+            d="${all_dirs[$i]}"
+            checked=$((checked + 1))
             set +e
             a4b check-paper "$d" --no-fetch
             rc=$?
@@ -339,7 +365,8 @@ jobs:
                 failed=$((failed + 1))
               fi
             fi
-          done < <(find papers \( -name paper.yaml -o -name experiments.yaml -o -name claims.yaml \) -exec dirname {} \; | sort -u)
+          done
+          echo "Shard $SHARD_INDEX/$SHARD_TOTAL: checked $checked/$total stored paper entries ($failed failed)."
           if [ "$failed" -ne 0 ]; then
             echo "$failed stored paper entry/entries failed validation." >&2
             exit 1

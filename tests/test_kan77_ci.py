@@ -1,3 +1,5 @@
+import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -319,3 +321,209 @@ def test_ci_tests_matrix_shards_cover_all_test_files_without_gaps_or_duplicates(
     assert len(combined) == len(all_files)
     assert len(set(combined)) == len(all_files)
     assert set(combined) == set(all_files)
+
+
+def _stored_papers_check_step(ci: dict) -> dict:
+    job = ci["jobs"]["check-stored-papers"]
+    return next(s for s in job["steps"] if s.get("name") == "Check every stored paper entry under papers/")
+
+
+def test_ci_check_stored_papers_workflow_contract_and_real_corpus_partition() -> None:
+    ci = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    job = ci["jobs"]["check-stored-papers"]
+    assert job["name"] == "check stored paper entries"
+    assert job.get("permissions", ci["permissions"]) == {"contents": "read"}
+    assert job["timeout-minutes"] >= 30
+    strategy = job["strategy"]
+    assert strategy["fail-fast"] is False
+    shards = strategy["matrix"]["shard"]
+    assert shards == list(range(len(shards))) and len(shards) >= 4
+
+    step = _stored_papers_check_step(ci)
+    assert step["env"] == {"SHARD_INDEX": "${{ matrix.shard }}", "SHARD_TOTAL": str(len(shards))}
+    assert "LC_ALL=C sort -u" in step["run"]
+    assert "a4b.kan116_exclusions --repo-root . --validate-only" in step["run"]
+    assert 'a4b check-paper "$d" --no-fetch' in step["run"]
+    assert '"$rc" -ne 0' in step["run"] and '"$rc" -ne 2' in step["run"]
+
+    paper_dirs = sorted({
+        p.parent.relative_to(REPO_ROOT).as_posix()
+        for name in ("paper.yaml", "experiments.yaml", "claims.yaml")
+        for p in (REPO_ROOT / "papers").rglob(name)
+    })
+    assert len(paper_dirs) >= 1
+    shard_total = int(step["env"]["SHARD_TOTAL"])
+    per_shard = [[d for i, d in enumerate(paper_dirs) if i % shard_total == s] for s in shards]
+    combined = [d for group in per_shard for d in group]
+    assert len(combined) == len(paper_dirs)
+    assert len(set(combined)) == len(paper_dirs)
+    assert set(combined) == set(paper_dirs)
+
+
+def _setup_stored_papers_test_env(tmp_path: Path, paper_outcomes: dict[str, tuple[int, dict]]) -> tuple[Path, Path, dict[str, str]]:
+    repo = tmp_path / "repo"
+    (repo / "papers").mkdir(parents=True)
+    (repo / "registry").mkdir(parents=True)
+    (repo / "registry" / "kan116_legacy_exclusions.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "0.1",
+                "paper_count": 1,
+                "total_max_errors": 2,
+                "papers": {
+                    "PMC_LEG": {"max_errors": 2, "reasons": ["primary_name"]},
+                },
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    for pid in sorted(paper_outcomes):
+        pdir = repo / "papers" / pid[:7] / pid
+        pdir.mkdir(parents=True, exist_ok=True)
+        (pdir / "paper.yaml").write_text(f"schema_version: '0.4'\npaper_id: {pid}\n", encoding="utf-8")
+
+    shim_bin = tmp_path / "bin"
+    shim_bin.mkdir()
+    shim_py = tmp_path / "shim"
+    shim_py.mkdir()
+    outcomes_path = tmp_path / "outcomes.json"
+    outcomes_path.write_text(
+        json.dumps({k: {"rc": v[0], "payload": v[1]} for k, v in paper_outcomes.items()}),
+        encoding="utf-8",
+    )
+    log_path = tmp_path / "checked.log"
+
+    (shim_bin / "python").write_text(
+        f"#!/bin/sh\nexec {sys.executable!r} \"$@\"\n",
+        encoding="utf-8",
+    )
+    (shim_bin / "python").chmod(0o755)
+
+    (shim_bin / "a4b").write_text(
+        f"#!{sys.executable}\n"
+        "import json, os, sys\n"
+        "from pathlib import Path\n"
+        "assert sys.argv[1] == 'check-paper' and sys.argv[3] == '--no-fetch', sys.argv\n"
+        "d = sys.argv[2]\n"
+        "with open(os.environ['TEST_LOG_PATH'], 'a', encoding='utf-8') as f:\n"
+        "    f.write(d + '\\n')\n"
+        "outcomes = json.loads(Path(os.environ['TEST_OUTCOMES_PATH']).read_text(encoding='utf-8'))\n"
+        "sys.exit(outcomes[Path(d).name]['rc'])\n",
+        encoding="utf-8",
+    )
+    (shim_bin / "a4b").chmod(0o755)
+
+    (shim_py / "sitecustomize.py").write_text(
+        "import json, os, sys\n"
+        "from pathlib import Path\n"
+        "if os.environ.get('TEST_OUTCOMES_PATH'):\n"
+        "    import a4b.check_paper as cp\n"
+        "    def _stub_main(argv):\n"
+        "        pid = Path(argv[0]).name\n"
+        "        entry = json.loads(Path(os.environ['TEST_OUTCOMES_PATH']).read_text(encoding='utf-8'))[pid]\n"
+        "        print(json.dumps(entry['payload']))\n"
+        "        return entry['rc']\n"
+        "    cp.main = _stub_main\n",
+        encoding="utf-8",
+    )
+
+    env = {
+        "PATH": f"{shim_bin}{os.pathsep}{os.environ['PATH']}",
+        "PYTHONPATH": f"{shim_py}{os.pathsep}{REPO_ROOT / 'src'}",
+        "TEST_OUTCOMES_PATH": str(outcomes_path),
+        "TEST_LOG_PATH": str(log_path),
+    }
+    return repo, log_path, env
+
+
+def test_ci_check_stored_papers_sharding_script_partitions_and_enforces_exclusions(tmp_path: Path) -> None:
+    ci = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    step = _stored_papers_check_step(ci)
+    shards = ci["jobs"]["check-stored-papers"]["strategy"]["matrix"]["shard"]
+    shard_total = int(step["env"]["SHARD_TOTAL"])
+
+    # Include >= shard_total entries covering rc=0, rc=2, and valid rc=1 legacy exclusion
+    outcomes = {
+        f"PMC_OK_{i:02d}": (0, {"result": "passed", "errors": []})
+        for i in range(8)
+    }
+    outcomes["PMC_NC_01"] = (2, {"result": "not checked", "errors": []})
+    outcomes["PMC_LEG"] = (
+        1,
+        {
+            "result": "refused",
+            "errors": [{"kind": "FORMAT", "message": "claims[0]: UNRESOLVED:foo is too long (100 chars)"}],
+        },
+    )
+
+    repo, log_path, base_env = _setup_stored_papers_test_env(tmp_path, outcomes)
+    expected_dirs = sorted(f"papers/{pid[:7]}/{pid}" for pid in outcomes)
+
+    for s in shards:
+        res = subprocess.run(
+            ["bash", "-e", "-c", step["run"]],
+            cwd=repo,
+            env={**base_env, "SHARD_INDEX": str(s), "SHARD_TOTAL": str(shard_total)},
+            text=True,
+            capture_output=True,
+        )
+        assert res.returncode == 0, f"shard {s} failed:\nstdout={res.stdout}\nstderr={res.stderr}"
+
+    logged = log_path.read_text(encoding="utf-8").splitlines()
+    assert len(logged) == len(expected_dirs)
+    assert len(set(logged)) == len(expected_dirs)
+    assert set(logged) == set(expected_dirs)
+
+    # Fewer papers than shard_total: higher shards check 0 entries and still succeed cleanly
+    small_repo, small_log, small_env = _setup_stored_papers_test_env(
+        tmp_path / "small",
+        {"PMC_ONLY_1": (0, {"result": "passed", "errors": []})},
+    )
+    for s in shards:
+        res = subprocess.run(
+            ["bash", "-e", "-c", step["run"]],
+            cwd=small_repo,
+            env={**small_env, "SHARD_INDEX": str(s), "SHARD_TOTAL": str(shard_total)},
+            text=True,
+            capture_output=True,
+        )
+        assert res.returncode == 0, res.stderr
+    assert small_log.read_text(encoding="utf-8").splitlines() == ["papers/PMC_ONL/PMC_ONLY_1"]
+
+    # Fail closed on rc=3/rc=4 (even if listed in legacy exclusions) and on unlisted rc=1
+    for label, pid, rc, payload in (
+        ("unlisted_rc1", "PMC_BAD1", 1, {"result": "refused", "errors": [{"kind": "FORMAT", "message": "bad"}]}),
+        ("error_rc4_even_legacy", "PMC_LEG", 4, {"result": "error", "errors": []}),
+        ("usage_rc3", "PMC_BAD3", 3, {"result": "error", "errors": []}),
+    ):
+        bad_repo, _, bad_env = _setup_stored_papers_test_env(tmp_path / label, {pid: (rc, payload)})
+        res = subprocess.run(
+            ["bash", "-e", "-c", step["run"]],
+            cwd=bad_repo,
+            env={**bad_env, "SHARD_INDEX": "0", "SHARD_TOTAL": str(shard_total)},
+            text=True,
+            capture_output=True,
+        )
+        assert res.returncode != 0, f"{label} unexpectedly passed"
+        assert "::error::Stored entry" in res.stderr
+
+    # Invalid shard index and empty papers/ directory fail loudly
+    bad_idx = subprocess.run(
+        ["bash", "-e", "-c", step["run"]],
+        cwd=repo,
+        env={**base_env, "SHARD_INDEX": str(shard_total), "SHARD_TOTAL": str(shard_total)},
+        text=True,
+        capture_output=True,
+    )
+    assert bad_idx.returncode != 0
+
+    empty_repo, _, empty_env = _setup_stored_papers_test_env(tmp_path / "empty", {})
+    empty_res = subprocess.run(
+        ["bash", "-e", "-c", step["run"]],
+        cwd=empty_repo,
+        env={**empty_env, "SHARD_INDEX": "0", "SHARD_TOTAL": str(shard_total)},
+        text=True,
+        capture_output=True,
+    )
+    assert empty_res.returncode != 0
