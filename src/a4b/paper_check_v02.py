@@ -55,6 +55,7 @@ from a4b.schema_v02 import (
     ENTRY_FILES, _default_registry, _schema_dir, check_uniform_schema_version, entry_marks,
     unresolved_term_summary, upgrade_v02_to_v03, upgrade_v03_to_v04, validate_entry_docs,
 )
+from a4b.taxon_guard import human_taxon_guard_marks, human_taxon_guard_problems
 from a4b.verification import (
     _SAFE_PAPER_ID_RE,
     completeness_summary_from_check,
@@ -1022,6 +1023,8 @@ def check_entry(
         if entry["paper"]["access_status"] != OPEN_ACCESS and not out["errors"]:
             for problem in _copied_text_problems(entry, text):
                 error("QUOTE", problem)
+        for problem in human_taxon_guard_problems(entry, text):
+            error("FORMAT", problem)
         try:
             comp_raw = check_completeness(entry, text)
             completeness_summary_from_check(comp_raw)
@@ -1034,6 +1037,8 @@ def check_entry(
             out["completeness"] = {"status": "error"}
     out["marks"] = [{"claim_id": c, "mark": m, "sentence": s} for c, m, s in entry_marks(entry)]
     out["marks"].extend(_disease_state_marks(entry))
+    if text is not None:
+        out["marks"].extend(human_taxon_guard_marks(entry, text))
     if out["completeness"].get("sparse_flag"):
         comp_reasons = out["completeness"].get("reasons") or [
             "entry appears sparse relative to the paper's main figures, tables, or result sentences"
