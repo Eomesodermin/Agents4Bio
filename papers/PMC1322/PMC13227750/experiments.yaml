@@ -1,0 +1,125 @@
+schema_version: "0.4"
+paper_id: PMC13227750
+models: []
+contexts:
+- context_id: ctx_csf
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001359
+    label: cerebrospinal fluid
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0019543
+    label: acquired aneurysmal subarachnoid hemorrhage
+- context_id: ctx_blood
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0019543
+    label: acquired aneurysmal subarachnoid hemorrhage
+experiments:
+- experiment_id: PMC13227750.e01
+  locator: Fig. 1A, Fig. 1B, Fig. 1C
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_csf
+  reported_n: 21
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13227750.e02
+  locator: Fig. 2A, Fig. 2B, Fig. 2C, Fig. 2D
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_csf
+  reported_n: 21
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13227750.e03
+  locator: Fig. 3A, Fig. 3B, Fig. 3C, Fig. 3D
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_blood
+  reported_n: 21
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13227750.e04
+  locator: Fig. 4A, Fig. 4C
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_csf
+  reported_n: 21
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13227750.e05
+  locator: Fig. 4B, Fig. 4D
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_blood
+  reported_n: 21
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13227750.e06
+  locator: Fig. 5A
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_csf
+  reported_n: 21
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13227750.e07
+  locator: Fig. 5B
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_blood
+  reported_n: 21
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13227750.e08
+  locator: Results, Clinical and radiological parameters
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_csf
+  reported_n: 21
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

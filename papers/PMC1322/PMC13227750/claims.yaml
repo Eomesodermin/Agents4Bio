@@ -1,0 +1,436 @@
+schema_version: '0.4'
+paper_id: PMC13227750
+claims:
+- claim_id: PMC13227750.c01
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: time point after aneurysmal subarachnoid hemorrhage
+    description: predefined sampling days from day 1 to days 11-14 after aneurysmal subarachnoid hemorrhage
+  direction: not_stated
+  context_id: ctx_csf
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 14
+      unit: day
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e01
+  reported_stats:
+    p_value: 0.0076
+  notes: Cerebrospinal fluid NK cell counts rose from day 1 (mean 52.9, SD 58.5) through day 2 to a peak at day 3 (mean 7260.2,
+    SD 27858.4) and fell again by day 7 and days 11-14; mixed-effects analysis of log10-transformed counts over 86 observations
+    from 21 patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: A mixed-effects analysis of log10-transformed counts showed a significant overall effect of time (n = 21 patients,
+      86 observations; χ² (4) = 13.91; p = 0.0076).
+- claim_id: PMC13227750.c02
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: CD107a-positive natural killer cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: time point after aneurysmal subarachnoid hemorrhage
+    description: predefined sampling days from day 1 to days 11-14 after aneurysmal subarachnoid hemorrhage
+  direction: not_stated
+  context_id: ctx_csf
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 14
+      unit: day
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e01
+  reported_stats:
+    p_value: 0.0008
+  notes: Activated CD107a-expressing NK cells in cerebrospinal fluid followed the same shape as total NK cells, low at day
+    1 (mean 5.6, SD 5.7), peaking at day 3 (mean 528.2, SD 2022.8) and falling to a mean of 2.9 by days 11-14.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: A mixed-effects analysis of log10-transformed counts showed a significant overall effect of time (n = 21 patients,
+      86 observations; χ² (4) = 18.93; p = 0.0008).
+- claim_id: PMC13227750.c03
+  subject:
+    kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: time point after aneurysmal subarachnoid hemorrhage
+    description: predefined sampling days from day 1 to days 11-14 after aneurysmal subarachnoid hemorrhage
+  direction: not_stated
+  context_id: ctx_csf
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 14
+      unit: day
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e01
+  reported_stats:
+    p_value: 0.0007
+  notes: Cerebrospinal fluid regulatory T cells stayed low on days 1 and 2, rose at day 3 (mean 33.6) and day 7 (mean 48.9)
+    and fell back by days 11-14, so their peak came later than the NK cell peak.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C
+    quote: A mixed-effects analysis of log10-transformed Treg counts showed a significant overall effect of time (n = 21 patients,
+      86 observations; χ² (4) = 19.22; p = 0.0007).
+- claim_id: PMC13227750.c04
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005299
+    label: delayed cerebral ischemia
+  direction: 'null'
+  context_id: ctx_csf
+  comparison:
+    type: two_group
+    comparator:
+      label: patients who did not develop delayed cerebral ischemia
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e02
+  notes: NK cell proportions in cerebrospinal fluid were only modestly different between the groups, 17.9 per cent against
+    17.1 per cent at day 3, and the day-7 proportions moved in opposite directions, but no time point reached significance.
+    Delayed cerebral ischemia is entered with the registry term for brain ischemia.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A, Fig. 2C
+    quote: Between-group comparisons at individual time points were performed using the Mann-Whitney U test and did not show
+      statistically significant differences in CSF NK cell proportions between patients with and without DCI.
+- claim_id: PMC13227750.c05
+  subject:
+    kind: measured_outcome
+    label: CSF NK cell CD107a mean fluorescence intensity
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005299
+    label: delayed cerebral ischemia
+  direction: 'null'
+  context_id: ctx_csf
+  comparison:
+    type: two_group
+    comparator:
+      label: patients who did not develop delayed cerebral ischemia
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13227750.e02
+  notes: Peak CD107a values were numerically higher and more dynamic in the delayed cerebral ischemia group, and a persistently
+    low activation pattern was seen only in patients without it, but the authors call both observations a non-significant
+    trend.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B, Fig. 2D
+    quote: Although peak CD107a values were numerically higher in patients with DCI, these differences did not reach statistical
+      significance, and the association between a low activation phenotype and absence of DCI remained a non-significant trend.
+- claim_id: PMC13227750.c06
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005299
+    label: delayed cerebral ischemia
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: patients who did not develop delayed cerebral ischemia
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e03
+  notes: Peripheral blood NK cell fractions were slightly higher in the delayed cerebral ischemia group at day 3 (7.3 against
+    6.1 per cent) and day 7 (6.6 against 5.2 per cent); blood proportions stayed below the cerebrospinal fluid proportions
+    throughout.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A, Fig. 3C
+    quote: However, these between-group differences did not reach statistical significance.
+- claim_id: PMC13227750.c07
+  subject:
+    kind: measured_outcome
+    label: blood NK cell CD107a mean fluorescence intensity
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005299
+    label: delayed cerebral ischemia
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: patients who did not develop delayed cerebral ischemia
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e03
+  notes: Blood NK cell activation stayed low with little variation over time; isolated peaks occurred in both groups without
+    a consistent temporal or group pattern.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B, Fig. 3D
+    quote: Correspondingly, peripheral blood NK cell activation, assessed by CD107a mean fluorescence intensity, showed low
+      overall levels with limited variability across time points and no statistically significant differences between patients
+      with and without DCI.
+- claim_id: PMC13227750.c08
+  subject:
+    kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005299
+    label: delayed cerebral ischemia
+  direction: increase
+  context_id: ctx_csf
+  comparison:
+    type: two_group
+    comparator:
+      label: patients who did not develop delayed cerebral ischemia
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13227750.e04
+  magnitude: 2.9 per cent against 0.4 per cent of cells at day 7
+  notes: Cerebrospinal fluid regulatory T cells were already slightly higher in the delayed cerebral ischemia group at day
+    3 (0.4 against 0.2 per cent) and diverged further by day 7. No p value is given for this comparison, and the authors read
+    it as a delayed intrathecal regulatory response.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A, Fig. 4C
+    quote: By day 7, this divergence became more pronounced, with mean Treg levels reaching 2.9% in the DCI group versus 0.4%
+      in non-DCI patients, suggesting a delayed intrathecal regulatory response in DCI, see Fig.
+- claim_id: PMC13227750.c09
+  subject:
+    kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005299
+    label: delayed cerebral ischemia
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: patients who did not develop delayed cerebral ischemia
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e05
+  notes: In blood the direction was the opposite of the cerebrospinal fluid one, with higher regulatory T cell fractions in
+    patients without delayed cerebral ischemia at day 3 (8.7 against 6.9 per cent) and near-equal values at day 7.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B, Fig. 4D
+    quote: Altogether the difference was mild and statistically not significant.
+- claim_id: PMC13227750.c10
+  subject:
+    kind: measured_outcome
+    label: CSF NK cell to regulatory T cell ratio
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005299
+    label: delayed cerebral ischemia
+  direction: 'null'
+  context_id: ctx_csf
+  comparison:
+    type: two_group
+    comparator:
+      label: patients who did not develop delayed cerebral ischemia
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e06
+  notes: The day-3 cerebrospinal fluid ratio was numerically far higher in the delayed cerebral ischemia group (5556.6, SD
+    12266.0, against 161.8, SD 195.2) and stayed somewhat higher at day 7 (111.5 against 73.9), but the stratified comparisons
+    were not significant and the standard deviations exceed the group means.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A
+    quote: Comparisons stratified by DCI status did not reach statistical significance.
+- claim_id: PMC13227750.c11
+  subject:
+    kind: measured_outcome
+    label: blood NK cell to regulatory T cell ratio
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005299
+    label: delayed cerebral ischemia
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: patients who did not develop delayed cerebral ischemia
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e07
+  notes: Blood ratios were far lower than cerebrospinal fluid ratios; 6.0 (SD 8.6) against 2.5 (SD 3.7) at day 3 and comparable
+    values at day 7 (2.2 against 2.8).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: In blood, ratios were markedly lower than in CSF.
+- claim_id: PMC13227750.c12
+  subject:
+    kind: measured_outcome
+    label: CSF NK cell to regulatory T cell ratio
+  predicate: differs_between
+  object:
+    kind: other
+    label: modified Fisher grade 4 on admission
+    description: patients whose admission computed tomography was graded modified Fisher 4, the heaviest hemorrhage pattern
+  direction: decrease
+  context_id: ctx_csf
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with modified Fisher grades 1 to 3
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e08
+  reported_stats:
+    p_value: 0.046
+  magnitude: mean 14.5 (SD 7.2) against 113.1 (SD 71.8) on day 1
+  notes: Exploratory Mann-Whitney comparison on day 1 after hemorrhage, with no correction for multiple testing.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Results, Clinical and radiological parameters
+    quote: On day 1, the mean CSF NK/Treg ratio was 113.1 (SD 71.8) in patients with modified Fisher grades 1-3 compared with
+      14.5 (SD 7.2) in patients with modified Fisher grade 4 (Mann-Whitney U test, p = 0.046).
+- claim_id: PMC13227750.c13
+  subject:
+    kind: measured_outcome
+    label: CSF NK cell to regulatory T cell ratio
+  predicate: differs_between
+  object:
+    kind: other
+    label: modified Fisher grade 4 on admission
+    description: patients whose admission computed tomography was graded modified Fisher 4, the heaviest hemorrhage pattern
+  direction: decrease
+  context_id: ctx_csf
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with modified Fisher grades 1 to 3
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e08
+  reported_stats:
+    p_value: 0.007
+  magnitude: mean 35.1 (SD 25.6) against 153.7 (SD 100.8) on day 2
+  notes: Same exploratory comparison on day 2 after hemorrhage; the authors applied no correction for multiple testing across
+    these analyses.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Results, Clinical and radiological parameters
+    quote: On day 2, the mean CSF NK/Treg ratio was 153.7 (SD 100.8) in patients with modified Fisher grades 1-3 compared
+      with 35.1 (SD 25.6) in patients with modified Fisher grade 4 (Mann-Whitney U test, p = 0.007).
+- claim_id: PMC13227750.c14
+  subject:
+    kind: measured_outcome
+    label: CSF NK cell to regulatory T cell ratio
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: dichotomised 6-month functional outcome
+  direction: 'null'
+  context_id: ctx_csf
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with a poor 6-month outcome
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13227750.e08
+  notes: The same sentence reports no significant association of the ratio with delayed cerebral ischemia occurrence or with
+    the admission WFNS grade; 12 of 21 patients had a good outcome at 6 months.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Results, Clinical and radiological parameters
+    quote: In contrast, no statistically significant associations were observed between NK/Treg ratios and DCI occurrence,
+      6-month functional outcome, or initial WFNS grade in dichotomized group comparisons using the Mann-Whitney U test.
