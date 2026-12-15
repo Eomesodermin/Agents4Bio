@@ -1,0 +1,208 @@
+schema_version: "0.4"
+paper_id: PMC13789283
+models:
+- model_id: m_alpha_msln
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: third-generation anti-Mesothelin chimeric antigen receptor
+      description: anti-Mesothelin scFv with an IgG1 hinge, CD28 transmembrane domain, CD28 and 4-1BB co-stimulatory domains and a CD3 zeta signalling domain, delivered to NK-92 cells by a self-inactivating alpharetroviral vector under an MPSV promoter
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_lenti_msln
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: third-generation anti-Mesothelin chimeric antigen receptor
+      description: the same anti-Mesothelin CAR cassette delivered to NK-92 cells by a self-inactivating lentiviral vector under an SFFV promoter
+  delivery:
+    mode: in_culture
+  models_disease: []
+contexts:
+- context_id: ctx_tissue
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000992
+    label: ovary
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  sex: female
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0008170
+    label: ovarian cancer
+- context_id: ctx_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: female
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0008170
+    label: ovarian cancer
+- context_id: ctx_nk92
+  taxon: NCBITaxon:9606
+  model_id: m_alpha_msln
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  sex: male
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_cocult_lines
+  taxon: NCBITaxon:9606
+  model_id: m_alpha_msln
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_cocult_primary
+  taxon: NCBITaxon:9606
+  model_id: m_alpha_msln
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_primary_ex_vivo
+  sex: female
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0008170
+    label: ovarian cancer
+- context_id: ctx_spheroid
+  taxon: NCBITaxon:9606
+  model_id: m_alpha_msln
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: female
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0008170
+    label: ovarian cancer
+experiments:
+- experiment_id: PMC13789283.e01
+  locator: Fig. 1a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13789283.e02
+  locator: Fig. 1b, Fig. 1c, Fig. 1d
+  assay: UNRESOLVED:immunohistochemical staining for Mesothelin
+  design: case_control
+  context_id: ctx_tissue
+  reported_n: 23
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13789283.e03
+  locator: Fig. 2b, Fig. 2c, Fig. 2d, Fig. 2e, Fig. 2f, Fig. 2g
+  assay: UNRESOLVED:flow cytometry, immunoblotting and vector copy number qPCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13789283.e04
+  locator: Fig. 3a, Fig. 3b
+  assay: UNRESOLVED:fluorescence live-cell imaging cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13789283.e05
+  locator: Fig. 3c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13789283.e06
+  locator: Fig. 4a, Fig. 4b, Fig. 4c, Fig. 4d
+  assay: UNRESOLVED:immunohistochemistry and flow cytometry for Mesothelin
+  design: cross_sectional
+  context_id: ctx_tissue
+  reported_n: 3
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13789283.e07
+  locator: Fig. 4b, Fig. 4c, Fig. 4d
+  assay: UNRESOLVED:fluorescence live-cell imaging cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_primary
+  reported_n: 3
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13789283.e08
+  locator: Fig. 5a, Fig. 5b, Fig. 5c
+  assay: UNRESOLVED:3D spheroid fluorescence live-cell imaging cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_spheroid
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13789283.e09
+  locator: Fig. 5d, Fig. 5e
+  assay: UNRESOLVED:3D spheroid fluorescence live-cell imaging cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_spheroid
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

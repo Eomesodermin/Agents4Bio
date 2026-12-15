@@ -1,0 +1,441 @@
+schema_version: '0.4'
+paper_id: PMC13789283
+claims:
+- claim_id: PMC13789283.c01
+  subject:
+    kind: protein
+    id: ENSG00000102854
+    label: MSLN
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: OVCAR3 ovarian cancer cells
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: A2780 ovarian cancer cells
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e01
+  magnitude: 94.1 per cent positive cells for OVCAR3 against 23.6 per cent for A2780
+  notes: Surface staining by flow cytometry; the authors use OVCAR3 as the Mesothelin-positive and A2780 as the low-expression
+    control. Figure 1a reports no significant difference in mean fluorescence intensity between the two lines.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1a
+    quote: The mean expression level of positive cells was 23.6% for A2780 cells and 94.1% for OVCAR3 cells via flow cytometry
+      analysis (Fig.
+- claim_id: PMC13789283.c02
+  subject:
+    kind: protein
+    id: ENSG00000102854
+    label: MSLN
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0008170
+    label: ovarian cancer
+  direction: increase
+  context_id: ctx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      label: independent healthy ovary tissue samples, n = 6
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e02
+  magnitude: mean 64.2 per cent against 7.3 per cent
+  notes: Immunohistochemistry on 23 ovarian cancer and 6 healthy ovary sections, quantified over the whole tumour tissue;
+    the legend names an unpaired Welch's t-test but the text gives no p value for this comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1b
+    quote: Immunohistochemical analyses of 23 ovarian cancer tissue samples showed higher levels of Mesothelin expression
+      as compared to 6 independent healthy ovary samples (mean 64.2% vs 7.3%, respectively; Fig.
+- claim_id: PMC13789283.c03
+  subject:
+    kind: protein
+    id: ENSG00000102854
+    label: MSLN
+  predicate: differs_between
+  object:
+    kind: other
+    label: cancerous areas of ovarian cancer sections
+    description: cancerous regions scored on immunohistochemistry slides from 15 ovarian cancer patients
+  direction: increase
+  context_id: ctx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      label: cancer-adjacent tissue on the same sections
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e02
+  magnitude: 54.6 per cent against 5.5 per cent
+  notes: Paired comparison within 15 patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1c
+    quote: A significant increase in Mesothelin expression was also evident when comparing cancerous areas and cancer-adjacent
+      tissue (54.6% vs.
+- claim_id: PMC13789283.c04
+  subject:
+    kind: protein
+    label: anti-Mesothelin CAR CD3 zeta fusion protein
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_nk92
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e03
+  notes: Reporter-based flow cytometry kept CAR expression above 90 per cent through long-term culture and a freeze-thaw cycle,
+    immunoblotting showed a CD3 zeta signal at the expected 67 kDa alongside the 17 kDa endogenous chain, and mean vector
+    copy number stayed between 1 and 2.5 per cell for both vector systems.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2b, Fig. 2c, Fig. 2d, Fig. 2e, Fig. 2f, Fig. 2g
+    quote: CAR expression levels remained consistently > 90% during long-term cultivation and after freezing-thawing cycle
+      (Figs.
+- claim_id: PMC13789283.c05
+  subject:
+    kind: other
+    label: alpharetroviral anti-Mesothelin CAR-NK-92 cell co-culture
+    description: co-culture with NK-92 cells carrying the alpharetrovirally delivered anti-Mesothelin CAR at an effector to
+      target ratio of 1 to 1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surviving OVCAR3 target cell fluorescence area
+  direction: decrease
+  context_id: ctx_cocult_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: alpharetroviral anti-CD19 CAR-NK-92 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e04
+  reported_stats:
+    p_at_most: 0.001
+  notes: Live-cell imaging over 72 h; two-way ANOVA comparing the anti-Mesothelin and anti-CD19 CAR cells at 24, 48 and 72
+    h. Lentivirally delivered anti-Mesothelin CAR cells eliminated 63 per cent of OVCAR3 cells but that difference was not
+    significant.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3b
+    quote: 3b, alpharetroviral anti-Mesothelin CAR-NK-92 cells showed significantly (p ≤ 0.001) higher cytotoxic activity
+      against OVCAR3 cells in a 1:1 E:T ratio compared to alpharetroviral anti-CD19 CAR-NK-92 cells.
+- claim_id: PMC13789283.c06
+  subject:
+    kind: other
+    label: alpharetroviral anti-Mesothelin CAR-NK-92 cell co-culture
+    description: co-culture with NK-92 cells carrying the alpharetrovirally delivered anti-Mesothelin CAR at an effector to
+      target ratio of 1 to 1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: growth of Mesothelin-low A2780 target cells
+  direction: decrease
+  context_id: ctx_cocult_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: alpharetroviral anti-CD19 CAR-NK-92 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e04
+  notes: The A2780 target area still rose over the co-culture, so this is slowed growth rather than killing; the same continued
+    growth was seen with either vector system.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3b
+    quote: Still, compared to alpharetroviral anti-CD19 CAR-NK-92 cells, alpharetroviral anti-Mesothelin CAR-NK-92 cells significantly
+      inhibited A2780 growth (Fig.
+- claim_id: PMC13789283.c07
+  subject:
+    kind: other
+    label: alpharetroviral anti-Mesothelin CAR-NK-92 cell co-culture
+    description: 48 h co-culture with NK-92 cells carrying the alpharetrovirally delivered anti-Mesothelin CAR at an effector
+      to target ratio of 1 to 1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: remaining OVCAR3 target cell count by flow cytometry
+  direction: decrease
+  context_id: ctx_cocult_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: alpharetroviral anti-CD19 CAR-NK-92 cells
+    time:
+      value: 48
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e05
+  reported_stats:
+    p_at_most: 0.01
+  magnitude: around 85 per cent of target cells eliminated
+  notes: Counts normalised to the start of co-culture. Against A2780 cells the CAR cells did not reduce the population but
+    still controlled it significantly better than the anti-CD19 CAR cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3c
+    quote: After 48 h, alpharetroviral anti-Mesothelin CAR-NK-92 cells showed significantly (p ≤ 0.01) more cytotoxic activity
+      against OVCAR3 cells compared to alpharetroviral anti-CD19 CAR-NK-92 cells, leading to around 85% target cell elimination.
+- claim_id: PMC13789283.c08
+  subject:
+    kind: protein
+    id: ENSG00000102854
+    label: MSLN
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  direction: present
+  context_id: ctx_tissue
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e06
+  notes: Immunohistochemistry of the three patient tumours gave 75.1, 42.9 and 82.3 per cent, while flow cytometry of the
+    cultured cells from the same patients gave 67.0, 65.3 and 14.2 per cent, so patient 3 scored high on tissue but low on
+    cultured cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4a, Fig. 4b, Fig. 4c, Fig. 4d
+    quote: 'Flow cytometric analyses of Mesothelin expression on cultivated ovarian cancer cells showed high expression for
+      patient samples #1 and #2 (67.0% and 65.3%, respectively), whereas patient sample #3 showed lower expression (14.2%)
+      (Fig.'
+- claim_id: PMC13789283.c09
+  subject:
+    kind: other
+    label: alpharetroviral anti-Mesothelin CAR-NK-92 cell co-culture
+    description: 72 h co-culture with NK-92 cells carrying the alpharetrovirally delivered anti-Mesothelin CAR at an effector
+      to target ratio of 1 to 1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surviving patient-derived ovarian cancer cells
+  direction: decrease
+  context_id: ctx_cocult_primary
+  comparison:
+    type: two_group
+    comparator:
+      label: antigen-irrelevant alpharetroviral anti-CD19 CAR-NK-92 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e07
+  magnitude: at least 50 per cent in the low-expressing patient 3 sample, 69 and 62 per cent in patients 1 and 2
+  notes: Each patient sample was run once with three independent CAR-NK-92 batches in triplicate, so the three patients are
+    the replication unit.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4b, Fig. 4c, Fig. 4d
+    quote: After 72 h of co-culture, alpharetroviral anti-Mesothelin CAR-NK-92 cells eradicated target cells to a significantly
+      greater extent compared to antigen-irrelevant alpharetroviral anti-CD19 CAR-NK-92 cells (Fig.
+- claim_id: PMC13789283.c10
+  subject:
+    kind: other
+    label: alpharetroviral anti-Mesothelin CAR-NK-92 cell co-culture
+    description: co-culture with NK-92 cells carrying the alpharetrovirally delivered anti-Mesothelin CAR against 3D OVCAR3
+      spheroids
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viable OVCAR3 spheroid fluorescence intensity
+  direction: decrease
+  context_id: ctx_spheroid
+  comparison:
+    type: two_group
+    comparator:
+      label: alpharetroviral anti-CD19 CAR-NK-92 cells
+    time:
+      value: 40
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e08
+  reported_stats:
+    p_at_most: 0.001
+  notes: At an effector to target ratio of 1 to 1 the signal fell significantly by 40 h; at 5 to 1 substantial spheroid elimination
+    was already visible at 20 h and the spheroids were largely cleared from 40 h on.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5b, Fig. 5c
+    quote: At an E:T ratio of 1:1, red fluorescence intensity decreased significantly by 40 hours (***p ≤ 0.001), while at
+      5:1, substantial spheroid elimination was observed as early as 20 hours, reflecting accelerated killing kinetics (Fig.
+- claim_id: PMC13789283.c11
+  subject:
+    kind: other
+    label: alpharetroviral anti-Mesothelin CAR-NK-92 cell co-culture
+    description: co-culture at an effector to target ratio of 5 to 1 against spheroids from SV40-immortalised cells of two
+      ovarian cancer patients
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viable patient-derived spheroid fluorescence intensity
+  direction: decrease
+  context_id: ctx_spheroid
+  comparison:
+    type: two_group
+    comparator:
+      label: unmodified NK-92 cells
+    time:
+      value: 20
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e09
+  notes: The authors describe accelerated and more pronounced elimination from 20 h, narrowing by the 60 h endpoint, and more
+    pronounced in the higher-expressing patient 4 spheroids (34.1 per cent Mesothelin-positive in patient 1 against 82.4 per
+    cent in patient 4 after immortalisation).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5d, Fig. 5e
+    quote: However, at an E:T ratio of 5:1, alpharetroviral CAR-modified NK-92 cells induced accelerated and more pronounced
+      tumor elimination, detectable from 20 hours onward (Fig.
+- claim_id: PMC13789283.c12
+  subject:
+    kind: other
+    label: alpharetroviral anti-Mesothelin CAR-NK-92 cell co-culture
+    description: co-culture at an effector to target ratio of 1 to 1 against spheroids from SV40-immortalised cells of two
+      ovarian cancer patients
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: viable patient-derived spheroid fluorescence intensity
+  direction: 'null'
+  context_id: ctx_spheroid
+  comparison:
+    type: two_group
+    comparator:
+      label: unmodified NK-92 cells
+    time:
+      value: 60
+      unit: hours
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e09
+  notes: Reported for Supplementary Figure 5c and 5d; the advantage of the CAR appeared only at the 5 to 1 ratio in these
+    patient-derived spheroids.
+  rests_on: text
+  locator:
+    section: Results
+    quote: At the E:T ratio of 1:1, alpharetroviral anti-Mesothelin CAR-NK-92 cells did not significantly outperform unmodified
+      NK-92 cells over 60 hours of co-culture (Suppl.
+- claim_id: PMC13789283.c13
+  subject:
+    kind: other
+    label: alpharetroviral anti-Mesothelin CAR-NK-92 cell co-culture
+    description: 72 h co-culture with primary ovarian cells from a patient with histologically healthy ovaries
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: loss of primary healthy ovarian cells
+  direction: 'null'
+  context_id: ctx_cocult_primary
+  comparison:
+    type: two_group
+    comparator:
+      label: unmodified NK-92 cells and healthy ovarian cell monoculture
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e07
+  notes: Supplementary Figure 4b; Mesothelin was 14.1 per cent on these healthy cells. The authors note their limited proliferation
+    makes the readout insensitive, and they report no p value.
+  rests_on: text
+  locator:
+    section: Results
+    quote: Over 72 h, no increased cell loss was seen when comparing the alpharetroviral anti-Mesothelin CAR-NK-92 cocultures,
+      unmodified NK-92 cells and the healthy ovarian cells monoculture.
+- claim_id: PMC13789283.c14
+  subject:
+    kind: other
+    label: alpharetroviral anti-Mesothelin CAR-NK-92 cell co-culture
+    description: NK-92 cells carrying the alpharetrovirally delivered anti-Mesothelin CAR used against patient-derived 2D
+      cultures and 3D spheroids
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: survival of patient-derived ovarian cancer cells
+  direction: decrease
+  context_id: ctx_cocult_primary
+  comparison:
+    type: two_group
+    comparator:
+      label: antigen-irrelevant CAR and unmodified NK-92 controls
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13789283.e07
+  - PMC13789283.e09
+  supported_by_claims:
+  - PMC13789283.c09
+  - PMC13789283.c10
+  - PMC13789283.c11
+  notes: The authors read the 2D and 3D patient-derived results together as antigen-related killing, with the caveat that
+    the advantage over unmodified NK-92 cells in patient spheroids held only at the higher effector to target ratio.
+  rests_on: text
+  locator:
+    section: Results
+    quote: These results demonstrate that alpharetroviral anti-Mesothelin CAR-NK-92 cells mediate distinct, antigen-related
+      cytotoxicity in patient-derived 2D and 3D ovarian cancer models.
