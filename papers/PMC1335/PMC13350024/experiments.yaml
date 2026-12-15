@@ -1,0 +1,263 @@
+schema_version: "0.4"
+paper_id: PMC13350024
+models:
+  - model_id: m_ko
+    taxon: "NCBITaxon:9606"
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, id: ENSG00000125384, label: PTGER2}
+        detail: CRISPR-Cas9 ribonucleoprotein nucleofection against exon 1, about 81 per cent indels
+      - action: knockout
+        entity: {kind: gene, id: ENSG00000171522, label: PTGER4}
+        detail: CRISPR-Cas9 ribonucleoprotein nucleofection against exon 2, about 72 per cent indels
+    delivery:
+      mode: in_culture
+    models_disease: []
+  - model_id: m_til15
+    taxon: "NCBITaxon:9606"
+    perturbations:
+      - action: overexpression
+        entity: {kind: gene, id: ENSG00000164136, label: IL15}
+        detail: retroviral transduction of IL-15 tethered to membrane-bound IL-15 receptor alpha, alongside a GFP vector control
+    delivery:
+      mode: in_culture
+    models_disease: []
+  - model_id: m_ko_til15
+    taxon: "NCBITaxon:9606"
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, id: ENSG00000125384, label: PTGER2}
+        detail: CRISPR-Cas9 ribonucleoprotein nucleofection of expanded CD34-positive progenitors
+      - action: knockout
+        entity: {kind: gene, id: ENSG00000171522, label: PTGER4}
+        detail: CRISPR-Cas9 ribonucleoprotein nucleofection of expanded CD34-positive progenitors
+      - action: overexpression
+        entity: {kind: gene, id: ENSG00000164136, label: IL15}
+        detail: retroviral transduction of IL-15 tethered to membrane-bound IL-15 receptor alpha
+    delivery:
+      mode: in_culture
+    models_disease: []
+contexts:
+  - context_id: ctx_wt
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_primary_ex_vivo
+    strain_or_population: NK cells differentiated from umbilical cord blood CD34-positive haematopoietic stem and progenitor cells under a GMP-compliant protocol
+    sex: not_reported
+    age_or_stage: not_applicable
+    disease_state: null
+  - context_id: ctx_ko
+    taxon: "NCBITaxon:9606"
+    model_id: m_ko
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_primary_ex_vivo
+    strain_or_population: HSPC-derived NK cells carrying the dual PTGER2 and PTGER4 knockout
+    sex: not_reported
+    age_or_stage: not_applicable
+    disease_state: null
+  - context_id: ctx_til15
+    taxon: "NCBITaxon:9606"
+    model_id: m_til15
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_primary_ex_vivo
+    strain_or_population: HSPC-derived NK cells transduced with tethered IL-15
+    sex: not_reported
+    age_or_stage: not_applicable
+    disease_state: null
+  - context_id: ctx_ko_til15
+    taxon: "NCBITaxon:9606"
+    model_id: m_ko_til15
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_primary_ex_vivo
+    strain_or_population: HSPC-derived NK cells carrying the dual knockout and tethered IL-15
+    sex: not_reported
+    age_or_stage: not_applicable
+    disease_state: null
+experiments:
+  - experiment_id: PMC13350024.e01
+    locator: "Figure 1A"
+    assay: "UNRESOLVED:quantitative PCR of EP receptor transcripts"
+    design: controlled_laboratory_experiment
+    context_id: ctx_wt
+    reported_n: 12
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e02
+    locator: "Figure 1B, Figure 1C"
+    assay: "UNRESOLVED:cytokine secretion assay on culture supernatant"
+    design: controlled_laboratory_experiment
+    context_id: ctx_wt
+    reported_n: 9
+    reported_unit: donor
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: "CHEBI:15551", label: prostaglandin E2}
+      dose: {value: 100, unit: nM}
+      time: {value: 24, unit: hours}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e03
+    locator: "Figure 1D, Figure 1E"
+    assay: "OBI:0000891"
+    design: controlled_laboratory_experiment
+    context_id: ctx_wt
+    reported_n: 8
+    reported_unit: donor
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: "CHEBI:15551", label: prostaglandin E2}
+      dose: {label: 100 nM or 1 uM}
+      time: {value: 6, unit: days}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e04
+    locator: "Figure 1F"
+    assay: "UNRESOLVED:40 hour tumour cell killing co-culture"
+    design: controlled_laboratory_experiment
+    context_id: ctx_wt
+    reported_n: not reported
+    reported_unit: donor
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: "CHEBI:15551", label: prostaglandin E2}
+      dose: {value: 1, unit: uM}
+      time: {value: 40, unit: hours}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e05
+    locator: "Figure 2A, Figure 2B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_wt
+    reported_n: 5
+    reported_unit: donor
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: combined EP2 and EP4 antagonists
+        description: the EP2 antagonist AH6809 and the EP4 antagonist L-161982, given alone or together with prostaglandin E2 for 24 hours before a 4 hour tumour co-culture
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e06
+    locator: "Figure 2C, Figure 2D"
+    assay: "OBI:0000891"
+    design: controlled_laboratory_experiment
+    context_id: ctx_wt
+    reported_n: 6
+    reported_unit: donor
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: combined EP2 and EP4 antagonists
+        description: the EP2 antagonist AH6809 and the EP4 antagonist L-161982, given with prostaglandin E2 over four days of culture
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e07
+    locator: "Figure 3D, Figure 3E, Figure 3F"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_ko
+    reported_n: 3
+    reported_unit: donor
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: "CHEBI:15551", label: prostaglandin E2}
+      dose: {value: 100, unit: nM}
+      time: {value: 24, unit: hours}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e08
+    locator: "Figure 3G, Figure 3H"
+    assay: "OBI:0000891"
+    design: controlled_laboratory_experiment
+    context_id: ctx_ko
+    reported_n: 3
+    reported_unit: donor
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: "CHEBI:15551", label: prostaglandin E2}
+      dose: {label: 100 nM or 1 uM}
+      time: {value: 6, unit: days}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e09
+    locator: "Figure 4B"
+    assay: "OBI:0000891"
+    design: controlled_laboratory_experiment
+    context_id: ctx_til15
+    reported_n: 6
+    reported_unit: donor
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: "CHEBI:15551", label: prostaglandin E2}
+      dose: {label: 100 nM or 1 uM}
+      time: {value: 6, unit: days}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e10
+    locator: "Figure 4C, Figure 4D"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_til15
+    reported_n: 6
+    reported_unit: donor
+    variable:
+      action: treatment
+      entity:
+        kind: other
+        label: culture without exogenous IL-15
+        description: six days of proliferation culture with no cytokine supplementation, with or without prostaglandin E2
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e11
+    locator: "Figure 5A, Figure 5B, Figure 5C, Figure 5D, Figure 5E, Figure 5F, Figure 5G, Figure 5H"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_ko_til15
+    reported_n: 3
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: "CHEBI:15551", label: prostaglandin E2}
+      dose: {value: 100, unit: nM}
+      time: {value: 20, unit: hours}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e12
+    locator: "Figure 5I, Figure 5J, Figure 5K, Figure 5L, Figure 5M, Figure 5N, Figure 5O, Figure 5P"
+    assay: "UNRESOLVED:40 hour tumour cell killing co-culture"
+    design: controlled_laboratory_experiment
+    context_id: ctx_ko
+    reported_n: 3
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: "CHEBI:15551", label: prostaglandin E2}
+      dose: {value: 1, unit: uM}
+      time: {value: 40, unit: hours}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13350024.e13
+    locator: "Figure 5I, Figure 5J, Figure 5K, Figure 5L, Figure 5M, Figure 5N, Figure 5O, Figure 5P"
+    assay: "UNRESOLVED:40 hour tumour cell killing co-culture"
+    design: controlled_laboratory_experiment
+    context_id: ctx_til15
+    reported_n: 3
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: "CHEBI:15551", label: prostaglandin E2}
+      dose: {value: 1, unit: uM}
+      time: {value: 40, unit: hours}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited, accession_or_file: null}
