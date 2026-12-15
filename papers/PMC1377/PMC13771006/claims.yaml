@@ -1,0 +1,796 @@
+schema_version: '0.4'
+paper_id: PMC13771006
+claims:
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: human SRSF2 P95H transgene
+      description: lentivirally delivered Flag-tagged human SRSF2 carrying the P95H substitution in KRAS G12C BA/F3 cells
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSMUSG00000034120
+    label: Srsf2
+    taxon: NCBITaxon:10090
+  direction: 'null'
+  context_id: ctx_baf3
+  comparison:
+    type: two_group
+    comparator:
+      label: SRSF2 wild-type BA/F3 recipients
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e01
+  notes: Western blot band intensity, six cultures per group, Student two-tailed t-test; the antibody does not separate the transgenic human protein from endogenous mouse Srsf2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B, Fig. 1C
+    quote: Sanger sequencing confirmed the precise SRSF2P95H/WT knock-in (Fig.
+  claim_id: PMC13771006.c01
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: human SRSF2 P95H transgene
+      description: lentivirally delivered Flag-tagged human SRSF2 carrying the P95H substitution in KRAS G12C BA/F3 cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: peripheral blood count parameters
+  direction: 'null'
+  context_id: ctx_cdx
+  comparison:
+    type: two_group
+    comparator:
+      label: SRSF2 wild-type BA/F3 recipients
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e02
+  notes: White and red cell counts, haemoglobin, mean corpuscular volume, platelets and neutrophil and monocyte percentages all stayed within physiological limits in both groups, six mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: In both groups, all hematologic parameters remained within physiological limits (Fig.
+  claim_id: PMC13771006.c02
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: human SRSF2 P95H transgene
+      description: lentivirally delivered Flag-tagged human SRSF2 carrying the P95H substitution in KRAS G12C BA/F3 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: serum interleukin 6 concentration
+  direction: increase
+  context_id: ctx_cdx
+  comparison:
+    type: two_group
+    comparator:
+      label: SRSF2 wild-type BA/F3 recipients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e03
+  notes: One of six cytokines raised in the same panel (IL-6, IL-12, TNF-alpha, MIP-1, RANTES and MCP-1), Mann-Whitney U test with significance marked only by asterisks on the figure, six mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E
+    quote: Peripheral blood serum from KRASG12C-SRSF2P95H/WT CDX mice secreted markedly higher concentrations of IL-6, IL-12, TNF-α, MIP-1, RANTES, and MCP-1 than those from KRASG12C-SRSF2WT/WT animals (Fig.
+  claim_id: PMC13771006.c03
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: human SRSF2 P95H transgene
+      description: lentivirally delivered Flag-tagged human SRSF2 carrying the P95H substitution in KRAS G12C BA/F3 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: serum tumour necrosis factor alpha concentration
+  direction: increase
+  context_id: ctx_cdx
+  comparison:
+    type: two_group
+    comparator:
+      label: SRSF2 wild-type BA/F3 recipients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e03
+  notes: One of six cytokines raised in the same panel (IL-6, IL-12, TNF-alpha, MIP-1, RANTES and MCP-1), Mann-Whitney U test with significance marked only by asterisks on the figure, six mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E
+    quote: Peripheral blood serum from KRASG12C-SRSF2P95H/WT CDX mice secreted markedly higher concentrations of IL-6, IL-12, TNF-α, MIP-1, RANTES, and MCP-1 than those from KRASG12C-SRSF2WT/WT animals (Fig.
+  claim_id: PMC13771006.c04
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: human SRSF2 P95H transgene
+      description: lentivirally delivered Flag-tagged human SRSF2 carrying the P95H substitution in KRAS G12C BA/F3 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: serum RANTES concentration
+  direction: increase
+  context_id: ctx_cdx
+  comparison:
+    type: two_group
+    comparator:
+      label: SRSF2 wild-type BA/F3 recipients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e03
+  notes: One of six cytokines raised in the same panel (IL-6, IL-12, TNF-alpha, MIP-1, RANTES and MCP-1), Mann-Whitney U test with significance marked only by asterisks on the figure, six mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E
+    quote: Peripheral blood serum from KRASG12C-SRSF2P95H/WT CDX mice secreted markedly higher concentrations of IL-6, IL-12, TNF-α, MIP-1, RANTES, and MCP-1 than those from KRASG12C-SRSF2WT/WT animals (Fig.
+  claim_id: PMC13771006.c05
+- subject:
+    action: other
+    entity:
+      kind: other
+      label: human SRSF2 P95H transgene
+      description: lentivirally delivered Flag-tagged human SRSF2 carrying the P95H substitution in KRAS G12C BA/F3 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: liver and spleen enlargement
+  direction: increase
+  context_id: ctx_cdx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      label: SRSF2 wild-type BA/F3 recipients
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e04
+  notes: Assessed two weeks after injection; histology showed atypical cells in the hepatic sinusoids and around central veins and an indistinct red-white pulp boundary in the spleen. No quantification or test is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1F, Fig. 1G
+    quote: At two weeks post-injection, mice in KRASG12C-SRSF2P95H/WT group exhibited hepatosplenomegaly compared with the control group.
+  claim_id: PMC13771006.c06
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mean corpuscular volume
+  direction: increase
+  context_id: ctx_ki_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e05
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Measured at 24 weeks in 11 wild-type and 6 mutant mice by Mann-Whitney U test; the other steady-state blood parameters were largely unchanged.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2E
+    quote: However, compared to WT mice, Mut mice exhibited a significantly increased mean corpuscular volume (MCV), while other parameters of steady-state hematopoiesis remained largely unaltered (Fig.
+  claim_id: PMC13771006.c07
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: no_effect_on
+  object:
+    kind: disease
+    id: MONDO:0018881
+    label: myelodysplastic syndrome
+  direction: 'null'
+  context_id: ctx_ki_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e05
+  reported_stats:
+    numerator: 0
+    denominator: 17
+  notes: No myelodysplastic syndrome or other haematological malignancy appeared in either group up to 30 weeks of age; the denominator covers both groups together.
+  rests_on: text
+  locator:
+    section: Results
+    quote: No signs of myelodysplastic syndrome (MDS) or other hematological malignancies were observed in either group up to 30 weeks of age (0/17).
+  claim_id: PMC13771006.c08
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSMUSG00000034120
+    label: Srsf2
+    taxon: NCBITaxon:10090
+  direction: 'null'
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e06
+  notes: Comparable Srsf2 transcript level by RNA-seq and comparable protein by western blot in bone-marrow nucleated cells; no test statistic is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C, Fig. 2D
+    quote: RNA-seq data (Fig. 2C) and western blot analysis (Fig.
+  claim_id: PMC13771006.c09
+- subject:
+    kind: gene_set
+    label: genes upregulated in Srsf2 P95H bone marrow
+    defined_as: bone-marrow genes more highly expressed in Srsf2 P95H/WT than wild-type mice by bulk RNA-seq
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0006783
+    label: heme biosynthetic process
+  direction: increase
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e07
+  notes: Gene set enrichment on two mice per group; immunoglobulin production was the other upregulated theme and no enrichment statistic is reported in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C, Fig. 3D
+    quote: Gene set enrichment analysis showed upregulation of pathways related to heme biosynthesis and immunoglobulin production in Mut samples, whereas downregulated genes were enriched in pathways involving leukocyte migration, cytokine signaling, and inflammatory response regulation (Fig.
+  claim_id: PMC13771006.c10
+- subject:
+    kind: gene_set
+    label: genes downregulated in Srsf2 P95H bone marrow
+    defined_as: bone-marrow genes less highly expressed in Srsf2 P95H/WT than wild-type mice by bulk RNA-seq
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0050900
+    label: leukocyte migration
+  direction: increase
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e07
+  notes: Cytokine signalling and inflammatory response regulation were enriched alongside leukocyte migration; two mice per group and no enrichment statistic in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C, Fig. 3D
+    quote: Gene set enrichment analysis showed upregulation of pathways related to heme biosynthesis and immunoglobulin production in Mut samples, whereas downregulated genes were enriched in pathways involving leukocyte migration, cytokine signaling, and inflammatory response regulation (Fig.
+  claim_id: PMC13771006.c11
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Cd117-positive HSPC frequency in bone marrow
+  direction: decrease
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e09
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Flow cytometry on three mice per group, Student two-tailed t-test; it corroborates the reduced HSPC cluster proportion seen in the two-versus-two single-cell data.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4E, Fig. 4F
+    quote: The proportion of HSPCs was reduced in Srsf2P95H/WT mice, corroborated by decreased frequencies of Cd117⁺ HSPCs detected by flow cytometry (Figs.
+  claim_id: PMC13771006.c12
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: B cell cluster proportion in bone marrow
+  direction: increase
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e08
+  notes: Cluster proportions from two mice per group; the authors state throughout that no formal statistical testing was applied at this sample size and present such shifts as descriptive trends.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4G
+    quote: Additionally, B-cell clusters were more abundant, whereas T/NK-cell clusters were less abundant in Srsf2P95H/WT mice (Fig.
+  claim_id: PMC13771006.c13
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: T and NK cell cluster proportion in bone marrow
+  direction: decrease
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e08
+  notes: Cluster proportions from two mice per group, reported as a descriptive trend without a test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4G
+    quote: Additionally, B-cell clusters were more abundant, whereas T/NK-cell clusters were less abundant in Srsf2P95H/WT mice (Fig.
+  claim_id: PMC13771006.c14
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: haematopoietic stem cell frequency
+  direction: decrease
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e10
+  notes: The authors call this a reduction trend and apply no test at two mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D
+    quote: Compared to Srsf2WT/WT, Srsf2P95H/WT mice exhibited an reduction trend in HSC frequency and a expansion trend of neutrophil progenitors (Fig.
+  claim_id: PMC13771006.c15
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: neutrophil progenitor frequency
+  direction: increase
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e10
+  notes: Described as an expansion trend with no test at two mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D
+    quote: Compared to Srsf2WT/WT, Srsf2P95H/WT mice exhibited an reduction trend in HSC frequency and a expansion trend of neutrophil progenitors (Fig.
+  claim_id: PMC13771006.c16
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSMUSG00000021709
+    label: Erbin
+  direction: decrease
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e10
+  notes: Sample-level expression averaged within each of two mice per group; lower in bulk HSPCs and in every subcluster except megakaryocyte progenitors, with no test applied. Erbin is one of the genes the paper reports as differentially spliced.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5G
+    quote: Notably, Erbin expression showed downregulated trend in HSPCs and in all subclusters but megakaryocyte progenitors in Srsf2P95H/WT mice (Fig.
+  claim_id: PMC13771006.c17
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSMUSG00000004980
+    label: Hnrnpa2b1
+  direction: increase
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e10
+  notes: Sample-level expression from two mice per group, up in bulk HSPCs and across several subpopulations, with no test applied.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5H
+    quote: Conversely, Hnrnpa2b1 displayed an upregulated trend both in bulk HSPCs and across multiple subpopulations in Srsf2P95H/WT mice (Fig.
+  claim_id: PMC13771006.c18
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell cluster proportion in bone marrow
+  direction: decrease
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e11
+  notes: Clusters NK/T_3 and NK/T_7, annotated as NK cells by high Ncr1 and Nkg7; a reduction trend across two mice per group with no test applied.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6D, Fig. 6E
+    quote: Compared with the Srsf2WT/WT mice, the Srsf2P95H/WT group exhibited a reduction trend in the proportion of NK/T_3 and NK/T_7 clusters, corresponding to NK cells.
+  claim_id: PMC13771006.c19
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSMUSG00000062524
+    label: Ncr1
+  direction: decrease
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e11
+  notes: Sample-level expression in the NK/T compartment, two mice per group, no test applied; Fcer1g moved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6F
+    quote: In line with these findings, at a sample level, genes associated with innate immunity (Fcer1g and Ncr1) were downregulated in the Srsf2P95H/WT group, whereas genes related to T cell quiescence and survival (Klf2 and Bcl2), as well as regulatory T cell markers (Foxp3 and Ctla4) were upregulated in Srsf2P95H/WT group (Fig.
+  claim_id: PMC13771006.c20
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSMUSG00000039521
+    label: Foxp3
+  direction: increase
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e11
+  notes: Sample-level expression in the NK/T compartment, two mice per group, no test applied; Klf2 and Bcl2 moved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6F
+    quote: In line with these findings, at a sample level, genes associated with innate immunity (Fcer1g and Ncr1) were downregulated in the Srsf2P95H/WT group, whereas genes related to T cell quiescence and survival (Klf2 and Bcl2), as well as regulatory T cell markers (Foxp3 and Ctla4) were upregulated in Srsf2P95H/WT group (Fig.
+  claim_id: PMC13771006.c21
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSMUSG00000026011
+    label: Ctla4
+  direction: increase
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e11
+  notes: Sample-level expression in the NK/T compartment, two mice per group, no test applied; Klf2 and Bcl2 moved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6F
+    quote: In line with these findings, at a sample level, genes associated with innate immunity (Fcer1g and Ncr1) were downregulated in the Srsf2P95H/WT group, whereas genes related to T cell quiescence and survival (Klf2 and Bcl2), as well as regulatory T cell markers (Foxp3 and Ctla4) were upregulated in Srsf2P95H/WT group (Fig.
+  claim_id: PMC13771006.c22
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mature B cell cluster proportion
+  direction: increase
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e12
+  notes: Cluster B_2, marked by Ly6d, Cd79a and Ms4a1; an increased trend across two mice per group with no test applied, alongside a reduction trend in the pre-B cluster B_3.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7D, Fig. 7E
+    quote: Compared with the Srsf2WT/WT group, an increased trend in the distribution of B_2 and a reduction trend of B_3 was observed in the Srsf2P95H/WT group (Fig.
+  claim_id: PMC13771006.c23
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: increases
+  object:
+    kind: gene_set
+    label: B cell activation marker set
+    defined_as: Blk, Lyn, Hck, Reln, Syk, Ptk2b and Ptpn6
+  direction: increase
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13771006.e12
+  notes: Module score aggregated per biological replicate, two mice per group, no test applied.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7I
+    quote: In addition, transcripts of B-cell activation–associated genes, including Blk, Lyn, Hck, Reln, Syk, Ptk2b, and Ptpn6, also exhibited an upward trend in the Srsf2P95H/WT group (Fig.
+  claim_id: PMC13771006.c24
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Cd19-low Cd79a-high Cd79b-high B cell proportion
+  direction: increase
+  context_id: ctx_ki_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type Srsf2 littermates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e13
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Flow cytometry on three mice per group with a Student two-tailed t-test; this is the tested confirmation of the untested single-cell B cell shift.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7J
+    quote: Flow cytometry analysis confirmed an increased proportion of lin- Cd19low Cd79ahigh Cd79bhigh B cells, consistent with the scRNA-seq findings (Figs.
+  claim_id: PMC13771006.c25
+- subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSMUSG00000034120
+      label: Srsf2
+    detail: heterozygous P95H knock-in activated in haematopoietic cells by Vav1-Cre
+  predicate: modifies
+  object:
+    kind: rna
+    id: ENSMUSG00000004980
+    label: Hnrnpa2b1
+    taxon: NCBITaxon:10090
+  direction: present
+  context_id: ctx_ki_bm
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13771006.e14
+  notes: Alternatively spliced Hnrnpa2b1 isoforms were detected in sorted mutant B-lineage cells, confirming at the transcript level one of the 16 differentially spliced genes; the figure shows presence rather than a quantified ratio.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Fig. 7M
+    quote: Notably, alternatively spliced isoforms of Hnrnpa2b1 were detected in the Srsf2P95H/WT group (Fig.
+  claim_id: PMC13771006.c26
