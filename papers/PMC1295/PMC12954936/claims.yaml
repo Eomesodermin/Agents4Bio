@@ -1,0 +1,505 @@
+schema_version: "0.4"
+paper_id: PMC12954936
+claims:
+- claim_id: PMC12954936.c01
+  subject:
+    kind: pathway_or_process
+    label: oxidative phosphorylation and ribosome KEGG pathways
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: increase
+  context_id: ctx_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: presurgical controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e01
+  magnitude: "normalised enrichment score above 3 for the two leading pathways, median 1.99 across 48 enriched pathways"
+  notes: Gene set enrichment of NK cell microarrays, 48 KEGG pathways positively enriched in sepsis against presurgical controls at FDR-q below 0.05; SIRS showed 24 enriched pathways with a median score of 1.79.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1
+    quote: 'Sepsis was positively associated with 48 significantly enriched pathways (median normalized enrichment score [NES]: 1.99), including oxidative phosphorylation and ribosome as the leading pathways (NES > 3) (Additional file 1: Fig.'
+- claim_id: PMC12954936.c02
+  subject:
+    kind: pathway_or_process
+    label: TNF, NF-kappaB and C-type lectin receptor signalling
+  predicate: differs_between
+  object:
+    kind: disease
+    label: systemic inflammatory response syndrome
+  direction: decrease
+  context_id: ctx_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: presurgical controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e01
+  notes: Negative enrichment also covered microbial pattern recognition receptor pathways; this is the contrast the authors draw with sepsis, where those receptor pathways were positively associated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1
+    quote: SIRS showed negative enrichment of inflammatory signaling pathways, including tumor necrosis factor (TNF), nuclear factor kappa B (NF-κB), and C-type lectin receptor signaling, and microbial pattern recognition receptors (PRR) (Fig.
+- claim_id: PMC12954936.c03
+  subject:
+    kind: pathway_or_process
+    label: cAMP and cGMP signalling and neuroactive ligand-receptor interaction pathways
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: decrease
+  context_id: ctx_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with SIRS
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e01
+  notes: In the same sepsis against SIRS comparison, microbial pattern recognition receptor pathways such as RIG-I-like and NOD-like signalling were positively associated with sepsis.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1
+    quote: Sepsis also showed positive associations with microbial PRR (e.g., retinoic acid-inducible gene-I (RIG-I)-like receptor and nucleotide-binding oligomerization domain (NOD)-like signaling), while negative associations were observed with cyclic adenosine monophosphate (cAMP)/cyclic guanosine monophosphate (cGMP) signaling and neuroactive ligand-receptor interaction pathways (Fig.
+- claim_id: PMC12954936.c04
+  subject:
+    kind: pathway_or_process
+    label: cell proliferation, DNA repair and checkpoint signalling processes
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: increase
+  context_id: ctx_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: presurgical controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e02
+  notes: Gene Ontology biological process enrichment; DNA damage-related cellular compartments behaved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: Cell proliferation-, DNA repair-, and checkpoint signaling-related processes were positively associated with sepsis (Fig.
+- claim_id: PMC12954936.c05
+  subject:
+    kind: pathway_or_process
+    label: cell proliferation, DNA repair and checkpoint signalling processes
+  predicate: differs_between
+  object:
+    kind: disease
+    label: systemic inflammatory response syndrome
+  direction: decrease
+  context_id: ctx_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: presurgical controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e02
+  notes: Cell division and several checkpoint signalling terms were the exceptions; the opposite sign in SIRS is what widens the sepsis to SIRS contrast.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: Notably, except for cell division and several checkpoint signaling-related terms, these processes were negatively associated with SIRS, augmenting the contrast between sepsis and SIRS.
+- claim_id: PMC12954936.c06
+  subject:
+    kind: pathway_or_process
+    label: response to unfolded protein and noncoding RNA metabolic processes
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: increase
+  context_id: ctx_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: presurgical controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e02
+  notes: Enriched in SIRS as well, but stayed positively associated with sepsis in the direct sepsis against SIRS comparison; this is the ER stress arm of the signature.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: Response to unfolded protein, noncoding RNA (ncRNA) metabolic process, and ncRNA processing were enriched in both sepsis and SIRS compared with controls and remained positively associated with sepsis when compared with SIRS.
+- claim_id: PMC12954936.c07
+  subject:
+    kind: pathway_or_process
+    label: microtubule-related processes and membrane ruffling
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: increase
+  context_id: ctx_discovery
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e02
+  notes: Enriched against both presurgical controls and SIRS. Cytoskeletal terms were unchanged in SIRS NK cells, and actin filament-based processes and cell morphogenesis ran the other way in sepsis against SIRS.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: Microtubule (MT)-related pathways and membrane ruffling were enriched in sepsis compared with both controls and SIRS.
+- claim_id: PMC12954936.c08
+  subject:
+    kind: pathway_or_process
+    label: small GTPase signalling-related processes
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: decrease
+  context_id: ctx_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with SIRS
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e02
+  notes: ARF protein-related pathways were likewise negatively associated with sepsis against both SIRS and controls.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: Small GTPase signaling-related processes exhibited negative associations in sepsis compared with SIRS (Fig.
+- claim_id: PMC12954936.c09
+  subject:
+    kind: pathway_or_process
+    label: COPI and COPII vesicle transport between endoplasmic reticulum and Golgi
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: increase
+  context_id: ctx_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: presurgical controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e02
+  notes: Enriched in SIRS NK cells too; clathrin-mediated endocytosis and receptor recycling compartments were enriched only in SIRS.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: Vesicle trafficking pathways, including anterograde (COPII) and retrograde (COPI) transport between the endoplasmic reticulum (ER) and Golgi complex, were enriched in both sepsis and SIRS NK cells compared with controls (Fig.
+- claim_id: PMC12954936.c10
+  subject:
+    kind: rna
+    id: ENSG00000105281
+    label: SLC1A5
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: increase
+  context_id: ctx_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: presurgical controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e03
+  notes: One of four immune response genes raised in both sepsis and SIRS, alongside KIR2DL4, SOCS1 and FKBP5; differential expression was called at FDR-q below 0.05. The paper reports 208 differentially expressed genes in total, 186 of them separating sepsis from controls.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B, Fig. 3C
+    quote: Immune response genes elevated in both sepsis and SIRS included SLC1A5, KIR2DL4, SOCS1, and FKBP5 (Fig.
+- claim_id: PMC12954936.c11
+  subject:
+    kind: rna
+    id: ENSG00000172794
+    label: RAB37
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: decrease
+  context_id: ctx_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: presurgical controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e03
+  notes: Reported together with ARFGAP2, TMEM175 and RNF166 as the vesicle trafficking and autophagy arm of the signature; RAB37 and TMEM175 were also lower in sepsis than in SIRS.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: Vesicle trafficking and autophagy genes (RAB37, ARFGAP2, TMEM175, and RNF166) were downregulated in sepsis compared with controls (Fig.
+- claim_id: PMC12954936.c12
+  subject:
+    kind: rna
+    id: ENSG00000233355
+    label: CHRM3-AS2
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: increase
+  context_id: ctx_discovery
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with SIRS
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e03
+  - PMC12954936.e04
+  notes: The most consistently elevated gene of the discovery cohort comparison and part of the 37-gene signature that separated sepsis from SIRS by hierarchical clustering.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: CHRM3-AS2 was by far the most consistently elevated gene in sepsis compared with SIRS (Fig.
+- claim_id: PMC12954936.c13
+  subject:
+    kind: rna
+    id: ENSG00000123131
+    label: PRDX4
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: increase
+  context_id: ctx_validation
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with SIRS
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e05
+  notes: Confirmed in the independent validation cohort by QuantiGene Plex together with CHRM3-AS2, RBBP8, PLIN2 and MSH6; 13 of the signature genes were confirmed in all, with MTHFD2, LGALS3 and PDIA6 added.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: Higher sepsis than SIRS levels were confirmed for CHRM3-AS2, RBBP8, PRDX4, PLIN2, and MSH6.
+- claim_id: PMC12954936.c14
+  subject:
+    kind: rna
+    id: ENSG00000141376
+    label: BCAS3
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: decrease
+  context_id: ctx_validation
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with SIRS
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e05
+  notes: Reported with FGD3, both CDC42 activators, and with PLCB2 and PLEKHG3; the authors read this as weakened small GTPase signalling in sepsis NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: In contrast, downregulated genes included BCAS3 and FGD3, encoding activators of CDC42, as well as PLCB2, encoding a calcium regulator activated by CDC42.
+- claim_id: PMC12954936.c15
+  subject:
+    kind: measured_outcome
+    label: blood C-reactive protein concentration
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    id: ENSG00000123131
+    label: PRDX4
+  direction: increase
+  context_id: ctx_validation
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e06
+  notes: Spearman correlation across the 33 validation cohort patients; H2AZ1, CHRM3-AS2, MTHFD2, MSH6 and PLIN2 correlated positively as well, while PLEKHG3 and BCAS3 correlated negatively. SOFA score and CRP themselves correlated at rho 0.672.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: Signature genes including H2AZ1, CHRM3-AS2, MTHFD2, MSH6, PRDX4, and PLIN2 correlated positively with CRP; PLEKHG3 and BCAS3 showed negative correlations (Fig.
+- claim_id: PMC12954936.c16
+  subject:
+    kind: protein
+    id: ENSG00000168610
+    label: STAT3
+    form:
+      modifications:
+      - type: phosphorylation
+        residue: S
+        position: 727
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: increase
+  context_id: ctx_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with SIRS
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e07
+  notes: Baseline, unstimulated whole blood; the authors call the difference slight. Mann-Whitney U test on median fluorescence intensity in CD3-negative CD56-positive cells, 19 sepsis against 11 SIRS patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A
+    quote: Notably, baseline STAT3 phosphorylation was slightly but significantly elevated in sepsis compared with SIRS (Fig.
+- claim_id: PMC12954936.c17
+  subject:
+    kind: measured_outcome
+    label: cytokine-induced STAT5 phosphorylation in NK cells
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: sequential organ failure assessment score
+  direction: decrease
+  context_id: ctx_flow
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC12954936.e08
+  notes: Spearman correlation over sepsis and SIRS patients combined; the authors describe the correlation as moderate and take it as impaired STAT5 activation with rising disease severity.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: Moreover, pSTAT5 responsiveness showed a moderate negative correlation with SOFA scores, suggesting that cytokine-induced STAT5 phosphorylation is impaired with increasing disease severity (Fig.
+- claim_id: PMC12954936.c18
+  subject:
+    kind: measured_outcome
+    label: proportion of Ki-67-positive CD56-bright NK cells
+    unit: percent
+  predicate: differs_between
+  object:
+    kind: disease
+    label: systemic inflammatory response syndrome
+  direction: decrease
+  context_id: ctx_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12954936.e09
+  notes: Fewer than 10 per cent of NK cells were Ki-67 positive in either subset in every group; median levels fell stepwise from healthy donors to SIRS to sepsis, but only the SIRS CD56-bright comparison reached significance, with sepsis showing wider variance.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D, Fig. 5E
+    quote: Sepsis samples showed an increased variance, but median Ki-67 levels declined progressively from healthy controls to SIRS and sepsis, reaching statistical significance for CD56bright NK cells of patients with SIRS (Fig.
+- claim_id: PMC12954936.c19
+  subject:
+    kind: measured_outcome
+    label: active proliferation of circulating NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: sepsis
+  direction: decrease
+  context_id: ctx_flow
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC12954936.e09
+  supported_by_claims:
+  - PMC12954936.c04
+  - PMC12954936.c18
+  notes: The authors set the Ki-67 protein data against the proliferation and DNA repair programmes enriched in the transcriptome and read the pair as transcriptional stress without actual proliferation.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D, Fig. 5E
+    quote: This suggests limited active proliferation of NK cells during sepsis.
