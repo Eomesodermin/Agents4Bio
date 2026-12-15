@@ -1,0 +1,232 @@
+schema_version: "0.4"
+paper_id: PMC13271940
+claims:
+- claim_id: PMC13271940.c01
+  subject:
+    kind: other
+    label: serum of mice immunised with recombinant bovine CD161-Fc
+    description: post-immunisation tail-bleed serum from three Balb/c mice, taken at day 29 and diluted 1 in 1000
+  predicate: binds
+  object:
+    kind: other
+    label: recombinant bovine CD161-Fc protein
+    description: the extracellular domain of bovine CD161 fused to human IgG1-Fc, used as the immunogen and as the ELISA antigen
+  direction: present
+  context_id: ctx_mouse
+  significance: not_tested
+  claim_type: method
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271940.e01
+  notes: Indirect ELISA against the recombinant bovine CD161-Fc immunogen with recombinant human IgG1-Fc as the irrelevant tag; the pre-immunisation bleed of each mouse served as the baseline and no test statistic is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: A high response against the CD161 immunogen was observed in all three mice following the second immunization in comparison to the pre-bleed.
+- claim_id: PMC13271940.c02
+  subject:
+    kind: other
+    label: purified monoclonal antibodies 1F2/3A4 and 4H2/4G9
+    description: monoclonal antibodies from the two hybridoma wells with the strongest reactivity, purified on protein G and titrated in ELISA
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSBTAG00000012029
+    label: KLRB1
+    taxon: NCBITaxon:9913
+  direction: present
+  context_id: ctx_elisa
+  significance: not_tested
+  claim_type: method
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271940.e02
+  notes: Both clones reacted with the recombinant bovine CD161-Fc immunogen across a dilution series and gave a very low signal on the human IgG1-Fc tag, which is the specificity control for the fusion partner.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Following purification, the mAb clones 1F2/3A4 and 4H2/4G9 were further screened using indirect ELISA at reducing concentrations and confirmed the high specificity of both mAbs against the rBvCD161-FC immunogen in comparison to the irrelevant rHu-FC tag (Figure 2B).
+- claim_id: PMC13271940.c03
+  subject:
+    kind: protein
+    id: ENSBTAG00000012029
+    label: KLRB1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000542
+    label: lymphocyte
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271940.e03
+  notes: Staining of bovine PBMCs with the purified antibody over a 4 to 0.25 ug/mL titration, with 2 ug/mL chosen as optimal; back-gating the positive cells onto forward and side scatter placed them in the lymphocyte region.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 3F, Figure 3K
+    quote: Based on clear distinction between positive and negative staining (Figures 3A-D), an optimal staining concentration of 2 µg/ml was determined (Figure 3F).
+- claim_id: PMC13271940.c04
+  subject:
+    kind: protein
+    id: ENSBTAG00000012029
+    label: KLRB1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271940.e04
+  notes: Most NKp46-positive cells in bovine peripheral blood also carried CD161, and the double staining splits the NK gate into CD161-positive and a small CD161-negative population. Representative of three animals.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Subsets of NK cells were identified through NKp46/CD161 double staining (Figure 4A), with the majority of NKp46+ cells also expressing CD161.
+- claim_id: PMC13271940.c05
+  subject:
+    kind: protein
+    id: ENSBTAG00000012029
+    label: KLRB1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  direction: absent
+  context_id: ctx_pbmc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271940.e04
+  notes: The authors looked for a CD161-positive CD4 population because human blood holds one, and report co-expression as negligible in these healthy calves.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Negligible co-expression of CD161 was observed with CD4 (Figure 4B); however, a small population of CD161LoγδTCR+ cells was observed (Figure 4C).
+- claim_id: PMC13271940.c06
+  subject:
+    kind: protein
+    id: ENSBTAG00000012029
+    label: KLRB1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271940.e04
+  notes: A small CD161-low gamma-delta TCR-positive population, described from the same panel as the CD4 result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Negligible co-expression of CD161 was observed with CD4 (Figure 4B); however, a small population of CD161LoγδTCR+ cells was observed (Figure 4C).
+- claim_id: PMC13271940.c07
+  subject:
+    kind: protein
+    id: ENSBTAG00000012029
+    label: KLRB1
+  predicate: marker_of
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13271940.e04
+  supported_by_claims:
+  - PMC13271940.c04
+  notes: CD8-positive CD161-low cells were predominantly NKp46-negative and read as T cells, whereas CD8-low CD161-high cells were almost exclusively NKp46-positive and read as NK or NKT-like cells; the authors call this likely rather than proven, since no CD3 or MR1 tetramer staining was done.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D, Figure 4E, Figure 4F
+    quote: Differential expression of CD161 was shown on CD8+ cells (Figure 4D), and further multicolor staining demonstrated the CD8+CD161Lo cells to be predominantly NKp46−, therefore likely to be T cells, and CD8LoCD161Hi to be almost exclusively NKp46+, and therefore NK cells.
+- claim_id: PMC13271940.c08
+  subject:
+    kind: measured_outcome
+    label: percentage of CD161-positive cells in an NK cell subset
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: CD2-negative NKp46-positive NK cell subset
+    description: the CD2-negative NKp46-positive peripheral blood NK cell subset, compared with the CD2-positive NKp46-positive subset
+  direction: "null"
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: CD2-positive NKp46-positive NK cell subset
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271940.e05
+  magnitude: average 82.65 per cent in the CD2-positive subset and 71.25 per cent in the CD2-negative subset
+  notes: Paired t-test across four calves; the ranges were 50.8 to 89.5 per cent and 68.8 to 75.5 per cent, so the CD2-positive subset varied much more between animals.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: CD161 was expressed by the majority of NK cells in both the CD2+NKp46+ (average = 82.65%, range = 50.8%-89.5%, n = 4) and CD2−NKp46+ subsets (average = 71.25%, range = 68.8%-75.5%, n = 4), and there was no significant difference in the percentage of positive cells between these populations (paired t-test) (Figure 5D).
+- claim_id: PMC13271940.c09
+  subject:
+    kind: protein
+    id: ENSBTAG00000012029
+    label: KLRB1
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD2-negative NKp46-positive NK cell subset
+    description: CD161-positive cells within the CD2-negative NKp46-positive peripheral blood NK cell subset
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: CD161-positive cells of the CD2-positive NKp46-positive subset
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271940.e05
+  reported_stats:
+    p_value: 0.023
+  notes: Median fluorescence intensity of the CD161 stain, paired t-test over four calves. The authors tie the higher level to the CD2-negative subset's reported interferon-gamma bias, which this paper does not measure.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: The median fluorescent intensity (MFI) of the CD161+ cells was significantly higher (p = 0.023, paired t-test) on the CD2−NKp46+ than the CD2+NKp46+ subset (Figure 5E).
