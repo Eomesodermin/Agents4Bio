@@ -1,0 +1,756 @@
+schema_version: '0.4'
+paper_id: PMC12444775
+claims:
+- claim_id: PMC12444775.c01
+  subject:
+    kind: measured_outcome
+    label: FEV1 z-score
+  predicate: differs_between
+  object:
+    kind: other
+    label: non-type 2 asthma
+    description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: type 2 asthma
+      description: asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  reported_stats:
+    p_value: 0.036
+  magnitude: mean FEV1 z-score -0.98 (SD 1.38) in non-type 2 asthma versus -0.11 (SD 0.98) in type 2 asthma
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: 'Subjects with non‐T2 asthma had lower FEV1 z‐scores compared to subjects with T2 asthma, although other asthma severity proxies, such as inhaled or oral steroid use, did not differ between the asthma groups (Supporting Information S1: Table S2).'
+- claim_id: PMC12444775.c02
+  subject:
+    kind: disease
+    label: atopic eczema
+    id: MONDO:0004980
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 asthma
+    description: asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 asthma
+      description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  reported_stats:
+    p_value: 0.026
+    numerator: 16
+    denominator: 30
+  magnitude: eczema in 16 of 30 (53.3%) with type 2 asthma versus 1 of 10 (10.0%) with non-type 2 asthma
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: Comparing all four groups, we observed the highest prevalences of eczema, rhinitis, and IgE‐sensitization to food allergens in the T2 asthma group, whereas T2 controls had a significantly higher prevalence of rhinitis compared to non‐T2 controls (Table 1).
+- claim_id: PMC12444775.c03
+  subject:
+    kind: disease
+    label: rhinitis
+    id: MONDO:0003014
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 control
+    description: subject without asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 control
+      description: subject without asthma, without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  reported_stats:
+    p_value: 0.019
+    numerator: 9
+    denominator: 20
+  magnitude: rhinitis in 9 of 20 (45.0%) type 2 controls versus 3 of 25 (12.0%) non-type 2 controls
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: Comparing all four groups, we observed the highest prevalences of eczema, rhinitis, and IgE‐sensitization to food allergens in the T2 asthma group, whereas T2 controls had a significantly higher prevalence of rhinitis compared to non‐T2 controls (Table 1).
+- claim_id: PMC12444775.c04
+  subject:
+    kind: measured_outcome
+    label: ILC/NK cluster 5 representative variable
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 asthma
+    description: asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 asthma
+      description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: other
+      label: body mass index category
+      description: lean versus overweight or obese
+    - kind: other
+      label: current smoking
+      description: self-reported current smoking, yes or no
+    - kind: other
+      label: blood lymphocyte count
+      description: blood lymphocyte count in 10^9 cells per litre
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 0.024
+    ci:
+      low: 1.21
+      high: 14.82
+      level: 95
+  magnitude: odds ratio 4.24 (95% CI 1.21-14.82) per unit of the representative variable
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'From these regression models, the representative variables (RVs, i.e., the cluster average for each cluster after hierarchical clustering) for CD4 cluster 16 (6.63 [1.56-28.20]) (OR [95% confidence interval]) and ILC/NK cluster 5 (4.24 [1.21-14.82]) were significantly positively associated with T2 asthma, whereas CD4 cluster 9 RV (0.28 [0.09-0.89]) was negatively associated with T2 asthma (Table 2; Supporting Information S1: Table S5).'
+- claim_id: PMC12444775.c05
+  subject:
+    kind: measured_outcome
+    label: CD4 cluster 16 representative variable
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 asthma
+    description: asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 asthma
+      description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: other
+      label: body mass index category
+      description: lean versus overweight or obese
+    - kind: other
+      label: current smoking
+      description: self-reported current smoking, yes or no
+    - kind: other
+      label: blood lymphocyte count
+      description: blood lymphocyte count in 10^9 cells per litre
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 0.01
+    ci:
+      low: 1.56
+      high: 28.2
+      level: 95
+  magnitude: odds ratio 6.63 (95% CI 1.56-28.2) per unit of the representative variable
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'From these regression models, the representative variables (RVs, i.e., the cluster average for each cluster after hierarchical clustering) for CD4 cluster 16 (6.63 [1.56-28.20]) (OR [95% confidence interval]) and ILC/NK cluster 5 (4.24 [1.21-14.82]) were significantly positively associated with T2 asthma, whereas CD4 cluster 9 RV (0.28 [0.09-0.89]) was negatively associated with T2 asthma (Table 2; Supporting Information S1: Table S5).'
+- claim_id: PMC12444775.c06
+  subject:
+    kind: measured_outcome
+    label: CD4 cluster 9 representative variable
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 asthma
+    description: asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+  direction: decrease
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 asthma
+      description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: other
+      label: body mass index category
+      description: lean versus overweight or obese
+    - kind: other
+      label: current smoking
+      description: self-reported current smoking, yes or no
+    - kind: other
+      label: blood lymphocyte count
+      description: blood lymphocyte count in 10^9 cells per litre
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  reported_stats:
+    p_value: 0.031
+    ci:
+      low: 0.09
+      high: 0.89
+      level: 95
+  magnitude: odds ratio 0.28 (95% CI 0.09-0.89) per unit of the representative variable
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'From these regression models, the representative variables (RVs, i.e., the cluster average for each cluster after hierarchical clustering) for CD4 cluster 16 (6.63 [1.56-28.20]) (OR [95% confidence interval]) and ILC/NK cluster 5 (4.24 [1.21-14.82]) were significantly positively associated with T2 asthma, whereas CD4 cluster 9 RV (0.28 [0.09-0.89]) was negatively associated with T2 asthma (Table 2; Supporting Information S1: Table S5).'
+- claim_id: PMC12444775.c07
+  subject:
+    kind: measured_outcome
+    label: ILC/NK cluster 3 representative variable
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 control
+    description: subject without asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 control
+      description: subject without asthma, without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: other
+      label: body mass index category
+      description: lean versus overweight or obese
+    - kind: other
+      label: current smoking
+      description: self-reported current smoking, yes or no
+    - kind: other
+      label: blood lymphocyte count
+      description: blood lymphocyte count in 10^9 cells per litre
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  reported_stats:
+    p_value: 0.015
+    ci:
+      low: 1.36
+      high: 17.39
+      level: 95
+  magnitude: odds ratio 4.86 (95% CI 1.36-17.39) per unit of the representative variable
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'Similarly, the RVs for CD4 cluster 16 (2.19 [1.06-4.50]) and ILC/NK cluster 3 (4.86 [1.36-17.39]) were significantly positively associated with T2 controls (Table 2; Supporting Information S1: Table S6).'
+- claim_id: PMC12444775.c08
+  subject:
+    kind: measured_outcome
+    label: CD4 cluster 16 representative variable
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 control
+    description: subject without asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 control
+      description: subject without asthma, without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: other
+      label: body mass index category
+      description: lean versus overweight or obese
+    - kind: other
+      label: current smoking
+      description: self-reported current smoking, yes or no
+    - kind: other
+      label: blood lymphocyte count
+      description: blood lymphocyte count in 10^9 cells per litre
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  reported_stats:
+    p_value: 0.033
+    ci:
+      low: 1.06
+      high: 4.5
+      level: 95
+  magnitude: odds ratio 2.19 (95% CI 1.06-4.5) per unit of the representative variable
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'Similarly, the RVs for CD4 cluster 16 (2.19 [1.06-4.50]) and ILC/NK cluster 3 (4.86 [1.36-17.39]) were significantly positively associated with T2 controls (Table 2; Supporting Information S1: Table S6).'
+- claim_id: PMC12444775.c09
+  subject:
+    kind: measured_outcome
+    label: CD8 cluster 6 representative variable
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 asthma
+    description: asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+  direction: decrease
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: type 2 control
+      description: subject without asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: other
+      label: body mass index category
+      description: lean versus overweight or obese
+    - kind: other
+      label: current smoking
+      description: self-reported current smoking, yes or no
+    - kind: other
+      label: blood lymphocyte count
+      description: blood lymphocyte count in 10^9 cells per litre
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  reported_stats:
+    p_value: 0.043
+    ci:
+      low: 0.13
+      high: 0.97
+      level: 95
+  magnitude: odds ratio 0.35 (95% CI 0.13-0.97) per unit of the representative variable
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'Additionally, we aimed to identify lymphocytes specific to T2 features in asthma but not in controls by comparing T2 asthma to T2 controls (comparison set 3 in Figure 1A), and the RV for CD8 cluster 6 was negatively associated (0.35 [0.13-0.97]) with T2 asthma (Table 2; Supporting Information S1: Table S7) when compared to T2 controls.'
+- claim_id: PMC12444775.c10
+  subject:
+    kind: measured_outcome
+    label: CD8 cluster 2 representative variable
+  predicate: differs_between
+  object:
+    kind: other
+    label: non-type 2 asthma
+    description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 control
+      description: subject without asthma, without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: other
+      label: body mass index category
+      description: lean versus overweight or obese
+    - kind: other
+      label: current smoking
+      description: self-reported current smoking, yes or no
+    - kind: other
+      label: blood lymphocyte count
+      description: blood lymphocyte count in 10^9 cells per litre
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  reported_stats:
+    p_value: 0.041
+    ci:
+      low: 1.06
+      high: 13.04
+      level: 95
+  magnitude: odds ratio 3.71 (95% CI 1.06-13.04) per unit of the representative variable
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'From this regression model, the representative variables (RVs) for CD8 cluster 2 (3.71 [1.06-13.04]), ILC/NK cluster 7 (5.71 [1.15-28.34]), and CD4 cluster 14 (3.06 [1.02-9.22]) were positively associated with non‐T2 asthma (Table 2; Supporting Information S1: Table S8) when compared to non‐T2 controls.'
+- claim_id: PMC12444775.c11
+  subject:
+    kind: measured_outcome
+    label: ILC/NK cluster 7 representative variable
+  predicate: differs_between
+  object:
+    kind: other
+    label: non-type 2 asthma
+    description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 control
+      description: subject without asthma, without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: other
+      label: body mass index category
+      description: lean versus overweight or obese
+    - kind: other
+      label: current smoking
+      description: self-reported current smoking, yes or no
+    - kind: other
+      label: blood lymphocyte count
+      description: blood lymphocyte count in 10^9 cells per litre
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  reported_stats:
+    p_value: 0.033
+    ci:
+      low: 1.15
+      high: 28.34
+      level: 95
+  magnitude: odds ratio 5.71 (95% CI 1.15-28.34) per unit of the representative variable
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'From this regression model, the representative variables (RVs) for CD8 cluster 2 (3.71 [1.06-13.04]), ILC/NK cluster 7 (5.71 [1.15-28.34]), and CD4 cluster 14 (3.06 [1.02-9.22]) were positively associated with non‐T2 asthma (Table 2; Supporting Information S1: Table S8) when compared to non‐T2 controls.'
+- claim_id: PMC12444775.c12
+  subject:
+    kind: measured_outcome
+    label: CD4 cluster 14 representative variable
+  predicate: differs_between
+  object:
+    kind: other
+    label: non-type 2 asthma
+    description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 control
+      description: subject without asthma, without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: other
+      label: body mass index category
+      description: lean versus overweight or obese
+    - kind: other
+      label: current smoking
+      description: self-reported current smoking, yes or no
+    - kind: other
+      label: blood lymphocyte count
+      description: blood lymphocyte count in 10^9 cells per litre
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  reported_stats:
+    p_value: 0.046
+    ci:
+      low: 1.02
+      high: 9.22
+      level: 95
+  magnitude: odds ratio 3.06 (95% CI 1.02-9.22) per unit of the representative variable
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'From this regression model, the representative variables (RVs) for CD8 cluster 2 (3.71 [1.06-13.04]), ILC/NK cluster 7 (5.71 [1.15-28.34]), and CD4 cluster 14 (3.06 [1.02-9.22]) were positively associated with non‐T2 asthma (Table 2; Supporting Information S1: Table S8) when compared to non‐T2 controls.'
+- claim_id: PMC12444775.c13
+  subject:
+    kind: measured_outcome
+    label: frequency of CRTH2+ cells among CD4+ TEM cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 features
+    description: IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L, with or without asthma
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: absence of type 2 features
+      description: no IgE-sensitization to inhalant allergens and blood eosinophil count below 0.3 x 10^9/L
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: 'We then examined the individual subpopulations in these clusters; in CD4 cluster 16, we identified a significantly higher frequency of CD4+ CRTH2+ cells among T effector memory (TEM) and T central memory (TCM) cells in T2 groups with and without asthma (Figure 2A-D; Supporting Information S1: Figure S3).'
+- claim_id: PMC12444775.c14
+  subject:
+    kind: measured_outcome
+    label: frequency of CRTH2+ cells among CD4+ TCM cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 features
+    description: IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L, with or without asthma
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: absence of type 2 features
+      description: no IgE-sensitization to inhalant allergens and blood eosinophil count below 0.3 x 10^9/L
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: 'We then examined the individual subpopulations in these clusters; in CD4 cluster 16, we identified a significantly higher frequency of CD4+ CRTH2+ cells among T effector memory (TEM) and T central memory (TCM) cells in T2 groups with and without asthma (Figure 2A-D; Supporting Information S1: Figure S3).'
+- claim_id: PMC12444775.c15
+  subject:
+    kind: measured_outcome
+    label: frequency of CD62L+ cells among ILC2s
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 asthma
+    description: asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 asthma
+      description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: 'In ILC/NK cluster 5, we noted a higher frequency of CD62L+ cells among ILC2s in T2 asthma compared to non‐T2 asthma (Figure 2E,F; Supporting Information S1: Figure S4).'
+- claim_id: PMC12444775.c16
+  subject:
+    kind: measured_outcome
+    label: frequency of KLRG1+ cells among CD4+ TCM cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 asthma
+    description: asthma with IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L
+  direction: decrease
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 asthma
+      description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2H
+    quote: 'In contrast, in CD4 cluster 9, we observed a lower frequency of CD4+ KLRG1+ cells among TCM cells in T2 asthma compared to non‐T2 asthma (Figure 2G,H; Supporting Information S1: Figure S5).'
+- claim_id: PMC12444775.c17
+  subject:
+    kind: measured_outcome
+    label: frequency of CD45RO+ cells among CD8+ TEM cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: non-type 2 asthma
+    description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 control
+      description: subject without asthma, without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: 'We explored the individual subpopulations in CD8 cluster 2 and ILC/NK cluster 7 and observed that the frequency of CD8+ CD45RO+ cells among TCM and TEM cells as well as CD45RO+ cells among ILC2s, was higher in non‐T2 asthma compared to non‐T2 controls (Figure 3A-E; Supporting Information S1: Figures S9 and S10).'
+- claim_id: PMC12444775.c18
+  subject:
+    kind: measured_outcome
+    label: frequency of CD45RO+ cells among CD8+ TCM cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: non-type 2 asthma
+    description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 control
+      description: subject without asthma, without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: 'We explored the individual subpopulations in CD8 cluster 2 and ILC/NK cluster 7 and observed that the frequency of CD8+ CD45RO+ cells among TCM and TEM cells as well as CD45RO+ cells among ILC2s, was higher in non‐T2 asthma compared to non‐T2 controls (Figure 3A-E; Supporting Information S1: Figures S9 and S10).'
+- claim_id: PMC12444775.c19
+  subject:
+    kind: measured_outcome
+    label: frequency of CD45RO+ cells among ILC2s
+  predicate: differs_between
+  object:
+    kind: other
+    label: non-type 2 asthma
+    description: asthma without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: non-type 2 control
+      description: subject without asthma, without IgE-sensitization to inhalant allergens and with blood eosinophil count below 0.3 x 10^9/L
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: 'We explored the individual subpopulations in CD8 cluster 2 and ILC/NK cluster 7 and observed that the frequency of CD8+ CD45RO+ cells among TCM and TEM cells as well as CD45RO+ cells among ILC2s, was higher in non‐T2 asthma compared to non‐T2 controls (Figure 3A-E; Supporting Information S1: Figures S9 and S10).'
+- claim_id: PMC12444775.c20
+  subject:
+    kind: measured_outcome
+    label: CD4 cluster 16 representative variable
+  predicate: differs_between
+  object:
+    kind: other
+    label: type 2 features
+    description: IgE-sensitization to inhalant allergens and/or blood eosinophil count at or above 0.3 x 10^9/L, with or without asthma
+  direction: increase
+  context_id: ctx2
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  - e04
+  supported_by_claims:
+  - PMC12444775.c05
+  - PMC12444775.c08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Of these, only CD4 cluster 16 was associated with T2 features in both asthma and control groups (Figure 1C).
+  notes: Of the clusters distinguishing type 2 from non-type 2 groups, only CD4 cluster 16 was shared between the asthma and the control comparison.
