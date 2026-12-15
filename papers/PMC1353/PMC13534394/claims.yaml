@@ -111,8 +111,7 @@ claims:
     - kind: phenotype
       label: pre-pregnancy body mass index
     - kind: other
-      label: gestational age
-      id: "EFO:0005112"
+      label: gestational age at delivery
       description: gestational age at delivery
   significance: significant
   claim_type: quantitative_result
