@@ -1,0 +1,143 @@
+schema_version: "0.4"
+paper_id: "PMC13444523"
+models: []
+contexts:
+- context_id: ctx_pbmc
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: aged
+  strain_or_population: "frail older adults randomised to umbilical-cord mesenchymal stromal cell infusion or placebo, matched for age, sex and ethnicity"
+  disease_state: null
+experiments:
+- experiment_id: PMC13444523.e01
+  locator: "Figure 1f, Figure 1g"
+  assay: "EFO:0008913"
+  design: randomised_controlled_trial
+  context_id: ctx_pbmc
+  reported_n: 12
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: "allogeneic human umbilical-cord-derived mesenchymal stromal cells infused against a placebo control"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSA-Human HRA010756"
+- experiment_id: PMC13444523.e02
+  locator: "Figure 2c, Figure 2d, Figure 2e"
+  assay: "EFO:0008913"
+  design: randomised_controlled_trial
+  context_id: ctx_pbmc
+  reported_n: 12
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: "allogeneic human umbilical-cord-derived mesenchymal stromal cells infused against a placebo control"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSA-Human HRA010756"
+- experiment_id: PMC13444523.e03
+  locator: "Figure 3c, Figure 3d"
+  assay: "EFO:0008913"
+  design: randomised_controlled_trial
+  context_id: ctx_pbmc
+  reported_n: 12
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: "allogeneic human umbilical-cord-derived mesenchymal stromal cells infused against a placebo control"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSA-Human HRA010756"
+- experiment_id: PMC13444523.e04
+  locator: "Figure 4c, Figure 4d, Figure 4e"
+  assay: "EFO:0008913"
+  design: randomised_controlled_trial
+  context_id: ctx_pbmc
+  reported_n: 12
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: "allogeneic human umbilical-cord-derived mesenchymal stromal cells infused against a placebo control"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSA-Human HRA010756"
+- experiment_id: PMC13444523.e05
+  locator: "Figure 5"
+  assay: "EFO:0008913"
+  design: randomised_controlled_trial
+  context_id: ctx_pbmc
+  reported_n: 12
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: "allogeneic human umbilical-cord-derived mesenchymal stromal cells infused against a placebo control"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSA-Human HRA010756"
+- experiment_id: PMC13444523.e06
+  locator: "Figure 6"
+  assay: "UNRESOLVED:ligand-receptor cell-cell communication analysis"
+  design: randomised_controlled_trial
+  context_id: ctx_pbmc
+  reported_n: 12
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: "allogeneic human umbilical-cord-derived mesenchymal stromal cells infused against a placebo control"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSA-Human HRA010756"
+- experiment_id: PMC13444523.e07
+  locator: "Supplementary Figure 4"
+  assay: "UNRESOLVED:Spearman rank correlation analysis"
+  design: randomised_controlled_trial
+  context_id: ctx_pbmc
+  reported_n: 12
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: "allogeneic human umbilical-cord-derived mesenchymal stromal cells infused against a placebo control"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GSA-Human HRA010756"
