@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12887676"
+kind: research
+pmid: "41676334"
+pmcid: "PMC12887676"
+doi: "10.1002/cti2.70079"
+title: "CD56bright NK cells are negatively associated with antibody response to vaccination in people with multiple sclerosis on B‐cell‐depleting therapy"
+year: 2026
+journal: "Clinical & Translational Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
