@@ -1,0 +1,160 @@
+schema_version: "0.4"
+paper_id: "PMC12708189"
+claims:
+  - claim_id: PMC12708189.c01
+    subject: {kind: rna, label: NAXE, id: ENSG00000163382}
+    predicate: differs_between
+    object: {kind: disease, label: schizophrenia, id: "MONDO:0005090"}
+    direction: decrease
+    context_id: ctx_dlpfc_train
+    comparison: {type: two_group, comparator: {kind: other, label: "control subjects", description: "the 52 control subjects of the GSE93987 training cohort"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    notes: "The paper calls this gene APOA1BP, an older name for NAXE. C12orf57 and MRPL46 were also lower in patients in the same panel."
+    rests_on: both
+    locator: {section: "3.4. Identification of key characteristic genes for SZ", figure_or_table: "Figure 3D", quote: "The results revealed that 3 genes (APOA1BP, C12orf57, and MRPL46) were significantly downregulated in patients with SZ (P<.001), while 1 gene (ZDHHC11) was significantly upregulated (P<.001)."}
+  - claim_id: PMC12708189.c02
+    subject: {kind: rna, label: ZDHHC11, id: ENSG00000188818}
+    predicate: differs_between
+    object: {kind: disease, label: schizophrenia, id: "MONDO:0005090"}
+    direction: increase
+    context_id: ctx_dlpfc_train
+    comparison: {type: two_group, comparator: {kind: other, label: "control subjects", description: "the 52 control subjects of the GSE93987 training cohort"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    rests_on: both
+    locator: {section: "3.4. Identification of key characteristic genes for SZ", figure_or_table: "Figure 3D", quote: "The results revealed that 3 genes (APOA1BP, C12orf57, and MRPL46) were significantly downregulated in patients with SZ (P<.001), while 1 gene (ZDHHC11) was significantly upregulated (P<.001)."}
+  - claim_id: PMC12708189.c03
+    subject: {kind: rna, label: NAXE, id: ENSG00000163382}
+    predicate: predicts
+    object: {kind: disease, label: schizophrenia, id: "MONDO:0005090"}
+    direction: present
+    context_id: ctx_dlpfc_train
+    comparison: {type: two_group, comparator: {kind: other, label: "control subjects", description: "the 52 control subjects the classifier had to separate patients from"}}
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    reported_stats: {auc: 0.76}
+    notes: "Receiver operating characteristic analysis in the training cohort, with no confidence interval or test reported. C12orf57, MRPL46 and ZDHHC11 gave 0.76, 0.72 and 0.71 in the same panel."
+    rests_on: both
+    locator: {section: "3.4. Identification of key characteristic genes for SZ", figure_or_table: "Figure 3E", quote: "As shown in Figure 3E, the curve (AUC) values for APOA1BP, C12orf57, MRPL46, and ZDHHC11 were 0.76, 0.76, 0.72, and 0.71, respectively, indicating their potential as diagnostic biomarkers for SZ."}
+  - claim_id: PMC12708189.c04
+    subject: {kind: measured_outcome, label: "NK cell infiltration score"}
+    predicate: differs_between
+    object: {kind: disease, label: schizophrenia, id: "MONDO:0005090"}
+    direction: increase
+    context_id: ctx_dlpfc_train
+    comparison: {type: two_group, comparator: {kind: other, label: "control subjects", description: "the control subjects of the GSE93987 training cohort"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    reported_stats: {p_at_most: 0.002}
+    notes: "Inferred from bulk expression by single sample gene set enrichment, not measured cells. Immature B cells were likewise higher in patients, while activated dendritic cells, gamma delta T cells and effector memory CD8 T cells were higher in controls."
+    rests_on: both
+    locator: {section: "3.5. Immune analysis and association with characteristic genes", figure_or_table: "Figure 4B", quote: "SZ samples showed enrichment in natural killer (NK) cells (P <.002) and immature B cells (P <.038), whereas activated dendritic cells (P <.002), gamma delta T cells (P <.005), and effector memory CD8 T cells (P <.012) were enriched in the controls (Fig."}
+  - claim_id: PMC12708189.c05
+    subject: {kind: measured_outcome, label: "activated dendritic cell infiltration score"}
+    predicate: differs_between
+    object: {kind: disease, label: schizophrenia, id: "MONDO:0005090"}
+    direction: decrease
+    context_id: ctx_dlpfc_train
+    comparison: {type: two_group, comparator: {kind: other, label: "control subjects", description: "the control subjects of the GSE93987 training cohort"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    reported_stats: {p_at_most: 0.002}
+    rests_on: both
+    locator: {section: "3.5. Immune analysis and association with characteristic genes", figure_or_table: "Figure 4B", quote: "SZ samples showed enrichment in natural killer (NK) cells (P <.002) and immature B cells (P <.038), whereas activated dendritic cells (P <.002), gamma delta T cells (P <.005), and effector memory CD8 T cells (P <.012) were enriched in the controls (Fig."}
+  - claim_id: PMC12708189.c06
+    subject: {kind: measured_outcome, label: "NK cell infiltration score"}
+    predicate: negatively_associated_with
+    object: {kind: rna, label: NAXE, id: ENSG00000163382}
+    direction: decrease
+    context_id: ctx_dlpfc_train
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    reported_stats: {p_at_most: 0.05}
+    notes: "The paper calls this gene APOA1BP. No correlation coefficient is given in the text."
+    rests_on: both
+    locator: {section: "3.5. Immune analysis and association with characteristic genes", figure_or_table: "Figure 4C", quote: "Notably, NK cells were negatively correlated with APOA1BP (P <.05) and MRPL46 (P <.01), whereas no significant correlations were observed between NK cells and C12orf57 or ZDHHC11."}
+  - claim_id: PMC12708189.c07
+    subject: {kind: measured_outcome, label: "NK cell infiltration score"}
+    predicate: negatively_associated_with
+    object: {kind: rna, label: MRPL46, id: ENSG00000259494}
+    direction: decrease
+    context_id: ctx_dlpfc_train
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    reported_stats: {p_at_most: 0.01}
+    notes: "No significant correlation was reported between NK cells and C12orf57 or ZDHHC11."
+    rests_on: both
+    locator: {section: "3.5. Immune analysis and association with characteristic genes", figure_or_table: "Figure 4C", quote: "Notably, NK cells were negatively correlated with APOA1BP (P <.05) and MRPL46 (P <.01), whereas no significant correlations were observed between NK cells and C12orf57 or ZDHHC11."}
+  - claim_id: PMC12708189.c08
+    subject: {kind: measured_outcome, label: "CD56dim NK cell infiltration score"}
+    predicate: positively_associated_with
+    object: {kind: rna, label: ZDHHC11, id: ENSG00000188818}
+    direction: increase
+    context_id: ctx_dlpfc_train
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    reported_stats: {p_at_most: 0.01}
+    rests_on: both
+    locator: {section: "3.5. Immune analysis and association with characteristic genes", figure_or_table: "Figure 4C", quote: "Correlation analysis between gene expression and immune cell infiltration (Fig.4C) demonstrated distinct associations: ZDHHC11 was positively correlated with CD56dim NK cells (P <.01) and negatively correlated with activated CD8 T cells (P <.001)."}
+  - claim_id: PMC12708189.c09
+    subject: {kind: rna, label: NAXE, id: ENSG00000163382}
+    predicate: differs_between
+    object: {kind: disease, label: schizophrenia, id: "MONDO:0005090"}
+    direction: decrease
+    context_id: ctx_dlpfc_test
+    comparison: {type: two_group, comparator: {kind: other, label: "control subjects", description: "the 36 control subjects of the GSE87610 validation cohort"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    reported_stats: {p_at_most: 0.05, auc: 0.675}
+    notes: "In the same cohort MRPL46 was lower in patients without reaching significance, and its area under the curve was 0.536."
+    rests_on: both
+    locator: {section: "3.6. Validation of immune-related genes", figure_or_table: "Figures 5C, D", quote: "Expression analysis demonstrated that both genes were downregulated in SZ samples; however, only APOA1BP showed a statistically significant differential expression (P <.05; Fig."}
+  - claim_id: PMC12708189.c10
+    subject: {kind: rna, label: NAXE, id: ENSG00000163382}
+    predicate: not_associated_with
+    object: {kind: disease, label: schizophrenia, id: "MONDO:0005090"}
+    direction: "null"
+    context_id: ctx_oe_test
+    comparison: {type: two_group, comparator: {kind: other, label: "control subjects", description: "the 20 control subjects of the GSE73129 olfactory epithelium cohort"}}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e06]
+    reported_stats: {auc: 0.663}
+    notes: "Neither NAXE, which the paper calls APOA1BP, nor MRPL46 differed significantly in this cohort, and the authors call the diagnostic performance limited here."
+    rests_on: both
+    locator: {section: "3.6. Validation of immune-related genes", figure_or_table: "Figures 5G, H", quote: "Furthermore, neither APOA1BP nor MRPL46 showed significant differential expression between patients with SZ and controls in this dataset (Fig."}

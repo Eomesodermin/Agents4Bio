@@ -1,0 +1,86 @@
+schema_version: "0.4"
+paper_id: "PMC12708189"
+models: []
+contexts:
+  - context_id: ctx_dlpfc_train
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: adult
+    putative_source_organ: "dorsolateral prefrontal cortex pyramidal neurons, post mortem"
+    disease_state: {kind: disease, label: schizophrenia, id: "MONDO:0005090"}
+  - context_id: ctx_dlpfc_test
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: adult
+    putative_source_organ: "dorsolateral prefrontal cortex pyramidal neurons, post mortem"
+    disease_state: {kind: disease, label: schizophrenia, id: "MONDO:0005090"}
+  - context_id: ctx_oe_test
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: adult
+    putative_source_organ: "olfactory epithelium neuronal layers from living patients"
+    disease_state: {kind: disease, label: schizophrenia, id: "MONDO:0005090"}
+experiments:
+  - experiment_id: e01
+    locator: "Figure 3D"
+    assay: "UNRESOLVED:gene expression microarray"
+    design: in_silico_reanalysis
+    context_id: ctx_dlpfc_train
+    reported_n: 105
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE93987"}
+    datasets:
+      - {dataset_id: "GSE93987", repository: "GEO", use: reused, described_as: "training cohort of dorsolateral prefrontal cortex pyramidal neuron expression profiles, 53 schizophrenia cases and 52 controls", source_kind: repository, locatable: true}
+  - experiment_id: e02
+    locator: "Figure 3E"
+    assay: "UNRESOLVED:gene expression microarray"
+    design: in_silico_reanalysis
+    context_id: ctx_dlpfc_train
+    reported_n: 105
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE93987"}
+  - experiment_id: e03
+    locator: "Figures 4A, B"
+    assay: "UNRESOLVED:single sample gene set enrichment analysis of immune cell infiltration"
+    design: in_silico_reanalysis
+    context_id: ctx_dlpfc_train
+    reported_n: 105
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE93987"}
+  - experiment_id: e04
+    locator: "Figure 4C"
+    assay: "UNRESOLVED:single sample gene set enrichment analysis of immune cell infiltration"
+    design: in_silico_reanalysis
+    context_id: ctx_dlpfc_train
+    reported_n: 105
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE93987"}
+  - experiment_id: e05
+    locator: "Figures 5A-D"
+    assay: "UNRESOLVED:gene expression microarray"
+    design: in_silico_reanalysis
+    context_id: ctx_dlpfc_test
+    reported_n: 70
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE87610"}
+    datasets:
+      - {dataset_id: "GSE87610", repository: "GEO", use: reused, described_as: "validation cohort of post mortem dorsolateral prefrontal cortex pyramidal neurons, 34 schizophrenia cases and 36 controls", source_kind: repository, locatable: true}
+  - experiment_id: e06
+    locator: "Figures 5E-H"
+    assay: "UNRESOLVED:gene expression microarray"
+    design: in_silico_reanalysis
+    context_id: ctx_oe_test
+    reported_n: 40
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE73129"}
+    datasets:
+      - {dataset_id: "GSE73129", repository: "GEO", use: reused, described_as: "validation cohort of olfactory epithelium neuronal layers from living patients, 20 schizophrenia cases and 20 controls", source_kind: repository, locatable: true}
