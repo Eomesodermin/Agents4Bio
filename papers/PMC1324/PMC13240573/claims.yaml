@@ -1,0 +1,346 @@
+schema_version: '0.4'
+paper_id: PMC13240573
+claims:
+- claim_id: PMC13240573.c01
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: CD56dim CD16-negative natural killer cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: unvaccinated SARS-CoV-2 infected patients
+    description: patients with PCR-confirmed SARS-CoV-2 infection who had not received an anti-spike vaccine, n = 22
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: previously anti-spike vaccinated SARS-CoV-2 infected patients, n = 47
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13240573.e03
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: Frequency within CD3-negative CD56-positive NK cells measured by flow cytometry in thawed PBMCs; Mann-Whitney U test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: Unvaccinated patients had a lower percentage of NK CD56dimCD16− cells compared to vaccinated patients (p < 0.0001),
+      but an increased frequency of NK CD56dimCD16+ cells (p < 0.0001) (Figure 2a,b).
+- claim_id: PMC13240573.c02
+  subject:
+    kind: cell_type
+    id: CL:0000939
+    label: CD16-positive, CD56-dim natural killer cell, human
+  predicate: differs_between
+  object:
+    kind: other
+    label: unvaccinated SARS-CoV-2 infected patients
+    description: patients with PCR-confirmed SARS-CoV-2 infection who had not received an anti-spike vaccine, n = 22
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: previously anti-spike vaccinated SARS-CoV-2 infected patients, n = 47
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13240573.e03
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: Unvaccinated patients had a lower percentage of NK CD56dimCD16− cells compared to vaccinated patients (p < 0.0001),
+      but an increased frequency of NK CD56dimCD16+ cells (p < 0.0001) (Figure 2a,b).
+- claim_id: PMC13240573.c03
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: CD56bright CD16-positive and CD56bright CD16-negative natural killer cells
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: anti-spike SARS-CoV-2 vaccination status during infection
+    description: vaccinated against the SARS-CoV-2 spike protein before infection versus unvaccinated
+  direction: 'null'
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: previously anti-spike vaccinated SARS-CoV-2 infected patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13240573.e03
+  notes: The authors report the two CD56bright subsets as similar between vaccinated and unvaccinated patients and give no
+    p value for this comparison; only the CD56dim panels carry significance stars in Figure 2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2c, Figure 2d
+    quote: The percentage of NK CD56brightCD16+/− cells was similar between the two groups of SARS‐CoV‐2 positive patients
+      (Figure 2c,d).
+- claim_id: PMC13240573.c04
+  subject:
+    kind: rna
+    id: ENSG00000188379
+    label: IFNA2
+  predicate: differs_between
+  object:
+    kind: other
+    label: unvaccinated SARS-CoV-2 infected patients
+    description: patients with PCR-confirmed SARS-CoV-2 infection who had not received an anti-spike vaccine, n = 22
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: previously anti-spike vaccinated SARS-CoV-2 infected patients, n = 47
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13240573.e04
+  reported_stats:
+    p_value: 0.0015
+  notes: mRNA level in PBMCs relative to beta-glucuronidase; the authors state this confirms their earlier report on the same
+    cohort. All sera were negative for neutralising autoantibodies against IFN-alpha2a/b and IFN-omega.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Results confirmed our previous analysis that the unvaccinated group showed reduced IFN‐α2 (p = 0.0015) and IFN‐ω
+      (p = 0.003) mRNA expression levels in PBMCs compared to the vaccinated group (Figure 3a,b).
+- claim_id: PMC13240573.c05
+  subject:
+    kind: rna
+    id: ENSG00000177047
+    label: IFNW1
+  predicate: differs_between
+  object:
+    kind: other
+    label: unvaccinated SARS-CoV-2 infected patients
+    description: patients with PCR-confirmed SARS-CoV-2 infection who had not received an anti-spike vaccine, n = 22
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: previously anti-spike vaccinated SARS-CoV-2 infected patients, n = 47
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13240573.e04
+  reported_stats:
+    p_value: 0.003
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: Results confirmed our previous analysis that the unvaccinated group showed reduced IFN‐α2 (p = 0.0015) and IFN‐ω
+      (p = 0.003) mRNA expression levels in PBMCs compared to the vaccinated group (Figure 3a,b).
+- claim_id: PMC13240573.c06
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: CD56dim CD16-negative natural killer cell
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    id: ENSG00000188379
+    label: IFNA2
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13240573.e05
+  reported_stats:
+    p_value: 0.006
+  magnitude: Spearman r = 0.325
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: A positive correlation was found between NK CD56dimCD16 − cells and IFN‐α2 (r = 0.325; p = 0.006), whereas NK CD56dimCD16+
+      cells showed a negative correlation with IFN‐α2 (r = −0.391; p = 0.001) and IFN‐ω (r = − 0.261; p = 0.03).
+- claim_id: PMC13240573.c07
+  subject:
+    kind: cell_type
+    id: CL:0000939
+    label: CD16-positive, CD56-dim natural killer cell, human
+  predicate: negatively_associated_with
+  object:
+    kind: rna
+    id: ENSG00000188379
+    label: IFNA2
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13240573.e05
+  reported_stats:
+    p_value: 0.001
+  magnitude: Spearman r = -0.391
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: A positive correlation was found between NK CD56dimCD16 − cells and IFN‐α2 (r = 0.325; p = 0.006), whereas NK CD56dimCD16+
+      cells showed a negative correlation with IFN‐α2 (r = −0.391; p = 0.001) and IFN‐ω (r = − 0.261; p = 0.03).
+- claim_id: PMC13240573.c08
+  subject:
+    kind: cell_type
+    id: CL:0000939
+    label: CD16-positive, CD56-dim natural killer cell, human
+  predicate: negatively_associated_with
+  object:
+    kind: rna
+    id: ENSG00000177047
+    label: IFNW1
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13240573.e05
+  reported_stats:
+    p_value: 0.03
+  magnitude: Spearman r = -0.261
+  notes: Figure 4 shows the four correlation plots; no correlation is reported between CD56dim CD16-negative cells and IFN-omega
+    in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: A positive correlation was found between NK CD56dimCD16 − cells and IFN‐α2 (r = 0.325; p = 0.006), whereas NK CD56dimCD16+
+      cells showed a negative correlation with IFN‐α2 (r = −0.391; p = 0.001) and IFN‐ω (r = − 0.261; p = 0.03).
+- claim_id: PMC13240573.c09
+  subject:
+    kind: measured_outcome
+    label: negative follow-up SARS-CoV-2 RT-PCR test
+  predicate: differs_between
+  object:
+    kind: other
+    label: previously anti-spike vaccinated SARS-CoV-2 infected patients
+    description: patients vaccinated against the SARS-CoV-2 spike protein a median of 5 months before infection
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: unvaccinated SARS-CoV-2 infected patients
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13240573.e02
+  reported_stats:
+    p_value: 0.0065
+    numerator: 13
+    denominator: 40
+  notes: Swabs taken 12 days after enrolment and after a single dose of monoclonal antibody therapy; 13 of 40 vaccinated patients
+    tested negative against 0 of 18 unvaccinated patients.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: The vaccinated group had a higher rate of negative RT‐PCR tests for SARS‐CoV‐2 than the unvaccinated group (32.5%
+      vs.
+- claim_id: PMC13240573.c10
+  subject:
+    kind: measured_outcome
+    label: Charlson Comorbidity Index
+  predicate: differs_between
+  object:
+    kind: other
+    label: previously anti-spike vaccinated SARS-CoV-2 infected patients
+    description: patients vaccinated against the SARS-CoV-2 spike protein before infection, n = 47
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: unvaccinated SARS-CoV-2 infected patients, n = 22
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13240573.e01
+  reported_stats:
+    p_value: 0.003
+  notes: Median 3 (IQR 3-4) in vaccinated against 2 (IQR 2-3) in unvaccinated patients; the authors read this as the pandemic
+    strategy of vaccinating the frailest first and call it a limitation of the comparison.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: Charlson Comorbidity Index a 3 (3-4) - 2 (2-3) - 0.003
+- claim_id: PMC13240573.c11
+  subject:
+    kind: measured_outcome
+    label: early type I interferon and pre-activated NK cell phenotype
+  predicate: differs_between
+  object:
+    kind: other
+    label: previously anti-spike vaccinated SARS-CoV-2 infected patients
+    description: patients vaccinated against the SARS-CoV-2 spike protein before infection
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: unvaccinated SARS-CoV-2 infected patients
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13240573.e03
+  - PMC13240573.e04
+  supported_by_claims:
+  - PMC13240573.c01
+  - PMC13240573.c02
+  - PMC13240573.c04
+  - PMC13240573.c05
+  notes: The authors read the CD16-low CD56dim shift together with the higher IFN-I message as priming by prior vaccination,
+    and say the mechanism was not investigated.
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: Notably, vaccinated patients demonstrate an early and pronounced IFN‐I response, alongside phenotypic evidence
+      of pre‐activated NK cells in the early stages of infection.
