@@ -314,7 +314,7 @@ def map_features(
     *,
     keep_unmapped: bool = True,
 ) -> tuple[dict[str, str], float]:
-    """Deterministically map gene/protein/metabolite symbols or IDs to canonical Registry IDs.
+    """Deterministically map gene/protein symbols or IDs of ``taxon`` to canonical Registry gene IDs.
 
     Unmapped non-empty features stay in ``mapping`` as ``UNRESOLVED:<source_id>`` when
     ``keep_unmapped=True`` (the default) so measured features are never dropped silently.
@@ -326,7 +326,7 @@ def map_features(
 
     index: dict[str, str] = {}
     for tid, term in reg.terms.items():
-        if term.get("taxon") and term["taxon"] != taxon:
+        if term.get("type") != "gene" or term.get("taxon") != taxon:
             continue
         index[tid.lower()] = tid
         index[term["name"].lower()] = tid
