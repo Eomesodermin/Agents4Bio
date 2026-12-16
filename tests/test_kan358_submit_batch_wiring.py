@@ -6,6 +6,7 @@ import base64
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -191,6 +192,8 @@ def _paper_files(
 def _setup_origin_and_checkout(tmp_path: Path) -> tuple[Path, Path]:
     origin = tmp_path / "origin.git"
     subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(origin)], check=True)
+    _git(origin, "config", "user.name", "Test Bot")
+    _git(origin, "config", "user.email", "user@example.org")
     checkout = tmp_path / "checkout"
     _init_repo_with_main(checkout)
     _git(checkout, "remote", "add", "origin", str(origin))
@@ -506,8 +509,29 @@ class _SubmitWiringAPI(gate.GitHubAPI):
         tree_sha = _git(self.origin, "rev-parse", f"{head_sha}^{{tree}}").strip()
         full_msg = f"{commit_title}\n\n{commit_message}".strip()
         proc = subprocess.run(
-            ["git", "-C", str(self.origin), "commit-tree", tree_sha, "-p", main_sha, "-F", "-"],
+            [
+                "git",
+                "-C",
+                str(self.origin),
+                "-c",
+                "user.name=Test Bot",
+                "-c",
+                "user.email=user@example.org",
+                "commit-tree",
+                tree_sha,
+                "-p",
+                main_sha,
+                "-F",
+                "-",
+            ],
             input=full_msg.encode("utf-8"),
+            env={
+                **os.environ,
+                "GIT_AUTHOR_NAME": "Test Bot",
+                "GIT_AUTHOR_EMAIL": "user@example.org",
+                "GIT_COMMITTER_NAME": "Test Bot",
+                "GIT_COMMITTER_EMAIL": "user@example.org",
+            },
             capture_output=True,
             check=True,
         )
