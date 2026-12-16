@@ -26,6 +26,7 @@ import urllib.parse
 import urllib.request
 
 from a4b._sqlite import sqlite3
+from a4b.concepts import _FORBIDDEN_CATEGORIES
 from a4b.map_sqlite import _runtime_forbidden_tokens
 from a4b.registry import (
     CURATED_SYNONYM_BLOCKLIST,
@@ -35,12 +36,10 @@ from a4b.registry import (
     validate_curated_synonyms_doc,
 )
 from a4b.term_proposals import (
-    DEFAULT_SPECIES_THRESHOLD,
     GENE_CURIE_PATTERNS,
     GENE_KINDS,
     GITHUB_API,
     MAJOR_MODEL_ORGANISM_TAXA,
-    MAJOR_MODEL_THRESHOLD,
     MAX_ISSUE_BODY_CHARS,
     MAX_ISSUE_PAGES,
     MAX_PROPOSALS_PER_ISSUE,
@@ -53,7 +52,6 @@ from a4b.term_proposals import (
     UPSTREAM_REPO,
     TermProposalError,
     _EXPLICIT_SECRET_RE,
-    _FORBIDDEN_CATEGORIES,
     _ambiguous_gene_matches,
     _exact_registry_matches,
     _github_headers,

@@ -27,10 +27,8 @@ if str(SRC_DIR) not in sys.path:
 
 from a4b.registry import Registry, find_repo_root, validate_curated_synonyms_doc  # noqa: E402
 from a4b.term_proposals import (  # noqa: E402
-    DEFAULT_SPECIES_THRESHOLD,
     GENE_KINDS,
     MAJOR_MODEL_ORGANISM_TAXA,
-    MAJOR_MODEL_THRESHOLD,
     PROPOSAL_TYPES,
     REGISTRY_TYPE_BY_KIND,
     UPSTREAM_REPO,

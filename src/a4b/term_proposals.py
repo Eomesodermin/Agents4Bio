@@ -193,7 +193,6 @@ _EXPLICIT_SECRET_RE = re.compile(
 _QUOTED_SNIPPET_RE = re.compile(
     r'"[^"\n]*\s+[^"\n]*"|\u201c[^\u201d\n]*\s+[^\u201d\n]*\u201d|"[^"\n]{12,}"|\u201c[^\u201d\n]{12,}\u201d'
 )
-_FORBIDDEN_CATEGORIES = frozenset({"Cc", "Cf", "Cs", "Co", "Zl", "Zp", "Cn"})
 _METADATA_BLOCK_RE = re.compile(r"<!--\s*a4b-term-proposal:v1\s*\n(.*?)\n\s*-->", re.DOTALL)
 _DEDUP_LINE_RE = re.compile(r"(?im)^dedup-key\s*:\s*(.+?)\s*$")
 _FORM_SECTION_RE = re.compile(r"^###\s+(.+?)\s*\n(.*?)(?=^###\s+|\Z)", re.MULTILINE | re.DOTALL)
