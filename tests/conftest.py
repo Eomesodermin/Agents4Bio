@@ -12,6 +12,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import time
 import urllib.request
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -30,7 +31,6 @@ OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 SYNTH_DISEASE = "MONDO:9999001"
 SYNTH_DISEASE_LABEL = "synthetic fixture condition A"
 HUMAN_TAXON = "NCBITaxon:9606"
-REAL_CORPUS_SUBSET_CAP = 25
 REAL_CORPUS_PINNED_PAPERS: tuple[str, ...] = (
     "PMC1034/PMC10348954",
     "PMC1072/PMC10724693",
@@ -53,10 +53,6 @@ REAL_CORPUS_PINNED_PAPERS: tuple[str, ...] = (
     "PMC7303/PMC7303179",
     "PMC7589/PMC7589977",
     "PMC9396/PMC9396789",
-    "PMC1239/PMC12391620",
-    "PMC1283/PMC12838133",
-    "PMC1366/PMC13669819",
-    "PMC1383/PMC13838634",
 )
 REAL_CORPUS_PINNED_DISEASES: tuple[str, ...] = (
     "MONDO:0001734",
@@ -566,108 +562,109 @@ def _stage_real_corpus_papers(
     source_root: Path,
     dest_root: Path,
     *,
-    cap: int = REAL_CORPUS_SUBSET_CAP,
+    pinned_papers: tuple[str, ...] = REAL_CORPUS_PINNED_PAPERS,
 ) -> int:
-    """Copy a deterministic pinned subset of <= cap papers into dest_root without scanning the full tree."""
-    selected: list[Path] = []
-    seen: set[Path] = set()
-    for rel in REAL_CORPUS_PINNED_PAPERS:
-        if len(selected) >= cap:
-            break
-        candidate = source_root / rel
-        if (candidate / "paper.yaml").is_file():
-            rel_path = Path(rel)
-            selected.append(rel_path)
-            seen.add(rel_path)
+    """Copy the exact pinned paper subset into dest_root without scanning source_root."""
+    if not pinned_papers:
+        raise ValueError("pinned_papers must not be empty")
+    if len(set(pinned_papers)) != len(pinned_papers):
+        raise ValueError("pinned_papers must not contain duplicates")
 
-    if len(selected) < cap:
-        for child in sorted(source_root.iterdir()):
-            if len(selected) >= cap:
-                break
-            if not child.is_dir():
-                continue
-            if (child / "paper.yaml").is_file():
-                rel_path = child.relative_to(source_root)
-                if rel_path not in seen:
-                    selected.append(rel_path)
-                    seen.add(rel_path)
-                continue
-            for grandchild in sorted(child.iterdir()):
-                if len(selected) >= cap:
-                    break
-                if grandchild.is_dir() and (grandchild / "paper.yaml").is_file():
-                    rel_path = grandchild.relative_to(source_root)
-                    if rel_path not in seen:
-                        selected.append(rel_path)
-                        seen.add(rel_path)
-
-    if not selected:
-        raise FileNotFoundError(f"no paper.yaml entries found under {source_root}")
+    missing = [rel for rel in pinned_papers if not (source_root / rel / "paper.yaml").is_file()]
+    if missing:
+        raise RuntimeError(
+            f"missing pinned real-corpus paper(s) under {source_root}: {', '.join(missing)}"
+        )
 
     dest_root.mkdir(parents=True, exist_ok=True)
-    for rel_path in selected:
-        shutil.copytree(source_root / rel_path, dest_root / rel_path)
-    return len(selected)
+    for rel in pinned_papers:
+        shutil.copytree(source_root / rel, dest_root / rel)
+    return len(pinned_papers)
 
 
-@pytest.fixture(scope="session")
-def real_corpus_site_bundle(
-    tmp_path_factory: pytest.TempPathFactory,
+def _select_real_corpus_diseases(
+    all_folders: list[str],
+    all_curies: list[str],
+    *,
+    pinned_diseases: tuple[str, ...] = REAL_CORPUS_PINNED_DISEASES,
+    full_corpus: bool = False,
+) -> list[tuple[str, str]]:
+    """Select all diseases in full-corpus mode or the exact pinned disease set."""
+    pairs = list(zip(all_folders, all_curies, strict=True))
+    if full_corpus:
+        return pairs
+    if not pinned_diseases:
+        raise ValueError("pinned_diseases must not be empty")
+    if len(set(pinned_diseases)) != len(pinned_diseases):
+        raise ValueError("pinned_diseases must not contain duplicates")
+    by_curie = {curie: folder for folder, curie in pairs}
+    missing = [curie for curie in pinned_diseases if curie not in by_curie]
+    if missing:
+        raise RuntimeError(f"missing pinned real-corpus disease(s): {', '.join(missing)}")
+    return [(by_curie[curie], curie) for curie in pinned_diseases]
+
+
+def _build_real_corpus_site_bundle(
+    base: Path,
     session_reg: "Registry",
+    *,
+    repo_root: Path = REPO_ROOT,
+    pinned_papers: tuple[str, ...] = REAL_CORPUS_PINNED_PAPERS,
+    pinned_diseases: tuple[str, ...] = REAL_CORPUS_PINNED_DISEASES,
 ) -> dict[str, Any]:
-    """Session-scoped read-only real-corpus export, map SQLite release, and static site build.
-
-    Shared across read-only real-corpus tests so a deterministic pinned subset (<= 25 papers) is
-    staged and exported once per worker session, keeping runtime O(1) as papers/ grows. Set
-    A4B_TEST_FULL_CORPUS=1 to opt into running the full corpus, or A4B_TEST_PAPERS_ROOT to point
-    at an alternate papers/ tree. Tests MUST treat the returned directories as strictly read-only.
-    """
+    """Build real-corpus views, site export, map SQLite release, and static site into base."""
     raw_papers_root = os.environ.get("A4B_TEST_PAPERS_ROOT", "").strip()
-    source_papers_root = Path(raw_papers_root) if raw_papers_root else (REPO_ROOT / "papers")
-    if not source_papers_root.is_dir() or not (REPO_ROOT / "imports" / "open_targets_open_core").is_dir():
+    source_papers_root = Path(raw_papers_root) if raw_papers_root else (repo_root / "papers")
+    if raw_papers_root and not source_papers_root.is_dir():
+        raise RuntimeError(f"A4B_TEST_PAPERS_ROOT does not exist: {source_papers_root}")
+    if not source_papers_root.is_dir() or not (repo_root / "imports" / "open_targets_open_core").is_dir():
         pytest.skip("real corpus papers/ or imports/open_targets_open_core/ not present")
-    if not (REPO_ROOT / "registry" / "build" / "registry_v1.sqlite").is_file():
+    if not (repo_root / "registry" / "build" / "registry_v1.sqlite").is_file():
         pytest.skip("registry_v1.sqlite not present")
 
     from a4b import compiler as a4b_compiler
     from a4b import diseases as a4b_diseases
     from a4b.site import export_site_data
 
-    if str(REPO_ROOT) not in sys.path:
-        sys.path.insert(0, str(REPO_ROOT))
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
     import web.build as web_build
 
+    t0 = time.perf_counter()
     full_corpus = os.environ.get("A4B_TEST_FULL_CORPUS", "").strip() == "1"
-    base = tmp_path_factory.mktemp("real_corpus_site_bundle")
     views_real = base / "views"
     exp_dir = base / "export"
     bundle_dir = base / "bundle"
     rel_dir = bundle_dir / "map"
     site_dir = bundle_dir / "site"
 
+    t_stage0 = time.perf_counter()
     if full_corpus:
         papers_dir = source_papers_root
         paper_count = sum(1 for _ in papers_dir.rglob("paper.yaml"))
     else:
         papers_dir = base / "papers"
-        paper_count = _stage_real_corpus_papers(source_papers_root, papers_dir)
+        paper_count = _stage_real_corpus_papers(source_papers_root, papers_dir, pinned_papers=pinned_papers)
+    stage_s = round(time.perf_counter() - t_stage0, 3)
 
-    all_folders = a4b_diseases.load_disease_folders(REPO_ROOT)
-    all_curies = a4b_diseases.load_disease_curies(REPO_ROOT)
-    if full_corpus:
-        selected_pairs = list(zip(all_folders, all_curies))
-    else:
-        pinned_diseases = set(REAL_CORPUS_PINNED_DISEASES)
-        selected_pairs = [(f, c) for f, c in zip(all_folders, all_curies) if c in pinned_diseases]
-        if not selected_pairs:
-            selected_pairs = list(zip(all_folders, all_curies))[:4]
+    all_folders = a4b_diseases.load_disease_folders(repo_root)
+    all_curies = a4b_diseases.load_disease_curies(repo_root)
+    selected_pairs = _select_real_corpus_diseases(
+        all_folders,
+        all_curies,
+        pinned_diseases=pinned_diseases,
+        full_corpus=full_corpus,
+    )
     folders = [f for f, _ in selected_pairs]
     curies = [c for _, c in selected_pairs]
 
-    src_dirs = [REPO_ROOT / "imports" / "open_targets_open_core" / d for d in folders]
+    t_views0 = time.perf_counter()
+    src_dirs = [repo_root / "imports" / "open_targets_open_core" / d for d in folders]
     a4b_compiler.materialize_open_core_views(src_dirs, views_real)
+    views_s = round(time.perf_counter() - t_views0, 3)
 
     skip_git = not full_corpus
+    t_export0 = time.perf_counter()
     summary = export_site_data(
         curies,
         papers_dir,
@@ -675,19 +672,23 @@ def real_corpus_site_bundle(
         exp_dir,
         reg=session_reg,
         release_dir=rel_dir,
-        repo_root=REPO_ROOT,
+        repo_root=repo_root,
         skip_git_history=skip_git,
     )
+    export_s = round(time.perf_counter() - t_export0, 3)
     built_at = str((summary.get("map_release") or {}).get("built_at") or "2026-12-08T12:00:00Z")
+    t_build0 = time.perf_counter()
     web_build.build_first_slice(
         exp_dir,
         site_dir,
-        repo_root=REPO_ROOT,
+        repo_root=repo_root,
         built_at=built_at,
         site_url="https://agents4bio.com",
         papers_root=papers_dir,
         skip_git_history=skip_git,
     )
+    build_s = round(time.perf_counter() - t_build0, 3)
+    total_s = round(time.perf_counter() - t0, 3)
     return {
         "views_dir": views_real,
         "exp_dir": exp_dir,
@@ -698,4 +699,31 @@ def real_corpus_site_bundle(
         "paper_count": paper_count,
         "built_at": built_at,
         "summary": summary,
+        "full_corpus": full_corpus,
+        "skip_git_history": skip_git,
+        "timings_s": {
+            "stage_s": stage_s,
+            "views_s": views_s,
+            "export_s": export_s,
+            "build_s": build_s,
+            "total_s": total_s,
+        },
     }
+
+
+@pytest.fixture(scope="session")
+def real_corpus_site_bundle(
+    tmp_path_factory: pytest.TempPathFactory,
+    session_reg: "Registry",
+) -> dict[str, Any]:
+    """Session-scoped read-only real-corpus export, map SQLite release, and static site build.
+
+    Shared across read-only real-corpus tests so a deterministic pinned subset (21 papers, 4 diseases)
+    is staged and exported once per worker session without scanning papers/, keeping staging O(1) as
+    papers/ grows. Set A4B_TEST_FULL_CORPUS=1 to opt into running the full corpus (with
+    skip_git_history=False), or A4B_TEST_PAPERS_ROOT to point at an alternate papers/ tree. Returns
+    per-phase timing telemetry in ``timings_s``. Tests MUST treat the returned directories as strictly
+    read-only.
+    """
+    base = tmp_path_factory.mktemp("real_corpus_site_bundle")
+    return _build_real_corpus_site_bundle(base, session_reg)
