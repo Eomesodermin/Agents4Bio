@@ -1,0 +1,15 @@
+schema_version: '0.1'
+dataset_id: GSE325186
+samples:
+  source: samples.tsv
+  sample_id_column: sample_id
+  replicate_unit_column: replicate_unit_id
+  matrix_column: matrix_column
+matrix:
+  source: GSE325186_Term.txt.gz
+  format: tsv
+  layout: wide_matrix
+  feature_column: Symbol
+  feature_id:
+    duplicate_feature_policy: sum
+    map_to_registry: true

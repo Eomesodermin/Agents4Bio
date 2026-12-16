@@ -1,0 +1,26 @@
+schema_version: '0.1'
+dataset_id: GSE331101
+samples:
+  source: samples.tsv
+  sample_id_column: sample_id
+  replicate_unit_column: replicate_unit_id
+  matrix_column: matrix_column
+matrix:
+  source: GSE331101_gene_counts_All_samples.txt.gz
+  format: tsv
+  layout: wide_matrix
+  feature_column: gene_id
+  drop_columns:
+  - gene_name
+  - gene_chr
+  - gene_start
+  - gene_end
+  - gene_strand
+  - gene_length
+  - gene_biotype
+  - gene_description
+  - tf_family
+  feature_id:
+    strip_ensembl_version: true
+    duplicate_feature_policy: error
+    map_to_registry: true

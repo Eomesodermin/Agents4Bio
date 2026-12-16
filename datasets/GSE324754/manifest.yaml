@@ -1,0 +1,23 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE324754
+taxon: NCBITaxon:10090
+modality: OBI:0001271
+declared_scale: raw_counts
+unit_of_replication: independent_culture
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 10
+dataset_spec: dataset_spec.yaml
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: 01597d99015e54f9330fbf3de6b627fee6ca4343185741f5d25b4fc7af0ecf85
+  bytes: 486
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE324nnn/GSE324754/suppl/GSE324754_all_samples_counts.txt.gz
+  local_name: GSE324754_all_samples_counts.txt.gz
+  sha256: b6b18770de83ef4557ec74ac557e28fbdaf322e5275b98c0d52e70d16e8822a7
+  bytes: 2853165
+exclusions: []
+positive_controls: []

@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE325186.intervillous_vs_decidua
+dataset_id: GSE325186
+question_title: How does gene expression differ between paired human term placenta
+  intervillous and decidua compartments?
+variable:
+  kind: tissue_comparison
+  target: UNRESOLVED:placenta_compartment
+  method: Within-donor paired RNA-seq of intervillous vs decidua human term placenta
+    (n=10 donors)
+variable_type: two_group
+group_column: tissue_compartment
+case_value: intervillous
+reference_value: decidua
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  anatomy: UBERON:0001987
+  model_system: human_in_vivo

@@ -1,0 +1,23 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE310564
+taxon: NCBITaxon:10090
+modality: OBI:0001271
+declared_scale: raw_counts
+unit_of_replication: animal
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 18
+dataset_spec: dataset_spec.yaml
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: 0bbeefbc484e44b2bee6e86ee0013b6afe45b24d96b441810f97bfb8dd23f695
+  bytes: 1026
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE310nnn/GSE310564/suppl/GSE310564_Raw_Counts.txt.gz
+  local_name: GSE310564_Raw_Counts.txt.gz
+  sha256: 5f228315d449dda44ce4113b9ecf95872132f859648b15091709449cc6a984ec
+  bytes: 831469
+exclusions: []
+positive_controls: []

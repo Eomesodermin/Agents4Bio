@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE20571.cachexia_vs_weight_stable_adipose
+dataset_id: GSE20571
+question_title: How does cancer cachexia alter subcutaneous adipose tissue gene expression
+  in gastrointestinal cancer patients?
+variable:
+  kind: disease
+  target: UNRESOLVED:cancer_cachexia
+  method: Subcutaneous adipose tissue microarray comparing cachexia (n=13) vs weight-stable
+    controls (n=14)
+variable_type: two_group
+group_column: nutritional_status
+case_value: cachexia
+reference_value: weight_stable_control
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  anatomy: UBERON:0001013
+  model_system: human_in_vivo

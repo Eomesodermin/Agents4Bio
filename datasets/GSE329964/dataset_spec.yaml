@@ -1,0 +1,15 @@
+schema_version: '0.1'
+dataset_id: GSE329964
+samples:
+  source: samples.tsv
+  sample_id_column: sample_id
+  replicate_unit_column: replicate_unit_id
+  matrix_column: matrix_column
+matrix:
+  source: GSE329964_gene_counts.csv.gz
+  format: csv
+  layout: wide_matrix
+  feature_column: id
+  feature_id:
+    duplicate_feature_policy: sum
+    map_to_registry: true

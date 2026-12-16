@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE147607.tdp43_kd_vs_ctrl_somatodendritic
+dataset_id: GSE147607
+question_title: How does Tardbp (Tdp-43) knockdown alter the somatodendritic transcriptome
+  of primary mouse motoneurons?
+variable:
+  kind: knockdown
+  target: ENSMUSG00000041459
+  method: Lentiviral Tardbp knockdown (n=6) vs GFP control (n=4) in somatodendritic
+    compartment of primary mouse motoneurons
+variable_type: two_group
+group_column: condition
+case_value: Tdp43_KD_somatodendritic
+reference_value: GFP_somatodendritic
+dropped_covariates:
+  sex: 'not_measured: primary embryonic culture sex not reported'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: independent_culture
+context:
+  taxon: NCBITaxon:10090
+  cell_type: CL:0000100
+  model_system: animal_primary_ex_vivo

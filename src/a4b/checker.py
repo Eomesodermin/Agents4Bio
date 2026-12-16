@@ -76,6 +76,7 @@ from a4b.dataset_spec import (
     DATASET_SPEC_FILENAME,
     DatasetSpecError,
     EXCLUSIONS_FILENAME,
+    _build_samples_df,
     execute_dataset_spec,
     is_declarative_dataset_dir,
     load_dataset_spec,
@@ -2748,12 +2749,39 @@ def load_dataset_docs(ddir: Path, root: Path) -> tuple[dict[str, Any], list[dict
                 contrast_errors.append(f"{cf.name}: dataset_id '{cdoc['dataset_id']}' differs from manifest.yaml dataset_id '{ds_id}'")
             if cdoc["contrast_id"] != f"{ds_id}.{cf.stem}":
                 contrast_errors.append(f"{cf.name}: contrast_id '{cdoc['contrast_id']}' must be '{ds_id}.{cf.stem}' (dataset_id, a dot, the file name)")
+            if cdoc.get("unit_of_replication") != manifest.get("unit_of_replication"):
+                contrast_errors.append(
+                    f"{cf.name}: unit_of_replication '{cdoc.get('unit_of_replication')}' differs from "
+                    f"manifest.yaml unit_of_replication '{manifest.get('unit_of_replication')}'"
+                )
             contrast_errors.extend(
                 _validate_contrast_group_ids(cdoc, ds_id, cf.name, check_prefix=not folder_mismatch)
             )
         errors.extend(contrast_errors)
         contrast_docs.append(cdoc)
     return manifest, contrast_docs, errors
+
+
+def _validate_static_contrast_arms(
+    contrast_docs: list[dict[str, Any]],
+    samples_df: pd.DataFrame,
+    errors: list[str],
+) -> None:
+    """Verify two-group and survival contrast group columns and arm values exist in `samples_df`."""
+    for cdoc in contrast_docs:
+        vtype = cdoc.get("variable_type", "two_group")
+        if vtype not in ("two_group", "survival"):
+            continue
+        cid = cdoc["contrast_id"]
+        gcol = cdoc["group_column"]
+        if gcol not in samples_df.columns:
+            errors.append(f"Contrast '{cid}' references missing group_column '{gcol}'")
+            continue
+        col_vals = samples_df[gcol].astype(str)
+        for arm in ("case_value", "reference_value"):
+            arm_val = cdoc.get(arm)
+            if isinstance(arm_val, str) and arm_val and not (col_vals == arm_val).any():
+                errors.append(f"Contrast '{cid}': {arm} '{arm_val}' matches no sample in column '{gcol}'")
 
 
 def _verify_manifest_sources_on_disk(
@@ -2922,12 +2950,13 @@ def check_dataset_dir(
                 errors.append(f"ROUTE_C[{path_label}]: {exc}")
         if parse_py.exists() or parse_py.is_symlink():
             errors.append("ROUTE_C: Route C dataset must not contain parse.py (untrusted contributor code is forbidden)")
+        rc_samples_df: pd.DataFrame | None = None
         if not errors:
             from a4b.route_c import RouteCError, _load_samples_tsv
 
             rc_spec = manifest["route_c"]
             try:
-                _load_samples_tsv(
+                rc_samples_df, _ = _load_samples_tsv(
                     ddir,
                     rc_spec.get("samples_file", "samples.tsv"),
                     provider=rc_spec["provider"],
@@ -3020,6 +3049,8 @@ def check_dataset_dir(
                         )
                     else:
                         errors.append(f"Missing Route C resource file: {local_rel}")
+        if not errors and rc_samples_df is not None:
+            _validate_static_contrast_arms(contrast_docs, rc_samples_df, errors)
         if errors or static_only or not extract_route_c:
             mode = "route_c_static" if (static_only or not extract_route_c) else "failed_pre_exec"
             _report_unresolved(unresolved, not_run, flags)
@@ -3062,6 +3093,26 @@ def check_dataset_dir(
             else:
                 remove_unmapped_features_csv(out_path)
         return res, tables
+
+    if is_declarative and not errors:
+        spec_static, _ = load_dataset_spec(ddir, manifest, root)
+        s_src_name = (spec_static.get("samples") or {}).get("source")
+        s_src_entry = next(
+            (s for s in manifest.get("sources", []) if s.get("local_name") == s_src_name),
+            None,
+        )
+        if (
+            s_src_entry is not None
+            and s_src_entry.get("kind") == "contributor_sample_sheet"
+            and (ddir / s_src_name).is_file()
+            and not (ddir / s_src_name).is_symlink()
+        ):
+            try:
+                samples_df_static, _, _ = _build_samples_df(ddir, manifest, spec_static)
+            except (DatasetSpecError, OSError, ValueError) as exc:
+                errors.append(f"Declarative {DATASET_SPEC_FILENAME} samples check failed: {exc}")
+            else:
+                _validate_static_contrast_arms(contrast_docs, samples_df_static, errors)
 
     should_execute = (not static_only) if is_declarative else execute_untrusted
     if errors or not should_execute:

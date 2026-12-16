@@ -1,0 +1,28 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE260619
+taxon: NCBITaxon:9606
+modality: OBI:0001271
+declared_scale: raw_counts
+unit_of_replication: donor
+replicate_unit_evidence: repository_metadata
+sex_evidence: repository_metadata
+expected_sample_count: 24
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: 270115c2f2724133f22f31a012451085fda0b080a2c22e34738c26b8a26fba0f
+  bytes: 1201
+route_c:
+  provider: recount3
+  study_accession: SRP492666
+  release: '2024-05-08'
+  species: NCBITaxon:9606
+  licence: CC BY 4.0
+  samples_file: samples.tsv
+  source_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/66/SRP492666/sra.gene_sums.SRP492666.G026.gz
+  sha256: d7eadf916b651433bc992534f2a30d2b694d4af427b4815138e9f0d2835d8e14
+  bytes: 879370
+exclusions: []
+positive_controls: []

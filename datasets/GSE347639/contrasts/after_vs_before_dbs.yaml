@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE347639.after_vs_before_dbs
+dataset_id: GSE347639
+question_title: How does 3-month deep brain stimulation (DBS) alter peripheral whole
+  blood gene expression in Parkinson's disease?
+variable:
+  kind: clinical_intervention
+  target: UNRESOLVED:deep_brain_stimulation
+  method: Within-patient paired peripheral whole blood RNA-seq before vs 3 months
+    after DBS
+variable_type: two_group
+group_column: timepoint
+case_value: after_dbs
+reference_value: before_dbs
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  anatomy: UBERON:0000178
+  model_system: human_in_vivo

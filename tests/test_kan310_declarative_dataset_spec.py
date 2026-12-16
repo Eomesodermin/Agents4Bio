@@ -1860,3 +1860,177 @@ def test_merge_worker_batch_transitions_records_dataset_id(tmp_path: Path) -> No
         strict_base_match=False,
     )
     assert st2 == "skipped" and skip2 is not None and skip2["reason"] == "stale_base"
+
+
+def test_probe_map_geo_platform_annot_and_numeric_transform(tmp_path: Path) -> None:
+    ds = tmp_path / "datasets" / "GSE_PROBE_01"
+    (ds / "contrasts").mkdir(parents=True)
+    (ds / "fixtures").mkdir(parents=True)
+
+    (ds / "samples.tsv").write_text(
+        "sample_id\tdonor\tarm\n"
+        "GSM1\tD1\tcase\n"
+        "GSM2\tD2\tcase\n"
+        "GSM3\tD3\tcase\n"
+        "GSM4\tD4\tctrl\n"
+        "GSM5\tD5\tctrl\n"
+        "GSM6\tD6\tctrl\n",
+        encoding="utf-8",
+    )
+
+    # Linear microarray intensities (strictly > 0) for log2 transform + duplicate gene averaging
+    geo_txt = (
+        '!Series_title\t"Synthetic Microarray Series"\n'
+        '!Sample_geo_accession\t"GSM1"\t"GSM2"\t"GSM3"\t"GSM4"\t"GSM5"\t"GSM6"\n'
+        "!series_matrix_table_begin\n"
+        '"ID_REF"\t"GSM1"\t"GSM2"\t"GSM3"\t"GSM4"\t"GSM5"\t"GSM6"\n'
+        '"1053_at"\t16.0\t16.0\t16.0\t4.0\t4.0\t4.0\n'
+        '"1054_at"\t64.0\t64.0\t64.0\t4.0\t4.0\t4.0\n'
+        '"117_at"\t8.0\t8.0\t8.0\t8.0\t8.0\t8.0\n'
+        '"1007_s_at"\t32.0\t32.0\t32.0\t32.0\t32.0\t32.0\n'
+        '"999_unmapped"\t10.0\t10.0\t10.0\t10.0\t10.0\t10.0\n'
+        "!series_matrix_table_end\n"
+    )
+    geo_bytes = gzip.compress(geo_txt.encode("utf-8"))
+    (ds / "fixtures" / "GSE_PROBE_01_series_matrix.txt.gz").write_bytes(geo_bytes)
+
+    # Include an odd quote in Gene title (real GEO .annot behavior), /// multi-target, and blank Gene ID
+    gpl_txt = (
+        "^PLATFORM = GPL9999\n"
+        "!platform_table_begin\n"
+        "ID\tGene title\tGene symbol\tGene ID\n"
+        '1053_at\ttumor protein p53 "form a\tTP53\t7157\n'
+        "1054_at\ttumor protein p53\tTP53\t7157\n"
+        "117_at\tepidermal growth factor receptor\tEGFR\t1956\n"
+        "1007_s_at\tMIR4640///DDR1\tMIR4640///DDR1\t100616237///780\n"
+        "999_unmapped\t\t\t\n"
+        "!platform_table_end\n"
+    )
+    gpl_bytes = gzip.compress(gpl_txt.encode("utf-8"))
+    (ds / "fixtures" / "GPL9999.annot.gz").write_bytes(gpl_bytes)
+
+    s_bytes = (ds / "samples.tsv").read_bytes()
+    manifest = {
+        "schema_version": "0.1",
+        "registry_version": "2026.12.ensembl-verified-v0.2",
+        "dataset_id": "GSE_PROBE_01",
+        "taxon": "NCBITaxon:9606",
+        "modality": "EFO:0002768",
+        "declared_scale": "log2_intensity",
+        "unit_of_replication": "donor",
+        "replicate_unit_evidence": "repository_metadata",
+        "expected_sample_count": 6,
+        "sources": [
+            {"kind": "contributor_sample_sheet", "url": None, "local_name": "samples.tsv", "sha256": _sha256_bytes(s_bytes), "bytes": len(s_bytes)},
+            {"kind": "remote_file", "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE_PROBE_01_series_matrix.txt.gz", "local_name": "GSE_PROBE_01_series_matrix.txt.gz", "sha256": _sha256_bytes(geo_bytes), "bytes": len(geo_bytes), "licence": "NCBI-GEO"},
+            {"kind": "remote_file", "url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL9999.annot.gz", "local_name": "GPL9999.annot.gz", "sha256": _sha256_bytes(gpl_bytes), "bytes": len(gpl_bytes), "licence": "NCBI-GEO"},
+        ],
+        "dataset_spec": "dataset_spec.yaml",
+    }
+    _write_yaml(ds / "manifest.yaml", manifest)
+    spec = {
+        "schema_version": "0.1",
+        "dataset_id": "GSE_PROBE_01",
+        "samples": {"source": "samples.tsv", "sample_id_column": "sample_id", "replicate_unit_column": "donor"},
+        "matrix": {
+            "source": "GSE_PROBE_01_series_matrix.txt.gz",
+            "format": "geo_series_matrix",
+            "numeric": {"transform": "log2"},
+            "feature_id": {
+                "probe_map": {
+                    "source": "GPL9999.annot.gz",
+                    "format": "geo_platform_annot",
+                    "probe_column": "ID",
+                    "target_column": "Gene ID",
+                    "multi_target_delimiter": "///",
+                    "multi_target_policy": "drop_ambiguous",
+                    "unmapped_probe_policy": "drop",
+                    "target_prefix": "NCBIGene:",
+                },
+                "duplicate_feature_policy": "mean",
+                "map_to_registry": True,
+            },
+        },
+    }
+    _write_yaml(ds / "dataset_spec.yaml", spec)
+    _write_yaml(
+        ds / "contrasts" / "case_vs_ctrl.yaml",
+        {
+            "schema_version": "0.1",
+            "contrast_id": "GSE_PROBE_01.case_vs_ctrl",
+            "dataset_id": "GSE_PROBE_01",
+            "question_title": "Probe map and log2 transform test",
+            "variable": {"kind": "disease"},
+            "variable_type": "two_group",
+            "group_column": "arm",
+            "case_value": "case",
+            "reference_value": "ctrl",
+            "unit_of_replication": "donor",
+            "context": {"taxon": "NCBITaxon:9606"},
+        },
+    )
+
+    tables_dir = tmp_path / "probe_tables"
+    rec = checker.parse_dataset_to_tables(ds, tables_dir, repo_root=REPO_ROOT)
+    assert rec["n_exclusions"] == 2
+    excl_rows = list(csv.DictReader((tables_dir / "exclusions.csv").open(encoding="utf-8")))
+    reasons = {r["id"]: r["reason"] for r in excl_rows}
+    assert reasons == {"1007_s_at": "ambiguous_multi_target_probe", "999_unmapped": "unmapped_probe"}
+
+    res, loaded = checker.check_dataset_dir(ds, repo_root=REPO_ROOT)
+    assert res.passed, res.hard_errors
+    assert loaded is not None
+    _, mat_df = loaded
+    assert list(mat_df.index) == ["ENSG00000141510", "ENSG00000146648"]
+    # TP53 has two probes: log2(16)=4 and log2(64)=6 -> mean 5.0 in case; log2(4)=2 -> 2.0 in ctrl
+    assert mat_df.loc["ENSG00000141510", "GSM1"] == pytest.approx(5.0)
+    assert mat_df.loc["ENSG00000141510", "GSM4"] == pytest.approx(2.0)
+    assert mat_df.loc["ENSG00000146648", "GSM1"] == pytest.approx(3.0)
+
+    # Error policies: multi_target_policy=error and unmapped_probe_policy=error refuse loudly
+    spec_err = yaml.safe_load((ds / "dataset_spec.yaml").read_text(encoding="utf-8"))
+    spec_err["matrix"]["feature_id"]["probe_map"]["multi_target_policy"] = "error"
+    _write_yaml(ds / "dataset_spec.yaml", spec_err)
+    with pytest.raises(DatasetSpecError, match="Ambiguous multi-target"):
+        execute_dataset_spec(ds, ds / "fixtures", manifest, repo_root=REPO_ROOT)
+
+    spec_err["matrix"]["feature_id"]["probe_map"]["multi_target_policy"] = "drop_ambiguous"
+    spec_err["matrix"]["feature_id"]["probe_map"]["unmapped_probe_policy"] = "error"
+    _write_yaml(ds / "dataset_spec.yaml", spec_err)
+    with pytest.raises(DatasetSpecError, match="Unmapped probe"):
+        execute_dataset_spec(ds, ds / "fixtures", manifest, repo_root=REPO_ROOT)
+
+    # Unpinned / undeclared probe_map.source refused loudly
+    spec_unpinned = yaml.safe_load((ds / "dataset_spec.yaml").read_text(encoding="utf-8"))
+    spec_unpinned["matrix"]["feature_id"]["probe_map"]["source"] = "undeclared.annot.gz"
+    _write_yaml(ds / "dataset_spec.yaml", spec_unpinned)
+    res_unp, _ = checker.check_dataset_dir(ds, repo_root=REPO_ROOT, static_only=True)
+    assert not res_unp.passed and any("not declared" in e for e in res_unp.hard_errors)
+
+    # Missing !platform_table_begin / !platform_table_end markers refused loudly
+    _write_yaml(ds / "dataset_spec.yaml", spec)
+    bad_gpl = gzip.compress(b"ID\tGene ID\n1053_at\t7157\n")
+    (ds / "fixtures" / "GPL9999.annot.gz").write_bytes(bad_gpl)
+    manifest["sources"][2]["sha256"] = _sha256_bytes(bad_gpl)
+    manifest["sources"][2]["bytes"] = len(bad_gpl)
+    _write_yaml(ds / "manifest.yaml", manifest)
+    with pytest.raises(DatasetSpecError, match="platform_table_begin"):
+        execute_dataset_spec(ds, ds / "fixtures", manifest, repo_root=REPO_ROOT)
+
+    # Non-positive value refused under numeric.transform=log2, allowed under log2p1 (refusing negative)
+    (ds / "fixtures" / "GPL9999.annot.gz").write_bytes(gpl_bytes)
+    manifest["sources"][2]["sha256"] = _sha256_bytes(gpl_bytes)
+    manifest["sources"][2]["bytes"] = len(gpl_bytes)
+    zero_geo = gzip.compress(geo_txt.replace("16.0", "0.0", 1).encode("utf-8"))
+    (ds / "fixtures" / "GSE_PROBE_01_series_matrix.txt.gz").write_bytes(zero_geo)
+    manifest["sources"][1]["sha256"] = _sha256_bytes(zero_geo)
+    manifest["sources"][1]["bytes"] = len(zero_geo)
+    _write_yaml(ds / "manifest.yaml", manifest)
+    with pytest.raises(DatasetSpecError, match="non-positive"):
+        execute_dataset_spec(ds, ds / "fixtures", manifest, repo_root=REPO_ROOT)
+
+    spec_p1 = yaml.safe_load((ds / "dataset_spec.yaml").read_text(encoding="utf-8"))
+    spec_p1["matrix"]["numeric"]["transform"] = "log2p1"
+    _write_yaml(ds / "dataset_spec.yaml", spec_p1)
+    _, mat_p1, _ = execute_dataset_spec(ds, ds / "fixtures", manifest, repo_root=REPO_ROOT)
+    assert mat_p1.loc["ENSG00000146648", "GSM1"] == pytest.approx(np.log2(9.0))

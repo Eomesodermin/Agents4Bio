@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE329964.ah_vs_hc
+dataset_id: GSE329964
+question_title: How does pediatric adenoid hypertrophy alter nasopharyngeal swab gene
+  expression relative to healthy controls?
+variable:
+  kind: disease
+  target: UNRESOLVED:adenoid_hypertrophy
+  method: Nasopharyngeal swab bulk RNA-seq comparing adenoid hypertrophy (n=10) vs
+    healthy controls (n=6)
+variable_type: two_group
+group_column: disease_state
+case_value: adenoid_hypertrophy
+reference_value: healthy_control
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  anatomy: UBERON:0001728
+  model_system: human_in_vivo

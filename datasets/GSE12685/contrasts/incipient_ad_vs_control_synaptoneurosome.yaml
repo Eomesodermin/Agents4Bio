@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE12685.incipient_ad_vs_control_synaptoneurosome
+dataset_id: GSE12685
+question_title: How does incipient Alzheimer's disease alter frontal cortex synaptoneurosome
+  gene expression?
+variable:
+  kind: disease
+  target: UNRESOLVED:incipient_alzheimers_disease
+  method: Prefrontal cortex synaptoneurosome microarray comparing incipient AD (n=6)
+    vs normal controls (n=8)
+variable_type: two_group
+group_column: disease_state
+case_value: incipient_AD
+reference_value: control
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  anatomy: UBERON:0000955
+  model_system: human_in_vivo

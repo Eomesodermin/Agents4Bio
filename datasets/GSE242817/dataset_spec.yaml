@@ -1,0 +1,18 @@
+schema_version: '0.1'
+dataset_id: GSE242817
+samples:
+  source: samples.tsv
+  sample_id_column: sample_id
+  replicate_unit_column: replicate_unit_id
+  matrix_column: matrix_column
+matrix:
+  source: GSE242817_DESeq2_NormCounts_CD4.csv.gz
+  format: csv
+  layout: wide_matrix
+  feature_column: ensembl_gene_id
+  drop_columns:
+  - external_gene_name
+  feature_id:
+    strip_ensembl_version: true
+    duplicate_feature_policy: error
+    map_to_registry: true

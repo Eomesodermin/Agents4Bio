@@ -1,0 +1,22 @@
+schema_version: '0.1'
+contrast_id: GSE13205.sepsis_vs_control_muscle
+dataset_id: GSE13205
+question_title: How does sepsis-induced multiple organ failure alter human vastus
+  lateralis skeletal muscle gene expression?
+variable:
+  kind: disease
+  target: UNRESOLVED:sepsis_multiple_organ_failure
+  method: Human vastus lateralis skeletal muscle microarray comparing ICU septic patients
+    (n=13) vs controls (n=8)
+variable_type: two_group
+group_column: condition
+case_value: septic
+reference_value: control
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  anatomy: UBERON:0001134
+  model_system: human_in_vivo

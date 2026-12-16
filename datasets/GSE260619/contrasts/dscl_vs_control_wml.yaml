@@ -1,0 +1,23 @@
+schema_version: '0.1'
+contrast_id: GSE260619.dscl_vs_control_wml
+dataset_id: GSE260619
+question_title: How does microglial gene expression differ in deep subcortical white
+  matter lesions (DSCL) vs control white matter?
+variable:
+  kind: disease
+  target: UNRESOLVED:deep_subcortical_white_matter_lesion
+  method: Laser-capture microdissected brain microglia comparing DSCL cases (n=4,
+    8 SRA runs) vs control WML (n=4, 8 SRA runs)
+variable_type: two_group
+group_column: lesion_group
+case_value: DSCL
+reference_value: Control_WML
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  anatomy: UBERON:0000955
+  cell_type: CL:0000129
+  model_system: human_in_vivo

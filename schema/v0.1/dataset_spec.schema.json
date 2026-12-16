@@ -93,7 +93,8 @@
               "type": "array",
               "items": { "type": "string" }
             },
-            "non_numeric_policy": { "enum": ["error"] }
+            "non_numeric_policy": { "enum": ["error"] },
+            "transform": { "enum": ["none", "log2", "log2p1"] }
           }
         },
         "feature_id": {
@@ -120,7 +121,24 @@
             "map_to_registry": { "type": "boolean" },
             "drop_blank_feature": { "type": "boolean" },
             "excel_date_policy": { "enum": ["error", "exclude"] },
-            "duplicate_feature_policy": { "enum": ["error", "drop_shared", "sum", "mean", "keep_first"] }
+            "duplicate_feature_policy": { "enum": ["error", "drop_shared", "sum", "mean", "keep_first"] },
+            "probe_map": {
+              "type": "object",
+              "required": ["source", "format", "probe_column", "target_column"],
+              "additionalProperties": false,
+              "properties": {
+                "source": { "type": "string", "minLength": 1 },
+                "format": { "enum": ["geo_platform_annot", "tsv", "csv"] },
+                "probe_column": { "type": "string", "minLength": 1 },
+                "target_column": { "type": "string", "minLength": 1 },
+                "multi_target_delimiter": { "type": "string", "minLength": 1, "maxLength": 16 },
+                "multi_target_policy": { "enum": ["error", "drop_ambiguous"] },
+                "unmapped_probe_policy": { "enum": ["error", "drop"] },
+                "target_prefix": { "type": "string", "minLength": 1, "maxLength": 32 },
+                "encoding": { "enum": ["utf-8", "utf-8-sig", "latin-1", "cp1252", "ascii"] },
+                "compression": { "enum": ["auto", "none", "gzip"] }
+              }
+            }
           }
         }
       },

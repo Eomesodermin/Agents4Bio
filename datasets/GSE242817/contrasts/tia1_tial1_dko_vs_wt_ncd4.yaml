@@ -1,0 +1,25 @@
+schema_version: '0.1'
+contrast_id: GSE242817.tia1_tial1_dko_vs_wt_ncd4
+dataset_id: GSE242817
+question_title: How does Tia1/Tial1 double knockout alter splenic naive CD4+ T cell
+  gene expression?
+variable:
+  kind: knockout
+  target: ENSMUSG00000071337
+  method: CD4-Cre Tia1fl/fl Tial1fl/fl double knockout vs Tia1fl/fl Tial1fl/fl control
+    splenic naive CD4 T cells
+variable_type: two_group
+group_column: group
+case_value: nCD4_KO
+reference_value: nCD4_WT
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: animal
+context:
+  taxon: NCBITaxon:10090
+  anatomy: UBERON:0002106
+  cell_type: CL:0000895
+  model_system: animal_primary_ex_vivo

@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE781.rcc_vs_normal_kidney
+dataset_id: GSE781
+question_title: How does renal clear cell carcinoma differ in gene expression from
+  matched normal human kidney?
+variable:
+  kind: disease
+  target: UNRESOLVED:renal_clear_cell_carcinoma
+  method: Affymetrix U133A microarray of renal clear cell carcinoma (n=9) vs normal
+    kidney (n=8) adjusted for patient
+variable_type: two_group
+group_column: tissue_status
+case_value: renal_cell_carcinoma
+reference_value: normal_kidney
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata; paired patient batch present'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  anatomy: UBERON:0002113
+  model_system: human_in_vivo

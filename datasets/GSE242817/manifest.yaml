@@ -1,0 +1,23 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE242817
+taxon: NCBITaxon:10090
+modality: OBI:0001271
+declared_scale: normalized_counts
+unit_of_replication: animal
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 12
+dataset_spec: dataset_spec.yaml
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: 95e930d28db571b22972ac49015234c8bb3b3f2e131c213d04ecd4dcf55fae4e
+  bytes: 588
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE242nnn/GSE242817/suppl/GSE242817_DESeq2_NormCounts_CD4.csv.gz
+  local_name: GSE242817_DESeq2_NormCounts_CD4.csv.gz
+  sha256: 71041146238e41e87695c10b025c6d2bc66480387c275f1bed78e3764bdc6111
+  bytes: 2081318
+exclusions: []
+positive_controls: []

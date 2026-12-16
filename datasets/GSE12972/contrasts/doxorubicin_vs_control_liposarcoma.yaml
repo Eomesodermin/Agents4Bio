@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE12972.doxorubicin_vs_control_liposarcoma
+dataset_id: GSE12972
+question_title: How does in vitro doxorubicin treatment alter gene expression in paired
+  primary human liposarcoma cultures?
+variable:
+  kind: chemical
+  target: UNRESOLVED:doxorubicin
+  method: Paired primary human liposarcoma cultures treated with doxorubicin vs untreated
+    control (n=19 patients)
+variable_type: two_group
+group_column: treatment
+case_value: doxorubicin
+reference_value: control
+dropped_covariates:
+  sex: 'not_measured: sex reported in GEO is nested in paired patient batch (collinear
+    with batch)'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  model_system: human_primary_ex_vivo

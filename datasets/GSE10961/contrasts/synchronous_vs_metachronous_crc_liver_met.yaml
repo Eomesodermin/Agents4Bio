@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE10961.synchronous_vs_metachronous_crc_liver_met
+dataset_id: GSE10961
+question_title: How does gene expression differ between synchronous and metachronous
+  colorectal cancer liver metastases?
+variable:
+  kind: disease_subtype
+  target: UNRESOLVED:colorectal_liver_metastasis_timing
+  method: Microarray profiling of synchronous (n=10) vs metachronous (n=8) colorectal
+    liver metastases
+variable_type: two_group
+group_column: metastasis_timing
+case_value: synchronous
+reference_value: metachronous
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  anatomy: UBERON:0002107
+  model_system: human_in_vivo

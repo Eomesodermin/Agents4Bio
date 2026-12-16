@@ -1,0 +1,23 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE329964
+taxon: NCBITaxon:9606
+modality: OBI:0001271
+declared_scale: raw_counts
+unit_of_replication: donor
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 25
+dataset_spec: dataset_spec.yaml
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: b06a097c9afa2d8c1164b8a85cfbfec1e7827823569155270d6b627a7158eafd
+  bytes: 1389
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE329nnn/GSE329964/suppl/GSE329964_gene_counts.csv.gz
+  local_name: GSE329964_gene_counts.csv.gz
+  sha256: 30fe24a6c3695d327ea7b181b3cb7ecd4c06e30ae9b12d2dd2a904fdcb198804
+  bytes: 1051237
+exclusions: []
+positive_controls: []

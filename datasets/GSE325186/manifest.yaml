@@ -1,0 +1,23 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE325186
+taxon: NCBITaxon:9606
+modality: OBI:0001271
+declared_scale: raw_counts
+unit_of_replication: donor
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 20
+dataset_spec: dataset_spec.yaml
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: 90a44b550195a68cd8828eda870f4b122bc80cb116bfeb0bc7f1813782da1406
+  bytes: 927
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE325nnn/GSE325186/suppl/GSE325186_Term.txt.gz
+  local_name: GSE325186_Term.txt.gz
+  sha256: de1dd47fcb133e60fbf3bd34569755ed32c142f0c23171255279f866d73a9465
+  bytes: 974532
+exclusions: []
+positive_controls: []

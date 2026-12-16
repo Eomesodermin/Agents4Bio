@@ -1,0 +1,32 @@
+# Sex is included as reported in GEO metadata (note: GSM185535 / OA_patient115 is annotated female in GEO with elevated Y-marker probe signal).
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE7669
+taxon: NCBITaxon:9606
+modality: EFO:0002768
+declared_scale: log2_intensity
+unit_of_replication: donor
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 12
+dataset_spec: dataset_spec.yaml
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: 8f4a61eece4ac1e5e339b9e06c834e4927c444425cee8f05cb2f79978aaf19c4
+  bytes: 400
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7669/matrix/GSE7669_series_matrix.txt.gz
+  local_name: GSE7669_series_matrix.txt.gz
+  sha256: f644f88dc57998054bae4ddea9d38f35e8cfec7dafd6c1fbb599c5e599a6b96f
+  bytes: 610221
+  licence: NCBI-GEO
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL8nnn/GPL8300/annot/GPL8300.annot.gz
+  local_name: GPL8300.annot.gz
+  sha256: 318e71026be4c7c5abafe8c4d87b694d8c8acfc3c87ce6022d12d697482749fe
+  bytes: 2952479
+  licence: NCBI-GEO
+exclusions: []
+positive_controls: []
+sex_evidence: repository_metadata

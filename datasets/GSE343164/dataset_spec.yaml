@@ -1,0 +1,16 @@
+schema_version: '0.1'
+dataset_id: GSE343164
+samples:
+  source: samples.tsv
+  sample_id_column: sample_id
+  replicate_unit_column: replicate_unit_id
+  matrix_column: matrix_column
+matrix:
+  source: GSE343164_raw_counts.txt.gz
+  format: tsv
+  layout: wide_matrix
+  feature_column: gene_id
+  feature_id:
+    strip_ensembl_version: true
+    duplicate_feature_policy: error
+    map_to_registry: true

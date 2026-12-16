@@ -1,0 +1,23 @@
+schema_version: '0.1'
+contrast_id: GSE286554.nlrp3_ko_vs_wt_bmdm
+dataset_id: GSE286554
+question_title: How does Nlrp3 knockout affect LPS+ATP-stimulated mouse bone marrow-derived
+  macrophage gene expression?
+variable:
+  kind: knockout
+  target: ENSMUSG00000032691
+  method: Nlrp3-/- vs WT BMDM bulk RNA-seq under LPS+ATP costimulation (n=3 vs 3)
+variable_type: two_group
+group_column: condition_genotype
+case_value: LPS_ATP_Nlrp3_KO
+reference_value: LPS_ATP_WT
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: independent_culture
+context:
+  taxon: NCBITaxon:10090
+  cell_type: CL:0000235
+  model_system: animal_primary_ex_vivo

@@ -1,0 +1,23 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE331101
+taxon: NCBITaxon:10090
+modality: OBI:0001271
+declared_scale: raw_counts
+unit_of_replication: animal
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 12
+dataset_spec: dataset_spec.yaml
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: 511a3c929d1708d2e1578aebf82e1c93d19cd81e7b19833dd76fb637e1402dc6
+  bytes: 486
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE331nnn/GSE331101/suppl/GSE331101_gene_counts_All_samples.txt.gz
+  local_name: GSE331101_gene_counts_All_samples.txt.gz
+  sha256: 71a67454200d1dd73dd919230d92b61e313e16a2db325bf24de8ae0a0fbd863a
+  bytes: 2496019
+exclusions: []
+positive_controls: []

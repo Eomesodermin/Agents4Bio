@@ -1,0 +1,30 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE20571
+taxon: NCBITaxon:9606
+modality: EFO:0002768
+declared_scale: log2_intensity
+unit_of_replication: donor
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 27
+dataset_spec: dataset_spec.yaml
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: 9ea4784690758b98e507390421cfe28427e32b98910843f7fd04ccaa109e1603
+  bytes: 1012
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE20nnn/GSE20571/matrix/GSE20571_series_matrix.txt.gz
+  local_name: GSE20571_series_matrix.txt.gz
+  sha256: b7d5f72e6425df4e1ff9ff793b88aa61896477514d184744775ef58a4dc4666f
+  bytes: 2559881
+  licence: NCBI-GEO
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6244/annot/GPL6244.annot.gz
+  local_name: GPL6244.annot.gz
+  sha256: 99ee70f87e02c75ff1c8dc57b6c40c0482c7ef2760e004301315ac34344ac6dc
+  bytes: 7193437
+  licence: NCBI-GEO
+exclusions: []
+positive_controls: []

@@ -1,0 +1,24 @@
+schema_version: '0.1'
+dataset_id: GSE12972
+samples:
+  source: samples.tsv
+  sample_id_column: sample_id
+  replicate_unit_column: replicate_unit_id
+matrix:
+  source: GSE12972_series_matrix.txt.gz
+  format: geo_series_matrix
+  layout: wide_matrix
+  feature_id:
+    probe_map:
+      source: GPL96.annot.gz
+      format: geo_platform_annot
+      probe_column: ID
+      target_column: Gene ID
+      multi_target_delimiter: ///
+      multi_target_policy: drop_ambiguous
+      unmapped_probe_policy: drop
+      target_prefix: 'NCBIGene:'
+    duplicate_feature_policy: mean
+    map_to_registry: true
+  numeric:
+    transform: log2

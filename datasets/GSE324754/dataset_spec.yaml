@@ -1,0 +1,59 @@
+schema_version: '0.1'
+dataset_id: GSE324754
+samples:
+  source: samples.tsv
+  sample_id_column: sample_id
+  replicate_unit_column: replicate_unit_id
+  matrix_column: matrix_column
+matrix:
+  source: GSE324754_all_samples_counts.txt.gz
+  format: tsv
+  layout: wide_matrix
+  feature_column: ID
+  sample_columns:
+  - KO_1_readcount
+  - KO_2_readcount
+  - KO_3_readcount
+  - KO_4_readcount
+  - KO_5_readcount
+  - WT_1_readcount
+  - WT_2_readcount
+  - WT_3_readcount
+  - WT_4_readcount
+  - WT_5_readcount
+  drop_columns:
+  - KO_1_tpm
+  - KO_2_tpm
+  - KO_3_tpm
+  - KO_4_tpm
+  - KO_5_tpm
+  - WT_1_tpm
+  - WT_2_tpm
+  - WT_3_tpm
+  - WT_4_tpm
+  - WT_5_tpm
+  - KO_1_fpkm
+  - KO_2_fpkm
+  - KO_3_fpkm
+  - KO_4_fpkm
+  - KO_5_fpkm
+  - WT_1_fpkm
+  - WT_2_fpkm
+  - WT_3_fpkm
+  - WT_4_fpkm
+  - WT_5_fpkm
+  - WT-vs-KO_log2FoldChange
+  - WT-vs-KO_pval
+  - WT-vs-KO_padj
+  - WT-vs-KO_significant
+  - genetype
+  - gene_name
+  - chrs
+  - start
+  - end
+  - production
+  - mgi_symbol
+  feature_id:
+    strip_ensembl_version: true
+    duplicate_feature_policy: error
+    map_to_registry: true

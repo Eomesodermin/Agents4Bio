@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE305720.lnm_pos_vs_neg
+dataset_id: GSE305720
+question_title: Which genes are differentially expressed in T2 esophageal squamous
+  cell carcinoma with vs without lymph node metastasis?
+variable:
+  kind: disease_progression
+  target: UNRESOLVED:lymph_node_metastasis
+  method: Primary T2 stage ESCC tumors comparing LNM-positive (n=10) vs LNM-negative
+    (n=10)
+variable_type: two_group
+group_column: metastasis_status
+case_value: LNM_pos
+reference_value: LNM_neg
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  anatomy: UBERON:0001043
+  model_system: human_in_vivo

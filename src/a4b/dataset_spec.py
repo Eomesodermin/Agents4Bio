@@ -523,6 +523,20 @@ def load_dataset_spec(ddir: Path, manifest: dict[str, Any], repo_root: Path) -> 
         except DatasetSpecError as exc:
             errors.append(f"{DATASET_SPEC_FILENAME}: matrix.feature_id.regex_replace: {exc}")
 
+    probe_map_cfg = feat_cfg.get("probe_map")
+    if probe_map_cfg is not None:
+        pm_src = probe_map_cfg["source"]
+        if pm_src not in declared_sources:
+            errors.append(
+                f"{DATASET_SPEC_FILENAME}: matrix.feature_id.probe_map.source {pm_src!r} is not declared in manifest.yaml sources"
+            )
+        else:
+            pm_entry = declared_sources[pm_src]
+            if not pm_entry.get("sha256") or pm_entry.get("bytes") is None:
+                errors.append(
+                    f"{DATASET_SPEC_FILENAME}: matrix.feature_id.probe_map.source {pm_src!r} must be pinned with sha256 and bytes in manifest.yaml sources"
+                )
+
     if matrix_cfg.get("layout", "wide_matrix") == "wide_matrix":
         if "feature_column" not in matrix_cfg and "feature_column_index" not in matrix_cfg and matrix_cfg.get("format") != "geo_series_matrix":
             errors.append(
@@ -603,6 +617,7 @@ def _read_delimited_rows(
     max_cols: int = MAX_MATRIX_COLS,
     label: str = "table",
     dropped_comments: list[tuple[int, str]] | None = None,
+    quoting: int = csv.QUOTE_MINIMAL,
 ) -> tuple[list[str], list[tuple[int, list[Any]]]]:
     if not isinstance(delimiter, str) or len(delimiter) != 1:
         raise DatasetSpecError(f"{label}: delimiter must be a single character, got {delimiter!r}")
@@ -622,7 +637,7 @@ def _read_delimited_rows(
         lines = kept_lines
     filtered = "\n".join(lines)
     try:
-        reader = csv.reader(io.StringIO(filtered, newline=""), delimiter=delimiter)
+        reader = csv.reader(io.StringIO(filtered, newline=""), delimiter=delimiter, quoting=quoting)
         header: list[str] | None = None
         rows: list[tuple[int, list[Any]]] = []
         for raw_idx, row in enumerate(reader, start=1):
@@ -697,6 +712,163 @@ def _read_geo_series_matrix_rows(
         label=label,
     )
     return header, rows, geo_accessions
+
+
+def _read_geo_platform_annot_rows(
+    text: str,
+    *,
+    max_rows: int = MAX_MATRIX_ROWS,
+    max_cols: int = MAX_MATRIX_COLS,
+    label: str = "geo_platform_annot",
+) -> tuple[list[str], list[tuple[int, list[Any]]]]:
+    """Parse a GEO platform annotation table bounded by `!platform_table_begin` and `!platform_table_end`."""
+    lines = text.splitlines()
+    begin_idx: int | None = None
+    end_idx: int | None = None
+
+    for idx, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped == "!platform_table_begin":
+            if begin_idx is not None:
+                raise DatasetSpecError(f"{label}: duplicate '!platform_table_begin' marker")
+            begin_idx = idx
+        elif stripped == "!platform_table_end":
+            if end_idx is not None:
+                raise DatasetSpecError(f"{label}: duplicate '!platform_table_end' marker")
+            end_idx = idx
+
+    if begin_idx is None or end_idx is None or end_idx <= begin_idx + 1:
+        raise DatasetSpecError(
+            f"{label}: valid '!platform_table_begin' / '!platform_table_end' block is required"
+        )
+    block_text = "\n".join(lines[begin_idx + 1 : end_idx])
+    return _read_delimited_rows(
+        block_text,
+        delimiter="\t",
+        max_rows=max_rows,
+        max_cols=max_cols,
+        label=label,
+        quoting=csv.QUOTE_NONE,
+    )
+
+
+def _load_probe_map(
+    base_dir: Path,
+    src_entry: dict[str, Any],
+    pm_cfg: dict[str, Any],
+    *,
+    max_raw_bytes: int | None = None,
+    max_decompressed_bytes: int = MAX_DECOMPRESSED_BYTES,
+) -> dict[str, str]:
+    """Load and validate a pinned probe-to-gene mapping source into `{probe_id: raw_target}`."""
+    lname = src_entry["local_name"]
+    payload = _load_source_bytes(
+        base_dir,
+        src_entry,
+        compression=pm_cfg.get("compression", "auto"),
+        max_raw_bytes=max_raw_bytes,
+        max_decompressed_bytes=max_decompressed_bytes,
+    )
+    text = _decode_text(payload, pm_cfg.get("encoding", "utf-8"), lname)
+    fmt = pm_cfg["format"]
+    if fmt == "geo_platform_annot":
+        header, rows = _read_geo_platform_annot_rows(text, label=lname)
+    elif fmt == "csv":
+        header, rows = _read_delimited_rows(text, delimiter=",", label=lname)
+    elif fmt == "tsv":
+        header, rows = _read_delimited_rows(text, delimiter="\t", label=lname)
+    else:
+        raise DatasetSpecError(f"Unsupported probe_map format: {fmt!r}")
+
+    probe_col = pm_cfg["probe_column"]
+    target_col = pm_cfg["target_column"]
+    if probe_col not in header:
+        raise DatasetSpecError(f"probe_map {lname!r} missing probe_column {probe_col!r}; columns: {header[:20]}")
+    if target_col not in header:
+        raise DatasetSpecError(f"probe_map {lname!r} missing target_column {target_col!r}; columns: {header[:20]}")
+    p_idx = header.index(probe_col)
+    t_idx = header.index(target_col)
+
+    probe_to_target: dict[str, str] = {}
+    for row_idx, row in rows:
+        pid = "" if row[p_idx] is None else str(row[p_idx]).strip()
+        if not pid:
+            raise DatasetSpecError(f"probe_map {lname!r} has blank probe ID at row {row_idx}")
+        tval = "" if row[t_idx] is None else str(row[t_idx]).strip()
+        if pid in probe_to_target and probe_to_target[pid] != tval:
+            raise DatasetSpecError(
+                f"probe_map {lname!r} has conflicting targets for probe {pid!r}: {probe_to_target[pid]!r} vs {tval!r}"
+            )
+        probe_to_target[pid] = tval
+    return probe_to_target
+
+
+def _apply_probe_map(
+    raw_series: pd.Series,
+    mat_df: pd.DataFrame,
+    pm_cfg: dict[str, Any],
+    probe_to_target: dict[str, str],
+    dataset_id: str,
+    exclusions: list[dict[str, str]],
+) -> tuple[pd.Series, pd.DataFrame]:
+    """Map matrix probe IDs to target gene IDs via `probe_to_target`, logging dropped probes to `exclusions`."""
+    unmapped_policy = pm_cfg.get("unmapped_probe_policy", "error")
+    multi_policy = pm_cfg.get("multi_target_policy", "error")
+    multi_delim = pm_cfg.get("multi_target_delimiter")
+    target_prefix = pm_cfg.get("target_prefix") or ""
+    pm_source = pm_cfg["source"]
+
+    keep_mask: list[bool] = []
+    kept_targets: list[str] = []
+    for probe_id in raw_series.tolist():
+        raw_target = probe_to_target.get(probe_id, "").strip()
+        if multi_delim:
+            tokens = list(dict.fromkeys(tok.strip() for tok in raw_target.split(multi_delim) if tok.strip()))
+        else:
+            tokens = [raw_target] if raw_target else []
+
+        if not tokens:
+            if unmapped_policy == "drop":
+                exclusions.append(
+                    {
+                        "dataset_id": dataset_id,
+                        "kind": "feature",
+                        "id": str(probe_id),
+                        "reason": "unmapped_probe",
+                        "detail": f"probe_map={pm_source}",
+                    }
+                )
+                keep_mask.append(False)
+                continue
+            raise DatasetSpecError(f"Unmapped probe ID {probe_id!r} in probe_map {pm_source!r}")
+
+        if len(tokens) > 1:
+            if multi_policy == "drop_ambiguous":
+                exclusions.append(
+                    {
+                        "dataset_id": dataset_id,
+                        "kind": "feature",
+                        "id": str(probe_id),
+                        "reason": "ambiguous_multi_target_probe",
+                        "detail": f"targets={raw_target}",
+                    }
+                )
+                keep_mask.append(False)
+                continue
+            raise DatasetSpecError(
+                f"Ambiguous multi-target probe ID {probe_id!r} -> {raw_target!r} in probe_map {pm_source!r}"
+            )
+
+        tok = tokens[0]
+        mapped_tok = tok if (not target_prefix or tok.startswith(target_prefix)) else f"{target_prefix}{tok}"
+        kept_targets.append(mapped_tok)
+        keep_mask.append(True)
+
+    mask_arr = np.asarray(keep_mask, dtype=bool)
+    filtered_df = mat_df.loc[mask_arr].copy()
+    if filtered_df.empty:
+        raise DatasetSpecError("No feature rows remained after probe_map mapping")
+    return pd.Series(kept_targets, index=filtered_df.index), filtered_df
 
 
 def _read_excel_rows(
@@ -1452,6 +1624,47 @@ def _execute_dataset_spec_in_process(
         raw_series = pd.Series(ordered_feats, index=mat_df.index)
     else:
         raise DatasetSpecError(f"Unsupported matrix layout: {layout!r}")
+
+    num_transform = num_cfg.get("transform", "none")
+    if num_transform != "none":
+        vals = mat_df.to_numpy(dtype="float64")
+        finite = vals[np.isfinite(vals)]
+        if num_transform == "log2":
+            if (finite <= 0.0).any():
+                raise DatasetSpecError(
+                    "matrix.numeric.transform='log2' encountered non-positive values (<= 0)"
+                )
+            with np.errstate(invalid="ignore"):
+                mat_df = pd.DataFrame(np.log2(vals), index=mat_df.index, columns=mat_df.columns, dtype="float64")
+        elif num_transform == "log2p1":
+            if (finite < 0.0).any():
+                raise DatasetSpecError(
+                    "matrix.numeric.transform='log2p1' encountered negative values (< 0)"
+                )
+            with np.errstate(invalid="ignore"):
+                mat_df = pd.DataFrame(np.log2(vals + 1.0), index=mat_df.index, columns=mat_df.columns, dtype="float64")
+        else:
+            raise DatasetSpecError(f"Unsupported matrix.numeric.transform: {num_transform!r}")
+
+    probe_map_cfg = feat_cfg.get("probe_map")
+    if probe_map_cfg is not None:
+        pm_src_entry = declared_sources[probe_map_cfg["source"]]
+        pm_base = _resolve_source_base(pm_src_entry, ddir, in_dir)
+        probe_to_target = _load_probe_map(
+            pm_base,
+            pm_src_entry,
+            probe_map_cfg,
+            max_raw_bytes=max_raw_bytes,
+            max_decompressed_bytes=max_decompressed_bytes,
+        )
+        raw_series, mat_df = _apply_probe_map(
+            raw_series,
+            mat_df,
+            probe_map_cfg,
+            probe_to_target,
+            manifest["dataset_id"],
+            exclusions,
+        )
 
     if map_to_registry:
         strip_ws = bool(feat_cfg.get("strip_whitespace", True))

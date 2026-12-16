@@ -1,0 +1,24 @@
+# P09_before and P09_after are excluded via dataset_spec.yaml matrix.drop_columns because donor P09 has no GSM accession in GEO.
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE347639
+taxon: NCBITaxon:9606
+modality: OBI:0001271
+declared_scale: raw_counts
+unit_of_replication: donor
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 16
+dataset_spec: dataset_spec.yaml
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: cbdce23d29bbc72f48a64f717c82416c76145eea32e9db40158e502cbc6d67ed
+  bytes: 842
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE347nnn/GSE347639/suppl/GSE347639_counts_raw.tsv.gz
+  local_name: GSE347639_counts_raw.tsv.gz
+  sha256: b0374397b7a00c2764f1bde37260af6f9020748a2b29d361ac79482872e172f4
+  bytes: 1403455
+exclusions: []
+positive_controls: []

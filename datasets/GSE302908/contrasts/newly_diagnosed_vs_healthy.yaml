@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE302908.newly_diagnosed_vs_healthy
+dataset_id: GSE302908
+question_title: How does whole blood gene expression differ in newly diagnosed ANCA-associated
+  vasculitis vs healthy controls?
+variable:
+  kind: disease
+  target: UNRESOLVED:ANCA_associated_vasculitis
+  method: Whole blood normalized RNA-seq counts comparing newly diagnosed AAV (n=6)
+    vs healthy controls (n=12)
+variable_type: two_group
+group_column: disease_state
+case_value: Newly_diagnosed
+reference_value: Healthy
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  anatomy: UBERON:0000178
+  model_system: human_in_vivo

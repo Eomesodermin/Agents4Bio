@@ -1,0 +1,22 @@
+schema_version: '0.1'
+contrast_id: GSE7669.ra_vs_oa_synovial_fibroblasts
+dataset_id: GSE7669
+question_title: How does gene expression differ between rheumatoid arthritis and osteoarthritis
+  synovial fibroblasts?
+variable:
+  kind: disease
+  target: UNRESOLVED:rheumatoid_arthritis
+  method: Microarray profiling of primary synovial fibroblasts from RA (n=6) vs OA
+    (n=6) patients
+variable_type: two_group
+group_column: disease_state
+case_value: RA
+reference_value: OA
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: donor
+context:
+  taxon: NCBITaxon:9606
+  cell_type: CL:0000057
+  model_system: human_primary_ex_vivo

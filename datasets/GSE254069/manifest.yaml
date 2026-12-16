@@ -1,0 +1,27 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE254069
+taxon: NCBITaxon:9606
+modality: OBI:0001271
+declared_scale: raw_counts
+unit_of_replication: independent_culture
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 14
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: 9bf3e4e8880d9f40208f23af6e24a81125b3a56023593db125147c6cbb92a4a1
+  bytes: 816
+route_c:
+  provider: recount3
+  study_accession: SRP485635
+  release: '2024-05-08'
+  species: NCBITaxon:9606
+  licence: CC BY 4.0
+  samples_file: samples.tsv
+  source_url: https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/35/SRP485635/sra.gene_sums.SRP485635.G026.gz
+  sha256: 9cc864d96638d686a4e7250b52a20d9af8a496db90ad00148bd6f201ff99da48
+  bytes: 1661853
+exclusions: []
+positive_controls: []

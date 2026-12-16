@@ -1,0 +1,23 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE302908
+taxon: NCBITaxon:9606
+modality: OBI:0001271
+declared_scale: normalized_counts
+unit_of_replication: donor
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 33
+dataset_spec: dataset_spec.yaml
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: df5d61b7fa0d72ebdd0a0e07bff1ff6c553d6eb4a1a18e5ac60aa395b5ace895
+  bytes: 1725
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE302nnn/GSE302908/suppl/GSE302908_Normalized_counts.csv.gz
+  local_name: GSE302908_Normalized_counts.csv.gz
+  sha256: c22a5a4f0463242fc121ca8897e51c7a815765c033df8303575fb966fa3524c9
+  bytes: 3880732
+exclusions: []
+positive_controls: []

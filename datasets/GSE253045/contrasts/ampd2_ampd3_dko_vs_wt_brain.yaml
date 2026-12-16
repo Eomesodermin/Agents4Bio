@@ -1,0 +1,23 @@
+schema_version: '0.1'
+contrast_id: GSE253045.ampd2_ampd3_dko_vs_wt_brain
+dataset_id: GSE253045
+question_title: How does Ampd2/Ampd3 double knockout alter mouse cerebral cortex gene expression?
+variable:
+  kind: knockout
+  target: ENSMUSG00000027889
+  method: Ampd2-/- Ampd3-/- double knockout (n=3) vs WT (n=3) in mouse cerebral cortex
+    at day 20 (Ampd3=ENSMUSG00000005686)
+variable_type: two_group
+group_column: region_genotype
+case_value: cortex_Ampd2_Ampd3_dKO
+reference_value: cortex_WT
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: animal
+context:
+  taxon: NCBITaxon:10090
+  anatomy: UBERON:0000956
+  model_system: animal_in_vivo

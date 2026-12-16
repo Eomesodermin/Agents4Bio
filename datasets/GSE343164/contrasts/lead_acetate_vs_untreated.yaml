@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE343164.lead_acetate_vs_untreated
+dataset_id: GSE343164
+question_title: How does 1.25 mM lead(II) acetate for 24 h alter gene expression in
+  differentiated SH-SY5Y cells?
+variable:
+  kind: chemical
+  target: UNRESOLVED:lead_II_acetate
+  method: Differentiated SH-SY5Y cultures exposed to 1.25 mM lead(II) acetate for
+    24 h (n=6) vs untreated controls (n=6)
+variable_type: two_group
+group_column: treatment
+case_value: lead_acetate
+reference_value: untreated
+dropped_covariates:
+  sex: 'not_measured: clonal SH-SY5Y cell line'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: independent_culture
+context:
+  taxon: NCBITaxon:9606
+  cell_line: SH-SY5Y
+  model_system: human_cell_line

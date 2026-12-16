@@ -1,0 +1,24 @@
+schema_version: '0.1'
+contrast_id: GSE254069.pfn1_mutant_vs_wt
+dataset_id: GSE254069
+question_title: How do ALS-linked PFN1 mutations (C71G, M114T) alter human iPSC-derived
+  microglia gene expression?
+variable:
+  kind: genetic_variant
+  target: ENSG00000108518
+  method: Isogenic CRISPR/iPSC-derived microglia carrying heterozygous PFN1 C71G or
+    M114T mutation vs WT controls across batches A and E
+variable_type: two_group
+group_column: genotype
+case_value: PFN1_mutant
+reference_value: WT
+dropped_covariates:
+  sex: 'not_measured: sex not reported in GEO metadata'
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: independent_culture
+context:
+  taxon: NCBITaxon:9606
+  cell_type: CL:0000129
+  model_system: human_organoid_or_stem

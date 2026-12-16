@@ -1,0 +1,27 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE147607
+taxon: NCBITaxon:10090
+modality: OBI:0001271
+declared_scale: raw_counts
+unit_of_replication: independent_culture
+replicate_unit_evidence: repository_metadata
+expected_sample_count: 20
+sources:
+- kind: contributor_sample_sheet
+  url: null
+  local_name: samples.tsv
+  sha256: 63f8b3c7b4fa39c306776a6f74ce47077bf755ceb279990bfd6f934ba764dcae
+  bytes: 1092
+route_c:
+  provider: recount3
+  study_accession: SRP254218
+  release: '2021-05-04'
+  species: NCBITaxon:10090
+  licence: CC BY 4.0
+  samples_file: samples.tsv
+  source_url: https://recount-opendata.s3.amazonaws.com/recount3/release/mouse/data_sources/sra/gene_sums/18/SRP254218/sra.gene_sums.SRP254218.M023.gz
+  sha256: a4ca238d64480519931e8aa7b6cf9e6a86975a66657f10506191cd886d3b50f8
+  bytes: 1158954
+exclusions: []
+positive_controls: []
