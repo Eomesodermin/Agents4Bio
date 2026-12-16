@@ -149,13 +149,14 @@ from _paper_gate.common import (  # noqa: E402
     SITE_EXPORT_TIMEOUT_S,
     STALE_MAIN_MARKER_RE,
     STICKY_MARKER,
+    SUBMIT_BATCH_BRANCH_PREFIX, SUBMIT_BATCH_ID_RE,
     TRIGGER_RATE_WINDOW_HOURS,
     USER_AGENT,
     VALID_MERGE_STATUSES,
     VALID_VERDICTS,
     WORKER_TERMINATE_GRACE_S,
     _HEX64_RE, _RUN_PR_RE, _YAML_SCALAR_RE, _encode_json_b64, _git, _is_ghost_user, _parse_iso_utc,
-    _sanitize_merge_detail, compute_body_hash, decode_summary, encode_summary, is_batch_merge_bot_pr,
+    _sanitize_merge_detail, compute_body_hash, decode_summary, encode_summary, is_batch_merge_bot_pr, is_submit_batch_pr,
     validate_epoch_seconds, validate_login, validate_nonneg_int, validate_output_token, validate_pmcid,
     validate_positive_int, validate_repo, validate_sha, write_github_output,
 )
@@ -214,7 +215,7 @@ from _paper_gate.validation import (  # noqa: E402
     _reader_identity_problems,
     _receipt_cap_problem,
     _resolve_commit_contributor, _resolve_commit_contributor_details, _resolve_commit_contributor_id,
-    _resolve_direct_maintainer_commit,
+    _resolve_direct_maintainer_commit, _resolve_submit_batch_contributor,
     _review_amendment_count,
     _review_identity_problems,
     _review_main_side,
@@ -253,6 +254,7 @@ from _paper_gate.validation import (  # noqa: E402
     parse_submit_batch_attribution_trailers,
     scan_raw_bytes,
     set_checked_claims,
+    verify_submit_batch_pr_commit,
     yaml_max_depth,
 )
 from _paper_gate.preflight import (  # noqa: E402

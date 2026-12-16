@@ -830,3 +830,138 @@ def test_downstream_check_and_merge_ownership_and_self_review_on_submit_batch_pa
         remote_url=r6, allow_local_remote=True, refresh_main=False,
     )
     assert mrg6["merged"] == "true"
+
+
+
+def test_kan349_n1_n2_n3_n4_mutant_kills(tmp_path: Path) -> None:
+    """Verify KAN-349 N1-N4 fixes and kill m22, m23, m26, m27."""
+    from _paper_gate import validation as val
+
+    # 1. N4 m22: Design B trailer parser refuses messages containing submit-batch trailers
+    mixed_msg_1 = (
+        "Add paper PMC1111001\n\n"
+        f"A4B-Contributor-Id: {ALICE['id']}\n"
+        "A4B-Source-PR: 41\n"
+        f"A4B-Submit-Paper: {FOLDER_A} {ALICE['id']}\n"
+    )
+    mixed_msg_2 = (
+        "Add paper PMC1111001\n\n"
+        f"A4B-Contributor-Id: {ALICE['id']}\n"
+        "A4B-Source-PR: 41\n"
+        "A4B-Source-Submit: batch-deadbeef\n"
+    )
+    assert gate._parse_batch_attribution_trailers(mixed_msg_1) is None
+    assert gate._parse_batch_attribution_trailers(mixed_msg_2) is None
+
+    # 2. N2 + N4 m23: _resolve_commit_contributor_details & lookup_original_contributor_id fail closed
+    #    when a Design B batch commit carries submit-batch trailers
+    repo_n2 = tmp_path / "repo_n2"
+    _init_repo_with_main(repo_n2)
+    blobs_a = _paper_blobs(PMCID_A, ALICE["login"], pmid="31110001", doi="10.1234/n2.a")
+    design_b_bad_sha = _commit_files(
+        repo_n2,
+        {f"{FOLDER_A}/{k}": v for k, v in blobs_a.items()},
+        mixed_msg_1,
+    )
+    pr_db = {
+        "number": 41,
+        "state": "closed",
+        "merged_at": "2026-12-14T00:00:00Z",
+        "merge_commit_sha": design_b_bad_sha,
+        "base": {"ref": "main"},
+        "head": {"ref": "bot/batch-merge-db41", "repo": {"full_name": "Harlan144/Agents4Bio"}},
+        "user": APP_BOT,
+        "merged_by": APP_BOT,
+    }
+    api_n2 = _SubmitBatchFakeAPI(
+        prs_by_number={41: pr_db},
+        commit_pulls={design_b_bad_sha: [pr_db]},
+        main_sha=design_b_bad_sha,
+    )
+    assert gate.lookup_original_contributor_id(api_n2, repo_n2, f"{FOLDER_A}/paper.yaml", memo={}) is None
+
+    # 3. N1: shared memo resolves multi-paper same-commit and renamed-folder lookup via added_folder cache key
+    repo_n1 = tmp_path / "repo_n1"
+    _init_repo_with_main(repo_n1)
+    blobs_b = _paper_blobs(PMCID_B, BOB["login"], pmid="32220002", doi="10.1234/n1.b")
+    blobs_c = _paper_blobs(PMCID_C, CAROL["login"], pmid="33330003", doi="10.1234/n1.c")
+    batch_msg_n1 = (
+        "Add submit batch batch-n101 (2 papers)\n\n"
+        "A4B-Source-Submit: batch-n101\n"
+        f"A4B-Submit-Paper: {FOLDER_C} {CAROL['id']}\n"
+        f"A4B-Submit-Paper: {FOLDER_B} {BOB['id']}\n"
+    )
+    c_n1_sha = _commit_files(
+        repo_n1,
+        {
+            **{f"{FOLDER_C}/{k}": v for k, v in blobs_c.items()},
+            **{f"{FOLDER_B}/{k}": v for k, v in blobs_b.items()},
+        },
+        batch_msg_n1,
+    )
+    # Rename FOLDER_C -> FOLDER_A (exact copy) in a subsequent commit so added_folder differs from caller folder
+    for k, v in blobs_c.items():
+        (repo_n1 / FOLDER_A).mkdir(parents=True, exist_ok=True)
+        (repo_n1 / f"{FOLDER_A}/{k}").write_bytes(v)
+        (repo_n1 / f"{FOLDER_C}/{k}").unlink()
+    _git(repo_n1, "add", "-A")
+    _git(repo_n1, "commit", "-qm", "Rename C to A")
+    head_n1_sha = _git(repo_n1, "rev-parse", "HEAD")
+
+    pr_n1 = _submit_bot_pr_detail(c_n1_sha, batch_id="batch-n101", number=801, merged_by=APP_BOT)
+    api_n1 = _SubmitBatchFakeAPI(
+        prs_by_number={801: pr_n1},
+        commit_pulls={c_n1_sha: [_submit_bot_pr(c_n1_sha, batch_id="batch-n101", number=801)]},
+        main_sha=head_n1_sha,
+    )
+    shared_memo: dict[str, Any] = {}
+    assert gate.lookup_original_contributor_id(api_n1, repo_n1, FOLDER_A, memo=shared_memo) == CAROL["id"]
+    assert gate.lookup_original_contributor_id(api_n1, repo_n1, FOLDER_B, memo=shared_memo) == BOB["id"]
+    # Also resolve a second distinct file in FOLDER_A using same memo
+    assert gate.lookup_original_contributor_id(api_n1, repo_n1, f"{FOLDER_A}/claims.yaml", memo=shared_memo) == CAROL["id"]
+
+    # 4. N3: _submit_batch_touched_paper_folders rejects modified files and folders missing newly added paper.yaml
+    repo_n3 = tmp_path / "repo_n3"
+    _init_repo_with_main(repo_n3)
+    _commit_files(repo_n3, {f"{FOLDER_A}/{k}": v for k, v in blobs_a.items()}, "Initial A")
+    mod_sha = _commit_files(repo_n3, {f"{FOLDER_A}/claims.yaml": blobs_a["claims.yaml"] + b"\n"}, "Modify existing A")
+    assert val._submit_batch_touched_paper_folders(repo_n3, mod_sha) is None
+
+    no_paper_sha = _commit_files(
+        repo_n3,
+        {f"{FOLDER_B}/claims.yaml": blobs_b["claims.yaml"], f"{FOLDER_B}/experiments.yaml": blobs_b["experiments.yaml"]},
+        "Missing paper.yaml",
+    )
+    assert val._submit_batch_touched_paper_folders(repo_n3, no_paper_sha) is None
+
+    # 5. N4 m26: caller path with '..' fails closed; m27: paper.yaml with two add records fails closed
+    assert gate.lookup_original_contributor_id(api_n1, repo_n1, f"{FOLDER_A}/../{FOLDER_A}/paper.yaml", memo={}) is None
+
+    repo_m27 = tmp_path / "repo_m27"
+    _init_repo_with_main(repo_m27)
+    s1 = _commit_files(
+        repo_m27,
+        {f"{FOLDER_A}/{k}": v for k, v in blobs_a.items()},
+        "Add A once",
+    )
+    for k in blobs_a:
+        (repo_m27 / f"{FOLDER_A}/{k}").unlink()
+    _git(repo_m27, "add", "-A")
+    _git(repo_m27, "commit", "-qm", "Delete A")
+    s3 = _commit_files(
+        repo_m27,
+        {f"{FOLDER_A}/{k}": v for k, v in blobs_a.items()},
+        "Add A twice",
+    )
+    pr_m27 = {
+        "number": 802,
+        "state": "closed",
+        "merged_at": "2026-12-14T00:00:00Z",
+        "merge_commit_sha": s3,
+        "base": {"ref": "main"},
+        "head": {"ref": "add-a-2", "repo": {"full_name": "alice-bio/Agents4Bio"}},
+        "user": ALICE,
+        "merged_by": APP_BOT,
+    }
+    api_m27 = _SubmitBatchFakeAPI(prs_by_number={802: pr_m27}, commit_pulls={s3: [pr_m27], s1: [pr_m27]}, main_sha=s3)
+    assert gate.lookup_original_contributor_id(api_m27, repo_m27, f"{FOLDER_A}/paper.yaml", memo={}) is None

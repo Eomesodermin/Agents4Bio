@@ -14,8 +14,9 @@ TimeoutStartSec=300
 TimeoutStopSec=120
 MemoryMax=1G
 TasksMax=256
+Environment=A4B_SUBMIT_ENABLE=1
 Environment=A4B_FLUSH_SCRIPT=%h/a4b-server/server/flush_submissions.py
-Environment=A4B_SUBMIT_QUEUE_DB=%h/a4b-submit/submit_queue.sqlite
+Environment=A4B_SUBMIT_QUEUE_DB=/var/lib/a4b-submit/submit_queue.sqlite
 Environment=A4B_FLUSH_REPO_ROOT=%h/a4b-submit/repo
 Environment=A4B_FLUSH_BASE_REF=origin/main
 Environment=A4B_FLUSH_REMOTE=origin

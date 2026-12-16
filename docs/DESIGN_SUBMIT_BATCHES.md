@@ -1,6 +1,6 @@
 # Service-Account Submit Batches: Multi-Contributor Attribution & Gate Wiring (`KAN-165` / `KAN-349`)
 
-**Status:** Design specification and open-decision brief for `KAN-349` D1–D3 & N1–N4 and `KAN-165` R4 D1–D2 (key placement, branch/ruleset separation, push credentials, and `D1` wiring choices open pending owner ruling). `A4B_SUBMIT_ENABLE=0` remains off (and `a4b-submit-flush.timer` remains uninstalled) until the owner rules on Section 6 and the `D1` gate/merge wiring and `KAN-349` `N1`–`N4` fixes land on `main`.
+**Status:** Implemented (`KAN-358`: `KAN-165 D1` + `KAN-349 N1`–`N4` + `KAN-165 R4 N1`–`N6` + owner rulings `90.1A`, `90.3a`, `90.4a`, `90.5b`, and `D1` defaults). `A4B_SUBMIT_ENABLE=0` remains off (and `a4b-submit-flush.timer` remains uninstalled) until the operator completes the staging check and flips `A4B_SUBMIT_ENABLE=1`.
 **Baseline:** `origin/main` @ `8b282146` (`scripts/_paper_gate/validation.py`, `check.py`, `merge.py`, `common.py`, `preflight.py`, `scripts/ci_paper_gate.py`, `scripts/sweep_paper_gate.py`, `scripts/merge_worker.py`, `.github/workflows/paper_gate.yml`, `.github/workflows/merge_worker.yml`, [`docs/DESIGN_BATCH_SUBMISSIONS.md`](DESIGN_BATCH_SUBMISSIONS.md)) and `origin/kan-165-lab-submit-service` @ `36156065` (`src/a4b/server/submit.py`, `server/flush_submissions.py`, `server/README.md`).
 
 ---
@@ -150,8 +150,8 @@ Under the **proposed `D1` design** (not yet implemented on `main`), four determi
    - `merge_worker` calls `build_index_only_commit` in submit-batch mode for `merge_subset` ONLY, with a proposed child branch `bot/batch-merge-submit-<sub_batch_id>` where `<sub_batch_id>` is `<batch_id>-pm-<orig_pr>-<checked_sha[:8]>` (`<= 80` chars, valid under `_SUBMIT_BATCH_ID_RE`, new proposed `-pm-` child convention not yet implemented in `scripts/`), using the same zero-contributor-text machine subject (`Add paper <PMCID>` or `Add submit batch <sub_batch_id> (<n> papers)`) and regenerating the trailer paragraph via `format_submit_batch_attribution_trailers(sub_batch_id, [(cls.folder, uid_by_folder[cls.folder]) for cls in merge_subset])` so `touched_folders == set(trailer_map.keys())`.
    - `merge_worker` opens and verifies the child bot PR (`_verify_pr_for_merge`), squash-merges it with the regenerated trailer paragraph in `commit_message`, and deletes the child branch.
    - *Proposed PR-closure choice (differs from Design B):* Unlike Design B human PRs (which stay open when `fail` / `need_owner` folders remain so the contributor can push fixes), submit-batch contributors have no fork branch. Once no `not_checked` folder remains on the original submit PR, `merge_worker` **closes** the original PR and deletes its branch so `flush_submissions.py`'s reconciler immediately marks landed rows `merged` (via `main` blob hashes) and unlanded `fail` / `need_owner` rows `rejected` for local fix + resubmission via `POST /api/v1/submit`. *(Alternative: leave open until `A4B_FLUSH_PR_TIMEOUT_S = 86400` s expires; owner choice in Section 6.)*
-3. **All `already_merged`, or `0` passing with no `not_checked` (`fail` / `need_owner` / `empty_subset`):**
-   - `merge_worker` closes the submit-batch PR cleanly and deletes its branch; `flush_submissions.py` reconciles `main`-present rows to `merged` and remaining unlanded rows to `rejected`.
+3. **All `already_merged`, or `0` passing with no `not_checked` (`fail` / `flag` / `suggest` / `need_owner` / `empty_subset`):**
+   - `merge_worker` closes the submit-batch PR cleanly and deletes its branch without waiting for `a4b-approve` (`issue_comment` triggers are refused across `preflight`, `check`, and `merge`, including `high_conflict_hold` — only `not_checked` keeps the submit-batch PR open); `flush_submissions.py` reconciles `main`-present rows to `merged` and remaining unlanded rows to `rejected`.
 4. **Transient `not_checked` or `stale_checker` remaining:**
    - Leave the original submit-batch PR open so `sweep_paper_gate.py` retries automatically (`MAX_RERUNS_PER_KEY = 2`, or `1` per `main` SHA for `stale_checker`). If retries still fail before `A4B_FLUSH_PR_TIMEOUT_S` (`86400` s), `flush_submissions.py` times out and closes the PR cleanly (Section 6 asks whether an owner notice is also wanted).
 
@@ -203,31 +203,23 @@ This section documents the concrete **proposed `D1` code changes** (not yet impl
 
 ---
 
-## 6. Open Owner & Maintainer Decisions
+## 6. Resolved Owner & Maintainer Decisions (`2026-12-15`, `KAN-358`)
 
-### 6.1 Owner Decisions Required
+### 6.1 Owner Rulings (Resolved)
 
-1. **Where may the write GitHub App key (`A4B_APP_ID`) live? (`KAN-165` R4 D2 / `DESIGN_BATCH_SUBMISSIONS.md` §5.1):**
-   - **(A)** On the lab server inside `a4b-submit-flush.service` (accepting that a compromised flusher host can push to `bot/batch-merge-*`, forge Design B PRs, and call `PUT /merge` onto `main`);
-   - **(B)** Only in CI (`merge-worker`), with a separate submit-only GitHub App (`A4B_SUBMIT_APP_ID`) on the lab server (superseding `DESIGN_BATCH_SUBMISSIONS.md` §5.1's two-App table and requiring `validation.py` to accept `user == SUBMIT_APP_BOT_ID` + `merged_by == APP_BOT_ID`); or
-   - **(C)** Neither: the lab server opens no PRs and a separate trusted job pulls/opens them.
-2. **If (B): is a third GitHub App acceptable, how should rulesets avoid the `bot/batch-merge-*` overlap, and will `main` branch protection block un-gated merges?**
-   - Move incoming submit branches to a non-overlapping prefix outside `bot/batch-merge-*` (updating `flush_submissions.py` and tests, and adding a second branch-prefix constant in `validation.py:3360, 4087` so proposed `-pm-` child branches stay restricted to `APP_BOT_ID`); or
-   - Keep `bot/batch-merge-submit-*` and split the repository ruleset by pattern (verify externally on GitHub).
-   - **Explicit `main` ruleset prerequisite:** Confirm/configure a `main` branch protection / ruleset blocking direct `PUT /merge` by `A4B_SUBMIT_APP_ID` (and write PATs), since no `main` ruleset is currently documented in the repository; also decide whether to adopt `KAN-325` F1's `main`-only Environment for `.github/workflows/merge_worker.yml`'s `A4B_APP_PRIVATE_KEY`.
-3. **What credential pushes the batch branch from the lab server (`flush_submissions.py:2033-2038`)?**
-   - Pass the App installation token over HTTPS (`http.extraheader`, matching `merge.py:799-803` — reuses the App key already needed for PR creation; ties push to App actor);
-   - Use a separate repository deploy key (separates git push credential from API token, but needs the deploy key added as a bypass actor if the target branch prefix is ruleset-protected); or
-   - Have the service create commits/PRs via the GitHub Git Data API without `git push` (no git credential on disk, but uses REST Git Data API calls instead of `git push`).
-4. **Lab-server attribution-forgery risk:** Under both (A) and (B), a compromised lab server or `submit_queue.sqlite` can attribute a newly landed paper to any real GitHub account (`uid`).
-   - Accept this as the `svc-a4b` trust boundary; or
-   - Add an external cross-check (e.g., re-verifying submitter identity or signing queue rows with a key held off the server).
-5. **24 h timeout visibility:** When a submit-batch PR times out after `A4B_FLUSH_PR_TIMEOUT_S` (`86400` s) without being checked/merged:
-   - Silently mark rows `rejected` in `submit_queue.sqlite` as built; or
-   - Post/send an owner alert after `N` hours.
+1. **Write GitHub App key (`A4B_APP_ID`) placement (`90.1=(A)`):**
+   - **Ruled `(A)`:** Hold the write App key on the lab server inside `a4b-submit-flush.service` (with repository permissions `Contents: write`, `Pull requests: write`, and `Issues: write` for `90.5=(b)` stalled-batch owner alerts), matching `KAN-349` and `KAN-165` R4 (`a4b-server.service` stays isolated with `InaccessiblePaths=` and zero write keys).
+2. **Third GitHub App / ruleset split (`90.2`):**
+   - **Not needed** under ruling `90.1=(A)`; incoming submit-batch branches remain `bot/batch-merge-submit-<batch_id>` (without `-pm-`) and partial-merge child branches use `bot/batch-merge-submit-<sub_batch_id>` with `-pm-<orig_pr>-<sha8>`.
+3. **Lab-server branch push credential (`90.3=(a)`):**
+   - **Ruled `(a)`:** `server/flush_submissions.py` pushes over HTTPS using the GitHub App installation token passed via `GIT_CONFIG_COUNT` / `http.https://github.com/.extraheader` (matching `merge.py:799-803`), failing loudly if no App installation token is available when `--push` runs in production.
+4. **Lab-server attribution-forgery risk (`90.4=(a)`):**
+   - **Ruled `(a)`:** Accept `svc-a4b` (`submit_queue.sqlite` + `a4b-submit-flush.service` + `A4B_APP_ID`) as the root of attribution for submit-service batches.
+5. **24 h timeout visibility (`90.5=(b)`):**
+   - **Ruled `(b)`:** File an owner alert issue on the repository once per stalled open submit-batch PR when it sits unchecked/unmerged past `A4B_FLUSH_PR_ALERT_S` (default `21600` s = 6 h, well before the `86400` s timeout), using only PR number, age, status, validated PMCIDs, and server-generated `submission_id`s (zero contributor text).
 
-### 6.2 Maintainer (`D1` Build) Decisions
+### 6.2 Maintainer (`D1` Build) Decisions (Confirmed)
 
-1. **PAT fallback guard:** Have `flush_submissions.py` fail loudly at startup if `A4B_SUBMIT_ENABLE=1` and `A4B_FLUSH_GITHUB_TOKEN` is set (refusing non-attributable PAT runs in production), or rely on operator configuration.
-2. **Workflow structure:** Relax `sender.type != 'Bot'` for incoming submit-batch PRs inside the shared `.github/workflows/paper_gate.yml: gate` job, or run a separate workflow/job for submit batches.
-3. **Partial-merge PR closure & staging check timing:** Close the original submit-batch PR immediately once all `not_checked` folders settle (Section 3.3 Case 2) vs. leaving it open until `A4B_FLUSH_PR_TIMEOUT_S`; confirm whether the `systemctl --user` `StateDirectory` staging check runs before or after the `D1` wiring PR.
+1. **PAT fallback guard:** Confirmed — `server/flush_submissions.py` fails loudly at startup (`FlushError`) whenever `A4B_SUBMIT_ENABLE=1` and `A4B_FLUSH_GITHUB_TOKEN` is set.
+2. **Workflow structure:** Confirmed — `.github/workflows/paper_gate.yml` relaxes `sender.type != 'Bot'` inside the shared `gate` job strictly for same-repo `APP_BOT_ID` incoming `bot/batch-merge-submit-*` PRs without `-pm-`, keeping `A4B_READ_APP_ID` only and keeping `pushbound` skipping bots.
+3. **Partial-merge & flagged PR closure & staging check:** Confirmed — `merge_worker` / `merge.py` closes the original submit-batch PR and deletes its branch immediately once all `not_checked` folders settle (full merge, partial `-pm-` merge with only `fail`/`flag`/`need_owner` remaining, `already_merged`, or all-`fail`/`flag`/`need_owner` without `a4b-approve`; only `not_checked` keeps the PR open). The `systemctl --user` `StateDirectory` vs `/var/lib/a4b-submit` staging check runs before flipping `A4B_SUBMIT_ENABLE=1`.

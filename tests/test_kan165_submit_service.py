@@ -882,6 +882,7 @@ def test_submit_systemd_and_nginx_config() -> None:
     assert "StateDirectory=a4b-submit" in server_svc
     assert "ReadWritePaths=-/var/lib/a4b-submit" in server_svc
     assert "A4B_REGISTRY_INDEX=/var/lib/a4b-submit/registry_v1.sqlite" in server_svc
+    assert "A4B_SUBMIT_QUEUE_DB=/var/lib/a4b-submit/submit_queue.sqlite" in flush_svc
     assert MAX_PAPERS_PER_REQUEST == 5
 
 
@@ -968,13 +969,20 @@ def test_submit_rejects_duplicate_and_unhashable_yaml_keys_and_flusher_matches(t
     flow_files = _sample_v04_files("PMC9100064", pmid="39100064", doi="10.1234/64")
     flow_files["paper.yaml"] = json.dumps(yaml.safe_load(flow_files["paper.yaml"])) + "\n"
 
+    r_flow = client.post(
+        "/api/v1/submit",
+        headers=_auth_headers(),
+        json={"papers": [{"pmcid": "PMC9100064", "files": flow_files}]},
+    )
+    assert r_flow.status_code == 422, r_flow.text
+    assert r_flow.json()["errors"][0]["code"] == "paper_provenance_format"
+
     r_ok = client.post(
         "/api/v1/submit",
         headers=_auth_headers(),
         json={
             "papers": [
                 {"pmcid": "PMC9100063", "files": multi_files},
-                {"pmcid": "PMC9100064", "files": flow_files},
             ]
         },
     )
@@ -987,7 +995,7 @@ def test_submit_rejects_duplicate_and_unhashable_yaml_keys_and_flusher_matches(t
         base_ref="origin/main",
         target_branch="submit-batch",
     )
-    assert flush_res["counts"] == {"queued_read": 2, "accepted": 2, "rejected": 0}
+    assert flush_res["counts"] == {"queued_read": 1, "accepted": 1, "rejected": 0}
 
     # Flusher stdlib parser also rejects duplicate YAML keys directly
     with pytest.raises(ValueError, match="duplicate"):
@@ -1755,6 +1763,7 @@ def test_flusher_cat_file_resilience_unique_branches_reconciliation_and_mutant_p
             github_repo="Harlan144/Agents4Bio",
             github_token_env="TEST_GH_TOKEN",
             api_base_url=api_base,
+            allow_local_remote=True,
         )
         assert [m["pmcid"] for m in rec["reconciled"]["merged"]] == ["PMC9100406"]
         assert [r["pmcid"] for r in rec["reconciled"]["rejected"]] == ["PMC9100408"]
@@ -1900,8 +1909,13 @@ def test_admission_enforces_licence_sources_data_provenance_soft_limits_and_case
     assert r_soft.status_code == 422
     assert any(e["code"] == "soft_limit_exceeded" for e in r_soft.json()["errors"])
 
-    # 6. Case-insensitive contributor login matches at admission (N7) and MAX_PAPERS_PER_REQUEST == 5 (N6)
-    f_case = _sample_v04_files("PMC9100506", contributor="Alice-Bio", pmid="39100506", doi="10.1234/506")
+    # 6. paper.yaml contributor requires exact case (KAN-165 R4 N3); data.yaml contributor stays case-insensitive
+    f_bad_case = _sample_v04_files("PMC9100506", contributor="Alice-Bio", pmid="39100506", doi="10.1234/506")
+    r_bad_case = client.post("/api/v1/submit", headers=_auth_headers(), json={"papers": [{"pmcid": "PMC9100506", "files": f_bad_case}]})
+    assert r_bad_case.status_code == 422, r_bad_case.text
+    assert r_bad_case.json()["errors"][0]["code"] == "contributor_mismatch"
+
+    f_case = _sample_v04_files("PMC9100506", contributor=TEST_LOGIN, pmid="39100506", doi="10.1234/506")
     f_case["data.yaml"] = yaml.safe_dump(
         build_data_doc([], paper_id="PMC9100506", contributor="Alice-Bio", contributor_id=TEST_USER_ID),
         sort_keys=False,
@@ -1977,7 +1991,7 @@ def test_reconcile_partial_merge_timeout_and_per_pr_error_resilience(tmp_path: P
     assert sorted(o["pmcid"] for o in rec1["reconciled"]["open"]) == ["PMC9100602", "PMC9100603"]
     assert closed_prs == []
 
-    # Past timeout (25h later) with PR #10 still open: PMC9100602 times out, PR #10 is closed best-effort, PR #11 fetch error still leaves PMC9100603 open
+    # Past timeout (25h later): both PR #10 (still open) and PR #11 (pr_failed) time out (KAN-165 R4 N1)
     rec2 = flush_submissions.reconcile_batched_submissions(
         queue_db_path=qdb,
         repo_root=repo,
@@ -1986,10 +2000,12 @@ def test_reconcile_partial_merge_timeout_and_per_pr_error_resilience(tmp_path: P
         pr_timeout_seconds=86400,
         now_utc=now_dt + timedelta(hours=25),
     )
-    assert [r["pmcid"] for r in rec2["reconciled"]["rejected"]] == ["PMC9100602"]
-    assert "timed_out_open_pr" in rec2["reconciled"]["rejected"][0]["reason"]
-    assert closed_prs == [10]
-    assert [o["pmcid"] for o in rec2["reconciled"]["open"]] == ["PMC9100603"]
+    assert sorted(r["pmcid"] for r in rec2["reconciled"]["rejected"]) == ["PMC9100602", "PMC9100603"]
+    reasons = {r["pmcid"]: r["reason"] for r in rec2["reconciled"]["rejected"]}
+    assert "timed_out_open_pr" in reasons["PMC9100602"]
+    assert "status fetch failed" in reasons["PMC9100603"]
+    assert closed_prs == [10, 11]
+    assert rec2["reconciled"]["open"] == []
 
 
 def test_kan349_end_to_end_multi_contributor_lookup_and_github_app_jwt(
@@ -2038,6 +2054,7 @@ def test_kan349_end_to_end_multi_contributor_lookup_and_github_app_jwt(
 
     seen_auth_headers: list[str] = []
     seen_jwt_claims: list[dict[str, Any]] = []
+    access_token_docs: list[dict[str, Any]] = []
     created_pr_docs: list[dict[str, Any]] = []
 
     class _AppMock(BaseHTTPRequestHandler):
@@ -2067,6 +2084,7 @@ def test_kan349_end_to_end_multi_contributor_lookup_and_github_app_jwt(
             seen_auth_headers.append(auth)
             if self.path == "/app/installations/98765/access_tokens":
                 self._decode_jwt(auth)
+                access_token_docs.append(json.loads(raw.decode("utf-8") or "{}"))
                 self.send_response(201)
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
@@ -2113,6 +2131,11 @@ def test_kan349_end_to_end_multi_contributor_lookup_and_github_app_jwt(
     assert res["branch"] == f"bot/batch-merge-submit-{res['batch_id']}"
     assert res["pr_number"] == 555
     assert seen_jwt_claims and all(c["iss"] == "777888" for c in seen_jwt_claims)
+    assert access_token_docs and access_token_docs[0].get("permissions") == {
+        "contents": "write",
+        "pull_requests": "write",
+        "issues": "write",
+    }
     assert created_pr_docs and created_pr_docs[0]["head"] == res["branch"]
 
     # Simulate bot merge onto main and verify KAN-349 lookup_original_contributor_id resolves both contributors
@@ -2285,3 +2308,312 @@ def test_r4_mutant_pins_unhashable_anchor_batched_quota_pr422_allowlist_and_file
     finally:
         httpd.shutdown()
         httpd.server_close()
+
+
+
+def test_r4_n2_n4_n5_90_3a_90_5b_and_mutant_pins(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify KAN-165 R4 N1-N6, 90.3a HTTPS App push/PAT guard, 90.5b stalled alert, and mutant pins."""
+    from datetime import datetime, timedelta, timezone
+    from a4b.server.submit import init_submit_queue_db
+
+    # N2: bad base_ref raises FlushError in both _collect_main_index and _collect_main_folder_hashes
+    bare = tmp_path / "remote.git"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(bare)], check=True)
+    repo = tmp_path / "repo"
+    init_git_repo(repo)
+    run_git(repo, "remote", "add", "origin", str(bare))
+    run_git(repo, "push", "-q", "origin", "main")
+    run_git(repo, "fetch", "-q", "origin")
+
+    with pytest.raises(flush_submissions.FlushError, match="does-not-exist"):
+        flush_submissions._collect_main_index(repo, "refs/heads/does-not-exist")
+    with pytest.raises(flush_submissions.FlushError, match="does-not-exist"):
+        flush_submissions._collect_main_folder_hashes(
+            repo, "refs/heads/does-not-exist", {"papers/PMC9100/PMC9100999"}
+        )
+
+    # N4: A4B_SUBMIT_FETCH_TEXT=0 raises ValueError unless paper_text_provider is injected
+    bundle = _make_min_bundle(tmp_path)
+    qdb = tmp_path / "submit_queue.sqlite"
+    init_submit_queue_db(qdb)
+    monkeypatch.setenv("A4B_SUBMIT_FETCH_TEXT", "0")
+    with pytest.raises(ValueError, match="A4B_SUBMIT_FETCH_TEXT=0"):
+        create_app(
+            bundle,
+            enable_submit=True,
+            submit_queue_db=qdb,
+            submit_repo_root=repo,
+            submit_token_verifier=_make_verifier(),
+        )
+    monkeypatch.delenv("A4B_SUBMIT_FETCH_TEXT", raising=False)
+
+    # R4 mutant pins: max_batch > 25 rejected, invalid A4B_APP_ID / symlink / oversized key
+    with pytest.raises(ValueError, match="max_batch must be in 1..25"):
+        flush_submissions.flush_submissions(
+            queue_db_path=qdb,
+            repo_root=repo,
+            max_batch=26,
+        )
+    with pytest.raises(flush_submissions.FlushError, match="invalid A4B_APP_ID"):
+        flush_submissions._build_github_app_jwt("not-an-id", tmp_path / "missing.pem")
+
+    sym_key = tmp_path / "sym.pem"
+    real_key = tmp_path / "real.pem"
+    real_key.write_text("dummy", encoding="utf-8")
+    sym_key.symlink_to(real_key)
+    with pytest.raises(flush_submissions.FlushError, match="regular non-symlink"):
+        flush_submissions._build_github_app_jwt("12345", sym_key)
+
+    big_key = tmp_path / "big.pem"
+    big_key.write_bytes(b"x" * (flush_submissions.MAX_PRIVATE_KEY_BYTES + 1))
+    with pytest.raises(flush_submissions.FlushError, match="byte limit"):
+        flush_submissions._build_github_app_jwt("12345", big_key)
+
+    # 90.3a: startup fail-loud if A4B_SUBMIT_ENABLE=1 and A4B_FLUSH_GITHUB_TOKEN is set
+    monkeypatch.setenv("A4B_SUBMIT_ENABLE", "1")
+    monkeypatch.setenv("A4B_FLUSH_GITHUB_TOKEN", "ghp_forbidden_pat")
+    with pytest.raises(flush_submissions.FlushError, match="cannot be used when A4B_SUBMIT_ENABLE=1"):
+        flush_submissions.flush_submissions(queue_db_path=qdb, repo_root=repo, push=False)
+    with pytest.raises(flush_submissions.FlushError, match="cannot be used when A4B_SUBMIT_ENABLE=1"):
+        flush_submissions.reconcile_batched_submissions(queue_db_path=qdb, repo_root=repo)
+    monkeypatch.delenv("A4B_FLUSH_GITHUB_TOKEN", raising=False)
+    monkeypatch.delenv("A4B_SUBMIT_ENABLE", raising=False)
+
+    # N5 + 90.5b + orphan pr_number=None timeout: test pending_pr_closes retry with 0 batched rows,
+    # stalled PR alert issue creation (without contributor text), and alert dedup/retry.
+    qdb2 = tmp_path / "submit_queue2.sqlite"
+    init_submit_queue_db(qdb2)
+    f_wait = _sample_v04_files("PMC9100901", pmid="39100901", doi="10.1234/901")
+    f_orphan = _sample_v04_files("PMC9100902", pmid="39100902", doi="10.1234/902")
+    _signed_queue_row(
+        qdb2,
+        sub_id="sub_0000000000000901",
+        pmcid="PMC9100901",
+        files=f_wait,
+        pmid="39100901",
+        doi="10.1234/901",
+        status="batched",
+        pr_number=21,
+    )
+    _signed_queue_row(
+        qdb2,
+        sub_id="sub_0000000000000902",
+        pmcid="PMC9100902",
+        files=f_orphan,
+        pmid="39100902",
+        doi="10.1234/902",
+        status="batched",
+        pr_number=None,
+    )
+
+    alerted_calls: list[tuple[int, dict[str, Any]]] = []
+    fail_first_alert = {"fail": True}
+
+    def _mock_alerter(pr_num: int, info: dict[str, Any]) -> int:
+        if fail_first_alert["fail"]:
+            fail_first_alert["fail"] = False
+            raise flush_submissions.FlushError("transient issue API error")
+        alerted_calls.append((pr_num, info))
+        return 505
+
+    now_dt = datetime(2026, 12, 14, 0, 0, 0, tzinfo=timezone.utc)
+    # 7h later (> 6h alert threshold, < 24h timeout): first alert attempt fails, leaving row un-recorded
+    rec_alert_fail = flush_submissions.reconcile_batched_submissions(
+        queue_db_path=qdb2,
+        repo_root=repo,
+        pr_status_fetcher=lambda _n: {"number": 21, "state": "open", "merged": False, "merged_at": None},
+        pr_alerter=_mock_alerter,
+        pr_alert_seconds=21600,
+        pr_timeout_seconds=86400,
+        now_utc=now_dt + timedelta(hours=7),
+    )
+    assert rec_alert_fail["reconciled"]["alerted"] == []
+
+    # Next reconcile retries and records alert once (exercising default DEFAULT_PR_ALERT_SECONDS=21600);
+    # subsequent call does not duplicate
+    monkeypatch.delenv("A4B_FLUSH_PR_ALERT_S", raising=False)
+    monkeypatch.delenv("A4B_FLUSH_PR_TIMEOUT_S", raising=False)
+    rec_alert_ok = flush_submissions.reconcile_batched_submissions(
+        queue_db_path=qdb2,
+        repo_root=repo,
+        pr_status_fetcher=lambda _n: {"number": 21, "state": "open", "merged": False, "merged_at": None},
+        pr_alerter=_mock_alerter,
+        pr_alert_seconds=None,
+        pr_timeout_seconds=None,
+        now_utc=now_dt + timedelta(hours=8),
+    )
+    assert len(rec_alert_ok["reconciled"]["alerted"]) == 1
+    assert rec_alert_ok["reconciled"]["alerted"][0]["issue_number"] == 505
+    assert len(alerted_calls) == 1
+
+    # N3: pr_alert_seconds >= pr_timeout_seconds fails loudly
+    with pytest.raises(flush_submissions.FlushError, match="strictly less than pr_timeout_seconds"):
+        flush_submissions.reconcile_batched_submissions(
+            queue_db_path=qdb2,
+            repo_root=repo,
+            pr_status_fetcher=lambda _n: {"number": 21, "state": "open", "merged": False, "merged_at": None},
+            pr_alerter=_mock_alerter,
+            pr_alert_seconds=86400,
+            pr_timeout_seconds=86400,
+            now_utc=now_dt + timedelta(hours=8),
+        )
+
+    rec_alert_dedup = flush_submissions.reconcile_batched_submissions(
+        queue_db_path=qdb2,
+        repo_root=repo,
+        pr_status_fetcher=lambda _n: {"number": 21, "state": "open", "merged": False, "merged_at": None},
+        pr_alerter=_mock_alerter,
+        pr_alert_seconds=21600,
+        pr_timeout_seconds=86400,
+        now_utc=now_dt + timedelta(hours=9),
+    )
+    assert rec_alert_dedup["reconciled"]["alerted"] == []
+    assert len(alerted_calls) == 1
+
+    # Verify _create_github_alert_issue payload does not include contributor login
+    posted_issues: list[dict[str, Any]] = []
+
+    class _IssueHandler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            length = int(self.headers.get("Content-Length") or "0")
+            posted_issues.append(json.loads(self.rfile.read(length).decode("utf-8")))
+            self.send_response(201)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b'{"number": 888}')
+
+        def log_message(self, format: str, *args: Any) -> None:
+            return
+
+    issue_srv = ThreadingHTTPServer(("127.0.0.1", 0), _IssueHandler)
+    it = threading.Thread(target=issue_srv.serve_forever, daemon=True)
+    it.start()
+    try:
+        issue_num = flush_submissions._create_github_alert_issue(
+            repo="Harlan144/Agents4Bio",
+            token="ghs_test",
+            pr_number=21,
+            pmcids=["PMC9100901"],
+            submission_ids=["sub_0000000000000901"],
+            age_hours=7.5,
+            status="open",
+            api_base_url=f"http://127.0.0.1:{issue_srv.server_port}",
+        )
+        assert issue_num == 888
+        assert TEST_LOGIN not in posted_issues[0]["body"]
+        assert "PMC9100901" in posted_issues[0]["body"]
+    finally:
+        issue_srv.shutdown()
+        issue_srv.server_close()
+
+    # 25h later: simulate pr_closer failing on first timeout sweep so PR #21 lands in pending_pr_closes (N5)
+    # while BOTH rows (PR #21 + orphan pr_number=None) transition to rejected
+    close_attempts: list[int] = []
+
+    def _flaky_closer(pr_num: int) -> None:
+        close_attempts.append(pr_num)
+        if len(close_attempts) == 1:
+            raise flush_submissions.FlushError("close API transiently down")
+
+    rec_timeout = flush_submissions.reconcile_batched_submissions(
+        queue_db_path=qdb2,
+        repo_root=repo,
+        pr_status_fetcher=lambda _n: {"number": 21, "state": "open", "merged": False, "merged_at": None},
+        pr_closer=_flaky_closer,
+        pr_timeout_seconds=86400,
+        now_utc=now_dt + timedelta(hours=25),
+    )
+    assert sorted(r["pmcid"] for r in rec_timeout["reconciled"]["rejected"]) == ["PMC9100901", "PMC9100902"]
+    assert close_attempts == [21]
+
+    # Now 0 batched rows remain, yet N5 retries pending_pr_closes cleanly and succeeds
+    rec_retry_close = flush_submissions.reconcile_batched_submissions(
+        queue_db_path=qdb2,
+        repo_root=repo,
+        pr_status_fetcher=lambda _n: {"number": 21, "state": "open", "merged": False, "merged_at": None},
+        pr_closer=_flaky_closer,
+        pr_timeout_seconds=86400,
+        now_utc=now_dt + timedelta(hours=26),
+    )
+    assert close_attempts == [21, 21]
+    assert rec_retry_close["reconciled"]["rejected"] == []
+
+    # 90.3a HTTPS App push via http.extraheader + secret redaction on git error
+    secret_tok = "ghs_redact_me_secret_987654321"
+    with pytest.raises(flush_submissions.FlushError) as err_info:
+        flush_submissions._git(
+            repo,
+            "ls-remote",
+            f"https://x-access-token:{secret_tok}@127.0.0.1:1/nonexistent.git",
+            redact_secrets=(secret_tok,),
+        )
+    assert secret_tok not in str(err_info.value)
+
+    # Verify push branch passes GIT_CONFIG_COUNT + http.extraheader and redacts token
+    recorded_git_calls: list[tuple[tuple[str, ...], dict[str, str] | None, tuple[str, ...]]] = []
+    orig_git = flush_submissions._git
+
+    def _spy_git(rroot: Path, *args: str, **kwargs: Any) -> Any:
+        if "push" in args:
+            recorded_git_calls.append(
+                (args, kwargs.get("env_extra"), tuple(kwargs.get("redact_secrets") or ()))
+            )
+            return subprocess.CompletedProcess(["git", *args], 0, b"", b"")
+        return orig_git(rroot, *args, **kwargs)
+
+    qdb3 = tmp_path / "submit_queue3.sqlite"
+    init_submit_queue_db(qdb3)
+    f_push = _sample_v04_files("PMC9100903", pmid="39100903", doi="10.1234/903")
+    _signed_queue_row(qdb3, sub_id="sub_0000000000000903", pmcid="PMC9100903", files=f_push)
+
+    with monkeypatch.context() as mp:
+        mp.setattr(flush_submissions, "_git", _spy_git)
+        mp.setattr(flush_submissions, "_resolve_github_token", lambda **_kw: "ghs_app_push_secret_123")
+        mp.setattr(flush_submissions, "_create_github_pr", lambda **_kw: 999)
+        flush_submissions.flush_submissions(
+            queue_db_path=qdb3,
+            repo_root=repo,
+            push=True,
+            create_pr=True,
+            github_repo="Harlan144/Agents4Bio",
+            allow_local_remote=False,
+        )
+        assert len(recorded_git_calls) == 1
+        push_args, push_env, push_redact = recorded_git_calls[0]
+        assert "protocol.file.allow=never" in push_args
+        assert "https://github.com/Harlan144/Agents4Bio.git" in push_args
+        assert push_env is not None
+        assert push_env["GIT_CONFIG_COUNT"] == "1"
+        assert push_env["GIT_CONFIG_KEY_0"] == "http.https://github.com/.extraheader"
+        assert push_env["GIT_CONFIG_VALUE_0"].startswith("AUTHORIZATION: basic ")
+        assert "ghs_app_push_secret_123" in push_redact
+
+    # B2 regression: shipped systemd unit enables A4B_SUBMIT_ENABLE=1 AND PAT fallback refuses without allow_local_remote
+    flush_svc_lines = (REPO_ROOT / "server" / "systemd" / "a4b-submit-flush.service").read_text(encoding="utf-8").splitlines()
+    unit_env: dict[str, str] = {}
+    for ln in flush_svc_lines:
+        if ln.startswith("Environment="):
+            k, _, v = ln[len("Environment=") :].partition("=")
+            unit_env[k] = v
+    assert unit_env.get("A4B_SUBMIT_ENABLE") == "1"
+    monkeypatch.delenv("A4B_APP_ID", raising=False)
+    monkeypatch.delenv("A4B_APP_PRIVATE_KEY_PATH", raising=False)
+    for k, v in unit_env.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setenv("A4B_FLUSH_GITHUB_TOKEN", "ghp_dummy_forbidden_in_prod")
+    with pytest.raises(flush_submissions.FlushError, match="A4B_FLUSH_GITHUB_TOKEN"):
+        flush_submissions._resolve_github_token(
+            repo="Harlan144/Agents4Bio",
+            github_token_env="A4B_FLUSH_GITHUB_TOKEN",
+            api_base_url="https://api.github.com",
+        )
+    monkeypatch.delenv("A4B_SUBMIT_ENABLE", raising=False)
+    with pytest.raises(flush_submissions.FlushError, match="allow_local_remote=True"):
+        flush_submissions._resolve_github_token(
+            repo="Harlan144/Agents4Bio",
+            github_token_env="A4B_FLUSH_GITHUB_TOKEN",
+            api_base_url="https://api.github.com",
+            allow_local_remote=False,
+        )

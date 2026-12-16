@@ -60,6 +60,7 @@ from _paper_gate.common import (  # noqa: E402
     _sanitize_merge_detail,
     compute_body_hash,
     is_batch_merge_bot_pr,
+    is_submit_batch_pr,
     validate_nonneg_int,
     validate_positive_int,
     validate_repo,
@@ -882,13 +883,35 @@ def _discover_candidate_verdict(
     verdicts: list[VerdictRecord],
     skipped: list[dict[str, Any]],
     errored: list[dict[str, Any]],
+    require_checked_label: bool = False,
+    pr_number_filter: int | None = None,
 ) -> None:
     head_sha = str(pr["head"]["sha"])
+    head_ref = str((pr.get("head") or {}).get("ref") or "")
+    is_submit_batch = is_submit_batch_pr(pr, api.repo)
     pr_comments_total = pr.get("comments") if isinstance(pr.get("comments"), int) else None
     raw_body = pr.get("body")
     pr_body_hash = compute_body_hash(raw_body) if isinstance(raw_body, str) else None
     matched_verdict: VerdictRecord | None = None
     resolved = False
+
+    def _maybe_close_failed_submit_batch(rec: VerdictRecord) -> str | None:
+        if not is_submit_batch or rec.verdict not in ("fail", "flag", "suggest", "already_merged"):
+            return None
+        if any(isinstance(r, dict) and r.get("verdict") == "not_checked" for r in rec.results):
+            return None
+        if not dry_run:
+            if hasattr(api, "close_pr"):
+                try:
+                    api.close_pr(num)
+                except GateError as exc:
+                    print(f"::warning::PR #{num}: failed closing submit-batch PR: {exc}", file=sys.stderr)
+            if head_ref and hasattr(api, "delete_branch"):
+                try:
+                    api.delete_branch(head_ref)
+                except GateError as exc:
+                    print(f"::warning::PR #{num}: failed deleting submit-batch branch {head_ref}: {exc}", file=sys.stderr)
+        return "closed_failed_submit_batch"
     try:
         if use_targeted_queries:
             pr_runs = api.list_workflow_runs_query(
@@ -976,11 +999,12 @@ def _discover_candidate_verdict(
                     except MergeWorkerError:
                         rec = None
                     if rec is not None and rec.verdict not in ("merge", "partial_merge"):
+                        closed_reason = _maybe_close_failed_submit_batch(rec)
                         skipped.append(
                             {
                                 "pr_number": num,
                                 "head_sha": head_sha,
-                                "reason": "non_merge_verdict",
+                                "reason": closed_reason or "non_merge_verdict",
                                 "detail": f"gate artifact verdict={rec.verdict!r}",
                             }
                         )
@@ -1017,12 +1041,30 @@ def _discover_candidate_verdict(
                 break
 
             if rec.verdict not in ("merge", "partial_merge"):
+                closed_reason = _maybe_close_failed_submit_batch(rec)
                 skipped.append(
                     {
                         "pr_number": num,
                         "head_sha": head_sha,
-                        "reason": "non_merge_verdict",
+                        "reason": closed_reason or "non_merge_verdict",
                         "detail": f"gate artifact verdict={rec.verdict!r}",
+                    }
+                )
+                resolved = True
+                break
+
+            if (
+                pr_number_filter is None
+                and require_checked_label
+                and is_submit_batch
+                and not (_pr_has_label(pr, "checked") or _pr_has_label(pr, "partial-merge"))
+            ):
+                skipped.append(
+                    {
+                        "pr_number": num,
+                        "head_sha": head_sha,
+                        "reason": "missing_checked_label",
+                        "detail": "PR lacks 'checked' or 'partial-merge' label",
                     }
                 )
                 resolved = True
@@ -1153,10 +1195,15 @@ def discover_passed_verdicts(
             )
             continue
         head_ref = str((pr.get("head") or {}).get("ref") or "")
-        if head_ref.startswith("bot/batch-merge-") or is_batch_merge_bot_pr(pr, api.repo):
+        if (head_ref.startswith("bot/batch-merge-") and not is_submit_batch_pr(pr, api.repo)) or is_batch_merge_bot_pr(pr, api.repo):
             skipped.append({"pr_number": num, "head_sha": head_sha, "reason": "bot_batch_pr", "detail": f"head ref {head_ref!r}"})
             continue
-        if pr_number is None and require_checked_label and not (_pr_has_label(pr, "checked") or _pr_has_label(pr, "partial-merge")):
+        if (
+            pr_number is None
+            and require_checked_label
+            and not is_submit_batch_pr(pr, api.repo)
+            and not (_pr_has_label(pr, "checked") or _pr_has_label(pr, "partial-merge"))
+        ):
             skipped.append(
                 {
                     "pr_number": num,
@@ -1207,6 +1254,8 @@ def discover_passed_verdicts(
             verdicts=verdicts,
             skipped=skipped,
             errored=errored,
+            require_checked_label=require_checked_label,
+            pr_number_filter=pr_number,
         )
 
     return verdicts, skipped, errored
@@ -1944,6 +1993,8 @@ def _evaluate_and_merge_one(
             refresh_main_checkout(repo_root, clone_url, allow_local_remote=allow_local_remote)
 
         pr = api.get_pr(v.pr_number)
+        if is_submit_batch_pr(pr, api.repo):
+            is_batch_or_partial = True
         pr_comments_total = pr.get("comments") if isinstance(pr.get("comments"), int) else None
         if pr.get("merged") is True or pr.get("merged_at"):
             return "skipped", _skip_entry(v, "already_merged", "PR is already merged on GitHub"), expected_base

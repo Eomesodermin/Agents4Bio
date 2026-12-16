@@ -605,7 +605,9 @@ def test_bot_sender_skips_pushbound_and_gate_for_pull_request_target() -> None:
     guard = "github.event.sender.type != 'Bot'"
     assert guard in _job_if(wf, "pushbound")
     gate_if = _job_if(wf, "gate")
-    assert "github.event_name == 'pull_request_target' && " + guard + " && !github.event.pull_request.draft" in gate_if
+    assert "github.event_name == 'pull_request_target' && !github.event.pull_request.draft" in gate_if
+    assert guard in gate_if
+    assert "startsWith(github.event.pull_request.head.ref, 'bot/batch-merge-submit-') && !contains(github.event.pull_request.head.ref, '-pm-')" in gate_if
     # the dispatch branch of gate carries no sender guard, so the sweep still reaches bot-opened pull requests
     assert "|| github.event_name == 'workflow_dispatch')" in gate_if
     assert "workflow_dispatch" not in _job_if(wf, "pushbound")

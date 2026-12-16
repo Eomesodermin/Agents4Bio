@@ -85,6 +85,8 @@ from _paper_gate.common import (
     SAMPLE_SHEET_AUDIT_PATH_RE,
     SAMPLE_SHEET_AUDIT_REL_RE,
     SHA_RE,
+    SUBMIT_BATCH_BRANCH_PREFIX,
+    SUBMIT_BATCH_ID_RE,
     BODY_BLOCKED_RE,
     BODY_DATASET_RE,
     BODY_PAPER_RE,
@@ -98,6 +100,7 @@ from _paper_gate.common import (
     _git,
     _is_ghost_user,
     is_batch_merge_bot_pr,
+    is_submit_batch_pr,
     validate_login,
 )
 
@@ -2174,6 +2177,29 @@ def _cross_check_data_provenance(raw_bytes: bytes, parsed_doc: Any, *, label: st
     return []
 
 
+def _cross_check_paper_provenance(raw_bytes: bytes, parsed_doc: Any, *, label: str = "paper.yaml") -> list[str]:
+    """Fail closed if PyYAML (_NoAliasLoader) and extract_paper_ids_regex disagree on provenance.contributor."""
+    if not isinstance(parsed_doc, dict):
+        return [f"{label} must be a YAML mapping"]
+    prov = parsed_doc.get("provenance")
+    if not isinstance(prov, dict):
+        return [f"{label} must contain a provenance mapping"]
+    py_contrib = prov.get("contributor")
+    if type(py_contrib) is not str or not py_contrib:
+        return [f"{label} provenance.contributor must be a non-empty string, got {type(py_contrib).__name__}"]
+    try:
+        paper_text = raw_bytes.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return [f"{label} is not valid UTF-8: {exc}"]
+    std_contrib = extract_paper_ids_regex(paper_text).get("contributor")
+    if type(std_contrib) is not str or std_contrib != py_contrib:
+        return [
+            f"{label} provenance parser mismatch between PyYAML and stdlib extractor "
+            f"(PyYAML={py_contrib!r}, stdlib={std_contrib!r})"
+        ]
+    return []
+
+
 def _extract_paper_ids_yaml(raw_text: str) -> dict[str, str | None]:
     """Parse paper.yaml with PyYAML (used by `gate` to inspect trusted main entries)."""
     import yaml
@@ -3121,6 +3147,7 @@ def fetch_and_verify_batch_blobs(
     *,
     allow_local_remote: bool = False,
     all_api_paths: set[str] | None = None,
+    submit_batch_info_out: dict[str, Any] | None = None,
 ) -> tuple[dict[str, dict[str, bytes]], dict[str, list[str]], dict[str, str], list[str]]:
     """Run one blobless bare fetch + union diff check + one blob-limited fetch across classified folders."""
     raw_blobs_by_folder: dict[str, dict[str, bytes]] = {}
@@ -3199,6 +3226,18 @@ def fetch_and_verify_batch_blobs(
             ]
         if set(git_changed) != union_api_paths:
             return {}, {}, {}, ["git diff from merge-base does not match pull request API file list; update your branch from main"]
+
+        if submit_batch_info_out is not None:
+            parents_proc = _git(bare, "rev-list", "--no-walk", "--parents", head_sha, check=False)
+            parent_tokens = (
+                parents_proc.stdout.decode("ascii", errors="replace").split()[1:]
+                if parents_proc.returncode == 0
+                else []
+            )
+            submit_batch_info_out["merge_base"] = merge_base
+            submit_batch_info_out["parent_shas"] = parent_tokens
+            submit_batch_info_out["commit_msg"] = _read_commit_message(bare, head_sha)
+            submit_batch_info_out["touched_folders"] = _submit_batch_touched_paper_folders(bare, head_sha)
 
         trees_by_folder: dict[str, tuple[dict[str, tuple[str, str, str, int | None]], dict[str, tuple[str, str, str, int | None]]]] = {}
         active_classes: list[FileClassification] = []
@@ -3309,6 +3348,7 @@ def _get_contributor_lookup_memo(
         memo.setdefault("prs", {})
         memo.setdefault("commit_contributors", {})
         memo.setdefault("submit_batch_maps", {})
+        memo.setdefault("users", {})
         return memo
     existing = getattr(api, "_contributor_lookup_memo", None)
     if (
@@ -3318,12 +3358,14 @@ def _get_contributor_lookup_memo(
         and isinstance(existing.get("commit_contributors"), dict)
     ):
         existing.setdefault("submit_batch_maps", {})
+        existing.setdefault("users", {})
         return existing
     created: dict[str, dict[Any, Any]] = {
         "commit_pulls": {},
         "prs": {},
         "commit_contributors": {},
         "submit_batch_maps": {},
+        "users": {},
     }
     try:
         setattr(api, "_contributor_lookup_memo", created)
@@ -3359,9 +3401,9 @@ def _cached_get_pr(
 
 
 _BATCH_BRANCH_PREFIX = "bot/batch-merge-"
-_SUBMIT_BATCH_BRANCH_PREFIX = "bot/batch-merge-submit-"
+_SUBMIT_BATCH_BRANCH_PREFIX = SUBMIT_BATCH_BRANCH_PREFIX
 _SUBMIT_BATCH_MAX_PAPERS = 25
-_SUBMIT_BATCH_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
+_SUBMIT_BATCH_ID_RE = SUBMIT_BATCH_ID_RE
 _SUBMIT_PAPER_FOLDER_RE = re.compile(r"^papers/(PMC[0-9]{4})/(PMC[0-9]{1,12})$")
 _SUBMIT_PAPER_TOUCHED_RE = re.compile(r"^papers/(PMC[0-9]{4})/(PMC[0-9]{1,12})/(.+)$")
 _CALLER_PAPER_FOLDER_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})$")
@@ -3651,7 +3693,7 @@ def _resolve_commit_contributor_details(
             return None, None, False
 
         commit_msg = _read_commit_message(repo_root, commit_sha)
-        if commit_msg is None:
+        if commit_msg is None or _has_submit_batch_attribution_trailers(commit_msg):
             return None, None, False
         parsed = _parse_batch_attribution_trailers(commit_msg)
         if parsed is None:
@@ -3929,7 +3971,8 @@ def _submit_batch_touched_paper_folders(repo_root: Path, commit_sha: str) -> set
         repo_root,
         "diff-tree",
         "--no-commit-id",
-        "--name-only",
+        "--name-status",
+        "--no-renames",
         "-r",
         "-z",
         "-m",
@@ -3941,18 +3984,111 @@ def _submit_batch_touched_paper_folders(repo_root: Path, commit_sha: str) -> set
     )
     if proc.returncode != 0:
         return None
-    raw_paths = [p for p in proc.stdout.decode("utf-8", errors="surrogateescape").split("\0") if p]
-    if not raw_paths:
+    tokens = proc.stdout.decode("utf-8", errors="surrogateescape").split("\0")
+    if tokens and tokens[-1] == "":
+        tokens.pop()
+    if not tokens or len(tokens) % 2 != 0:
         return None
     folders: set[str] = set()
-    for path in raw_paths:
-        if "\\" in path or any(seg in ("", ".", "..") for seg in path.split("/")):
+    paper_yaml_added: set[str] = set()
+    for idx in range(0, len(tokens), 2):
+        status, path = tokens[idx], tokens[idx + 1]
+        if status != "A" or not path or "\\" in path or any(seg in ("", ".", "..") for seg in path.split("/")):
             return None
         m = _SUBMIT_PAPER_TOUCHED_RE.fullmatch(path)
         if m is None or m.group(1) != m.group(2)[:7]:
             return None
-        folders.add(f"papers/{m.group(1)}/{m.group(2)}")
+        folder = f"papers/{m.group(1)}/{m.group(2)}"
+        folders.add(folder)
+        if m.group(3) == "paper.yaml":
+            paper_yaml_added.add(folder)
+    if not folders or folders != paper_yaml_added:
+        return None
+    parent_proc = _git(repo_root, "rev-parse", "--verify", "-q", f"{commit_sha}^1", check=False)
+    if parent_proc.returncode == 0:
+        ls_parent = _git(
+            repo_root,
+            "ls-tree",
+            "-z",
+            f"{commit_sha}^1",
+            "--",
+            *(f"{f}/" for f in sorted(folders)),
+            check=False,
+        )
+        if ls_parent.returncode != 0 or ls_parent.stdout:
+            return None
     return folders
+
+
+def _resolve_submit_batch_contributor(
+    api: GitHubAPI,
+    uid: int,
+    lookup_memo: dict[str, dict[Any, Any]],
+) -> tuple[int, str] | None:
+    """Resolve `(uid, login)` from `GET /user/{uid}` (memoized, refusing ghost/bot/invalid accounts)."""
+    if isinstance(uid, bool) or not isinstance(uid, int) or uid <= 0 or uid in _DISALLOWED_TRAILER_ACTOR_IDS:
+        return None
+    users_cache = lookup_memo.setdefault("users", {})
+    if uid in users_cache:
+        return users_cache[uid]
+    try:
+        user_obj = api.get_user(uid)
+    except GitHubHTTPError as exc:
+        if exc.status_code in (404, 410, 422):
+            users_cache[uid] = None
+            return None
+        raise
+    if _is_known_bot_or_ghost_user(user_obj) or user_obj.get("id") != uid:
+        users_cache[uid] = None
+        return None
+    login = validate_login(user_obj.get("login"))
+    if not login:
+        users_cache[uid] = None
+        return None
+    pair = (uid, login)
+    users_cache[uid] = pair
+    return pair
+
+
+def verify_submit_batch_pr_commit(
+    api: GitHubAPI,
+    pr: dict[str, Any],
+    submit_info: dict[str, Any],
+    expected_folders: set[str],
+    lookup_memo: dict[str, dict[Any, Any]],
+) -> tuple[str | None, dict[str, tuple[int, str]], dict[str, list[str]], list[str]]:
+    """Verify submit-batch PR commit trailers, branch/tree binding, and per-folder GitHub accounts."""
+    head_ref = (pr.get("head") or {}).get("ref")
+    if not isinstance(head_ref, str) or not head_ref.startswith(_SUBMIT_BATCH_BRANCH_PREFIX) or "-pm-" in head_ref:
+        return None, {}, {}, ["submit-batch PR head ref is invalid"]
+    commit_msg = submit_info.get("commit_msg")
+    if not isinstance(commit_msg, str) or _has_design_b_attribution_trailers(commit_msg):
+        return None, {}, {}, ["submit-batch commit message is missing or carries disallowed Design B trailers"]
+    parsed = parse_submit_batch_attribution_trailers(commit_msg)
+    if parsed is None:
+        return None, {}, {}, ["submit-batch commit trailers failed strict parsing"]
+    batch_id, folder_map = parsed
+    if head_ref != f"{_SUBMIT_BATCH_BRANCH_PREFIX}{batch_id}":
+        return None, {}, {}, [f"submit-batch branch {head_ref!r} does not match trailer batch id {batch_id!r}"]
+    parent_shas = submit_info.get("parent_shas")
+    merge_base = submit_info.get("merge_base")
+    if not isinstance(parent_shas, list) or len(parent_shas) != 1 or not merge_base or parent_shas[0] != merge_base:
+        return None, {}, {}, ["submit-batch PR must be a single commit directly on top of merge-base"]
+    touched_folders = submit_info.get("touched_folders")
+    if touched_folders is None or touched_folders != set(folder_map.keys()):
+        return None, {}, {}, ["submit-batch commit touched folders/paper.yaml additions do not match trailers"]
+    if expected_folders != set(folder_map.keys()):
+        return None, {}, {}, ["submit-batch PR file list folders do not match commit trailers"]
+
+    contributors: dict[str, tuple[int, str]] = {}
+    folder_errors: dict[str, list[str]] = {}
+    for folder, uid in sorted(folder_map.items()):
+        resolved = _resolve_submit_batch_contributor(api, uid, lookup_memo)
+        if resolved is None:
+            folder_errors[folder] = [f"could not resolve valid GitHub contributor account for user id {uid}"]
+        else:
+            contributors[folder] = resolved
+    return batch_id, contributors, folder_errors, []
 
 
 def lookup_original_contributor_id(
@@ -4032,7 +4168,7 @@ def lookup_original_contributor_id(
 
     lookup_memo = _get_contributor_lookup_memo(api, memo)
     commit_cache = lookup_memo["commit_contributors"]
-    cache_key = (commit_sha, norm_folder or rel_path)
+    cache_key = (commit_sha, added_folder or rel_path)
     if cache_key in commit_cache:
         return commit_cache[cache_key]
 
@@ -5751,7 +5887,7 @@ def find_open_failing_or_draft_prs(
         base = pr.get("base")
         if isinstance(base, Mapping) and base.get("ref") not in (None, "main"):
             continue
-        if repo and is_batch_merge_bot_pr(pr, repo):
+        if repo and (is_batch_merge_bot_pr(pr, repo) or is_submit_batch_pr(pr, repo)):
             continue
         num = pr.get("number")
         if isinstance(num, bool) or not isinstance(num, int) or num <= 0:

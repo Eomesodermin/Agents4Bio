@@ -38,6 +38,7 @@ DEFAULT_REMOTE = "origin"
 DEFAULT_AUTHOR_NAME = "a4b-submit-bot"
 DEFAULT_AUTHOR_EMAIL = "a4b-submit-bot@users.noreply.github.com"
 DEFAULT_PR_TIMEOUT_SECONDS = 86400
+DEFAULT_PR_ALERT_SECONDS = 21600
 MAX_PRIVATE_KEY_BYTES = 64 * 1024
 FLUSH_USER_AGENT = "Python-urllib/3"
 
@@ -874,6 +875,7 @@ def _git(
     input_bytes: bytes | None = None,
     env_extra: dict[str, str] | None = None,
     check: bool = True,
+    redact_secrets: tuple[str, ...] = (),
 ) -> subprocess.CompletedProcess[bytes]:
     env = {
         "PATH": os.environ.get("PATH", ""),
@@ -893,8 +895,13 @@ def _git(
         check=False,
     )
     if check and proc.returncode != 0:
+        cmd_desc = " ".join(args)
         err = proc.stderr.decode("utf-8", errors="replace").strip()
-        raise FlushError(f"git {' '.join(args)} failed (rc={proc.returncode}): {err[:400]}")
+        for secret in redact_secrets:
+            if secret:
+                cmd_desc = cmd_desc.replace(secret, "<redacted>")
+                err = err.replace(secret, "<redacted>")
+        raise FlushError(f"git {cmd_desc} failed (rc={proc.returncode}): {err[:400]}")
     return proc
 
 
@@ -946,9 +953,7 @@ def _collect_main_index(
     Returns `(base_sha, folders_by_rel, seen_pmcids, seen_pmids, seen_dois, skipped_main_papers)`.
     """
     base_sha = _git(repo_root, "rev-parse", "--verify", f"{base_ref}^{{commit}}").stdout.decode("ascii").strip()
-    ls_proc = _git(repo_root, "ls-tree", "-r", "-z", base_sha, "--", "papers/", check=False)
-    if ls_proc.returncode != 0:
-        return base_sha, {}, set(), set(), set(), []
+    ls_proc = _git(repo_root, "ls-tree", "-r", "-z", base_sha, "--", "papers/")
 
     paper_yaml_entries: list[tuple[str, str, str]] = []
     folders_by_rel: dict[str, dict[str, str | None]] = {}
@@ -1022,13 +1027,8 @@ def _collect_main_folder_hashes(
     """Return `{folder_rel: {rel_file: sha256_hex}}` for `target_folders` present on `<base_ref>`."""
     if not target_folders:
         return {}
-    rev_proc = _git(repo_root, "rev-parse", "--verify", f"{base_ref}^{{commit}}", check=False)
-    if rev_proc.returncode != 0:
-        return {}
-    base_sha = rev_proc.stdout.decode("ascii").strip()
-    ls_proc = _git(repo_root, "ls-tree", "-r", "-z", base_sha, "--", "papers/", check=False)
-    if ls_proc.returncode != 0:
-        return {}
+    base_sha = _git(repo_root, "rev-parse", "--verify", f"{base_ref}^{{commit}}").stdout.decode("ascii").strip()
+    ls_proc = _git(repo_root, "ls-tree", "-r", "-z", base_sha, "--", "papers/")
 
     wanted_entries: list[tuple[str, str, str]] = []
     for entry in ls_proc.stdout.decode("utf-8", errors="surrogateescape").split("\0"):
@@ -1378,7 +1378,10 @@ def _mint_github_app_installation_token(
 
     tok_req = urllib.request.Request(
         f"{base_url}/app/installations/{inst_id}/access_tokens",
-        data=b"{}",
+        data=json.dumps(
+            {"permissions": {"contents": "write", "pull_requests": "write", "issues": "write"}},
+            ensure_ascii=True,
+        ).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {jwt_token}",
             "Accept": "application/vnd.github+json",
@@ -1398,6 +1401,13 @@ def _mint_github_app_installation_token(
     return token.strip()
 
 
+def _reject_pat_when_submit_enabled() -> None:
+    if os.environ.get("A4B_SUBMIT_ENABLE", "").strip() == "1" and os.environ.get("A4B_FLUSH_GITHUB_TOKEN", "").strip():
+        raise FlushError(
+            "A4B_FLUSH_GITHUB_TOKEN cannot be used when A4B_SUBMIT_ENABLE=1; configure A4B_APP_ID and A4B_APP_PRIVATE_KEY_PATH"
+        )
+
+
 def _resolve_github_token(
     *,
     repo: str | None,
@@ -1406,7 +1416,9 @@ def _resolve_github_token(
     app_id: str | None = None,
     app_private_key_path: str | Path | None = None,
     app_installation_id: str | None = None,
+    allow_local_remote: bool = False,
 ) -> str | None:
+    _reject_pat_when_submit_enabled()
     eff_app_id = (app_id if app_id is not None else os.environ.get("A4B_APP_ID", "")).strip()
     eff_key = (
         str(app_private_key_path)
@@ -1431,6 +1443,10 @@ def _resolve_github_token(
     tok = os.environ.get(github_token_env, "").strip()
     if not tok and github_token_env != "A4B_FLUSH_GITHUB_TOKEN":
         tok = os.environ.get("A4B_FLUSH_GITHUB_TOKEN", "").strip()
+    if tok and not allow_local_remote:
+        raise FlushError(
+            "PAT fallback (GITHUB_TOKEN / A4B_FLUSH_GITHUB_TOKEN) is disabled without allow_local_remote=True; configure A4B_APP_ID and A4B_APP_PRIVATE_KEY_PATH"
+        )
     return tok or None
 
 
@@ -1463,6 +1479,53 @@ def _close_github_pr(
         raise FlushError(f"failed to close stale GitHub PR #{pr_number}: {exc}") from exc
 
 
+def _create_github_alert_issue(
+    *,
+    repo: str,
+    token: str,
+    pr_number: int,
+    pmcids: list[str],
+    submission_ids: list[str],
+    age_hours: float,
+    status: str,
+    api_base_url: str = "https://api.github.com",
+) -> int:
+    if not REPO_RE.fullmatch(repo):
+        raise FlushError(f"invalid GitHub repo {repo!r}")
+    clean_pmcids = [p for p in pmcids if PMCID_RE.fullmatch(p)]
+    clean_subs = [s for s in submission_ids if SUBMISSION_ID_RE.fullmatch(s)]
+    title = f"[a4b-submit] Stalled submit-batch PR #{int(pr_number)}"
+    body_lines = [
+        f"Submit-batch PR #{int(pr_number)} has remained unchecked/unmerged for ~{age_hours:.1f}h (status={status}).",
+        f"PMCIDs ({len(clean_pmcids)}): {', '.join(clean_pmcids) if clean_pmcids else 'none'}",
+        f"Submission IDs: {', '.join(clean_subs) if clean_subs else 'none'}",
+        "",
+        "Action: inspect paper_gate / merge_worker logs; close the PR cleanly if it cannot land (never hand-merge, as human merge strips attribution).",
+    ]
+    url = f"{api_base_url.rstrip('/')}/repos/{repo}/issues"
+    payload = json.dumps({"title": title, "body": "\n".join(body_lines)}, ensure_ascii=True).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "User-Agent": FLUSH_USER_AGENT,
+        },
+        method="POST",
+    )
+    try:
+        with _github_api_opener().open(req, timeout=30) as resp:
+            doc = json.loads(resp.read(1024 * 1024).decode("utf-8"))
+    except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, ValueError) as exc:
+        raise FlushError(f"failed to create owner alert issue for PR #{pr_number}: {exc}") from exc
+    issue_num = doc.get("number") if isinstance(doc, dict) else None
+    if isinstance(issue_num, bool) or not isinstance(issue_num, int) or issue_num < 1:
+        raise FlushError("GitHub issue creation response missing valid issue number")
+    return issue_num
+
+
 def _fetch_remote(repo_root: Path, remote: str, *, allow_local_remote: bool) -> None:
     fetch_args: list[str] = []
     if not allow_local_remote:
@@ -1491,11 +1554,13 @@ def _reconcile_batched_in_db(
     pr_status_fetcher: Callable[[int], dict[str, Any]] | None = None,
     pr_closer: Callable[[int], None] | None = None,
     pr_timeout_seconds: float | None = None,
+    pr_alerter: Callable[[int, dict[str, Any]], int | None] | None = None,
+    pr_alert_seconds: float | None = None,
     now_utc: datetime | None = None,
     dry_run: bool = False,
 ) -> dict[str, list[dict[str, Any]]]:
     """Reconcile `batched` rows individually against `origin/main` blob hashes, PR status, and open-PR timeout."""
-    result: dict[str, list[dict[str, Any]]] = {"merged": [], "rejected": [], "open": []}
+    result: dict[str, list[dict[str, Any]]] = {"merged": [], "rejected": [], "open": [], "alerted": []}
     if not qpath.exists():
         return result
 
@@ -1510,6 +1575,21 @@ def _reconcile_batched_in_db(
     if timeout_s < 0:
         raise FlushError(f"pr_timeout_seconds must be >= 0, got {timeout_s}")
 
+    if pr_alert_seconds is None:
+        raw_alert = os.environ.get("A4B_FLUSH_PR_ALERT_S", str(DEFAULT_PR_ALERT_SECONDS)).strip()
+        try:
+            alert_s = float(raw_alert)
+        except ValueError as exc:
+            raise FlushError(f"invalid A4B_FLUSH_PR_ALERT_S {raw_alert!r}") from exc
+    else:
+        alert_s = float(pr_alert_seconds)
+    if alert_s < 0:
+        raise FlushError(f"pr_alert_seconds must be >= 0, got {alert_s}")
+    if alert_s > 0 and timeout_s > 0 and alert_s >= timeout_s:
+        raise FlushError(
+            f"pr_alert_seconds ({alert_s}) must be strictly less than pr_timeout_seconds ({timeout_s})"
+        )
+
     now_dt = now_utc or datetime.now(timezone.utc)
     if now_dt.tzinfo is None:
         now_dt = now_dt.replace(tzinfo=timezone.utc)
@@ -1517,6 +1597,21 @@ def _reconcile_batched_in_db(
     conn = sqlite3.connect(qpath, timeout=5.0, isolation_level=None)
     try:
         conn.row_factory = sqlite3.Row
+        if not dry_run:
+            conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS pending_pr_closes (
+                    pr_number INTEGER PRIMARY KEY,
+                    last_error TEXT,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS stalled_pr_alerts (
+                    pr_number INTEGER PRIMARY KEY,
+                    issue_number INTEGER,
+                    alerted_at TEXT NOT NULL
+                );
+                """
+            )
         batched_rows = conn.execute(
             """
             SELECT id, submission_id, pmcid, file_hashes_json, pr_number, batched_at, created_at
@@ -1525,11 +1620,32 @@ def _reconcile_batched_in_db(
             ORDER BY id ASC
             """
         ).fetchall()
+        has_pending_tbl = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pending_pr_closes'"
+        ).fetchone() is not None
+        pending_close_prs: set[int] = (
+            {
+                int(r["pr_number"])
+                for r in conn.execute("SELECT pr_number FROM pending_pr_closes").fetchall()
+                if r["pr_number"] is not None
+            }
+            if has_pending_tbl
+            else set()
+        )
+        has_alert_tbl = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='stalled_pr_alerts'"
+        ).fetchone() is not None
+        already_alerted_prs: set[int] = (
+            {
+                int(r["pr_number"])
+                for r in conn.execute("SELECT pr_number FROM stalled_pr_alerts").fetchall()
+                if r["pr_number"] is not None
+            }
+            if has_alert_tbl
+            else set()
+        )
     finally:
         conn.close()
-
-    if not batched_rows:
-        return result
 
     target_folders = {
         f"papers/{pm[:7]}/{pm}"
@@ -1544,7 +1660,22 @@ def _reconcile_batched_in_db(
     pr_failed: set[int] = set()
     remaining_open_by_pr: dict[int, int] = {}
     timed_out_prs: set[int] = set()
+    stalled_by_pr: dict[int, dict[str, Any]] = {}
     updates: list[tuple[str, str | None, int]] = []
+
+    def _record_stalled(pr_num_val: int, pmcid_val: str, sub_id_val: str, row_age_s: float, pr_state_tag: str) -> None:
+        if alert_s <= 0 or row_age_s < alert_s:
+            return
+        entry = stalled_by_pr.setdefault(
+            pr_num_val,
+            {"pmcids": [], "submission_ids": [], "age_s": row_age_s, "status": pr_state_tag},
+        )
+        if pmcid_val not in entry["pmcids"]:
+            entry["pmcids"].append(pmcid_val)
+        if sub_id_val not in entry["submission_ids"]:
+            entry["submission_ids"].append(sub_id_val)
+        if row_age_s > entry["age_s"]:
+            entry["age_s"] = row_age_s
 
     for row in batched_rows:
         row_id = int(row["id"])
@@ -1603,6 +1734,7 @@ def _reconcile_batched_in_db(
             else:
                 result["open"].append({"submission_id": sub_id, "pmcid": pmcid, "pr_number": pr_num})
                 remaining_open_by_pr[pr_num] = remaining_open_by_pr.get(pr_num, 0) + 1
+                _record_stalled(pr_num, pmcid, sub_id, age_s, "open")
             continue
 
         if pr_num not in pr_cache and pr_num not in pr_failed:
@@ -1613,8 +1745,18 @@ def _reconcile_batched_in_db(
                 print(f"warning: failed to reconcile PR #{pr_num}: {exc}", file=sys.stderr)
 
         if pr_num in pr_failed:
-            result["open"].append({"submission_id": sub_id, "pmcid": pmcid, "pr_number": pr_num})
-            remaining_open_by_pr[pr_num] = remaining_open_by_pr.get(pr_num, 0) + 1
+            if age_s >= timeout_s:
+                reason = (
+                    f"timed_out_open_pr: batch PR #{pr_num} status fetch failed and {pmcid} "
+                    f"exceeded {int(timeout_s)}s timeout"
+                )
+                result["rejected"].append({"submission_id": sub_id, "pmcid": pmcid, "pr_number": pr_num, "reason": reason})
+                updates.append(("rejected", reason, row_id))
+                timed_out_prs.add(pr_num)
+            else:
+                result["open"].append({"submission_id": sub_id, "pmcid": pmcid, "pr_number": pr_num})
+                remaining_open_by_pr[pr_num] = remaining_open_by_pr.get(pr_num, 0) + 1
+                _record_stalled(pr_num, pmcid, sub_id, age_s, "status_fetch_failed")
             continue
 
         pr_doc = pr_cache[pr_num]
@@ -1638,9 +1780,10 @@ def _reconcile_batched_in_db(
         else:
             result["open"].append({"submission_id": sub_id, "pmcid": pmcid, "pr_number": pr_num})
             remaining_open_by_pr[pr_num] = remaining_open_by_pr.get(pr_num, 0) + 1
+            _record_stalled(pr_num, pmcid, sub_id, age_s, "open")
 
+    now_iso = _utc_now_iso()
     if updates and not dry_run:
-        now_iso = _utc_now_iso()
         conn = sqlite3.connect(qpath, timeout=5.0, isolation_level=None)
         try:
             conn.execute("PRAGMA busy_timeout=5000")
@@ -1667,12 +1810,87 @@ def _reconcile_batched_in_db(
             conn.close()
 
     if not dry_run and pr_closer is not None:
-        for pr_num in sorted(timed_out_prs):
-            if remaining_open_by_pr.get(pr_num, 0) == 0:
+        prs_to_close = {
+            pr_num
+            for pr_num in (timed_out_prs | pending_close_prs)
+            if remaining_open_by_pr.get(pr_num, 0) == 0
+        }
+        if prs_to_close:
+            close_succeeded: set[int] = set()
+            close_failed: dict[int, str] = {}
+            for pr_num in sorted(prs_to_close):
                 try:
                     pr_closer(pr_num)
+                    close_succeeded.add(pr_num)
                 except Exception as exc:
+                    close_failed[pr_num] = str(exc)[:400]
                     print(f"warning: failed to close timed-out PR #{pr_num}: {exc}", file=sys.stderr)
+            conn = sqlite3.connect(qpath, timeout=5.0, isolation_level=None)
+            try:
+                conn.execute("PRAGMA busy_timeout=5000")
+                conn.execute("BEGIN IMMEDIATE")
+                for pr_num in close_succeeded:
+                    conn.execute("DELETE FROM pending_pr_closes WHERE pr_number = ?", (pr_num,))
+                for pr_num, err_txt in close_failed.items():
+                    conn.execute(
+                        """
+                        INSERT INTO pending_pr_closes (pr_number, last_error, updated_at)
+                        VALUES (?, ?, ?)
+                        ON CONFLICT(pr_number) DO UPDATE SET last_error = excluded.last_error, updated_at = excluded.updated_at
+                        """,
+                        (pr_num, err_txt, now_iso),
+                    )
+                conn.execute("COMMIT")
+            except Exception:
+                try:
+                    conn.execute("ROLLBACK")
+                except sqlite3.Error:
+                    pass
+                raise
+            finally:
+                conn.close()
+
+    if not dry_run and pr_alerter is not None and stalled_by_pr:
+        alerted_rows: list[tuple[int, int | None]] = []
+        for pr_num in sorted(stalled_by_pr):
+            if pr_num in already_alerted_prs or pr_num in timed_out_prs:
+                continue
+            info = stalled_by_pr[pr_num]
+            info["pmcids"] = sorted(info["pmcids"])
+            info["submission_ids"] = sorted(info["submission_ids"])
+            try:
+                issue_num = pr_alerter(pr_num, info)
+            except Exception as exc:
+                print(f"warning: failed to send stalled-PR alert for PR #{pr_num}: {exc}", file=sys.stderr)
+                continue
+            alerted_rows.append((pr_num, issue_num if isinstance(issue_num, int) and not isinstance(issue_num, bool) else None))
+            result["alerted"].append(
+                {
+                    "pr_number": pr_num,
+                    "issue_number": issue_num,
+                    "pmcids": info["pmcids"],
+                    "status": info["status"],
+                }
+            )
+        if alerted_rows:
+            conn = sqlite3.connect(qpath, timeout=5.0, isolation_level=None)
+            try:
+                conn.execute("PRAGMA busy_timeout=5000")
+                conn.execute("BEGIN IMMEDIATE")
+                for pr_num, issue_num in alerted_rows:
+                    conn.execute(
+                        "INSERT OR IGNORE INTO stalled_pr_alerts (pr_number, issue_number, alerted_at) VALUES (?, ?, ?)",
+                        (pr_num, issue_num, now_iso),
+                    )
+                conn.execute("COMMIT")
+            except Exception:
+                try:
+                    conn.execute("ROLLBACK")
+                except sqlite3.Error:
+                    pass
+                raise
+            finally:
+                conn.close()
 
     return result
 
@@ -1692,6 +1910,8 @@ def reconcile_batched_submissions(
     pr_status_fetcher: Callable[[int], dict[str, Any]] | None = None,
     pr_closer: Callable[[int], None] | None = None,
     pr_timeout_seconds: float | None = None,
+    pr_alerter: Callable[[int, dict[str, Any]], int | None] | None = None,
+    pr_alert_seconds: float | None = None,
     now_utc: datetime | None = None,
     app_id: str | None = None,
     app_private_key_path: str | Path | None = None,
@@ -1699,6 +1919,7 @@ def reconcile_batched_submissions(
     dry_run: bool = False,
 ) -> dict[str, Any]:
     """Acquire `.flush.lock` and reconcile `batched` rows against `origin/main` and GitHub PR status."""
+    _reject_pat_when_submit_enabled()
     qpath = Path(queue_db_path)
     rroot = Path(repo_root).resolve() if repo_root is not None else None
     lpath = Path(lock_file) if lock_file is not None else (qpath.parent / ".flush.lock")
@@ -1716,6 +1937,7 @@ def reconcile_batched_submissions(
         resolved_repo = github_repo or (os.environ.get("A4B_FLUSH_GITHUB_REPO", "").strip() or None)
         fetcher = pr_status_fetcher
         closer = pr_closer
+        alerter = pr_alerter
         if fetcher is None:
             token = _resolve_github_token(
                 repo=resolved_repo,
@@ -1724,6 +1946,7 @@ def reconcile_batched_submissions(
                 app_id=app_id,
                 app_private_key_path=app_private_key_path,
                 app_installation_id=app_installation_id,
+                allow_local_remote=allow_local_remote,
             )
             if not token:
                 raise FlushError(f"missing GitHub token in env {github_token_env} / A4B_FLUSH_GITHUB_TOKEN for reconciliation")
@@ -1736,6 +1959,17 @@ def reconcile_batched_submissions(
                 closer = lambda pr_num: _close_github_pr(
                     repo=resolved_repo, token=token, pr_number=pr_num, api_base_url=api_base_url
                 )
+            if alerter is None:
+                alerter = lambda pr_num, info: _create_github_alert_issue(
+                    repo=resolved_repo,
+                    token=token,
+                    pr_number=pr_num,
+                    pmcids=info["pmcids"],
+                    submission_ids=info["submission_ids"],
+                    age_hours=info["age_s"] / 3600.0,
+                    status=info["status"],
+                    api_base_url=api_base_url,
+                )
         reconciled = _reconcile_batched_in_db(
             qpath,
             repo_root=rroot,
@@ -1743,6 +1977,8 @@ def reconcile_batched_submissions(
             pr_status_fetcher=fetcher,
             pr_closer=closer,
             pr_timeout_seconds=pr_timeout_seconds,
+            pr_alerter=alerter,
+            pr_alert_seconds=pr_alert_seconds,
             now_utc=now_utc,
             dry_run=dry_run,
         )
@@ -1772,6 +2008,8 @@ def flush_submissions(
     pr_status_fetcher: Callable[[int], dict[str, Any]] | None = None,
     pr_closer: Callable[[int], None] | None = None,
     pr_timeout_seconds: float | None = None,
+    pr_alerter: Callable[[int, dict[str, Any]], int | None] | None = None,
+    pr_alert_seconds: float | None = None,
     now_utc: datetime | None = None,
     app_id: str | None = None,
     app_private_key_path: str | Path | None = None,
@@ -1782,6 +2020,7 @@ def flush_submissions(
     author_email: str = DEFAULT_AUTHOR_EMAIL,
 ) -> dict[str, Any]:
     """Flush up to `max_batch` queued submissions via a single index-only git batch commit."""
+    _reject_pat_when_submit_enabled()
     qpath = Path(queue_db_path)
     rroot = Path(repo_root).resolve()
     lpath = Path(lock_file) if lock_file is not None else (qpath.parent / ".flush.lock")
@@ -1803,7 +2042,7 @@ def flush_submissions(
             _fetch_remote(rroot, remote, allow_local_remote=allow_local_remote)
 
         gh_token: str | None = None
-        if not dry_run and (create_pr or (qpath.exists() and pr_status_fetcher is None and resolved_repo)):
+        if not dry_run and (create_pr or push or (qpath.exists() and pr_status_fetcher is None and resolved_repo)):
             gh_token = _resolve_github_token(
                 repo=resolved_repo,
                 github_token_env=github_token_env,
@@ -1811,12 +2050,14 @@ def flush_submissions(
                 app_id=app_id,
                 app_private_key_path=app_private_key_path,
                 app_installation_id=app_installation_id,
+                allow_local_remote=allow_local_remote,
             )
 
-        reconciled: dict[str, list[dict[str, Any]]] = {"merged": [], "rejected": [], "open": []}
+        reconciled: dict[str, list[dict[str, Any]]] = {"merged": [], "rejected": [], "open": [], "alerted": []}
         if qpath.exists():
             rec_fetcher = pr_status_fetcher
             rec_closer = pr_closer
+            rec_alerter = pr_alerter
             if rec_fetcher is None and not dry_run and resolved_repo and gh_token:
                 rec_fetcher = lambda pr_num: _fetch_github_pr_status(
                     repo=resolved_repo, token=gh_token, pr_number=pr_num, api_base_url=api_base_url
@@ -1825,6 +2066,17 @@ def flush_submissions(
                 rec_closer = lambda pr_num: _close_github_pr(
                     repo=resolved_repo, token=gh_token, pr_number=pr_num, api_base_url=api_base_url
                 )
+            if rec_alerter is None and not dry_run and resolved_repo and gh_token:
+                rec_alerter = lambda pr_num, info: _create_github_alert_issue(
+                    repo=resolved_repo,
+                    token=gh_token,
+                    pr_number=pr_num,
+                    pmcids=info["pmcids"],
+                    submission_ids=info["submission_ids"],
+                    age_hours=info["age_s"] / 3600.0,
+                    status=info["status"],
+                    api_base_url=api_base_url,
+                )
             reconciled = _reconcile_batched_in_db(
                 qpath,
                 repo_root=rroot,
@@ -1832,6 +2084,8 @@ def flush_submissions(
                 pr_status_fetcher=rec_fetcher,
                 pr_closer=rec_closer,
                 pr_timeout_seconds=pr_timeout_seconds,
+                pr_alerter=rec_alerter,
+                pr_alert_seconds=pr_alert_seconds,
                 now_utc=now_utc,
                 dry_run=dry_run,
             )
@@ -2031,11 +2285,35 @@ def flush_submissions(
             if committed_items:
                 assert branch_name is not None
                 if push:
-                    push_args = []
+                    push_target = remote
+                    push_env: dict[str, str] = {}
+                    redact_list: list[str] = []
+                    if not allow_local_remote:
+                        if not gh_token:
+                            raise FlushError(
+                                "missing GitHub App installation token (A4B_APP_ID + A4B_APP_PRIVATE_KEY_PATH) for HTTPS --push"
+                            )
+                        if resolved_repo:
+                            https_url = f"https://github.com/{resolved_repo}.git"
+                            remote_url_proc = _git(rroot, "remote", "get-url", remote, check=False)
+                            cur_remote_url = (
+                                remote_url_proc.stdout.decode("utf-8", errors="replace").strip()
+                                if remote_url_proc.returncode == 0
+                                else ""
+                            )
+                            if cur_remote_url not in (https_url, f"https://github.com/{resolved_repo}"):
+                                push_target = https_url
+                    if gh_token:
+                        auth_b64 = base64.b64encode(f"x-access-token:{gh_token}".encode("ascii")).decode("ascii")
+                        push_env["GIT_CONFIG_COUNT"] = "1"
+                        push_env["GIT_CONFIG_KEY_0"] = "http.https://github.com/.extraheader"
+                        push_env["GIT_CONFIG_VALUE_0"] = f"AUTHORIZATION: basic {auth_b64}"
+                        redact_list.extend([gh_token, auth_b64])
+                    push_args = ["-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false"]
                     if not allow_local_remote:
                         push_args += ["-c", "protocol.file.allow=never"]
-                    push_args += ["push", remote, f"{head_sha}:refs/heads/{branch_name}"]
-                    _git(rroot, *push_args)
+                    push_args += ["push", push_target, f"{head_sha}:refs/heads/{branch_name}"]
+                    _git(rroot, *push_args, env_extra=push_env or None, redact_secrets=tuple(redact_list))
                     if create_pr:
                         if not gh_token:
                             raise FlushError(
@@ -2167,6 +2445,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        _reject_pat_when_submit_enabled()
         if args.reconcile_only:
             summary = reconcile_batched_submissions(
                 queue_db_path=args.queue_db,

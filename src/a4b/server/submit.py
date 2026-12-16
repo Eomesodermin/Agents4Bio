@@ -700,6 +700,16 @@ def init_submit_queue_db(db_path: Path) -> None:
             CREATE INDEX IF NOT EXISTS idx_submissions_status_id ON submissions(status, id);
             CREATE INDEX IF NOT EXISTS idx_submissions_pmcid_status ON submissions(pmcid, status);
             CREATE INDEX IF NOT EXISTS idx_submissions_contrib_status ON submissions(contributor_id, status);
+            CREATE TABLE IF NOT EXISTS pending_pr_closes (
+                pr_number INTEGER PRIMARY KEY,
+                last_error TEXT,
+                updated_at TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS stalled_pr_alerts (
+                pr_number INTEGER PRIMARY KEY,
+                issue_number INTEGER,
+                alerted_at TEXT NOT NULL
+            );
             """
         )
         conn.commit()
@@ -757,6 +767,10 @@ class SubmitService:
             clock=auth_clock,
         )
         self.fetch_paper_text = bool(fetch_paper_text)
+        if not self.fetch_paper_text and self._paper_text_provider is None:
+            raise ValueError(
+                "A4B_SUBMIT_FETCH_TEXT=0 (fetch_paper_text=False) cannot be used without a paper_text_provider"
+            )
         self.verify_licence = bool(verify_licence)
         self.verify_sources = bool(verify_sources)
         self.max_active_papers_per_account = max(1, int(max_active_papers_per_account))
@@ -904,7 +918,7 @@ class SubmitService:
             _err(pmcid, "missing_provenance", "paper.yaml must contain a provenance mapping")
         else:
             contrib = prov.get("contributor")
-            if not isinstance(contrib, str) or contrib.lower() == "demo_seed" or contrib.lower() != caller_login.lower():
+            if not isinstance(contrib, str) or contrib.lower() == "demo_seed" or contrib != caller_login:
                 _err(
                     pmcid,
                     "contributor_mismatch",
@@ -943,6 +957,13 @@ class SubmitService:
                     )
 
         gate_val = _load_gate_validation_module(self.repo_root)
+        if isinstance(prov, dict):
+            for msg in gate_val._cross_check_paper_provenance(
+                validated_files["paper.yaml"],
+                parsed_docs["paper.yaml"],
+                label="paper.yaml",
+            ):
+                _err(pmcid, "paper_provenance_format", msg)
         if "data.yaml" in parsed_docs:
             for msg in gate_val._cross_check_data_provenance(
                 validated_files["data.yaml"],

@@ -106,6 +106,8 @@ APP_BOT_EMAIL = f"{APP_BOT_ID}+{APP_BOT_LOGIN}@users.noreply.github.com"
 READ_APP_BOT_ID = 368426290
 READ_APP_BOT_LOGIN = "a4b-gate-reader[bot]"
 BATCH_MERGE_BRANCH_PREFIX = "bot/batch-merge-"
+SUBMIT_BATCH_BRANCH_PREFIX = "bot/batch-merge-submit-"
+SUBMIT_BATCH_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
 PR_SYNC_ATTEMPTS = 3
 MERGE_ATTEMPTS = 3
 CHECKER_STALE_PREFIXES = ("scripts/_paper_gate/", "src/a4b/", "schema/", "registry/", "requirements/", "web/")
@@ -842,6 +844,13 @@ class GitHubAPI:
         _, data = self.request("PATCH", f"/repos/{self.repo}/pulls/{pr_number}", {"state": "closed"})
         return data if isinstance(data, dict) else {}
 
+    def get_user(self, user_id: int) -> dict[str, Any]:
+        uid = validate_positive_int(user_id, "user_id")
+        _, data = self.request("GET", f"/user/{uid}")
+        if not isinstance(data, dict):
+            raise GateError(f"unexpected user response for id={uid}")
+        return data
+
     def delete_branch(self, branch: str) -> None:
         encoded = urllib.parse.quote(branch, safe="/")
         try:
@@ -875,9 +884,36 @@ def _git(
         raise GateError(f"git {sub} timed out after {timeout}s") from exc
 
 
-def is_batch_merge_bot_pr(pr: Any, repo: str) -> bool:
-    """Return True if PR is a same-repo Design B batch-merge PR opened by APP_BOT_ID."""
-    if not isinstance(pr, dict):
+def is_submit_batch_pr(pr: Any, repo: str | None) -> bool:
+    """Return True if PR is a same-repo incoming submit-batch PR opened by APP_BOT_ID."""
+    if not isinstance(pr, dict) or not isinstance(repo, str) or not repo:
+        return False
+    user = pr.get("user")
+    head = pr.get("head")
+    if not isinstance(user, dict) or not isinstance(head, dict):
+        return False
+    head_repo = head.get("repo")
+    head_ref = head.get("ref")
+    uid = user.get("id")
+    if (
+        not isinstance(head_repo, dict)
+        or head_repo.get("full_name") != repo
+        or not isinstance(head_ref, str)
+        or not head_ref.startswith(SUBMIT_BATCH_BRANCH_PREFIX)
+        or isinstance(uid, bool)
+        or uid != APP_BOT_ID
+        or user.get("type") != "Bot"
+    ):
+        return False
+    batch_id = head_ref[len(SUBMIT_BATCH_BRANCH_PREFIX) :]
+    return "-pm-" not in head_ref and SUBMIT_BATCH_ID_RE.fullmatch(batch_id) is not None
+
+
+def is_batch_merge_bot_pr(pr: Any, repo: str | None) -> bool:
+    """Return True if PR is a same-repo Design B or `-pm-` child batch-merge PR opened by APP_BOT_ID."""
+    if not isinstance(pr, dict) or not isinstance(repo, str) or not repo:
+        return False
+    if is_submit_batch_pr(pr, repo):
         return False
     user = pr.get("user")
     head = pr.get("head")

@@ -24,6 +24,7 @@ from typing import Any
 
 from _paper_gate.common import (
     ALLOWED_ACCESS_STATUSES,
+    APP_BOT_LOGIN,
     BATCH_CHECK_WORKERS,
     BATCH_JOB_LIMIT_S,
     BATCH_MAX_PAPERS,
@@ -56,10 +57,12 @@ from _paper_gate.common import (
     compute_body_hash,
     encode_summary,
     is_batch_merge_bot_pr,
+    is_submit_batch_pr,
     validate_login,
 )
 from _paper_gate.validation import (
     MainDuplicateIndex,
+    _SUBMIT_BATCH_MAX_PAPERS,
     _amendment_identity_problems,
     _amendment_main_side,
     _audit_filename_parts,
@@ -70,7 +73,9 @@ from _paper_gate.validation import (
     _confirmation_identity_problems,
     _confirmation_main_side,
     _cross_check_data_provenance,
+    _cross_check_paper_provenance,
     _extract_paper_ids_yaml_safe,
+    _get_contributor_lookup_memo,
     _is_approver,
     _main_content_sha,
     _pr_label_names,
@@ -105,6 +110,7 @@ from _paper_gate.validation import (
     lookup_original_contributor_id,
     parse_approval_comment,
     scan_raw_bytes,
+    verify_submit_batch_pr_commit,
     yaml_max_depth,
 )
 
@@ -935,29 +941,6 @@ def _cross_check_reader_identity(
 
 def _cross_check_review_identity(raw_bytes: bytes, parsed_doc: Any, *, label: str) -> list[str]:
     return _cross_check_reader_identity(raw_bytes, parsed_doc, label=label, extractor=extract_review_identity_stdlib)
-
-
-def _cross_check_paper_provenance(raw_bytes: bytes, parsed_doc: Any, *, label: str = "paper.yaml") -> list[str]:
-    """Fail closed if PyYAML (_NoAliasLoader) and extract_paper_ids_regex disagree on provenance.contributor."""
-    if not isinstance(parsed_doc, dict):
-        return [f"{label} must be a YAML mapping"]
-    prov = parsed_doc.get("provenance")
-    if not isinstance(prov, dict):
-        return [f"{label} must contain a provenance mapping"]
-    py_contrib = prov.get("contributor")
-    if type(py_contrib) is not str or not py_contrib:
-        return [f"{label} provenance.contributor must be a non-empty string, got {type(py_contrib).__name__}"]
-    try:
-        paper_text = raw_bytes.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        return [f"{label} is not valid UTF-8: {exc}"]
-    std_contrib = extract_paper_ids_regex(paper_text).get("contributor")
-    if type(std_contrib) is not str or std_contrib != py_contrib:
-        return [
-            f"{label} provenance parser mismatch between PyYAML and stdlib extractor "
-            f"(PyYAML={py_contrib!r}, stdlib={std_contrib!r})"
-        ]
-    return []
 
 
 
@@ -2152,6 +2135,9 @@ def run_check(
     pr = api.get_pr(pr_number)
     if pr.get("state") != "open" or pr.get("draft") or is_batch_merge_bot_pr(pr, api.repo):
         return None
+    is_submit_batch = is_submit_batch_pr(pr, api.repo)
+    if is_submit_batch and event == "issue_comment":
+        return None
     head_sha = (pr.get("head") or {}).get("sha")
     if not isinstance(head_sha, str) or not SHA_RE.fullmatch(head_sha):
         raise GateError(f"invalid PR head SHA: {head_sha!r}")
@@ -2301,10 +2287,18 @@ def run_check(
         return result("fail", "", [f"pull request base branch is {base_ref!r}, must be 'main'"])
 
     user = pr.get("user") or {}
-    author_login = validate_login(user.get("login"))
-    author_id = user.get("id")
-    if not author_login or not isinstance(author_id, int) or isinstance(author_id, bool) or _is_ghost_user(user):
-        return result("fail", "", ["pull request author login or numeric id is invalid"])
+    if is_submit_batch:
+        author_login = str(user.get("login") or "")
+        raw_uid = user.get("id")
+        if author_login.lower() != APP_BOT_LOGIN or isinstance(raw_uid, bool) or not isinstance(raw_uid, int):
+            return result("fail", "", ["submit-batch pull request author login or id is invalid"])
+        author_id = raw_uid
+    else:
+        validated_login = validate_login(user.get("login"))
+        author_id = user.get("id")
+        if not validated_login or not isinstance(author_id, int) or isinstance(author_id, bool) or _is_ghost_user(user):
+            return result("fail", "", ["pull request author login or numeric id is invalid"])
+        author_login = validated_login
 
     owner = owner_login or api.repo.split("/", 1)[0]
     commits_err = _validate_commits_count(pr)
@@ -2324,7 +2318,8 @@ def run_check(
 
     changed_files_count = int(pr.get("changed_files") or 0)
     files = api.list_pr_files(pr_number)
-    early_cls, per_folder = classify_batch_pr_files(files, changed_files_count, repo_root, max_papers=BATCH_MAX_PAPERS)
+    max_papers = _SUBMIT_BATCH_MAX_PAPERS if is_submit_batch else BATCH_MAX_PAPERS
+    early_cls, per_folder = classify_batch_pr_files(files, changed_files_count, repo_root, max_papers=max_papers)
     tracker = getattr(api, "tracker", None)
     if early_cls is not None:
         if hasattr(api, "set_paper_context"):
@@ -2332,6 +2327,8 @@ def run_check(
         if tracker is not None:
             tracker.per_paper.pop(f"PR#{pr_number}", None)
             tracker.set_papers_count(0)
+        if is_submit_batch and early_cls.kind == "tooling":
+            return result("fail", "", ["submit batches must touch only new paper folders"], mode="tooling")
         return result(
             early_cls.kind, early_cls.pmcid, early_cls.reasons,
             mode=early_cls.kind, dataset_id=early_cls.dataset_id,
@@ -2357,10 +2354,12 @@ def run_check(
             api.set_paper_context(None)
 
     if not is_batch_pr and cls0.kind in ("tooling", "flag", "fail"):
+        if is_submit_batch and cls0.kind == "tooling":
+            return result("fail", cls0.pmcid, ["submit batches only admit new paper folders ('new' or 'new_with_data')"], mode=cls0.kind)
         return result(cls0.kind, cls0.pmcid, cls0.reasons, mode=cls0.kind, dataset_id=cls0.dataset_id)
 
     all_already_merged = bool(per_folder) and all(fcls.kind == "already_merged" for fcls in per_folder)
-    if event != "issue_comment" and not all_already_merged and _api_supports_list_open_prs(api):
+    if event != "issue_comment" and not is_submit_batch and not all_already_merged and _api_supports_list_open_prs(api):
         if FAILED_LABEL.casefold() not in _pr_label_names(pr):
             open_prs: list[dict[str, Any]] | None = None
             try:
@@ -2431,6 +2430,8 @@ def run_check(
                     )
 
     if not is_batch_pr and cls0.kind in ("dataset_add", "dataset_edit"):
+        if is_submit_batch:
+            return result("fail", "", [f"submit batches only admit new paper folders, got {cls0.kind!r}"], mode=cls0.kind, dataset_id=cls0.dataset_id)
         if event == "issue_comment":
             return None
         if cls0.kind == "dataset_edit":
@@ -2544,7 +2545,25 @@ def run_check(
             )
             continue
         if fcls.kind == "tooling":
+            if is_submit_batch:
+                records_by_folder[fcls.folder] = _make_result_record(
+                    fcls.pmcid, fcls.folder, fcls.kind, "fail",
+                    reasons=["submit batches only admit new paper folders ('new' or 'new_with_data')"],
+                )
             continue
+        if is_submit_batch:
+            if fcls.kind not in ("new", "new_with_data"):
+                records_by_folder[fcls.folder] = _make_result_record(
+                    fcls.pmcid, fcls.folder, fcls.kind, "fail",
+                    reasons=[f"submit batches only admit new paper folders ('new' or 'new_with_data'), got {fcls.kind!r}"],
+                )
+                continue
+            if "paper.yaml" not in fcls.files_by_name or fcls.files_by_name["paper.yaml"].get("status") != "added":
+                records_by_folder[fcls.folder] = _make_result_record(
+                    fcls.pmcid, fcls.folder, fcls.kind, "fail",
+                    reasons=[f"{fcls.folder}/paper.yaml must be added in a submit batch"],
+                )
+                continue
         ctx: dict[str, Any] = {
             "is_suggestion": False,
             "original_contributor_id": None,
@@ -2768,15 +2787,22 @@ def run_check(
     fetched_actionable: list[FileClassification] = []
     already_merged_classes = [c for c in per_folder if c.kind == "already_merged"]
     verify_classes = actionable + already_merged_classes
+    submit_contributors: dict[str, tuple[int, str]] = {}
     if verify_classes:
+        submit_info: dict[str, Any] = {} if is_submit_batch else {}
+        fetch_kwargs: dict[str, Any] = {
+            "allow_local_remote": allow_local_remote,
+            "all_api_paths": all_api_paths,
+        }
+        if is_submit_batch:
+            fetch_kwargs["submit_batch_info_out"] = submit_info
         raw_blobs_by_folder, per_folder_fetch_probs, tree_ids_by_folder, global_fetch_probs = fetch_and_verify_batch_blobs(
             clone_url,
             pr_number,
             head_sha,
             verify_classes,
             repo_root,
-            allow_local_remote=allow_local_remote,
-            all_api_paths=all_api_paths,
+            **fetch_kwargs,
         )
         if global_fetch_probs:
             for fcls in verify_classes:
@@ -2789,6 +2815,25 @@ def run_check(
                     reasons=global_fetch_probs,
                 )
         else:
+            submit_folder_errors: dict[str, list[str]] = {}
+            if is_submit_batch:
+                lookup_memo = _get_contributor_lookup_memo(api)
+                _, submit_contributors, submit_folder_errors, global_submit_errors = verify_submit_batch_pr_commit(
+                    api, pr, submit_info, {c.folder for c in per_folder}, lookup_memo
+                )
+                if global_submit_errors:
+                    for fcls in per_folder:
+                        records_by_folder[fcls.folder] = _make_result_record(
+                            fcls.pmcid,
+                            fcls.folder,
+                            fcls.kind,
+                            "fail",
+                            tree_id=tree_ids_by_folder.get(fcls.folder),
+                            reasons=global_submit_errors,
+                        )
+                    verify_classes = []
+                    actionable = []
+                    already_merged_classes = []
             for fcls in already_merged_classes:
                 if fcls.folder in per_folder_fetch_probs:
                     records_by_folder[fcls.folder] = _make_result_record(
@@ -2808,6 +2853,15 @@ def run_check(
                         "fail",
                         tree_id=tree_ids_by_folder.get(fcls.folder),
                         reasons=per_folder_fetch_probs[fcls.folder],
+                    )
+                elif fcls.folder in submit_folder_errors:
+                    records_by_folder[fcls.folder] = _make_result_record(
+                        fcls.pmcid,
+                        fcls.folder,
+                        fcls.kind,
+                        "fail",
+                        tree_id=tree_ids_by_folder.get(fcls.folder),
+                        reasons=submit_folder_errors[fcls.folder],
                     )
                 elif fcls.folder not in raw_blobs_by_folder:
                     records_by_folder[fcls.folder] = _make_result_record(
@@ -3236,6 +3290,9 @@ def run_check(
     conflict_stats_cache: dict[str, dict[str, Any]] | None = None
 
     for fcls in sorted(p1_candidates, key=lambda c: (c.pmcid, c.folder)):
+        folder_author_id, folder_author_login = (
+            submit_contributors[fcls.folder] if is_submit_batch else (author_id, author_login)
+        )
         tree_id = tree_ids_by_folder.get(fcls.folder)
         chash = claims_hash_by_folder.get(fcls.folder)
         raw_blobs = raw_blobs_by_folder[fcls.folder]
@@ -3290,9 +3347,9 @@ def run_check(
                             f"suggestion must leave provenance.contributor unchanged ({main_contributor!r}), got {contributor!r}"
                         )
                 else:
-                    if contributor != author_login:
+                    if contributor != folder_author_login:
                         meta_problems.append(
-                            f"provenance.contributor {contributor!r} must equal pull request author {author_login!r}"
+                            f"provenance.contributor {contributor!r} must equal pull request author {folder_author_login!r}"
                         )
 
         replaceable_junk_reasons: list[str] = []
@@ -3314,8 +3371,8 @@ def run_check(
                             d_uid,
                             label="data.yaml",
                             expected_pmcid=fcls.pmcid,
-                            author_login=author_login,
-                            author_id=author_id,
+                            author_login=folder_author_login,
+                            author_id=folder_author_id,
                         )
                     )
                 else:
@@ -3519,7 +3576,7 @@ def run_check(
                     tracker.record_warning(
                         f"{len(conflict_invalid_reviews)} invalid review(s) skipped while computing contributor conflict stats"
                     )
-            high_conflict_reasons = _check_author_high_conflict(conflict_stats_cache, author_login)
+            high_conflict_reasons = _check_author_high_conflict(conflict_stats_cache, folder_author_login)
             flag_reasons = flag_reasons + high_conflict_reasons
 
         if flag_reasons:

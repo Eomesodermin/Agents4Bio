@@ -40,17 +40,20 @@ from _paper_gate.common import (
     MERGE_VERIFY_ATTEMPTS,
     PR_SYNC_ATTEMPTS,
     SHA_RE,
+    SUBMIT_BATCH_BRANCH_PREFIX,
     _HEX64_RE,
     _git,
     _is_ghost_user,
     _sanitize_merge_detail,
     compute_body_hash,
     decode_summary,
+    is_submit_batch_pr,
     validate_login,
     validate_sha,
     write_github_output,
 )
 from _paper_gate.validation import (
+    _SUBMIT_BATCH_MAX_PAPERS,
     _amendment_identity_problems,
     _amendment_main_side,
     _audit_filename_parts,
@@ -83,9 +86,11 @@ from _paper_gate.validation import (
     fetch_and_verify_batch_blobs,
     fetch_and_verify_blobs,
     find_duplicate_ids_on_main,
+    format_submit_batch_attribution_trailers,
     lookup_original_contributor_id,
     parse_approval_comment,
     set_checked_claims,
+    verify_submit_batch_pr_commit,
 )
 
 class MainRefreshError(GateError):
@@ -558,6 +563,10 @@ class BatchMergeVerification:
     head_ids_by_folder: dict[str, dict[str, str | None]] = field(default_factory=dict)
     has_already_merged_paths: bool = False
     stale_paths: list[str] = field(default_factory=list)
+    is_submit_batch: bool = False
+    submit_branch: str = ""
+    submit_batch_id: str = ""
+    submit_uids_by_folder: dict[str, int] = field(default_factory=dict)
 
 
 def _is_checker_stale_path(path: str) -> bool:
@@ -663,6 +672,9 @@ def build_index_only_commit(
     author_id: int,
     merge_subset: Sequence[FileClassification],
     raw_blobs_by_folder: dict[str, dict[str, bytes]],
+    *,
+    submit_batch_id: str | None = None,
+    submit_uids_by_folder: dict[str, int] | None = None,
 ) -> tuple[str, str, set[str]]:
     """Construct a commit strictly from git index/tree objects without checking out contributor blobs."""
     if not merge_subset:
@@ -702,12 +714,27 @@ def build_index_only_commit(
 
     expected_paths = set(expected_blobs)
     n_papers = len(merge_subset)
-    noun = "paper" if n_papers == 1 else "papers"
-    commit_msg = (
-        f"Automated trusted paper gate partial merge (PR #{orig_pr}, {n_papers} {noun}).\n\n"
-        f"A4B-Source-PR: #{orig_pr}\n"
-        f"A4B-Contributor-Id: {author_id}\n"
-    )
+    if submit_batch_id is not None:
+        if not submit_uids_by_folder:
+            raise GateError("missing submit_uids_by_folder for submit-batch partial merge commit")
+        pairs: list[tuple[str, int]] = []
+        for cls in merge_subset:
+            if cls.folder not in submit_uids_by_folder:
+                raise GateError(f"missing contributor uid for {cls.folder} in submit-batch partial merge")
+            pairs.append((cls.folder, submit_uids_by_folder[cls.folder]))
+        trailers = format_submit_batch_attribution_trailers(submit_batch_id, pairs)
+        if n_papers == 1:
+            subject = f"Add paper {merge_subset[0].pmcid}"
+        else:
+            subject = f"Add submit batch {submit_batch_id} ({n_papers} papers)"
+        commit_msg = f"{subject}\n\n{trailers}"
+    else:
+        noun = "paper" if n_papers == 1 else "papers"
+        commit_msg = (
+            f"Automated trusted paper gate partial merge (PR #{orig_pr}, {n_papers} {noun}).\n\n"
+            f"A4B-Source-PR: #{orig_pr}\n"
+            f"A4B-Contributor-Id: {author_id}\n"
+        )
 
     with tempfile.TemporaryDirectory(prefix="a4b_idx_") as tmp_dir:
         idx_env = dict(os.environ)
@@ -885,11 +912,24 @@ def _verify_batch_for_merge(
         if live_body_hash != expected_body_hash:
             raise GateError(f"PR #{pr_number} body changed ({live_body_hash} != {expected_body_hash})")
 
+    is_submit_batch = is_submit_batch_pr(pr, api.repo)
+    if is_submit_batch and event == "issue_comment":
+        raise GateError("merge refused: submit-batch PRs cannot be merged from issue_comment")
+    submit_branch = str((pr.get("head") or {}).get("ref") or "") if is_submit_batch else ""
+
     user = pr.get("user") or {}
-    author_login = validate_login(user.get("login"))
-    author_id = user.get("id")
-    if not author_login or not isinstance(author_id, int) or isinstance(author_id, bool) or _is_ghost_user(user):
-        raise GateError("PR author login or numeric id is invalid")
+    if is_submit_batch:
+        author_login = str(user.get("login") or "")
+        raw_uid = user.get("id")
+        if author_login.lower() != APP_BOT_LOGIN or isinstance(raw_uid, bool) or not isinstance(raw_uid, int):
+            raise GateError("submit-batch PR author login or numeric id is invalid")
+        author_id = raw_uid
+    else:
+        validated_login = validate_login(user.get("login"))
+        author_id = user.get("id")
+        if not validated_login or not isinstance(author_id, int) or isinstance(author_id, bool) or _is_ghost_user(user):
+            raise GateError("PR author login or numeric id is invalid")
+        author_login = validated_login
 
     commits_err = _validate_commits_count(pr)
     if commits_err:
@@ -897,11 +937,14 @@ def _verify_batch_for_merge(
 
     changed_files_count = int(pr.get("changed_files") or 0)
     files = api.list_pr_files(pr_number)
+    max_papers = _SUBMIT_BATCH_MAX_PAPERS if is_submit_batch else BATCH_MAX_PAPERS
     early_cls, per_folder = classify_batch_pr_files(
-        files, changed_files_count, repo_root, max_papers=BATCH_MAX_PAPERS
+        files, changed_files_count, repo_root, max_papers=max_papers
     )
     if early_cls is not None:
         raise GateError(f"merge refused: classification is {early_cls.kind!r} ({'; '.join(early_cls.reasons)})")
+    if is_submit_batch and any(c.kind in ("dataset_add", "dataset_edit") for c in per_folder):
+        raise GateError("merge refused: submit batches only admit new paper folders ('new' or 'new_with_data')")
 
     is_batch_pr = len(per_folder) > 1
     has_already_merged_paths = any(bool(c.already_merged_by_name) for c in per_folder)
@@ -957,6 +1000,13 @@ def _verify_batch_for_merge(
         ):
             _drop(pmcid, f"{cls.kind} is never merged from an issue_comment event")
             continue
+        if is_submit_batch:
+            if cls.kind not in ("new", "new_with_data"):
+                _drop(cls.pmcid, f"submit batches only admit new paper folders ('new' or 'new_with_data'), got {cls.kind!r}")
+                continue
+            if "paper.yaml" not in cls.files_by_name or cls.files_by_name["paper.yaml"].get("status") != "added":
+                _drop(cls.pmcid, f"{cls.folder}/paper.yaml must be added in a submit batch")
+                continue
         if is_batch_pr:
             b_probs = body_flags.get(pmcid) or []
         else:
@@ -973,7 +1023,19 @@ def _verify_batch_for_merge(
     raw_blobs_by_folder: dict[str, dict[str, bytes]] = {}
     per_folder_fetch_probs: dict[str, list[str]] = {}
     tree_ids_by_folder: dict[str, str] = {}
+    lookup_memo = _get_contributor_lookup_memo(api)
+    submit_batch_id = ""
+    submit_contributors: dict[str, tuple[int, str]] = {}
+    submit_folder_errors: dict[str, list[str]] = {}
+    submit_uids_by_folder: dict[str, int] = {}
     if verify_classes:
+        submit_info: dict[str, Any] = {}
+        fetch_kwargs: dict[str, Any] = {
+            "allow_local_remote": allow_local_remote,
+            "all_api_paths": all_api_paths,
+        }
+        if is_submit_batch:
+            fetch_kwargs["submit_batch_info_out"] = submit_info
         raw_blobs_by_folder, per_folder_fetch_probs, tree_ids_by_folder, global_fetch_probs = (
             fetch_and_verify_batch_blobs(
                 clone_url,
@@ -981,12 +1043,19 @@ def _verify_batch_for_merge(
                 checked_sha,
                 verify_classes,
                 repo_root,
-                allow_local_remote=allow_local_remote,
-                all_api_paths=all_api_paths,
+                **fetch_kwargs,
             )
         )
         if global_fetch_probs:
             raise GateError(f"merge refused: blob verification failed ({'; '.join(global_fetch_probs)})")
+        if is_submit_batch:
+            sb_id, submit_contributors, submit_folder_errors, global_submit_errors = verify_submit_batch_pr_commit(
+                api, pr, submit_info, {c.folder for c in per_folder}, lookup_memo
+            )
+            if global_submit_errors or not sb_id:
+                raise GateError(f"merge refused: {'; '.join(global_submit_errors or ['invalid submit batch'])}")
+            submit_batch_id = sb_id
+            submit_uids_by_folder = {f: uid for f, (uid, _) in submit_contributors.items()}
         for am_cls in am_folders:
             if am_cls.folder in per_folder_fetch_probs:
                 raise GateError(
@@ -1004,13 +1073,16 @@ def _verify_batch_for_merge(
             author_id=author_id,
             per_folder=per_folder,
             has_already_merged_paths=True,
+            is_submit_batch=is_submit_batch,
+            submit_branch=submit_branch,
+            submit_batch_id=submit_batch_id,
+            submit_uids_by_folder=submit_uids_by_folder,
         )
 
     eff_comment_id = comment_id if comment_id is not None else verdict_payload.get("approval_comment_id")
     if isinstance(eff_comment_id, bool) or not isinstance(eff_comment_id, int):
         eff_comment_id = None
 
-    lookup_memo = _get_contributor_lookup_memo(api)
     repro_used = 0
     prelim_subset: list[FileClassification] = []
     titles_by_folder: dict[str, str] = {}
@@ -1021,9 +1093,19 @@ def _verify_batch_for_merge(
         if cls.folder in per_folder_fetch_probs:
             _drop(cls.pmcid, "; ".join(per_folder_fetch_probs[cls.folder]))
             continue
+        if cls.folder in submit_folder_errors:
+            _drop(cls.pmcid, "; ".join(submit_folder_errors[cls.folder]))
+            continue
         if cls.folder not in raw_blobs_by_folder:
             _drop(cls.pmcid, f"missing verified blobs for {cls.folder}")
             continue
+        if is_submit_batch:
+            if cls.folder not in submit_contributors:
+                _drop(cls.pmcid, f"missing resolved contributor for {cls.folder}")
+                continue
+            folder_author_id, folder_author_login = submit_contributors[cls.folder]
+        else:
+            folder_author_id, folder_author_login = author_id, author_login
         expected_rec = expected_by_pmcid.get(cls.pmcid) or {}
         expected_tree = expected_rec.get("tree_id")
         actual_tree = tree_ids_by_folder.get(cls.folder)
@@ -1042,8 +1124,8 @@ def _verify_batch_for_merge(
                 event,
                 cls,
                 raw_blobs_by_folder[cls.folder],
-                author_login=author_login,
-                author_id=author_id,
+                author_login=folder_author_login,
+                author_id=folder_author_id,
                 comment_id=eff_comment_id,
                 owner_login=owner_login,
                 extra_repro_count=extra_repro_count + repro_used,
@@ -1105,6 +1187,10 @@ def _verify_batch_for_merge(
             dropped_pmcids=sorted(dropped_pmcids),
             dropped_reasons=dropped_reasons,
             has_already_merged_paths=has_already_merged_paths,
+            is_submit_batch=is_submit_batch,
+            submit_branch=submit_branch,
+            submit_batch_id=submit_batch_id,
+            submit_uids_by_folder=submit_uids_by_folder,
         )
 
     return BatchMergeVerification(
@@ -1123,6 +1209,10 @@ def _verify_batch_for_merge(
         messages_by_folder=messages_by_folder,
         head_ids_by_folder=head_ids_by_folder,
         has_already_merged_paths=has_already_merged_paths,
+        is_submit_batch=is_submit_batch,
+        submit_branch=submit_branch,
+        submit_batch_id=submit_batch_id,
+        submit_uids_by_folder=submit_uids_by_folder,
     )
 
 
@@ -1301,13 +1391,43 @@ def execute_verified_batch_merge(
             "pages_dispatched": "false",
         }, verif
 
+    def _submit_pm_bot_branch(v_obj: BatchMergeVerification) -> str:
+        if v_obj.is_submit_batch and v_obj.submit_batch_id:
+            suffix = f"-pm-{pr_number}-{checked_sha[:8]}"
+            prefix_id = v_obj.submit_batch_id[: max(1, 80 - len(suffix))]
+            return f"{SUBMIT_BATCH_BRANCH_PREFIX}{prefix_id}{suffix}"
+        return f"{BATCH_MERGE_BRANCH_PREFIX}{pr_number}-{checked_sha[:12]}"
+
+    def _close_completed_submit_pr(v_obj: BatchMergeVerification) -> None:
+        if not v_obj.is_submit_batch:
+            return
+        try:
+            api.close_pr(pr_number)
+        except GateError as exc:
+            print(f"::warning::failed closing submit-batch PR #{pr_number}: {exc}", file=sys.stderr)
+        if v_obj.submit_branch:
+            try:
+                api.delete_branch(v_obj.submit_branch)
+            except GateError as exc:
+                print(f"::warning::failed deleting submit-batch branch {v_obj.submit_branch}: {exc}", file=sys.stderr)
+
+    has_not_checked = any(
+        isinstance(r, dict) and r.get("verdict") == "not_checked"
+        for r in (verdict_payload.get("results") or [])
+    )
+
     if verif.status == "already_merged":
-        bot_branch = f"{BATCH_MERGE_BRANCH_PREFIX}{pr_number}-{checked_sha[:12]}"
+        bot_branch = _submit_pm_bot_branch(verif)
         if hasattr(api, "find_open_pr"):
             stale_bot_pr = api.find_open_pr(bot_branch)
             if stale_bot_pr is not None:
                 _cleanup_stale_bot_pr(api, bot_branch, existing_pr=stale_bot_pr)
         api.close_pr(pr_number)
+        if verif.is_submit_batch and verif.submit_branch:
+            try:
+                api.delete_branch(verif.submit_branch)
+            except GateError as exc:
+                print(f"::warning::failed deleting submit-batch branch {verif.submit_branch}: {exc}", file=sys.stderr)
         return {
             "merged": "true",
             "merge_status": MERGE_STATUS_ALREADY,
@@ -1319,11 +1439,13 @@ def execute_verified_batch_merge(
         }, verif
 
     if verif.status == "empty_subset":
-        bot_branch = f"{BATCH_MERGE_BRANCH_PREFIX}{pr_number}-{checked_sha[:12]}"
+        bot_branch = _submit_pm_bot_branch(verif)
         if hasattr(api, "find_open_pr"):
             stale_bot_pr = api.find_open_pr(bot_branch)
             if stale_bot_pr is not None:
                 _cleanup_stale_bot_pr(api, bot_branch, existing_pr=stale_bot_pr)
+        if verif.is_submit_batch and not has_not_checked:
+            _close_completed_submit_pr(verif)
         detail_bits = [
             f"{pmcid}: {'; '.join(verif.dropped_reasons.get(pmcid) or [])}"
             for pmcid in verif.dropped_pmcids[:5]
@@ -1384,7 +1506,17 @@ def execute_verified_batch_merge(
                         extra_repro_count=extra_repro_count,
                     )
 
-            if len(verif.merge_subset) == 1:
+            if verif.is_submit_batch:
+                pairs = [(c.folder, verif.submit_uids_by_folder[c.folder]) for c in verif.merge_subset]
+                trailers = format_submit_batch_attribution_trailers(verif.submit_batch_id, pairs)
+                if len(verif.merge_subset) == 1:
+                    only_cls = verif.merge_subset[0]
+                    title = f"Add paper {only_cls.pmcid} (#{pr_number})"
+                    message = f"Add paper {only_cls.pmcid}\n\n{trailers}"
+                else:
+                    title = f"Add submit batch {verif.submit_batch_id} ({len(verif.merge_subset)} papers, #{pr_number})"
+                    message = f"Add submit batch {verif.submit_batch_id} ({len(verif.merge_subset)} papers)\n\n{trailers}"
+            elif len(verif.merge_subset) == 1:
                 only_cls = verif.merge_subset[0]
                 title = verif.titles_by_folder[only_cls.folder]
                 message = verif.messages_by_folder[only_cls.folder]
@@ -1434,6 +1566,11 @@ def execute_verified_batch_merge(
             github_output=github_output,
         )
         dispatched = _dispatch_post_merge_workflows(api, verif.merge_subset) if dispatch_after_merge else "false"
+        if verif.is_submit_batch and verif.submit_branch:
+            try:
+                api.delete_branch(verif.submit_branch)
+            except GateError as exc:
+                print(f"::warning::failed deleting merged submit-batch branch {verif.submit_branch}: {exc}", file=sys.stderr)
         return {
             "merged": "true",
             "merge_status": "merged",
@@ -1444,8 +1581,13 @@ def execute_verified_batch_merge(
             "pages_dispatched": dispatched,
         }, verif
 
-    # Design B: zero-checkout index-only commit + bot/batch-merge-* PR
-    bot_branch = f"{BATCH_MERGE_BRANCH_PREFIX}{pr_number}-{checked_sha[:12]}"
+    # Design B / submit-batch partial merge: zero-checkout index-only commit + bot/batch-merge-* PR
+    bot_branch = _submit_pm_bot_branch(verif)
+    sub_batch_id = (
+        bot_branch[len(SUBMIT_BATCH_BRANCH_PREFIX) :]
+        if verif.is_submit_batch and verif.submit_batch_id
+        else None
+    )
     bot_pr_num: int | None = None
     merge_sha = ""
     active_bot_pr: dict[str, Any] | None = None
@@ -1468,6 +1610,12 @@ def execute_verified_batch_merge(
                     refresh_main=refresh_main,
                     extra_repro_count=extra_repro_count,
                 )
+                bot_branch = _submit_pm_bot_branch(verif)
+                sub_batch_id = (
+                    bot_branch[len(SUBMIT_BATCH_BRANCH_PREFIX) :]
+                    if verif.is_submit_batch and verif.submit_batch_id
+                    else None
+                )
                 if verif.status == "stale_checker":
                     _cleanup_stale_bot_pr(api, bot_branch, existing_pr=active_bot_pr)
                     return {
@@ -1481,6 +1629,11 @@ def execute_verified_batch_merge(
                 if verif.status == "already_merged":
                     _cleanup_stale_bot_pr(api, bot_branch, existing_pr=active_bot_pr)
                     api.close_pr(pr_number)
+                    if verif.is_submit_batch and verif.submit_branch:
+                        try:
+                            api.delete_branch(verif.submit_branch)
+                        except GateError as exc:
+                            print(f"::warning::failed deleting submit-batch branch {verif.submit_branch}: {exc}", file=sys.stderr)
                     return {
                         "merged": "true",
                         "merge_status": MERGE_STATUS_ALREADY,
@@ -1492,6 +1645,8 @@ def execute_verified_batch_merge(
                     }, verif
                 if verif.status == "empty_subset":
                     _cleanup_stale_bot_pr(api, bot_branch, existing_pr=active_bot_pr)
+                    if verif.is_submit_batch and not has_not_checked:
+                        _close_completed_submit_pr(verif)
                     return {
                         "merged": "false",
                         "merged_pmcids": "",
@@ -1502,7 +1657,13 @@ def execute_verified_batch_merge(
                     }, verif
 
             commit_sha, commit_msg, expected_paths = build_index_only_commit(
-                repo_root, pr_number, verif.author_id, verif.merge_subset, verif.raw_blobs_by_folder
+                repo_root,
+                pr_number,
+                verif.author_id,
+                verif.merge_subset,
+                verif.raw_blobs_by_folder,
+                submit_batch_id=sub_batch_id,
+                submit_uids_by_folder=verif.submit_uids_by_folder if sub_batch_id is not None else None,
             )
             _push_bot_branch(
                 repo_root,
@@ -1513,11 +1674,18 @@ def execute_verified_batch_merge(
                 allow_local_remote=allow_local_remote,
             )
 
-            bot_title = f"Trusted batch partial merge for PR #{pr_number} ({len(verif.merge_subset)} paper(s))"
-            bot_body = (
-                f"Automated Design B partial merge for PR #{pr_number} (`{checked_sha[:12]}`).\n\n"
-                f"Merged PMCIDs: {', '.join(sorted(c.pmcid for c in verif.merge_subset))}"
-            )
+            if sub_batch_id is not None:
+                bot_title = f"Trusted submit batch partial merge for PR #{pr_number} ({len(verif.merge_subset)} paper(s))"
+                bot_body = (
+                    f"Automated submit-batch partial merge for PR #{pr_number} (`{checked_sha[:12]}`).\n\n"
+                    f"Merged PMCIDs: {', '.join(sorted(c.pmcid for c in verif.merge_subset))}"
+                )
+            else:
+                bot_title = f"Trusted batch partial merge for PR #{pr_number} ({len(verif.merge_subset)} paper(s))"
+                bot_body = (
+                    f"Automated Design B partial merge for PR #{pr_number} (`{checked_sha[:12]}`).\n\n"
+                    f"Merged PMCIDs: {', '.join(sorted(c.pmcid for c in verif.merge_subset))}"
+                )
             bot_pr = api.find_open_pr(bot_branch)
             from_existing_pr = bot_pr is not None
             if bot_pr is None:
@@ -1551,7 +1719,13 @@ def execute_verified_batch_merge(
                     raise
             assert bot_pr_num is not None
 
-            squash_title = f"Trusted batch partial merge for PR #{pr_number} (#{bot_pr_num})"
+            if sub_batch_id is not None:
+                if len(verif.merge_subset) == 1:
+                    squash_title = f"Add paper {verif.merge_subset[0].pmcid} (#{bot_pr_num})"
+                else:
+                    squash_title = f"Add submit batch {sub_batch_id} ({len(verif.merge_subset)} papers, #{bot_pr_num})"
+            else:
+                squash_title = f"Trusted batch partial merge for PR #{pr_number} (#{bot_pr_num})"
             try:
                 merge_resp = api.merge_pr(bot_pr_num, commit_sha, squash_title, commit_msg)
                 merge_sha = str(merge_resp.get("sha") or "")
@@ -1595,7 +1769,10 @@ def execute_verified_batch_merge(
         c.kind != "already_merged" and c.folder not in merged_folders
         for c in verif.per_folder
     )
-    if not remaining_unmerged:
+    if verif.is_submit_batch:
+        if not has_not_checked:
+            _close_completed_submit_pr(verif)
+    elif not remaining_unmerged:
         try:
             api.close_pr(pr_number)
         except GateError as exc:

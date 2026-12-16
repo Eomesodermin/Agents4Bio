@@ -54,6 +54,8 @@ GITHUB_ACTIONS_BOT_ID = 41898282
 GITHUB_ACTIONS_BOT_LOGIN = "github-actions[bot]"
 APP_BOT_ID = 368426817
 APP_BOT_LOGIN = "a4b-gate-merger[bot]"
+SUBMIT_BATCH_BRANCH_PREFIX = "bot/batch-merge-submit-"
+SUBMIT_BATCH_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
 MERGE_STATUS_403 = "behind_main_403"
 MERGE_STATUS_STALE = "stale_checker"
 MERGE_STATUS_BACKPRESSURE = "backpressure"
@@ -745,7 +747,7 @@ def _failing_or_draft_prs_by_author(prs: list[dict[str, Any]], repo: str | None)
         base = pr.get("base")
         if isinstance(base, dict) and base.get("ref") not in (None, "main"):
             continue
-        if _is_batch_merge_bot_pr(pr, repo):
+        if _is_batch_merge_bot_pr(pr, repo) or _is_submit_batch_pr(pr, repo):
             continue
         num = pr.get("number")
         if isinstance(num, bool) or not isinstance(num, int) or num <= 0:
@@ -768,9 +770,36 @@ def _pr_labels(pr: dict[str, Any]) -> list[str]:
     return sorted(names)
 
 
-def _is_batch_merge_bot_pr(pr: Any, repo: str | None) -> bool:
-    """Return True if PR is a same-repo Design B batch-merge PR opened by APP_BOT_ID."""
+def _is_submit_batch_pr(pr: Any, repo: str | None) -> bool:
+    """Return True if PR is a same-repo incoming submit-batch PR opened by APP_BOT_ID."""
     if not isinstance(pr, dict) or not isinstance(repo, str) or not repo:
+        return False
+    user = pr.get("user")
+    head = pr.get("head")
+    if not isinstance(user, dict) or not isinstance(head, dict):
+        return False
+    head_repo = head.get("repo")
+    head_ref = head.get("ref")
+    uid = user.get("id")
+    if (
+        not isinstance(head_repo, dict)
+        or head_repo.get("full_name") != repo
+        or not isinstance(head_ref, str)
+        or not head_ref.startswith(SUBMIT_BATCH_BRANCH_PREFIX)
+        or isinstance(uid, bool)
+        or uid != APP_BOT_ID
+        or user.get("type") != "Bot"
+    ):
+        return False
+    batch_id = head_ref[len(SUBMIT_BATCH_BRANCH_PREFIX) :]
+    return "-pm-" not in head_ref and SUBMIT_BATCH_ID_RE.fullmatch(batch_id) is not None
+
+
+def _is_batch_merge_bot_pr(pr: Any, repo: str | None) -> bool:
+    """Return True if PR is a same-repo Design B or `-pm-` child batch-merge PR opened by APP_BOT_ID."""
+    if not isinstance(pr, dict) or not isinstance(repo, str) or not repo:
+        return False
+    if _is_submit_batch_pr(pr, repo):
         return False
     user = pr.get("user")
     head = pr.get("head")
