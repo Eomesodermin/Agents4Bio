@@ -16,6 +16,7 @@ import weakref
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
+from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
@@ -199,9 +200,10 @@ def _canonical_redirect_location(raw_location: str) -> str:
 class _PathAndMethodGuardMiddleware:
     """ASGI middleware enforcing method, path, trailing-slash, and header hygiene."""
 
-    def __init__(self, app: ASGIApp, *, site_dir: Path) -> None:
+    def __init__(self, app: ASGIApp, *, site_dir: Path, enable_submit: bool = False) -> None:
         self.app = app
         self.site_dir = site_dir
+        self.enable_submit = enable_submit
 
     async def _send_json(
         self,
@@ -298,7 +300,12 @@ class _PathAndMethodGuardMiddleware:
 
         method = str(scope.get("method") or "").upper()
         head_only = method == "HEAD"
-        if method not in {"GET", "HEAD"}:
+        path_str = str(scope.get("path") or "")
+        if method == "POST" and path_str == "/api/v1/submit":
+            if not self.enable_submit:
+                await self._send_json(send, status=404, payload={"error": "not found"})
+                return
+        elif method not in {"GET", "HEAD"}:
             await self._send_json(
                 send,
                 status=405,
@@ -450,6 +457,19 @@ def create_app(
     ot_fetcher: UpstreamFetcher | None = None,
     trust_proxy_headers: bool = False,
     allow_insecure_local_ot_for_tests: bool = False,
+    enable_submit: bool | None = None,
+    submit_queue_db: str | Path | None = None,
+    submit_repo_root: str | Path | None = None,
+    submit_token_verifier: Any = None,
+    submit_paper_text_provider: Any = None,
+    submit_auth_cache_ttl_seconds: float | None = None,
+    submit_negative_auth_cache_ttl_seconds: float | None = None,
+    submit_auth_clock: Any = None,
+    submit_fetch_paper_text: bool | None = None,
+    submit_verify_licence: bool | None = None,
+    submit_verify_sources: bool | None = None,
+    submit_max_active_papers_per_account: int | None = None,
+    submit_max_active_bytes_per_account: int | None = None,
 ) -> ASGIApp:
     """Validate `bundle_dir` and return the configured FastAPI/Starlette ASGI app."""
     site_dir, db_path = validate_bundle_dir(bundle_dir)
@@ -508,6 +528,84 @@ def create_app(
         weakref.finalize(fastapi_app, tmp_fts_dir.cleanup)
     if tmp_ot_cache_dir is not None:
         weakref.finalize(fastapi_app, tmp_ot_cache_dir.cleanup)
+
+    submit_enabled = (
+        False
+        if enable_api is False
+        else (
+            bool(enable_submit)
+            if enable_submit is not None
+            else (os.environ.get("A4B_SUBMIT_ENABLE", "0").strip() == "1")
+        )
+    )
+    submit_service = None
+    if submit_enabled:
+        from a4b.server.submit import (
+            DEFAULT_AUTH_CACHE_TTL_SECONDS,
+            DEFAULT_MAX_ACTIVE_BYTES_PER_ACCOUNT,
+            DEFAULT_MAX_ACTIVE_PAPERS_PER_ACCOUNT,
+            DEFAULT_NEGATIVE_AUTH_CACHE_TTL_SECONDS,
+            MAX_SUBMIT_BODY_BYTES,
+            SubmitAuthError,
+            SubmitAuthUnavailableError,
+            SubmitBadRequestError,
+            SubmitPayloadTooLargeError,
+            SubmitQuotaExceededError,
+            SubmitService,
+        )
+
+        raw_qdb = submit_queue_db if submit_queue_db is not None else os.environ.get("A4B_SUBMIT_QUEUE_DB")
+        if not raw_qdb or not str(raw_qdb).strip():
+            raise ValueError("A4B_SUBMIT_QUEUE_DB (or submit_queue_db) is required when submit API is enabled")
+        resolved_qdb = Path(str(raw_qdb).strip())
+        raw_sroot = submit_repo_root if submit_repo_root is not None else os.environ.get("A4B_SUBMIT_REPO_ROOT")
+        resolved_fetch_text = (
+            bool(submit_fetch_paper_text)
+            if submit_fetch_paper_text is not None
+            else (os.environ.get("A4B_SUBMIT_FETCH_TEXT", "1").strip() == "1")
+        )
+        max_papers_acct = (
+            submit_max_active_papers_per_account
+            if submit_max_active_papers_per_account is not None
+            else int(
+                os.environ.get(
+                    "A4B_SUBMIT_MAX_ACTIVE_PAPERS_PER_ACCOUNT",
+                    str(DEFAULT_MAX_ACTIVE_PAPERS_PER_ACCOUNT),
+                )
+            )
+        )
+        max_bytes_acct = (
+            submit_max_active_bytes_per_account
+            if submit_max_active_bytes_per_account is not None
+            else int(
+                os.environ.get(
+                    "A4B_SUBMIT_MAX_ACTIVE_BYTES_PER_ACCOUNT",
+                    str(DEFAULT_MAX_ACTIVE_BYTES_PER_ACCOUNT),
+                )
+            )
+        )
+        submit_service = SubmitService(
+            queue_db_path=resolved_qdb,
+            repo_root=raw_sroot,
+            token_verifier=submit_token_verifier,
+            paper_text_provider=submit_paper_text_provider,
+            auth_cache_ttl_seconds=(
+                submit_auth_cache_ttl_seconds
+                if submit_auth_cache_ttl_seconds is not None
+                else DEFAULT_AUTH_CACHE_TTL_SECONDS
+            ),
+            negative_auth_cache_ttl_seconds=(
+                submit_negative_auth_cache_ttl_seconds
+                if submit_negative_auth_cache_ttl_seconds is not None
+                else DEFAULT_NEGATIVE_AUTH_CACHE_TTL_SECONDS
+            ),
+            auth_clock=submit_auth_clock or __import__("time").monotonic,
+            fetch_paper_text=resolved_fetch_text,
+            verify_licence=(True if submit_verify_licence is None else bool(submit_verify_licence)),
+            verify_sources=(True if submit_verify_sources is None else bool(submit_verify_sources)),
+            max_active_papers_per_account=max_papers_acct,
+            max_active_bytes_per_account=max_bytes_acct,
+        )
 
     @fastapi_app.exception_handler(RequestValidationError)
     async def _on_validation_error(request: Request, _exc: RequestValidationError) -> JSONResponse:
@@ -758,7 +856,90 @@ def create_app(
                 return Response(content=b"", status_code=200, headers=headers)
             return Response(content=body, status_code=200, headers=headers)
 
-    if fts_path is not None or disease_service is not None:
+    if submit_service is not None:
+        @fastapi_app.post("/api/v1/submit")
+        async def api_v1_submit(request: Request) -> JSONResponse:
+            cl_header = request.headers.get("content-length")
+            if cl_header is not None:
+                cl_str = cl_header.strip()
+                if not cl_str.isdigit():
+                    return _api_json(400, {"error": "invalid Content-Length header"})
+                if int(cl_str) > MAX_SUBMIT_BODY_BYTES:
+                    return _api_json(413, {"error": "request body exceeds 2 MiB limit"})
+
+            try:
+                caller_uid, caller_login, secret_token = await run_in_threadpool(
+                    submit_service.authenticate,
+                    request.headers.get("authorization"),
+                )
+            except SubmitAuthError as exc:
+                return JSONResponse(
+                    status_code=401,
+                    content={"error": str(exc)},
+                    headers={**_API_HEADERS, "WWW-Authenticate": "Bearer"},
+                )
+            except SubmitAuthUnavailableError as exc:
+                return _api_json(503, {"error": str(exc)})
+            except Exception:
+                _LOGGER.exception("unexpected error authenticating /api/v1/submit")
+                return _api_json(500, {"error": "internal server error"})
+
+            chunks: list[bytes] = []
+            total_read = 0
+            async for chunk in request.stream():
+                if not chunk:
+                    continue
+                total_read += len(chunk)
+                if total_read > MAX_SUBMIT_BODY_BYTES:
+                    return _api_json(413, {"error": "request body exceeds 2 MiB limit"})
+                chunks.append(chunk)
+            raw_body = b"".join(chunks)
+
+            try:
+                status_code, payload = await run_in_threadpool(
+                    submit_service.submit_authenticated_payload,
+                    caller_uid,
+                    caller_login,
+                    secret_token,
+                    raw_body,
+                )
+            except SubmitQuotaExceededError as exc:
+                return JSONResponse(
+                    status_code=429,
+                    content={"error": str(exc)},
+                    headers={**_API_HEADERS, "Retry-After": "300"},
+                )
+            except SubmitBadRequestError as exc:
+                return _api_json(400, {"error": str(exc)})
+            except SubmitPayloadTooLargeError as exc:
+                return _api_json(413, {"error": str(exc)})
+            except Exception:
+                _LOGGER.exception("unexpected error in /api/v1/submit")
+                return _api_json(500, {"error": "internal server error"})
+            return _api_json(status_code, payload)
+
+        @fastapi_app.api_route("/api/v1/submit/{submission_id}", methods=["GET", "HEAD"])
+        def api_v1_submit_status(request: Request, submission_id: str) -> Response:
+            try:
+                record = submit_service.get_submission_status(submission_id)
+            except ValueError:
+                return _api_json(400, {"error": "invalid submission_id"})
+            except Exception:
+                _LOGGER.exception("unexpected error in /api/v1/submit status lookup")
+                return _api_json(500, {"error": "internal server error"})
+            if record is None:
+                return _api_json(404, {"error": "submission not found"})
+            if request.method == "HEAD":
+                body = (json.dumps(record, sort_keys=True) + "\n").encode("utf-8")
+                return Response(
+                    content=b"",
+                    status_code=200,
+                    media_type="application/json",
+                    headers={**_API_HEADERS, "Content-Length": str(len(body))},
+                )
+            return _api_json(200, record)
+
+    if fts_path is not None or disease_service is not None or submit_service is not None:
         @fastapi_app.api_route("/api/{rest:path}", methods=["GET", "HEAD"])
         def api_not_found(rest: str) -> JSONResponse:
             return _api_json(404, {"error": "not found"})
@@ -816,7 +997,7 @@ def create_app(
         )
 
     fastapi_app.mount("/", StaticFiles(directory=site_dir, html=True, follow_symlink=False), name="site")
-    return _PathAndMethodGuardMiddleware(fastapi_app, site_dir=site_dir)
+    return _PathAndMethodGuardMiddleware(fastapi_app, site_dir=site_dir, enable_submit=submit_enabled)
 
 
 ALLOWED_BIND_HOSTS = frozenset({"127.0.0.1", "::1", "localhost"})
@@ -867,6 +1048,21 @@ def main(argv: list[str] | None = None) -> int:
         default=64,
         help="Maximum concurrent HTTP connections passed to uvicorn (default: 64)",
     )
+    parser.add_argument(
+        "--enable-submit",
+        action="store_true",
+        help="Enable /api/v1/submit endpoints (env A4B_SUBMIT_ENABLE=1; default disabled)",
+    )
+    parser.add_argument(
+        "--submit-queue-db",
+        default=None,
+        help="Path to submit_queue.sqlite (env A4B_SUBMIT_QUEUE_DB)",
+    )
+    parser.add_argument(
+        "--submit-repo-root",
+        default=None,
+        help="Path to repository checkout for validation schemas and path-leak guard (env A4B_SUBMIT_REPO_ROOT)",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -898,6 +1094,17 @@ def main(argv: list[str] | None = None) -> int:
         else:
             ot_cache_max_bytes = DEFAULT_OT_CACHE_MAX_BYTES
         trust_proxy = bool(args.trust_proxy_headers or os.environ.get("A4B_TRUST_PROXY_HEADERS") == "1")
+        enable_submit: bool | None = (
+            False
+            if args.disable_api
+            else (
+                True
+                if (args.enable_submit or os.environ.get("A4B_SUBMIT_ENABLE", "0").strip() == "1")
+                else False
+            )
+        )
+        submit_queue_db = args.submit_queue_db if args.submit_queue_db is not None else os.environ.get("A4B_SUBMIT_QUEUE_DB")
+        submit_repo_root = args.submit_repo_root if args.submit_repo_root is not None else os.environ.get("A4B_SUBMIT_REPO_ROOT")
 
         app = create_app(
             args.bundle,
@@ -910,6 +1117,9 @@ def main(argv: list[str] | None = None) -> int:
             ot_cache_dir=ot_cache_dir,
             ot_cache_max_bytes=ot_cache_max_bytes,
             trust_proxy_headers=trust_proxy,
+            enable_submit=enable_submit,
+            submit_queue_db=submit_queue_db,
+            submit_repo_root=submit_repo_root,
         )
         uvicorn.run(
             app,

@@ -1,0 +1,25 @@
+[Unit]
+Description=Agents for Biology direct submission queue batch flusher
+After=network.target
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+ReadWritePaths=%h/a4b-submit -/var/lib/a4b-submit
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+TimeoutStartSec=300
+TimeoutStopSec=120
+MemoryMax=1G
+TasksMax=256
+Environment=A4B_FLUSH_SCRIPT=%h/a4b-server/server/flush_submissions.py
+Environment=A4B_SUBMIT_QUEUE_DB=%h/a4b-submit/submit_queue.sqlite
+Environment=A4B_FLUSH_REPO_ROOT=%h/a4b-submit/repo
+Environment=A4B_FLUSH_BASE_REF=origin/main
+Environment=A4B_FLUSH_REMOTE=origin
+Environment=A4B_FLUSH_MAX_BATCH=25
+Environment=A4B_FLUSH_GITHUB_REPO=Harlan144/Agents4Bio
+EnvironmentFile=-%h/.config/a4b/submit-flush.env
+ExecStart=/usr/bin/python3 -I "${A4B_FLUSH_SCRIPT}" --queue-db "${A4B_SUBMIT_QUEUE_DB}" --repo-root "${A4B_FLUSH_REPO_ROOT}" --base-ref "${A4B_FLUSH_BASE_REF}" --remote "${A4B_FLUSH_REMOTE}" --max-batch "${A4B_FLUSH_MAX_BATCH}" --fetch --push --create-pr --github-repo "${A4B_FLUSH_GITHUB_REPO}"

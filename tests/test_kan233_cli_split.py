@@ -81,7 +81,7 @@ EXPECTED_COMMAND_GROUPS: dict[str, tuple[str, ...]] = {
         "disease-view",
     ),
     "site": ("build-site", "diseases", "sync-diseases", "export-site-data", "build-map-sqlite", "freeze-quests"),
-    "curate": ("find-papers", "fetch-figures", "submit", "prep-paper"),
+    "curate": ("find-papers", "fetch-figures", "submit", "prep-paper", "submit-api"),
     "desk": ("next", "beat", "release"),
     "data_tables": ("ingest-table", "check-data", "recompute-data", "reproduce-data"),
     "review": (
@@ -275,6 +275,7 @@ def test_cli_module_decomposition_and_packaging() -> None:
         "check-unit",
         "check-units",
         "freeze-quests",
+        "submit-api",
         "confirm-sample",
         "confirm-template",
         "check-confirmation",
@@ -283,6 +284,7 @@ def test_cli_module_decomposition_and_packaging() -> None:
         "check-sample-sheet-audit",
         "blind-pass",
         "check-blind-pass",
+        "submit-api",
     }
     assert set(cli._COMMANDS) == seen_cmds
 
@@ -476,6 +478,7 @@ def test_cli_help_and_unknown_dispatch(capsys: pytest.CaptureFixture[str]) -> No
         "check-unit",
         "check-units",
         "freeze-quests",
+        "submit-api",
         "confirm-sample",
         "confirm-template",
         "check-confirmation",
@@ -489,6 +492,7 @@ def test_cli_help_and_unknown_dispatch(capsys: pytest.CaptureFixture[str]) -> No
         "check-unit": (0, ("paper_dir", "--unit", "--units-file", "--triage-file", "--text", "--no-fetch", "--verify-licence", "--update-status", "--json")),
         "check-units": (0, ("paper_dir", "--units-file", "--triage-file", "--text", "--fetch", "--no-fetch", "--verify-licence", "--allow-open-units", "--no-verify-done", "--json")),
         "freeze-quests": (0, ("--papers-root", "--quests-file", "--completions-file", "--cache-dir", "--json")),
+        "submit-api": (0, ("targets", "--url", "--allow-http-localhost", "--token-env", "--timeout", "--dry-run", "--json")),
         "confirm-sample": (0, ("paper", "--reviewer-id", "--papers-root")),
         "confirm-template": (0, ("paper", "--reviewer", "--reviewer-id", "--model", "--papers-root")),
         "check-confirmation": (0, ("confirmation_file", "--contributor-id", "--json")),
@@ -513,6 +517,7 @@ def test_cli_help_and_unknown_dispatch(capsys: pytest.CaptureFixture[str]) -> No
         "check-unit",
         "check-units",
         "freeze-quests",
+        "submit-api",
         "confirm-sample",
         "confirm-template",
         "check-confirmation",
@@ -595,6 +600,7 @@ def test_cli_subprocess_entrypoint_and_exit_codes() -> None:
             "check-unit",
             "check-units",
             "freeze-quests",
+            "submit-api",
             "confirm-sample",
             "confirm-template",
             "check-confirmation",

@@ -283,9 +283,69 @@ def _run_prep_paper(args: argparse.Namespace) -> int:
     return 1
 
 
+def _add_submit_api(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
+    p_sa = sub.add_parser(
+        "submit-api",
+        help="Stage paper directory(ies) and submit via the Lab Server /api/v1/submit fast-path",
+    )
+    p_sa.add_argument(
+        "targets",
+        nargs="+",
+        help="One or more paper directories (papers/<shard>/PMC<id>)",
+    )
+    p_sa.add_argument(
+        "--url",
+        default=None,
+        help="Submission endpoint URL (default: https://agents4bio.com/api/v1/submit or env A4B_SUBMIT_URL)",
+    )
+    p_sa.add_argument(
+        "--allow-http-localhost",
+        action="store_true",
+        help="Permit http:// URLs strictly for localhost / 127.0.0.1 / ::1",
+    )
+    p_sa.add_argument(
+        "--token-env",
+        default=None,
+        help="Environment variable holding a zero-scope GitHub Bearer token (defaults to A4B_SUBMIT_TOKEN or GITHUB_TOKEN)",
+    )
+    p_sa.add_argument("--timeout", type=float, default=120.0, help="HTTP request timeout in seconds (default: 120)")
+    p_sa.add_argument("--dry-run", action="store_true", help="Stage and validate payload without sending HTTP POST")
+    p_sa.add_argument("--json", action="store_true", help="Print structured JSON output")
+    return p_sa
+
+
+def _run_submit_api(args: argparse.Namespace) -> int:
+    from a4b.submit_api import SubmitApiError, sanitize_terminal_text, submit_api_dirs
+
+    try:
+        result = submit_api_dirs(
+            args.targets,
+            url=args.url,
+            allow_http_localhost=args.allow_http_localhost,
+            token_env=args.token_env,
+            timeout=args.timeout,
+            dry_run=args.dry_run,
+        )
+    except SubmitApiError as exc:
+        print(f"submit-api failed: {sanitize_terminal_text(exc)}", file=sys.stderr)
+        return 1
+    if args.json:
+        print(json.dumps(result, indent=2))
+    elif args.dry_run:
+        print(json.dumps(result, indent=2))
+    else:
+        for item in result.get("submissions", []):
+            pmcid = sanitize_terminal_text(item.get("pmcid", ""))
+            sub_id = sanitize_terminal_text(item.get("submission_id", ""))
+            status = sanitize_terminal_text(item.get("status", ""))
+            print(f"{pmcid}: {sub_id} ({status})")
+    return 0
+
+
 COMMANDS: dict[str, CommandSpec] = {
     "find-papers": (_add_find_papers, _run_find_papers),
     "fetch-figures": (_add_fetch_figures, _run_fetch_figures),
     "submit": (_add_submit, _run_submit),
     "prep-paper": (_add_prep_paper, _run_prep_paper),
+    "submit-api": (_add_submit_api, _run_submit_api),
 }

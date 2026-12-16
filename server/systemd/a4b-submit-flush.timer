@@ -1,0 +1,11 @@
+[Unit]
+Description=Flush queued Agents for Biology submissions every 5 minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+Persistent=true
+Unit=a4b-submit-flush.service
+
+[Install]
+WantedBy=timers.target

@@ -1686,7 +1686,17 @@ def test_pages_workflow_systemd_install_sh_and_nginx(tmp_path: Path) -> None:
     assert "0.0.0.0" not in server_svc
     assert "AF_UNIX" not in server_svc
     assert re.findall(r"^ProtectHome=(.+)$", server_svc, flags=re.M) == ["read-only"]
-    assert re.findall(r"^InaccessiblePaths=(.*)$", server_svc, flags=re.M) == ["%t"]
+    inaccessible_lines = re.findall(r"^InaccessiblePaths=(.*)$", server_svc, flags=re.M)
+    assert len(inaccessible_lines) == 1
+    inaccessible_tokens = inaccessible_lines[0].split()
+    assert inaccessible_tokens[0] == "%t"
+    assert set(inaccessible_tokens[1:]) == {
+        "-%h/.config/a4b/submit-flush.env",
+        "-%h/a4b-submit/repo",
+        "-%h/.git-credentials",
+        "-%h/.netrc",
+        "-%h/.ssh",
+    }
     assert re.findall(r"^RestrictAddressFamilies=(.*)$", server_svc, flags=re.M) == ["AF_INET AF_INET6"]
     assert re.findall(r"^PrivateUsers=(.*)$", server_svc, flags=re.M) == ["yes"]
     assert re.findall(r"^RestrictNamespaces=(.*)$", server_svc, flags=re.M) == ["yes"]
@@ -1696,7 +1706,9 @@ def test_pages_workflow_systemd_install_sh_and_nginx(tmp_path: Path) -> None:
     assert re.findall(r"^RestrictSUIDSGID=(.*)$", server_svc, flags=re.M) == ["yes"]
     assert re.findall(r"^SystemCallFilter=(.*)$", server_svc, flags=re.M) == ["@system-service"]
     assert re.findall(r"^SystemCallErrorNumber=(.*)$", server_svc, flags=re.M) == ["EPERM"]
-    assert re.findall(r"^ReadWritePaths=.*$", server_svc, flags=re.M) == []
+    assert re.findall(r"^StateDirectory=(.*)$", server_svc, flags=re.M) == ["a4b-submit"]
+    assert re.findall(r"^ReadWritePaths=(.*)$", server_svc, flags=re.M) == ["-/var/lib/a4b-submit"]
+    assert "Environment=A4B_REGISTRY_INDEX=/var/lib/a4b-submit/registry_v1.sqlite" in server_svc
 
     # install.sh syntax check and dry-run local install
     install_sh = REPO_ROOT / "server" / "install.sh"
