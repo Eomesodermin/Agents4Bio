@@ -285,6 +285,30 @@ def test_b1_colliding_numeric_gene_ids_resolve_via_ncbigene_first(tmp_path: Path
 # --- 2. End-to-end GEO bulk RNA-seq without parse.py + import-hook proof ---
 
 
+def test_geo_rnaseq_counts_host_allowlist_pinned() -> None:
+    """Pin the NCBI GEO host allowlist and reject non-GEO hosts on /geo/download/?type=rnaseq_counts."""
+    assert route_c.ROUTE_C_ALLOWED_HOSTS["geo_rnaseq_counts"] == frozenset({"www.ncbi.nlm.nih.gov"})
+
+    for ok_url in (
+        "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE164073&format=file&file=GSE164073_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+        "https://WWW.NCBI.NLM.NIH.GOV/geo/download/?type=rnaseq_counts&acc=GSE164073",
+    ):
+        assert route_c.validate_route_c_url(ok_url, provider="geo_rnaseq_counts") == ok_url
+
+    for bad_url in (
+        "https://evil.example/geo/download/?type=rnaseq_counts&acc=GSE164073&format=file&file=GSE164073_raw_counts_GRCh38.p13_NCBI.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE164073",
+        "https://ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE164073",
+        "https://www.ncbi.nlm.nih.gov.evil.example/geo/download/?type=rnaseq_counts&acc=GSE164073",
+        "https://recount-opendata.s3.amazonaws.com/geo/download/?type=rnaseq_counts&acc=GSE164073",
+        "http://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE164073",
+        "https://www.ncbi.nlm.nih.gov/geo/download/?type=other&acc=GSE164073&file=x.tsv.gz",
+        "https://www.ncbi.nlm.nih.gov/geo/series/GSE164nnn/GSE164073/suppl/GSE164073_author_counts.txt.gz",
+    ):
+        with pytest.raises(InsecureSourceError):
+            route_c.validate_route_c_url(bad_url, provider="geo_rnaseq_counts")
+
+
 def test_geo_rnaseq_counts_end_to_end_and_never_imports_parse_py(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
