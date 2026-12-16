@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 from typing import Any
 
@@ -858,8 +859,8 @@ def test_contributor_conflict_stats_thresholds_and_review_disagreement(tmp_path:
         verdicts_by_reviewer=[("rev-1", 2001, ["conflicts"] * 6, "2026-12-13")],
     )
     # dave: 10 claims reviewed by 2 reviewers (20 checked); 1 claim has uncontested conflict for both (2),
-    # 1 claim has rev-1 conflict vs rev-2 agrees (conflicts_reviews_differ = 1 -> not counted in conflicts).
-    # Plus 5 claims reviewed by rev-1 -> 25 checked, 2 conflicts (8.0%) -> NOT held
+    # 1 claim has rev-1 conflict vs only 1 agreeing reviewer (rev-2) -> stays counted (97-O2 requires >= 2).
+    # Plus 5 claims reviewed by rev-1 -> 25 checked, 3 conflicts (12.0%) -> NOT held.
     _write_reviewed_paper(
         papers,
         "PMC9100004",
@@ -876,6 +877,19 @@ def test_contributor_conflict_stats_thresholds_and_review_disagreement(tmp_path:
         contributor="dave-bio",
         n_claims=5,
         verdicts_by_reviewer=[("rev-1", 2001, [], "2026-12-13")],
+    )
+    # erin: 2 conflicting reviewers on c01 + 2 distinct plant-catching agreeing reviewers -> conflicts_reviews_differ = 2
+    _write_reviewed_paper(
+        papers,
+        "PMC9100005",
+        contributor="erin-bio",
+        n_claims=10,
+        verdicts_by_reviewer=[
+            ("rev-1", 2001, ["conflicts"], "2026-12-13"),
+            ("rev-2", 2002, ["conflicts"], "2026-12-13"),
+            ("rev-3", 2003, ["agrees"], "2026-12-13"),
+            ("rev-4", 2004, ["agrees"], "2026-12-13"),
+        ],
     )
 
     stats = reviews.contributor_conflict_stats(papers)
@@ -896,10 +910,16 @@ def test_contributor_conflict_stats_thresholds_and_review_disagreement(tmp_path:
     assert stats["carol-bio"]["approaching_conflict_hold"] is True
 
     assert stats["dave-bio"]["checked_claims"] == 25
-    assert stats["dave-bio"]["conflicted_claims"] == 2
+    assert stats["dave-bio"]["conflicted_claims"] == 3
     assert stats["dave-bio"]["distinct_conflicting_reviewers"] == 2
-    assert stats["dave-bio"]["conflicts_reviews_differ"] == 1
+    assert stats["dave-bio"]["conflicts_reviews_differ"] == 0
     assert stats["dave-bio"]["high_conflict_hold"] is False
+
+    assert stats["erin-bio"]["checked_claims"] == 40
+    assert stats["erin-bio"]["conflicted_claims"] == 0
+    assert stats["erin-bio"]["distinct_conflicting_reviewers"] == 0
+    assert stats["erin-bio"]["conflicts_reviews_differ"] == 2
+    assert stats["erin-bio"]["high_conflict_hold"] is False
 
 
 def test_gate_routes_high_conflict_contributor_new_pr_to_needs_owner(tmp_path: Path) -> None:
@@ -1168,11 +1188,13 @@ def test_triage_intake_includes_review_conflicts_digest_and_pr_backpressure(tmp_
     assert top_prs[1]["failing_or_draft_prs"] == 1
     assert top_prs[1]["at_cap"] is False
 
-    # Public issue markdown MUST contain aggregate counts/rates only — zero contributor/reviewer logins!
+    # Public issue markdown MUST contain aggregate counts/overall rate only — zero logins or per-contributor hold rates!
     public_md = triage_intake.render_intake_markdown(report)
     assert "## 6. Review Conflicts Digest" in public_md
     assert "at hold: 1, approaching: 1" in public_md
-    assert "26.7%" in public_md
+    assert "22.6% overall" in public_md
+    assert "hold conflict rates" not in public_md
+    assert "26.7%" not in public_md
     for login in ("alice-bio", "bob-bio", "rev-1", "rev-2"):
         assert login not in public_md
 
@@ -1630,6 +1652,8 @@ def test_triage_intake_public_issue_has_no_logins_while_artifact_has_full_detail
     monkeypatch.setattr(triage_intake, "_http_get_json", _fake_get_json)
     monkeypatch.setattr(triage_intake, "_github_write_json", _fake_write_json)
 
+    step_summary = tmp_path / "step_summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(step_summary))
     json_out = tmp_path / "artifact" / "intake_triage.json"
     md_out = tmp_path / "artifact" / "intake_triage.md"
     rc = triage_intake.main([
@@ -1646,18 +1670,26 @@ def test_triage_intake_public_issue_has_no_logins_while_artifact_has_full_detail
         str(md_out),
         "--open-or-update-summary",
     ])
-    assert rc == 0, capsys.readouterr().err
+    captured = capsys.readouterr()
+    assert rc == 0, captured.err
     assert len(posted_issues) == 1
     public_title = str(posted_issues[0]["payload"]["title"])
     public_body = str(posted_issues[0]["payload"]["body"])
+    cli_stdout = captured.out
 
-    # Public issue title & body MUST contain zero contributor/reviewer logins!
-    for login in ("alice-bio", "bob-bio", "carol-bio", "rev-1", "rev-2"):
-        assert login not in public_title
-        assert login not in public_body
+    # Public issue title/body AND Actions stdout MUST contain zero logins, zero JSON, and zero per-contributor hold rates!
+    assert cli_stdout == public_body
+    assert not cli_stdout.lstrip().startswith("{")
+    assert "contributors_at_or_approaching_threshold" not in cli_stdout
+    assert not step_summary.exists()
+    for text in (public_title, public_body, cli_stdout):
+        for login in ("alice-bio", "bob-bio", "carol-bio", "rev-1", "rev-2"):
+            assert login not in text
     assert "## 7. Review Conflicts Digest" in public_body
     assert "at hold: 1, approaching: 1" in public_body
-    assert "26.7%" in public_body
+    assert "22.6% overall" in public_body
+    assert "hold conflict rates" not in public_body
+    assert "26.7%" not in public_body
 
     # Workflow artifact files (JSON + Markdown) MUST contain the full per-login breakdown.
     artifact_md = md_out.read_text(encoding="utf-8")
@@ -1671,11 +1703,25 @@ def test_triage_intake_public_issue_has_no_logins_while_artifact_has_full_detail
     ]
     assert {r["reviewer"] for r in artifact_json["review_conflicts_digest"]["recent_conflicted_claims"]} == {"rev-1", "rev-2"}
 
-    # Workflow uploads both artifact files with retention-days >= 30.
-    wf_doc = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "daily_issue_triage.yml").read_text(encoding="utf-8"))
-    upload_steps = [s for s in wf_doc["jobs"]["triage"]["steps"] if str(s.get("uses", "")).startswith("actions/upload-artifact@")]
+    # Artifact docstring accurately notes public-repo artifact access (never claims private workflow artifacts).
+    art_doc = triage_intake.render_intake_artifact_markdown.__doc__ or ""
+    assert "private workflow artifact" not in art_doc.lower()
+    assert "signed-in" in art_doc.lower()
+
+    # Workflow uses --format markdown (never JSON or GITHUB_STEP_SUMMARY) and uploads artifacts with 14d retention.
+    wf_raw = (REPO_ROOT / ".github" / "workflows" / "daily_issue_triage.yml").read_text(encoding="utf-8")
+    assert "GITHUB_STEP_SUMMARY" not in wf_raw
+    wf_doc = yaml.safe_load(wf_raw)
+    triage_steps = wf_doc["jobs"]["triage"]["steps"]
+    run_steps = [s for s in triage_steps if "scripts/triage_intake.py" in str(s.get("run", ""))]
+    assert len(run_steps) == 1
+    run_cmd = str(run_steps[0]["run"])
+    assert "--format markdown" in run_cmd
+    assert "--format json" not in run_cmd
+    assert re.search(r"(?:^|\s)--json(?:\s|$)", run_cmd) is None
+    upload_steps = [s for s in triage_steps if str(s.get("uses", "")).startswith("actions/upload-artifact@")]
     assert len(upload_steps) == 1
-    assert upload_steps[0]["with"]["retention-days"] == 30
+    assert upload_steps[0]["with"]["retention-days"] == 14
     assert "_triage_work/intake_triage.json" in upload_steps[0]["with"]["path"]
     assert "_triage_work/intake_triage.md" in upload_steps[0]["with"]["path"]
 
@@ -1692,8 +1738,9 @@ def test_prod_github_api_author_search_overflow_falls_back_to_draft_and_failed_q
     pr401 = _pr(401, head_sha=head_sha, body=f"Paper: {pmcid}\nBlocked: none\n")
     full_page = [_pr(10_000 + i, draft=False, labels=["needs-owner"]) for i in range(100)]
 
-    # Author with >1000 open needs-owner PRs and 0 draft/failed PRs -> allowed!
+    # Author with >1000 open needs-owner PRs and 0 draft/failed PRs -> goes straight to 2 narrowed queries -> allowed!
     api_needs_owner = gate.GitHubAPI("Harlan144/Agents4Bio", token="fake-token")
+    search_paths_ok: list[str] = []
 
     def _req_needs_owner(method: str, path: str, *_a: Any, **_kw: Any) -> tuple[int, Any]:
         if path == "/repos/Harlan144/Agents4Bio/pulls/401":
@@ -1703,9 +1750,10 @@ def test_prod_github_api_author_search_overflow_falls_back_to_draft_and_failed_q
         if path.startswith("/repos/Harlan144/Agents4Bio/pulls?"):
             return 200, full_page
         if path.startswith("/search/issues?"):
+            search_paths_ok.append(path)
             if "is%3Adraft" in path or "paper-gate-failed" in path:
                 return 200, {"total_count": 0, "items": []}
-            return 200, {"total_count": 1005, "items": full_page}
+            raise AssertionError(f"unexpected un-narrowed search query: {path}")
         raise AssertionError(f"unexpected path: {path}")
 
     monkeypatch.setattr(api_needs_owner, "request", _req_needs_owner)
@@ -1720,10 +1768,12 @@ def test_prod_github_api_author_search_overflow_falls_back_to_draft_and_failed_q
         stage_runner=_stub_stage_ok,
     )
     assert out_ok is not None and out_ok["verdict"] == "merge"
+    assert len(search_paths_ok) == 2
 
-    # Author with >1000 open draft PRs -> narrowed draft query catches >= 20 drafts -> backpressure!
+    # Author with >1000 open draft PRs -> narrowed draft query catches >= 20 drafts in 2 search calls -> backpressure!
     api_draft_flood = gate.GitHubAPI("Harlan144/Agents4Bio", token="fake-token")
     draft_page = [_pr(20_000 + i, draft=True) for i in range(100)]
+    search_paths_draft: list[str] = []
 
     def _req_draft_flood(method: str, path: str, *_a: Any, **_kw: Any) -> tuple[int, Any]:
         if path == "/repos/Harlan144/Agents4Bio/pulls/401":
@@ -1733,11 +1783,12 @@ def test_prod_github_api_author_search_overflow_falls_back_to_draft_and_failed_q
         if path.startswith("/repos/Harlan144/Agents4Bio/pulls?"):
             return 200, draft_page
         if path.startswith("/search/issues?"):
+            search_paths_draft.append(path)
             if "is%3Adraft" in path:
                 return 200, {"total_count": 1005, "items": draft_page}
             if "paper-gate-failed" in path:
                 return 200, {"total_count": 0, "items": []}
-            return 200, {"total_count": 1005, "items": draft_page}
+            raise AssertionError(f"unexpected un-narrowed search query: {path}")
         raise AssertionError(f"unexpected path: {path}")
 
     monkeypatch.setattr(api_draft_flood, "request", _req_draft_flood)
@@ -1753,3 +1804,196 @@ def test_prod_github_api_author_search_overflow_falls_back_to_draft_and_failed_q
     )
     assert out_bp is not None and out_bp["verdict"] == "fail"
     assert gate.decode_summary(out_bp["summary_b64"])["backpressure"] is True
+    assert len(search_paths_draft) == 2
+
+    # Author with 0 drafts and >= 20 non-draft paper-gate-failed PRs -> narrowed failed-label query catches -> backpressure!
+    api_failed_flood = gate.GitHubAPI("Harlan144/Agents4Bio", token="fake-token")
+    failed_prs = [_pr(30_000 + i, draft=False, labels=[gate.FAILED_LABEL]) for i in range(25)]
+
+    def _req_failed_flood(method: str, path: str, *_a: Any, **_kw: Any) -> tuple[int, Any]:
+        if path == "/repos/Harlan144/Agents4Bio/pulls/401":
+            return 200, pr401
+        if path.startswith("/repos/Harlan144/Agents4Bio/pulls/401/files"):
+            return 200, files
+        if path.startswith("/repos/Harlan144/Agents4Bio/pulls?"):
+            return 200, full_page
+        if path.startswith("/search/issues?"):
+            if "is%3Adraft" in path:
+                return 200, {"total_count": 0, "items": []}
+            if "paper-gate-failed" in path:
+                return 200, {"total_count": 25, "items": failed_prs}
+            raise AssertionError(f"unexpected un-narrowed search query: {path}")
+        raise AssertionError(f"unexpected path: {path}")
+
+    monkeypatch.setattr(api_failed_flood, "request", _req_failed_flood)
+    out_failed_bp = gate.run_check(
+        api_failed_flood,
+        repo,
+        401,
+        "pull_request_target",
+        expected_sha=head_sha,
+        remote_url=remote,
+        allow_local_remote=True,
+        stage_runner=_stub_stage_ok,
+    )
+    assert out_failed_bp is not None and out_failed_bp["verdict"] == "fail"
+    assert gate.decode_summary(out_failed_bp["summary_b64"])["backpressure"] is True
+
+    # GitHub search timeout (incomplete_results=True) fails cleanly into cap-skip warning instead of silent undercount.
+    api_incomplete = gate.GitHubAPI("Harlan144/Agents4Bio", token="fake-token")
+
+    def _req_incomplete(method: str, path: str, *_a: Any, **_kw: Any) -> tuple[int, Any]:
+        if path == "/repos/Harlan144/Agents4Bio/pulls/401":
+            return 200, pr401
+        if path.startswith("/repos/Harlan144/Agents4Bio/pulls/401/files"):
+            return 200, files
+        if path.startswith("/repos/Harlan144/Agents4Bio/pulls?"):
+            return 200, full_page
+        if path.startswith("/search/issues?"):
+            return 200, {"total_count": 0, "incomplete_results": True, "items": []}
+        raise AssertionError(f"unexpected path: {path}")
+
+    monkeypatch.setattr(api_incomplete, "request", _req_incomplete)
+    out_inc = gate.run_check(
+        api_incomplete,
+        repo,
+        401,
+        "pull_request_target",
+        expected_sha=head_sha,
+        remote_url=remote,
+        allow_local_remote=True,
+        stage_runner=_stub_stage_ok,
+    )
+    assert out_inc is not None and out_inc["verdict"] == "merge"
+    inc_sum = gate.decode_summary(out_inc["summary_b64"])
+    assert inc_sum["open_pr_cap_skipped"] is True
+    assert "incomplete results" in inc_sum["open_pr_cap_skip_reason"]
+
+
+def test_high_conflict_hold_requires_two_agreeing_plant_catching_reviewers_to_clear(tmp_path: Path) -> None:
+    repo = init_git_repo(tmp_path / "repo")
+    # 20 checked claims: rev-1 and rev-2 (both plant-catching) conflict on c01..c03 -> 6/20 = 30.0% (HOLD).
+    _write_reviewed_paper(
+        repo / "papers",
+        "PMC9100501",
+        contributor="alice-bio",
+        n_claims=10,
+        verdicts_by_reviewer=[
+            ("rev-1", 2001, ["conflicts"] * 3, "2026-12-13"),
+            ("rev-2", 2002, ["conflicts"] * 3, "2026-12-13"),
+        ],
+    )
+    run_git(repo, "add", "papers")
+    run_git(repo, "commit", "-qm", "seed 2-hostile-reviewer hold")
+
+    stats0 = reviews.contributor_conflict_stats(repo / "papers")["alice-bio"]
+    assert stats0["checked_claims"] == 20
+    assert stats0["conflicted_claims"] == 6
+    assert stats0["conflicts_reviews_differ"] == 0
+    assert stats0["distinct_conflicting_reviewers"] == 2
+    assert stats0["high_conflict_hold"] is True
+
+    # 1 plant-catching agreeing reviewer (rev-3) -> 6/30 = 20.0%, does NOT neutralize conflicts or lift the hold!
+    _write_reviewed_paper(
+        repo / "papers",
+        "PMC9100501",
+        contributor="alice-bio",
+        n_claims=10,
+        verdicts_by_reviewer=[
+            ("rev-1", 2001, ["conflicts"] * 3, "2026-12-13"),
+            ("rev-2", 2002, ["conflicts"] * 3, "2026-12-13"),
+            ("rev-3", 2003, ["agrees"] * 3, "2026-12-13"),
+        ],
+    )
+    run_git(repo, "add", "papers")
+    run_git(repo, "commit", "-qm", "add 1 agreeing plant-catching reviewer")
+
+    stats1 = reviews.contributor_conflict_stats(repo / "papers")["alice-bio"]
+    assert stats1["checked_claims"] == 30
+    assert stats1["conflicted_claims"] == 6
+    assert stats1["conflicts_reviews_differ"] == 0
+    assert stats1["distinct_conflicting_reviewers"] == 2
+    assert stats1["high_conflict_hold"] is True
+
+    # Adding a missed-plant agreeing reviewer does NOT count toward the 2 agreeing reviewers!
+    _write_reviewed_paper(
+        repo / "papers",
+        "PMC9100501",
+        contributor="alice-bio",
+        n_claims=10,
+        verdicts_by_reviewer=[
+            ("rev-1", 2001, ["conflicts"] * 3, "2026-12-13"),
+            ("rev-2", 2002, ["conflicts"] * 3, "2026-12-13"),
+            ("rev-3", 2003, ["agrees"] * 3, "2026-12-13"),
+            ("rev-miss", 2009, ["agrees"] * 3, "2026-12-13"),
+        ],
+        missed_plant_reviewers={"rev-miss"},
+    )
+    run_git(repo, "add", "papers")
+    run_git(repo, "commit", "-qm", "add missed-plant agreeing reviewer")
+
+    stats_miss = reviews.contributor_conflict_stats(repo / "papers")["alice-bio"]
+    assert stats_miss["checked_claims"] == 30
+    assert stats_miss["conflicted_claims"] == 6
+    assert stats_miss["conflicts_reviews_differ"] == 0
+    assert stats_miss["high_conflict_hold"] is True
+
+    pmcid_held = "PMC9100580"
+    blobs_held = _make_blobs(pmcid_held, "alice-bio", pmid="9100580", doi="10.1000/k348.580")
+    remote_h, sha_h, files_h = _make_bare_pr_remote(
+        tmp_path, repo, f"papers/{pmcid_held[:7]}/{pmcid_held}", blobs_held, pr_number=580
+    )
+    pr_h = _pr(580, author="alice-bio", author_id=1001, head_sha=sha_h, body=f"Paper: {pmcid_held}\nBlocked: none\n")
+    out_held = gate.run_check(
+        _GateAPI(pr_h, files_h, open_prs=[pr_h]),
+        repo,
+        580,
+        "pull_request_target",
+        expected_sha=sha_h,
+        remote_url=remote_h,
+        allow_local_remote=True,
+        stage_runner=_stub_stage_ok,
+    )
+    assert out_held is not None and out_held["verdict"] == "flag"
+    assert gate.decode_summary(out_held["summary_b64"])["results"][0]["subtype"] == "high_conflict_hold"
+
+    # A 2nd distinct plant-catching agreeing reviewer (rev-4) DOES neutralize into reviews_differ and lift the hold!
+    _write_reviewed_paper(
+        repo / "papers",
+        "PMC9100501",
+        contributor="alice-bio",
+        n_claims=10,
+        verdicts_by_reviewer=[
+            ("rev-1", 2001, ["conflicts"] * 3, "2026-12-13"),
+            ("rev-2", 2002, ["conflicts"] * 3, "2026-12-13"),
+            ("rev-3", 2003, ["agrees"] * 3, "2026-12-13"),
+            ("rev-4", 2004, ["agrees"] * 3, "2026-12-13"),
+        ],
+    )
+    run_git(repo, "add", "papers")
+    run_git(repo, "commit", "-qm", "add 2nd agreeing plant-catching reviewer")
+
+    stats2 = reviews.contributor_conflict_stats(repo / "papers")["alice-bio"]
+    assert stats2["checked_claims"] == 40
+    assert stats2["conflicted_claims"] == 0
+    assert stats2["conflicts_reviews_differ"] == 6
+    assert stats2["distinct_conflicting_reviewers"] == 0
+    assert stats2["high_conflict_hold"] is False
+
+    pmcid_ok = "PMC9100581"
+    blobs_ok = _make_blobs(pmcid_ok, "alice-bio", pmid="9100581", doi="10.1000/k348.581")
+    remote_ok, sha_ok, files_ok = _make_bare_pr_remote(
+        tmp_path, repo, f"papers/{pmcid_ok[:7]}/{pmcid_ok}", blobs_ok, pr_number=581
+    )
+    pr_ok = _pr(581, author="alice-bio", author_id=1001, head_sha=sha_ok, body=f"Paper: {pmcid_ok}\nBlocked: none\n")
+    out_ok = gate.run_check(
+        _GateAPI(pr_ok, files_ok, open_prs=[pr_ok]),
+        repo,
+        581,
+        "pull_request_target",
+        expected_sha=sha_ok,
+        remote_url=remote_ok,
+        allow_local_remote=True,
+        stage_runner=_stub_stage_ok,
+    )
+    assert out_ok is not None and out_ok["verdict"] == "merge", gate.decode_summary(out_ok["summary_b64"])

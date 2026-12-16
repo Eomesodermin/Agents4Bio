@@ -773,6 +773,8 @@ class GitHubAPI:
             )
             if not isinstance(data, dict) or not isinstance(data.get("items"), list):
                 raise GateError("unexpected search issues response")
+            if data.get("incomplete_results") is True:
+                raise GateError("GitHub PR search returned incomplete results; cannot evaluate PR cap")
             items = [p for p in data["items"] if isinstance(p, dict)]
             prs.extend(items)
             if len(items) < 100:

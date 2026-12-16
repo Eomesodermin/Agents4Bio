@@ -726,18 +726,31 @@ def _directions(doc: dict[str, Any], real_ids: set[str]) -> dict[str, str]:
 
 
 def _claims_reviews_differ(
-    groups: dict[tuple[Path, tuple[str, str]], list[_Accepted]]
+    groups: dict[tuple[Path, tuple[str, str]], list[_Accepted]],
+    *,
+    min_supporting_reviewers: int = 1,
 ) -> set[tuple[tuple[Path, tuple[str, str]], str]]:
-    """(group, claim id) for each claim on which one review of the group supports and another conflicts."""
+    """(group, claim id) for each claim with a conflict and >= `min_supporting_reviewers` supporting reviewers."""
+    if min_supporting_reviewers < 1:
+        raise ValueError(f"min_supporting_reviewers must be >= 1, got {min_supporting_reviewers}")
     differ: set[tuple[tuple[Path, tuple[str, str]], str]] = set()
     for group, members in groups.items():
-        if len(members) < 2:
+        if len(members) < 1 + min_supporting_reviewers:
             continue
-        seen: dict[str, set[str]] = {}
+        conflicted: set[str] = set()
+        supporters: dict[str, set[int | str]] = {}
         for review in members:
+            reviewer_key = _reviewer_actor_key(review.doc)
             for cid, direction in _directions(review.doc, review.real_ids).items():
-                seen.setdefault(cid, set()).add(direction)
-        differ.update((group, cid) for cid, directions in seen.items() if len(directions) == 2)
+                if direction == "conflicts":
+                    conflicted.add(cid)
+                else:
+                    supporters.setdefault(cid, set()).add(reviewer_key)
+        differ.update(
+            (group, cid)
+            for cid in conflicted
+            if len(supporters.get(cid, ())) >= min_supporting_reviewers
+        )
     return differ
 
 
@@ -1866,7 +1879,7 @@ def _build_conflict_snapshot(
     )
     plant_accepted = [review for review in accepted if review.caught_plant]
     groups = _review_groups(plant_accepted)
-    differ = _claims_reviews_differ(groups)
+    differ = _claims_reviews_differ(groups, min_supporting_reviewers=HIGH_CONFLICT_MIN_REVIEWERS)
 
     raw_counts: dict[str, dict[str, Any]] = {}
     reviewers_by_contributor: dict[str, set[int | str]] = {}
@@ -1962,7 +1975,11 @@ def contributor_conflict_stats(
     invalid_reviews: list[dict[str, str]] | None = None,
     history_cache: dict[Path, "_FolderHistory"] | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """Per-contributor unresolved review-conflict stats from plant-catching reviews under `papers_root`."""
+    """Per-contributor unresolved review-conflict stats from plant-catching reviews under `papers_root`.
+
+    A conflict moves to `conflicts_reviews_differ` only when at least `HIGH_CONFLICT_MIN_REVIEWERS` distinct
+    plant-catching reviewers support that claim in the same claims group.
+    """
     return _build_conflict_snapshot(
         papers_root,
         stale_reviews=stale_reviews,

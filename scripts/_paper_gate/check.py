@@ -2362,6 +2362,14 @@ def run_check(
     if event != "issue_comment" and not is_submit_batch and not all_already_merged and _api_supports_list_open_prs(api):
         if FAILED_LABEL.casefold() not in _pr_label_names(pr):
             open_prs: list[dict[str, Any]] | None = None
+            def _record_open_pr_cap_skip(reason_exc: Exception) -> None:
+                nonlocal open_pr_cap_skip_reason
+                skip_msg = f"PR #{pr_number}: open PR cap skipped ({reason_exc})"
+                print(f"::warning::{skip_msg}", file=sys.stderr)
+                if tracker is not None and hasattr(tracker, "record_warning"):
+                    tracker.record_warning(skip_msg)
+                open_pr_cap_skip_reason = str(reason_exc)
+
             try:
                 open_prs = api.list_open_prs()
             except OpenPRListPageLimitError as exc:
@@ -2369,37 +2377,18 @@ def run_check(
                     f"::warning::PR #{pr_number}: {exc}; falling back to per-author PR search",
                     file=sys.stderr,
                 )
-                if hasattr(api, "search_open_prs_by_author"):
+                if hasattr(api, "search_open_failing_or_draft_prs_by_author"):
+                    try:
+                        open_prs = api.search_open_failing_or_draft_prs_by_author(author_login, base="main")
+                    except GateError as search_exc:
+                        _record_open_pr_cap_skip(search_exc)
+                elif hasattr(api, "search_open_prs_by_author"):
                     try:
                         open_prs = api.search_open_prs_by_author(author_login, base="main")
-                    except OpenPRListPageLimitError as search_exc:
-                        if hasattr(api, "search_open_failing_or_draft_prs_by_author"):
-                            try:
-                                open_prs = api.search_open_failing_or_draft_prs_by_author(author_login, base="main")
-                            except GateError as narrowed_exc:
-                                skip_msg = f"PR #{pr_number}: open PR cap skipped ({narrowed_exc})"
-                                print(f"::warning::{skip_msg}", file=sys.stderr)
-                                if tracker is not None and hasattr(tracker, "record_warning"):
-                                    tracker.record_warning(skip_msg)
-                                open_pr_cap_skip_reason = str(narrowed_exc)
-                        else:
-                            skip_msg = f"PR #{pr_number}: open PR cap skipped ({search_exc})"
-                            print(f"::warning::{skip_msg}", file=sys.stderr)
-                            if tracker is not None and hasattr(tracker, "record_warning"):
-                                tracker.record_warning(skip_msg)
-                            open_pr_cap_skip_reason = str(search_exc)
                     except GateError as search_exc:
-                        skip_msg = f"PR #{pr_number}: open PR cap skipped ({search_exc})"
-                        print(f"::warning::{skip_msg}", file=sys.stderr)
-                        if tracker is not None and hasattr(tracker, "record_warning"):
-                            tracker.record_warning(skip_msg)
-                        open_pr_cap_skip_reason = str(search_exc)
+                        _record_open_pr_cap_skip(search_exc)
                 else:
-                    skip_msg = f"PR #{pr_number}: open PR cap skipped ({exc})"
-                    print(f"::warning::{skip_msg}", file=sys.stderr)
-                    if tracker is not None and hasattr(tracker, "record_warning"):
-                        tracker.record_warning(skip_msg)
-                    open_pr_cap_skip_reason = str(exc)
+                    _record_open_pr_cap_skip(exc)
             if open_prs is not None:
                 other_open = find_open_failing_or_draft_prs(
                     open_prs,

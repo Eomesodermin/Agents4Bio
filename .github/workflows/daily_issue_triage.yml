@@ -86,4 +86,4 @@ jobs:
             _triage_work/intake_triage.json
             _triage_work/intake_triage.md
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 14

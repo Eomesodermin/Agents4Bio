@@ -1896,10 +1896,6 @@ def _render_intake_markdown_with_limits(
     else:
         agg_rev = digest.get("aggregate_review_conflicts") or {}
         agg_pr = digest.get("aggregate_pr_backpressure") or {}
-        hold_rates = agg_rev.get("hold_conflict_rates") or []
-        hold_rates_text = ", ".join(f"{100.0 * float(r):.1f}%" for r in hold_rates[:10]) or "none"
-        if len(hold_rates) > 10:
-            hold_rates_text += f", +{len(hold_rates) - 10} more"
         n_eval = int(agg_rev.get("contributors_evaluated", 0))
         n_hold = int(agg_rev.get("contributors_at_hold", counts.get("high_conflict_contributors_hold", 0)))
         n_app = int(agg_rev.get("contributors_approaching", counts.get("high_conflict_contributors_approaching", 0)))
@@ -1910,8 +1906,7 @@ def _render_intake_markdown_with_limits(
         lines.extend([
             "_Aggregate counts and rates only; per-login breakdown is stored in the workflow artifact._",
             "",
-            f"- **Contributors evaluated:** {n_eval} "
-            f"(at hold: {n_hold}, approaching: {n_app}; hold conflict rates: {hold_rates_text})",
+            f"- **Contributors evaluated:** {n_eval} (at hold: {n_hold}, approaching: {n_app})",
             f"- **Unresolved review-conflicted claims:** {n_unres} active across {n_checked} checked claims "
             f"({overall_pct:.1f}% overall; {len(recent_claims)} in last {digest.get('window_days', DEFAULT_CONFLICT_WINDOW_DAYS)}d; "
             f"{n_res} resolved via claim edit/removal)",
@@ -2264,7 +2259,10 @@ def render_intake_markdown(report: dict[str, Any], *, include_logins: bool = Fal
 
 
 def render_intake_artifact_markdown(report: dict[str, Any]) -> str:
-    """Render full Markdown report including per-login breakdowns for private workflow artifact upload."""
+    """Render full Markdown report including per-login breakdowns for workflow artifact upload.
+
+    Public-repository workflow artifacts are downloadable by any signed-in GitHub user.
+    """
     return render_intake_markdown(report, include_logins=True)
 
 
