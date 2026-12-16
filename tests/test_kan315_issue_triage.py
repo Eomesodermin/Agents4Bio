@@ -541,8 +541,9 @@ def test_triage_intake_cli_script_and_fail_loud_guards(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    monkeypatch.delenv("A4B_REGISTRY_INDEX", raising=False)
     synth_repo, _ = _make_synth_registry_repo(tmp_path / "cli_repo")
+    empty_papers = tmp_path / "papers"
+    empty_papers.mkdir()
     orig_load = Registry.load.__func__
     issues_path = tmp_path / "issues.json"
     issues_path.write_text(
@@ -570,28 +571,63 @@ def test_triage_intake_cli_script_and_fail_loud_guards(
 
     md_out = tmp_path / "triage.md"
     json_out = tmp_path / "triage.json"
-    monkeypatch.setattr(Registry, "load", classmethod(lambda cls, *a, **kw: orig_load(cls, repo_root=synth_repo)))
-    rc = cli.main([
-        "triage-intake",
-        "--issues-json",
-        str(issues_path),
-        "--map-sqlite",
-        str(db_path),
-        "--format",
-        "json",
-        "--markdown-out",
-        str(md_out),
-        "--json-out",
-        str(json_out),
-    ])
-    assert rc == 0
-    out_json = json.loads(capsys.readouterr().out)
-    assert out_json["counts"]["clean_ontology_additions"] == 1
-    assert out_json["counts"]["needs_human_review"] == 1
-    assert json.loads(json_out.read_text(encoding="utf-8")) == out_json
-    assert "synthetic Purkinje subtype" in md_out.read_text(encoding="utf-8")
+    with monkeypatch.context() as mp:
+        mp.delenv("A4B_REGISTRY_INDEX", raising=False)
+        mp.setattr(Registry, "load", classmethod(lambda cls, *a, **kw: orig_load(cls, repo_root=synth_repo)))
+        rc = cli.main([
+            "triage-intake",
+            "--issues-json",
+            str(issues_path),
+            "--map-sqlite",
+            str(db_path),
+            "--papers-root",
+            str(empty_papers),
+            "--format",
+            "json",
+            "--markdown-out",
+            str(md_out),
+            "--json-out",
+            str(json_out),
+        ])
+        assert rc == 0
+        out_json = json.loads(capsys.readouterr().out)
+        assert out_json["counts"]["clean_ontology_additions"] == 1
+        assert out_json["counts"]["needs_human_review"] == 1
+        assert out_json["review_conflicts_digest"]["aggregate_review_conflicts"]["contributors_evaluated"] == 0
+        assert json.loads(json_out.read_text(encoding="utf-8")) == out_json
+        assert "synthetic Purkinje subtype" in md_out.read_text(encoding="utf-8")
 
-    # Thin script entrypoint works in isolated mode (-I) with offline inputs
+        # Fail loudly on missing sqlite, corrupt sqlite, missing table, missing JSON, malformed JSON, and symlinks
+        missing_db = tmp_path / "missing.sqlite"
+        assert cli.main(["triage-intake", "--issues-json", str(issues_path), "--map-sqlite", str(missing_db), "--papers-root", str(empty_papers)]) == 1
+        assert "not found" in capsys.readouterr().err
+
+        corrupt_db = tmp_path / "corrupt.sqlite"
+        corrupt_db.write_bytes(b"not a sqlite database")
+        assert cli.main(["triage-intake", "--issues-json", str(issues_path), "--map-sqlite", str(corrupt_db), "--papers-root", str(empty_papers)]) == 1
+        assert "failed reading" in capsys.readouterr().err
+
+        wrong_table_db = tmp_path / "wrong_table.sqlite"
+        with sqlite3.connect(wrong_table_db) as conn:
+            conn.execute("CREATE TABLE other_table(x TEXT)")
+        assert cli.main(["triage-intake", "--issues-json", str(issues_path), "--map-sqlite", str(wrong_table_db), "--papers-root", str(empty_papers)]) == 1
+        assert "unresolved_term_candidates" in capsys.readouterr().err
+
+        missing_json = tmp_path / "missing.json"
+        assert cli.main(["triage-intake", "--issues-json", str(missing_json), "--papers-root", str(empty_papers)]) == 1
+        assert "not found" in capsys.readouterr().err
+
+        bad_json = tmp_path / "bad.json"
+        bad_json.write_text("{not valid json", encoding="utf-8")
+        assert cli.main(["triage-intake", "--issues-json", str(bad_json), "--papers-root", str(empty_papers)]) == 1
+        assert "invalid JSON" in capsys.readouterr().err
+
+        sym_json = tmp_path / "sym.json"
+        sym_json.symlink_to(issues_path)
+        assert cli.main(["triage-intake", "--issues-json", str(sym_json), "--papers-root", str(empty_papers)]) == 1
+        assert "symlink" in capsys.readouterr().err
+
+    # Thin script entrypoint works in isolated mode (-I) with offline inputs and preserves A4B_REGISTRY_INDEX
     proc = subprocess.run(
         [
             sys.executable,
@@ -601,6 +637,8 @@ def test_triage_intake_cli_script_and_fail_loud_guards(
             str(issues_path),
             "--map-sqlite",
             str(db_path),
+            "--papers-root",
+            str(empty_papers),
             "--json",
         ],
         cwd=REPO_ROOT,
@@ -609,37 +647,10 @@ def test_triage_intake_cli_script_and_fail_loud_guards(
         timeout=60,
     )
     assert proc.returncode == 0, proc.stderr
-    assert json.loads(proc.stdout)["counts"]["clean_ontology_additions"] == 1
-
-    # Fail loudly on missing sqlite, corrupt sqlite, missing table, missing JSON, malformed JSON, and symlinks
-    missing_db = tmp_path / "missing.sqlite"
-    assert cli.main(["triage-intake", "--issues-json", str(issues_path), "--map-sqlite", str(missing_db)]) == 1
-    assert "not found" in capsys.readouterr().err
-
-    corrupt_db = tmp_path / "corrupt.sqlite"
-    corrupt_db.write_bytes(b"not a sqlite database")
-    assert cli.main(["triage-intake", "--issues-json", str(issues_path), "--map-sqlite", str(corrupt_db)]) == 1
-    assert "failed reading" in capsys.readouterr().err
-
-    wrong_table_db = tmp_path / "wrong_table.sqlite"
-    with sqlite3.connect(wrong_table_db) as conn:
-        conn.execute("CREATE TABLE other_table(x TEXT)")
-    assert cli.main(["triage-intake", "--issues-json", str(issues_path), "--map-sqlite", str(wrong_table_db)]) == 1
-    assert "unresolved_term_candidates" in capsys.readouterr().err
-
-    missing_json = tmp_path / "missing.json"
-    assert cli.main(["triage-intake", "--issues-json", str(missing_json)]) == 1
-    assert "not found" in capsys.readouterr().err
-
-    bad_json = tmp_path / "bad.json"
-    bad_json.write_text("{not valid json", encoding="utf-8")
-    assert cli.main(["triage-intake", "--issues-json", str(bad_json)]) == 1
-    assert "invalid JSON" in capsys.readouterr().err
-
-    sym_json = tmp_path / "sym.json"
-    sym_json.symlink_to(issues_path)
-    assert cli.main(["triage-intake", "--issues-json", str(sym_json)]) == 1
-    assert "symlink" in capsys.readouterr().err
+    sub_json = json.loads(proc.stdout)
+    assert sub_json["counts"]["clean_ontology_additions"] == 1
+    assert sub_json["counts"]["needs_human_review"] == 1
+    assert sub_json["review_conflicts_digest"]["aggregate_review_conflicts"]["contributors_evaluated"] == 0
 
 
 def test_triage_intake_security_escaping_leak_guard_and_rolling_summary(
@@ -683,12 +694,16 @@ def test_triage_intake_security_escaping_leak_guard_and_rolling_summary(
                 return json.loads(resp.read().decode("utf-8"))
 
         monkeypatch.setattr(triage_intake, "_github_write_json", local_write)
+        empty_papers = tmp_path / "papers"
+        empty_papers.mkdir()
 
         # 1. First run creates ONE rolling summary issue
         assert cli.main([
             "triage-intake",
             "--repo",
             "Harlan144/Agents4Bio",
+            "--papers-root",
+            str(empty_papers),
             "--include-needs-owner-prs",
             "--open-or-update-summary",
         ]) == 0
@@ -706,6 +721,8 @@ def test_triage_intake_security_escaping_leak_guard_and_rolling_summary(
             "triage-intake",
             "--repo",
             "Harlan144/Agents4Bio",
+            "--papers-root",
+            str(empty_papers),
             "--open-or-update-summary",
         ]) == 0
         assert len(srv.created_issues) == 1
@@ -732,6 +749,8 @@ def test_triage_intake_security_escaping_leak_guard_and_rolling_summary(
             "triage-intake",
             "--repo",
             "Harlan144/Agents4Bio",
+            "--papers-root",
+            str(empty_papers),
             "--open-or-update-summary",
         ]) == 0
         assert len(srv.created_issues) == 1
@@ -775,6 +794,8 @@ def test_triage_intake_security_escaping_leak_guard_and_rolling_summary(
             "triage-intake",
             "--issues-json",
             str(leaked_json),
+            "--papers-root",
+            str(empty_papers),
             "--json-out",
             str(json_leak_out),
             "--markdown-out",
@@ -796,6 +817,8 @@ def test_triage_intake_security_escaping_leak_guard_and_rolling_summary(
             "triage-intake",
             "--issues-json",
             str(clean_json),
+            "--papers-root",
+            str(empty_papers),
             "--run-url",
             f"https://github.com/Harlan144/Agents4Bio/actions/runs/1?t={TEST_SENTINEL_TOKEN}",
         ])
@@ -1182,13 +1205,15 @@ def test_triage_intake_hardening_regressions(
         reg.close()
 
     # _write_safe_output rejects directories and symlinks cleanly via CLI
+    empty_papers = tmp_path / "papers"
+    empty_papers.mkdir()
     out_dir = tmp_path / "existing_dir"
     out_dir.mkdir()
     issues_file = tmp_path / "issues.json"
     issues_file.write_text("[]", encoding="utf-8")
     orig_load = Registry.load.__func__
     monkeypatch.setattr(Registry, "load", classmethod(lambda cls, *a, **kw: orig_load(cls, repo_root=synth_repo)))
-    rc_dir = cli.main(["triage-intake", "--issues-json", str(issues_file), "--markdown-out", str(out_dir)])
+    rc_dir = cli.main(["triage-intake", "--issues-json", str(issues_file), "--papers-root", str(empty_papers), "--markdown-out", str(out_dir)])
     assert rc_dir == 1
     assert "triage-intake failed:" in capsys.readouterr().err
 
@@ -1196,7 +1221,7 @@ def test_triage_intake_hardening_regressions(
     target_file.write_text("keep", encoding="utf-8")
     sym_out = tmp_path / "sym_out.md"
     sym_out.symlink_to(target_file)
-    rc_sym = cli.main(["triage-intake", "--issues-json", str(issues_file), "--markdown-out", str(sym_out)])
+    rc_sym = cli.main(["triage-intake", "--issues-json", str(issues_file), "--papers-root", str(empty_papers), "--markdown-out", str(sym_out)])
     assert rc_sym == 1
     assert "symlink" in capsys.readouterr().err
     assert target_file.read_text(encoding="utf-8") == "keep"
