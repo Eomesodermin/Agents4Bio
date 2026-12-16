@@ -631,8 +631,8 @@ def gse229552_clean_bundle(tmp_path_factory: pytest.TempPathFactory, session_reg
         for tid, term in sorted(session_reg.terms.items())
         if term.get("taxon") == "NCBITaxon:10090" and tid.startswith("ENSMUSG") and tid not in used_ids
     ]
-    unique_mapped = list(GSE229552_Y_MARKERS) + ["ENSMUSG00000002496", "ENSMUSG00000086503"] + unique_candidates[: 24477 - 6]
-    assert len(unique_mapped) == 24477
+    unique_mapped = list(GSE229552_Y_MARKERS) + ["ENSMUSG00000002496", "ENSMUSG00000086503"] + unique_candidates[: 24475 - 6]
+    assert len(unique_mapped) == 24475
 
     rows: list[list[Any]] = [[None, *GSE229552_HEADERS]]
     for gid in unique_mapped:
@@ -647,6 +647,8 @@ def gse229552_clean_bundle(tmp_path_factory: pytest.TempPathFactory, session_reg
         rows.append([gid, *vals])
     for i in range(311):
         rows.append([f"UNMAPPED_KAN90_SYM_{i}", 50.25, 51.5, 49.75, 50.5, 51.25, 50.75])
+    for sym in ("Mira", "Nrp"):
+        rows.append([sym, 50.25, 51.5, 49.75, 50.5, 51.25, 50.75])
     for tid, nm in shared_pairs:
         rows.append([tid, 80.25, 81.5, 79.75, 80.5, 81.25, 80.75])
         rows.append([nm, 82.25, 83.5, 81.75, 82.5, 83.25, 82.75])

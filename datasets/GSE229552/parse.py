@@ -1,8 +1,8 @@
 """Adapter for GSE229552: bulk RNA-seq of cultured V-SVZ neural stem cells, Tsc2 wild type against Tsc2 mutant.
 
-Feature mapping summary against registry_version 2026.12.ensembl-verified-v0.2:
+Feature mapping summary against registry_version 2026.12.ensembl-verified-v0.2 (gene-only sdk.map_features):
 - Total data rows in WTWT_vs_FLFL.genes.deseq.counts (A2:G24973): 24,972
-- Kept: 24,788 (99.26%): 24,477 uniquely mapped (98.02%) and 311 retained as UNRESOLVED:<symbol> (1.25%).
+- Kept: 24,788 (99.26%): 24,475 uniquely mapped (98.01%) and 313 retained as UNRESOLVED:<symbol> (1.25%).
 - Dropped: 184 (0.74%): 26 gene_cell_not_text (Excel date conversions), 158 shared_feature_id
   (79 pairs resolving to the same registry feature ID).
 - Full named list of all 184 dropped rows with reasons and 6-sample mean counts:
@@ -29,12 +29,14 @@ COLUMNS = {
 }
 
 # Rows dropped against registry_version 2026.12.ensembl-verified-v0.2: 184 of 24,972 data rows
-# (0.74%; 24,788 kept = 99.26%, comprising 24,477 mapped + 311 UNRESOLVED:<symbol>). Full named
-# list of dropped rows with reasons in docs/trial_tuberous_sclerosis/gse229552_dropped_features.tsv.
+# (0.74%; 24,788 kept = 99.26%, comprising 24,475 mapped + 313 UNRESOLVED:<symbol>; previously 311
+# unresolved before KAN-308 restricted sdk.map_features to type=="gene" of the target taxon,
+# removing taxon-less ontology collisions for "Mira" -> EFO:0008816 and "Nrp" -> CL:4042021).
+# Full named list of dropped rows with reasons in docs/trial_tuberous_sclerosis/gse229552_dropped_features.tsv.
 # A different count means the workbook or the registry changed, and the documented exclusions no
 # longer hold.
 EXPECTED_DROPS = {"gene_cell_not_text": 26, "unmapped_symbol": 0, "shared_feature_id": 158}
-EXPECTED_UNRESOLVED = 311
+EXPECTED_UNRESOLVED = 313
 
 # Y-linked sex markers (Ddx3y, Eif2s3y, Kdm5d, Uty) used to infer sample sex from expression.
 # Thresholds were chosen after inspecting values; Xist is not consulted here (one wild-type
