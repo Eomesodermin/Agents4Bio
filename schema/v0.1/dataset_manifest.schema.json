@@ -204,7 +204,7 @@
       "required": ["provider", "release", "species", "licence", "sha256", "bytes"],
       "additionalProperties": false,
       "properties": {
-        "provider": { "enum": ["recount3", "archs4", "cellxgene_census"] },
+        "provider": { "enum": ["recount3", "archs4", "geo_rnaseq_counts", "cellxgene_census"] },
         "study_accession": { "type": "string", "minLength": 1 },
         "collection_id": { "type": "string", "minLength": 1 },
         "dataset_id": { "type": "string", "minLength": 1 },

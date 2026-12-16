@@ -1476,6 +1476,8 @@ def run_models_from_tables(
         receipt["unmapped_features_file"] = UNMAPPED_FEATURES_FILE
     else:
         remove_unmapped_features_csv(out_path)
+    if is_route_c and route_c_exclusions:
+        receipt["exclusions_file"] = EXCLUSIONS_CSV_FILE
     is_declarative = is_declarative_dataset_dir(ddir, manifest)
     if is_declarative and record.get("exclusions_file"):
         excl_src = Path(tables_dir) / EXCLUSIONS_FILENAME

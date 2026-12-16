@@ -501,11 +501,15 @@ def classify_claim_reproduction(
     modality_match: str | None = None,
     context_match: str | None = None,
     test_name: str | None = None,
+    is_shared_reconstruction: bool = False,
 ) -> dict[str, Any]:
     """Compare a claim against same-data ``m0_author`` output using tight numerical tolerances.
 
     Never uses 95% CI inclusion. Only ``model_status == "estimable"`` rows on exact same-experiment,
     same-modality, exact-context links are judged, and only metrics declared on ``m0``'s scale are compared.
+    When ``is_shared_reconstruction`` is True (e.g. Route C shared bulk RNA-seq counts rather than the
+    authors' own matrix), numerical matches within tolerance are labelled ``approximate_reconstruction``
+    and never ``reproduced_exact``.
     Returns ``direction_agreement`` in ``{"agrees", "disagrees", "null_vs_claimed", "not_comparable"}`` and
     ``reproduction_status`` in
     ``{"reproduced_exact", "approximate_reconstruction", "not_reproduced", "not_applicable", "not_computable"}``.
@@ -659,11 +663,17 @@ def classify_claim_reproduction(
     rel_diff = abs_diff / denom
 
     if rel_diff <= REPRO_EXACT_REL_TOL + _REPRO_EPS:
-        repro_status = "reproduced_exact"
+        repro_status = "approximate_reconstruction" if is_shared_reconstruction else "reproduced_exact"
     elif rel_diff <= REPRO_APPROX_REL_TOL + _REPRO_EPS:
         repro_status = "approximate_reconstruction"
     else:
         repro_status = "not_reproduced"
+
+    detail = (
+        f"{quantity}: claimed={claimed_val:.4g}, m0={obs_val:.4g}, abs_diff={abs_diff:.4g}, rel_diff={100.0 * rel_diff:.1f}%"
+    )
+    if is_shared_reconstruction and repro_status == "approximate_reconstruction":
+        detail += " (shared reconstructed counts, not authors' matrix)"
 
     return {
         "direction_agreement": dir_agree,
@@ -671,14 +681,61 @@ def classify_claim_reproduction(
         "claimed_value": claimed_val,
         "observed_value": obs_val,
         "compared_quantity": quantity,
-        "detail": f"{quantity}: claimed={claimed_val:.4g}, m0={obs_val:.4g}, abs_diff={abs_diff:.4g}, rel_diff={100.0 * rel_diff:.1f}%",
+        "detail": detail,
     }
+
+
+def _is_shared_counts_url(url: Any) -> bool:
+    if not isinstance(url, str) or not url.strip():
+        return False
+    from urllib.parse import parse_qs, urlparse
+    from a4b.route_c import ROUTE_C_ALLOWED_HOSTS
+
+    parsed = urlparse(url.strip())
+    host = (parsed.hostname or "").lower().rstrip(".")
+    if not host:
+        return False
+    for prov, hosts in ROUTE_C_ALLOWED_HOSTS.items():
+        if host in hosts:
+            if prov == "geo_rnaseq_counts":
+                qtypes = parse_qs(parsed.query).get("type", [])
+                return parsed.path.rstrip("/") == "/geo/download" and "rnaseq_counts" in qtypes
+            return True
+    return False
+
+
+def _manifest_uses_shared_counts(manifest: dict[str, Any] | None) -> bool:
+    if not isinstance(manifest, dict):
+        return False
+    if isinstance(manifest.get("route_c"), dict):
+        return True
+    for src in manifest.get("sources") or ():
+        if isinstance(src, dict) and _is_shared_counts_url(src.get("url")):
+            return True
+    return False
+
+
+def _is_shared_reconstruction_obs(m0: dict[str, Any] | None) -> bool:
+    if not m0:
+        return False
+    route_val = m0.get("route")
+    if isinstance(route_val, str) and route_val.strip().lower() == "route_c":
+        return True
+    prequant = m0.get("prequantified_source")
+    if isinstance(prequant, str) and prequant.strip() and prequant.strip().lower() not in {"none", "null", "nan"}:
+        return True
+    sprov = m0.get("source_provenance")
+    if isinstance(sprov, str) and sprov.strip().startswith("contributor-supplied, derived from "):
+        return True
+    return False
 
 
 def _link_reproduction(
     cl: dict[str, Any] | None,
     m0: dict[str, Any] | None,
     lk: Any,
+    *,
+    is_shared_reconstruction: bool = False,
 ) -> dict[str, Any]:
     if cl is None:
         return {
@@ -690,6 +747,7 @@ def _link_reproduction(
             "detail": "claim not found in biological claims table (missing or method_performance)",
         }
     m0_row = m0 or {}
+    shared = bool(is_shared_reconstruction or _is_shared_reconstruction_obs(m0_row))
     return classify_claim_reproduction(
         cl["direction"],
         cl.get("magnitude"),
@@ -705,6 +763,7 @@ def _link_reproduction(
         modality_match=lk.get("modality_match"),
         context_match=lk.get("context_match"),
         test_name=m0_row.get("test_name"),
+        is_shared_reconstruction=shared,
     )
 
 
@@ -1211,10 +1270,20 @@ def compile_map(
         "disputed": {},
         "retracted": {},
     }
+    shared_reconstruction_cids = {
+        str(c["contrast_id"])
+        for c in contrasts
+        if _manifest_uses_shared_counts(dataset_manifests.get(str(c["dataset_id"])))
+    }
     for lk in links:
         cl = claims_by_key.get((lk["paper_id"], lk["claim_id"]))
         m0 = m0_by_key.get((lk["contrast_id"], lk["feature_id"]))
-        repro = _link_reproduction(cl, m0, lk)
+        repro = _link_reproduction(
+            cl,
+            m0,
+            lk,
+            is_shared_reconstruction=(str(lk.get("contrast_id") or "") in shared_reconstruction_cids),
+        )
         lk["direction_agreement"] = repro["direction_agreement"]
         lk["reproduction_status"] = repro["reproduction_status"]
         lk["reproduction_detail"] = repro["detail"]

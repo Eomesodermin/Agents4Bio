@@ -85,7 +85,7 @@ _MAIN_ROMAN_RE = re.compile(r"^(?:(?:fig(?:ure)?s?\.?|tables?\.?)\s*)?(XX|X(?:IX
 _PANEL_EXTRACT_RE = re.compile(
     r"(?i)(?:figures?|figs?\.?)\s*(?:s\s*)?\d+\s*([A-Za-z](?:\s*[-–—,&]\s*[A-Za-z])*(?:\s*,\s*[A-Za-z])*)"
 )
-_ROUTE_C_PROVIDERS = frozenset({"recount3", "archs4", "cellxgene_census"})
+_ROUTE_C_PROVIDERS = frozenset({"recount3", "archs4", "geo_rnaseq_counts", "cellxgene_census"})
 _VALID_AUX_DISPOSITIONS = frozenset({
     "raw_only",
     "raw_only_unreanalyzable",

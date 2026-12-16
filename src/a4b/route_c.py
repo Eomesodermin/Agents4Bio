@@ -1,9 +1,14 @@
 """Route C: deterministic, provenance-tracked pre-quantified RNA-seq connector.
 
-Supports uniformly quantified human/mouse expression matrices from:
-- ``recount3`` (bulk RNA-seq gene counts TSV/TSV.GZ)
-- ``archs4`` (bulk RNA-seq HDF5 via optional ``h5py`` or pre-sliced TSV/TSV.GZ)
+Supports uniformly quantified bulk and single-cell expression matrices from:
+- ``recount3`` (bulk RNA-seq human/mouse gene counts TSV/TSV.GZ)
+- ``archs4`` (bulk RNA-seq human/mouse HDF5 via optional ``h5py`` or pre-sliced TSV/TSV.GZ)
+- ``geo_rnaseq_counts`` (NCBI GEO uniformly processed human/mouse raw counts TSV/TSV.GZ)
 - ``cellxgene_census`` (single-cell pseudobulk from Anndata-free HDF5/Parquet/TSV or optional ``cellxgene_census``)
+
+Non-human/mouse species (rat, worm, fly, yeast, zebrafish, etc.) fall back to Route B
+(``dataset_spec.yaml`` or ``parse.py``) because DEE2 distributes data under CC BY-SA 4.0
+(excluded from the CC BY 4.0 open core).
 
 Zero untrusted contributor ``parse.py`` code is ever imported or executed.
 """
@@ -26,7 +31,7 @@ import stat
 import tempfile
 from typing import Any
 import urllib.error
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 import urllib.request
 
 import numpy as np
@@ -63,7 +68,7 @@ from a4b.data_fetch import (
 from a4b.registry import find_repo_root
 from a4b.sdk import map_features
 
-ROUTE_C_PROVIDERS = frozenset({"recount3", "archs4", "cellxgene_census"})
+ROUTE_C_PROVIDERS = frozenset({"recount3", "archs4", "geo_rnaseq_counts", "cellxgene_census"})
 MIN_REPLICATES_PER_LEVEL = 3
 EXCLUSIONS_CSV_FILE = "exclusions.csv"
 EXCLUSIONS_CSV_COLUMNS = (
@@ -107,6 +112,9 @@ ROUTE_C_ALLOWED_HOSTS: dict[str, frozenset[str]] = {
         "maayanlab.cloud",
         "archs4.org",
         "mssm-seq-matrix.s3.amazonaws.com",
+    }),
+    "geo_rnaseq_counts": frozenset({
+        "www.ncbi.nlm.nih.gov",
     }),
     "cellxgene_census": frozenset({
         "cellxgene.cziscience.com",
@@ -189,6 +197,12 @@ _LOOKUP_PRIORITY: dict[str, tuple[str, ...]] = {
         "donor_id",
         "sample_id",
     ),
+    "geo_rnaseq_counts": (
+        "gsm",
+        "gsm_id",
+        "gsm_accession",
+        "sample_id",
+    ),
     "cellxgene_census": (
         "donor_id",
         "donor",
@@ -219,6 +233,102 @@ class RouteCDependencyError(ImportError):
     """Raised when an optional Route C reader dependency is missing."""
 
 
+PILOT_SHARED_COUNTS_DEFAULTS: dict[str, dict[str, Any]] = {
+    "NCBITaxon:9606": {
+        "taxon": "NCBITaxon:9606",
+        "species_key": "human",
+        "route": "route_c",
+        "default_provider": "recount3",
+        "supported_providers": ("recount3", "archs4", "geo_rnaseq_counts", "cellxgene_census"),
+        "geo_rnaseq_counts_live": True,
+        "geo_default_build": "GRCh38.p13",
+        "ncbi_rnaseq_docs_url": "https://www.ncbi.nlm.nih.gov/geo/info/rnaseqcounts.html",
+        "ncbi_policy_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+        "fallback_route": "dataset_spec.yaml",
+        "note": "Human bulk RNA-seq defaults to Route C (recount3 primary, ARCHS4 or NCBI GEO raw counts; cellxgene_census for scRNA pseudobulk).",
+    },
+    "NCBITaxon:10090": {
+        "taxon": "NCBITaxon:10090",
+        "species_key": "mouse",
+        "route": "route_c",
+        "default_provider": "recount3",
+        "supported_providers": ("recount3", "archs4", "geo_rnaseq_counts", "cellxgene_census"),
+        "geo_rnaseq_counts_live": True,
+        "geo_default_build": "GRCm39",
+        "ncbi_rnaseq_docs_url": "https://www.ncbi.nlm.nih.gov/geo/info/rnaseqcounts.html",
+        "ncbi_policy_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+        "fallback_route": "dataset_spec.yaml",
+        "note": "Mouse bulk RNA-seq defaults to Route C (recount3 primary, ARCHS4 or live NCBI GEO mouse RNA-seq counts; cellxgene_census for scRNA pseudobulk).",
+    },
+}
+
+
+@functools.lru_cache(maxsize=4)
+def _load_registry_species_index(repo_root_str: str) -> dict[str, tuple[str, str]]:
+    species_yaml = Path(repo_root_str) / "registry" / "species.yaml"
+    if not species_yaml.is_file():
+        raise RouteCError(f"Missing species registry file: {species_yaml}")
+    doc = yaml.safe_load(read_regular_file(species_yaml, label="registry/species.yaml").decode("utf-8")) or {}
+    out: dict[str, tuple[str, str]] = {}
+    by_key: dict[str, tuple[str, str]] = {}
+    for entry in doc.get("species", []):
+        key = str(entry.get("key") or "").strip()
+        taxon = str(entry.get("taxon") or "").strip()
+        sci = str(entry.get("scientific_name") or "").strip()
+        if not key or not taxon:
+            continue
+        by_key[key] = (taxon, key)
+        for alias in (taxon, key, sci, sci.replace(" ", "_")):
+            if alias:
+                out[alias.lower()] = (taxon, key)
+    for alias_entry in doc.get("taxon_aliases", []):
+        sp_key = str(alias_entry.get("species") or "").strip()
+        tx = str(alias_entry.get("taxon") or "").strip()
+        if tx and sp_key in by_key:
+            out[tx.lower()] = by_key[sp_key]
+    return out
+
+
+def get_default_shared_counts_resource(
+    species_or_taxon: Any,
+    *,
+    repo_root: Path | None = None,
+) -> dict[str, Any]:
+    """Return the default shared-counts route and provider policy for a pilot species."""
+    if not isinstance(species_or_taxon, str) or not species_or_taxon.strip():
+        raise RouteCError("species_or_taxon must be a non-empty species name or NCBITaxon ID")
+    raw = species_or_taxon.strip()
+    low = raw.lower()
+    if low in ROUTE_C_SPECIES_MAP:
+        taxon = ROUTE_C_SPECIES_MAP[low]
+        return dict(PILOT_SHARED_COUNTS_DEFAULTS[taxon])
+
+    root = find_repo_root(repo_root)
+    sp_index = _load_registry_species_index(str(root))
+    hit = sp_index.get(low)
+    if hit is None:
+        raise RouteCError(f"Unsupported or unknown species {species_or_taxon!r} (not in registry/species.yaml)")
+    taxon, sp_key = hit
+    if taxon in PILOT_SHARED_COUNTS_DEFAULTS:
+        return dict(PILOT_SHARED_COUNTS_DEFAULTS[taxon])
+    return {
+        "taxon": taxon,
+        "species_key": sp_key,
+        "route": "route_b",
+        "default_provider": None,
+        "supported_providers": (),
+        "geo_rnaseq_counts_live": False,
+        "fallback_route": "dataset_spec.yaml",
+        "excluded_shared_resources": {
+            "dee2": "CC BY-SA 4.0 (share-alike; excluded from CC BY 4.0 open core)",
+        },
+        "note": (
+            f"No open-core Route C provider covers {sp_key} ({taxon}); DEE2 is excluded from open core "
+            "(CC BY-SA 4.0). Use Route B dataset_spec.yaml over author-deposited matrices, or parse.py fallback."
+        ),
+    }
+
+
 def normalize_route_c_species(species: Any, *, expected_taxon: str | None = None) -> str:
     """Normalize human/mouse species label to NCBITaxon:9606 or NCBITaxon:10090."""
     if not isinstance(species, str) or not species.strip():
@@ -236,12 +346,27 @@ def normalize_route_c_species(species: Any, *, expected_taxon: str | None = None
     return canonical
 
 
-def validate_route_c_licence(licence: Any, *, label: str = "route_c.licence") -> str:
-    """Validate that a Route C licence is explicit and open-core compatible (e.g. CC BY 4.0)."""
+def validate_route_c_licence(
+    licence: Any,
+    *,
+    label: str = "route_c.licence",
+    provider: str | None = None,
+) -> str:
+    """Validate that a Route C licence is explicit and matches provider/open-core rules."""
     if not isinstance(licence, str) or not licence.strip():
         raise RouteCLicenseError(f"{label}: explicit open-core licence (e.g. 'CC BY 4.0') is required")
     cleaned = " ".join(licence.strip().split())
     low = cleaned.lower()
+    if provider == "geo_rnaseq_counts":
+        if low in {"ncbi-geo", "ncbi geo"}:
+            return "NCBI-GEO"
+        raise RouteCLicenseError(
+            f"{label}: geo_rnaseq_counts must declare licence 'NCBI-GEO' "
+            "(NCBI GEO counts carry no NCBI restrictions per https://www.ncbi.nlm.nih.gov/home/about/policies/, "
+            "while submitters' underlying data are not CC0/CC BY; got {licence!r})".format(licence=licence)
+        )
+    if low in {"ncbi-geo", "ncbi geo"}:
+        raise RouteCLicenseError(f"{label}: 'NCBI-GEO' is only valid for provider 'geo_rnaseq_counts'")
     for tok in _FORBIDDEN_LICENCE_TOKENS:
         if re.search(rf"(?<![a-z0-9]){re.escape(tok)}(?![a-z0-9])", low) or f"-{tok}" in low:
             raise RouteCLicenseError(
@@ -301,11 +426,12 @@ def validate_route_c_url(
     provider: str,
     allow_loopback_http: bool = False,
 ) -> str:
-    """Enforce HTTPS, no SSRF/IP literals, and per-provider host allowlisting."""
+    """Enforce HTTPS, no SSRF/IP literals, and per-provider host/endpoint allowlisting."""
     if provider not in ROUTE_C_ALLOWED_HOSTS:
         raise RouteCError(f"Unsupported Route C provider {provider!r}")
     validate_remote_url(url, allow_loopback_http=allow_loopback_http)
-    host = (urlparse(url).hostname or "").lower().rstrip(".")
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower().rstrip(".")
     if allow_loopback_http and _is_canonical_loopback_host(host):
         return url
     allowed = ROUTE_C_ALLOWED_HOSTS[provider]
@@ -313,6 +439,12 @@ def validate_route_c_url(
         raise InsecureSourceError(
             f"Route C URL host {host!r} is not allowlisted for provider {provider!r}; allowed: {sorted(allowed)}"
         )
+    if provider == "geo_rnaseq_counts":
+        query_types = parse_qs(parsed.query).get("type", [])
+        if parsed.path.rstrip("/") != "/geo/download" or "rnaseq_counts" not in query_types:
+            raise InsecureSourceError(
+                "geo_rnaseq_counts source_url must target NCBI GEO '/geo/download/?type=rnaseq_counts'"
+            )
     return url
 
 
@@ -349,7 +481,7 @@ def validate_route_c_spec(
             f"route_c.provider must be one of {sorted(ROUTE_C_PROVIDERS)}, got {provider!r}"
         )
 
-    if provider in {"recount3", "archs4"}:
+    if provider in {"recount3", "archs4", "geo_rnaseq_counts"}:
         acc = spec.get("study_accession")
         if not isinstance(acc, str) or not acc.strip() or any(c.isspace() for c in acc):
             raise RouteCError(f"route_c.study_accession is required for provider {provider!r}")
@@ -362,7 +494,7 @@ def validate_route_c_spec(
 
     release = validate_route_c_release(spec.get("release"), provider=provider)
     species = normalize_route_c_species(spec.get("species"), expected_taxon=taxon)
-    licence = validate_route_c_licence(spec.get("licence"))
+    licence = validate_route_c_licence(spec.get("licence"), provider=provider)
 
     samples_file = spec.get("samples_file", "samples.tsv")
     _validate_relative_spec_path(samples_file, "route_c.samples_file")
@@ -374,6 +506,12 @@ def validate_route_c_spec(
     source_url = spec.get("source_url")
     if source_url is not None:
         validate_route_c_url(source_url, provider=provider, allow_loopback_http=allow_loopback_http)
+        if provider == "geo_rnaseq_counts" and spec.get("study_accession"):
+            acc_params = parse_qs(urlparse(source_url).query).get("acc", [])
+            if acc_params and acc_params[0].strip() != spec["study_accession"]:
+                raise RouteCError(
+                    f"geo_rnaseq_counts source_url acc={acc_params[0]!r} disagrees with study_accession {spec['study_accession']!r}"
+                )
 
     if local_cache_path is None and source_url is None and not (provider == "cellxgene_census" and allow_live_census):
         raise RouteCError(
@@ -656,7 +794,13 @@ def _resolve_resource_path(
             )
         assert_no_symlink_components(in_dir)
         in_dir.mkdir(parents=True, exist_ok=True)
-        dest_rel = local_rel or Path(urlparse(source_url).path).name or f"{spec['provider']}_resource"
+        parsed_url = urlparse(source_url)
+        query_file = (parse_qs(parsed_url.query).get("file") or [None])[0]
+        if query_file and "/" not in query_file and "\\" not in query_file:
+            candidate_name = query_file.strip()
+        else:
+            candidate_name = Path(parsed_url.path).name
+        dest_rel = local_rel or candidate_name or f"{spec['provider']}_resource"
         dest = _resolve_safe_subpath(in_dir.resolve(), dest_rel, "route_c staged resource")
         fetch_meta = fetch_route_c_resource(
             source_url,
@@ -793,7 +937,7 @@ def _check_embedded_metadata(
 ) -> None:
     if embedded_licence is not None:
         norm_lic = validate_route_c_licence(
-            embedded_licence, label=f"{source_label} licence"
+            embedded_licence, label=f"{source_label} licence", provider=spec["provider"]
         )
         if norm_lic != spec["licence"]:
             raise RouteCLicenseError(
@@ -877,8 +1021,9 @@ def _extract_recount3(
     lookup_keys: list[str],
     *,
     max_bytes: int,
+    provider_label: str = "recount3",
 ) -> tuple[list[str], dict[str, np.ndarray], dict[str, Any]]:
-    """Extract matched sample columns from a recount3 TSV / TSV.GZ counts matrix."""
+    """Extract matched sample columns from a recount3-style TSV / TSV.GZ counts matrix."""
     payload = _read_bounded_stream_bytes(resource_path, max_bytes=max_bytes)
     text = payload.decode("utf-8")
     lines = text.splitlines()
@@ -898,7 +1043,7 @@ def _extract_recount3(
             data_start = idx
             break
     else:
-        raise RouteCError(f"recount3 matrix {resource_path.name} contains no tabular rows")
+        raise RouteCError(f"{provider_label} matrix {resource_path.name} contains no tabular rows")
 
     _check_embedded_metadata(
         spec,
@@ -906,7 +1051,7 @@ def _extract_recount3(
         embedded_release=meta.get("release") or meta.get("version"),
         embedded_species=meta.get("species") or meta.get("taxon"),
         embedded_accession=meta.get("study_accession") or meta.get("study"),
-        source_label=f"recount3 ({resource_path.name})",
+        source_label=f"{provider_label} ({resource_path.name})",
     )
 
     body = "\n".join(lines[data_start:])
@@ -914,7 +1059,7 @@ def _extract_recount3(
     reader = csv.reader(io.StringIO(body), delimiter=sep)
     header = next(reader, None)
     if not header or len(header) < 2:
-        raise RouteCError(f"recount3 matrix {resource_path.name} missing header columns")
+        raise RouteCError(f"{provider_label} matrix {resource_path.name} missing header columns")
 
     col_idx: dict[str, int] = {}
     for pos, cname in enumerate(header[1:], start=1):
@@ -935,13 +1080,31 @@ def _extract_recount3(
         gene_ids.append(row[0].strip())
         for slot, pos in enumerate(use_positions):
             if pos >= len(row):
-                raise RouteCError(f"recount3 matrix {resource_path.name} has truncated row for {row[0]!r}")
+                raise RouteCError(f"{provider_label} matrix {resource_path.name} has truncated row for {row[0]!r}")
             cols[slot].append(float(row[pos]))
 
     extracted = {
         k: np.asarray(vals, dtype=float) for k, vals in zip(wanted_unique, cols)
     }
+    meta["gene_id_header"] = header[0].strip()
     return gene_ids, extracted, meta
+
+
+def _extract_geo_rnaseq_counts(
+    resource_path: Path,
+    spec: dict[str, Any],
+    lookup_keys: list[str],
+    *,
+    max_bytes: int,
+) -> tuple[list[str], dict[str, np.ndarray], dict[str, Any]]:
+    """Extract matched GSM sample columns from an NCBI GEO uniformly processed raw counts TSV/TSV.GZ."""
+    return _extract_recount3(
+        resource_path,
+        spec,
+        lookup_keys,
+        max_bytes=max_bytes,
+        provider_label="geo_rnaseq_counts",
+    )
 
 
 def _import_h5py():
@@ -1482,13 +1645,18 @@ def _check_contrast_replicate_minimums(
     if not contrasts_dir.is_dir():
         return
     for cf in sorted(contrasts_dir.glob("*.yaml")):
-        cdoc = yaml.safe_load(cf.read_text(encoding="utf-8"))
+        raw_cf = read_regular_file(cf, max_bytes=MAX_COMMITTED_SAMPLE_SHEET_BYTES, label=cf.name)
+        cdoc = yaml.safe_load(raw_cf.decode("utf-8"))
+        if not isinstance(cdoc, dict):
+            raise RouteCError(f"Contrast {cf.name} must be a YAML mapping")
         cid = str(cdoc.get("contrast_id", cf.stem))
         vtype = str(cdoc.get("variable_type") or "two_group")
         gcol = cdoc.get("group_column")
         if vtype in ("two_group", "survival"):
             if not gcol or gcol not in kept_samples_df.columns:
-                continue
+                raise RouteCError(
+                    f"Contrast '{cid}' declares group_column {gcol!r} which is missing from samples sheet"
+                )
             case_str = str(cdoc.get("case_value"))
             ref_str = str(cdoc.get("reference_value"))
             col_vals = kept_samples_df[gcol].astype(str)
@@ -1502,7 +1670,11 @@ def _check_contrast_replicate_minimums(
                 )
         elif vtype == "multi_level":
             levels = cdoc.get("levels") or []
-            if not gcol or gcol not in kept_samples_df.columns or not levels:
+            if not gcol or gcol not in kept_samples_df.columns:
+                raise RouteCError(
+                    f"Contrast '{cid}' declares group_column {gcol!r} which is missing from samples sheet"
+                )
+            if not levels:
                 continue
             col_vals = kept_samples_df[gcol].astype(str)
             for lvl in levels:
@@ -1530,6 +1702,7 @@ def _build_matrix_dataframe(
     taxon: str,
     declared_scale: str,
     repo_root: Path,
+    ncbi_gene_id_fallback: bool = False,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     if not gene_ids:
         raise RouteCError("Shared resource returned 0 features")
@@ -1537,12 +1710,31 @@ def _build_matrix_dataframe(
     if any(not g for g in raw_clean):
         raise RouteCError("Shared resource contains empty feature identifier")
 
-    mapping, mapping_rate = map_features(raw_clean, taxon, repo_root=repo_root, keep_unmapped=True)
+    if ncbi_gene_id_fallback:
+        # Look up all-digit Entrez GeneIDs via NCBIGene:<id> FIRST so numeric synonyms (CHEBI/other genes) cannot hijack them.
+        digit_ids = [g for g in raw_clean if g.isdigit()]
+        other_ids = [g for g in raw_clean if not g.isdigit()]
+        mapping: dict[str, str] = {}
+        if digit_ids:
+            prefixed = [f"NCBIGene:{g}" for g in digit_ids]
+            entrez_map, _ = map_features(prefixed, taxon, repo_root=repo_root, keep_unmapped=True)
+            for g in digit_ids:
+                canon = entrez_map[f"NCBIGene:{g}"]
+                mapping[g] = canon if not canon.startswith("UNRESOLVED:") else f"UNRESOLVED:{g}"
+        if other_ids:
+            other_map, _ = map_features(other_ids, taxon, repo_root=repo_root, keep_unmapped=True)
+            mapping.update(other_map)
+        n_mapped = sum(1 for g in raw_clean if not mapping[g].startswith("UNRESOLVED:"))
+        mapping_rate = (n_mapped / len(raw_clean)) if raw_clean else 0.0
+    else:
+        mapping, mapping_rate = map_features(raw_clean, taxon, repo_root=repo_root, keep_unmapped=True)
     mapped_index = [mapping[g] for g in raw_clean]
     sample_cols = list(kept_samples_df["sample_id"])
     data = np.column_stack([extracted_by_key[k] for k in kept_keys])
     mat_df = pd.DataFrame(data, index=pd.Index(mapped_index, name="feature_id"), columns=sample_cols)
+    n_duplicate_mapped_rows_merged = 0
     if mat_df.index.duplicated().any():
+        n_duplicate_mapped_rows_merged = int(mat_df.index.duplicated(keep="first").sum())
         mat_df = (
             mat_df.groupby(level=0, sort=False).sum()
             if declared_scale == "raw_counts"
@@ -1551,6 +1743,7 @@ def _build_matrix_dataframe(
     return mat_df, {
         "n_raw_features": len(raw_clean),
         "n_features": len(mat_df),
+        "n_duplicate_mapped_rows_merged": n_duplicate_mapped_rows_merged,
         "feature_mapping_rate": round(mapping_rate, 4),
     }
 
@@ -1659,6 +1852,12 @@ def extract_route_c_dataset(
         gene_ids, extracted_by_key, provider_meta = _extract_archs4(
             resolved_resource, spec, lookup_keys, max_bytes=max_bytes
         )
+    elif provider == "geo_rnaseq_counts":
+        if resolved_resource is None:
+            raise RouteCError("geo_rnaseq_counts requires a staged local_cache_path, resource_path, or source_url")
+        gene_ids, extracted_by_key, provider_meta = _extract_geo_rnaseq_counts(
+            resolved_resource, spec, lookup_keys, max_bytes=max_bytes
+        )
     else:
         gene_ids, extracted_by_key, provider_meta = _extract_cellxgene_census(
             resolved_resource,
@@ -1704,6 +1903,11 @@ def extract_route_c_dataset(
     kept_samples_df = samples_df_all.iloc[kept_positions].copy().reset_index(drop=True)
     _check_contrast_replicate_minimums(ddir, kept_samples_df, exclusions)
 
+    ncbi_fallback = (
+        provider == "geo_rnaseq_counts"
+        or spec.get("gene_id_type") == "ncbi_gene_id"
+        or str(provider_meta.get("gene_id_header", "")).lower() == "geneid"
+    )
     matrix_df, feat_meta = _build_matrix_dataframe(
         gene_ids,
         kept_samples_df,
@@ -1712,6 +1916,7 @@ def extract_route_c_dataset(
         taxon=spec["species"],
         declared_scale=str(manifest["declared_scale"]),
         repo_root=root,
+        ncbi_gene_id_fallback=ncbi_fallback,
     )
 
     source_provenance = format_route_c_provenance_label(spec)

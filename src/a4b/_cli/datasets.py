@@ -301,7 +301,7 @@ def _run_count_tools(args: argparse.Namespace) -> int:
 def _add_route_c_fetch(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
     p_rcf = sub.add_parser(
         "route-c-fetch",
-        help="Fetch/extract a Route C pre-quantified dataset (recount3/ARCHS4/CELLxGENE) without running parse.py",
+        help="Fetch/extract a Route C pre-quantified dataset (recount3/ARCHS4/GEO RNA-seq counts/CELLxGENE) without running parse.py",
     )
     p_rcf.add_argument("dataset_dir")
     p_rcf.add_argument("--input-dir", default=None, help="Staging directory for cached/downloaded Route C resources")
@@ -330,26 +330,42 @@ def _run_route_c_fetch(args: argparse.Namespace) -> int:
     try:
         if args.tables_dir is not None:
             checker = import_datasets_module("a4b.checker", "a4b route-c-fetch")
-            payload = checker.parse_dataset_to_tables(
-                args.dataset_dir,
-                args.tables_dir,
-                input_dir=args.input_dir,
-                resource_path=args.resource_path,
-                max_bytes=args.max_bytes,
-                timeout=args.timeout,
-            )
+            parse_exc: BaseException | None = None
+            try:
+                payload = checker.parse_dataset_to_tables(
+                    args.dataset_dir,
+                    args.tables_dir,
+                    input_dir=args.input_dir,
+                    resource_path=args.resource_path,
+                    max_bytes=args.max_bytes,
+                    timeout=args.timeout,
+                )
+            except BaseException as exc:
+                parse_exc = exc
             if args.out_dir is not None:
-                excl_src = Path(args.tables_dir) / route_c.EXCLUSIONS_CSV_FILE
-                if excl_src.is_file() and not excl_src.is_symlink():
+                try:
                     out_dir = route_c._check_regular_target_dir(args.out_dir)
-                    out_dir.mkdir(parents=True, exist_ok=True)
-                    (out_dir / route_c.EXCLUSIONS_CSV_FILE).write_bytes(
-                        read_regular_file(
-                            excl_src,
-                            max_bytes=route_c.MAX_EXCLUSIONS_CSV_BYTES,
-                            label=route_c.EXCLUSIONS_CSV_FILE,
+                    excl_src = Path(args.tables_dir) / route_c.EXCLUSIONS_CSV_FILE
+                    if excl_src.is_file() and not excl_src.is_symlink():
+                        out_dir.mkdir(parents=True, exist_ok=True)
+                        (out_dir / route_c.EXCLUSIONS_CSV_FILE).write_bytes(
+                            read_regular_file(
+                                excl_src,
+                                max_bytes=route_c.MAX_EXCLUSIONS_CSV_BYTES,
+                                label=route_c.EXCLUSIONS_CSV_FILE,
+                            )
                         )
+                    elif parse_exc is None:
+                        route_c.remove_exclusions_csv(out_dir)
+                except (route_c.RouteCError, OSError, ValueError) as copy_exc:
+                    if parse_exc is None:
+                        raise
+                    print(
+                        f"route-c-fetch warning: could not update {route_c.EXCLUSIONS_CSV_FILE} in --out-dir: {copy_exc}",
+                        file=sys.stderr,
                     )
+            if parse_exc is not None:
+                raise parse_exc
         else:
             _, _, payload = route_c.extract_route_c_dataset(
                 args.dataset_dir,
