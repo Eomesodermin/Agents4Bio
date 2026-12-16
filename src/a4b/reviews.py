@@ -363,8 +363,11 @@ def contributor_claim_agreement(
 class _Accepted(NamedTuple):
     """A review the claim agreement counts: its file, paper folder, the paper's contributor login, the review as it is
     now without its quotes and notes (`_counted_fields`), the claim ids of the claims version it is judged against, the
-    claim ids data.yaml backs, whether that version is the current claims.yaml, and the claim ids whose single-claim
-    canonical content matches the current claims.yaml."""
+    claim ids data.yaml backs, whether that version is the current claims.yaml, the claim ids whose single-claim
+    canonical content matches the current entry (`unchanged_ids`), whether its first filing caught the planted check,
+    its first-filing commit rank (`filing_rank`, higher = newer), the subset whose referenced
+    experiments/contexts/models also match (`unchanged_with_deps_ids`), and its latest review-changing commit rank
+    (`dispute_rank`, higher = newer)."""
 
     path: Path
     paper_dir: Path
@@ -375,24 +378,108 @@ class _Accepted(NamedTuple):
     current: bool
     unchanged_ids: frozenset[str] = frozenset()
     caught_plant: bool = False
+    filing_rank: int | None = None
+    unchanged_with_deps_ids: frozenset[str] = frozenset()
+    dispute_rank: int | None = None
 
 
 def _claims_canonical_by_id(claims_doc: Any) -> dict[str, str]:
     """Return `{claim_id: canonical_text}` for uniquely identified claim mappings in `claims_doc`."""
-    claims = claims_doc.get("claims") if isinstance(claims_doc, dict) else None
-    if not isinstance(claims, list):
-        return {}
-    out: dict[str, str] = {}
+    return _index_yaml_items(claims_doc, "claims", "claim_id").canon
+
+
+class _IndexedItems(NamedTuple):
+    canon: dict[str, str]
+    items: dict[str, dict[str, Any]]
+
+
+class _ExpSnapshot(NamedTuple):
+    doc: Any
+    experiments: _IndexedItems
+    contexts: _IndexedItems
+    models: _IndexedItems
+
+
+def _index_yaml_items(doc: Any, list_key: str, id_key: str) -> _IndexedItems:
+    """Index `{id: canonical_text}` and `{id: entry}` for uniquely identified mappings in `doc[list_key]`."""
+    raw_items = doc.get(list_key) if isinstance(doc, dict) else None
+    if not isinstance(raw_items, list):
+        return _IndexedItems({}, {})
+    canon: dict[str, str] = {}
+    items: dict[str, dict[str, Any]] = {}
     seen: set[str] = set()
-    for cl in claims:
-        if isinstance(cl, dict) and isinstance(cl.get("claim_id"), str) and cl["claim_id"]:
-            cid = cl["claim_id"]
-            if cid in seen:
-                out.pop(cid, None)
+    for entry in raw_items:
+        if isinstance(entry, dict) and isinstance(entry.get(id_key), str) and entry[id_key]:
+            item_id = entry[id_key]
+            if item_id in seen:
+                canon.pop(item_id, None)
+                items.pop(item_id, None)
                 continue
-            seen.add(cid)
-            out[cid] = _canonical(cl)
-    return out
+            seen.add(item_id)
+            canon[item_id] = _canonical(entry)
+            items[item_id] = entry
+    return _IndexedItems(canon, items)
+
+
+def _exp_snapshot(doc: Any) -> _ExpSnapshot:
+    return _ExpSnapshot(
+        doc,
+        _index_yaml_items(doc, "experiments", "experiment_id"),
+        _index_yaml_items(doc, "contexts", "context_id"),
+        _index_yaml_items(doc, "models", "model_id"),
+    )
+
+
+def _claim_dependencies_unchanged(
+    claim: dict[str, Any],
+    reviewed: _ExpSnapshot,
+    current: _ExpSnapshot,
+) -> bool:
+    """Whether every experiment, context, and model referenced by `claim` matches between reviewed and current commits."""
+    backed_by = claim.get("backed_by")
+    if backed_by is not None and not isinstance(backed_by, list):
+        return False
+    exp_ids = backed_by or []
+    claim_ctx = claim.get("context_id")
+    if claim_ctx is not None and (not isinstance(claim_ctx, str) or not claim_ctx):
+        return False
+    if not exp_ids and claim_ctx is None:
+        return True
+    if reviewed.doc is None and current.doc is None:
+        return True
+    if not isinstance(reviewed.doc, dict) or not isinstance(current.doc, dict):
+        return False
+
+    ctx_ids: list[str] = [claim_ctx] if isinstance(claim_ctx, str) else []
+    for eid in exp_ids:
+        if not isinstance(eid, str) or eid not in reviewed.experiments.canon:
+            return False
+        if current.experiments.canon.get(eid) != reviewed.experiments.canon[eid]:
+            return False
+        exp_ctx = reviewed.experiments.items[eid].get("context_id")
+        if exp_ctx is not None:
+            if not isinstance(exp_ctx, str) or not exp_ctx:
+                return False
+            ctx_ids.append(exp_ctx)
+
+    model_ids: list[str] = []
+    for ctx_id in dict.fromkeys(ctx_ids):
+        if ctx_id not in reviewed.contexts.canon:
+            return False
+        if current.contexts.canon.get(ctx_id) != reviewed.contexts.canon[ctx_id]:
+            return False
+        model_id = reviewed.contexts.items[ctx_id].get("model_id")
+        if model_id is not None:
+            if not isinstance(model_id, str) or not model_id:
+                return False
+            model_ids.append(model_id)
+
+    for model_id in dict.fromkeys(model_ids):
+        if model_id not in reviewed.models.canon:
+            return False
+        if current.models.canon.get(model_id) != reviewed.models.canon[model_id]:
+            return False
+    return True
 
 
 def _counted_fields(doc: dict[str, Any]) -> dict[str, Any]:
@@ -527,12 +614,35 @@ def _accepted_reviews(
             real_ids = set(claim_ids_of(claims_doc))
             if old is None:
                 unchanged_ids = frozenset(real_ids)
+                unchanged_with_deps_ids = unchanged_ids
             else:
                 reviewed_canon = _claims_canonical_by_id(claims_doc)
-                current_canon = _claims_canonical_by_id(current_claims_doc)
+                current_indexed = _index_yaml_items(current_claims_doc, "claims", "claim_id")
+                current_canon = current_indexed.canon
+                current_by_id = current_indexed.items
+                reviewed_exp_doc = history.experiments_for(key, review_name=path.name)
+                exp_path = paper_dir / "experiments.yaml"
+                if exp_path.is_symlink() or exp_path.exists():
+                    _, current_exp_doc = _load_yaml(exp_path, MAX_CLAIMS_YAML_BYTES)
+                    if not isinstance(current_exp_doc, dict):
+                        raise ReviewError(f"{exp_path}: not a mapping")
+                else:
+                    current_exp_doc = None
+                reviewed_snap = _exp_snapshot(reviewed_exp_doc)
+                current_snap = _exp_snapshot(current_exp_doc)
                 unchanged_ids = frozenset(
                     cid for cid in real_ids
-                    if cid in reviewed_canon and current_canon.get(cid) == reviewed_canon[cid]
+                    if cid in reviewed_canon
+                    and current_canon.get(cid) == reviewed_canon[cid]
+                )
+                unchanged_with_deps_ids = frozenset(
+                    cid for cid in unchanged_ids
+                    if cid in current_by_id
+                    and _claim_dependencies_unchanged(
+                        current_by_id[cid],
+                        reviewed_snap,
+                        current_snap,
+                    )
                 )
             usable = _data_usable(paper_dir, real_ids)
             data_changed = usable and _data_evidence_changed(paper_dir, doc, real_ids)
@@ -558,7 +668,7 @@ def _accepted_reviews(
                 raise ReviewError(f"{path}: " + "; ".join(problems))
             item = _Accepted(
                 path, paper_dir, login, _counted_fields(doc), real_ids, set(backed),
-                old is None, unchanged_ids, True,
+                old is None, unchanged_ids, True, unchanged_with_deps_ids=unchanged_with_deps_ids,
             )
             accepted.append(item)
             if check_plant:
@@ -579,7 +689,13 @@ def _accepted_reviews(
             planted, _, passed_plant = _review_plant_status(item.paper_dir.name, claims_list, filed)
             if filed is not None and planted == 0:
                 passed_plant = False
-            out_accepted.append(item._replace(caught_plant=passed_plant))
+            out_accepted.append(
+                item._replace(
+                    caught_plant=passed_plant,
+                    filing_rank=filings.rank_for(item.path),
+                    dispute_rank=filings.dispute_rank_for(item.path),
+                )
+            )
         return out_accepted
     return accepted
 
@@ -928,6 +1044,61 @@ def _judged_doc(doc: dict[str, Any], old: tuple[bytes, Any] | None) -> dict[str,
     return judged
 
 
+def _claims_versions_from_git_with_commits(
+    paper_dir: Path, wanted: set[str]
+) -> tuple[dict[str, tuple[bytes, Any]], bool, dict[str, tuple[str, str]]]:
+    """Like `claims_versions_from_git`, also returning `{sha256: (commit, folder_posix)}` for matched blobs."""
+    paper_dir = Path(paper_dir)
+    if not wanted:
+        return {}, False, {}
+    log = _git_stdout(paper_dir, "log", "--follow", "-M100%", "--raw", "--no-abbrev", "--format=@%H", "--", "claims.yaml")
+    if log is None:
+        return {}, False, {}
+    blobs: list[str] = []
+    seen_blobs: set[str] = set()
+    blob_commits: dict[str, tuple[str, str]] = {}
+    commit = ""
+    for line in log.decode("ascii", "replace").splitlines():
+        if line.startswith("@"):
+            commit = line[1:].strip()
+            continue
+        meta_str, _, rel_path = line.partition("\t")
+        meta = meta_str.split()
+        if (
+            len(meta) >= 5
+            and re.fullmatch(r"[0-9a-f]{40,64}", meta[3])
+            and set(meta[3]) != {"0"}
+            and meta[3] not in seen_blobs
+        ):
+            seen_blobs.add(meta[3])
+            blobs.append(meta[3])
+            if re.fullmatch(r"[0-9a-f]{40,64}", commit) and rel_path:
+                dest_path = rel_path.rsplit("\t", 1)[-1]
+                blob_commits[meta[3]] = (commit, PurePosixPath(dest_path).parent.as_posix())
+    scanned = blobs[:MAX_HISTORY_VERSIONS]
+    found: dict[str, tuple[bytes, Any]] = {}
+    commits: dict[str, tuple[str, str]] = {}
+    seen: set[str] = set()
+    if not scanned:
+        return found, False, commits
+
+    def on_blob(index: int, raw: bytes | None) -> bool:
+        if raw is None:
+            return False
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest in wanted:
+            seen.add(digest)
+            doc = _parse_claims(raw)
+            if doc is not None:
+                found[digest] = (raw, doc)
+                if scanned[index] in blob_commits:
+                    commits[digest] = blob_commits[scanned[index]]
+        return seen >= wanted
+
+    _cat_file_batch(paper_dir, scanned, on_blob)
+    return found, len(blobs) > MAX_HISTORY_VERSIONS and not seen >= wanted, commits
+
+
 def claims_versions_from_git(
     paper_dir: Path, wanted: set[str]
 ) -> tuple[dict[str, tuple[bytes, Any]], bool]:
@@ -941,36 +1112,8 @@ def claims_versions_from_git(
     The result is empty when there is no repository or the clone lacks the commits. Any other git failure raises
     HistoryUnavailable, so a broken checkout never reads as "not in history".
     """
-    paper_dir = Path(paper_dir)
-    if not wanted:
-        return {}, False
-    log = _git_stdout(paper_dir, "log", "--follow", "-M100%", "--raw", "--no-abbrev", "--format=", "--", "claims.yaml")
-    if log is None:
-        return {}, False
-    blobs: list[str] = []
-    for line in log.decode("ascii", "replace").splitlines():
-        meta = line.split("\t", 1)[0].split()
-        if len(meta) >= 5 and re.fullmatch(r"[0-9a-f]{40,64}", meta[3]) and set(meta[3]) != {"0"} and meta[3] not in blobs:
-            blobs.append(meta[3])
-    scanned = blobs[:MAX_HISTORY_VERSIONS]
-    found: dict[str, tuple[bytes, Any]] = {}
-    seen: set[str] = set()
-    if not scanned:
-        return found, False
-
-    def on_blob(_index: int, raw: bytes | None) -> bool:
-        if raw is None:
-            return False
-        digest = hashlib.sha256(raw).hexdigest()
-        if digest in wanted:
-            seen.add(digest)
-            doc = _parse_claims(raw)
-            if doc is not None:
-                found[digest] = (raw, doc)
-        return seen >= wanted
-
-    _cat_file_batch(paper_dir, scanned, on_blob)
-    return found, len(blobs) > MAX_HISTORY_VERSIONS and not seen >= wanted
+    found, truncated, _ = _claims_versions_from_git_with_commits(paper_dir, wanted)
+    return found, truncated
 
 
 REVIEW_ADD_PATH_RE = re.compile(r"[A-Za-z0-9_./-]+")
@@ -1008,7 +1151,11 @@ def _followed_adds(paper_dir: Path, name: str) -> list[tuple[str, str]]:
 
 
 def claims_at_review_adds(
-    paper_dir: Path, stale: dict[str, str]
+    paper_dir: Path,
+    stale: dict[str, str],
+    *,
+    commits_out: dict[str, tuple[str, str]] | None = None,
+    review_commits_out: dict[tuple[str, str], tuple[str, str]] | None = None,
 ) -> tuple[dict[str, tuple[bytes, Any]], set[str]]:
     """For each stale review file name in `stale` ({file name: review key}, see `_review_key`), the claims.yaml of an add
     commit of that file.
@@ -1036,22 +1183,40 @@ def claims_at_review_adds(
     def read(candidates: dict[str, list[tuple[str, str]]]) -> None:
         specs: list[str] = []
         digests: list[str] = []
+        rev_names: list[str] = []
+        commit_folders: list[tuple[str, str]] = []
         for name, adds in candidates.items():
             for commit, path in adds:
-                specs.append(f"{commit}:{(PurePosixPath(path).parent.parent / 'claims.yaml').as_posix()}")
+                folder_rel = PurePosixPath(path).parent.parent
+                specs.append(f"{commit}:{(folder_rel / 'claims.yaml').as_posix()}")
                 digests.append(pending[name])
+                rev_names.append(name)
+                commit_folders.append((commit, folder_rel.as_posix()))
         if not specs:
             return
 
         def on_blob(index: int, raw: bytes | None) -> bool:
             key = digests[index]
+            rev_name = rev_names[index]
             tried.add(key)
-            if key not in found and raw is not None:
-                raw_sha, _, content = key.partition(":")
-                if _has_content(raw, content) if content else hashlib.sha256(raw).hexdigest() == raw_sha:
-                    doc = _parse_claims(raw)
-                    if doc is not None:
-                        found[key] = (raw, doc)
+            if raw is None:
+                return False
+            raw_sha, _, content = key.partition(":")
+            if key in found:
+                if raw == found[key][0] or (
+                    _has_content(raw, content) if content else hashlib.sha256(raw).hexdigest() == raw_sha
+                ):
+                    if review_commits_out is not None and (rev_name, key) not in review_commits_out:
+                        review_commits_out[(rev_name, key)] = commit_folders[index]
+                return False
+            if _has_content(raw, content) if content else hashlib.sha256(raw).hexdigest() == raw_sha:
+                doc = _parse_claims(raw)
+                if doc is not None:
+                    found[key] = (raw, doc)
+                    if commits_out is not None:
+                        commits_out[key] = commit_folders[index]
+                    if review_commits_out is not None and (rev_name, key) not in review_commits_out:
+                        review_commits_out[(rev_name, key)] = commit_folders[index]
             return False
 
         _cat_file_batch(paper_dir, specs, on_blob)
@@ -1067,7 +1232,8 @@ ANCHOR_MISMATCH = "reviewed claims version is not in the review's add commit and
 
 
 class _FolderHistory:
-    """The claims.yaml versions of one paper folder that its stale reviews reviewed; nothing else is parsed or kept.
+    """The claims.yaml (and matching-commit experiments.yaml) versions of one paper folder that its stale reviews
+    reviewed; nothing else is parsed or kept.
 
     Each review is anchored at its own add commit (`claims_at_review_adds`). Only the keys that could not be anchored
     go to the bounded fallback scan (`claims_versions_from_git`), which finds a version by its raw hash; for a review with
@@ -1078,19 +1244,31 @@ class _FolderHistory:
     def __init__(self, paper_dir: Path, stale: dict[str, str]) -> None:
         self.paper_dir = paper_dir
         _require_full_history(paper_dir)
-        self.found, self.mismatched = claims_at_review_adds(paper_dir, stale)
+        self._commits: dict[str, tuple[str, str]] = {}
+        self._review_commits: dict[tuple[str, str], tuple[str, str]] = {}
+        self._exp_by_commit: dict[tuple[str, str], Any] = {}
+        self.found, self.mismatched = claims_at_review_adds(
+            paper_dir,
+            stale,
+            commits_out=self._commits,
+            review_commits_out=self._review_commits,
+        )
         self.asked = set(stale.values())
         self.truncated = False
         self._scan()
 
     def _scan(self) -> None:
         rest = self.asked - set(self.found)
-        found, self.truncated = claims_versions_from_git(self.paper_dir, {k.partition(":")[0] for k in rest})
+        found, self.truncated, commits = _claims_versions_from_git_with_commits(
+            self.paper_dir, {k.partition(":")[0] for k in rest}
+        )
         for key in rest:
             raw_sha, _, content = key.partition(":")
             hit = found.get(raw_sha)
             if hit is not None and (not content or _has_content(hit[0], content)):
                 self.found[key] = hit
+                if raw_sha in commits:
+                    self._commits[key] = commits[raw_sha]
 
     def get(self, claims_sha256: str) -> tuple[bytes, Any] | None:
         """The version a review key names (a bare claims_sha256 or `<claims_sha256>:<claims_content_sha256>`)."""
@@ -1098,6 +1276,34 @@ class _FolderHistory:
             self.asked.add(claims_sha256)
             self._scan()
         return self.found.get(claims_sha256)
+
+    def experiments_for(self, claims_sha256: str, *, review_name: str | None = None) -> Any:
+        """The parsed `experiments.yaml` mapping at the commit matching `claims_sha256` (preferring `review_name`'s
+        own add commit), `None` when `experiments.yaml` was absent in that commit or the commit is unknown, or `False`
+        when `experiments.yaml` existed in that commit but could not be parsed as a mapping."""
+        self.get(claims_sha256)
+        target = self._review_commits.get((review_name, claims_sha256)) if review_name else None
+        if target is None:
+            target = self._commits.get(claims_sha256)
+        if target is None:
+            return None
+        if target not in self._exp_by_commit:
+            pending = sorted(
+                (set(self._review_commits.values()) | set(self._commits.values())) - set(self._exp_by_commit)
+            )
+            specs = [f"{commit}:{(PurePosixPath(folder_posix) / 'experiments.yaml').as_posix()}" for commit, folder_posix in pending]
+
+            def on_blob(index: int, raw: bytes | None) -> bool:
+                commit_key = pending[index]
+                if raw is None:
+                    self._exp_by_commit[commit_key] = None
+                else:
+                    doc = _parse_claims(raw)
+                    self._exp_by_commit[commit_key] = doc if isinstance(doc, dict) else False
+                return False
+
+            _cat_file_batch(self.paper_dir, specs, on_blob)
+        return self._exp_by_commit.get(target)
 
     def missing_reason(self, claims_sha256: str, default: str) -> str:
         """Why a version was not found: NOT_SCANNED when the fallback scan hit its limit, ANCHOR_MISMATCH when the review's
@@ -1252,7 +1458,10 @@ def _pop_deleted_source(
 
 
 def trace_review_files(
-    changes: list[tuple[Any, ...]], paths: set[str]
+    changes: list[tuple[Any, ...]],
+    paths: set[str],
+    *,
+    latest_change_out: dict[str, str] | None = None,
 ) -> dict[str, tuple[list[tuple[str, str]], int]]:
     """For each review file now at a path in `paths`, its add commits [(commit, its path in that commit), ...] newest
     first and the number of commits that modified it, read from `review_file_changes`.
@@ -1260,7 +1469,8 @@ def trace_review_files(
     The walk goes from the newest change back: exact renames (R100) and same-filename edited renames (R<100>, which also
     count as a modification) switch to the old path; an add at a new path whose blob matches a deleted review blob at
     another path continues from that deleted path; a deletion at the same path is passed over, so a file deleted and
-    added again at the same path keeps its earlier adds and modifications. The earliest add is the first filing.
+    added again at the same path keeps its earlier adds and modifications. The earliest add is the first filing. When
+    `latest_change_out` is given, it records each traced file's newest content-changing or non-move add commit.
     """
     adds: dict[str, list[tuple[str, str]]] = {p: [] for p in paths}
     modified = dict.fromkeys(paths, 0)
@@ -1282,6 +1492,8 @@ def trace_review_files(
                 at.setdefault(old, []).extend(files)
                 for name in files:
                     modified[name] += 1
+                    if latest_change_out is not None:
+                        latest_change_out.setdefault(name, commit)
             else:
                 prev = _pop_deleted_source(deletes_by_oid, consumed, new_oid, path, idx)
                 if prev is not None:
@@ -1290,6 +1502,8 @@ def trace_review_files(
                 else:
                     for name in files:
                         adds[name].append((commit, path))
+                        if latest_change_out is not None:
+                            latest_change_out.setdefault(name, commit)
         elif status == "A":
             prev = _pop_deleted_source(deletes_by_oid, consumed, new_oid, path, idx)
             if prev is not None:
@@ -1298,9 +1512,13 @@ def trace_review_files(
             else:
                 for name in files:
                     adds[name].append((commit, path))
+                    if latest_change_out is not None:
+                        latest_change_out.setdefault(name, commit)
         elif status == "M":
             for name in files:
                 modified[name] += 1
+                if latest_change_out is not None:
+                    latest_change_out.setdefault(name, commit)
     return {p: (adds[p], modified[p]) for p in paths}
 
 
@@ -1320,11 +1538,17 @@ class _FirstFilings:
 
     def __init__(self, papers_root: Path, paths: list[Path]) -> None:
         self.merged: set[Path] = set()
+        self._checked_paths = set(paths)
+        self._shallow = False
+        self._n_commits = 0
+        self.filing_rank: dict[Path, int] = {}
+        self.latest_change_rank: dict[Path, int] = {}
         info = _git_stdout(papers_root, "rev-parse", "--is-shallow-repository", "--show-prefix")
         if info is None:
             self.docs: dict[Path, dict[str, Any] | None] | None = None
             return
         shallow, prefix = (info.decode("utf-8", "replace").splitlines() + ["", ""])[:2]
+        self._shallow = shallow == "true"
         listing = _git_stdout(papers_root, "ls-files", "-z", "--full-name", "--", ":(glob)*/*/reviews/*.yaml") or b""
         tracked = set(listing.decode("utf-8", "replace").split("\0"))
         resolved_root = Path(papers_root).resolve()
@@ -1338,20 +1562,33 @@ class _FirstFilings:
         rel = {path: name for path, name in rel.items() if name in tracked}
         docs: dict[Path, dict[str, Any] | None] = dict.fromkeys(rel)
         self.docs = docs
-        if shallow == "true" or not rel:
+        if self._shallow or not rel:
             return
         changes = review_file_changes(papers_root) or []
+        commits_newest_first = list(dict.fromkeys(change[0] for change in changes))
+        self._n_commits = len(commits_newest_first)
+        commit_rank = {c: self._n_commits - idx for idx, c in enumerate(commits_newest_first)}
         merges = {change[0] for change in changes if change[4]}
         add_oids = {
             (change[0], change[2]): change[6]
             for change in changes
             if change[6] and (change[1] == "A" or change[1].startswith("R"))
         }
-        traced = trace_review_files(changes, set(rel.values()))
+        latest_changes: dict[str, str] = {}
+        traced = trace_review_files(changes, set(rel.values()), latest_change_out=latest_changes)
         specs: list[str] = []
         keys: list[Path] = []
         for path, name in rel.items():
             adds = traced[name][0]
+            if adds:
+                rank = commit_rank.get(adds[-1][0])
+                if rank is not None:
+                    self.filing_rank[path] = rank
+            latest_commit = latest_changes.get(name) or (adds[0][0] if adds else None)
+            if latest_commit is not None:
+                d_rank = commit_rank.get(latest_commit)
+                if d_rank is not None:
+                    self.latest_change_rank[path] = d_rank
             if adds and adds[-1][0] in merges:
                 self.merged.add(path)
             elif adds:
@@ -1374,6 +1611,21 @@ class _FirstFilings:
             return False
 
         _cat_file_batch(papers_root, specs, on_blob)
+
+    def _rank_lookup(self, path: Path, table: dict[Path, int]) -> int | None:
+        if self.docs is None or self._shallow or path not in self._checked_paths:
+            return None
+        if path not in self.docs:
+            return self._n_commits + 1
+        return table.get(path)
+
+    def rank_for(self, path: Path) -> int | None:
+        """First-filing commit order (higher = newer; untracked files in a full git checkout rank above all commits)."""
+        return self._rank_lookup(path, self.filing_rank)
+
+    def dispute_rank_for(self, path: Path) -> int | None:
+        """Newest review-changing commit order for disputes (higher = newer; untracked files rank above all commits)."""
+        return self._rank_lookup(path, self.latest_change_rank)
 
 
 def review_tally(

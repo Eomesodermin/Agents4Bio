@@ -830,7 +830,7 @@ def test_derivation_precedence_and_review_edge_cases(tmp_path: Path, monkeypatch
     }
 
     # Case (i): Stale review in git history after editing c01 only:
-    # unchanged disputed c02 remains disputed; edited c01 and unchanged reader_verified c05 drop to unverified
+    # edited c01 drops to unverified; unchanged disputed c02 remains disputed; unchanged reader_verified c05 stays reader_verified
     cdoc = yaml.safe_load((folder / "claims.yaml").read_text(encoding="utf-8"))
     cdoc["claims"][0]["notes"] = "edited claim content after review"
     (folder / "claims.yaml").write_text(yaml.safe_dump(cdoc, sort_keys=False), encoding="utf-8")
@@ -842,7 +842,7 @@ def test_derivation_precedence_and_review_edge_cases(tmp_path: Path, monkeypatch
         f"{pmcid}.c02": "disputed",
         f"{pmcid}.c03": "unverified",
         f"{pmcid}.c04": "unverified",
-        f"{pmcid}.c05": "unverified",
+        f"{pmcid}.c05": "reader_verified",
     }
 
     # Unchanged disputed c02 stays disputed even if a current plant-catching review agrees on c02

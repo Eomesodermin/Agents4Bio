@@ -557,10 +557,11 @@ def derive_claim_verification_status(
     """Derive a claim's system verification status from grounding and validated review verdicts.
 
     Precedence:
-    1. `disputed`: any validated review (current, or stale unless the claim changed and a current
-       plant-catching review supports it without dispute) records `conflicts`, `overclaim: true`,
-       or `data_supports: 'no'`.
-    2. `reader_verified`: absent dispute, at least one current plant-catching validated review
+    1. `disputed`: any validated review (current, or stale unless the claim changed and a review
+       filed after the dispute that caught its planted check supports the current version without
+       dispute) records `conflicts`, `overclaim: true`, or `data_supports: 'no'`.
+    2. `reader_verified`: absent dispute, at least one plant-catching validated review whose reviewed
+       claim and referenced experiment(s), context(s), and model(s) match the current entry
        supports the claim (`agrees` or `different_form`).
     3. `machine_verified`: absent reader corroboration or dispute, system quote/hash grounding
        passed for the current claims content.
@@ -583,45 +584,61 @@ def collect_current_claim_verdicts(
 ) -> dict[str, dict[str, list[dict[str, Any]]]]:
     """Collect validated review verdicts from `_accepted_reviews` items.
 
-    - Current reviews that caught their planted check contribute all supporting (`agrees`,
-      `different_form`) and disputing verdicts on real claims.
-    - Current reviews that missed their planted check contribute only disputing verdicts (never
+    - Current reviews (or stale reviews on per-claim-unchanged claims whose referenced experiments,
+      contexts, and models also match the reviewed commit) that caught their planted check
+      contribute supporting (`agrees`, `different_form`) and disputing verdicts on real claims.
+    - Reviews that missed their planted check contribute only disputing verdicts (never
       `reader_verified`, and never clearing a stale dispute).
-    - Stale reviews never contribute `agrees` or `different_form`. Their disputing verdicts are
-      kept on unchanged claims, and on edited claims unless a current plant-catching review
-      explicitly supports the claim (`agrees` or `different_form`) without disputing it.
+    - Stale reviews on edited claims (or claims whose referenced experiment/context/model changed)
+      never contribute `agrees` or `different_form`. Their disputing verdicts are kept unless a
+      plant-catching review filed after the dispute explicitly supports the current claim without
+      disputing it (support without a filing rank never clears a ranked dispute; when a dispute has
+      no filing rank, only current support clears it).
     """
     by_paper = out if out is not None else {}
     current_supported: set[tuple[str, str]] = set()
-    edited_stale_disputes: list[tuple[str, str, dict[str, Any]]] = []
+    best_support_rank: dict[tuple[str, str], int] = {}
+    edited_stale_disputes: list[tuple[str, str, dict[str, Any], int | None]] = []
 
     for review in accepted:
         paper_id = str(review.doc.get("paper_id") or review.paper_dir.name)
         paper_claims = by_paper.setdefault(paper_id, {})
         caught_plant = getattr(review, "caught_plant", False)
-        unchanged = getattr(review, "unchanged_ids", frozenset())
+        unchanged = getattr(review, "unchanged_with_deps_ids", None)
+        if unchanged is None:
+            unchanged = getattr(review, "unchanged_ids", frozenset())
+        rank: int | None = getattr(review, "filing_rank", None)
+        edited_dispute_rank: int | None = getattr(review, "dispute_rank", None)
+        if edited_dispute_rank is None:
+            edited_dispute_rank = rank
         for v in review.doc["verdicts"]:
             cid = v["claim_id"]
             if cid not in review.real_ids:
                 continue
             qid = qualified_id(paper_id, cid)
             disputed = _is_disputed_verdict(v)
-            if review.current:
+            if review.current or cid in unchanged:
                 if disputed:
                     paper_claims.setdefault(qid, []).append(v)
                 elif caught_plant and v.get("verdict") in ("agrees", "different_form"):
                     paper_claims.setdefault(qid, []).append(v)
-                    current_supported.add((paper_id, qid))
+                    key = (paper_id, qid)
+                    if review.current:
+                        current_supported.add(key)
+                    if rank is not None and (key not in best_support_rank or rank > best_support_rank[key]):
+                        best_support_rank[key] = rank
             else:
                 if not disputed:
                     continue
-                if cid in unchanged:
-                    paper_claims.setdefault(qid, []).append(v)
-                else:
-                    edited_stale_disputes.append((paper_id, qid, v))
+                edited_stale_disputes.append((paper_id, qid, v, edited_dispute_rank))
 
-    for paper_id, qid, v in edited_stale_disputes:
-        if (paper_id, qid) not in current_supported:
+    for paper_id, qid, v, dispute_rank in edited_stale_disputes:
+        key = (paper_id, qid)
+        if dispute_rank is not None and key in best_support_rank:
+            cleared = best_support_rank[key] > dispute_rank
+        else:
+            cleared = key in current_supported and dispute_rank is None
+        if not cleared:
             by_paper.setdefault(paper_id, {}).setdefault(qid, []).append(v)
 
     return by_paper
