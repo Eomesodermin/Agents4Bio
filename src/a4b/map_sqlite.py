@@ -102,25 +102,95 @@ def _runtime_forbidden_tokens() -> list[str]:
     return list(dict.fromkeys(tokens))
 
 
+class _PrivateStringChecker:
+    """Cached private-string / path-leak checker for bulk SQLite row validation."""
+
+    def __init__(self, forbidden_tokens: list[str], leak_matcher: Any, *, max_cache: int = 200_000) -> None:
+        self.leak_matcher = leak_matcher
+        self.slash_tokens = [tok.casefold() for tok in forbidden_tokens if "/" in tok or "\\" in tok]
+        word_tokens = [tok for tok in forbidden_tokens if "/" not in tok and "\\" not in tok]
+        self.word_re = (
+            re.compile(
+                r"(?<![A-Za-z0-9_])(?:" + "|".join(re.escape(tok) for tok in word_tokens) + r")(?![A-Za-z0-9_])",
+                flags=re.IGNORECASE,
+            )
+            if word_tokens
+            else None
+        )
+        self.safe_cache: set[str] = set()
+        self.max_cache = max_cache
+
+    def check_text(self, text: str, where: str) -> None:
+        if text in self.safe_cache:
+            return
+        hit = self.leak_matcher(text, None)
+        if hit is not None:
+            rule, snippet = hit
+            raise ValueError(f"private filesystem path or identifier leaked into {where} ({rule}): {snippet!r}")
+        if self.slash_tokens:
+            lower = text.casefold()
+            for tok in self.slash_tokens:
+                if tok in lower:
+                    raise ValueError(f"local home path leaked into {where}")
+        if self.word_re is not None and self.word_re.search(text) is not None:
+            raise ValueError(f"local account/host identifier leaked into {where}")
+        if len(self.safe_cache) < self.max_cache:
+            self.safe_cache.add(text)
+
+    def check_row(self, row: tuple[Any, ...], where: str) -> None:
+        for idx, item in enumerate(row):
+            if item is None or isinstance(item, (bool, int, float)):
+                continue
+            if isinstance(item, str):
+                if item in self.safe_cache:
+                    continue
+                self.check_text(item, f"{where}[{idx}]")
+            else:
+                _assert_no_private_strings(item, f"{where}[{idx}]", checker=self)
+
+
 def _assert_no_private_strings(
     value: Any,
     where: str,
     extra_tokens: list[str] | None = None,
     leak_matcher: Any | None = None,
+    *,
+    checker: _PrivateStringChecker | None = None,
 ) -> None:
     """Fail loudly if an absolute filesystem path, local account name, or hostname appears."""
     if value is None or isinstance(value, (bool, int, float)):
         return
+    if isinstance(value, str):
+        if checker is not None:
+            checker.check_text(value, where)
+            return
+        matcher = leak_matcher if leak_matcher is not None else _load_leak_matcher(find_repo_root())
+        hit = matcher(value, None)
+        if hit is not None:
+            rule, snippet = hit
+            raise ValueError(f"private filesystem path or identifier leaked into {where} ({rule}): {snippet!r}")
+        tokens = extra_tokens if extra_tokens is not None else _runtime_forbidden_tokens()
+        lower = value.casefold()
+        for tok in tokens:
+            if "/" in tok or "\\" in tok:
+                if tok.casefold() in lower:
+                    raise ValueError(f"local home path leaked into {where}")
+            elif re.search(rf"(?<![A-Za-z0-9_]){re.escape(tok)}(?![A-Za-z0-9_])", value, flags=re.IGNORECASE):
+                raise ValueError(f"local account/host identifier leaked into {where}")
+        return
     if isinstance(value, dict):
         for k, v in value.items():
-            _assert_no_private_strings(k, f"{where}.<key>", extra_tokens, leak_matcher)
-            _assert_no_private_strings(v, f"{where}.{k}", extra_tokens, leak_matcher)
+            _assert_no_private_strings(k, f"{where}.<key>", extra_tokens, leak_matcher, checker=checker)
+            _assert_no_private_strings(v, f"{where}.{k}", extra_tokens, leak_matcher, checker=checker)
         return
     if isinstance(value, (list, tuple)):
         for idx, item in enumerate(value):
-            _assert_no_private_strings(item, f"{where}[{idx}]", extra_tokens, leak_matcher)
+            _assert_no_private_strings(item, f"{where}[{idx}]", extra_tokens, leak_matcher, checker=checker)
         return
     text = str(value)
+    if checker is not None:
+        checker.check_text(text, where)
+        return
     matcher = leak_matcher if leak_matcher is not None else _load_leak_matcher(find_repo_root())
     hit = matcher(text, None)
     if hit is not None:
@@ -856,6 +926,7 @@ def build_map_sqlite_release(
         )
     forbidden_tokens = _runtime_forbidden_tokens()
     leak_matcher = _load_leak_matcher(root)
+    leak_checker = _PrivateStringChecker(forbidden_tokens, leak_matcher)
 
     stamp = _utc_timestamp_iso(built_at, root)
     commit = _resolve_build_commit(root, build_commit)
@@ -943,7 +1014,7 @@ def build_map_sqlite_release(
             int(p["claims_in_paper"]),
             added_at,
         )
-        _assert_no_private_strings(row, f"papers[{pid}]", forbidden_tokens, leak_matcher=leak_matcher)
+        leak_checker.check_row(row, f"papers[{pid}]")
         paper_rows.append(row)
 
     # 2. Nodes rows (only nodes actually in the map)
@@ -973,7 +1044,7 @@ def build_map_sqlite_release(
             term.get("source") if term else None,
             term.get("type") if term else None,
         )
-        _assert_no_private_strings(row, f"nodes[{n['id']}]", forbidden_tokens, leak_matcher=leak_matcher)
+        leak_checker.check_row(row, f"nodes[{n['id']}]")
         node_rows.append(row)
 
     # 3. Links and biological claims rows (matching claims_map.json counts)
@@ -1013,7 +1084,7 @@ def build_map_sqlite_release(
             json.dumps(supporting, ensure_ascii=False),
             ctx_json,
         )
-        _assert_no_private_strings(l_row, f"links[{idx}]", forbidden_tokens, leak_matcher=leak_matcher)
+        leak_checker.check_row(l_row, f"links[{idx}]")
         link_rows.append(l_row)
 
         taxon = ctx.get("taxon") if isinstance(ctx.get("taxon"), str) else None
@@ -1062,7 +1133,7 @@ def build_map_sqlite_release(
                     loc_fig,
                     study_design,
                 )
-                _assert_no_private_strings(c_row, f"claims[{cid}]", forbidden_tokens, leak_matcher=leak_matcher)
+                leak_checker.check_row(c_row, f"claims[{cid}]")
                 claim_rows.append(c_row)
                 for end_id in (str(lk["source"]), str(lk["target"])):
                     end_reg = node_reg_by_id.get(end_id)
@@ -1075,7 +1146,7 @@ def build_map_sqlite_release(
     claim_rows.sort(key=lambda r: r[0])
     claim_disease_rows = sorted(claim_disease_pairs)
     for cd_row in claim_disease_rows:
-        _assert_no_private_strings(cd_row, f"claim_diseases[{cd_row[0]}]", forbidden_tokens, leak_matcher=leak_matcher)
+        leak_checker.check_row(cd_row, f"claim_diseases[{cd_row[0]}]")
 
     # 4. Separate method_performance claims (Format 0.3), keeping biological claims clean
     mp_rows: list[tuple[Any, ...]] = []
@@ -1111,13 +1182,13 @@ def build_map_sqlite_release(
                     vstat,
                     verification_label(vstat),
                 )
-                _assert_no_private_strings(m_row, f"method_performance_claims[{item['claim_id']}]", forbidden_tokens, leak_matcher=leak_matcher)
+                leak_checker.check_row(m_row, f"method_performance_claims[{item['claim_id']}]")
                 mp_rows.append(m_row)
     else:
         for m_row in _read_method_perf_rows_from_papers_root(
             papers_root_path, set(papers_by_id), excluded_folders=excluded_folders, claim_statuses=resolved_statuses
         ):
-            _assert_no_private_strings(m_row, f"method_performance_claims[{m_row[0]}]", forbidden_tokens, leak_matcher=leak_matcher)
+            leak_checker.check_row(m_row, f"method_performance_claims[{m_row[0]}]")
             mp_rows.append(m_row)
     mp_rows.sort(key=lambda r: r[0])
 
@@ -1205,7 +1276,7 @@ def build_map_sqlite_release(
     ot_rows: list[tuple[Any, ...]] = []
     for idx, cand in enumerate(ot_candidates, start=1):
         row = (idx, *cand)
-        _assert_no_private_strings(row, f"open_targets_derived[{idx}]", forbidden_tokens, leak_matcher=leak_matcher)
+        leak_checker.check_row(row, f"open_targets_derived[{idx}]")
         ot_rows.append(row)
 
     # 6. Layered post-processing tables (quote-free: node_clusters, link_bundles, unresolved_term_candidates)
@@ -1231,10 +1302,10 @@ def build_map_sqlite_release(
                 int(nc["member_count"]),
                 int(nc["paper_count"]),
             )
-            _assert_no_private_strings(row, f"node_clusters[{nc['cluster_id']}]", forbidden_tokens, leak_matcher=leak_matcher)
+            leak_checker.check_row(row, f"node_clusters[{nc['cluster_id']}]")
             node_cluster_rows.append(row)
         for m_row in layer_data["node_cluster_members"]:
-            _assert_no_private_strings(m_row, f"node_cluster_members[{m_row[0]}]", forbidden_tokens, leak_matcher=leak_matcher)
+            leak_checker.check_row(m_row, f"node_cluster_members[{m_row[0]}]")
             node_cluster_member_rows.append((str(m_row[0]), str(m_row[1]), str(m_row[2])))
 
     for nc in postproc["concept_groups"]["node_clusters"]:
@@ -1246,10 +1317,10 @@ def build_map_sqlite_release(
             int(nc["member_count"]),
             int(nc["paper_count"]),
         )
-        _assert_no_private_strings(row, f"node_clusters[{nc['cluster_id']}]", forbidden_tokens, leak_matcher=leak_matcher)
+        leak_checker.check_row(row, f"node_clusters[{nc['cluster_id']}]")
         node_cluster_rows.append(row)
     for m_row in postproc["concept_groups"]["node_cluster_members"]:
-        _assert_no_private_strings(m_row, f"node_cluster_members[{m_row[0]}]", forbidden_tokens, leak_matcher=leak_matcher)
+        leak_checker.check_row(m_row, f"node_cluster_members[{m_row[0]}]")
         node_cluster_member_rows.append((str(m_row[0]), str(m_row[1]), str(m_row[2])))
 
     link_bundle_rows: list[tuple[Any, ...]] = []
@@ -1271,10 +1342,10 @@ def build_map_sqlite_release(
                 int(lb["modality_discordant"]),
                 str(lb["context_diff_json"]),
             )
-            _assert_no_private_strings(row, f"link_bundles[{lb['bundle_id']}]", forbidden_tokens, leak_matcher=leak_matcher)
+            leak_checker.check_row(row, f"link_bundles[{lb['bundle_id']}]")
             link_bundle_rows.append(row)
         for bm_row in layer_data["link_bundle_members"]:
-            _assert_no_private_strings(bm_row, f"link_bundle_members[{bm_row[0]}]", forbidden_tokens, leak_matcher=leak_matcher)
+            leak_checker.check_row(bm_row, f"link_bundle_members[{bm_row[0]}]")
             link_bundle_member_rows.append((str(bm_row[0]), str(bm_row[1])))
 
     unresolved_rows: list[tuple[Any, ...]] = []
@@ -1287,7 +1358,7 @@ def build_map_sqlite_release(
             int(uc["occurrence_count"]),
             str(uc["suggested_action"]),
         )
-        _assert_no_private_strings(row, f"unresolved_term_candidates[{uc['kind']}:{uc['canonical_label']}]", forbidden_tokens, leak_matcher=leak_matcher)
+        leak_checker.check_row(row, f"unresolved_term_candidates[{uc['kind']}:{uc['canonical_label']}]")
         unresolved_rows.append(row)
 
     two_paper_edge_rows: list[tuple[Any, ...]] = []
@@ -1319,7 +1390,7 @@ def build_map_sqlite_release(
             str(recomp.get("status", "none")),
             json.dumps(recomp, sort_keys=True),
         )
-        _assert_no_private_strings(row, f"two_paper_edges[{tpe['key']}]", forbidden_tokens, leak_matcher=leak_matcher)
+        leak_checker.check_row(row, f"two_paper_edges[{tpe['key']}]")
         two_paper_edge_rows.append(row)
 
     counts = cm_doc["counts"]

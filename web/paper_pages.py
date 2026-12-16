@@ -255,6 +255,7 @@ def _read_entry_yaml(
     paper_id: str,
     required: bool,
     errors: list[dict[str, str]],
+    yaml_cache: dict[Path, Any] | None = None,
 ) -> dict[str, Any] | None:
     if path.is_symlink():
         raise ValueError(f"listed paper {paper_id!r} has symlinked {path.name}: {path}")
@@ -262,11 +263,16 @@ def _read_entry_yaml(
         if required:
             errors.append({"paper_id": paper_id, "file": path.name, "reason": "missing_file"})
         return None
-    try:
-        doc = _safe_yaml_load(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError):
-        errors.append({"paper_id": paper_id, "file": path.name, "reason": "unreadable_yaml"})
-        return None
+    if yaml_cache is not None and path in yaml_cache:
+        doc = yaml_cache[path]
+    else:
+        try:
+            doc = _safe_yaml_load(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError):
+            errors.append({"paper_id": paper_id, "file": path.name, "reason": "unreadable_yaml"})
+            return None
+        if yaml_cache is not None:
+            yaml_cache[path] = doc
     if not isinstance(doc, dict):
         errors.append({"paper_id": paper_id, "file": path.name, "reason": "invalid_structure"})
         return None
@@ -715,6 +721,7 @@ def build_paper_shards(
     format_context_fn: Any = None,
     format_provenance_fn: Any = None,
     unreadable_out: list[dict[str, str]] | None = None,
+    yaml_cache: dict[Path, Any] | None = None,
 ) -> dict[str, str]:
     """Build FNV-1a sharded JSON files (`papers/shards/<hh>.json` and `manifest.json`) for exported papers."""
     if papers_root is None:
@@ -771,9 +778,15 @@ def build_paper_shards(
         if entry_dir is None:
             continue
         entry_errors: list[dict[str, str]] = []
-        p_doc = _read_entry_yaml(entry_dir / "paper.yaml", paper_id=paper_id, required=True, errors=entry_errors)
-        e_doc = _read_entry_yaml(entry_dir / "experiments.yaml", paper_id=paper_id, required=False, errors=entry_errors)
-        c_doc = _read_entry_yaml(entry_dir / "claims.yaml", paper_id=paper_id, required=False, errors=entry_errors)
+        p_doc = _read_entry_yaml(
+            entry_dir / "paper.yaml", paper_id=paper_id, required=True, errors=entry_errors, yaml_cache=yaml_cache
+        )
+        e_doc = _read_entry_yaml(
+            entry_dir / "experiments.yaml", paper_id=paper_id, required=False, errors=entry_errors, yaml_cache=yaml_cache
+        )
+        c_doc = _read_entry_yaml(
+            entry_dir / "claims.yaml", paper_id=paper_id, required=False, errors=entry_errors, yaml_cache=yaml_cache
+        )
 
         contexts_by_id: dict[str, dict[str, Any]] = {}
         if e_doc is not None:

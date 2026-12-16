@@ -752,6 +752,7 @@ def resolve_papers_verification_statuses(
     verdicts_by_paper: dict[str, dict[str, list[dict[str, Any]]]] | None = None,
     confirmations_by_paper: dict[str, dict[str, list[dict[str, Any]]]] | None = None,
     access_statuses: dict[str, str] | None = None,
+    loaded_verifications_out: dict[tuple[str, str, str, str | None], dict[str, Any] | None] | None = None,
 ) -> dict[str, str]:
     """Compute `{qualified_claim_id: verification_status}` from system artifacts, reviews, and hash confirmations."""
     from a4b.confirmations import paper_confirmation_verdicts
@@ -783,23 +784,35 @@ def resolve_papers_verification_statuses(
     combined_verdicts = _merge_verdicts_by_paper(verdicts_by_paper, confirmations_by_paper)
 
     if entries is not None:
+        vdir_str = str(vdir) if vdir is not None else None
+        seen_machine: dict[tuple[str, str | None, str], set[str]] = {}
         for entry in entries:
             paper_id, qids, pdir = _entry_claim_ids(entry)
             if not paper_id:
                 continue
-            claims_raw: bytes | None = None
-            if pdir is not None:
-                cpath = pdir / "claims.yaml"
-                if cpath.is_file() and not cpath.is_symlink():
-                    claims_raw = read_regular_file(cpath, max_bytes=5_000_000)
             access_status = _entry_access_status(
                 pdir, entry, paper_id=paper_id, access_statuses=access_statuses
             )
-            machine_set = (
-                read_machine_verifications(paper_id, vdir, claims_raw=claims_raw, access_status=access_status)
-                if vdir is not None
-                else set()
-            )
+            cache_key = (paper_id, str(pdir) if pdir is not None else None, access_status)
+            machine_set = seen_machine.get(cache_key)
+            if machine_set is None:
+                if vdir is not None:
+                    claims_raw: bytes | None = None
+                    if pdir is not None:
+                        cpath = pdir / "claims.yaml"
+                        if cpath.is_file() and not cpath.is_symlink():
+                            claims_raw = read_regular_file(cpath, max_bytes=5_000_000)
+                    loaded = load_claim_verifications(
+                        paper_id, vdir, claims_raw=claims_raw, access_status=access_status
+                    )
+                    if loaded_verifications_out is not None and vdir_str is not None:
+                        loaded_verifications_out[
+                            (paper_id, str(pdir) if pdir is not None else "", vdir_str, access_status or None)
+                        ] = loaded
+                    machine_set = loaded["machine_verified"] if loaded is not None else set()
+                else:
+                    machine_set = set()
+                seen_machine[cache_key] = machine_set
             paper_verdicts = combined_verdicts.get(paper_id, {})
             for qid in qids:
                 statuses[qid] = derive_claim_verification_status(

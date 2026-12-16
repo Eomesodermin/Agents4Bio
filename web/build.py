@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import base64
 from datetime import datetime, timezone
+import functools
 import hashlib
 import html
 import importlib.util
@@ -977,8 +978,24 @@ def _load_favicon_assets(assets_dir: Path) -> tuple[str, str]:
 def _load_json_strict(path: Path) -> Any:
     if not path.is_file():
         raise FileNotFoundError(f"required JSON file not found: {path}")
-    data = json.loads(path.read_text(encoding="utf-8"))
-    _check_finite(data, path.name)
+    raw = path.read_text(encoding="utf-8")
+    saw_nonfinite = False
+
+    def _flag_nonfinite(_token: str) -> float:
+        nonlocal saw_nonfinite
+        saw_nonfinite = True
+        return 0.0
+
+    def _check_float_token(token: str) -> float:
+        val = float(token)
+        if not math.isfinite(val):
+            nonlocal saw_nonfinite
+            saw_nonfinite = True
+        return val
+
+    data = json.loads(raw, parse_constant=_flag_nonfinite, parse_float=_check_float_token)
+    if saw_nonfinite:
+        _check_finite(json.loads(raw), path.name)
     return data
 
 
@@ -1000,16 +1017,31 @@ def _load_source_licence_table(repo_root: Path) -> dict[str, dict[str, str]]:
     return _source_table() | {"project": {"licence_layer": "open_core"}}
 
 
-def _export_validator(repo_root: Path) -> Any:
-    schema_path = repo_root / "src" / "a4b" / "site_export.schema.json"
-    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+@functools.lru_cache(maxsize=8)
+def _cached_export_validator_pair(schema_path_str: str) -> tuple[Any, Any]:
+    _ensure_src_on_path(Path(schema_path_str).parents[2])
+    from a4b.schema_validator import compile_fast_schema_check
+
+    schema = json.loads(Path(schema_path_str).read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
-    return Draft202012Validator(schema)
+    val = Draft202012Validator(schema)
+    return val, compile_fast_schema_check(val, finite_numbers=False)
+
+
+def _export_validator(repo_root: Path) -> Any:
+    schema_path = (repo_root / "src" / "a4b" / "site_export.schema.json").resolve()
+    return _cached_export_validator_pair(str(schema_path))[0]
+
+
+def _fast_schema_iter_errors(validator: Any, fast_check: Any, doc: Any) -> list[Any]:
+    if fast_check(doc):
+        return []
+    return sorted(validator.iter_errors(doc), key=lambda err: list(err.absolute_path))
 
 
 def _validate_claims_map_doc(cm_doc: Any, repo_root: Path, label: str = "claims_map.json") -> dict[str, Any]:
-    validator = _sub_schema_validator(repo_root, "claimsMap")
-    errs = sorted(validator.iter_errors(cm_doc), key=lambda err: list(err.absolute_path))
+    validator, fast_check = _sub_schema_validator_pair(repo_root, "claimsMap")
+    errs = _fast_schema_iter_errors(validator, fast_check, cm_doc)
     if errs:
         first = errs[0]
         loc = ".".join(str(p) for p in first.absolute_path) or "<root>"
@@ -1056,16 +1088,29 @@ def _validate_claims_map_doc(cm_doc: Any, repo_root: Path, label: str = "claims_
     return cm_doc
 
 
-def _sub_schema_validator(repo_root: Path, def_name: str) -> Any:
-    schema_path = repo_root / "src" / "a4b" / "site_export.schema.json"
-    raw = json.loads(schema_path.read_text(encoding="utf-8"))
+@functools.lru_cache(maxsize=32)
+def _cached_sub_schema_validator_pair(schema_path_str: str, def_name: str) -> tuple[Any, Any]:
+    _ensure_src_on_path(Path(schema_path_str).parents[2])
+    from a4b.schema_validator import compile_fast_schema_check
+
+    raw = json.loads(Path(schema_path_str).read_text(encoding="utf-8"))
     sub_schema = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "$defs": raw["$defs"],
         "$ref": f"#/$defs/{def_name}",
     }
     Draft202012Validator.check_schema(sub_schema)
-    return Draft202012Validator(sub_schema)
+    val = Draft202012Validator(sub_schema)
+    return val, compile_fast_schema_check(val, finite_numbers=False)
+
+
+def _sub_schema_validator_pair(repo_root: Path, def_name: str) -> tuple[Any, Any]:
+    schema_path = (repo_root / "src" / "a4b" / "site_export.schema.json").resolve()
+    return _cached_sub_schema_validator_pair(str(schema_path), def_name)
+
+
+def _sub_schema_validator(repo_root: Path, def_name: str) -> Any:
+    return _sub_schema_validator_pair(repo_root, def_name)[0]
 
 
 def _points_validator(repo_root: Path) -> Any:
@@ -1103,8 +1148,8 @@ def _check_non_negative_int(val: Any, where: str) -> int:
 
 
 def _validate_contributors_doc(doc: Any, repo_root: Path, label: str = "contributors.json") -> dict[str, Any]:
-    validator = _sub_schema_validator(repo_root, "contributorProfiles")
-    errs = sorted(validator.iter_errors(doc), key=lambda err: list(err.absolute_path))
+    validator, fast_check = _sub_schema_validator_pair(repo_root, "contributorProfiles")
+    errs = _fast_schema_iter_errors(validator, fast_check, doc)
     if errs:
         first_err = errs[0]
         loc = ".".join(str(p) for p in first_err.absolute_path) or "<root>"
@@ -1215,8 +1260,8 @@ def _validate_contributors_doc(doc: Any, repo_root: Path, label: str = "contribu
 
 
 def _validate_paper_reviews_doc(doc: Any, repo_root: Path, label: str = "reviews.json") -> dict[str, Any]:
-    validator = _sub_schema_validator(repo_root, "paperReviews")
-    errs = sorted(validator.iter_errors(doc), key=lambda err: list(err.absolute_path))
+    validator, fast_check = _sub_schema_validator_pair(repo_root, "paperReviews")
+    errs = _fast_schema_iter_errors(validator, fast_check, doc)
     if errs:
         first_err = errs[0]
         loc = ".".join(str(p) for p in first_err.absolute_path) or "<root>"
@@ -1259,8 +1304,8 @@ def _validate_paper_reviews_doc(doc: Any, repo_root: Path, label: str = "reviews
 
 
 def _validate_quests_doc(doc: Any, repo_root: Path, label: str = "quests.json") -> dict[str, Any]:
-    validator = _sub_schema_validator(repo_root, "questsSummary")
-    errs = sorted(validator.iter_errors(doc), key=lambda err: list(err.absolute_path))
+    validator, fast_check = _sub_schema_validator_pair(repo_root, "questsSummary")
+    errs = _fast_schema_iter_errors(validator, fast_check, doc)
     if errs:
         first_err = errs[0]
         loc = ".".join(str(p) for p in first_err.absolute_path) or "<root>"
@@ -1324,8 +1369,8 @@ def _validate_quests_doc(doc: Any, repo_root: Path, label: str = "quests.json") 
 
 
 def _validate_points_doc(pts_doc: Any, repo_root: Path, label: str = "points.json") -> dict[str, Any]:
-    validator = _points_validator(repo_root)
-    points_errs = sorted(validator.iter_errors(pts_doc), key=lambda err: list(err.absolute_path))
+    validator, fast_check = _sub_schema_validator_pair(repo_root, "contributorPoints")
+    points_errs = _fast_schema_iter_errors(validator, fast_check, pts_doc)
     if points_errs:
         first_err = points_errs[0]
         loc = ".".join(str(p) for p in first_err.absolute_path) or "<root>"
@@ -1685,7 +1730,9 @@ def load_checked_export(
     if not isinstance(diseases_index, list) or not diseases_index:
         raise ValueError("index.json must list at least one exported disease")
 
-    validator = _export_validator(repo_root)
+    validator, fast_export_check = _cached_export_validator_pair(
+        str((repo_root / "src" / "a4b" / "site_export.schema.json").resolve())
+    )
     source_table = _load_source_licence_table(repo_root)
 
     expected_files = {"index.json"}
@@ -1704,7 +1751,7 @@ def load_checked_export(
         expected_files.add(fname)
 
         d_doc = _load_json_strict(d_path)
-        schema_errs = sorted(validator.iter_errors(d_doc), key=lambda err: list(err.absolute_path))
+        schema_errs = _fast_schema_iter_errors(validator, fast_export_check, d_doc)
         if schema_errs:
             first = schema_errs[0]
             loc = ".".join(str(p) for p in first.absolute_path) or "<root>"
@@ -1805,8 +1852,8 @@ def load_checked_export(
     if unlisted:
         raise ValueError(f"unlisted JSON files in export_dir not declared in index.json: {unlisted}")
 
-    idx_validator = _sub_schema_validator(repo_root, "siteIndex")
-    idx_errs = sorted(idx_validator.iter_errors(index_doc), key=lambda err: list(err.absolute_path))
+    idx_validator, idx_fast_check = _sub_schema_validator_pair(repo_root, "siteIndex")
+    idx_errs = _fast_schema_iter_errors(idx_validator, idx_fast_check, index_doc)
     if idx_errs:
         first_idx = idx_errs[0]
         loc = ".".join(str(p) for p in first_idx.absolute_path) or "<root>"
@@ -2850,6 +2897,8 @@ def _load_papers_metadata(
     export: dict[str, Any],
     papers_root: Path | None,
     repo_root: Path,
+    *,
+    yaml_cache: dict[Path, Any] | None = None,
 ) -> dict[str, Any]:
     """Safely inspect `claims.yaml` (`rests_on`), `paper.yaml` (`provenance`), and `data.yaml` for validated exported papers."""
     _ensure_src_on_path(repo_root)
@@ -2935,11 +2984,17 @@ def _load_papers_metadata(
                 claims_path = entry_dir / "claims.yaml"
                 if claims_path.is_file() and not claims_path.is_symlink():
                     try:
-                        c_doc = safe_yaml_load(claims_path.read_text(encoding="utf-8"))
+                        c_doc = (
+                            yaml_cache[claims_path]
+                            if yaml_cache is not None and claims_path in yaml_cache
+                            else safe_yaml_load(claims_path.read_text(encoding="utf-8"))
+                        )
                     except (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError):
                         c_doc = None
                         entry_errors.append({"paper_id": pid, "file": "claims.yaml", "reason": "unreadable_yaml"})
                     else:
+                        if yaml_cache is not None and claims_path not in yaml_cache:
+                            yaml_cache[claims_path] = c_doc
                         if not isinstance(c_doc, dict):
                             entry_errors.append({"paper_id": pid, "file": "claims.yaml", "reason": "invalid_structure"})
                         else:
@@ -2966,11 +3021,17 @@ def _load_papers_metadata(
                 paper_path = entry_dir / "paper.yaml"
                 if paper_path.is_file() and not paper_path.is_symlink():
                     try:
-                        p_doc = safe_yaml_load(paper_path.read_text(encoding="utf-8"))
+                        p_doc = (
+                            yaml_cache[paper_path]
+                            if yaml_cache is not None and paper_path in yaml_cache
+                            else safe_yaml_load(paper_path.read_text(encoding="utf-8"))
+                        )
                     except (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError):
                         p_doc = None
                         entry_errors.append({"paper_id": pid, "file": "paper.yaml", "reason": "unreadable_yaml"})
                     else:
+                        if yaml_cache is not None and paper_path not in yaml_cache:
+                            yaml_cache[paper_path] = p_doc
                         if not isinstance(p_doc, dict):
                             entry_errors.append({"paper_id": pid, "file": "paper.yaml", "reason": "invalid_structure"})
                         else:
@@ -8261,7 +8322,8 @@ def build_first_slice(
             prof["contributor"].casefold(): prof for prof in export["contributors"]["contributors"]
         }
     resolved_papers_dir = _resolve_papers_root(exp_path, root, papers_root)
-    papers_meta = _load_papers_metadata(export, resolved_papers_dir, root)
+    shared_yaml_cache: dict[Path, Any] = {}
+    papers_meta = _load_papers_metadata(export, resolved_papers_dir, root, yaml_cache=shared_yaml_cache)
     unlisted_models = papers_meta.get("unlisted_models") or {}
     if unlisted_models:
         summary = ", ".join(
@@ -8351,6 +8413,7 @@ def build_first_slice(
         format_context_fn=_format_context_summary,
         format_provenance_fn=_format_provenance_labels,
         unreadable_out=shard_unreadable,
+        yaml_cache=shared_yaml_cache,
     )
     _merge_unreadable_entries(papers_meta, export, shard_unreadable)
     paper_pages.validate_paper_shards(shards_files, export=export)

@@ -114,8 +114,10 @@ def load_entry(
         if path.is_symlink():
             raise ValueError(f"{path} is a symbolic link, so it is not a regular file")
         if path.is_file():
-            docs[name] = paper_doc if (name == "paper" and paper_doc is not _UNSET) else safe_yaml_load(
-                path.read_text(encoding="utf-8")
+            docs[name] = (
+                copy.deepcopy(paper_doc)
+                if (name == "paper" and paper_doc is not _UNSET)
+                else safe_yaml_load(path.read_text(encoding="utf-8"))
             )
         elif path.exists():
             raise ValueError(f"{path} is not a regular file")
@@ -126,9 +128,9 @@ def load_entry(
         raise ValueError(f"{pdir}: " + "; ".join(mixed))
     orig_version = docs["paper"].get("schema_version") if isinstance(docs.get("paper"), dict) else None
     if orig_version == "0.2":
-        docs = upgrade_v02_to_v03(docs)
+        docs = upgrade_v02_to_v03(docs, _in_place=True)
     if isinstance(docs.get("paper"), dict) and docs["paper"].get("schema_version") == "0.3":
-        docs = upgrade_v03_to_v04(docs)
+        docs = upgrade_v03_to_v04(docs, _in_place=True)
     if not skip_validation:
         errors = validate_entry_docs(docs, repo_root, reg=reg)
         if errors:

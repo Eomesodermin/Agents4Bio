@@ -3529,7 +3529,12 @@ def _resolve_verifications_dir_for_points(
     return None
 
 
-def _entry_full_coverage(entry: dict[str, Any], vdir: Path | None) -> bool:
+def _entry_full_coverage(
+    entry: dict[str, Any],
+    vdir: Path | None,
+    *,
+    loaded_verifications: dict[tuple[str, str, str, str | None], dict[str, Any] | None] | None = None,
+) -> bool:
     """Return True iff `entry` has a fresh trusted completeness record with full main figure/table coverage."""
     if vdir is None:
         return False
@@ -3553,13 +3558,20 @@ def _entry_full_coverage(entry: dict[str, Any], vdir: Path | None) -> bool:
             loaded_paper = safe_yaml_load(read_regular_file(ppath, max_bytes=1_000_000).decode("utf-8"))
             if isinstance(loaded_paper, dict) and isinstance(loaded_paper.get("access_status"), str):
                 access_status = loaded_paper["access_status"]
-    claims_raw = read_regular_file(cpath, max_bytes=5_000_000)
-    loaded = load_claim_verifications(
-        paper_id,
-        vdir,
-        claims_raw=claims_raw,
-        access_status=access_status if isinstance(access_status, str) and access_status else None,
-    )
+    access_arg = access_status if isinstance(access_status, str) and access_status else None
+    vkey = (paper_id, str(pdir), str(vdir), access_arg)
+    if loaded_verifications is not None and vkey in loaded_verifications:
+        loaded = loaded_verifications[vkey]
+    else:
+        claims_raw = read_regular_file(cpath, max_bytes=5_000_000)
+        loaded = load_claim_verifications(
+            paper_id,
+            vdir,
+            claims_raw=claims_raw,
+            access_status=access_arg,
+        )
+        if loaded_verifications is not None:
+            loaded_verifications[vkey] = loaded
     if loaded is None:
         return False
     comp = loaded["completeness"]
@@ -3591,6 +3603,7 @@ def contributor_points(
     scan: dict[str, Any] | None = None,
     verifications_dir: str | Path | None = None,
     repo_root: str | Path | None = None,
+    loaded_verifications: dict[tuple[str, str, str, str | None], dict[str, Any] | None] | None = None,
 ) -> dict[str, Any]:
     """Points per contributor across validated version 0.2/0.3/0.4 entries and merged review files.
 
@@ -3666,7 +3679,7 @@ def contributor_points(
         if n_scored > 0:
             cur["claims"] += n_scored
             cur["points"] += w_paper
-            if _entry_full_coverage(entry, vdir):
+            if _entry_full_coverage(entry, vdir, loaded_verifications=loaded_verifications):
                 cur["full_coverage_papers"] += 1
                 cur["points"] += w_full_cov
         cur["open_questions"] += n_oq
@@ -3781,6 +3794,7 @@ def contributor_profiles(
     disagreement: dict[str, Any] | None = None,
     verifications_dir: str | Path | None = None,
     repo_root: str | Path | None = None,
+    loaded_verifications: dict[tuple[str, str, str, str | None], dict[str, Any] | None] | None = None,
 ) -> dict[str, Any]:
     """Per-contributor totals, review and agreement counts, and submitted entries for contributor pages.
 
@@ -3820,7 +3834,7 @@ def contributor_profiles(
         title = _clean_title(raw_title) if isinstance(raw_title, str) and raw_title.strip() else "untitled paper"
         year = paper_doc.get("year") if isinstance(paper_doc.get("year"), int) else None
         n_claims, n_scored, n_oq = _entry_claim_counts(entry)
-        full_cov = n_scored > 0 and _entry_full_coverage(entry, vdir)
+        full_cov = n_scored > 0 and _entry_full_coverage(entry, vdir, loaded_verifications=loaded_verifications)
         entry_pts = (
             w_paper + (w_full_cov if full_cov else 0) + (n_scored // claim_divisor) * w_claim
             if n_scored > 0
@@ -4541,6 +4555,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         verdicts_out=verdicts_by_paper,
         first_filings=tallies.get("first_filings"),
     )
+    loaded_verifications: dict[tuple[str, str, str, str | None], dict[str, Any] | None] = {}
     claim_statuses = resolve_papers_verification_statuses(
         papers_path,
         loaded["view_entries"] + v02_entries,
@@ -4550,6 +4565,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         history_cache=tallies["history"],
         verdicts_by_paper=verdicts_by_paper,
         access_statuses=_paper_access_statuses(loaded["paper_docs"]),
+        loaded_verifications_out=loaded_verifications,
     )
     stage1_excluded: list[dict[str, str]] = []
     recomputed_by_claim = stage1_claim_evidence_for_dirs(
@@ -4616,6 +4632,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         scan=tallies,
         verifications_dir=verifications_dir,
         repo_root=repo_root,
+        loaded_verifications=loaded_verifications,
     )
     profiles = contributor_profiles(
         v02_entries,
@@ -4625,6 +4642,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         disagreement=disagreement,
         verifications_dir=verifications_dir,
         repo_root=repo_root,
+        loaded_verifications=loaded_verifications,
     )
     reviews_doc = paper_reviews(disagreement, papers_path)
     quest_list = load_quests(quests_path or QUESTS_FILE)

@@ -7,6 +7,7 @@ two equal. This module imports only PyYAML so that the desk feed can use it."""
 
 from __future__ import annotations
 
+import collections
 import datetime
 import hashlib
 import json
@@ -15,7 +16,11 @@ from typing import Any
 
 import yaml
 
-from a4b.yaml_bounds import BoundedSafeLoader
+from a4b.yaml_bounds import BoundedSafeLoader, bounded_load  # noqa: F401
+
+
+_CONTENT_SHA_CACHE_MAXSIZE = 4096
+_CONTENT_SHA_CACHE: collections.OrderedDict[tuple[bytes, bool], str] = collections.OrderedDict()
 
 _HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -69,13 +74,28 @@ def _claims_sorted(doc: Any) -> Any:
 def claims_content_sha256(raw: bytes, sort: bool = True) -> str:
     """The content hash of claims.yaml bytes. Raises ClaimsHashError when they do not parse. With `sort` false the claims
     keep their order, which is the hash the gate computed before the claims were sorted by claim_id."""
+    raw_digest = hashlib.sha256(raw).digest()
+    cache_key = (raw_digest, bool(sort))
+    cached = _CONTENT_SHA_CACHE.get(cache_key)
+    if cached is not None:
+        _CONTENT_SHA_CACHE.move_to_end(cache_key)
+        return cached
     try:
-        doc = yaml.load(raw.decode("utf-8"), Loader=BoundedSafeLoader)
-        return hashlib.sha256(_canonical(_claims_sorted(doc) if sort else doc).encode("utf-8")).hexdigest()
+        text = raw.decode("utf-8")
+        # Keep pure-Python BoundedSafeLoader parity on BOMs and '?' inside flow collections, where libyaml diverges.
+        if "\ufeff" in text or ("?" in text and ("[" in text or "{" in text)):
+            doc = yaml.load(text, Loader=BoundedSafeLoader)
+        else:
+            doc = bounded_load(text)
+        digest = hashlib.sha256(_canonical(_claims_sorted(doc) if sort else doc).encode("utf-8")).hexdigest()
     except ClaimsHashError:
         raise
     except Exception as exc:
         raise ClaimsHashError(f"claims.yaml cannot be parsed for its content hash: {type(exc).__name__}: {exc}") from exc
+    _CONTENT_SHA_CACHE[cache_key] = digest
+    if len(_CONTENT_SHA_CACHE) > _CONTENT_SHA_CACHE_MAXSIZE:
+        _CONTENT_SHA_CACHE.popitem(last=False)
+    return digest
 
 
 def claims_doc_is_current(doc: dict[str, Any], claims_raw: bytes) -> bool:

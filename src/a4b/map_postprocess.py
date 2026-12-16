@@ -1082,12 +1082,34 @@ def _build_context_diff(
 
     shared: dict[str, Any] = {}
     differing_fields: list[str] = []
+    if len(row_records) == 1:
+        f0 = row_records[0]["fields"]
+        for fk in field_keys:
+            v0 = f0[fk]
+            if v0 not in ("", [], None):
+                shared[fk] = v0
+        rec0 = row_records[0]
+        return {
+            "shared": shared,
+            "differing_fields": differing_fields,
+            "rows": [
+                {
+                    "paper_ids": rec0["paper_ids"],
+                    "predicate_family": rec0["predicate_family"],
+                    "modality": f0["modality"],
+                    "form": f0["form"],
+                    "directions": rec0["directions"],
+                    "significance": rec0["significance"],
+                    "status": rec0["status"],
+                    "species": rec0["species"],
+                    "differing": {},
+                }
+            ],
+        }
     if row_records:
         for fk in field_keys:
-            vals = [r["fields"][fk] for r in row_records]
-            norm_vals = {json.dumps(v, sort_keys=True, ensure_ascii=False) for v in vals}
-            if len(norm_vals) == 1:
-                v0 = vals[0]
+            v0 = row_records[0]["fields"][fk]
+            if all(r["fields"][fk] == v0 for r in row_records[1:]):
                 if v0 not in ("", [], None):
                     shared[fk] = v0
             else:
@@ -1454,12 +1476,15 @@ def _build_layer_projection(
     association_preds: set[str],
     labels_by_id: dict[str, str],
     curated_lookup: dict[tuple[str, str], list[dict[str, Any]]] | None = None,
+    node_taxa: dict[str, set[str]] | None = None,
+    parsed_link_keys: dict[str, tuple[str, list[dict[str, Any]], dict[str, Any], Any, list[Any]]] | None = None,
 ) -> dict[str, Any]:
     """Project `cm` into `L1`, `L2`, or `L2_ortholog` clusters, links, and bundles."""
     raw_nodes = cm.get("nodes") or []
     raw_links = cm.get("links") or []
 
-    node_taxa = _collect_node_taxa(cm)
+    if node_taxa is None:
+        node_taxa = _collect_node_taxa(cm)
 
     node_desc_by_strict: dict[str, dict[str, Any]] = {}
     cluster_members: dict[str, dict[str, Any]] = {}
@@ -1534,7 +1559,12 @@ def _build_layer_projection(
         src_canon = src_desc["canon_id"]
         tgt_canon = tgt_desc["canon_id"]
 
-        family, end_objs, sig, comp, conds = _parse_link_key_parts(str(lk["key"]))
+        raw_lk_key = str(lk["key"])
+        family, end_objs, sig, comp, conds = (
+            parsed_link_keys[raw_lk_key]
+            if parsed_link_keys is not None and raw_lk_key in parsed_link_keys
+            else _parse_link_key_parts(raw_lk_key)
+        )
         if not family:
             family = str(lk.get("predicate_family") or "")
 
@@ -1551,25 +1581,27 @@ def _build_layer_projection(
         if family in association_preds:
             pair = sorted(
                 [
-                    (src_canon, json.dumps(end_pair_0, sort_keys=True), mod_src, form_src),
-                    (tgt_canon, json.dumps(end_pair_1, sort_keys=True), mod_tgt, form_tgt),
+                    (src_canon, json.dumps(end_pair_0, sort_keys=True), mod_src, form_src, end_pair_0),
+                    (tgt_canon, json.dumps(end_pair_1, sort_keys=True), mod_tgt, form_tgt, end_pair_1),
                 ],
                 key=lambda x: (x[0], x[1]),
             )
-            eff_src, eff_end_0, eff_mod_src, eff_form_src = pair[0]
-            eff_tgt, eff_end_1, eff_mod_tgt, eff_form_tgt = pair[1]
+            eff_src, eff_end_0, eff_mod_src, eff_form_src, eff_dict_0 = pair[0]
+            eff_tgt, eff_end_1, eff_mod_tgt, eff_form_tgt, eff_dict_1 = pair[1]
         else:
-            eff_src, eff_end_0, eff_mod_src, eff_form_src = (
+            eff_src, eff_end_0, eff_mod_src, eff_form_src, eff_dict_0 = (
                 src_canon,
                 json.dumps(end_pair_0, sort_keys=True),
                 mod_src,
                 form_src,
+                end_pair_0,
             )
-            eff_tgt, eff_end_1, eff_mod_tgt, eff_form_tgt = (
+            eff_tgt, eff_end_1, eff_mod_tgt, eff_form_tgt, eff_dict_1 = (
                 tgt_canon,
                 json.dumps(end_pair_1, sort_keys=True),
                 mod_tgt,
                 form_tgt,
+                end_pair_1,
             )
 
         if layer == "L1":
@@ -1577,8 +1609,16 @@ def _build_layer_projection(
                 [family, [eff_end_0, eff_end_1], sig, comp, conds],
                 sort_keys=True,
             )
-            noform_0 = json.dumps({**_strip_end_form(json.loads(eff_end_0))}, sort_keys=True)
-            noform_1 = json.dumps({**_strip_end_form(json.loads(eff_end_1))}, sort_keys=True)
+            noform_0 = (
+                json.dumps(_strip_end_form(eff_dict_0), sort_keys=True)
+                if ("form" in eff_dict_0 or (isinstance(eff_dict_0.get("entity"), dict) and "form" in eff_dict_0["entity"]))
+                else eff_end_0
+            )
+            noform_1 = (
+                json.dumps(_strip_end_form(eff_dict_1), sort_keys=True)
+                if ("form" in eff_dict_1 or (isinstance(eff_dict_1.get("entity"), dict) and "form" in eff_dict_1["entity"]))
+                else eff_end_1
+            )
             nf_ends = sorted([noform_0, noform_1]) if family in association_preds else [noform_0, noform_1]
             noform_key = json.dumps([family, nf_ends, sig, comp, conds], sort_keys=True)
             noform_sibling_groups[noform_key].add(b_key)
@@ -2081,6 +2121,10 @@ def postprocess_claims_map(
     id_aliases = build_id_aliases(reg, raw_gene_ids)
     canon_gene_ids = {id_aliases.get(gid, gid) for gid in raw_gene_ids}
     orthologs_1to1 = build_one_to_one_human_orthologs(reg, canon_gene_ids)
+    parsed_link_keys = {
+        str(lk["key"]): _parse_link_key_parts(str(lk["key"]))
+        for lk in (cm.get("links") or ())
+    }
 
     l1 = _build_layer_projection(
         cm,
@@ -2092,6 +2136,8 @@ def postprocess_claims_map(
         association_preds=association_preds,
         labels_by_id=labels_by_id,
         curated_lookup=curated_lookup,
+        node_taxa=node_taxa_all,
+        parsed_link_keys=parsed_link_keys,
     )
     l2 = _build_layer_projection(
         cm,
@@ -2103,6 +2149,8 @@ def postprocess_claims_map(
         association_preds=association_preds,
         labels_by_id=labels_by_id,
         curated_lookup=curated_lookup,
+        node_taxa=node_taxa_all,
+        parsed_link_keys=parsed_link_keys,
     )
     l2_orth = _build_layer_projection(
         cm,
@@ -2114,6 +2162,8 @@ def postprocess_claims_map(
         association_preds=association_preds,
         labels_by_id=labels_by_id,
         curated_lookup=curated_lookup,
+        node_taxa=node_taxa_all,
+        parsed_link_keys=parsed_link_keys,
     )
     l3_labels = {
         **labels_by_id,

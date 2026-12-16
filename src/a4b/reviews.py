@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import collections
 import datetime
 import functools
 import hashlib
@@ -858,24 +859,31 @@ def _parse_claims(raw: bytes) -> Any:
         return None
 
 
-def _content_sha_or_none(raw: bytes) -> str | None:
+_REVIEW_SHA_CACHE_MAXSIZE = 4096
+_REVIEW_SHA_CACHE: collections.OrderedDict[tuple[bytes, bool], str | None] = collections.OrderedDict()
+
+
+def _cached_digest_sha(raw: bytes, *, sort: bool) -> str | None:
+    key = (hashlib.sha256(raw).digest(), sort)
+    if key in _REVIEW_SHA_CACHE:
+        _REVIEW_SHA_CACHE.move_to_end(key)
+        return _REVIEW_SHA_CACHE[key]
     try:
-        return claims_content_sha256(raw)
+        val: str | None = claims_content_sha256(raw, sort=sort)
     except ClaimsHashError:
-        return None
+        val = None
+    _REVIEW_SHA_CACHE[key] = val
+    if len(_REVIEW_SHA_CACHE) > _REVIEW_SHA_CACHE_MAXSIZE:
+        _REVIEW_SHA_CACHE.popitem(last=False)
+    return val
 
 
-_cached_content_sha = functools.lru_cache(maxsize=32)(_content_sha_or_none)
+def _cached_content_sha(raw: bytes) -> str | None:
+    return _cached_digest_sha(raw, sort=True)
 
 
-def _unsorted_sha_or_none(raw: bytes) -> str | None:
-    try:
-        return claims_content_sha256(raw, sort=False)
-    except ClaimsHashError:
-        return None
-
-
-_cached_unsorted_sha = functools.lru_cache(maxsize=32)(_unsorted_sha_or_none)
+def _cached_unsorted_sha(raw: bytes) -> str | None:
+    return _cached_digest_sha(raw, sort=False)
 
 
 def _has_content(raw: bytes, content: str) -> bool:

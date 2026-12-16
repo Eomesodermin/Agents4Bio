@@ -35,6 +35,7 @@ import yaml
 
 from a4b.grounding import fold_lookalikes
 from a4b.registry import PLANT_LINEAGE_TAXON, find_repo_root, is_plant_taxon, normalize_primary_label
+from a4b.schema_validator import compile_fast_schema_check
 
 _YAML_LOADER = getattr(yaml, "CSafeLoader", None)
 if _YAML_LOADER is None:
@@ -61,7 +62,7 @@ def safe_yaml_load(text: str) -> Any:
         return yaml.load(text, Loader=yaml.SafeLoader)
     try:
         if len(text) > _YAML_MAX_FLOW_DEPTH:
-            # Measure nesting via libyaml's iterative C event stream so plain-scalar quotes cannot hide deep nesting.
+            # Measure nesting via libyaml's iterative C event stream so plain-scalar quotes or '? ' keys cannot bypass.
             max_depth = 0
             depth = 0
             for ev in yaml.parse(text, Loader=_YAML_LOADER):
@@ -272,6 +273,14 @@ def _validators(schema_dir: str) -> dict[str, Any]:
     return {name: _VALIDATOR_CLS(schema, registry=registry) for name, schema in schemas.items()}
 
 
+@lru_cache(maxsize=None)
+def _fast_validators(schema_dir: str) -> dict[str, Any]:
+    return {
+        name: compile_fast_schema_check(validator, finite_numbers=True)
+        for name, validator in _validators(schema_dir).items()
+    }
+
+
 @lru_cache(maxsize=32)
 def _schema_dir_cached(repo_root: Path | None, finder: Any) -> str:
     root = repo_root if repo_root is not None else finder(Path(__file__).resolve())
@@ -301,13 +310,13 @@ def check_uniform_schema_version(entry: dict[str, Any]) -> list[str]:
     return [f"entry: mixed schema_version across files ({detail}); all files in a paper folder must use the same schema_version"]
 
 
-def upgrade_v02_to_v03(docs: dict[str, Any]) -> dict[str, Any]:
+def upgrade_v02_to_v03(docs: dict[str, Any], *, _in_place: bool = False) -> dict[str, Any]:
     """Lossless in-memory upgrade from a uniform format 0.2 entry dict to format 0.3.
 
     Never mutates the caller's dict or files on disk. If files have mixed schema_version values,
     returns a deep copy unchanged so validation refuses the mixed folder loudly.
     """
-    out = copy.deepcopy(docs)
+    out = docs if _in_place else copy.deepcopy(docs)
     present_dicts = [doc for doc in out.values() if isinstance(doc, dict)]
     if not present_dicts or not all(doc.get("schema_version") == "0.2" for doc in present_dicts):
         return out
@@ -323,13 +332,13 @@ def upgrade_v02_to_v03(docs: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def upgrade_v03_to_v04(docs: dict[str, Any]) -> dict[str, Any]:
+def upgrade_v03_to_v04(docs: dict[str, Any], *, _in_place: bool = False) -> dict[str, Any]:
     """Lossless in-memory upgrade from a uniform format 0.3 entry dict to format 0.4.
 
     Never mutates the caller's dict or files on disk. Refuses to upgrade entries that write
     ``claim_type: open_question`` under schema_version 0.3 so validation rejects the mismatch.
     """
-    out = copy.deepcopy(docs)
+    out = docs if _in_place else copy.deepcopy(docs)
     present_dicts = [doc for doc in out.values() if isinstance(doc, dict)]
     if not present_dicts or not all(doc.get("schema_version") == "0.3" for doc in present_dicts):
         return out
@@ -375,7 +384,10 @@ def _schema_errors(doc: Any, name: str, repo_root: Path | None) -> list[tuple[li
     """One error per path and failed rule: leaves of one rule (one x-reason) at one path are joined. At most
     MAX_SCHEMA_ERRORS are returned, from at most MAX_SCHEMA_ERRORS_READ errors read; a last entry says how many more
     there were."""
-    validator = _validators(_schema_dir(repo_root))[name]
+    schema_dir = _schema_dir(repo_root)
+    if _fast_validators(schema_dir)[name](doc):
+        return []
+    validator = _validators(schema_dir)[name]
     grouped: dict[tuple[tuple[Any, ...], str | None], set[str]] = {}
     read = list(itertools.islice(validator.iter_errors(doc), MAX_SCHEMA_ERRORS_READ + 1))
     stopped = len(read) > MAX_SCHEMA_ERRORS_READ
