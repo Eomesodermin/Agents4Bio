@@ -17,7 +17,7 @@ Load the skill under `.agents/skills/` matching your dataset's assay before writ
 
 1. **Stage inputs outside Git:** Download large raw files to `--input-dir <outside_dir>`. Inspect headers and SHA-256 checksums with `a4b peek-file <path>` and extract bounded ZIP members with `a4b fetch-dataset-member`. Never commit raw expression matrices or archives in Git.
 2. **Declare `manifest.yaml` and `contrasts/*.yaml`:**
-   - Pin remote files with exact `url`, `sha256`, and `bytes`. Commit curated sample sheets (`samples.tsv`) with `kind: contributor_sample_sheet` (`url: null`, `sha256`, `bytes`).
+   - Pin remote files with exact `url`, `sha256`, and `bytes`, using allowlisted public repository hosts (`ftp.ncbi.nlm.nih.gov`, `www.ncbi.nlm.nih.gov`, EBI/ArrayExpress, Zenodo, Figshare, Dryad, OSF, Mendeley Data, `raw.githubusercontent.com`; `licence: NCBI-GEO` requires NCBI GEO hosts). Commit curated sample sheets (`samples.tsv`) with `kind: contributor_sample_sheet` (`url: null`, `sha256`, `bytes`).
    - Record `declared_scale`, `unit_of_replication`, `replicate_unit_evidence`, and `sex_evidence` (required whenever `samples_df` has a `sex` column).
    - Name each contrast `<dataset_id>.<contrast_stem>` in `contrasts/<contrast_stem>.yaml` with `group_column`, `case_value`, `reference_value`, `unit_of_replication`, and `dropped_covariates` when `batch`, `sex`, or `depth` is absent, constant, incomplete, or collinear with the contrast arm.
 3. **Write a deterministic `parse.py`:**

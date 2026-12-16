@@ -1,3 +1,5 @@
+# Transform rationale: matrix.numeric.transform=log2p1 because GEO !Sample_data_processing specifies GCOS 1.4 / PLIER linear intensities scaled to target 100 with 1824 exact zeros (min 0.000, median 164.070, max 41352.560).
+# Probe-map rationale: GPL6244.annot.gz deduplicates identical delimited Entrez tokens (X///X), drops unmapped/multi-Entrez probes to exclusions.csv, and collapses multi-probe or synonymous-Entrez genes via duplicate_feature_policy=mean of log2p1 values.
 schema_version: '0.1'
 registry_version: 2026.12.ensembl-verified-v0.2
 dataset_id: GSE20571

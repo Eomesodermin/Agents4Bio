@@ -1,18 +1,18 @@
-sample_id	replicate_unit_id	tissue_status	batch
-GSM12098	GSM12098	normal_kidney	P005
-GSM12268	GSM12268	normal_kidney	P1
-GSM12075	GSM12075	normal_kidney	P001
-GSM11823	GSM11823	normal_kidney	P023
-GSM11805	GSM11805	normal_kidney	P035
-GSM12444	GSM12444	normal_kidney	P4
-GSM12300	GSM12300	normal_kidney	P3
-GSM12100	GSM12100	renal_cell_carcinoma	P011
-GSM12079	GSM12079	renal_cell_carcinoma	P005
-GSM12067	GSM12067	renal_cell_carcinoma	P001
-GSM12283	GSM12283	normal_kidney	P2
-GSM12270	GSM12270	renal_cell_carcinoma	P2
-GSM11814	GSM11814	renal_cell_carcinoma	P035
-GSM12399	GSM12399	renal_cell_carcinoma	P4
-GSM12298	GSM12298	renal_cell_carcinoma	P3
-GSM12105	GSM12105	renal_cell_carcinoma	P032
-GSM11830	GSM11830	renal_cell_carcinoma	P023
+sample_id	replicate_unit_id	tissue_status	batch	reported_sex
+GSM12098	GSM12098	normal_kidney	P005	male
+GSM12268	GSM12268	normal_kidney	P1	male
+GSM12075	GSM12075	normal_kidney	P001	male
+GSM11823	GSM11823	normal_kidney	P023	female
+GSM11805	GSM11805	normal_kidney	P035	female
+GSM12444	GSM12444	normal_kidney	P4	male
+GSM12300	GSM12300	normal_kidney	P3	male
+GSM12100	GSM12100	renal_cell_carcinoma	P011	male
+GSM12079	GSM12079	renal_cell_carcinoma	P005	male
+GSM12067	GSM12067	renal_cell_carcinoma	P001	male
+GSM12283	GSM12283	normal_kidney	P2	male
+GSM12270	GSM12270	renal_cell_carcinoma	P2	male
+GSM11814	GSM11814	renal_cell_carcinoma	P035	female
+GSM12399	GSM12399	renal_cell_carcinoma	P4	male
+GSM12298	GSM12298	renal_cell_carcinoma	P3	male
+GSM12105	GSM12105	renal_cell_carcinoma	P032	female
+GSM11830	GSM11830	renal_cell_carcinoma	P023	female

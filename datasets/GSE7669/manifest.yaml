@@ -1,4 +1,6 @@
 # Sex is included as reported in GEO metadata (note: GSM185535 / OA_patient115 is annotated female in GEO with elevated Y-marker probe signal).
+# Transform rationale: matrix.numeric.transform=log2 because GEO !Sample_data_processing specifies Affymetrix MAS 5.0 linear signal intensities (min 0.145, median 117.812, max 27622.600, 0 values <= 0).
+# Probe-map rationale: GPL8300.annot.gz drops unmapped/multi-Entrez (///) probes to exclusions.csv and collapses multi-probe or synonymous-Entrez genes via duplicate_feature_policy=mean of log2 values.
 schema_version: '0.1'
 registry_version: 2026.12.ensembl-verified-v0.2
 dataset_id: GSE7669

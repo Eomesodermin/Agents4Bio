@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import shutil
 import sqlite3
 import sys
 from pathlib import Path
@@ -16,8 +17,9 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from a4b import checker, route_c  # noqa: E402
+from a4b import _common, checker, data_fetch, route_c  # noqa: E402
 from a4b.compiler import DEFAULT_PLACEHOLDER_PRIOR, MIN_EMPIRICAL_PRIOR_CONTRASTS, compile_map  # noqa: E402
+from a4b.data_fetch import InsecureSourceError  # noqa: E402
 from a4b.registry import Registry  # noqa: E402
 
 EXPECTED_STRATA: dict[tuple[str, str], tuple[str, ...]] = {
@@ -260,3 +262,86 @@ def test_seeded_strata_activate_empirical_specificity_in_compile_map(tmp_path: P
             assert float(spec_rows.iloc[0]["specificity_score"]) > float(shared_rows.iloc[0]["specificity_score"])
     finally:
         con.close()
+
+
+def test_static_checker_rejects_missing_arm_and_unit_mismatch(tmp_path: Path) -> None:
+    """Exercise checker static arm and unit_of_replication validations directly (kills mp12/mp13)."""
+    src_ds = REPO_ROOT / "datasets" / "GSE781"
+
+    ds_arm = tmp_path / "GSE781_bad_arm"
+    shutil.copytree(src_ds, ds_arm)
+    cpath_arm = ds_arm / "contrasts" / "rcc_vs_normal_kidney.yaml"
+    cdoc_arm = yaml.safe_load(cpath_arm.read_text(encoding="utf-8"))
+    cdoc_arm["case_value"] = "rcc_tumour_absent"
+    cpath_arm.write_text(yaml.safe_dump(cdoc_arm, sort_keys=False), encoding="utf-8")
+    res_arm, _ = checker.check_dataset_dir(ds_arm, repo_root=REPO_ROOT, static_only=True)
+    assert not res_arm.passed
+    assert any("matches no sample in column" in err for err in res_arm.hard_errors), res_arm.hard_errors
+
+    ds_unit = tmp_path / "GSE781_bad_unit"
+    shutil.copytree(src_ds, ds_unit)
+    cpath_unit = ds_unit / "contrasts" / "rcc_vs_normal_kidney.yaml"
+    cdoc_unit = yaml.safe_load(cpath_unit.read_text(encoding="utf-8"))
+    cdoc_unit["unit_of_replication"] = "animal"
+    cpath_unit.write_text(yaml.safe_dump(cdoc_unit, sort_keys=False), encoding="utf-8")
+    res_unit, _ = checker.check_dataset_dir(ds_unit, repo_root=REPO_ROOT, static_only=True)
+    assert not res_unit.passed
+    assert any("unit_of_replication" in err and "differs from manifest.yaml" in err for err in res_unit.hard_errors), (
+        res_unit.hard_errors
+    )
+
+
+def test_route_b_remote_file_host_allowlist_and_license_data(tmp_path: Path) -> None:
+    """Enforce Route B remote_file host allowlist (including NCBI-GEO licence pinning) and LICENSE-DATA.md coverage."""
+    assert checker.ROUTE_B_ALLOWED_HOSTS_BY_LICENCE["ncbi-geo"] == frozenset(
+        {"ftp.ncbi.nlm.nih.gov", "www.ncbi.nlm.nih.gov"}
+    )
+    for ok_url in (
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE781/matrix/GSE781-GPL96_series_matrix.txt.gz",
+        "https://www.ncbi.nlm.nih.gov/geo/download/?type=rnaseq_counts&acc=GSE164073",
+    ):
+        assert checker.validate_route_b_remote_url(ok_url, licence="NCBI-GEO") == ok_url
+
+    for bad_url in (
+        "https://gemma.msl.ubc.ca/rest/v2/datasets/GSE781/data?filter=false",
+        "https://evil.example/data.tsv.gz",
+        "https://example.org/data.tsv.gz",
+        "https://ncbi.nlm.nih.gov/geo/series/GSE781/matrix.txt.gz",
+        "https://ftp.ncbi.nlm.nih.gov.evil.example/geo/matrix.txt.gz",
+        "https://ftp.ncbi.nlm.nih.gov:8443/geo/matrix.txt.gz",
+        "http://ftp.ncbi.nlm.nih.gov/geo/matrix.txt.gz",
+    ):
+        with pytest.raises(InsecureSourceError):
+            checker.validate_route_b_remote_url(bad_url)
+
+    with pytest.raises(InsecureSourceError, match="NCBI-GEO"):
+        checker.validate_route_b_remote_url("https://zenodo.org/records/12345/files/data.tsv", licence="NCBI-GEO")
+
+    ds_bad = tmp_path / "GSE781_bad_host"
+    shutil.copytree(REPO_ROOT / "datasets" / "GSE781", ds_bad)
+    man = yaml.safe_load((ds_bad / "manifest.yaml").read_text(encoding="utf-8"))
+    man["sources"][1]["url"] = "https://gemma.msl.ubc.ca/rest/v2/datasets/GSE781/data?filter=false"
+    (ds_bad / "manifest.yaml").write_text(yaml.safe_dump(man, sort_keys=False), encoding="utf-8")
+    res_bad, _ = checker.check_dataset_dir(ds_bad, repo_root=REPO_ROOT, static_only=True)
+    assert not res_bad.passed
+    assert any("not allowlisted" in err for err in res_bad.hard_errors), res_bad.hard_errors
+
+    lic_text = (REPO_ROOT / "LICENSE-DATA.md").read_text(encoding="utf-8")
+    assert "NCBI Gene Expression Omnibus" in lic_text and "NCBI-GEO" in lic_text
+
+
+def test_gse781_sex_metadata_and_generic_user_agent() -> None:
+    """Verify GSE781 GEO Gender metadata is recorded cleanly and outbound User-Agent remains generic."""
+    with (REPO_ROOT / "datasets" / "GSE781" / "samples.tsv").open("r", encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    assert len(rows) == 17
+    assert {r["reported_sex"] for r in rows} == {"male", "female"}
+    females = {r["sample_id"] for r in rows if r["reported_sex"] == "female"}
+    assert females == {"GSM11805", "GSM11814", "GSM11823", "GSM11830", "GSM12105"}
+    by_batch: dict[str, set[str]] = {}
+    for r in rows:
+        by_batch.setdefault(r["batch"], set()).add(r["reported_sex"])
+    assert all(len(sexes) == 1 for sexes in by_batch.values())
+
+    assert _common.USER_AGENT == "Python-urllib/3"
+    assert data_fetch.USER_AGENT == "Python-urllib/3"

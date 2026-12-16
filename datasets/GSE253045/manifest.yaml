@@ -1,5 +1,7 @@
 # Contrast restricts to cerebral cortex (n=3 vs 3) because GEO numbers biological replicates 1-3 within each brain region rather than establishing 18 distinct animals across regions.
 # Double knockout (Ampd2/Ampd3); contrast names Ampd2 (ENSMUSG00000027889), Ampd3 is ENSMUSG00000005686.
+# N7 investigation: all 18 GSM->SRX->SRR mappings in samples.tsv match GEO SOFT and SRA SRP483183 XML exactly (cortex Ctrl: GSM8012891-93 -> SRR27494653, SRR27494652, SRR27494651; cortex dKO: GSM8012894-96 -> SRR27494650, SRR27494649, SRR27494648).
+# In recount3 SRP483183 gene_sums, Ampd2 (67-71 vs 64-92 CPM in cortex; 80-109 vs 149-162 in cerebellum; 68-73 vs 73-92 in hippocampus) and Ampd3 (~2-3 CPM in both WT and dKO across all three regions) do not decrease because targeted Ampd2/Ampd3 knockout alleles disrupt coding function while retaining locus transcription across remaining exons (Flores-Mendez et al., EMBO Rep 2024).
 schema_version: '0.1'
 registry_version: 2026.12.ensembl-verified-v0.2
 dataset_id: GSE253045

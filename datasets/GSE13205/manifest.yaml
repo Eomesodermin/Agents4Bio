@@ -1,4 +1,6 @@
 # Sex is included as reported in GEO metadata (note: GSM333436 / k49 is annotated male in GEO with female-pattern XIST/RPS4Y1 signal).
+# Transform rationale: matrix.numeric.transform omitted (none) because GEO !Sample_data_processing MAS5 values (target 100, absent probes removed) are already log2-transformed (min -5.162, median 5.591, max 13.924, 9149 values <= 0).
+# Probe-map rationale: GPL570.annot.gz drops unmapped/multi-Entrez (///) probes to exclusions.csv and collapses multi-probe or synonymous-Entrez genes via duplicate_feature_policy=mean of log2 values.
 schema_version: '0.1'
 registry_version: 2026.12.ensembl-verified-v0.2
 dataset_id: GSE13205

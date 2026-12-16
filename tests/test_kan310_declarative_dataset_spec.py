@@ -92,7 +92,7 @@ def _build_demo_declarative_dataset(
             },
             {
                 "kind": "remote_file",
-                "url": "https://example.org/GSE_DECL_01/raw_counts.tsv",
+                "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE_DECL_01/raw_counts.tsv",
                 "local_name": "raw_counts.tsv",
                 "sha256": _sha256_bytes(counts_bytes),
                 "bytes": len(counts_bytes),
@@ -1894,14 +1894,16 @@ def test_probe_map_geo_platform_annot_and_numeric_transform(tmp_path: Path) -> N
     geo_bytes = gzip.compress(geo_txt.encode("utf-8"))
     (ds / "fixtures" / "GSE_PROBE_01_series_matrix.txt.gz").write_bytes(geo_bytes)
 
-    # Include an odd quote in Gene title (real GEO .annot behavior), /// multi-target, and blank Gene ID
+    # Include an unclosed leading quote in Gene title (real GEO .annot behavior -> requires QUOTE_NONE),
+    # a duplicate identical delimited token (1956///1956 -> deduplicated single target),
+    # a distinct multi-target (///), and a blank Gene ID
     gpl_txt = (
         "^PLATFORM = GPL9999\n"
         "!platform_table_begin\n"
         "ID\tGene title\tGene symbol\tGene ID\n"
-        '1053_at\ttumor protein p53 "form a\tTP53\t7157\n'
+        '1053_at\t"tumor protein p53\tTP53\t7157\n'
         "1054_at\ttumor protein p53\tTP53\t7157\n"
-        "117_at\tepidermal growth factor receptor\tEGFR\t1956\n"
+        "117_at\tepidermal growth factor receptor\tEGFR\t1956///1956\n"
         "1007_s_at\tMIR4640///DDR1\tMIR4640///DDR1\t100616237///780\n"
         "999_unmapped\t\t\t\n"
         "!platform_table_end\n"
@@ -2034,3 +2036,32 @@ def test_probe_map_geo_platform_annot_and_numeric_transform(tmp_path: Path) -> N
     _write_yaml(ds / "dataset_spec.yaml", spec_p1)
     _, mat_p1, _ = execute_dataset_spec(ds, ds / "fixtures", manifest, repo_root=REPO_ROOT)
     assert mat_p1.loc["ENSG00000146648", "GSM1"] == pytest.approx(np.log2(9.0))
+
+    # Direct load_dataset_spec pin check on probe_map.source (when called outside manifest schema validation)
+    _write_yaml(ds / "dataset_spec.yaml", spec)
+    (ds / "fixtures" / "GSE_PROBE_01_series_matrix.txt.gz").write_bytes(geo_bytes)
+    manifest["sources"][1]["sha256"] = _sha256_bytes(geo_bytes)
+    manifest["sources"][1]["bytes"] = len(geo_bytes)
+    unpinned_man = yaml.safe_load(yaml.safe_dump(manifest))
+    unpinned_man["sources"][2]["sha256"] = ""
+    unpinned_man["sources"][2]["bytes"] = None
+    _, pin_errs = load_dataset_spec(ds, unpinned_man, REPO_ROOT)
+    assert any("must be pinned with sha256 and bytes" in e for e in pin_errs), pin_errs
+
+    # Conflicting probe_id -> target mappings in probe_map fail loudly
+    conflict_gpl = gzip.compress(
+        (
+            "^PLATFORM = GPL9999\n"
+            "!platform_table_begin\n"
+            "ID\tGene title\tGene symbol\tGene ID\n"
+            "1053_at\ttumor protein p53\tTP53\t7157\n"
+            "1053_at\tepidermal growth factor receptor\tEGFR\t1956\n"
+            "!platform_table_end\n"
+        ).encode("utf-8")
+    )
+    (ds / "fixtures" / "GPL9999.annot.gz").write_bytes(conflict_gpl)
+    manifest["sources"][2]["sha256"] = _sha256_bytes(conflict_gpl)
+    manifest["sources"][2]["bytes"] = len(conflict_gpl)
+    _write_yaml(ds / "manifest.yaml", manifest)
+    with pytest.raises(DatasetSpecError, match="conflicting targets"):
+        execute_dataset_spec(ds, ds / "fixtures", manifest, repo_root=REPO_ROOT)

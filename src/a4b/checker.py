@@ -25,6 +25,7 @@ import sys
 import tempfile
 import time
 from typing import Any, Iterator
+from urllib.parse import urlparse
 import numpy as np
 import pandas as pd
 import pyarrow as pa
@@ -65,6 +66,7 @@ from a4b.ast_guard import (
 from a4b.yaml_bounds import strict_bounded_load
 from a4b.data_fetch import (
     DataFetchError,
+    InsecureSourceError,
     MAX_COMMITTED_SAMPLE_SHEET_BYTES,
     MAX_REMOTE_ARCHIVE_MEMBER_BYTES,
     MAX_STAGED_FILE_BYTES,
@@ -72,6 +74,7 @@ from a4b.data_fetch import (
     validate_remote_url,
     validate_safe_relative_name,
 )
+from a4b.data_tables import ALLOWED_HOSTS_BY_KIND, ALLOWED_HOSTS_BY_REPOSITORY
 from a4b.dataset_spec import (
     DATASET_SPEC_FILENAME,
     DatasetSpecError,
@@ -2184,6 +2187,39 @@ _LOCAL_ABS_PATH_RE = re.compile(
 _DERIVED_KEYS = ("derived_from", "derived_script", "derived_script_sha256", "derived_command")
 _ARCHIVE_KEYS = ("archive_member", "archive_sha256", "archive_bytes")
 
+ROUTE_B_ALLOWED_HOSTS: frozenset[str] = ALLOWED_HOSTS_BY_KIND["paper_named_repository"]
+ROUTE_B_ALLOWED_HOSTS_BY_LICENCE: dict[str, frozenset[str]] = {
+    "ncbi-geo": ALLOWED_HOSTS_BY_REPOSITORY["GEO"],
+}
+
+
+def validate_route_b_remote_url(
+    url: str,
+    *,
+    licence: str | None = None,
+    allow_test_example_org: bool = False,
+) -> str:
+    """Enforce HTTPS, port 443, and public-repository host allowlisting for Route B remote URLs."""
+    validate_remote_url(url)
+    parsed = urlparse(url)
+    if parsed.port is not None and parsed.port != 443:
+        raise InsecureSourceError(f"Non-443 port {parsed.port} is refused in Route B URL: {url!r}")
+    host = (parsed.hostname or "").lower().rstrip(".")
+    norm_licence = licence.strip().lower() if isinstance(licence, str) and licence.strip() else None
+    if allow_test_example_org and host == "example.org" and norm_licence is None:
+        return url
+    if norm_licence in ROUTE_B_ALLOWED_HOSTS_BY_LICENCE:
+        allowed = ROUTE_B_ALLOWED_HOSTS_BY_LICENCE[norm_licence]
+    else:
+        allowed = ROUTE_B_ALLOWED_HOSTS
+    if host not in allowed:
+        raise InsecureSourceError(
+            f"Route B remote URL host {host!r} is not allowlisted"
+            + (f" for licence {licence!r}" if norm_licence else "")
+            + f"; allowed: {sorted(allowed)}"
+        )
+    return url
+
 
 def _validate_legacy_source_url(url: Any) -> None:
     """Allow informational ftp:// links in legacy manifests omitting `kind` while still checking URL/host hygiene."""
@@ -2193,7 +2229,11 @@ def _validate_legacy_source_url(url: Any) -> None:
     validate_remote_url(url)
 
 
-def _validate_manifest_sources(manifest: dict[str, Any]) -> list[str]:
+def _validate_manifest_sources(
+    manifest: dict[str, Any],
+    *,
+    allow_test_example_org: bool = False,
+) -> list[str]:
     """Validate source kinds, size policy tiers, remote URLs, and deterministic derived-file provenance."""
     errors: list[str] = []
     sources = manifest.get("sources", [])
@@ -2243,7 +2283,11 @@ def _validate_manifest_sources(manifest: dict[str, Any]) -> list[str]:
                 errors.append(f"manifest.sources[{lname}]: kind='remote_file' requires a non-empty https:// url")
             else:
                 try:
-                    validate_remote_url(url)
+                    validate_route_b_remote_url(
+                        url,
+                        licence=src.get("licence"),
+                        allow_test_example_org=allow_test_example_org,
+                    )
                 except DataFetchError as exc:
                     errors.append(f"manifest.sources[{lname}]: {exc}")
             if has_archive or has_derived:
@@ -2716,7 +2760,11 @@ def load_dataset_docs(ddir: Path, root: Path) -> tuple[dict[str, Any], list[dict
                 except (RouteCError, DataFetchError) as exc:
                     errors.append(f"ROUTE_C[manifest.yaml]: {exc}")
             if manifest.get("sources"):
-                errors.extend(_validate_manifest_sources(manifest))
+                in_repo_datasets = (
+                    ddir.resolve().parent == (root / "datasets").resolve()
+                    and ((root / ".git").exists() or root.resolve() == Path(__file__).resolve().parents[2].resolve())
+                )
+                errors.extend(_validate_manifest_sources(manifest, allow_test_example_org=not in_repo_datasets))
             errors.extend(_validate_manifest_defects(manifest))
             errors.extend(validate_manifest_tools_used(manifest))
         if not errors and is_declarative_dataset_dir(ddir, manifest if isinstance(manifest, dict) else None):

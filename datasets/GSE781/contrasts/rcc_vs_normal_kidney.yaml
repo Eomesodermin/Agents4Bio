@@ -13,7 +13,9 @@ group_column: tissue_status
 case_value: renal_cell_carcinoma
 reference_value: normal_kidney
 dropped_covariates:
-  sex: 'not_measured: sex not reported in GEO metadata; paired patient batch present'
+  sex: 'not_measured: sex reported in GEO (12 male, 5 female across 10 patients; recorded
+    in samples.tsv reported_sex) is nested in paired patient batch (collinear with
+    batch)'
 composition_marker_column: null
 donor_pool_id: null
 shared_control_group_id: null
