@@ -139,7 +139,7 @@ _PRINTABLE_TOKEN_RE = re.compile(r"^[\x21-\x7e]+$")
 GITHUB_API_BASE = "https://api.github.com"
 MAX_GITHUB_API_BYTES = 4 * 1024 * 1024  # 4 MB
 MAX_GITHUB_REF_PAGES = 10
-MAX_GITHUB_COMPARE_CALLS = 100
+MAX_GITHUB_COMPARE_CALLS = 30
 _PANDAS_DIM_FOOTER_RE = re.compile(r"\b([0-9][0-9,]*)\s+rows?\s*[×x]\s*([0-9][0-9,]*)\s+columns?\b", re.IGNORECASE)
 _FORBIDDEN_DYNAMIC_CALLS = frozenset({"exec", "eval", "globals", "locals", "vars", "get_ipython"})
 _FORBIDDEN_DYNAMIC_NAMES = _FORBIDDEN_DYNAMIC_CALLS | frozenset({"__import__", "__builtins__"})
@@ -593,7 +593,11 @@ class SourcePolicyError(DataTableError):
 
 
 class SourceVerificationUnavailable(DataTableError):
-    """Raised when Europe PMC is temporarily unavailable for source verification."""
+    """Raised when Europe PMC or GitHub is temporarily unavailable for source verification."""
+
+
+class GitHubAuthError(DataTableError):
+    """Raised when configured GitHub API credentials are malformed or rejected (HTTP 401)."""
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -825,6 +829,7 @@ def _github_api_get_json(
     deadline: float,
     allow_not_found: bool = False,
     max_bytes: int = MAX_GITHUB_API_BYTES,
+    rate_limit_out: list[int] | None = None,
 ) -> Any:
     """Fetch read-only JSON from `api.github.com` with no redirects, total deadline, and strict 4 MB cap."""
     if not url.startswith(f"{GITHUB_API_BASE}/"):
@@ -833,20 +838,46 @@ def _github_api_get_json(
     if remaining <= 0:
         raise SourceVerificationUnavailable(f"GitHub API timed out before requesting {url}")
     headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"}
-    token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
+    token = (
+        os.environ.get("A4B_GITHUB_READ_TOKEN")
+        or os.environ.get("GITHUB_READ_TOKEN")
+        or os.environ.get("GITHUB_TOKEN")
+        or os.environ.get("GH_TOKEN")
+        or ""
+    ).strip()
     if token:
         if not _PRINTABLE_TOKEN_RE.fullmatch(token):
-            raise SourceVerificationUnavailable("GITHUB_TOKEN/GH_TOKEN is not printable ASCII without spaces")
+            raise GitHubAuthError(
+                "Configured GitHub token (A4B_GITHUB_READ_TOKEN/GITHUB_READ_TOKEN/GITHUB_TOKEN/GH_TOKEN) "
+                "is malformed (must be printable ASCII without spaces)"
+            )
         headers["Authorization"] = f"Bearer {token}"
     opener = urllib.request.build_opener(_NoRedirect())
     req = urllib.request.Request(url, headers=headers)
     try:
         with opener.open(req, timeout=max(remaining, 0.01)) as resp:
+            if rate_limit_out is not None:
+                resp_hdrs = getattr(resp, "headers", None)
+                rem_val = resp_hdrs.get("X-RateLimit-Remaining") if resp_hdrs is not None else None
+                if rem_val is not None:
+                    try:
+                        rate_limit_out[:] = [int(str(rem_val).strip())]
+                    except ValueError:
+                        pass
             raw = _stream_read_bounded(resp, max_bytes, f"GitHub API response for {url}", deadline=deadline)
     except urllib.error.HTTPError as exc:
         try:
             if 300 <= exc.code < 400:
-                raise DataTableError(f"GitHub API returned unexpected redirect HTTP {exc.code} for {url}") from None
+                raise DataTableError(
+                    f"GitHub API returned unexpected redirect HTTP {exc.code} for {url} "
+                    "(repository may have been renamed or transferred; redirecting is refused and "
+                    "contributors cannot substitute the new name because source.accession must match "
+                    "the repository name cited in the paper text)"
+                ) from None
+            if exc.code == 401:
+                raise GitHubAuthError(
+                    f"GitHub API authentication failed (HTTP 401) for {url}: check configured GitHub token credentials"
+                ) from None
             if allow_not_found and exc.code in (404, 422):
                 return None
             if exc.code == 429 or exc.code >= 500:
@@ -889,11 +920,17 @@ def _github_compare_reaches_commit(
     sha_lower: str,
     *,
     deadline: float,
+    rate_limit_out: list[int] | None = None,
 ) -> bool:
     """Return True iff GitHub compare `{ref_full}...{sha}` proves `sha` is identical to or an ancestor of `ref_full`."""
     q_ref = quote(ref_full, safe="")
     url = f"{GITHUB_API_BASE}/repos/{owner}/{repo}/compare/{q_ref}...{sha_lower}"
-    doc = _github_api_get_json(url, deadline=deadline, allow_not_found=True)
+    try:
+        doc = _github_api_get_json(
+            url, deadline=deadline, allow_not_found=True, rate_limit_out=rate_limit_out
+        )
+    except HostileInputError:
+        return False
     if doc is None:
         return False
     if not isinstance(doc, dict):
@@ -922,13 +959,18 @@ def _list_github_refs(
     kind: str,
     *,
     deadline: float,
+    rate_limit_out: list[int] | None = None,
 ) -> tuple[list[tuple[str, str]], bool]:
     """List `(name, commit_sha_lower)` for upstream `branches` or `tags` up to `MAX_GITHUB_REF_PAGES`."""
     refs: list[tuple[str, str]] = []
     truncated = False
     for page in range(1, MAX_GITHUB_REF_PAGES + 1):
+        if rate_limit_out and rate_limit_out[0] <= 0:
+            raise SourceVerificationUnavailable("GitHub API rate limit exhausted (X-RateLimit-Remaining: 0)")
         url = f"{GITHUB_API_BASE}/repos/{owner}/{repo}/{kind}?per_page=100&page={page}"
-        items = _github_api_get_json(url, deadline=deadline, allow_not_found=False)
+        items = _github_api_get_json(
+            url, deadline=deadline, allow_not_found=False, rate_limit_out=rate_limit_out
+        )
         if not isinstance(items, list):
             raise DataTableError(f"GitHub {kind} API returned non-list payload for {owner}/{repo}")
         for entry in items:
@@ -969,39 +1011,61 @@ def verify_github_commit_reachable(
         raise SourcePolicyError(f"GitHub commit SHA must be 40 hex characters, got {sha!r}")
     sha_lower = sha.lower()
     deadline = time.monotonic() + timeout
+    rate_limit_rem: list[int] = []
+
+    def _require_rate_limit_budget() -> None:
+        if rate_limit_rem and rate_limit_rem[0] <= 0:
+            raise SourceVerificationUnavailable("GitHub API rate limit exhausted (X-RateLimit-Remaining: 0)")
 
     repo_doc = _github_api_get_json(
         f"{GITHUB_API_BASE}/repos/{owner}/{repo}",
         deadline=deadline,
         allow_not_found=False,
+        rate_limit_out=rate_limit_rem,
     )
     if not isinstance(repo_doc, dict):
         raise DataTableError(f"GitHub repository API returned unexpected payload for {owner}/{repo}")
     full_name = repo_doc.get("full_name")
-    if isinstance(full_name, str) and full_name.lower() != f"{owner}/{repo}".lower():
-        raise DataTableError(f"GitHub repository {owner}/{repo} resolved to {full_name!r}")
+    if not isinstance(full_name, str) or not full_name.strip() or full_name.lower() != f"{owner}/{repo}".lower():
+        raise DataTableError(
+            f"GitHub repository {owner}/{repo} resolved to {full_name!r} "
+            "(repository name mismatch; contributors cannot substitute a renamed repository "
+            "when source.accession must match the repository cited in the paper text)"
+        )
     default_branch = repo_doc.get("default_branch")
     if isinstance(default_branch, str) and default_branch:
+        _require_rate_limit_budget()
         if _github_compare_reaches_commit(
-            owner, repo, f"refs/heads/{default_branch}", sha_lower, deadline=deadline
+            owner,
+            repo,
+            f"refs/heads/{default_branch}",
+            sha_lower,
+            deadline=deadline,
+            rate_limit_out=rate_limit_rem,
         ):
             return
 
     # Confirm the SHA is a real commit object before scanning branches/tags (404/422 fails immediately).
+    _require_rate_limit_budget()
     commit_doc = _github_api_get_json(
         f"{GITHUB_API_BASE}/repos/{owner}/{repo}/commits/{sha_lower}",
         deadline=deadline,
         allow_not_found=False,
+        rate_limit_out=rate_limit_rem,
     )
     if not isinstance(commit_doc, dict) or str(commit_doc.get("sha") or "").lower() != sha_lower:
         raise DataTableError(f"GitHub commit {sha_lower} not found in {owner}/{repo}")
 
-    branches, branches_truncated = _list_github_refs(owner, repo, "branches", deadline=deadline)
+    branches, branches_truncated = _list_github_refs(
+        owner, repo, "branches", deadline=deadline, rate_limit_out=rate_limit_rem
+    )
     for _, tip_sha in branches:
         if tip_sha == sha_lower:
             return
 
-    tags, tags_truncated = _list_github_refs(owner, repo, "tags", deadline=deadline)
+    tags, tags_truncated = _list_github_refs(
+        owner, repo, "tags", deadline=deadline, rate_limit_out=rate_limit_rem
+    )
     for _, tip_sha in tags:
         if tip_sha == sha_lower:
             return
@@ -1026,8 +1090,16 @@ def verify_github_commit_reachable(
                 f"GitHub commit {sha_lower} reachability check exceeded {MAX_GITHUB_COMPARE_CALLS} "
                 f"branch/tag comparisons in {owner}/{repo}"
             )
+        _require_rate_limit_budget()
         compare_calls += 1
-        if _github_compare_reaches_commit(owner, repo, ref_full, sha_lower, deadline=deadline):
+        if _github_compare_reaches_commit(
+            owner,
+            repo,
+            ref_full,
+            sha_lower,
+            deadline=deadline,
+            rate_limit_out=rate_limit_rem,
+        ):
             return
 
     if branches_truncated or tags_truncated:
@@ -5252,7 +5324,7 @@ def verify_data_sources(
     }
 
     supp_basenames, repo_chunks = _extract_xml_sources(root)
-    verified_github_commits: set[tuple[str, str, str]] = set()
+    github_commit_results: dict[tuple[str, str, str], tuple[str, str]] = {}
     not_checked_reason: str | None = None
     for tbl in data_doc.get("tables", []):
         tid = tbl["table_id"]
@@ -5335,24 +5407,32 @@ def verify_data_sources(
             elif repo_norm == "github" and (urlparse(uri_str).hostname or "").lower() == "raw.githubusercontent.com":
                 gh_owner, gh_repo, gh_sha = _raw_github_parts(uri_str)
                 gh_key = (gh_owner.lower(), gh_repo.lower(), gh_sha.lower())
-                if gh_key not in verified_github_commits:
+                if gh_key not in github_commit_results:
                     try:
                         verify_github_commit_reachable(gh_owner, gh_repo, gh_sha, timeout=timeout)
+                    except GitHubAuthError:
+                        raise
                     except SourceVerificationUnavailable as exc:
-                        if not_checked_reason is None:
-                            not_checked_reason = str(exc)
-                        table_results.append(
-                            {"table_id": tid, "kind": str(kind), "status": "not_checked", "detail": str(exc)}
-                        )
-                        continue
+                        github_commit_results[gh_key] = ("not_checked", str(exc))
                     except DataTableError as exc:
-                        msg = f"table {tid}: {exc}"
-                        errors.append(msg)
-                        table_results.append(
-                            {"table_id": tid, "kind": str(kind), "status": "failed", "detail": msg}
-                        )
-                        continue
-                    verified_github_commits.add(gh_key)
+                        github_commit_results[gh_key] = ("failed", str(exc))
+                    else:
+                        github_commit_results[gh_key] = ("verified", raw_acc)
+                gh_status, gh_detail = github_commit_results[gh_key]
+                if gh_status == "not_checked":
+                    if not_checked_reason is None:
+                        not_checked_reason = gh_detail
+                    table_results.append(
+                        {"table_id": tid, "kind": str(kind), "status": "not_checked", "detail": gh_detail}
+                    )
+                    continue
+                if gh_status == "failed":
+                    msg = f"table {tid}: {gh_detail}"
+                    errors.append(msg)
+                    table_results.append(
+                        {"table_id": tid, "kind": str(kind), "status": "failed", "detail": msg}
+                    )
+                    continue
                 table_results.append({"table_id": tid, "kind": str(kind), "status": "verified", "detail": raw_acc})
             else:
                 table_results.append({"table_id": tid, "kind": str(kind), "status": "verified", "detail": raw_acc})
@@ -5880,6 +5960,8 @@ def reproduce_data_entry(
                         src.get("repository"),
                         paper_id=data_doc.get("paper_id"), accession=src.get("accession"),
                     )
+            except GitHubAuthError:
+                raise
             except (urllib.error.URLError, OSError, DataTableError) as exc:
                 receipt_tables.append({
                     "table_id": tid,

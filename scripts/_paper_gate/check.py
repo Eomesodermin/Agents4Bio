@@ -103,7 +103,12 @@ from _paper_gate.validation import (
 _WORKER_WORKTREE: Path | None = None
 
 
-def _stage_env(repo_root: Path, *, extra_env: dict[str, str] | None = None) -> dict[str, str]:
+def _stage_env(
+    repo_root: Path,
+    *,
+    extra_env: dict[str, str] | None = None,
+    include_github_read_token: bool = True,
+) -> dict[str, str]:
     allowed_env_keys = (
         "PATH",
         "HOME",
@@ -123,6 +128,16 @@ def _stage_env(repo_root: Path, *, extra_env: dict[str, str] | None = None) -> d
         "A4B_EPMC_MAX_CONCURRENT",
     )
     env = {k: os.environ[k] for k in allowed_env_keys if k in os.environ}
+    if include_github_read_token:
+        read_token = (
+            os.environ.get("A4B_GITHUB_READ_TOKEN")
+            or os.environ.get("GITHUB_READ_TOKEN")
+            or os.environ.get("GITHUB_TOKEN")
+            or os.environ.get("GH_TOKEN")
+            or ""
+        ).strip()
+        if read_token:
+            env["A4B_GITHUB_READ_TOKEN"] = read_token
     src_dir = repo_root / "src"
     if not src_dir.is_dir():
         src_dir = Path(__file__).resolve().parents[2] / "src"
@@ -299,7 +314,7 @@ def _stage_and_check_dataset(
                     capture_output=True,
                     text=True,
                     timeout=CHECK_PAPER_TIMEOUT_S,
-                    env=_stage_env(repo_root),
+                    env=_stage_env(repo_root, include_github_read_token=False),
                     cwd=str(repo_root),
                 )
                 if model_proc.returncode != 0:
@@ -449,7 +464,7 @@ def _run_phase1_subprocess_checks(
             backup_dir = _stage_folder_into_root(
                 work_root, classification.folder, raw_blobs, Path(p1_tmp), include_extras=False
             )
-            env = _stage_env(work_root, extra_env=extra_env)
+            env = _stage_env(work_root, extra_env=extra_env, include_github_read_token=False)
 
             # 1. a4b check-paper --verify-licence --json (core-touching classes only; stage before data.yaml)
             cp_out: dict[str, Any] = {}
@@ -512,13 +527,14 @@ def _run_phase1_subprocess_checks(
                 if verify_sources:
                     cd_cmd.append("--verify-sources")
                 cd_cmd.append("--json")
+                cd_env = _stage_env(work_root, extra_env=extra_env, include_github_read_token=verify_sources)
                 try:
                     cd = subprocess.run(
                         cd_cmd,
                         capture_output=True,
                         text=True,
                         timeout=CHECK_PAPER_TIMEOUT_S,
-                        env=env,
+                        env=cd_env,
                         cwd=str(work_root),
                     )
                 except subprocess.TimeoutExpired:
@@ -529,6 +545,8 @@ def _run_phase1_subprocess_checks(
                 except ValueError:
                     cd_out = {}
 
+                if cd_out.get("operator_error"):
+                    raise GateError(f"check-data operator error: {cd_out['operator_error']}")
                 if cd_out.get("not_checked") is True:
                     reason = cd_out.get("reason") or "Europe PMC could not be reached for source verification"
                     return {"check_paper": cp_out, "check_data": cd_out}, [f"not checked: {reason}"], True
@@ -1608,6 +1626,8 @@ def _run_phase1_pool(
                 cls = fut_to_cls[fut]
                 try:
                     results[cls.folder] = fut.result()
+                except GateError:
+                    raise
                 except (BrokenProcessPool, Exception) as exc:
                     results[cls.folder] = {
                         "folder": cls.folder,

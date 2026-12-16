@@ -62,9 +62,15 @@ def _add_check_data(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
 
 
 def _run_check_data(args: argparse.Namespace) -> int:
-    from a4b.data_tables import check_data_entry
+    from a4b.data_tables import GitHubAuthError, check_data_entry
 
-    res = check_data_entry(args.paper_dir, verify_sources=args.verify_sources, table_id=args.table_id)
+    try:
+        res = check_data_entry(args.paper_dir, verify_sources=args.verify_sources, table_id=args.table_id)
+    except GitHubAuthError as exc:
+        if args.json:
+            print(json.dumps({"operator_error": str(exc)}, indent=2))
+        print(f"OPERATOR ERROR: {exc}", file=sys.stderr)
+        return 3
     if args.json:
         print(json.dumps(res, indent=2))
     else:
