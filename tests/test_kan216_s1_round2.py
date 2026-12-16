@@ -98,7 +98,7 @@ def test_a_hash_failure_refuses_the_edit_at_check_with_the_real_stage_when_the_h
     repo, pulls = _main_repo(tmp_path)
     _stub_real_stage(monkeypatch, repo)
     new = _with_big((repo / FOLDER / "claims.yaml").read_bytes(), FORMS[form])
-    monkeypatch.setattr(gate, "claims_content_sha256", lambda raw: (_ for _ in ()).throw(gate.GateError("forced")))
+    monkeypatch.setattr(gate, "claims_content_sha256", lambda raw, **_kw: (_ for _ in ()).throw(gate.GateError("forced")))
     api, remote, head = _edit_pr(tmp_path, repo, pulls, new)
     out = gate.run_check(api, repo, 40, "pull_request_target", expected_sha=head, remote_url=remote, allow_local_remote=True)
     summary = _summary(out)
@@ -130,7 +130,7 @@ def test_a_claims_file_that_cannot_be_hashed_is_refused_at_add_and_at_edit_by_th
     cls = gate.FileClassification("edit", PMCID, FOLDER.split("/")[1], FOLDER, {"claims.yaml": {"filename": f"{FOLDER}/claims.yaml"}})
     blobs = {name: (repo / FOLDER / name).read_bytes() for name in gate.ENTRY_FILES}
     blobs["claims.yaml"] = raw
-    monkeypatch.setattr(gate, "claims_content_sha256", lambda raw: (_ for _ in ()).throw(gate.GateError("forced")))
+    monkeypatch.setattr(gate, "claims_content_sha256", lambda raw, **_kw: (_ for _ in ()).throw(gate.GateError("forced")))
     _, problems = gate._stage_and_check_entry(repo, cls, blobs)
     assert any("cannot be hashed" in p for p in problems), problems
     cls_new = gate.FileClassification("new", PMCID, FOLDER.split("/")[1], FOLDER, {n: {"filename": f"{FOLDER}/{n}"} for n in gate.ENTRY_FILES})
@@ -172,7 +172,7 @@ def test_claims_times_reads_only_the_papers_it_is_asked_for(tmp_path: Path, monk
         _commit_at(repo, 1_700_000_000 + n * 100, "step")
     hashed: list[bytes] = []
     real = desk_feed.claims_content_sha256
-    monkeypatch.setattr(desk_feed, "claims_content_sha256", lambda raw: hashed.append(raw) or real(raw))
+    monkeypatch.setattr(desk_feed, "claims_content_sha256", lambda raw, **kw: hashed.append(raw) or real(raw, **kw))
     times = desk_feed.claims_times(repo / "papers", {"PMC1"})
     assert list(times) == ["PMC1"] and len(times["PMC1"]) == 4
     assert len(hashed) == 4 and all(b"v: " in raw for raw in hashed)
@@ -199,7 +199,7 @@ def test_review_tasks_hashes_nothing_for_a_paper_with_no_stale_review(tmp_path: 
     monkeypatch.setattr(desk_feed, "review_sampled", lambda *a: True)
     hashed: list[bytes] = []
     real = desk_feed.claims_content_sha256
-    monkeypatch.setattr(desk_feed, "claims_content_sha256", lambda raw: hashed.append(raw) or real(raw))
+    monkeypatch.setattr(desk_feed, "claims_content_sha256", lambda raw, **kw: hashed.append(raw) or real(raw, **kw))
     desk_feed.review_tasks(repo / "papers", resolve=lambda c: desk_feed.PrAuthor(1, "alice", "NONE"))
     assert hashed and not any(b"w: " in raw for raw in hashed)
     assert any(b"v: 0" in raw for raw in hashed)
@@ -222,7 +222,9 @@ def test_a_two_line_access_status_is_read_with_the_trusted_loader_and_the_licenc
     assert summary["verdict"] == "flag" and any("whose reviews store quotes" in r for r in summary["reasons"]), summary
 
 
-def test_the_tally_names_an_unhashable_claims_file_as_a_review_problem_not_a_hash_error(tmp_path: Path) -> None:
+def test_the_tally_names_an_unhashable_claims_file_as_a_review_problem_not_a_hash_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
     repo, pulls = _main_repo(tmp_path)
     _merge_review_to_main(repo, pulls, BOB)
     path = repo / FOLDER / "claims.yaml"
@@ -230,27 +232,48 @@ def test_the_tally_names_an_unhashable_claims_file_as_a_review_problem_not_a_has
     raw = path.read_bytes()
     review = repo / FOLDER / "reviews" / "bob-reviewer.yaml"
     path.write_bytes(raw)
-    original = claims_hash.claims_content_sha256
     # a review that is raw-fresh and carries a content key, against a claims file the hash refuses
     review.write_text(yaml.safe_dump({**yaml.safe_load(review.read_text()), "claims_sha256": hashlib.sha256(raw).hexdigest()}, sort_keys=False))
 
-    def refuse(_raw: bytes) -> str:
+    calls: list[dict[str, Any]] = []
+
+    def refuse(_raw: bytes, **kwargs: Any) -> str:
+        calls.append(kwargs)
         raise claims_hash.ClaimsHashError("cannot hash")
 
-    import a4b.reviews as reviews_mod
-
-    reviews_mod.claims_content_sha256 = refuse
-    try:
-        problems = reviews.check_review(repo / FOLDER, review, contributor_id=ALICE["id"])
-        invalid: list[dict[str, str]] = []
-        reviews.review_tally(repo / "papers", invalid_reviews=invalid)
-        with pytest.raises(reviews.ReviewError) as caught:
-            reviews.review_tally(repo / "papers")
-    finally:
-        reviews_mod.claims_content_sha256 = original
+    monkeypatch.setattr(reviews, "claims_content_sha256", refuse)
+    problems = reviews.check_review(repo / FOLDER, review, contributor_id=ALICE["id"])
+    invalid: list[dict[str, str]] = []
+    reviews.review_tally(repo / "papers", invalid_reviews=invalid)
+    with pytest.raises(reviews.ReviewError) as caught:
+        reviews.review_tally(repo / "papers")
     assert any("cannot be checked" in p for p in problems)
     assert len(invalid) == 1 and not isinstance(caught.value, claims_hash.ClaimsHashError)
+    assert any("sort" in kw for kw in calls), calls
     assert doc
+
+
+def test_monkeypatched_claims_content_sha256_refusal_runs_cleanly_after_warm_cache(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    raw = _claims_bytes()
+    assert claims_hash.claims_content_sha256(raw) == reviews._cached_content_sha(raw)
+    assert claims_hash._CONTENT_SHA_CACHE and reviews._REVIEW_SHA_CACHE
+
+    reviews._REVIEW_SHA_CACHE.clear()
+    claims_hash._CONTENT_SHA_CACHE.clear()
+
+    calls: list[dict[str, Any]] = []
+
+    def refuse(_raw: bytes, **kwargs: Any) -> str:
+        calls.append(kwargs)
+        raise claims_hash.ClaimsHashError("cannot hash")
+
+    monkeypatch.setattr(reviews, "claims_content_sha256", refuse)
+    with pytest.raises(claims_hash.ClaimsHashError, match="cannot hash"):
+        reviews.claims_content_sha256(raw, sort=True)
+    assert reviews._cached_digest_sha(raw, sort=True) is None
+    assert len(calls) == 2 and all(kw == {"sort": True} for kw in calls), calls
 
 
 def test_pyyaml_is_pinned_below_the_next_major() -> None:

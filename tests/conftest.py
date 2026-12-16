@@ -69,6 +69,21 @@ def mirror_lists_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(paper_text, "_mirror_versions", lambda pmcid: [])
 
 
+def _clear_sha_caches() -> None:
+    for mod_name, attr in (("a4b.reviews", "_REVIEW_SHA_CACHE"), ("a4b.claims_hash", "_CONTENT_SHA_CACHE")):
+        mod = sys.modules.get(mod_name)
+        if mod is not None:
+            getattr(mod, attr).clear()
+
+
+@pytest.fixture(autouse=True)
+def clear_claims_sha_caches() -> Iterator[None]:
+    """Clear module-level claims SHA caches around every test so monkeypatched hashes never hit stale entries."""
+    _clear_sha_caches()
+    yield
+    _clear_sha_caches()
+
+
 @pytest.fixture
 def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     """Opt-in fixture that blocks outbound socket connections and urllib requests."""
