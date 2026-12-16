@@ -108,7 +108,7 @@ READ_APP_BOT_LOGIN = "a4b-gate-reader[bot]"
 BATCH_MERGE_BRANCH_PREFIX = "bot/batch-merge-"
 PR_SYNC_ATTEMPTS = 3
 MERGE_ATTEMPTS = 3
-CHECKER_STALE_PREFIXES = ("scripts/_paper_gate/", "src/a4b/", "schema/", "registry/", "requirements/")
+CHECKER_STALE_PREFIXES = ("scripts/_paper_gate/", "src/a4b/", "schema/", "registry/", "requirements/", "web/")
 CHECKER_STALE_EXACT_PATHS = frozenset(
     {
         "scripts/ci_paper_gate.py",

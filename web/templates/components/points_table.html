@@ -1,0 +1,40 @@
+
+        <div class="table-surface">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                {% if compact %}<th>Contributor</th>
+                <th>Papers</th>
+                <th>Points</th>{% else %}<th>Contributor</th>
+                <th>Papers entered</th>
+                <th>Full coverage</th>
+                <th>Claims entered</th>
+                <th>Data tables</th>{% if has_dataset_specs %}
+                <th>Dataset specs</th>{% endif %}
+                <th>Reviews</th>{% if has_sample_audits %}
+                <th>Sheet audits</th>{% endif %}
+                <th>Reruns</th>
+                <th>Points</th>{% endif %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in body_rows %}{% if compact %}<tr>
+                  <td>{{ r.who_html }}</td>
+                  <td>{{ r.papers | comma }}</td>
+                  <td><strong>{{ r.points | comma }}</strong></td>
+                </tr>{% else %}<tr>
+                  <td>{{ r.who_html }}</td>
+                  <td>{{ r.papers | comma }}</td>
+                  <td>{{ r.full_coverage_papers | comma }}</td>
+                  <td>{{ r.claims | comma }}</td>
+                  <td>{{ r.data_yamls | comma }}</td>{% if has_dataset_specs %}
+                  <td>{{ r.dataset_specs | comma }}</td>{% endif %}
+                  <td>{{ r.reviews | comma }}</td>{% if has_sample_audits %}
+                  <td>{{ r.sample_sheet_audits | comma }}</td>{% endif %}
+                  <td>{{ r.reruns | comma }}</td>
+                  <td><strong>{{ r.points | comma }}</strong></td>
+                </tr>{% endif %}{% endfor %}
+            </tbody>
+          </table>
+        </div>{{ truncated_note }}{{ maintainer_note }}{{ left_out_html }}
+        

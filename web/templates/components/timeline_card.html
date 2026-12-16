@@ -1,0 +1,24 @@
+
+    <div class="timeline-chart-card" data-timeline-chart data-history-mode="{{ history_mode }}">
+      <div class="section-head" style="margin-bottom:var(--s-1);">
+        <h3 style="margin:0;">Cumulative papers &amp; claims over time</h3>
+        <span class="muted" style="font-size:var(--text-sm);">{{ cum_papers | comma }} papers &middot; {{ cum_claims | comma }} claims</span>
+      </div>
+      <svg class="timeline-chart-svg" viewBox="0 0 {{ w }} {{ h }}" role="img" aria-label="Cumulative papers and claims over time">
+        {{ grid_svg }}
+        <line class="timeline-axis-line" x1="{{ left }}" y1="{{ axis_y }}" x2="{{ axis_x2 }}" y2="{{ axis_y }}" />
+        <polygon class="timeline-area-papers" points="{{ area_pts }}" />
+        <polyline class="timeline-line-papers" points="{{ p_line }}" />
+        <polyline class="timeline-line-claims" points="{{ c_line }}" />
+        {{ dots_svg }}
+        {{ x_ticks_svg }}
+        <text class="timeline-axis-label" font-size="11" x="{{ left }}" y="12" text-anchor="start">Papers</text>
+        <text class="timeline-axis-label" font-size="11" x="{{ right_label_x }}" y="12" text-anchor="end">Claims</text>
+      </svg>
+      <div class="timeline-chart-legend">
+        <span class="timeline-legend-item"><span class="timeline-legend-swatch is-papers"></span>Cumulative papers</span>
+        <span class="timeline-legend-item"><span class="timeline-legend-swatch is-claims"></span>Cumulative claims</span>
+        <span class="muted" style="margin-left:auto;">{{ note }}</span>
+      </div>
+    </div>
+    

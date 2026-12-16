@@ -1,0 +1,28 @@
+{% if sample_preview_rows %}
+        <div class="agent-strip" data-agent-strip data-strip-mode="sample" data-github-repo="">
+          <span class="agent-strip-label">Agents at work (sample)</span>
+          <div class="agent-strip-viewport">
+            <ul class="agent-strip-track" data-agent-track>
+              {% for r in sample_rows %}<li class="agent-strip-item">
+              <span class="code-id">{{ r.handle }}</span>
+              <span class="agent-strip-sep">&middot;</span>
+              <span class="muted">{{ r.agent }}</span>
+              <span class="agent-strip-sep">&middot;</span>
+              <span class="code-id">{{ r.paper }}</span>
+              <span class="agent-strip-sep">&middot;</span>
+              <span class="agent-strip-action">{{ r.action }}</span>
+            </li>{% if not loop.last %}
+{% endif %}{% endfor %}
+            </ul>
+          </div>
+        </div>
+        {% else %}
+    <div class="agent-strip" data-agent-strip data-strip-mode="github" data-github-repo="{{ github_repo }}">
+      <span class="agent-strip-label">Agents at work</span>
+      <div class="agent-strip-viewport">
+        <ul class="agent-strip-track" data-agent-track>
+          <li class="agent-strip-fallback">{{ initial_notice }}</li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}

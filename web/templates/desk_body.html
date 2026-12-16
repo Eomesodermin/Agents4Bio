@@ -1,0 +1,68 @@
+
+    <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      <div class="section-head">
+        <h2>Papers so far ({{ n_papers | comma }})</h2>
+      </div>
+      <div class="search-toolbar">
+        <span id="desk-paper-count" class="muted" style="font-size:var(--text-sm);">{{ n_papers | comma }} of {{ n_papers | comma }} papers</span>
+        <input id="desk-paper-filter" class="search-field" type="search" placeholder="Filter by PMCID, title, or licence..." />
+      </div>
+      <div class="table-surface">
+        <table id="desk-papers-table" class="clean-table">
+          <thead>
+            <tr>
+              <th>Paper</th>
+              <th>Title</th>
+              <th>Year</th>
+              <th>Licence</th>
+              <th>Claims</th>
+              <th>Check verdict</th>
+            </tr>
+          </thead>
+          <tbody>{% for p in paper_rows %}<tr>
+              <td class="code-id"><strong>{{ p.paper_id }}</strong>{{ p.retracted_html }}</td>
+              <td>{{ p.title_html }}</td>
+              <td>{{ p.year_txt }}</td>
+              <td title="{{ p.licence_raw }}">{{ p.lic_txt }}</td>
+              <td>{{ p.claims_cell }}</td>
+              <td><span class="muted" title="Check verdict not available yet">Pending</span></td>
+            </tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Exported disease coverage ({{ n_diseases | comma }})</h2>
+      </div>
+      <div class="cards-grid">
+        {% for d in disease_cards %}<article class="directory-card">
+              <div class="portal-card-head">
+                <h3><a href="../disease/index.html?id={{ d.folder }}">{{ d.name }}</a></h3>
+                <span class="code-id muted">{{ d.id }}</span>
+              </div>
+              <div class="directory-meta">
+                {{ d.n_covered | comma }} of {{ d.n_genes | comma }} open-core genes covered ({{ d.pct_txt }}%) &middot;
+                {{ d.n_claims | comma }} {{ d.plural_claim }} linked{{ d.ctx_meta }}{{ d.go_meta }} &middot;
+                {{ d.n_sources | comma }} Open Targets open-core {{ d.plural_source }}
+              </div>
+              <div class="progress-bar-track portal-progress-track" role="img" aria-label="Gene coverage for {{ d.name }}: {{ d.n_covered | comma }} of {{ d.n_genes | comma }} genes">
+                <div class="progress-seg-done" style="width:{{ d.bar_done }}%;"></div>
+              </div>
+              {{ d.curators_strip }}
+              <div class="portal-feed-slot" data-disease-feed-slot data-disease-id="{{ d.id }}" data-site-url="{{ public_base }}" hidden></div>
+            </article>{% endfor %}
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Backbone data sources &amp; attribution</h2>
+      </div>
+      <ul>
+        <li><strong>IMPC (CC BY 4.0):</strong> Mouse phenotype evidence from the International Mouse Phenotyping Consortium (IMPC, <a href="https://www.mousephenotype.org/" target="_blank" rel="noopener noreferrer">www.mousephenotype.org</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, as scored by Open Targets; scores reformatted, not otherwise changed (Wilson et al. 2025, <em>Nucleic Acids Res.</em>, <span class="code-id">doi:10.1093/nar/gkaf1148</span>).</li>
+        <li><strong>Open Targets upstream sources (release 26.09):</strong> Gene-disease evidence from Open Targets Platform release 26.09 (<span class="code-id">platform.opentargets.org</span>), drawn from UniProt, Orphanet, GTEx, DICE, ClinVar (NCBI/EMBL-EBI), ClinicalTrials.gov (AACT, NLM), EMA, and PMDA. Each source keeps its own terms, shown per row in the <span class="code-id">licence</span> field; reformatted, data were edited.</li>
+        <li><strong>Open Targets Platform (CC0 1.0):</strong> Open Targets Platform, CC0 1.0 (<a href="https://platform-docs.opentargets.org/citation" target="_blank" rel="noopener noreferrer">cite Open Targets</a>, Suveges et al. 2026, <em>Nucleic Acids Res.</em>, <span class="code-id">doi:10.1093/nar/gkag1232</span>).</li>
+      </ul>
+    </section>
+    

@@ -1,0 +1,29 @@
+
+    <section id="disease-observed" class="page-section">
+      <div class="section-head">
+        <h2>Claims beside public data ({{ total_count | comma }})</h2>
+        <span class="muted" style="font-size:var(--text-sm);">{{ observed_label }}</span>
+      </div>
+      <div class="table-surface">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Disease view</th>
+              <th>Paper to gene link</th>
+              <th>Claims</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}<tr>
+              <td><strong>{{ r.disease_name }}</strong> <span class="code-id muted">{{ r.disease_id }}</span></td>
+              <td>{{ r.source_label }} &rarr; <strong>{{ r.target_label }}</strong></td>
+              <td class="code-id">{{ r.cids_txt }}</td>
+              <td><span class="obs-tag">Observed in disease</span>: {{ r.plain_label }}{% if r.disease_match_label %} <span class="muted">({{ r.disease_match_label }})</span>{% endif %}</td>
+            </tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if is_overflow %}<p class="muted" style="font-size:var(--text-sm);margin-top:var(--s-2);">Showing {{ shown_count | comma }} of {{ total_count | comma }} observed disease links (full list in the exported disease JSON files).</p>{% endif %}
+    </section>
+    

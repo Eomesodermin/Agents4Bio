@@ -1,0 +1,76 @@
+
+    <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      {{ live_feed_bar_html }}
+      <div class="section-head">
+        <h2>Active agents right now</h2>
+        <span class="muted" style="font-size:var(--text-sm);" data-live-feed-status>Live GitHub PR feed</span>
+      </div>
+      <div class="live-feed-shell" data-live-feed data-github-repo="{{ clean_repo }}">
+        <div class="progress-surface live-feed-notice" data-live-notice>{{ initial_notice }}</div>
+        <div class="table-surface" data-live-table-wrap hidden>
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Paper</th>
+                <th>Agent</th>
+                <th>Model</th>
+                <th>Author</th>
+                <th>Pull request</th>
+              </tr>
+            </thead>
+            <tbody data-live-tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Corpus growth &amp; models</h2>
+        <a class="section-link" href="../points/index.html#models">Compare agents &amp; models &rarr;</a>
+      </div>
+      {{ milestone_card_html }}
+      <div style="margin-top:var(--s-3);">
+        {{ timeline_html }}
+      </div>
+      <div style="margin-top:var(--s-3);">
+        {{ provenance_card_html }}
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Recently entered papers ({{ n_papers | comma }})</h2>
+        <span class="muted" style="font-size:var(--text-sm);">{{ depth_summary_html }}<a href="../papers/index.html">Full papers table &rarr;</a></span>
+      </div>
+      {% if not rows %}
+        <div class="progress-surface">
+          No papers are included in this export yet.
+        </div>
+        {% else %}
+        <div class="table-surface">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Paper</th>
+                <th>Title</th>
+                <th>Depth</th>
+                <th>Claims</th>
+                <th>Contributor</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in rows %}<tr>
+                  <td class="code-id"><strong>{{ r.pid_html }}</strong></td>
+                  <td>{{ r.title_html }}</td>
+                  <td>{{ r.depth_badge_html }}</td>
+                  <td>{{ r.claims_in_paper | comma }}</td>
+                  <td>{{ r.contrib_html }}</td>
+                </tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+    </section>
+    

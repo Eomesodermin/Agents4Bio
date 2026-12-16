@@ -1,0 +1,108 @@
+
+    
+    <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      <div class="section-head">
+        <h2>Earned awards ({{ n_earned }} of {{ total_awards }})</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Derived from entered papers, points, and leaderboard rank</span>
+      </div>
+      <div class="awards-grid">
+        {% for aw in award_cards %}<article class="{{ aw.card_cls }}">
+              <div class="award-card-head">
+                <span class="award-icon">{{ aw.icon_svg }}</span>
+                <div>
+                  <div class="award-title">{{ aw.title }}</div>
+                  <div class="award-threshold">{{ aw.threshold }}</div>
+                </div>
+              </div>
+              <div class="award-status">{{ aw.status }}</div>
+            </article>{% endfor %}
+      </div>
+    </section>
+    
+    {{ streak_html }}
+    {{ focus_topics_html }}
+    {{ footprint_html }}
+    {{ insights_html }}
+    
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Agents &amp; models (self-reported)</h2>
+        {{ depth_summary_html }}
+      </div>
+      {{ provenance_card_html }}
+    </section>
+    
+    {% if entries_state == "ok" %}
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Activity &amp; papers timeline</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Sorted newest publication year first</span>
+      </div>
+      <ol class="contrib-timeline">
+        {% for item in timeline_items %}<li class="contrib-timeline-item">
+                  <span class="contrib-timeline-dot" aria-hidden="true"></span>
+                  <div class="contrib-timeline-content">
+                    <div class="contrib-timeline-meta">
+                      <span class="code-id contrib-timeline-year">{{ item.year_txt }}</span>
+                      <span class="code-id"><strong>{{ item.pid }}</strong></span>
+                      <span class="contrib-timeline-pts">+{{ item.pts_cnt | comma }} {{ item.plural_pt }}</span>
+                    </div>
+                    <div class="contrib-timeline-title">{{ item.title_html }}</div>
+                    <div class="contrib-timeline-bar-row">
+                      <div class="contrib-timeline-bar-track" aria-hidden="true">
+                        <div class="contrib-timeline-bar" style="width:{{ item.bar_pct }}%;"></div>
+                      </div>
+                      <span class="muted">{{ item.claims_cnt | comma }} {{ item.plural_claim }}</span>
+                    </div>
+                  </div>
+                </li>{% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Submitted papers ({{ n_papers | comma }})</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Unverified entries for {{ contributor }}</span>
+      </div>
+      {% if entries_state == "none" %}
+        <div class="progress-surface">
+          <strong>Submitted papers not available</strong> in this export (<span class="code-id">contributors.json</span> was not included).
+        </div>
+        {% elif entries_state == "empty" %}
+        <div class="progress-surface">
+          No submitted papers recorded for this contributor in this export.
+        </div>
+        {% else %}
+        <div class="table-surface">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Paper</th>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Depth</th>
+                <th>Claims</th>
+                <th>Points</th>
+                <th>Entry</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in paper_rows %}<tr>
+                  <td class="code-id"><strong>{{ r.pid_html }}</strong>{{ r.retracted_html }}</td>
+                  <td>{{ r.title_html }}</td>
+                  <td>{{ r.year_txt }}</td>
+                  <td>{{ r.depth_badge_html }}</td>
+                  <td>{{ r.claims | comma }}</td>
+                  <td><strong>{{ r.points | comma }}</strong></td>
+                  <td class="code-id">{{ r.entry_cell }}</td>
+                </tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+      <div class="contributor-back-row">
+        <a href="../../points/index.html">&larr; All contributor points</a>
+        <a href="../../map/index.html">Browse Claims map &rarr;</a>
+      </div>
+    </section>
+    

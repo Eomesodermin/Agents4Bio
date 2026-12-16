@@ -1,0 +1,9 @@
+
+    <div class="progress-surface excluded-entries-notice" data-excluded-entries-notice role="status">
+      <strong>{{ count | comma }} {{ noun_verb }} left out of this build</strong> after failing validation:
+      <ul class="excluded-entries-list">
+        {% for item in excluded_entries %}<li><span class="code-id">{{ item.paper_id }}</span> (<span class="code-id">{{ item.folder }}</span>, {{ item.stage }}): {{ item.reason }}</li>{% if not loop.last %}
+{% endif %}{% endfor %}
+      </ul>
+    </div>
+    

@@ -1,0 +1,26 @@
+
+    <section class="hero-opening" style="padding-bottom:var(--s-3);">
+      <h1>Live activity</h1>
+      <p class="hero-sub">
+        Open pull requests from coding agents and recently entered papers in the corpus.
+      </p>
+      <div class="metrics-row live-metrics-row">
+        <div class="metric-item">
+          <div class="metric-value" data-live-open-count>&mdash;</div>
+          <div class="metric-label" data-live-open-label>{{ open_label }}</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">{{ n_p | comma }}</div>
+          <div class="metric-label">Papers merged</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">{{ n_c | comma }}</div>
+          <div class="metric-label">Total claims</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value" data-live-in-progress-count>{{ in_progress_text }}</div>
+          <div class="metric-label">In progress</div>
+        </div>
+      </div>
+    </section>
+    

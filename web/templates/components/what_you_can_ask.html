@@ -1,0 +1,16 @@
+
+    <section id="what-you-can-ask" class="page-section">
+      <div class="section-head">
+        <h2>What you can ask the map</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Four kinds of biological questions the structured graph and SQLite snapshot support</span>
+      </div>
+      <div class="ask-map-grid">
+        {% for title, question, desc in cards %}<article class="ask-map-card">
+          <h3>{{ title }}</h3>
+          <p class="ask-map-q">&ldquo;{{ question }}&rdquo;</p>
+          <p class="muted">{{ desc }}</p>
+        </article>{% if not loop.last %}
+{% endif %}{% endfor %}
+      </div>
+    </section>
+    

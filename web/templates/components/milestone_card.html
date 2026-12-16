@@ -1,0 +1,14 @@
+
+    <div class="{{ cls }}" data-milestone-card data-milestone-target="{{ ms.target }}">
+      <div class="milestone-head">
+        <span class="milestone-title">Roadmap to 1,000,000 papers</span>
+        <span class="milestone-stat">{{ headline }}</span>
+      </div>
+      <div class="progress-bar-track" role="img" aria-label="{{ aria_txt }}">
+        <div class="progress-seg-done" style="width:{{ bar_pct }}%;"></div>
+      </div>
+      <div class="milestone-ladder" aria-label="Milestone ladder">
+        {% for r in ms.rungs %}{% if not loop.first %}<span class="milestone-rung-sep" aria-hidden="true">&rarr;</span>{% endif %}<span class="milestone-rung {{ r.state }}">{{ r.label }}</span>{% endfor %}
+      </div>
+    </div>
+    

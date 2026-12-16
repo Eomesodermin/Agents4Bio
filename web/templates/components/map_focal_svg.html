@@ -1,0 +1,16 @@
+
+    <div class="claims-graph-stage">
+      <h3>Focal overview ({{ n_sel }} connected nodes; click any node to filter)</h3>
+      <div class="claims-graph-scroll" role="region" aria-label="Overview graph, scrolls sideways on narrow screens" tabindex="0">
+        <svg class="map-svg claims-focal-svg" viewBox="0 0 1000 390" role="img" aria-label="Quiet overview graph of top connected claim entities">
+          {{ svg_lines }}
+          {{ svg_nodes }}
+        </svg>
+      </div>
+      <div class="claims-graph-legend">
+        {% if has_edges %}<span><span class="legend-swatch-edge"></span>Edge: 2+ independent papers</span>{% endif %}
+        <span><span class="legend-swatch-claim"></span>Single-paper claim</span>
+        <span><span class="legend-swatch-obs"></span>Association (no direction)</span>
+      </div>
+    </div>
+    

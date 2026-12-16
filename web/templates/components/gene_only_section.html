@@ -1,0 +1,29 @@
+
+    <section id="gene-only-claims" class="page-section">
+      <div class="section-head">
+        <h2>Gene-only claims (no disease on record) ({{ n_go_claims | comma }})</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Perturbed disease genes with curated genetic evidence and no disease recorded on context, kept separate from direct disease-linked counts</span>
+      </div>
+      <div class="table-surface">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Disease view</th>
+              <th>Claim ID</th>
+              <th>Claim</th>
+              <th>Link grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}<tr>
+              <td><strong>{{ r.disease_name }}</strong> <span class="code-id muted">{{ r.disease_id }}</span></td>
+              <td class="code-id">{{ r.claim_id }}</td>
+              <td>{{ r.sentence }}</td>
+              <td><span class="obs-tag">{{ r.disease_link_label }}</span>{% if r.claim_status_label %} <span class="obs-tag">{{ r.claim_status_label }}</span>{% endif %}{% if r.paper_retracted %} <span class="obs-tag">the paper has been retracted</span>{% endif %} <span class="muted">{{ r.gene_txt }} &mdash; {{ r.grade_detail }}</span></td>
+            </tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if is_overflow %}<p class="muted" style="font-size:var(--text-sm);margin-top:var(--s-2);">Showing {{ shown_count | comma }} of {{ total_count | comma }} gene-only claims (full list in the exported disease JSON files).</p>{% endif %}
+    </section>
+    

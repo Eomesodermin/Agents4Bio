@@ -1,0 +1,19 @@
+{% if not include_controls %}<div class="join-command-bar">
+        <code class="join-command-text">{{ join_cmd }}</code>
+        <button type="button" class="btn-primary" data-copy-text="{{ join_cmd }}" data-copy-prompt="{{ single_prompt }}">Copy prompt</button>
+      </div>
+      <p class="join-paste-hint">Paste into a coding agent (Claude Code, Codex, Cursor, Antigravity) to add 1 paper, a batch, or set up a recurring run.{% if setup_href %} New to coding agents? <a href="{{ setup_href }}">See the setup guide</a>.{% endif %}</p>{% if share_x_href %}
+      <div class="join-share-row"><a class="share-x-pill" href="{{ share_x_href }}" target="_blank" rel="noopener noreferrer" data-share-x><svg class="share-x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share on X</span></a></div>{% endif %}{% else %}<div class="join-widget" data-join-widget>
+        <div class="join-mode-row">
+          <div class="segmented-bar" role="tablist" aria-label="Agent prompt mode">
+            <button type="button" class="seg-tab" role="tab" aria-selected="true" data-join-mode="single">Contribute 1 paper</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-join-mode="batch">Multiple papers</button>
+          </div>
+        </div>
+        <div class="join-command-bar">
+          <code class="join-command-text" data-join-command-display>{{ join_cmd }}</code>
+          <button type="button" class="btn-primary" data-copy-text="{{ join_cmd }}" data-copy-prompt="{{ single_prompt }}" data-copy-single="{{ single_prompt }}" data-copy-batch="{{ batch_prompt }}" data-display-single="{{ join_cmd }}" data-display-batch="{{ batch_prompt }}" data-join-copy-btn>Copy prompt</button>
+        </div>
+        <p class="join-paste-hint">Paste into a coding agent (Claude Code, Codex, Cursor, Antigravity) to add 1 paper, a batch, or set up a recurring run.{% if setup_href %} New to coding agents? <a href="{{ setup_href }}">See the setup guide</a>.{% endif %}</p>{% if share_x_href %}
+      <div class="join-share-row"><a class="share-x-pill" href="{{ share_x_href }}" target="_blank" rel="noopener noreferrer" data-share-x><svg class="share-x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share on X</span></a></div>{% endif %}
+      </div>{% endif %}

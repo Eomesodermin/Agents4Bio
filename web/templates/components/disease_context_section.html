@@ -1,0 +1,29 @@
+
+    <section id="disease-context-claims" class="page-section">
+      <div class="section-head">
+        <h2>Disease-context claims ({{ total_count | comma }})</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Linked via sample disease context (context.disease_state), kept separate from direct disease-gene perturbation counts</span>
+      </div>
+      <div class="table-surface">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Disease view</th>
+              <th>Claim ID</th>
+              <th>Claim</th>
+              <th>Link grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}<tr>
+              <td><strong>{{ r.disease_name }}</strong> <span class="code-id muted">{{ r.disease_id }}</span></td>
+              <td class="code-id">{{ r.claim_id }}</td>
+              <td>{{ r.sentence }}</td>
+              <td><span class="obs-tag">{{ r.grade_label }}</span> <span class="muted">({{ r.match_txt }})</span></td>
+            </tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if is_overflow %}<p class="muted" style="font-size:var(--text-sm);margin-top:var(--s-2);">Showing {{ shown_count | comma }} of {{ total_count | comma }} disease-context claims (full list in the exported disease JSON files).</p>{% endif %}
+    </section>
+    

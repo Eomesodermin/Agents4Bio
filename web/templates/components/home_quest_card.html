@@ -1,0 +1,15 @@
+
+    <div id="quests" class="milestone-card milestone-card-compact quest-home-card" data-home-quest-card data-quest-slug="{{ featured.slug }}">
+      <div class="milestone-head">
+        <span class="milestone-title">Mission: {{ featured.title }} <span class="{{ pill_cls }}">{{ pill_lbl }}</span></span>
+        <span class="milestone-stat"><strong>{{ done | comma }} / {{ total | comma }}</strong> {{ plural_paper }} ({{ pct_txt }}%)</span>
+      </div>
+      <div class="progress-bar-track" role="img" aria-label="{{ aria_txt }}">
+        <div class="progress-seg-done" style="width:{{ pct_bar }}%;"></div>
+      </div>
+      <div class="quest-home-meta">
+        <span>{{ featured.summary }} {{ cli_hint }}</span>
+        <a href="{{ quests_href }}">View all quests &rarr;</a>
+      </div>
+    </div>
+    

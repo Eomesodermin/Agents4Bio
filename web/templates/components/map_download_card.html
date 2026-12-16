@@ -1,0 +1,22 @@
+
+    <section id="map-download" class="progress-surface map-download-card" data-map-download-card aria-label="Download the full map">
+      <div class="map-download-head">
+        <h2>Download the full map</h2>
+        <div class="map-download-actions">
+          {% if download_url and sha256_url %}<a class="btn-primary" href="{{ download_url }}" target="_blank" rel="noopener noreferrer">Download {{ sqlite_filename }}</a><a class="btn-secondary-sm" href="{{ sha256_url }}" target="_blank" rel="noopener noreferrer">{{ sqlite_sha_filename }}</a>{% else %}<span class="code-id">{{ sqlite_filename }}</span> <span class="muted">({{ sqlite_sha_filename }})</span>{% endif %}
+        </div>
+      </div>
+      <p class="map-download-meta">
+        Single self-contained SQLite database (<span class="code-id">{{ sqlite_filename }}</span>):
+        <strong>{{ size_label }}</strong> &middot;
+        <span class="map-date-nowrap">built <strong>{{ date_label }}</strong></span> &middot;
+        <strong>{{ paper_count | comma }} {{ plural_paper }}</strong>{% if sha_short %} &middot; SHA-256 <span class="code-id">{{ sha_short }}&hellip;</span>{% endif %} &middot;
+        open-core data under {{ license_label }}.
+      </p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s-2);margin-bottom:var(--s-1);">
+        <span class="muted" style="font-size:var(--text-sm);">Quick <span class="code-id">sqlite3</span> query example:</span>
+        <button type="button" class="btn-secondary-sm" data-copy-text="{{ sql_example }}">Copy</button>
+      </div>
+      <pre class="cli-pre"><code>{{ sql_example }}</code></pre>
+    </section>
+    

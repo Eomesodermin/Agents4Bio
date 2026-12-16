@@ -1,0 +1,30 @@
+
+    <section id="disease-open-questions" class="page-section">
+      <div class="section-head">
+        <h2>Open questions by disease ({{ total_count | comma }})</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Author-stated unsolved questions recorded per disease (never counted as directional finding support)</span>
+      </div>
+      <div class="table-surface">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Disease</th>
+              <th>Claim ID</th>
+              <th>Paper</th>
+              <th>Open question</th>
+              <th>Location</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}<tr>
+              <td><strong>{{ r.disease_name }}</strong> <span class="code-id muted">{{ r.disease_id }}</span></td>
+              <td class="code-id">{{ r.claim_id }}</td>
+              <td class="code-id">{{ r.paper_id }}</td>
+              <td>{{ r.sentence }}</td>
+              <td class="muted">{{ r.where }}</td>
+            </tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    

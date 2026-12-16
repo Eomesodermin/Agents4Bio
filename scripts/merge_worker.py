@@ -90,7 +90,7 @@ MAX_VERDICT_JSON_BYTES = 1 * 1024 * 1024
 
 ALLOWED_EVENTS = frozenset({"pull_request_target", "issue_comment", "workflow_dispatch"})
 TRUSTED_REVIEWER_ASSOCIATIONS = frozenset({"OWNER", "MEMBER", "COLLABORATOR"})
-CHECKER_PATH_PREFIXES = ("scripts/_paper_gate/", "src/a4b/", "schema/", "registry/", "requirements/")
+CHECKER_PATH_PREFIXES = ("scripts/_paper_gate/", "src/a4b/", "schema/", "registry/", "requirements/", "web/")
 CHECKER_EXACT_PATHS = frozenset(
     {
         "scripts/ci_paper_gate.py",

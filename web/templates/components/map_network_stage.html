@@ -1,0 +1,64 @@
+
+    <div class="claims-graph-stage map-network-stage" data-map-network data-graph-src="{{ graph_src }}"{{ layered_attrs }} data-site-url="{{ public_site_url }}">
+      <div class="map-network-header">
+        <div>
+          <h3>Interactive claims network</h3>
+          <div class="muted map-network-status" data-map-status>{{ status_init }}</div>
+        </div>
+        <div class="map-network-toolbar">
+          {% if has_layered %}
+          <div class="map-layer-chips" role="group" aria-label="Claims map layer">
+            <button type="button" class="seg-tab" data-map-layer="strict" aria-pressed="false">Strict links (L0)</button>
+            <button type="button" class="seg-tab" data-map-layer="gene" aria-pressed="true">Gene-unified (L1)</button>
+            <button type="button" class="seg-tab" data-map-layer="bundle" aria-pressed="false">Cross-context bundles (L2)</button>
+          </div>
+          <label class="map-ortholog-toggle">
+            <input type="checkbox" data-map-orthologs />
+            <span>Bridge 1:1 orthologs</span>
+          </label>{% endif %}
+          <div class="map-network-search-wrap">
+            <input type="search" class="search-field map-network-search" data-map-search placeholder="Search gene, disease, drug, CURIE, or PMCID..." aria-label="Search network nodes or papers" autocomplete="off" />
+            <div class="map-search-results" data-map-search-results hidden></div>
+          </div>
+          <div class="map-filter-chips" role="group" aria-label="Filter network nodes">
+            <button type="button" class="seg-tab" data-map-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="seg-tab" data-map-filter="resolved" aria-pressed="false">Registry-ID</button>
+            <button type="button" class="seg-tab" data-map-filter="hubs" aria-pressed="false">Multi-paper 2+</button>
+            <button type="button" class="seg-tab" data-map-filter="clusters" aria-pressed="false">Clusters 5+</button>
+          </div>
+          <div class="map-zoom-controls" role="group" aria-label="Network camera controls">
+            <button type="button" class="btn-secondary-sm" data-map-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" class="btn-secondary-sm" data-map-zoom="out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="btn-secondary-sm" data-map-zoom="fit">Fit</button>
+            <button type="button" class="btn-secondary-sm" data-map-zoom="cluster">Main cluster</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-static-fallback" data-map-static-fallback>
+        {{ static_fallback_html }}
+      </div>
+
+      <div class="map-network-grid">
+        <div class="map-canvas-wrap">
+          <canvas data-map-canvas aria-label="Interactive biological claims network; drag to pan, scroll to zoom, click a node to inspect"></canvas>
+          <div class="map-tooltip" data-map-tooltip hidden></div>
+          <div class="map-canvas-hint muted">Drag to pan &middot; Hold Ctrl/Cmd or click canvas to zoom &middot; Click a node to inspect</div>
+        </div>
+        <aside class="map-inspector" data-map-inspector aria-live="polite">
+          <h4>Network overview</h4>
+          <p class="muted">Select a node in the interactive network to inspect connected links and papers, or browse all links below.</p>
+        </aside>
+      </div>
+
+      <noscript><p class="muted map-noscript-note">Enable JavaScript to pan and zoom the interactive network; the static focal overview above and full link ledger below work without scripts.</p></noscript>
+
+      <div class="claims-graph-legend">
+        {% if has_edges %}<span><span class="legend-swatch-edge"></span>Edge: 2+ independent papers</span>{% endif %}
+        <span><span class="legend-swatch-claim"></span>Single-paper claim</span>
+        <span><span class="legend-swatch-conflict"></span>Directions differ</span>
+        <span><span class="legend-swatch-obs"></span>Association (no direction)</span>
+        <span class="map-legend-kinds" role="group" aria-label="Toggle entity kinds">{{ kind_buttons }}</span>
+      </div>
+    </div>
+    

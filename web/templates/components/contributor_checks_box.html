@@ -1,0 +1,4 @@
+<div class="contrib-milestone-box" data-contrib-checks>
+        {% for line in lines %}<p style="margin:{% if loop.first %}0{% else %}var(--s-1) 0 0 0{% endif %};">{{ line }}</p>{% if not loop.last %}
+        {% endif %}{% endfor %}
+      </div>

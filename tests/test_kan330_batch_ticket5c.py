@@ -790,13 +790,15 @@ def test_stale_checker_refusal_and_sweep_cap_per_main_sha_without_burning_max_re
     docs_sha = _commit_to_main_and_origin(checkout, origin, {"docs/NOTE.md": b"harmless\n"}, "Docs update")
     assert gate.checker_paths_changed(checkout, base_sha, docs_sha) == []
 
-    # Trusted checker update (scripts/_paper_gate/, src/a4b/, schema/, registry/, web/build.py) DOES trigger stale_checker
+    # Trusted checker update (scripts/_paper_gate/, src/a4b/, schema/, registry/, web/) DOES trigger stale_checker
     for trusted_path in (
         "scripts/_paper_gate/check.py",
         "src/a4b/cli.py",
         "schema/paper.schema.json",
         "registry/seed_terms.yaml",
         "web/build.py",
+        "web/site_data.py",
+        "web/templates/shell.html",
     ):
         next_sha = _commit_to_main_and_origin(checkout, origin, {trusted_path: b"# updated\n"}, f"Update {trusted_path}")
         changed = gate.checker_paths_changed(checkout, base_sha, next_sha)

@@ -1,0 +1,51 @@
+
+    <section class="hero-opening contrib-hero-card" style="padding-bottom:var(--s-3);">
+      <div class="contrib-hero-top">
+        {{ avatar_html }}
+        <div class="contrib-hero-id">
+          <h1>{{ contributor }}</h1>
+          {{ badges_row }}
+        </div>
+      </div>
+      <p class="hero-sub">{{ sub }}</p>
+      <div class="metrics-row contrib-kpi-strip">
+        <div class="metric-item">
+          <div class="metric-value">{{ rank_kpi }}</div>
+          <div class="metric-label">Rank</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">{{ n_points | comma }}</div>
+          <div class="metric-label">Points</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">{{ n_papers | comma }}</div>
+          <div class="metric-label">{{ paper_label }}</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">{{ n_claims | comma }}</div>
+          <div class="metric-label">{{ claim_label }}</div>
+        </div>
+      </div>
+      {{ checks_box }}
+      <div class="contrib-milestone-box">
+        <div class="contrib-milestone-head">
+          <span class="contrib-milestone-label">Next milestone</span>
+          <span class="muted">{{ milestone_caption }}</span>
+        </div>
+        <div class="progress-bar-track" role="img" aria-label="Milestone progress">
+          <div class="progress-seg-done" style="width:{{ milestone_pct }}%;"></div>
+        </div>
+      </div>
+      <div class="contrib-badge-share" data-badge-share>
+        <div class="contrib-badge-share-head">
+          <span class="contrib-badge-share-title">Share your badge</span>
+          <span class="contrib-badge-preview">{{ contributor }} &middot; {{ rank_part }}{{ domain_preview_part }}{{ n_papers | comma }} {{ plural_paper }}</span>
+        </div>
+        <div class="contrib-badge-share-row">
+          <input class="contrib-badge-input" type="text" readonly value="{{ badge_md }}" aria-label="Copyable contributor Markdown badge" data-badge-input />
+          <button type="button" class="btn-secondary-sm" data-copy-badge data-copy-text="{{ badge_md }}" data-copied-label="Copied!">Copy Markdown</button>
+        </div>
+      </div>
+      {{ share_bar_html }}
+    </section>
+    

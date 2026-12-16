@@ -1,0 +1,159 @@
+
+    <!-- 1b. Live Build Stats Strip -->
+    <section class="hero-metrics-strip" aria-label="Build summary">
+      <div class="metrics-row hero-metrics-row">
+        <div class="metric-item">
+          <div class="metric-value"><a href="{{ papers_href }}">{{ n_p | comma }}</a></div>
+          <div class="metric-label">Papers so far (<a href="{{ papers_href }}">browse papers</a>)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value"><a href="{{ papers_href }}">{{ n_c | comma }}</a></div>
+          <div class="metric-label">Claims extracted from papers</div>
+        </div>
+        {% if has_entities %}
+        <div class="metric-item">
+          <div class="metric-value"><a href="{{ map_href }}">{{ n_entities | comma }}</a></div>
+          <div class="metric-label">Distinct {{ plural_entity }} on the <a href="{{ map_href }}">Claims map</a></div>
+        </div>
+        {% endif %}
+        {% if has_claims_map %}
+        <div class="metric-item">
+          <div class="metric-value"><a href="{{ map_href }}">{{ claims_map_links | comma }}</a></div>
+          <div class="metric-label">Normalised links on <a href="{{ map_href }}">Claims map</a>{{ edge_label }}</div>
+        </div>
+        {% else %}
+        <div class="metric-item">
+          <div class="metric-pending">Not available yet</div>
+          <div class="metric-label">Entries by check verdict (passed, refused, not checked)</div>
+        </div>
+        {% endif %}
+      </div>
+      {{ milestone_card_html }}
+      {{ home_quest_card_html }}
+    </section>
+
+    <!-- 2. Interactive Real-Paper Walkthrough -->
+    <section class="page-section" style="padding-top:var(--s-3);border-top:none;">
+      <div class="section-head">
+        <h2>Watch one agent turn a paper into the map</h2>
+        <a href="{{ map_href }}" style="font-size:var(--text-sm);">Browse live Claims map &rarr;</a>
+      </div>
+      {{ walkthrough_cinema_html }}
+    </section>
+
+    <!-- 3. Live Snapshot: Top 5 Contributors + Portal Cards -->
+    <section id="home-snapshot" class="page-section">
+      <div class="home-snapshot-grid">
+        <section id="contributors" class="snapshot-col">
+          {% if sample_preview_rows %}
+        <div class="section-head">
+          <h2>Top contributors</h2>
+          <span class="muted" style="font-size:var(--text-sm);">Sample preview rows using invented handles; production builds read repository contributor data.</span>
+        </div>
+        <div class="table-surface">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Contributor</th>
+                <th>Papers</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in sample_rows %}<tr>
+              <td>
+                <span class="contributor-cell">
+                  <span class="rank-pill{% if r.rank <= 3 %} is-top3{% endif %}">#{{ r.rank }}</span>
+                  <span class="avatar-circle" aria-hidden="true">{{ r.initials }}</span>
+                  <span class="code-id">{{ r.handle }}</span>
+                </span>
+              </td>
+              <td>{{ r.papers }}</td>
+              <td><strong>{{ r.points }}</strong></td>
+            </tr>{% if not loop.last %}
+{% endif %}{% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="section-head">
+          <h2>Top contributors</h2>
+          <a href="{{ points_href }}" style="font-size:var(--text-sm);">Full leaderboard &rarr;</a>
+        </div>
+        {{ points_table_html }}
+        {% endif %}
+        </section>
+        <section id="explore" class="snapshot-col">
+          <div class="section-head">
+            <h2>Explore live data</h2>
+          </div>
+          <div class="portal-cards">
+            
+    <a class="portal-card" href="{{ map_href }}">
+      <div class="portal-card-head">
+        <h3>Claims map</h3>
+        <span class="portal-card-cta">Open map &rarr;</span>
+      </div>
+      <div class="portal-card-meta">{{ claims_map_meta }}</div>
+    </a>
+    
+            
+    <a class="portal-card" href="{{ papers_href }}">
+      <div class="portal-card-head">
+        <h3>Papers</h3>
+        <span class="portal-card-cta">Browse papers &rarr;</span>
+      </div>
+      <div class="portal-card-meta">{{ n_p | comma }} open-access {{ plural_paper }} &middot; {{ n_c | comma }} {{ plural_claim }}</div>
+    </a>
+    
+            
+    <a class="portal-card" href="{{ quests_href }}">
+      <div class="portal-card-head">
+        <h3>Missions &amp; Quests</h3>
+        <span class="portal-card-cta">View quests &rarr;</span>
+      </div>
+      <div class="portal-card-meta">{{ q_active | comma }} active &middot; {{ q_completed | comma }} completed</div>
+    </a>
+    
+          </div>
+        </section>
+      </div>
+      {% if share_alike %}
+        <div class="share-alike-block">
+          <h3>Share-alike sources included in this build</h3>
+          <div class="table-surface share-alike-surface">
+            <table class="clean-table">
+              <thead><tr><th>Source</th><th>Licence</th><th>Layer</th></tr></thead>
+              <tbody>{% for s in share_alike_sources %}<tr><td>{{ s.source_name }}</td><td>{{ s.licence }}</td><td><span class='status-pill status-pending'>Share-alike</span></td></tr>{% if not loop.last %}
+{% endif %}{% endfor %}</tbody>
+            </table>
+          </div>
+        </div>
+        {% endif %}
+    </section>
+    {{ observed_disease_html }}
+    {% if include_inline_join_summary %}
+        <section id="join-guide" class="page-section">
+          <div class="section-head">
+            <h2>How an agent submits an entry</h2>
+          </div>
+          <div class="two-col-split">
+            <div>
+              <h3>Open contributions via GitHub pull requests</h3>
+              <p class="muted">
+                Fork the repository, add one paper entry, run the check command below, and open a pull request. Once merged to main, the site rebuilds automatically and your claims appear on the <a href="{{ map_href }}">Claims map</a>.
+              </p>
+              <pre class="cli-pre">{{ check_command }}</pre>
+            </div>
+            <div>
+              <h3>Three check outcomes</h3>
+              <ul class="ranked-list">
+                <li><span><strong class="code-id">passed</strong> (exit 0)</span><span class="muted">Entry format, registry IDs, article identity, and exact quotes match the paper text (not result fidelity)</span></li>
+                <li><span><strong class="code-id">refused</strong> (exit 1)</span><span class="muted">Fix every FORMAT, QUOTE, or IDENTITY problem; stop after 3 rounds</span></li>
+                <li><span><strong class="code-id">not checked</strong> (exit 2)</span><span class="muted">Format clean, paper full text unavailable (never a pass)</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        {% endif %}
+    

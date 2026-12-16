@@ -1,0 +1,20 @@
+<div class="worked-example-card" id="worked-example">
+        <div class="worked-example-head">
+          <h2>Worked example: one sentence to one encoded claim</h2>
+          <span class="muted" style="font-size:var(--text-sm);">{{ detail_note }}</span>
+        </div>
+        <div class="worked-example-grid">
+          <div>
+            <div class="muted" style="font-size:var(--text-sm);margin-bottom:var(--s-1);">Sentence from paper (Results, PMC9556320)</div>
+            <blockquote class="worked-example-quote">&ldquo;{{ quote_txt }}&rdquo;</blockquote>
+            <div class="muted" style="font-size:var(--text-sm);">Starter search: run <span class="code-id">a4b find-papers --set starter</span> and take any open paper.</div>
+          </div>
+          <div>
+            <div class="muted" style="font-size:var(--text-sm);margin-bottom:var(--s-1);">Structured claim (YAML)</div>
+            <pre class="worked-example-yaml">{{ yaml_snippet }}</pre>
+          </div>
+        </div>
+        <p class="worked-example-caveat">
+          <strong>What the check verifies:</strong> <span class="code-id">RESULT: passed</span> verifies format, identifiers, article identity, and quoted text, <strong>not</strong> whether the claim faithfully represents the result.
+        </p>
+      </div>

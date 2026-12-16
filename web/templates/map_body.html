@@ -1,0 +1,56 @@
+
+    <section class="page-section" style="border-top:none;padding-top:var(--s-2);" data-claims-map{{ links_src_attr }} data-total-links="{{ total_links }}">
+      <div class="{{ metrics_cls }}" style="margin-bottom:var(--s-4);">
+        <div class="metric-item">
+          <div class="metric-value">{{ cnt.links | comma }}</div>
+          <div class="metric-label">Normalised claim links ({{ cnt.nodes | comma }} entities)</div>
+        </div>
+        {% if show_edge_metric %}<div class="metric-item">
+          <div class="metric-value">{{ cnt.edge | comma }}</div>
+          <div class="metric-label">Multi-paper edges (2+ independent papers)</div>
+        </div>{% endif %}
+        {% if show_single_metric %}<div class="metric-item">
+          <div class="metric-value">{{ cnt.claim | comma }}</div>
+          <div class="metric-label">Single-paper claims</div>
+        </div>{% endif %}
+        <div class="metric-item">
+          <div class="metric-value">{{ total_undirected | comma }}</div>
+          <div class="metric-label">Associations (no direction)</div>
+        </div>
+      </div>
+
+      {{ excluded_notice_html }}
+      {% if is_capped %}<div class="progress-surface map-preview-banner" data-map-preview-banner="capped"><strong>Map preview:</strong> Showing top {{ preview_count | comma }} of {{ total_links | comma }} map links (multi-paper links prioritized) &mdash; preview. See <a href="{{ papers_href }}">Papers</a> for the full list.</div>{% else %}<div class="progress-surface map-preview-banner" data-map-preview-banner="preview"><strong>Map preview</strong> (capped at {{ preview_cap | comma }} links so the page stays fast; see <a href="{{ papers_href }}">Papers</a> for the full list).</div>{% endif %}
+      {{ download_card_html }}
+      {{ focal_svg_html }}
+
+      <div class="section-head">
+        <h2>Inspect links, papers, and claims</h2>
+        <span id="claims-map-count" class="muted" style="font-size:var(--text-sm);">{{ preview_count | comma }} of {{ preview_count | comma }} links shown</span>
+      </div>
+
+      <div class="search-toolbar">
+        <div class="segmented-bar" role="tablist" aria-label="Filter claims map links">
+          <button type="button" class="seg-tab" role="tab" aria-selected="true" data-cmap-tab="all">All ({{ preview_count | comma }})</button>
+          {% if preview_edges > 0 %}<button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="edge">Edges: 2+ papers ({{ preview_edges | comma }})</button>{% endif %}
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="claim">Single-paper ({{ preview_claims | comma }})</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="undirected">Associations, no direction ({{ preview_undirected | comma }})</button>
+        </div>
+        <input id="claims-map-filter" class="search-field" type="search" placeholder="Filter by gene, disease, CURIE, or PMCID..." />
+      </div>
+
+      <div class="claims-ledger">
+        {% for r in link_rows %}<details class="{{ r.row_cls }}" data-cmap-link data-cmap-status="{{ r.status }}" data-cmap-undirected="{{ r.undirected_flag }}"><summary><span class="claim-link-main"><strong>{{ r.src_label }}</strong>{{ r.src_mod_note }}{{ r.src_key_note }}<span class="claim-link-verb">{{ r.arrow_sym }} {{ r.predicate_family_label }}</span><strong>{{ r.tgt_label }}</strong>{{ r.tgt_mod_note }}{{ r.tgt_key_note }}{{ r.variant_html }}</span><span class="claim-link-meta">{{ r.status_html }} &middot; {{ r.conceptual_badge_html }}{{ r.oq_meta_html }}{{ r.undirected_meta_html }}{{ r.dir_summary }} &middot; <span>{{ r.n_papers }} {{ r.plural_paper }}, {{ r.n_claims }} {{ r.plural_claim }}</span></span></summary><div class="claim-link-detail"><div class="muted">{{ r.ctx_txt }} &middot; Independence rule: {{ r.rule_txt }}</div>{{ r.oq_detail_html }}{{ r.shared_authors_html }}{{ r.recomp_html }}{{ r.paper_blocks_html }}</div></details>{% endfor %}
+        <div class="claims-ledger-dynamic" data-cmap-dynamic hidden></div>
+      </div>
+      <div id="claims-map-empty" class="progress-surface map-empty-notice" data-cmap-empty data-total-links="{{ total_links }}" data-preview-cap="{{ preview_count }}" data-papers-href="{{ papers_href }}" data-download-href="#map-download" hidden></div>
+      <p class="muted" style="font-size:var(--text-sm);margin-top:var(--s-3);">{% if cnt.left_out > 0 %}{{ cnt.left_out | comma }} {{ plural_left_out }} left out{{ left_out_reason_clause }}. {% endif %}{{ cm_authors }}</p>
+    </section>
+    {{ two_paper_html }}
+    {{ map_independence_html }}
+    {{ what_you_can_ask_html }}
+    {{ observed_disease_html }}
+    {{ disease_context_html }}
+    {{ gene_only_html }}
+    {{ disease_open_questions_html }}
+    

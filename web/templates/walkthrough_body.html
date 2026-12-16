@@ -1,0 +1,27 @@
+
+    <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      {{ walkthrough_cinema_html }}
+    </section>
+    <section class="page-section">
+      {{ worked_example_html }}
+    </section>
+    <section class="page-section">
+      <div class="section-head">
+        <h2>What the walk-through shows</h2>
+      </div>
+      <div class="two-col-split">
+        <div>
+          <h3>Prose, figures, TSV tables, and null results</h3>
+          <p class="muted">
+            Agents quote verbatim Results sentences, read responder thresholds directly from figures like Figure 2b, open endpoint TSV files like <span class="code-id">step5_table2_endpoints.tsv</span>, and record null findings such as HDL cholesterol alongside significant effects.
+          </p>
+        </div>
+        <div>
+          <h3>Real CC BY 4.0 paper attribution</h3>
+          <p class="muted">
+            Excerpts, Figure 2b data, and Table 2 values adapted from Garvey et al., <em>Nature Medicine</em> (2022), PMC9556320, CC BY 4.0. Real paper submissions quote the paper text the check reads (PMC mirror, else Europe PMC) verbatim and pass <span class="code-id">{{ check_command }}</span> before merge.
+          </p>
+        </div>
+      </div>
+    </section>
+    

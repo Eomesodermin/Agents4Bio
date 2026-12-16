@@ -1,0 +1,40 @@
+
+    <div class="provenance-card" data-provenance-card>
+      <div class="section-head" style="margin-bottom:var(--s-2);">
+        <h3 style="margin:0;">{{ title }}</h3>
+        <span class="muted" style="font-size:var(--text-sm);">{{ total | comma }} {{ plural_paper }} with provenance</span>
+      </div>
+      <div class="provenance-grid">
+        <div class="provenance-col">
+          <h3>Model families</h3>
+          <div class="provenance-list">{% for mg in model_groups %}<div class="provenance-group">
+              <div class="{{ mg.row_cls }}">
+                <span class="provenance-label">{{ mg.fam }}</span>
+                <div class="provenance-bar-track" aria-hidden="true">
+                  <div class="{{ mg.fill_cls }}" style="width:{{ mg.pct_bar }}%;"></div>
+                </div>
+                <span class="provenance-count">{{ mg.cnt | comma }} ({{ mg.pct_txt }}%)</span>
+              </div>
+              {% if mg.sub_items %}<ul class="provenance-sublist" aria-label="{{ mg.fam }} models">{% for lbl, sub_cnt in mg.sub_items %}<li class="provenance-subrow"><span class="provenance-sublabel">{{ lbl }}</span><span class="provenance-subcount">{{ sub_cnt | comma }}</span></li>{% endfor %}</ul>{% endif %}
+            </div>{% endfor %}</div>
+        </div>
+        <div class="provenance-col">
+          <h3>Agent tools</h3>
+          <div class="provenance-list">{% for ar in agent_rows %}<div class="provenance-row">
+              <span class="provenance-label">{{ ar.tool }}</span>
+              <div class="provenance-bar-track" aria-hidden="true">
+                <div class="provenance-bar-fill is-agent" style="width:{{ ar.pct_bar }}%;"></div>
+              </div>
+              <span class="provenance-count">{{ ar.cnt | comma }} ({{ ar.pct_txt }}%)</span>
+            </div>{% endfor %}</div>
+        </div>
+      </div>
+      <div class="provenance-legend" aria-label="Provenance bar legend">
+        <span class="provenance-legend-item"><span class="provenance-legend-swatch"></span>Named model family</span>
+        <span class="provenance-legend-item"><span class="provenance-legend-swatch is-undisclosed"></span>Undisclosed (missing or non-answer)</span>
+        <span class="provenance-legend-item"><span class="provenance-legend-swatch is-agent"></span>Agent tool</span>
+      </div>
+      {{ unreadable_html }}
+      <p class="provenance-caveat">Self-reported per paper provenance.</p>
+    </div>
+    

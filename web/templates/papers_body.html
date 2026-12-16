@@ -1,0 +1,50 @@
+
+    <section id="papers" class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      <div class="section-head">
+        <h2>All papers ({{ n_papers | comma }})</h2>
+        <span class="muted" style="font-size:var(--text-sm);"><a href="../map/index.html">Open Map preview &rarr;</a></span>
+      </div>
+      {{ feed_bar_html }}
+      {{ excluded_notice_html }}
+      {{ download_card_html }}
+      {{ unreadable_notice_html }}
+      {% if not rows %}
+        <div class="progress-surface">
+          No papers are included in this export yet.
+        </div>
+        {% else %}
+        <div class="search-toolbar">
+          <span id="papers-list-count" class="muted" style="font-size:var(--text-sm);">{{ n_papers | comma }} of {{ n_papers | comma }} {{ plural_paper }}{{ depth_summary_html }}</span>
+          <input id="papers-list-filter" class="search-field" type="search" placeholder="Filter by title, PMCID, journal, or contributor..." />
+        </div>
+        <div class="table-surface">
+          <table id="papers-list-table" class="clean-table">
+            <thead>
+              <tr>
+                <th>Paper</th>
+                <th>Title</th>
+                <th>Journal &amp; year</th>
+                <th>Depth</th>
+                <th>Claims</th>
+                <th>Reviews</th>
+                <th>Contributor</th>
+                <th>Entry</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in rows %}<tr>
+                  <td class="code-id"><strong>{{ r.pid_html }}</strong>{{ r.retracted_html }}</td>
+                  <td>{{ r.title_html }}</td>
+                  <td>{{ r.journal_year_html }}</td>
+                  <td>{{ r.depth_badge_html }}</td>
+                  <td>{{ r.claims_in_paper | comma }}</td>
+                  <td>{{ r.reviews_html }}</td>
+                  <td>{{ r.contrib_html }}</td>
+                  <td class="code-id">{{ r.entry_html }}</td>
+                </tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+    </section>
+    

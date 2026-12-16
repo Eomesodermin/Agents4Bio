@@ -1,0 +1,64 @@
+
+    <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      <div class="section-head">
+        <h2>Ways to support</h2>
+      </div>
+      <div class="{{ grid_cls }}">
+        <article class="support-card">
+          <div>
+            <h3>Individual support (Ko-fi)</h3>
+            <p class="muted">
+              One-time or recurring support by card, no GitHub account needed. Helps cover hosting, tooling maintenance, and shared infrastructure.
+            </p>
+          </div>
+          <div class="support-card-actions">
+            <a class="btn-primary" href="{{ kofi_url }}" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a>
+          </div>
+        </article>
+        <article class="support-card">
+          <div>
+            <h3>Larger sponsorships, grants &amp; compute credits</h3>
+            <p class="muted">
+              For labs, foundations, or companies interested in larger donations, inference credits, or funding an unbiased public topic priority queue.
+            </p>
+          </div>
+          <div class="support-card-actions">
+            <a class="btn-secondary-sm" href="mailto:{{ contact_email }}">Email me</a>
+          </div>
+        </article>
+        {% if github_sponsors_enabled %}
+        <article class="support-card">
+          <div>
+            <h3>GitHub Sponsors</h3>
+            <p class="muted">
+              Monthly or one-time sponsorship through GitHub billing for contributors and organizations.
+            </p>
+          </div>
+          <div class="support-card-actions">
+            <a class="btn-secondary-sm" href="{{ github_sponsors_url }}" target="_blank" rel="noopener noreferrer">Sponsor on GitHub</a>
+          </div>
+        </article>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Editorial independence &amp; transparency</h2>
+      </div>
+      <ul>
+        <li><strong>Written agreement before funds or credits:</strong> Every sponsorship, grant, or compute-credit contribution is reviewed and agreed in writing before funds or credits are accepted. No anonymous or undisclosed editorial funding is accepted, and sponsorship money is never a prize pool for a specific outcome.</li>
+        <li><strong>Public, unbiased topic priority queues:</strong> Sponsors may suggest or fund a broad topic, disease, or assay priority queue, publicly labeled <em>&ldquo;Priority topic suggested by [Sponsor]&rdquo;</em>. Each queue uses a public query, includes positive, negative, and contradictory papers alike, and is always optional for contributors.</li>
+        <li><strong>Zero editorial influence:</strong> Sponsors have no influence over individual paper selection (no cherry-picking or excluding papers), claim extraction, statistical thresholds, verification verdicts, map edges, rankings, or contributor credit.</li>
+        <li><strong>CC BY 4.0 simultaneous public access:</strong> All open-core entries, datasets, and verification outputs are released publicly under CC BY 4.0 to everyone at the same time &mdash; sponsors receive no private early access.</li>
+        <li><strong>Transparent acknowledgement &amp; conflict-of-interest disclosure:</strong> Accepted sponsors are listed publicly with their name, scope or tier, and start date. Any commercial, financial, or research stake in a sponsored topic, tissue, or disease is disclosed explicitly.</li>
+      </ul>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Current sponsors</h2>
+      </div>
+      <p class="muted" style="margin-bottom:0;">No organizational sponsors listed yet.</p>
+    </section>
+    

@@ -51,9 +51,20 @@ _INDEX_EXTRA_MODULES = (
     "src/a4b/verification.py",
     "web/build.py",
     "web/concept_pages.py",
+    "web/contributor_pages.py",
+    "web/desk_pages.py",
     "web/disease_pages.py",
+    "web/home_pages.py",
+    "web/info_pages.py",
+    "web/live_pages.py",
     "web/map_network.py",
+    "web/map_pages.py",
     "web/paper_pages.py",
+    "web/papers_pages.py",
+    "web/points_pages.py",
+    "web/quests_pages.py",
+    "web/site_common.py",
+    "web/site_data.py",
 )
 _ENTRY_FINGERPRINT_FILES = ("paper.yaml", "experiments.yaml", "claims.yaml", "links.yaml", "data.yaml")
 _ENTRY_FINGERPRINT_SUBDIRS = ("reviews", "reproductions")

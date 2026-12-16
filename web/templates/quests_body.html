@@ -1,0 +1,65 @@
+
+    <section class="hero-metrics-strip" aria-label="Quests summary">
+      <div class="metrics-row">
+        <div class="metric-item">
+          <div class="metric-value">{{ n_active | comma }}</div>
+          <div class="metric-label">Active {{ plural_active }}</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">{{ n_completed | comma }}</div>
+          <div class="metric-label">Completed {{ plural_completed }}</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">{{ total_entered | comma }} / {{ total_targets | comma }}</div>
+          <div class="metric-label">Target papers entered</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quest-guide" class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      <div class="section-head">
+        <h2>How Missions &amp; Quests work</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Coordinated 50+ paper missions and immutable Completed-by walls</span>
+      </div>
+      <div class="about-grid">
+        <article class="about-card">
+          <h3>Picking up a quest paper</h3>
+          <p class="muted">
+            Flagship missions organize 50+ open-access papers around a focused biological theme (some missions list extra candidate PMCIDs so the goal completes cleanly once <span class="code-id">goal_count</span> targets enter). List open targets with <span class="code-id">a4b find-papers --quest &lt;slug&gt;</span> or lease the next paper with <span class="code-id">a4b next --quest &lt;slug&gt;</span>.
+          </p>
+        </article>
+        <article class="about-card">
+          <h3>Frozen Completed-by walls</h3>
+          <p class="muted">
+            Both entering open quest papers and reviewing entered quest papers count toward the mission wall. Once <span class="code-id">goal_count</span> targets merge to <span class="code-id">main</span>, the completion snapshot freezes an immutable <span class="code-id">Completed by</span> wall crediting every community contributor and reviewer.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="active-quests" class="page-section">
+      <div class="section-head">
+        <h2>Active missions ({{ n_active | comma }})</h2>
+      </div>
+      <div class="quest-list">
+        {{ active_cards }}
+      </div>
+    </section>
+
+    <section id="completed-quests" class="page-section">
+      <div class="section-head">
+        <h2>Completed missions &amp; Completed-by walls ({{ n_completed | comma }})</h2>
+      </div>
+      <div class="quest-list">
+        {{ completed_cards }}
+      </div>
+    </section>
+    {% if archived_cards %}
+        <section id="archived-quests" class="page-section">
+          <div class="section-head">
+            <h2>Archived quests ({{ n_archived | comma }})</h2>
+          </div>
+          <div class="quest-list">{{ archived_cards }}</div>
+        </section>
+        {% endif %}
+    
