@@ -2795,7 +2795,7 @@ claims:
     measures:
       kind: protein
       label: RNAPII
-      id: ENSMUSG00000005198
+      id: FPLX:RNApo_II
   direction: increase
   context_id: ctx_cko_hipp
   comparison:
@@ -2833,7 +2833,7 @@ claims:
     measures:
       kind: protein
       label: RNAPII
-      id: ENSMUSG00000005198
+      id: FPLX:RNApo_II
   direction: 'null'
   context_id: ctx_cko_hipp
   comparison:

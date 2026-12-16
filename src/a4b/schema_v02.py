@@ -49,6 +49,7 @@ if _YAML_LOADER is None:
 
 _YAML_MAX_FLOW_DEPTH = 200
 _YAML_SAFELOADER_FLOW_DEPTH = 400
+_GENETIC_PERTURBATION_ACTIONS = frozenset({"knockout", "knockdown", "overexpression", "mutation"})
 
 
 def safe_yaml_load(text: str) -> Any:
@@ -2142,6 +2143,7 @@ def _check_entity_in_registry(
     allow_taxon_override: bool = False,
     allowed_taxa: Collection[str] | None = None,
     allowed_override_taxa: Collection[str] = (),
+    genetic_perturbation: bool = False,
 ) -> list[str]:
     """An organism's NCBI Taxonomy identifier is accepted whether or not the registry knows it. A gene, RNA or protein
     of a species with no gene table has no id. Any other id must be in the registry with the type its kind expects,
@@ -2314,23 +2316,55 @@ def _check_entity_in_registry(
         return [override_err]
     if strict_unresolved and kind in GENE_KINDS and term.get("type") == "gene":
         label = entity.get("label")
-        if isinstance(label, str) and hasattr(reg, "complex_standin_matches"):
-            cpx_matches = reg.complex_standin_matches(label, term)
+        if isinstance(label, str):
+            cpx_matches, is_member_standin = reg.complex_standin_assessment(label, term)
             if cpx_matches:
                 ids_text = ", ".join(repr(t["id"]) for t in cpx_matches[:5])
-                if kind == "protein":
+                has_fplx = any(str(t.get("id", "")).startswith("FPLX:") for t in cpx_matches)
+                target_kind_text = "multi-subunit complex or family" if has_fplx else "multi-subunit complex"
+                role_word = "subunit/member" if has_fplx else "subunit"
+                if not is_member_standin:
+                    gene_name = term.get("name") or tid
+                    if genetic_perturbation:
+                        nonmember_guidance = (
+                            f"include {gene_name!r} in the label (e.g. {f'{label} ({gene_name})'!r}) if you mean {gene_name}, "
+                            f"omit id if the target subunit/member is unspecified, or check the gene id"
+                        )
+                    elif kind == "protein":
+                        nonmember_guidance = (
+                            f"use a complex/family id (FPLX:/CPX-) or kind 'complex' if you mean the complex/family, "
+                            f"include {gene_name!r} in the label (e.g. {f'{label} ({gene_name})'!r}) if you mean {gene_name}, "
+                            f"or check the gene id"
+                        )
+                    else:
+                        nonmember_guidance = (
+                            f"use kind 'complex' (with CPX-/FPLX:/GO: or no id if uncatalogued) or kind 'protein' "
+                            f"with a complex/family id (FPLX:/CPX-) if you mean the complex/family, "
+                            f"include {gene_name!r} in the label (e.g. {f'{label} ({gene_name})'!r}) if you mean {gene_name}, "
+                            f"or check the gene id"
+                        )
+                    return [
+                        f"{path_str}.id: label {label!r} names {target_kind_text} ({ids_text}), "
+                        f"and the registry does not list {gene_name} ({tid!r}) as a {role_word}; {nonmember_guidance}"
+                    ]
+                if genetic_perturbation:
+                    guidance = (
+                        "name the specific subunit/member gene or omit id if the target subunit is unspecified"
+                    )
+                elif kind == "protein":
                     guidance = (
                         "use a complex/family id (FPLX:/CPX-) or kind 'complex' "
-                        "(or name the specific subunit gene)"
+                        "(or name the specific subunit/member gene)"
                     )
                 else:
                     guidance = (
                         "use kind 'complex' (with CPX-/FPLX:/GO: or no id if uncatalogued) "
-                        "or kind 'protein' with a complex id (FPLX:/CPX-), or name the specific subunit gene"
+                        "or kind 'protein' with a complex/family id (FPLX:/CPX-), "
+                        "or name the specific subunit/member gene"
                     )
                 return [
                     f"{path_str}.id: {tid!r} ({term.get('name')}) is a single-gene stand-in "
-                    f"for multi-subunit complex {label!r} ({ids_text}); {guidance}"
+                    f"for {target_kind_text} {label!r} ({ids_text}); {guidance}"
                 ]
     return []
 
@@ -2418,11 +2452,13 @@ def _check_experiments_registry(
             ctx = contexts.get(cid) if isinstance(cid, str) else None
             if isinstance(ctx, dict) and "host_taxon" in ctx:
                 allowed_taxa = _context_cell_line_allowed_taxa(ctx, models)
+        genetic_perturbation = False
         if ent.get("kind") in GENE_KINDS:
             if len(path) == 5 and path[0] == "models" and path[2] == "perturbations" and path[4] == "entity":
                 model = models_list[path[1]]
                 pert = model["perturbations"][path[3]]
                 mid = model.get("model_id")
+                genetic_perturbation = pert.get("action") in _GENETIC_PERTURBATION_ACTIONS
                 allow_override = pert.get("action") == "overexpression" or _transgene_allows_override(
                     ent, model_transgenes.get(mid, {}) if isinstance(mid, str) else {}, reg
                 )
@@ -2432,6 +2468,7 @@ def _check_experiments_registry(
                 exp = exps_list[path[1]]
                 var = exp["variable"]
                 cid = exp.get("context_id")
+                genetic_perturbation = var.get("action") in _GENETIC_PERTURBATION_ACTIONS
                 allow_override = var.get("action") == "overexpression" or _transgene_allows_override(
                     ent, context_transgenes.get(cid, {}) if isinstance(cid, str) else {}, reg
                 )
@@ -2448,6 +2485,7 @@ def _check_experiments_registry(
                 exp = exps_list[path[1]]
                 comp = exp["variable"]["components"][path[4]]
                 cid = exp.get("context_id")
+                genetic_perturbation = comp.get("action") in _GENETIC_PERTURBATION_ACTIONS
                 allow_override = comp.get("action") == "overexpression" or _transgene_allows_override(
                     ent, context_transgenes.get(cid, {}) if isinstance(cid, str) else {}, reg
                 )
@@ -2463,8 +2501,32 @@ def _check_experiments_registry(
             allow_taxon_override=allow_override,
             allowed_taxa=allowed_taxa,
             allowed_override_taxa=allowed_override_taxa,
+            genetic_perturbation=genetic_perturbation,
         )
     return errors
+
+
+def _is_genetic_perturbation_entity(claim: Any, path: list[Any]) -> bool:
+    if not isinstance(claim, dict):
+        return False
+    pert: Any = None
+    if len(path) == 4 and path[2] in ("subject", "object") and path[3] == "entity":
+        pert = claim.get(path[2])
+    elif (
+        len(path) == 6
+        and path[2] == "conditions"
+        and isinstance(path[3], int)
+        and path[4] == "entity"
+        and path[5] == "entity"
+    ):
+        conds = claim.get("conditions")
+        if isinstance(conds, list) and 0 <= path[3] < len(conds) and isinstance(conds[path[3]], dict):
+            pert = conds[path[3]].get("entity")
+    elif len(path) == 5 and path[2] == "comparison" and path[3] == "comparator" and path[4] == "entity":
+        comp = claim.get("comparison")
+        if isinstance(comp, dict):
+            pert = comp.get("comparator")
+    return isinstance(pert, dict) and pert.get("action") in _GENETIC_PERTURBATION_ACTIONS
 
 
 def _claim_default_taxon(
@@ -2519,6 +2581,7 @@ def _check_claims_registry(
             else:
                 ent_default_taxon = default_taxon or host_taxon
             allow_override = kind in GENE_KINDS and _transgene_allows_override(ent, ctx_transgenes, reg)
+            genetic_pert = kind in GENE_KINDS and _is_genetic_perturbation_entity(claim, path)
             errors += _check_entity_in_registry(
                 ent,
                 f"{prefix}{_path(path)}",
@@ -2530,6 +2593,7 @@ def _check_claims_registry(
                 allow_taxon_override=allow_override,
                 allowed_taxa=allowed_taxa,
                 allowed_override_taxa=ctx_co_taxa if kind in GENE_KINDS else (),
+                genetic_perturbation=genetic_pert,
             )
     return errors
 

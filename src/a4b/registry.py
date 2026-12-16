@@ -865,6 +865,14 @@ def _build_index(registry_dir: Path, files: dict[str, Any], index: Path, digest:
         _load_orthologs(conn, registry_dir, files["orthologs"])
         _load_parents(conn, registry_dir, files["parents"])
         ref_taxon = _load_set_members(conn, registry_dir, files["set_members"])
+        if (
+            conn.execute("SELECT 1 FROM terms WHERE type = 'complex' LIMIT 1").fetchone() is not None
+            and conn.execute("SELECT 1 FROM set_members LIMIT 1").fetchone() is None
+        ):
+            raise RuntimeError(
+                "registry has complex terms but set_members is empty; "
+                "include a populated set_members block in registry_v1_sources.yaml"
+            )
         conn.execute("INSERT INTO meta VALUES ('gene_taxa', ?)", (json.dumps(gene_taxa),))
         conn.execute("INSERT INTO meta VALUES ('reference_taxon', ?)", (ref_taxon,))
         conn.execute("INSERT INTO meta VALUES ('taxonomy_loaded', ?)", ("1" if files["taxonomy"] else "0",))
@@ -1241,8 +1249,25 @@ class Registry:
         self._has_term_parents_table_cache: bool | None = None
         self._data_transformation_ids_cache: frozenset[str] | None = None
         self._go_complex_ids_cache: frozenset[str] | None = None
+        self._complex_compact_index_cache: dict[str, tuple[str, ...]] | None = None
+        self._single_subunit_cpx_by_gene_cache: dict[str, frozenset[str]] | None = None
         self._complex_human_members_cache: collections.OrderedDict[str, frozenset[str]] = collections.OrderedDict()
         self._gene_human_orthologs_cache: collections.OrderedDict[str, frozenset[str]] = collections.OrderedDict()
+        has_db_complex = (
+            self._has_table_column("terms", "type")
+            and self._db.execute("SELECT 1 FROM terms WHERE type = 'complex' LIMIT 1").fetchone() is not None
+        )
+        if (
+            (has_db_complex or any(t.get("type") == "complex" for t in self._seed.values()))
+            and (
+                not self._has_table("set_members")
+                or self._db.execute("SELECT 1 FROM set_members LIMIT 1").fetchone() is None
+            )
+        ):
+            raise RuntimeError(
+                "registry has complex terms but set_members is empty; "
+                "include a populated set_members block in registry_v1_sources.yaml"
+            )
         self.v1_snapshot_sha256 = v1_sha256
         self._label_conflicts = {
             tid for tid, t in self._seed.items()
@@ -1282,6 +1307,8 @@ class Registry:
         self._has_term_parents_table_cache = None
         self._data_transformation_ids_cache = None
         self._go_complex_ids_cache = None
+        self._complex_compact_index_cache = None
+        self._single_subunit_cpx_by_gene_cache = None
         self._complex_human_members_cache.clear()
         self._gene_human_orthologs_cache.clear()
         self._mondo_exact_synonyms_cache = None
@@ -1904,61 +1931,175 @@ class Registry:
         r"^(?:p-|phospho[-\s]+|dephospho[-\s]+|total\s+|cleaved[-\s]+|active\s+|acetyl(?:ated)?[-\s]+)+",
         re.IGNORECASE,
     )
+    _COMPLEX_PTM_BARE_P_RE = re.compile(r"^p(?=[A-Z]|mTOR)")
     _COMPLEX_REL_TOTAL_RE = re.compile(r"\s+relative\s+to\s+total\b.*$", re.IGNORECASE)
-    _COMPLEX_PTM_SITE_PAREN_RE = re.compile(
-        r"\s*\(\s*(?:(?:p-)?(?:Ser|Thr|Tyr|Lys|Arg|His|Cys|Asp|Glu|Asn|Gln|Met|Ala|Gly|Val|Leu|Ile|Phe|Trp|Pro|[STYKR])"
-        r"\d+(?:\s*[/,]\s*(?:Ser|Thr|Tyr|[STYKR])?\d+)*)\s*\)\s*$",
+    _COMPLEX_RATIO_SUFFIX_RE = re.compile(r"\s+ratio\s*$", re.IGNORECASE)
+    _COMPLEX_LEADING_THE_RE = re.compile(r"^the\s+", re.IGNORECASE)
+    _COMPLEX_TRAILING_WORD_RE = re.compile(
+        r"\s+(?:complex|heterotrimer|holoenzyme|heterodimer)\s*$",
         re.IGNORECASE,
     )
+    _COMPLEX_PTM_SITE_RE = re.compile(
+        r"(?:"
+        r"\s*\(\s*(?:(?:p-)?(?:Ser|Thr|Tyr|Lys|Arg|His|Cys|Asp|Glu|Asn|Gln|Met|Ala|Gly|Val|Leu|Ile|Phe|Trp|Pro|[STYKR])"
+        r"\d+(?:\s*[/,]\s*(?:p-)?(?:Ser|Thr|Tyr|[STYKR])?\d+)*)\s*\)"
+        r"|"
+        r"\s+(?:(?:p-)?(?:Ser|Thr|Tyr|Lys|Arg|His|Cys|Asp|Glu|Asn|Gln|Met|Ala|Gly|Val|Leu|Ile|Phe|Trp|Pro)"
+        r"\d+(?:\s*[/,]\s*(?:p-)?(?:Ser|Thr|Tyr)?\d+)*|p-[STYKR]\d+)"
+        r")\s*$",
+        re.IGNORECASE,
+    )
+    _COMPLEX_GREEK_FOLD = str.maketrans({
+        "α": "alpha", "Α": "alpha",
+        "β": "beta", "Β": "beta",
+        "γ": "gamma", "Γ": "gamma",
+        "δ": "delta", "Δ": "delta",
+        "ε": "epsilon", "Ε": "epsilon",
+        "ζ": "zeta", "Ζ": "zeta",
+        "κ": "kappa", "Κ": "kappa",
+        "λ": "lambda", "Λ": "lambda",
+        "μ": "mu", "Μ": "mu",
+    })
+    _COMPLEX_COMPACT_STRIP_RE = re.compile(r"[\s\u2010-\u2015/_-]+")
+    _COMPLEX_NAME_TOKEN_SPLIT_RE = re.compile(r"[\s,;/()\[\]-]+")
 
-    def complex_standin_matches(self, label: str, gene_term: Mapping[str, Any]) -> list[dict[str, Any]]:
-        """Return multi-subunit complex terms when ``label`` names a complex but ``gene_term`` is a single gene."""
+    @classmethod
+    def _strip_complex_ptm_prefix(cls, text: str) -> str:
+        cur = text
+        while True:
+            nxt = cls._COMPLEX_PTM_PREFIX_RE.sub("", cur).strip()
+            nxt = cls._COMPLEX_PTM_BARE_P_RE.sub("", nxt).strip()
+            if nxt == cur:
+                return cur
+            cur = nxt
+
+    @classmethod
+    def _complex_compact_key(cls, text: str) -> str:
+        folded = normalize_primary_label(text).translate(cls._COMPLEX_GREEK_FOLD)
+        return cls._COMPLEX_COMPACT_STRIP_RE.sub("", folded).casefold()
+
+    def _single_subunit_cpx_by_gene(self) -> dict[str, frozenset[str]]:
+        if self._single_subunit_cpx_by_gene_cache is not None:
+            return self._single_subunit_cpx_by_gene_cache
+        by_gene: dict[str, set[str]] = {}
+        if self._has_table("set_members"):
+            for sid, gid in self._db.execute(
+                "SELECT set_id, MIN(gene_id) FROM set_members "
+                "WHERE set_id LIKE 'CPX-%' GROUP BY set_id HAVING COUNT(DISTINCT gene_id) = 1"
+            ):
+                if sid and gid:
+                    by_gene.setdefault(gid, set()).add(sid)
+        self._single_subunit_cpx_by_gene_cache = {gid: frozenset(sids) for gid, sids in by_gene.items()}
+        return self._single_subunit_cpx_by_gene_cache
+
+    def _cpx_shares_label(self, cpx_id: str, keys: set[str]) -> bool:
+        term = self.get(cpx_id)
+        if term is None or term.get("obsolete"):
+            return False
+        for val in (term.get("name"), *(term.get("synonyms") or ())):
+            if isinstance(val, str) and normalize_primary_label(val).casefold() in keys:
+                return True
+        return False
+
+    def _complex_compact_index(self) -> dict[str, tuple[str, ...]]:
+        if self._complex_compact_index_cache is not None:
+            return self._complex_compact_index_cache
+        go_complexes = self._go_complex_ids()
+        index: dict[str, set[str]] = {}
+        for tid, ttype, rec_json in self._db.execute(
+            "SELECT id, type, record FROM terms WHERE type IN ('complex', 'cellular_component')"
+        ):
+            if tid in self._label_conflicts:
+                continue
+            if ttype == "cellular_component" and tid not in go_complexes:
+                continue
+            rec = json.loads(rec_json)
+            if rec.get("obsolete"):
+                continue
+            for val in (rec.get("name"), *(rec.get("synonyms") or ())):
+                if isinstance(val, str):
+                    ck = self._complex_compact_key(val)
+                    if ck and ck != normalize_primary_label(val).casefold():
+                        index.setdefault(ck, set()).add(tid)
+        self._complex_compact_index_cache = {k: tuple(sorted(v)) for k, v in index.items()}
+        return self._complex_compact_index_cache
+
+    def complex_standin_assessment(
+        self, label: str, gene_term: Mapping[str, Any]
+    ) -> tuple[list[dict[str, Any]], bool]:
+        """Return ``(matches, is_member_standin)`` when ``label`` collides with a complex/family on ``gene_term``."""
         gene_id = str(gene_term.get("id") or "")
         if not gene_id or gene_term.get("type") != "gene":
-            return []
+            return [], False
         clean = normalize_primary_label(label)
         if not clean:
-            return []
+            return [], False
 
         base_cands = [clean]
         stripped_rel = self._COMPLEX_REL_TOTAL_RE.sub("", clean).strip()
         if stripped_rel and stripped_rel not in base_cands:
             base_cands.append(stripped_rel)
-        if "/" in clean:
-            parts = [p.strip() for p in clean.split("/", 1)]
-            if len(parts) == 2 and parts[0] and parts[1]:
-                a = self._COMPLEX_PTM_PREFIX_RE.sub("", self._COMPLEX_PTM_SITE_PAREN_RE.sub("", parts[0]).strip()).strip()
-                b = self._COMPLEX_PTM_PREFIX_RE.sub("", self._COMPLEX_PTM_SITE_PAREN_RE.sub("", parts[1]).strip()).strip()
-                if a and a.casefold() == b.casefold() and a not in base_cands:
-                    base_cands.append(a)
+        stripped_ratio = self._COMPLEX_RATIO_SUFFIX_RE.sub("", clean).strip()
+        if stripped_ratio and stripped_ratio not in base_cands:
+            base_cands.append(stripped_ratio)
+        for cand in list(base_cands):
+            if "/" in cand:
+                parts = [p.strip() for p in cand.split("/", 1)]
+                if len(parts) == 2 and parts[0] and parts[1]:
+                    a = self._strip_complex_ptm_prefix(self._COMPLEX_PTM_SITE_RE.sub("", parts[0]).strip())
+                    b = self._strip_complex_ptm_prefix(self._COMPLEX_PTM_SITE_RE.sub("", parts[1]).strip())
+                    if a and a.casefold() == b.casefold() and a not in base_cands:
+                        base_cands.append(a)
         for base in list(base_cands):
-            stripped_site = self._COMPLEX_PTM_SITE_PAREN_RE.sub("", base).strip()
+            stripped_site = self._COMPLEX_PTM_SITE_RE.sub("", base).strip()
             if stripped_site and stripped_site not in base_cands:
                 base_cands.append(stripped_site)
         for base in list(base_cands):
-            stripped_pfx = self._COMPLEX_PTM_PREFIX_RE.sub("", base).strip()
+            stripped_pfx = self._strip_complex_ptm_prefix(base)
             if stripped_pfx and stripped_pfx not in base_cands:
                 base_cands.append(stripped_pfx)
 
         base_keys = {c.casefold() for c in base_cands if c}
         gene_prim = normalize_primary_label(str(gene_term.get("name") or "")).casefold()
         if gene_prim and gene_prim in base_keys:
-            return []
+            return [], False
 
         search_cands = list(base_cands)
-        for c in base_cands:
-            if c.casefold().endswith(" complex"):
-                stem = c[: -len(" complex")].strip()
-                if stem and stem not in search_cands:
-                    search_cands.append(stem)
+        for c in list(search_cands):
+            no_the = self._COMPLEX_LEADING_THE_RE.sub("", c).strip()
+            if no_the and no_the not in search_cands:
+                search_cands.append(no_the)
+        for c in list(search_cands):
+            stem = self._COMPLEX_TRAILING_WORD_RE.sub("", c).strip()
+            if stem and stem not in search_cands:
+                search_cands.append(stem)
+        for c in list(search_cands):
+            if c.casefold().startswith("integrin "):
+                reordered = f"{c[len('integrin '):].strip()} integrin"
+                if reordered and reordered not in search_cands:
+                    search_cands.append(reordered)
 
         search_keys = {c.casefold() for c in search_cands if c}
+        plus_complex_cands = [
+            f"{c} complex"
+            for c in search_cands
+            if c and not c.casefold().endswith(" complex")
+        ]
+        plus_complex_keys = {c.casefold() for c in plus_complex_cands}
+        compact_keys = {
+            ck for c in search_cands if (ck := self._complex_compact_key(c))
+        }
+        compact_sql_keys = {
+            ck
+            for c in search_cands
+            if (ck := self._complex_compact_key(c)) and ck != normalize_primary_label(c).casefold()
+        }
         sql_keys = sorted(
-            {k for c in search_cands for k in (c.lower(), c.casefold()) if k}
-            | {" ".join(label.split()).lower()}
+            {k for c in (*search_cands, *plus_complex_cands) for k in (c.lower(), c.casefold()) if k}
+            | compact_sql_keys
         )
         if not sql_keys:
-            return []
+            return [], False
 
         marks = ",".join("?" * len(sql_keys))
         candidate_ids = [
@@ -1970,20 +2111,41 @@ class Registry:
                 [*sql_keys, EXACT_SYNONYM],
             )
         ]
+        seed_keys = search_keys | plus_complex_keys
         for tid, sterm in self._seed.items():
             if sterm.get("type") in ("complex", "cellular_component") and tid not in candidate_ids:
                 names = [sterm.get("name"), *(sterm.get("synonyms") or ())]
-                if any(isinstance(n, str) and normalize_primary_label(n).casefold() in search_keys for n in names):
+                if any(
+                    isinstance(n, str)
+                    and (
+                        normalize_primary_label(n).casefold() in seed_keys
+                        or self._complex_compact_key(n) in compact_keys
+                    )
+                    for n in names
+                ):
                     candidate_ids.append(tid)
+
+        if compact_keys:
+            compact_idx = self._complex_compact_index()
+            seen_cands = set(candidate_ids)
+            for ck in sorted(compact_keys):
+                for tid in compact_idx.get(ck, ()):
+                    if tid not in seen_cands:
+                        seen_cands.add(tid)
+                        candidate_ids.append(tid)
+
         if not candidate_ids:
-            return []
+            return [], False
 
         go_complexes: frozenset[str] | None = None
         gene_orths: frozenset[str] | None = None
-        matches: list[tuple[int, int, str, dict[str, Any]]] = []
+        gene_syns: set[str] | None = None
+        homomer_by_gene: dict[str, frozenset[str]] | None = None
+        matched_homomer_cpx = False
+        member_matches: list[tuple[int, int, str, dict[str, Any]]] = []
+        nonmember_matches: list[tuple[int, int, str, dict[str, Any]]] = []
+
         for cid in candidate_ids:
-            if cid in self._label_conflicts and cid not in self._seed:
-                continue
             c_term = self.get(cid)
             if c_term is None or c_term.get("obsolete"):
                 continue
@@ -1997,29 +2159,88 @@ class Registry:
                 continue
 
             c_prim = normalize_primary_label(str(c_term.get("name") or "")).casefold()
-            is_prim = bool(c_prim and c_prim in search_keys)
-            is_syn = any(
-                isinstance(s, str) and normalize_primary_label(s).casefold() in search_keys
+            c_syns = [
+                normalize_primary_label(s).casefold()
                 for s in (c_term.get("synonyms") or ())
-            )
-            if not (is_prim or is_syn):
+                if isinstance(s, str)
+            ]
+            is_prim = bool(c_prim and c_prim in search_keys)
+            is_syn = any(s in search_keys for s in c_syns)
+            is_plus_cpx_prim = bool(c_prim and c_prim in plus_complex_keys)
+            is_compact = False
+            if not (is_prim or is_syn or is_plus_cpx_prim):
+                c_prim_ck = self._complex_compact_key(c_prim) if c_prim else ""
+                is_compact = bool(
+                    (c_prim_ck and c_prim_ck in compact_keys)
+                    or any(self._complex_compact_key(s) in compact_keys for s in c_syns)
+                )
+            if not (is_prim or is_syn or is_plus_cpx_prim or is_compact):
                 continue
 
             members = self._complex_human_member_ids(cid)
-            if len(members) < 2:
-                continue
             is_member = gene_id in members
             if not is_member:
                 if gene_orths is None:
                     gene_orths = self._gene_human_ortholog_ids(gene_id)
                 is_member = bool(gene_orths & members)
-            if not (is_member or is_prim):
+            if len(members) < 2:
+                if len(members) == 1 and cid.startswith("CPX-") and is_member and (is_prim or is_syn):
+                    matched_homomer_cpx = True
                 continue
 
-            matches.append((0 if c_type == "complex" else 1, 0 if is_prim else 1, cid, c_term))
+            symbol_in_cpx_name = bool(
+                gene_prim and c_prim and gene_prim in self._COMPLEX_NAME_TOKEN_SPLIT_RE.split(c_prim)
+            )
+            effective_member = is_member or symbol_in_cpx_name
 
-        matches.sort(key=lambda item: (item[0], item[1], item[2]))
-        return [item[3] for item in matches]
+            via_plus_cpx_only = is_plus_cpx_prim and not (is_prim or is_syn or is_compact)
+            if via_plus_cpx_only:
+                if not effective_member:
+                    continue
+                if gene_syns is None:
+                    gene_syns = {
+                        normalize_primary_label(s).casefold()
+                        for s in (gene_term.get("synonyms") or ())
+                        if isinstance(s, str)
+                    }
+                if base_keys & gene_syns:
+                    continue
+                if c_type == "cellular_component":
+                    if homomer_by_gene is None:
+                        homomer_by_gene = self._single_subunit_cpx_by_gene()
+                    if gene_orths is None:
+                        gene_orths = self._gene_human_ortholog_ids(gene_id)
+                    homomer_cpx_ids = (
+                        cpx_id
+                        for g in (gene_id, *gene_orths)
+                        for cpx_id in homomer_by_gene.get(g, ())
+                    )
+                    guard_keys = ({c_prim, *c_syns} - {""}) | search_keys | plus_complex_keys
+                    if any(self._cpx_shares_label(cpx_id, guard_keys) for cpx_id in homomer_cpx_ids):
+                        continue
+
+            if not (effective_member or is_prim):
+                continue
+
+            entry = (0 if c_type == "complex" else 1, 0 if is_prim else 1, cid, c_term)
+            if effective_member:
+                member_matches.append(entry)
+            else:
+                nonmember_matches.append(entry)
+
+        if member_matches:
+            if matched_homomer_cpx and not any(item[0] == 0 for item in member_matches):
+                return [], False
+            member_matches.sort(key=lambda item: (item[0], item[1], item[2]))
+            return [item[3] for item in member_matches], True
+        if nonmember_matches:
+            nonmember_matches.sort(key=lambda item: (item[0], item[1], item[2]))
+            return [item[3] for item in nonmember_matches], False
+        return [], False
+
+    def complex_standin_matches(self, label: str, gene_term: Mapping[str, Any]) -> list[dict[str, Any]]:
+        """Return multi-subunit complex terms when ``label`` names a complex but ``gene_term`` is a single gene."""
+        return self.complex_standin_assessment(label, gene_term)[0]
 
     def _assay_source_tier(self, term_id: str, term_type: str | None = None) -> int:
         """Rank canonical wet-lab OBI/EFO assays (0) ahead of OBI:0200000 data transformations (1) and CHMO/STATO/NCIT (2)."""
@@ -2473,6 +2694,11 @@ class Registry:
         if name == "term_parents":
             self._has_term_parents_table_cache = present
         return present
+
+    def _has_table_column(self, table: str, column: str) -> bool:
+        if not self._has_table(table):
+            return False
+        return any(row[1] == column for row in self._db.execute(f"PRAGMA table_info({table})"))
 
     def _has_term_parents_table(self) -> bool:
         return self._has_table("term_parents")
