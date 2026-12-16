@@ -35,12 +35,17 @@ from _paper_gate.common import (
     DATA_RECEIPT_WINDOW_HOURS,
     EMIT_RESERVE_S,
     ENTRY_FILES,
+    FAILED_LABEL,
     FileClassification,
     GateError,
     GitHubAPI,
+    HIGH_CONFLICT_MIN_CHECKED_CLAIMS,
+    HIGH_CONFLICT_MIN_REVIEWERS,
+    MAX_OPEN_FAILING_OR_DRAFT_PRS,
     MAX_YAML_DEPTH,
     MIN_BISECT_RUN_S,
     NEED_OWNER_SUBTYPES,
+    OpenPRListPageLimitError,
     PAPER_VERDICTS,
     PHASE2_RESERVE_S,
     SHA_RE,
@@ -68,6 +73,7 @@ from _paper_gate.validation import (
     _extract_paper_ids_yaml_safe,
     _is_approver,
     _main_content_sha,
+    _pr_label_names,
     _review_identity_problems,
     _review_main_side,
     _sample_sheet_audit_main_side,
@@ -94,6 +100,8 @@ from _paper_gate.validation import (
     fetch_and_verify_blobs,
     find_duplicate_ids_on_main,
     find_intrabatch_collisions,
+    find_open_failing_or_draft_prs,
+    format_open_pr_cap_reason,
     lookup_original_contributor_id,
     parse_approval_comment,
     scan_raw_bytes,
@@ -2045,6 +2053,78 @@ def _check_batch_body_rules(
     return check_batch_body_rules(body, title, folder_pmcids)
 
 
+def _api_supports_list_open_prs(api: Any) -> bool:
+    if not hasattr(api, "list_open_prs"):
+        return False
+    return (
+        type(api) is GitHubAPI
+        or "list_open_prs" in getattr(api, "__dict__", {})
+        or getattr(type(api), "list_open_prs", None) is not GitHubAPI.list_open_prs
+        or getattr(type(api), "request", None) is not GitHubAPI.request
+    )
+
+
+def _load_contributor_conflict_stats(
+    repo_root: Path,
+    *,
+    invalid_reviews: list[dict[str, str]] | None = None,
+) -> dict[str, dict[str, Any]]:
+    papers_root = repo_root / "papers"
+    if not papers_root.is_dir():
+        raise GateError(f"cannot compute contributor review-conflict stats: missing {papers_root}")
+    src_dir = str(repo_root / "src")
+    if (repo_root / "src" / "a4b").is_dir() and src_dir not in sys.path:
+        sys.path.append(src_dir)
+    from a4b.reviews import contributor_conflict_stats
+
+    try:
+        stale: list[dict[str, str]] = []
+        invalid: list[dict[str, str]] = []
+        stats = contributor_conflict_stats(papers_root, stale_reviews=stale, invalid_reviews=invalid)
+        if stale:
+            print(
+                f"note: {len(stale)} stale review(s) skipped while computing contributor conflict stats",
+                file=sys.stderr,
+            )
+        if invalid:
+            print(
+                f"::warning::{len(invalid)} invalid review(s) skipped while computing contributor conflict stats",
+                file=sys.stderr,
+            )
+            if invalid_reviews is not None:
+                invalid_reviews.extend(invalid)
+        return stats
+    except GateError:
+        raise
+    except Exception as exc:
+        raise GateError(f"failed to load contributor review-conflict stats: {exc}") from exc
+
+
+def _check_author_high_conflict(
+    stats: dict[str, dict[str, Any]],
+    author_login: str,
+) -> list[str]:
+    row = stats.get(author_login.casefold())
+    if not isinstance(row, dict):
+        return []
+    checked = int(row.get("checked_claims", row.get("checked", 0)) or 0)
+    conflicts = int(row.get("conflicted_claims", row.get("conflicts", 0)) or 0)
+    distinct_reviewers = int(row.get("distinct_conflicting_reviewers", 0) or 0)
+    if (
+        checked < HIGH_CONFLICT_MIN_CHECKED_CLAIMS
+        or conflicts * 5 < checked
+        or distinct_reviewers < HIGH_CONFLICT_MIN_REVIEWERS
+    ):
+        return []
+    rate_pct = 100.0 * conflicts / checked
+    return [
+        f"contributor {author_login!r} has {conflicts}/{checked} ({rate_pct:.1f}%) unresolved conflicted claims "
+        f"across {distinct_reviewers} distinct plant-catching reviewer(s) "
+        f"(>= 20% over >= {HIGH_CONFLICT_MIN_CHECKED_CLAIMS} checked claims and >= {HIGH_CONFLICT_MIN_REVIEWERS} reviewers); "
+        "routed to needs-owner for second independent review, claim fix, or owner release before merge"
+    ]
+
+
 def run_check(
     api: GitHubAPI,
     repo_root: Path,
@@ -2082,6 +2162,8 @@ def run_check(
     checked_claims: list[str] = []
     approved_by_comment = False
     tracker = getattr(api, "tracker", None)
+    open_pr_cap_skip_reason: str | None = None
+    conflict_invalid_reviews: list[dict[str, str]] = []
 
     def _checker_main_sha() -> str | None:
         if (repo_root / ".git").exists():
@@ -2135,6 +2217,11 @@ def run_check(
         }
         if extra:
             summary.update(extra)
+        if open_pr_cap_skip_reason is not None:
+            summary.setdefault("open_pr_cap_skipped", True)
+            summary.setdefault("open_pr_cap_skip_reason", open_pr_cap_skip_reason)
+        if conflict_invalid_reviews:
+            summary.setdefault("conflict_stats_invalid_reviews", len(conflict_invalid_reviews))
         if len(sorted_results) == 1:
             r0 = sorted_results[0]
             summary["pmcid"] = r0["pmcid"]
@@ -2271,6 +2358,77 @@ def run_check(
 
     if not is_batch_pr and cls0.kind in ("tooling", "flag", "fail"):
         return result(cls0.kind, cls0.pmcid, cls0.reasons, mode=cls0.kind, dataset_id=cls0.dataset_id)
+
+    all_already_merged = bool(per_folder) and all(fcls.kind == "already_merged" for fcls in per_folder)
+    if event != "issue_comment" and not all_already_merged and _api_supports_list_open_prs(api):
+        if FAILED_LABEL.casefold() not in _pr_label_names(pr):
+            open_prs: list[dict[str, Any]] | None = None
+            try:
+                open_prs = api.list_open_prs()
+            except OpenPRListPageLimitError as exc:
+                print(
+                    f"::warning::PR #{pr_number}: {exc}; falling back to per-author PR search",
+                    file=sys.stderr,
+                )
+                if hasattr(api, "search_open_prs_by_author"):
+                    try:
+                        open_prs = api.search_open_prs_by_author(author_login, base="main")
+                    except OpenPRListPageLimitError as search_exc:
+                        if hasattr(api, "search_open_failing_or_draft_prs_by_author"):
+                            try:
+                                open_prs = api.search_open_failing_or_draft_prs_by_author(author_login, base="main")
+                            except GateError as narrowed_exc:
+                                skip_msg = f"PR #{pr_number}: open PR cap skipped ({narrowed_exc})"
+                                print(f"::warning::{skip_msg}", file=sys.stderr)
+                                if tracker is not None and hasattr(tracker, "record_warning"):
+                                    tracker.record_warning(skip_msg)
+                                open_pr_cap_skip_reason = str(narrowed_exc)
+                        else:
+                            skip_msg = f"PR #{pr_number}: open PR cap skipped ({search_exc})"
+                            print(f"::warning::{skip_msg}", file=sys.stderr)
+                            if tracker is not None and hasattr(tracker, "record_warning"):
+                                tracker.record_warning(skip_msg)
+                            open_pr_cap_skip_reason = str(search_exc)
+                    except GateError as search_exc:
+                        skip_msg = f"PR #{pr_number}: open PR cap skipped ({search_exc})"
+                        print(f"::warning::{skip_msg}", file=sys.stderr)
+                        if tracker is not None and hasattr(tracker, "record_warning"):
+                            tracker.record_warning(skip_msg)
+                        open_pr_cap_skip_reason = str(search_exc)
+                else:
+                    skip_msg = f"PR #{pr_number}: open PR cap skipped ({exc})"
+                    print(f"::warning::{skip_msg}", file=sys.stderr)
+                    if tracker is not None and hasattr(tracker, "record_warning"):
+                        tracker.record_warning(skip_msg)
+                    open_pr_cap_skip_reason = str(exc)
+            if open_prs is not None:
+                other_open = find_open_failing_or_draft_prs(
+                    open_prs,
+                    author_id=author_id,
+                    author_login=author_login,
+                    exclude_pr=pr_number,
+                    repo=api.repo,
+                )
+                if len(other_open) >= MAX_OPEN_FAILING_OR_DRAFT_PRS:
+                    cap_reason = format_open_pr_cap_reason(
+                        author_login,
+                        other_open,
+                        cap=MAX_OPEN_FAILING_OR_DRAFT_PRS,
+                    )
+                    early_pmcid = cls0.pmcid if (not is_batch_pr and cls0.pmcid) else ""
+                    return result(
+                        "fail",
+                        early_pmcid,
+                        [cap_reason],
+                        mode="backpressure",
+                        dataset_id=cls0.dataset_id if not is_batch_pr else "",
+                        backpressure=True,
+                        open_failing_or_draft_count=len(other_open),
+                        sample_open_prs=[
+                            {"number": p["number"], "kind": p["kind"]}
+                            for p in other_open[:10]
+                        ],
+                    )
 
     if not is_batch_pr and cls0.kind in ("dataset_add", "dataset_edit"):
         if event == "issue_comment":
@@ -3075,6 +3233,7 @@ def run_check(
     )
     batch_repro_used = 0
     single_mode: str | None = None
+    conflict_stats_cache: dict[str, dict[str, Any]] | None = None
 
     for fcls in sorted(p1_candidates, key=lambda c: (c.pmcid, c.folder)):
         tree_id = tree_ids_by_folder.get(fcls.folder)
@@ -3350,12 +3509,26 @@ def run_check(
             + review_flag_reasons
             + orphan_edit_reasons
         )
+        high_conflict_reasons: list[str] = []
+        if fcls.kind in ("new", "new_with_data"):
+            if conflict_stats_cache is None:
+                conflict_stats_cache = _load_contributor_conflict_stats(
+                    repo_root, invalid_reviews=conflict_invalid_reviews
+                )
+                if conflict_invalid_reviews and tracker is not None and hasattr(tracker, "record_warning"):
+                    tracker.record_warning(
+                        f"{len(conflict_invalid_reviews)} invalid review(s) skipped while computing contributor conflict stats"
+                    )
+            high_conflict_reasons = _check_author_high_conflict(conflict_stats_cache, author_login)
+            flag_reasons = flag_reasons + high_conflict_reasons
 
         if flag_reasons:
             if body_reasons and not soft_limit_reasons:
                 subtype = "blocked"
             elif soft_limit_reasons:
                 subtype = "soft_limit"
+            elif high_conflict_reasons and len(flag_reasons) == len(high_conflict_reasons):
+                subtype = "high_conflict_hold"
             else:
                 subtype = "owner_flag"
             records_by_folder[fcls.folder] = _make_result_record(

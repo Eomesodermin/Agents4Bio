@@ -486,6 +486,7 @@ def _init_gate_repo(tmp_path: Path) -> Path:
     _git(repo, "config", "user.email", "user@example.org")
     _git(repo, "config", "user.name", "Test User")
     (repo / "README.md").write_text("seed\n", encoding="utf-8")
+    (repo / "papers").mkdir(exist_ok=True)
     _git(repo, "add", "README.md")
     _git(repo, "commit", "-qm", "init")
     return repo

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import redirect_stderr
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import http.client
 import io
 import json
@@ -73,6 +73,10 @@ from a4b.term_proposals import (
 )
 
 DEFAULT_STALE_PR_HOURS = 48.0
+DEFAULT_CONFLICT_WINDOW_DAYS = 7
+MAX_OPEN_FAILING_OR_DRAFT_PRS = 20
+FAILED_PR_LABEL = "paper-gate-failed"
+BACKPRESSURE_PR_LABEL = "backpressure"
 MAX_JSON_INPUT_BYTES = 16 * 1024 * 1024
 MAX_MD_CELL_CHARS = 120
 MAX_MD_ROWS_PER_SECTION = 40
@@ -444,6 +448,224 @@ def _summarize_needs_owner_prs(
     return out
 
 
+def _summarize_open_pr_backpressure(prs: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
+    """Aggregate open failing (`paper-gate-failed`), `backpressure`, and draft PR counts per contributor."""
+    if not prs:
+        return []
+    by_author: dict[str, dict[str, Any]] = {}
+    for pr in prs:
+        if not isinstance(pr, dict):
+            continue
+        if str(pr.get("state") or "open").lower() != "open":
+            continue
+        base = pr.get("base")
+        if isinstance(base, dict) and base.get("ref") not in (None, "main"):
+            continue
+        raw_user = pr.get("user")
+        if not isinstance(raw_user, dict):
+            continue
+        head = pr.get("head")
+        head_ref = str(head.get("ref") or "") if isinstance(head, dict) else ""
+        if raw_user.get("type") == "Bot" and head_ref.startswith("bot/batch-merge-"):
+            continue
+        author = str(raw_user.get("login") or "").strip().lower()
+        if not author:
+            continue
+        num = pr.get("number")
+        if isinstance(num, bool) or not isinstance(num, int) or num <= 0:
+            continue
+        labels = {
+            str(lbl["name"]).strip().lower()
+            for lbl in (pr.get("labels") or [])
+            if isinstance(lbl, dict) and lbl.get("name")
+        }
+        is_draft = pr.get("draft") is True
+        is_failed = FAILED_PR_LABEL in labels
+        is_backpressure = BACKPRESSURE_PR_LABEL in labels
+        if not (is_draft or is_failed or is_backpressure):
+            continue
+        row = by_author.setdefault(
+            author,
+            {
+                "contributor": author,
+                "failing_or_draft_prs": 0,
+                "draft_prs": 0,
+                "failed_prs": 0,
+                "backpressure_prs": 0,
+                "sample_prs": [],
+            },
+        )
+        if is_draft:
+            row["draft_prs"] += 1
+        elif is_failed:
+            row["failed_prs"] += 1
+        if not is_draft and is_backpressure:
+            row["backpressure_prs"] += 1
+        if is_draft or is_failed:
+            row["failing_or_draft_prs"] += 1
+            row["sample_prs"].append(num)
+    out: list[dict[str, Any]] = []
+    for row in by_author.values():
+        cnt = int(row["failing_or_draft_prs"])
+        bp = int(row["backpressure_prs"])
+        if cnt == 0 and bp == 0:
+            continue
+        row["sample_prs"] = sorted(set(row["sample_prs"]))[:10]
+        row["at_cap"] = cnt >= MAX_OPEN_FAILING_OR_DRAFT_PRS
+        row["approaching_cap"] = cnt >= 15
+        out.append(row)
+    out.sort(key=lambda r: (-r["failing_or_draft_prs"], -r["backpressure_prs"], r["contributor"]))
+    return out
+
+
+def _build_review_conflicts_digest(
+    *,
+    papers_path: Path | None,
+    prs: list[dict[str, Any]] | None,
+    now: datetime | None,
+    conflict_window_days: int,
+    has_leak: Any,
+    record_leak: Any,
+) -> dict[str, Any]:
+    from a4b.reviews import (
+        HIGH_CONFLICT_MIN_CHECKED_CLAIMS,
+        HIGH_CONFLICT_MIN_RATE,
+        HIGH_CONFLICT_MIN_REVIEWERS,
+        ReviewError,
+        review_conflicts_snapshot,
+    )
+
+    if conflict_window_days <= 0:
+        raise IntakeTriageError(f"--conflict-window-days must be > 0, got {conflict_window_days}")
+
+    ref_now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    cutoff_date = (ref_now.date() - timedelta(days=conflict_window_days)).isoformat()
+
+    contributors_threshold: list[dict[str, Any]] = []
+    recent_conflicted_claims: list[dict[str, Any]] = []
+    total_conflicted_claims = 0
+    total_resolved_conflicted_claims = 0
+    contributors_evaluated = 0
+    total_checked_claims = 0
+    total_unresolved_contributor_conflicts = 0
+    total_resolved_contributor_conflicts = 0
+
+    if papers_path is not None:
+        try:
+            stale: list[dict[str, str]] = []
+            snapshot = review_conflicts_snapshot(papers_path, stale_reviews=stale)
+        except (ReviewError, OSError, ValueError) as exc:
+            raise IntakeTriageError(f"failed computing review conflicts digest: {exc}") from exc
+
+        contributors_evaluated = len(snapshot["contributors"])
+        for idx, row in enumerate(snapshot["contributors"].values(), start=1):
+            total_checked_claims += int(row["checked_claims"])
+            total_unresolved_contributor_conflicts += int(row["conflicted_claims"])
+            total_resolved_contributor_conflicts += int(row.get("resolved_conflicts", 0))
+            if not (row["high_conflict_hold"] or row["approaching_conflict_hold"]):
+                continue
+            login = str(row["login"])
+            if has_leak(login):
+                record_leak("review_digest", idx, "contributor")
+                continue
+            contributors_threshold.append({
+                "contributor": login,
+                "checked_claims": int(row["checked_claims"]),
+                "conflicted_claims": int(row["conflicted_claims"]),
+                "resolved_conflicts": int(row.get("resolved_conflicts", 0)),
+                "distinct_conflicting_reviewers": int(row.get("distinct_conflicting_reviewers", 0)),
+                "conflicts_reviews_differ": int(row["conflicts_reviews_differ"]),
+                "conflict_rate": float(row["conflict_rate"]),
+                "status": "hold" if row["high_conflict_hold"] else "approaching",
+            })
+        contributors_threshold.sort(
+            key=lambda r: (r["status"] != "hold", -r["conflict_rate"], -r["checked_claims"], r["contributor"].casefold())
+        )
+
+        all_conflicted = snapshot["conflicted_claims"]
+        unresolved_conflicted = [c for c in all_conflicted if not c.get("resolved")]
+        total_conflicted_claims = len(unresolved_conflicted)
+        total_resolved_conflicted_claims = len(all_conflicted) - total_conflicted_claims
+        for idx, claim in enumerate(unresolved_conflicted, start=1):
+            reviewed_at = str(claim.get("reviewed_at") or "")
+            if not reviewed_at or reviewed_at < cutoff_date:
+                continue
+            fields = (
+                str(claim.get("paper_id") or ""),
+                str(claim.get("claim_id") or ""),
+                str(claim.get("contributor") or ""),
+                str(claim.get("reviewer") or ""),
+                reviewed_at,
+            )
+            if any(has_leak(val) for val in fields if val):
+                record_leak("review_digest", idx, "conflicted_claim")
+                continue
+            recent_conflicted_claims.append({
+                "paper_id": fields[0],
+                "claim_id": fields[1],
+                "contributor": fields[2],
+                "reviewer": fields[3],
+                "reviewed_at": reviewed_at,
+                "current": bool(claim.get("current")),
+                "resolved": False,
+                "reviews_differ": bool(claim.get("reviews_differ")),
+            })
+
+    top_pr_contributors: list[dict[str, Any]] = []
+    for row in _summarize_open_pr_backpressure(prs):
+        if has_leak(row["contributor"]):
+            for pr_num in row["sample_prs"]:
+                record_leak("pr", int(pr_num), "author")
+            continue
+        top_pr_contributors.append(row)
+
+    hold_rates = sorted(
+        (round(float(r["conflict_rate"]), 4) for r in contributors_threshold if r["status"] == "hold"),
+        reverse=True,
+    )
+    overall_rate = (
+        round(total_unresolved_contributor_conflicts / total_checked_claims, 4)
+        if total_checked_claims > 0
+        else 0.0
+    )
+
+    return {
+        "window_days": conflict_window_days,
+        "thresholds": {
+            "min_checked_claims": HIGH_CONFLICT_MIN_CHECKED_CLAIMS,
+            "min_conflict_rate": HIGH_CONFLICT_MIN_RATE,
+            "min_conflicting_reviewers": HIGH_CONFLICT_MIN_REVIEWERS,
+            "max_open_failing_or_draft_prs": MAX_OPEN_FAILING_OR_DRAFT_PRS,
+        },
+        "total_conflicted_claims": total_conflicted_claims,
+        "total_resolved_conflicted_claims": total_resolved_conflicted_claims,
+        "aggregate_review_conflicts": {
+            "contributors_evaluated": contributors_evaluated,
+            "contributors_at_hold": sum(1 for r in contributors_threshold if r["status"] == "hold"),
+            "contributors_approaching": sum(1 for r in contributors_threshold if r["status"] == "approaching"),
+            "total_checked_claims": total_checked_claims,
+            "total_unresolved_conflicted_claims": total_unresolved_contributor_conflicts,
+            "total_resolved_conflicted_claims": total_resolved_contributor_conflicts,
+            "overall_conflict_rate": overall_rate,
+            "hold_conflict_rates": hold_rates,
+        },
+        "aggregate_pr_backpressure": {
+            "contributors_with_failing_or_draft_or_backpressure": len(top_pr_contributors),
+            "contributors_at_cap": sum(1 for r in top_pr_contributors if r["at_cap"]),
+            "contributors_approaching_cap": sum(
+                1 for r in top_pr_contributors if not r["at_cap"] and r["approaching_cap"]
+            ),
+            "total_failing_or_draft_prs": sum(int(r["failing_or_draft_prs"]) for r in top_pr_contributors),
+            "total_draft_prs": sum(int(r["draft_prs"]) for r in top_pr_contributors),
+            "total_failed_prs": sum(int(r["failed_prs"]) for r in top_pr_contributors),
+            "total_backpressure_prs": sum(int(r["backpressure_prs"]) for r in top_pr_contributors),
+        },
+        "contributors_at_or_approaching_threshold": contributors_threshold,
+        "recent_conflicted_claims": recent_conflicted_claims,
+        "top_open_failing_or_draft_pr_contributors": top_pr_contributors,
+    }
+
+
 def _normalized_registry_matches(
     reg: Registry,
     kind: str,
@@ -800,6 +1022,7 @@ def triage_intake(
     repo: str | None = None,
     major_model_taxa: frozenset[str] = MAJOR_MODEL_ORGANISM_TAXA,
     stale_pr_hours: float = DEFAULT_STALE_PR_HOURS,
+    conflict_window_days: int = DEFAULT_CONFLICT_WINDOW_DAYS,
     now: datetime | None = None,
     run_url: str | None = None,
 ) -> dict[str, Any]:
@@ -812,7 +1035,15 @@ def triage_intake(
             root = None
     own_reg = reg is None
     active_reg = reg if reg is not None else Registry.load(repo_root=root)
-    merged_pmcids = _merged_pmcids(papers_root if papers_root is not None else (root / "papers" if root else None))
+    if papers_root is not None:
+        if not papers_root.is_dir():
+            raise IntakeTriageError(f"papers directory not found: {papers_root}")
+        resolved_papers_root: Path | None = papers_root
+    elif root is not None and (root / "papers").is_dir():
+        resolved_papers_root = root / "papers"
+    else:
+        resolved_papers_root = None
+    merged_pmcids = _merged_pmcids(resolved_papers_root)
     leak_root = root if (root is not None and (root / "scripts" / "check_path_leaks.py").is_file()) else None
     matcher, blocked_re = _load_leak_guard(leak_root)
     forbidden_tokens = _runtime_forbidden_tokens()
@@ -1297,6 +1528,14 @@ def triage_intake(
             _sanitize_issue_dict("pr", pr["number"], pr, text_fields=("title", "url", "author", "updated_at"))
             for pr in _summarize_needs_owner_prs(prs, stale_pr_hours=stale_pr_hours, now=now)
         ]
+        review_conflicts_digest = _build_review_conflicts_digest(
+            papers_path=resolved_papers_root,
+            prs=prs,
+            now=now,
+            conflict_window_days=conflict_window_days,
+            has_leak=_has_leak,
+            record_leak=_record_leak,
+        )
         excluded_leak_shaped = [
             {"kind": r["kind"], "number": r["number"], "withheld_fields": sorted(r["fields"])}
             for r in sorted(excluded_leak_records.values(), key=lambda x: (x["kind"], x["number"]))
@@ -1330,6 +1569,22 @@ def triage_intake(
                 "format_and_bug_issues": len(format_and_bug_issues),
                 "needs_owner_prs": len(needs_owner_prs),
                 "stale_needs_owner_prs": sum(1 for pr in needs_owner_prs if pr["stale"]),
+                "high_conflict_contributors_hold": sum(
+                    1
+                    for r in review_conflicts_digest["contributors_at_or_approaching_threshold"]
+                    if r["status"] == "hold"
+                ),
+                "high_conflict_contributors_approaching": sum(
+                    1
+                    for r in review_conflicts_digest["contributors_at_or_approaching_threshold"]
+                    if r["status"] == "approaching"
+                ),
+                "recent_conflicted_claims": len(review_conflicts_digest["recent_conflicted_claims"]),
+                "open_failing_or_draft_prs_contributors_at_cap": sum(
+                    1
+                    for r in review_conflicts_digest["top_open_failing_or_draft_pr_contributors"]
+                    if r["at_cap"]
+                ),
                 "map_candidates_loaded": map_candidates_loaded,
                 "map_candidates_already_resolved": map_candidates_already_resolved,
                 "excluded_leak_shaped": len(excluded_leak_shaped),
@@ -1341,6 +1596,7 @@ def triage_intake(
             "data_reader_handbacks": data_reader_handbacks,
             "format_and_bug_issues": format_and_bug_issues,
             "needs_owner_prs": needs_owner_prs,
+            "review_conflicts_digest": review_conflicts_digest,
             "excluded_leak_shaped": excluded_leak_shaped,
             "excluded_overflow_items": excluded_overflow_items,
             "curated_synonyms_patch": curated_patch,
@@ -1381,6 +1637,7 @@ def _render_intake_markdown_with_limits(
     *,
     action_limit: int,
     candidate_limit: int,
+    include_logins: bool = False,
 ) -> str:
     counts = report["counts"]
     leak_excluded = report.get("excluded_leak_shaped") or []
@@ -1400,6 +1657,10 @@ def _render_intake_markdown_with_limits(
         f"- **Candidate ontology additions / synonym patches (manual verification needed):** {counts['clean_ontology_additions']}",
         f"- **Already-resolved `[Term proposal]` issues (ready to close):** {counts['already_resolved_issues']}",
         f"- **Needs human / concept / normalization review:** {counts['needs_human_review']}",
+        f"- **Review conflicts digest:** {counts.get('high_conflict_contributors_hold', 0)} contributor(s) at hold threshold (>=20% over >=15 checked across >=2 reviewers), "
+        f"{counts.get('high_conflict_contributors_approaching', 0)} approaching, "
+        f"{counts.get('recent_conflicted_claims', 0)} recent conflicted claim(s), "
+        f"{counts.get('open_failing_or_draft_prs_contributors_at_cap', 0)} contributor(s) at open failing/draft PR cap ({MAX_OPEN_FAILING_OR_DRAFT_PRS})",
     ]
     if leak_count > 0:
         refs = ", ".join(f"{r['kind']} {r['number']}" for r in leak_excluded[:20])
@@ -1419,19 +1680,32 @@ def _render_intake_markdown_with_limits(
     if report["needs_owner_prs"] or counts["needs_owner_prs"] > 0:
         lines.extend(["", f"## {sec_num}. Open `needs-owner` Pull Requests", ""])
         sec_num += 1
-        lines.extend([
-            "| PR | Age (h) | Stale | Author | Updated | Title |",
-            "| ---: | ---: | :--- | :--- | :--- | :--- |",
-        ])
+        if include_logins:
+            lines.extend([
+                "| PR | Age (h) | Stale | Author | Updated | Title |",
+                "| ---: | ---: | :--- | :--- | :--- | :--- |",
+            ])
+        else:
+            lines.extend([
+                "| PR | Age (h) | Stale | Updated | Title |",
+                "| ---: | ---: | :--- | :--- | :--- |",
+            ])
         shown_pr = 0
         for pr in report["needs_owner_prs"]:
             age_str = f"{pr['age_hours']:.1f}" if pr["age_hours"] is not None else "-"
-            lines.append(
-                f"| {pr['number']} | {age_str} | `{str(pr['stale']).lower()}` | "
-                f"`{_escape_md_cell(pr['author'] or '-')}` | "
-                f"`{_escape_md_cell(pr['updated_at'] or '-')}` | "
-                f"{_escape_md_cell(pr['title'])} |"
-            )
+            if include_logins:
+                lines.append(
+                    f"| {pr['number']} | {age_str} | `{str(pr['stale']).lower()}` | "
+                    f"`{_escape_md_cell(pr['author'] or '-')}` | "
+                    f"`{_escape_md_cell(pr['updated_at'] or '-')}` | "
+                    f"{_escape_md_cell(pr['title'])} |"
+                )
+            else:
+                lines.append(
+                    f"| {pr['number']} | {age_str} | `{str(pr['stale']).lower()}` | "
+                    f"`{_escape_md_cell(pr['updated_at'] or '-')}` | "
+                    f"{_escape_md_cell(pr['title'])} |"
+                )
             shown_pr += 1
             if shown_pr >= action_limit:
                 break
@@ -1557,6 +1831,98 @@ def _render_intake_markdown_with_limits(
             lines.append(f"\n_... and {len(report['needs_human_review']) - shown_review} more in the artifact._")
     else:
         lines.append("_None._")
+    sec_num += 1
+
+    digest = report.get("review_conflicts_digest") or {}
+    thresh_rows = digest.get("contributors_at_or_approaching_threshold") or []
+    recent_claims = digest.get("recent_conflicted_claims") or []
+    top_pr_rows = digest.get("top_open_failing_or_draft_pr_contributors") or []
+
+    lines.extend(["", f"## {sec_num}. Review Conflicts Digest", ""])
+    if include_logins:
+        lines.append("### Contributors Crossing or Approaching Conflict Hold (`>= 20%` over `>= 15` checked claims across `>= 2` reviewers)")
+        lines.append("")
+        if thresh_rows:
+            lines.extend([
+                "| Contributor | Status | Conflicted | Resolved | Checked | Reviewers | Rate | Differ (not counted) |",
+                "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
+            ])
+            for row in thresh_rows[:action_limit]:
+                lines.append(
+                    f"| `{_escape_md_cell(row['contributor'])}` | `{_escape_md_cell(row['status'])}` | "
+                    f"{row['conflicted_claims']} | {row.get('resolved_conflicts', 0)} | {row['checked_claims']} | "
+                    f"{row.get('distinct_conflicting_reviewers', 0)} | {100.0 * float(row['conflict_rate']):.1f}% | "
+                    f"{row['conflicts_reviews_differ']} |"
+                )
+            if len(thresh_rows) > action_limit:
+                lines.append(f"\n_... and {len(thresh_rows) - action_limit} more in the artifact._")
+        else:
+            lines.append("_None._")
+
+        lines.extend(["", f"### Newly Added Review-Conflicted Claims (last {digest.get('window_days', DEFAULT_CONFLICT_WINDOW_DAYS)}d)", ""])
+        if recent_claims:
+            lines.extend([
+                "| Paper | Claim | Contributor | Reviewer | Reviewed | Reviews differ |",
+                "| :--- | :--- | :--- | :--- | :--- | :--- |",
+            ])
+            for row in recent_claims[:action_limit]:
+                lines.append(
+                    f"| `{_escape_md_cell(row['paper_id'])}` | `{_escape_md_cell(row['claim_id'])}` | "
+                    f"`{_escape_md_cell(row['contributor'])}` | `{_escape_md_cell(row['reviewer'])}` | "
+                    f"`{_escape_md_cell(row['reviewed_at'] or '-')}` | `{str(bool(row['reviews_differ'])).lower()}` |"
+                )
+            if len(recent_claims) > action_limit:
+                lines.append(f"\n_... and {len(recent_claims) - action_limit} more in the artifact._")
+        else:
+            lines.append("_None._")
+
+        lines.extend(["", f"### Top Contributors by Open Failing or Draft PR Count (cap {MAX_OPEN_FAILING_OR_DRAFT_PRS})", ""])
+        if top_pr_rows:
+            lines.extend([
+                "| Contributor | Failing + Draft | Draft | `paper-gate-failed` | `backpressure` | At cap | Sample PRs |",
+                "| :--- | ---: | ---: | ---: | ---: | :--- | :--- |",
+            ])
+            for row in top_pr_rows[:action_limit]:
+                sample_str = ", ".join(f"#{n}" for n in (row.get("sample_prs") or [])[:5]) or "-"
+                lines.append(
+                    f"| `{_escape_md_cell(row['contributor'])}` | {row['failing_or_draft_prs']} | "
+                    f"{row['draft_prs']} | {row['failed_prs']} | {row['backpressure_prs']} | "
+                    f"`{str(bool(row['at_cap'])).lower()}` | {_escape_md_cell(sample_str)} |"
+                )
+            if len(top_pr_rows) > action_limit:
+                lines.append(f"\n_... and {len(top_pr_rows) - action_limit} more in the artifact._")
+        else:
+            lines.append("_None._")
+    else:
+        agg_rev = digest.get("aggregate_review_conflicts") or {}
+        agg_pr = digest.get("aggregate_pr_backpressure") or {}
+        hold_rates = agg_rev.get("hold_conflict_rates") or []
+        hold_rates_text = ", ".join(f"{100.0 * float(r):.1f}%" for r in hold_rates[:10]) or "none"
+        if len(hold_rates) > 10:
+            hold_rates_text += f", +{len(hold_rates) - 10} more"
+        n_eval = int(agg_rev.get("contributors_evaluated", 0))
+        n_hold = int(agg_rev.get("contributors_at_hold", counts.get("high_conflict_contributors_hold", 0)))
+        n_app = int(agg_rev.get("contributors_approaching", counts.get("high_conflict_contributors_approaching", 0)))
+        n_checked = int(agg_rev.get("total_checked_claims", 0))
+        n_unres = int(agg_rev.get("total_unresolved_conflicted_claims", digest.get("total_conflicted_claims", 0)))
+        n_res = int(agg_rev.get("total_resolved_conflicted_claims", digest.get("total_resolved_conflicted_claims", 0)))
+        overall_pct = 100.0 * float(agg_rev.get("overall_conflict_rate", 0.0))
+        lines.extend([
+            "_Aggregate counts and rates only; per-login breakdown is stored in the workflow artifact._",
+            "",
+            f"- **Contributors evaluated:** {n_eval} "
+            f"(at hold: {n_hold}, approaching: {n_app}; hold conflict rates: {hold_rates_text})",
+            f"- **Unresolved review-conflicted claims:** {n_unres} active across {n_checked} checked claims "
+            f"({overall_pct:.1f}% overall; {len(recent_claims)} in last {digest.get('window_days', DEFAULT_CONFLICT_WINDOW_DAYS)}d; "
+            f"{n_res} resolved via claim edit/removal)",
+            f"- **Open failing or draft PR cap (`{MAX_OPEN_FAILING_OR_DRAFT_PRS}`):** "
+            f"{int(agg_pr.get('contributors_at_cap', counts.get('open_failing_or_draft_prs_contributors_at_cap', 0)))} contributor(s) at cap, "
+            f"{int(agg_pr.get('contributors_approaching_cap', 0))} approaching (`>= 15`), "
+            f"{int(agg_pr.get('contributors_with_failing_or_draft_or_backpressure', len(top_pr_rows)))} total contributor(s) "
+            f"({int(agg_pr.get('total_draft_prs', 0))} draft, "
+            f"{int(agg_pr.get('total_failed_prs', 0))} `paper-gate-failed`, "
+            f"{int(agg_pr.get('total_backpressure_prs', 0))} `backpressure`)",
+        ])
 
     lines.extend(["", SUMMARY_MARKER])
     return "\n".join(lines).strip() + "\n"
@@ -1865,30 +2231,41 @@ def _withhold_leaking_report_rows(
     return out
 
 
-def _render_markdown_with_size_fallback(report: dict[str, Any]) -> str:
+def _render_markdown_with_size_fallback(report: dict[str, Any], *, include_logins: bool = False) -> str:
     rendered = _render_intake_markdown_with_limits(
         report,
         action_limit=MAX_MD_ROWS_PER_SECTION,
         candidate_limit=MAX_MD_ROWS_PER_SECTION,
+        include_logins=include_logins,
     )
     for act_lim, cand_lim in ((MAX_MD_ROWS_PER_SECTION, 20), (MAX_MD_ROWS_PER_SECTION, 10), (20, 5), (10, 2)):
         if len(rendered) <= MAX_ISSUE_BODY_CHARS:
             break
-        rendered = _render_intake_markdown_with_limits(report, action_limit=act_lim, candidate_limit=cand_lim)
+        rendered = _render_intake_markdown_with_limits(
+            report,
+            action_limit=act_lim,
+            candidate_limit=cand_lim,
+            include_logins=include_logins,
+        )
     return rendered
 
 
-def render_intake_markdown(report: dict[str, Any]) -> str:
-    """Render deterministic, leak-safe Markdown suitable for a rolling summary GitHub issue."""
-    rendered = _render_markdown_with_size_fallback(report)
+def render_intake_markdown(report: dict[str, Any], *, include_logins: bool = False) -> str:
+    """Render deterministic, leak-safe Markdown; public issues keep `include_logins=False` (aggregate counts only)."""
+    rendered = _render_markdown_with_size_fallback(report, include_logins=include_logins)
     try:
         assert_no_leaks(rendered, "intake_triage markdown")
     except TermProposalError:
         _assert_job_owned_report_fields(report)
         cleaned = _withhold_leaking_report_rows(report)
-        rendered = _render_markdown_with_size_fallback(cleaned)
+        rendered = _render_markdown_with_size_fallback(cleaned, include_logins=include_logins)
         assert_no_leaks(rendered, "intake_triage markdown", repo_root=None)
     return rendered
+
+
+def render_intake_artifact_markdown(report: dict[str, Any]) -> str:
+    """Render full Markdown report including per-login breakdowns for private workflow artifact upload."""
+    return render_intake_markdown(report, include_logins=True)
 
 
 def _fetch_paginated_github_list(
@@ -1944,11 +2321,16 @@ def fetch_open_issues(repo: str) -> list[dict[str, Any]]:
     ]
 
 
+def fetch_open_prs(repo: str) -> list[dict[str, Any]]:
+    """Fetch all open pull requests from `repo` via paginated REST API."""
+    clean_repo = _validate_repo(repo)
+    return _fetch_paginated_github_list(clean_repo, "pulls", label="PR")
+
+
 def fetch_open_needs_owner_prs(repo: str) -> list[dict[str, Any]]:
     """Fetch open pull requests labeled `needs-owner` from `repo` via paginated REST API."""
-    clean_repo = _validate_repo(repo)
     collected: list[dict[str, Any]] = []
-    for item in _fetch_paginated_github_list(clean_repo, "pulls", label="PR"):
+    for item in fetch_open_prs(repo):
         labels = {
             str(lbl["name"]).strip().lower()
             for lbl in (item.get("labels") or [])
@@ -2084,7 +2466,18 @@ def add_triage_intake_arguments(parser: argparse.ArgumentParser) -> argparse.Arg
     parser.add_argument(
         "--include-needs-owner-prs",
         action="store_true",
-        help="When --repo is set, also query open needs-owner pull requests",
+        help="When --repo is set, also query open pull requests for needs-owner and backpressure triage",
+    )
+    parser.add_argument(
+        "--include-open-prs",
+        action="store_true",
+        help="When --repo is set, query all open pull requests (implied by --include-needs-owner-prs)",
+    )
+    parser.add_argument(
+        "--conflict-window-days",
+        type=int,
+        default=DEFAULT_CONFLICT_WINDOW_DAYS,
+        help=f"Lookback window in days for newly added review-conflicted claims (default: {DEFAULT_CONFLICT_WINDOW_DAYS})",
     )
     parser.add_argument(
         "--stale-pr-hours",
@@ -2125,8 +2518,8 @@ def run_triage_intake_args(args: argparse.Namespace) -> int:
         prs: list[dict[str, Any]] = []
         if args.prs_json is not None:
             prs = load_json_records(args.prs_json, what="PRs JSON")
-        elif args.include_needs_owner_prs and args.repo is not None:
-            prs = fetch_open_needs_owner_prs(repo_label)
+        elif (args.include_needs_owner_prs or args.include_open_prs) and args.repo is not None:
+            prs = fetch_open_prs(repo_label)
 
         report = triage_intake(
             issues=issues,
@@ -2135,21 +2528,23 @@ def run_triage_intake_args(args: argparse.Namespace) -> int:
             papers_root=args.papers_root,
             repo=repo_label,
             stale_pr_hours=args.stale_pr_hours,
+            conflict_window_days=args.conflict_window_days,
             run_url=args.run_url,
         )
-        markdown_text = render_intake_markdown(report)
+        public_markdown = render_intake_markdown(report)
+        artifact_markdown = render_intake_artifact_markdown(report)
         json_text = json.dumps(report, indent=2) + "\n"
         assert_no_leaks(json_text, "intake_triage json")
 
         if args.markdown_out is not None:
-            _write_safe_output(args.markdown_out, markdown_text, "markdown_out")
+            _write_safe_output(args.markdown_out, artifact_markdown, "markdown_out")
         if args.json_out is not None:
             _write_safe_output(args.json_out, json_text, "json_out")
 
         if args.open_or_update_summary:
             if args.repo is None:
                 raise IntakeTriageError("--open-or-update-summary requires --repo OWNER/REPO")
-            summary_res = open_or_update_summary_issue(repo_label, markdown_text, issues=issues)
+            summary_res = open_or_update_summary_issue(repo_label, public_markdown, issues=issues)
             report["summary_issue"] = summary_res
             json_text = json.dumps(report, indent=2) + "\n"
             assert_no_leaks(json_text, "intake_triage json")
@@ -2157,7 +2552,7 @@ def run_triage_intake_args(args: argparse.Namespace) -> int:
                 _write_safe_output(args.json_out, json_text, "json_out")
 
         out_format = "json" if args.json else args.format
-        rendered = json_text if out_format == "json" else markdown_text
+        rendered = json_text if out_format == "json" else public_markdown
         print(rendered, end="" if rendered.endswith("\n") else "\n")
         return 0
     except (IntakeTriageError, TermProposalError, ValueError, RuntimeError, OSError) as exc:

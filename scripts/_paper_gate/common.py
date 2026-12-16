@@ -69,6 +69,11 @@ BLIND_PASS_AUTO_MERGE = True
 DATA_RECEIPT_CAP_PER_DAY = 5
 DATA_RECEIPT_WINDOW_HOURS = 24
 MAX_RECEIPTS_SCANNED = 5_000
+MAX_OPEN_FAILING_OR_DRAFT_PRS = 20
+MAX_OPEN_PR_PAGES = 10
+HIGH_CONFLICT_MIN_CHECKED_CLAIMS = 15
+HIGH_CONFLICT_MIN_RATE = 0.20
+HIGH_CONFLICT_MIN_REVIEWERS = 2
 BATCH_MAX_PAPERS = 25
 BATCH_CHECK_WORKERS = 4
 EPMC_MAX_CONCURRENT_REQUESTS = 4
@@ -118,15 +123,25 @@ CHECKER_STALE_EXACT_PATHS = frozenset(
 ENTRY_FILES = ("paper.yaml", "experiments.yaml", "claims.yaml")
 ALLOWED_ACCESS_STATUSES = ("open_access_reuse", "free_to_read_no_reuse")
 VALID_VERDICTS = ("merge", "partial_merge", "suggest", "flag", "tooling", "fail")
-GATE_LABELS = ("checked", "partial-merge", "suggestion", "needs-owner")
+FAILED_LABEL = "paper-gate-failed"
+BACKPRESSURE_LABEL = "backpressure"
+GATE_LABELS = ("checked", "partial-merge", "suggestion", "needs-owner", FAILED_LABEL, BACKPRESSURE_LABEL)
 PAPER_VERDICTS = ("pass", "fail", "not_checked", "need_owner", "already_merged")
-NEED_OWNER_SUBTYPES = ("soft_limit", "blocked", "sparse_suggest", "third_party_suggestion", "owner_flag")
+NEED_OWNER_SUBTYPES = (
+    "soft_limit",
+    "blocked",
+    "sparse_suggest",
+    "third_party_suggestion",
+    "owner_flag",
+    "high_conflict_hold",
+)
 STICKY_MARKER = "<!-- a4b-paper-gate -->"
 MERGE_STATUS_PARTIAL = "partial_merged"
 MERGE_STATUS_ALREADY = "already_merged"
 MERGE_STATUS_403 = "behind_main_403"
 MERGE_STATUS_DUP = "duplicate_ids_post_merge"
 MERGE_STATUS_STALE = "stale_checker"
+MERGE_STATUS_BACKPRESSURE = "backpressure"
 VALID_MERGE_STATUSES = (
     "merged",
     MERGE_STATUS_PARTIAL,
@@ -198,6 +213,10 @@ CHECKED_CLAIMS_RE = re.compile(r"^([0-9a-f]{64}):([0-9a-f]{64})$")
 
 class GateError(RuntimeError):
     """Unrecoverable operational failure (bad inputs, API failure, rate limit)."""
+
+
+class OpenPRListPageLimitError(GateError):
+    """Raised when list_open_prs exceeds its page limit."""
 
 
 class GitHubHTTPError(GateError):
@@ -712,6 +731,80 @@ class GitHubAPI:
         if not isinstance(data, dict) or not isinstance(data.get("workflow_runs"), list):
             raise GateError("unexpected workflow runs response")
         return [r for r in data["workflow_runs"] if isinstance(r, dict)]
+
+    def list_open_prs(self, *, base: str = "main", max_pages: int = MAX_OPEN_PR_PAGES) -> list[dict[str, Any]]:
+        prs: list[dict[str, Any]] = []
+        base_q = urllib.parse.quote(base, safe="")
+        for page in range(1, max_pages + 1):
+            _, data = self.request(
+                "GET",
+                f"/repos/{self.repo}/pulls?state=open&base={base_q}&sort=created&direction=desc&per_page=100&page={page}",
+            )
+            if not isinstance(data, list):
+                raise GateError("unexpected open pull requests response")
+            prs.extend(p for p in data if isinstance(p, dict))
+            if len(data) < 100:
+                return prs
+        raise OpenPRListPageLimitError(f"open pull requests listing exceeded {max_pages} pages; cannot evaluate PR cap")
+
+    def search_open_prs_by_author(
+        self,
+        author_login: str,
+        *,
+        base: str = "main",
+        max_pages: int = MAX_OPEN_PR_PAGES,
+        extra_query: str = "",
+        raise_on_page_limit: bool = True,
+    ) -> list[dict[str, Any]]:
+        login = validate_login(author_login)
+        if not login:
+            raise GateError(f"invalid PR author login for search: {author_login!r}")
+        raw_q = f"repo:{self.repo} is:pr is:open base:{base} author:{login}"
+        if extra_query:
+            raw_q = f"{raw_q} {extra_query}"
+        q = urllib.parse.quote(raw_q, safe="")
+        prs: list[dict[str, Any]] = []
+        for page in range(1, max_pages + 1):
+            _, data = self.request(
+                "GET",
+                f"/search/issues?q={q}&sort=created&order=desc&per_page=100&page={page}",
+            )
+            if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+                raise GateError("unexpected search issues response")
+            items = [p for p in data["items"] if isinstance(p, dict)]
+            prs.extend(items)
+            if len(items) < 100:
+                return prs
+            total_count = data.get("total_count")
+            if isinstance(total_count, int) and not isinstance(total_count, bool) and len(prs) >= total_count:
+                return prs
+        if not raise_on_page_limit:
+            return prs
+        raise OpenPRListPageLimitError(
+            f"author open PR search exceeded {max_pages} pages; cannot evaluate PR cap"
+        )
+
+    def search_open_failing_or_draft_prs_by_author(
+        self,
+        author_login: str,
+        *,
+        base: str = "main",
+    ) -> list[dict[str, Any]]:
+        """Bounded fallback when an author has > 1,000 open PRs: query drafts and failed PRs directly."""
+        by_num: dict[int, dict[str, Any]] = {}
+        for extra in ("is:draft", f'label:"{FAILED_LABEL}"'):
+            batch = self.search_open_prs_by_author(
+                author_login,
+                base=base,
+                max_pages=1,
+                extra_query=extra,
+                raise_on_page_limit=False,
+            )
+            for pr in batch:
+                num = pr.get("number")
+                if isinstance(num, int) and not isinstance(num, bool) and num > 0:
+                    by_num[num] = pr
+        return list(by_num.values())
 
     def list_recent_closed_prs(self, per_page: int = 100) -> list[dict[str, Any]]:
         _, data = self.request(

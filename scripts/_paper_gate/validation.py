@@ -37,6 +37,7 @@ from _paper_gate.common import (
     DATA_RECEIPT_CAP_PER_DAY,
     DATA_RECEIPT_WINDOW_HOURS,
     ENTRY_FILES,
+    FAILED_LABEL,
     FileClassification,
     GHOST_USER_ID,
     GHOST_USER_LOGIN,
@@ -53,6 +54,7 @@ from _paper_gate.common import (
     MAX_FETCH_BLOB_BYTES,
     MAX_FILE_BYTES,
     MAX_INT_TEXT,
+    MAX_OPEN_FAILING_OR_DRAFT_PRS,
     MAX_PAPER_YAML_LINE_CHARS,
     MAX_PR_BODY_CHARS,
     MAX_PR_COMMITS,
@@ -95,6 +97,7 @@ from _paper_gate.common import (
     _YAML_SCALAR_RE,
     _git,
     _is_ghost_user,
+    is_batch_merge_bot_pr,
     validate_login,
 )
 
@@ -5689,4 +5692,106 @@ def _amendment_identity_problems(old_text: str, new_text: str, *, label: str, pm
     if new_schema != old_schema:
         problems.append(f"an amendment cannot change schema_version: {label} has {new_schema!r}, the landed review has {old_schema!r}")
     return problems
+
+
+def _pr_label_names(pr: Mapping[str, Any]) -> set[str]:
+    raw = pr.get("labels")
+    if not isinstance(raw, list):
+        return set()
+    names: set[str] = set()
+    for lb in raw:
+        if isinstance(lb, Mapping) and isinstance(lb.get("name"), str):
+            name = lb["name"].strip().casefold()
+            if name:
+                names.add(name)
+        elif isinstance(lb, str) and lb.strip():
+            names.add(lb.strip().casefold())
+    return names
+
+
+def _pr_matches_author(
+    pr: Mapping[str, Any],
+    *,
+    author_id: int | None,
+    author_login: str | None,
+) -> bool:
+    user = pr.get("user")
+    if not isinstance(user, Mapping):
+        return False
+    uid = user.get("id")
+    if (
+        author_id is not None
+        and not isinstance(author_id, bool)
+        and isinstance(uid, int)
+        and not isinstance(uid, bool)
+    ):
+        return uid == author_id
+    login = user.get("login")
+    if isinstance(author_login, str) and author_login and isinstance(login, str) and login:
+        return login.strip().casefold() == author_login.strip().casefold()
+    return False
+
+
+def find_open_failing_or_draft_prs(
+    prs: Sequence[Mapping[str, Any]],
+    *,
+    author_id: int | None,
+    author_login: str | None,
+    exclude_pr: int | None = None,
+    repo: str | None = None,
+) -> list[dict[str, Any]]:
+    """Return open failing (`paper-gate-failed`) or draft PRs authored by the given contributor, sorted by PR number."""
+    seen: dict[int, dict[str, Any]] = {}
+    failed_key = FAILED_LABEL.casefold()
+    for pr in prs:
+        if not isinstance(pr, Mapping):
+            continue
+        if pr.get("state") != "open":
+            continue
+        base = pr.get("base")
+        if isinstance(base, Mapping) and base.get("ref") not in (None, "main"):
+            continue
+        if repo and is_batch_merge_bot_pr(pr, repo):
+            continue
+        num = pr.get("number")
+        if isinstance(num, bool) or not isinstance(num, int) or num <= 0:
+            continue
+        if exclude_pr is not None and num == exclude_pr:
+            continue
+        if not _pr_matches_author(pr, author_id=author_id, author_login=author_login):
+            continue
+        labels = _pr_label_names(pr)
+        is_draft = pr.get("draft") is True
+        is_failed = failed_key in labels
+        if not (is_draft or is_failed):
+            continue
+        kind = "draft" if is_draft else FAILED_LABEL
+        seen[num] = {
+            "number": num,
+            "kind": kind,
+            "title": str(pr.get("title") or "").strip(),
+            "url": str(pr.get("html_url") or "").strip(),
+        }
+    return [seen[n] for n in sorted(seen)]
+
+
+def format_open_pr_cap_reason(
+    author_login: str,
+    open_prs: Sequence[Mapping[str, Any]],
+    *,
+    cap: int = MAX_OPEN_FAILING_OR_DRAFT_PRS,
+    sample_limit: int = 10,
+) -> str:
+    """Format a contributor-facing reason explaining the open failing/draft PR cap and listing a sample of held PRs."""
+    sample = list(open_prs)[:sample_limit]
+    sample_str = ", ".join(f"#{p['number']} ({p['kind']})" for p in sample)
+    extra = len(open_prs) - len(sample)
+    if extra > 0:
+        sample_str = f"{sample_str}, and {extra} more"
+    return (
+        f"open failing/draft PR cap reached: contributor {author_login!r} already has {len(open_prs)} "
+        f"other open failing or draft pull request(s) (cap {cap}): {sample_str}. "
+        "Fix or close existing open failing or draft pull requests before submitting or re-running new ones "
+        "(existing pull requests are not closed automatically)."
+    )
 

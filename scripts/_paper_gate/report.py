@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import math
+import os
+from pathlib import Path
 import re
 import sys
 from typing import Any
@@ -11,9 +13,11 @@ from typing import Any
 from _paper_gate.common import (
     APP_BOT_ID,
     APP_BOT_LOGIN,
+    BACKPRESSURE_LABEL,
     BACKTICK_RUN_RE,
     BODY_HASH_RE,
     BOT_PR_NUMBER_RE,
+    FAILED_LABEL,
     GATE_LABELS,
     GITHUB_ACTIONS_BOT_ID,
     GITHUB_ACTIONS_BOT_LOGIN,
@@ -21,9 +25,11 @@ from _paper_gate.common import (
     GitHubAPI,
     MAX_COMMENT_CHARS,
     MAX_INT_TEXT,
+    MAX_OPEN_FAILING_OR_DRAFT_PRS,
     MENTION_RE,
     MERGE_STATUS_403,
     MERGE_STATUS_ALREADY,
+    MERGE_STATUS_BACKPRESSURE,
     MERGE_STATUS_DUP,
     MERGE_STATUS_PARTIAL,
     MERGE_STATUS_STALE,
@@ -301,7 +307,10 @@ def _render_batch_sticky_comment(verdict: str, checked_sha: str, summary: dict[s
                 detail_items.append((safe_pmcid, "dropped" if is_dropped else r_verdict, row_reasons))
 
     if n_total == 0:
-        headline = f"**Batch paper gate: {verdict}** (`{checked_sha[:12]}`)."
+        if summary.get("backpressure") is True:
+            headline = f"**Batch paper gate held: open PR cap reached** (`{checked_sha[:12]}`)."
+        else:
+            headline = f"**Batch paper gate: {verdict}** (`{checked_sha[:12]}`)."
     else:
         summary_bits: list[str] = []
         if n_am == n_total:
@@ -372,6 +381,12 @@ def _render_batch_sticky_comment(verdict: str, checked_sha: str, summary: dict[s
             "The merge step did not finish for a reason outside this pull request, such as another merge landing first. "
             "The gate retries automatically (up to 2 retries per 24 hours); no action is needed."
         )
+    if summary.get("backpressure") is True:
+        suffix_parts.append(
+            f"This contributor has reached the limit of {MAX_OPEN_FAILING_OR_DRAFT_PRS} other open failing or draft "
+            "pull requests (existing pull requests are not closed automatically). Fix or close existing open "
+            "failing/draft pull requests, then push a new commit or reopen this pull request to re-run."
+        )
     if summary.get("pages_dispatch_failed"):
         suffix_parts.append("Note: automatic site rebuild dispatch failed; the scheduled rebuild will pick up this entry.")
 
@@ -389,6 +404,8 @@ def _render_batch_sticky_comment(verdict: str, checked_sha: str, summary: dict[s
         footer_bits.append("status: stale_base")
     elif no_passed_verdict:
         footer_bits.append("status: no_passed_verdict")
+    elif summary.get("backpressure") is True:
+        footer_bits.append(f"status: {MERGE_STATUS_BACKPRESSURE}")
     elif retry_status in RETRY_STATUSES:
         footer_bits.append(f"status: {retry_status}")
     elif isinstance(worker_status, str) and worker_status in ("merge_conflict", "verification_failed", MERGE_STATUS_DUP):
@@ -521,6 +538,8 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
         headline = f"**Paper gate stale against main** (`{target_id or 'pull request'}`, `{checked_sha[:12]}`)."
     elif no_passed_verdict:
         headline = f"**Paper gate re-check queued** (`{target_id or 'pull request'}`, `{checked_sha[:12]}`)."
+    elif summary.get("backpressure") is True:
+        headline = f"**Paper gate held: open PR cap reached** (`{target_id or 'pull request'}`, `{checked_sha[:12]}`)."
     else:
         headline = f"**Paper gate failed** (`{target_id or 'pull request'}`, `{checked_sha[:12]}`)."
 
@@ -566,6 +585,12 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
             "The merge step did not finish for a reason outside this pull request, such as another merge landing first. "
             "The gate retries automatically (up to 2 retries per 24 hours); no action is needed."
         )
+    if summary.get("backpressure") is True:
+        suffix_parts.append(
+            f"This contributor has reached the limit of {MAX_OPEN_FAILING_OR_DRAFT_PRS} other open failing or draft "
+            "pull requests (existing pull requests are not closed automatically). Fix or close existing open "
+            "failing/draft pull requests, then push a new commit or reopen this pull request to re-run."
+        )
     if summary.get("pages_dispatch_failed"):
         suffix_parts.append("Note: automatic site rebuild dispatch failed; the scheduled rebuild will pick up this entry.")
     completeness_line = _format_completeness_summary(summary.get("completeness"))
@@ -586,6 +611,8 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
         footer_bits.append("status: stale_base")
     elif no_passed_verdict:
         footer_bits.append("status: no_passed_verdict")
+    elif summary.get("backpressure") is True:
+        footer_bits.append(f"status: {MERGE_STATUS_BACKPRESSURE}")
     elif retry_status in RETRY_STATUSES:
         footer_bits.append(f"status: {retry_status}")
     elif isinstance(worker_status, str) and worker_status in ("merge_conflict", "verification_failed", MERGE_STATUS_DUP):
@@ -722,6 +749,19 @@ def run_queue_job(api: GitHubAPI, pr_number: int, refused: bool, comments_total:
 
 
 
+def _is_transient_fail_summary(summary: dict[str, Any]) -> bool:
+    return bool(
+        summary.get("merge_403")
+        or summary.get("behind_main")
+        or summary.get("worker_status") in ("behind_main", "stale_base", "no_passed_verdict")
+        or summary.get("stale_checker")
+        or summary.get("stale_base")
+        or summary.get("no_passed_verdict")
+        or summary.get("not_checked")
+        or summary.get("retry_status") in RETRY_STATUSES
+    )
+
+
 def run_report(
     api: GitHubAPI,
     pr_number: int,
@@ -848,12 +888,19 @@ def run_report(
 
     desired_labels: set[str]
     if not is_batch and effective_verdict != "partial_merge":
-        single_label = {
-            "merge": "checked",
-            "suggest": "suggestion",
-            "flag": "needs-owner",
-            "fail": None,
-        }[effective_verdict]
+        if effective_verdict == "fail":
+            if summary.get("backpressure") is True:
+                single_label: str | None = BACKPRESSURE_LABEL
+            elif _is_transient_fail_summary(summary):
+                single_label = None
+            else:
+                single_label = FAILED_LABEL
+        else:
+            single_label = {
+                "merge": "checked",
+                "suggest": "suggestion",
+                "flag": "needs-owner",
+            }[effective_verdict]
         if pr_is_merged and merge_status == MERGE_STATUS_DUP:
             single_label = "needs-owner"
         desired_labels = {single_label} if single_label else set()
@@ -878,6 +925,8 @@ def run_report(
                 desired_labels = {"checked"}
             else:
                 desired_labels = {"needs-owner"} if (any_unmerged_need_owner or merge_status == MERGE_STATUS_DUP) else set()
+                if effective_verdict == "fail" and not _is_transient_fail_summary(summary):
+                    desired_labels.add(BACKPRESSURE_LABEL if summary.get("backpressure") is True else FAILED_LABEL)
         else:
             if effective_verdict == "merge":
                 desired_labels = {"checked"}
@@ -890,15 +939,12 @@ def run_report(
             elif effective_verdict == "flag":
                 desired_labels = {"needs-owner"}
             else:
-                desired_labels = {"needs-owner"} if any_unmerged_need_owner else set()
-
-    existing_labels = set(api.list_issue_labels(pr_number))
-    for lb in GATE_LABELS:
-        if lb in existing_labels and lb not in desired_labels:
-            api.remove_label(pr_number, lb)
-    to_add = [lb for lb in GATE_LABELS if lb in desired_labels and lb not in existing_labels]
-    if to_add:
-        api.add_labels(pr_number, to_add)
+                if summary.get("backpressure") is True:
+                    desired_labels = {BACKPRESSURE_LABEL}
+                else:
+                    desired_labels = {"needs-owner"} if any_unmerged_need_owner else set()
+                    if not _is_transient_fail_summary(summary):
+                        desired_labels.add(FAILED_LABEL)
 
     comment_body = render_sticky_comment(effective_verdict, pmcid, checked_sha, summary)
     total = pr.get("comments")
@@ -914,6 +960,57 @@ def run_report(
     queued = _find_queued_comment([c for c in existing_comments if c is not sticky])
     if queued is not None and queued["body"] != QUEUED_DONE_BODY:
         api.update_comment(queued["id"], QUEUED_DONE_BODY)
-    if QUEUED_LABEL in existing_labels:
-        api.remove_label(pr_number, QUEUED_LABEL)
+
+    tracker = getattr(api, "tracker", None)
+    label_warnings: list[str] = []
+
+    def _warn_label(msg: str) -> None:
+        print(f"::warning::{msg}", file=sys.stderr)
+        label_warnings.append(msg)
+        if tracker is not None and hasattr(tracker, "record_warning"):
+            tracker.record_warning(msg)
+
+    existing_labels: set[str] | None = None
+    try:
+        existing_labels = set(api.list_issue_labels(pr_number))
+    except GateError as exc:
+        _warn_label(f"PR #{pr_number}: could not list labels: {exc}")
+
+    if existing_labels is not None:
+        for lb in GATE_LABELS:
+            if lb in existing_labels and lb not in desired_labels:
+                try:
+                    api.remove_label(pr_number, lb)
+                except GateError as exc:
+                    _warn_label(f"PR #{pr_number}: could not remove label {lb}: {exc}")
+        to_add = [lb for lb in GATE_LABELS if lb in desired_labels and lb not in existing_labels]
+        if to_add:
+            try:
+                api.add_labels(pr_number, to_add)
+            except GateError as exc:
+                if len(to_add) > 1:
+                    for lb in to_add:
+                        try:
+                            api.add_labels(pr_number, [lb])
+                        except GateError as item_exc:
+                            _warn_label(f"PR #{pr_number}: could not add label {lb}: {item_exc}")
+                else:
+                    _warn_label(f"PR #{pr_number}: could not add label {to_add[0]}: {exc}")
+
+    if existing_labels is None or QUEUED_LABEL in existing_labels:
+        try:
+            api.remove_label(pr_number, QUEUED_LABEL)
+        except GateError as exc:
+            _warn_label(f"PR #{pr_number}: could not remove the {QUEUED_LABEL} label: {exc}")
+
+    if label_warnings and (tracker is None or not hasattr(tracker, "record_warning")):
+        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_path:
+            try:
+                path = Path(summary_path)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with open(path, "a", encoding="utf-8") as fh:
+                    fh.write("\n> Label warnings: " + "; ".join(label_warnings) + "\n")
+            except OSError as exc:
+                print(f"::warning::PR #{pr_number}: could not append label warnings to step summary: {exc}", file=sys.stderr)
 

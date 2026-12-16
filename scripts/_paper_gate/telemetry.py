@@ -166,6 +166,12 @@ class RateLimitTracker:
         self.resources: dict[str, dict[str, Any]] = {}
         self.per_paper: dict[str, dict[str, int]] = {}
         self.per_paper_truncated = False
+        self.warnings: list[str] = []
+
+    def record_warning(self, message: str) -> None:
+        text = str(message or "").strip()[:256]
+        if text and len(self.warnings) < 50:
+            self.warnings.append(text)
 
     def set_papers_count(self, count: int) -> None:
         self.papers_count = max(0, int(count))
@@ -307,7 +313,7 @@ class RateLimitTracker:
                 any_wrap = True
 
         papers_count = max(0, self.papers_count)
-        return {
+        out = {
             "schema_version": 1,
             "job": self.job_name,
             "recorded_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -330,6 +336,9 @@ class RateLimitTracker:
             "per_paper": dict(sorted(self.per_paper.items())),
             "per_paper_truncated": self.per_paper_truncated,
         }
+        if self.warnings:
+            out["warnings"] = list(self.warnings)
+        return out
 
 
 def _validate_job_name(job_name: str) -> str:
@@ -614,6 +623,10 @@ def format_step_summary(metrics: Mapping[str, Any]) -> str:
     errors = metrics.get("snapshot_errors")
     if isinstance(errors, list) and errors:
         lines.extend(["", f"> Snapshot warnings: {'; '.join(str(e) for e in errors)}"])
+
+    warnings = metrics.get("warnings")
+    if isinstance(warnings, list) and warnings:
+        lines.extend(["", f"> Warnings: {'; '.join(str(w) for w in warnings)}"])
 
     lines.append("")
     return "\n".join(lines)

@@ -56,6 +56,7 @@ APP_BOT_ID = 368426817
 APP_BOT_LOGIN = "a4b-gate-merger[bot]"
 MERGE_STATUS_403 = "behind_main_403"
 MERGE_STATUS_STALE = "stale_checker"
+MERGE_STATUS_BACKPRESSURE = "backpressure"
 RETRY_STATUS_REASONS = {
     "merge_cancelled": "previous merge job cancelled",
     "merge_failed": "previous merge job failed",
@@ -64,6 +65,9 @@ RETRY_STATUS_REASONS = {
 NO_AUTHOR_KEY = "none"
 QUEUED_LABEL = "gate-queued"
 NEEDS_OWNER_LABEL = "needs-owner"
+FAILED_LABEL = "paper-gate-failed"
+BACKPRESSURE_LABEL = "backpressure"
+MAX_OPEN_FAILING_OR_DRAFT_PRS = 20
 STATE_VERSION = 1
 MAX_STATE_BYTES = 10 * 1024 * 1024
 CACHEABLE_OUTCOMES = frozenset({"up_to_date", "waiting_403", "tooling"})
@@ -231,6 +235,8 @@ def evaluate_pr(pr: dict[str, Any], comments: list[dict[str, Any]]) -> tuple[boo
         return False, "waiting on contributor (merge 403)"
     if footer["status"] == "behind_main":
         return False, "waiting on contributor (branch behind main)"
+    if footer["status"] == MERGE_STATUS_BACKPRESSURE:
+        return True, "backpressure"
 
     if footer["status"] in (MERGE_STATUS_STALE, "stale_base", "no_passed_verdict"):
         if STALE_MAIN_MARKER_RE.search(sticky_body):
@@ -730,6 +736,26 @@ def _active_gates_by_author(
     return counts
 
 
+def _failing_or_draft_prs_by_author(prs: list[dict[str, Any]], repo: str | None) -> dict[str, set[int]]:
+    """Map author_key -> set of open failing (`paper-gate-failed`) or draft PR numbers targeting main."""
+    by_author: dict[str, set[int]] = {}
+    for pr in prs:
+        if not isinstance(pr, dict) or pr.get("state") != "open":
+            continue
+        base = pr.get("base")
+        if isinstance(base, dict) and base.get("ref") not in (None, "main"):
+            continue
+        if _is_batch_merge_bot_pr(pr, repo):
+            continue
+        num = pr.get("number")
+        if isinstance(num, bool) or not isinstance(num, int) or num <= 0:
+            continue
+        labels = {lb.casefold() for lb in _pr_labels(pr)}
+        if pr.get("draft") is True or FAILED_LABEL in labels:
+            by_author.setdefault(_author_key(pr), set()).add(num)
+    return by_author
+
+
 def _pr_labels(pr: dict[str, Any]) -> list[str]:
     raw = pr.get("labels")
     if not isinstance(raw, list):
@@ -1149,6 +1175,7 @@ def run_sweep(
                 "body_hash": body_hash,
                 "reason": reason,
                 "author_key": _author_key(pr),
+                "labels": labels,
             }
         )
 
@@ -1255,6 +1282,7 @@ def run_sweep(
         )
 
         active_by_author = _active_gates_by_author(active_runs, _author_by_pr(prs), _author_by_login(prs))
+        failing_or_draft_by_author = _failing_or_draft_prs_by_author(prs, getattr(api, "repo", None))
         dispatched_by_author: dict[str, int] = {}
         deferred: list[dict[str, Any]] = []
 
@@ -1355,6 +1383,12 @@ def run_sweep(
             if _holds(cand["author_key"]) >= max_concurrent_per_author:
                 skipped.append({"pr_number": cand["pr_number"], "reason": "author at concurrent gate cap"})
                 continue
+
+            if cand["reason"] == "backpressure" or BACKPRESSURE_LABEL in {lb.casefold() for lb in cand.get("labels") or ()}:
+                other_failing = failing_or_draft_by_author.get(cand["author_key"], set()) - {cand["pr_number"]}
+                if len(other_failing) >= MAX_OPEN_FAILING_OR_DRAFT_PRS:
+                    skipped.append({"pr_number": cand["pr_number"], "reason": "author at open failing/draft PR cap"})
+                    continue
 
             if dispatched_by_author.get(cand["author_key"]):
                 skipped.append({"pr_number": cand["pr_number"], "reason": "author already dispatched this sweep"})

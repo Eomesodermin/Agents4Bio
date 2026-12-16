@@ -31,6 +31,11 @@ from a4b.contributors import _entry_contributor_key, _normalise_contributor_name
 
 REVIEW_SAMPLE_SIZE = 10
 REVIEW_MIN_CHECKED = 20
+HIGH_CONFLICT_MIN_CHECKED_CLAIMS = 15
+HIGH_CONFLICT_MIN_RATE = 0.20
+HIGH_CONFLICT_MIN_REVIEWERS = 2
+APPROACHING_CONFLICT_MIN_RATE = 0.15
+APPROACHING_CONFLICT_MIN_CHECKED = 10
 MAX_REVIEW_YAML_BYTES = 32 * 1024
 MAX_PAPER_YAML_BYTES = 64 * 1024
 MAX_DATA_YAML_BYTES = 256 * 1024
@@ -1527,3 +1532,212 @@ def reviewer_plant_record(
                          history_cache=history_cache)
     return {k: {"login": r["login"], "planted": r["planted"], "caught": r["caught"]}
             for k, r in tally.items() if r["planted"]}
+
+
+def is_high_conflict_contributor(stats_row: dict[str, Any] | None) -> bool:
+    """Return True when contributor has >= 15 checked claims, >= 20% unresolved conflicts, and >= 2 distinct plant-catching reviewers."""
+    if not isinstance(stats_row, dict):
+        return False
+    checked = int(stats_row.get("checked_claims", stats_row.get("checked", 0)) or 0)
+    conflicts = int(stats_row.get("conflicted_claims", stats_row.get("conflicts", 0)) or 0)
+    distinct_reviewers = int(stats_row.get("distinct_conflicting_reviewers", 0) or 0)
+    return (
+        checked >= HIGH_CONFLICT_MIN_CHECKED_CLAIMS
+        and conflicts * 5 >= checked
+        and distinct_reviewers >= HIGH_CONFLICT_MIN_REVIEWERS
+    )
+
+
+def _reviewer_actor_key(doc: dict[str, Any]) -> int | str:
+    prov = doc["provenance"]
+    rid = prov.get("reviewer_id")
+    if isinstance(rid, int) and not isinstance(rid, bool) and rid > 0:
+        return rid
+    return str(prov["reviewer"]).casefold()
+
+
+def _enrich_conflict_row(row: dict[str, Any], *, distinct_reviewers: int | None = None) -> dict[str, Any]:
+    checked = int(row["checked"])
+    conflicts = int(row["conflicts"])
+    resolved_conflicts = int(row.get("resolved_conflicts", 0))
+    conflicts_differ = int(row["conflicts_reviews_differ"])
+    n_reviewers = (
+        int(row.get("distinct_conflicting_reviewers", 0))
+        if distinct_reviewers is None
+        else int(distinct_reviewers)
+    )
+    rate = round(conflicts / checked, 4) if checked > 0 else 0.0
+    hold = (
+        checked >= HIGH_CONFLICT_MIN_CHECKED_CLAIMS
+        and conflicts * 5 >= checked
+        and n_reviewers >= HIGH_CONFLICT_MIN_REVIEWERS
+    )
+    approaching = (not hold) and n_reviewers >= 1 and (
+        (checked >= HIGH_CONFLICT_MIN_CHECKED_CLAIMS and conflicts * 20 >= checked * 3)
+        or (APPROACHING_CONFLICT_MIN_CHECKED <= checked < HIGH_CONFLICT_MIN_CHECKED_CLAIMS and conflicts * 5 >= checked)
+    )
+    return {
+        **row,
+        "checked_claims": checked,
+        "conflicted_claims": conflicts,
+        "resolved_conflicts": resolved_conflicts,
+        "historical_conflicts": conflicts + resolved_conflicts,
+        "distinct_conflicting_reviewers": n_reviewers,
+        "conflicts_reviews_differ": conflicts_differ,
+        "conflict_rate": rate,
+        "high_conflict_hold": hold,
+        "approaching_conflict_hold": approaching,
+    }
+
+
+def _build_conflict_snapshot(
+    papers_root: Path,
+    *,
+    stale_reviews: list[dict[str, str]] | None = None,
+    only_dirs: set[Path] | None = None,
+    data_changed_reviews: list[dict[str, str]] | None = None,
+    invalid_reviews: list[dict[str, str]] | None = None,
+    history_cache: dict[Path, "_FolderHistory"] | None = None,
+    include_claims: bool = False,
+) -> dict[str, Any]:
+    root = Path(papers_root)
+    if not root.is_dir():
+        raise ReviewError(f"papers directory not found: {root}")
+    accepted = _accepted_reviews(
+        root,
+        stale_reviews=stale_reviews,
+        only_dirs=only_dirs,
+        data_changed_reviews=data_changed_reviews,
+        invalid_reviews=invalid_reviews,
+        history_cache=history_cache,
+        check_plant=True,
+    )
+    plant_accepted = [review for review in accepted if review.caught_plant]
+    groups = _review_groups(plant_accepted)
+    differ = _claims_reviews_differ(groups)
+
+    raw_counts: dict[str, dict[str, Any]] = {}
+    reviewers_by_contributor: dict[str, set[int | str]] = {}
+    conflicted_claims: list[dict[str, Any]] = []
+    for review in plant_accepted:
+        login, real_ids, backed = review.contributor, review.real_ids, review.backed
+        contrib_key = login.casefold()
+        group = (review.paper_dir, _claims_key(review.doc))
+        reviewer_key = _reviewer_actor_key(review.doc)
+        row = raw_counts.setdefault(
+            contrib_key,
+            {
+                "login": login,
+                "checked": 0,
+                "agrees": 0,
+                "different_form": 0,
+                "overclaim": 0,
+                "conflicts": 0,
+                "resolved_conflicts": 0,
+                "conflicts_reviews_differ": 0,
+                "cannot_check": 0,
+                "data_checked": 0,
+                "data_unsupported": 0,
+            },
+        )
+        conf_verdicts: list[dict[str, Any]] = []
+        for v in review.doc["verdicts"]:
+            cid = v["claim_id"]
+            if cid not in real_ids:
+                continue
+            verdict = v["verdict"]
+            if verdict != "cannot_check":
+                row["checked"] += 1
+            if verdict == "conflicts":
+                if (group, cid) in differ:
+                    row["conflicts_reviews_differ"] += 1
+                elif cid not in review.unchanged_ids:
+                    row["resolved_conflicts"] += 1
+                else:
+                    row["conflicts"] += 1
+                    reviewers_by_contributor.setdefault(contrib_key, set()).add(reviewer_key)
+                if include_claims:
+                    conf_verdicts.append(v)
+            else:
+                row[verdict] += 1
+            if v.get("overclaim"):
+                row["overclaim"] += 1
+            if cid in backed and v.get("data_supports") in ("yes", "no"):
+                row["data_checked"] += 1
+                row["data_unsupported"] += v["data_supports"] == "no"
+
+        if include_claims and conf_verdicts:
+            _, full_doc = _load_yaml(review.path, MAX_REVIEW_YAML_BYTES)
+            reviewed_at = str((full_doc.get("provenance") or {}).get("reviewed_at") or "")
+            reviewer = str(review.doc["provenance"]["reviewer"])
+            paper_id = str(review.doc.get("paper_id") or review.paper_dir.name)
+            for v in conf_verdicts:
+                cid = str(v["claim_id"])
+                conflicted_claims.append({
+                    "paper_id": paper_id,
+                    "claim_id": cid,
+                    "contributor": review.contributor,
+                    "reviewer": reviewer,
+                    "reviewer_id": review.doc["provenance"].get("reviewer_id"),
+                    "review_file": review.path.name,
+                    "reviewed_at": reviewed_at,
+                    "current": review.current,
+                    "resolved": cid not in review.unchanged_ids,
+                    "reviews_differ": (group, cid) in differ,
+                })
+
+    contributors = {
+        k: _enrich_conflict_row(row, distinct_reviewers=len(reviewers_by_contributor.get(k, ())))
+        for k, row in sorted(raw_counts.items())
+    }
+    if include_claims:
+        conflicted_claims.sort(
+            key=lambda r: (r["reviewed_at"], r["paper_id"], r["claim_id"], r["reviewer"]),
+            reverse=True,
+        )
+    return {
+        "contributors": contributors,
+        "conflicted_claims": conflicted_claims,
+    }
+
+
+def contributor_conflict_stats(
+    papers_root: Path,
+    *,
+    stale_reviews: list[dict[str, str]] | None = None,
+    only_dirs: set[Path] | None = None,
+    data_changed_reviews: list[dict[str, str]] | None = None,
+    invalid_reviews: list[dict[str, str]] | None = None,
+    history_cache: dict[Path, "_FolderHistory"] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Per-contributor unresolved review-conflict stats from plant-catching reviews under `papers_root`."""
+    return _build_conflict_snapshot(
+        papers_root,
+        stale_reviews=stale_reviews,
+        only_dirs=only_dirs,
+        data_changed_reviews=data_changed_reviews,
+        invalid_reviews=invalid_reviews,
+        history_cache=history_cache,
+        include_claims=False,
+    )["contributors"]
+
+
+def review_conflicts_snapshot(
+    papers_root: Path,
+    *,
+    stale_reviews: list[dict[str, str]] | None = None,
+    only_dirs: set[Path] | None = None,
+    data_changed_reviews: list[dict[str, str]] | None = None,
+    invalid_reviews: list[dict[str, str]] | None = None,
+    history_cache: dict[Path, "_FolderHistory"] | None = None,
+) -> dict[str, Any]:
+    """Return contributor conflict stats and per-claim conflicted verdicts (with `reviewed_at`) from one scan."""
+    return _build_conflict_snapshot(
+        papers_root,
+        stale_reviews=stale_reviews,
+        only_dirs=only_dirs,
+        data_changed_reviews=data_changed_reviews,
+        invalid_reviews=invalid_reviews,
+        history_cache=history_cache,
+        include_claims=True,
+    )
