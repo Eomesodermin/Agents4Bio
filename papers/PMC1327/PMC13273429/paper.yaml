@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13273429"
+kind: research
+pmid: "42008150"
+pmcid: "PMC13273429"
+doi: "10.1093/gigascience/giag049"
+title: "Integrative single-cell transcriptomics and proteomics reveal an immunometabolic framework for MSC-exosome-mediated remodeling of expanded NK cells"
+year: 2026
+journal: "GigaScience"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
