@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12894996"
+kind: research
+pmid: "41673019"
+pmcid: "PMC12894996"
+doi: "10.1038/s41467-026-68865-8"
+title: "NKG2D upregulation sensitizes tumors to combined anti-PD1 and anti-VEGF therapy and prevents hearing loss"
+year: 2026
+journal: "Nature Communications"
+access_status: "open_access_reuse"  # draft; verify with a4b check-paper --verify-licence
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

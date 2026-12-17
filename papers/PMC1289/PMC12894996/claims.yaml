@@ -1,0 +1,868 @@
+schema_version: '0.4'
+paper_id: PMC12894996
+claims:
+- claim_id: PMC12894996.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: microvessel density in schwannoma
+  direction: 'null'
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated tumours
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e01
+  notes: Microvessel density was counted as CD31-positive vessels per square millimetre and reported as not significant.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: αVEGF treatment did not significantly reduce microvessel density (MVD; Fig.
+- claim_id: PMC12894996.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: fraction of pericyte-covered tumour blood vessels
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated tumours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e01
+  reported_stats:
+    p_value: 8.0e-05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C
+    quote: 1A-B), but it did significantly increase the fraction of pericyte-covered vessels, indicating that the treated
+      tumor blood vessels are structurally similar to normal vessels (Fig.
+- claim_id: PMC12894996.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of perfused tumour blood vessels
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated tumours
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e01
+  notes: The text reports an increase without a p value for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E
+    quote: In concert with the blood vessel structural normalization, αVEGF treatment increased the percentage of perfused
+      vessels (Fig.
+- claim_id: PMC12894996.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: intratumoral anti-PD1 antibody accumulation
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1H, Fig. 1I
+    quote: In αVEGF-treated tumors, intratumoral green fluorescence intensity was significantly higher than in control IgG-treated
+      tumors (Fig.
+- claim_id: PMC12894996.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of tumour-infiltrating NK cells
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1J
+    quote: We found that αVEGF treatment significantly increased the number of tumor-infiltrating cytotoxic CD8+ T cells and
+      NK cells, as well as increased the ratio of CD8+ T cells over immune suppressive Treg (CD8+/Treg)(Fig.
+- claim_id: PMC12894996.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of tumour-infiltrating CD8+ T cells
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1J
+    quote: We found that αVEGF treatment significantly increased the number of tumor-infiltrating cytotoxic CD8+ T cells and
+      NK cells, as well as increased the ratio of CD8+ T cells over immune suppressive Treg (CD8+/Treg)(Fig.
+- claim_id: PMC12894996.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: combined anti-PD1 and anti-VEGF antibody therapy
+      description: concurrent intraperitoneal anti-PD1 and anti-VEGF B20.4.4 antibody treatment
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: sciatic nerve schwannoma tumour diameter
+  direction: decrease
+  context_id: ctx_sn
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e04
+  reported_stats:
+    p_value: 7.0e-05
+  notes: Compared with anti-PD1 and anti-VEGF monotherapies by repeated-measures two-way ANOVA.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: In the sciatic nerve model, combined αVEGF treatment enhanced the antitumor effect of αPD1 and significantly delayed
+      tumor growth compared to αPD1 or αVEGF monotherapies (Fig.
+- claim_id: PMC12894996.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: combined anti-PD1 and anti-VEGF antibody therapy
+      description: concurrent intraperitoneal anti-PD1 and anti-VEGF B20.4.4 antibody treatment
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival of schwannoma-bearing mice
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: survival
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e05
+  reported_stats:
+    p_value: 6.0e-05
+  magnitude: 65% of combination-treated mice survived at least 100 days, against 20% with anti-PD1 and 25% with anti-VEGF
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: In the CPA Nf2−/− schwannoma model, combined αVEGF treatment significantly prolonged animal survival compared to
+      either monotherapy - with 65% of mice surviving ≥100 days in the combination group, compared to 20% of long-survivor
+      mice in the αPD1 group and 25% of long-survivor mice in the αVEGF group (Fig.
+- claim_id: PMC12894996.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: decreases
+  object:
+    kind: phenotype
+    id: MP:0006325
+    label: impaired hearing
+  direction: decrease
+  context_id: ctx_cpa
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e06
+  notes: Auditory brainstem response thresholds across 5.66 to 45.25 kHz; the authors report no treatment superior to the
+    others.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: In mice bearing Nf2−/− tumors in the CPA region, αVEGF treatment prevented tumor-induced hearing loss (blue line),
+      reproducing the hearing benefit from bevacizumab treatment observed in patients with NF2-SWN.
+- claim_id: PMC12894996.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-PD1 antibody
+      description: PD-1-blocking monoclonal antibody given intraperitoneally at 200 ug per mouse in four doses every three
+        days
+  predicate: decreases
+  object:
+    kind: phenotype
+    id: MP:0006325
+    label: impaired hearing
+  direction: decrease
+  context_id: ctx_cpa
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e06
+  notes: Thresholds returned to the level of non-tumour-bearing mice.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: αPD1 monotherapy (red line) and its combination with αVEGF treatment (pink line), restored the ABR threshold to
+      normal levels observed in non-tumor-bearing mice.
+- claim_id: PMC12894996.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of tumour-infiltrating NK cells
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: anti-PD1 monotherapy
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e07
+  reported_stats:
+    p_value: 0.01
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-PD1 antibody
+        description: PD-1-blocking monoclonal antibody given intraperitoneally at 200 ug per mouse in four doses every three
+          days
+  notes: Anti-VEGF was added on top of anti-PD1; the same panel reports fewer MDSCs.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: Compared with αPD1 monotherapy, the combination of αVEGF and αPD1 further enhanced the infiltration of effector
+      CD8+ T cells and NK cells, while reducing MDSCs (Fig.
+- claim_id: PMC12894996.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000055170
+    label: Ifng
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: anti-PD1 monotherapy
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e08
+  reported_stats:
+    p_value: 0.01
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-PD1 antibody
+        description: PD-1-blocking monoclonal antibody given intraperitoneally at 200 ug per mouse in four doses every three
+          days
+  notes: Intratumoral IFN-gamma measured by multiplex ELISA; TNF-alpha moved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: Combined αVEGF and αPD1 treatment further increased IFN-γ and TNF-α production compared with αPD1 monotherapy (Fig.
+- claim_id: PMC12894996.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of NK cells expressing granzyme B
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated tumours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e09
+  reported_stats:
+    p_value: 0.0008
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: Consistent with this, flow cytometry analysis showed that αVEGF treatment significantly increased the proportion
+      of CD8+ T cells and NK cells expressing granzyme B and perforin - key mediators of cytotoxicity in these effector cells
+      (Fig.
+- claim_id: PMC12894996.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of NK cells expressing perforin
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated tumours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e09
+  reported_stats:
+    p_value: 0.0007
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: Consistent with this, flow cytometry analysis showed that αVEGF treatment significantly increased the proportion
+      of CD8+ T cells and NK cells expressing granzyme B and perforin - key mediators of cytotoxicity in these effector cells
+      (Fig.
+- claim_id: PMC12894996.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody
+      description: NK1.1-depleting monoclonal antibody given intraperitoneally at 200 ug per mouse before antibody therapy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: sciatic nerve schwannoma tumour diameter
+  direction: increase
+  context_id: ctx_sn
+  comparison:
+    type: two_group
+    comparator:
+      label: combined anti-PD1 and anti-VEGF therapy without depletion
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e11
+  reported_stats:
+    p_value: 0.003
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: combined anti-PD1 and anti-VEGF antibody therapy
+        description: concurrent intraperitoneal anti-PD1 and anti-VEGF B20.4.4 antibody treatment
+  notes: NK cell depletion reduced, but did not abolish, the antitumour response to the combination.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3F
+    quote: CD8+ T cell depletion (pink line) completely abolished the therapeutic benefit of the combination therapy, whereas
+      NK cell depletion (blue line) significantly reduced the antitumor response (Fig.
+- claim_id: PMC12894996.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD8 depleting antibody
+      description: CD8-depleting monoclonal antibody given intraperitoneally at 200 ug per mouse before antibody therapy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: sciatic nerve schwannoma tumour diameter
+  direction: increase
+  context_id: ctx_sn
+  comparison:
+    type: two_group
+    comparator:
+      label: combined anti-PD1 and anti-VEGF therapy without depletion
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e11
+  reported_stats:
+    p_value: 0.001
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: combined anti-PD1 and anti-VEGF antibody therapy
+        description: concurrent intraperitoneal anti-PD1 and anti-VEGF B20.4.4 antibody treatment
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3F
+    quote: CD8+ T cell depletion (pink line) completely abolished the therapeutic benefit of the combination therapy, whereas
+      NK cell depletion (blue line) significantly reduced the antitumor response (Fig.
+- claim_id: PMC12894996.c17
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity against YAC-1 target cells
+  direction: increase
+  context_id: ctx_eff
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells from control IgG-treated mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e12
+  reported_stats:
+    p_value: 0.0001
+  notes: Spleen NK cells at an effector-to-target ratio of 10 to 1; tumour-associated CD8+ T cells behaved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3G
+    quote: CD8+ T cells and NK cells isolated from αVEGF-treated mice exhibited significantly enhanced cytotoxicity against
+      both Nf2−/− tumor cells and YAC-1 target cells compared to effector cells isolated from control IgG-treated mice (Fig.
+- claim_id: PMC12894996.c18
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000030149
+    label: Klrk1
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated tumours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e13
+  reported_stats:
+    p_value: 0.0001
+  notes: Nkg2d is the gene the authors call natural killer group 2D; measured as whole-tumour mRNA by qRT-PCR.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3H
+    quote: In Nf2−/− tumors, αVEGF treatment significantly increased the expression of natural killer group 2D (Nkg2d)(Fig.
+- claim_id: PMC12894996.c19
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: no_effect_on
+  object:
+    kind: rna
+    id: ENSMUSG00000030167
+    label: Klrc1
+  direction: 'null'
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated tumours
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e13
+  notes: Nkg2a is Klrc1; the same panel shows Rae-1 and H60a rising.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3H
+    quote: αVEGF treatment also significantly increased the expression of Rae-1 and H60a, but did not affect the expression
+      of the inhibitory receptor Nkg2a (Fig.
+- claim_id: PMC12894996.c20
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  predicate: increases
+  object:
+    kind: gene_set
+    label: NKG2D ligands Rae-1 and H60a
+    defined_as: the murine NKG2D ligand transcripts Rae-1 and H60a measured by qRT-PCR in whole tumour
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: two_group
+    comparator:
+      label: control IgG-treated tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3H
+    quote: αVEGF treatment also significantly increased the expression of Rae-1 and H60a, but did not affect the expression
+      of the inhibitory receptor Nkg2a (Fig.
+- claim_id: PMC12894996.c21
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NKG2D neutralising antibody
+      description: NKG2D-blocking monoclonal antibody given intraperitoneally at 200 ug per mouse for two doses
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: sciatic nerve schwannoma tumour diameter
+  direction: increase
+  context_id: ctx_sn
+  comparison:
+    type: two_group
+    comparator:
+      label: anti-VEGF treatment without NKG2D blockade
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e14
+  reported_stats:
+    p_value: 0.02
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-VEGF antibody B20.4.4
+        description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+  notes: A separate comparison of anti-VEGF plus anti-PD1 with and without NKG2D blockade gave P = 0.04.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3J
+    quote: Blockade of NKG2D signaling markedly attenuated the anti-tumor response to both αVEGF monotherapy and combination
+      treatment (Fig.
+- claim_id: PMC12894996.c22
+  subject:
+    kind: rna
+    id: ENSG00000134545
+    label: KLRC1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_vs
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e15
+  notes: Single-cell RNA sequencing of three treatment-naive NF2-SWN vestibular schwannomas; KLRD1 and HLA-E were also expressed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: In NK cells and CD8+ T cells from naïve VSs, we observed elevated RNA expression of i) KLRC1, which encodes NKG2A,
+      a major inhibitory receptor expressed on NK cells and CD8+ T cells23,24; ii) KLRD1, which encodes CD94, forming a heterodimer
+      with NKG2A; and iii) HLA-E, the ligand for NKG2A:CD94 heterodimer, which sends a strong inhibitory signal regulating
+      the cytotoxic activity of NK and CD8+ T cells (Fig.
+- claim_id: PMC12894996.c23
+  subject:
+    kind: rna
+    id: ENSG00000243772
+    label: KIR2DL3
+  predicate: differs_between
+  object:
+    kind: other
+    label: bevacizumab-treated vestibular schwannoma
+    description: vestibular schwannoma from an NF2-SWN patient treated with bevacizumab for about ten years, n = 1
+  direction: decrease
+  context_id: ctx_vs
+  comparison:
+    type: two_group
+    comparator:
+      label: treatment-naive vestibular schwannoma, n = 3
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e16
+  notes: Descriptive single-cell comparison with one treated tumour against three naive tumours; KIR2DL2, KIR3DL1 and KIR3DL2
+    moved the same way and no statistics are given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: 'In bevacizumab-treated VS, compared to naïve VS, we observed changes in RNA expression of CD8+ T cell and NK cell
+      cytotoxicity markers: i) reduced expression of inhibitory receptors on NK cells and T cells, including KIR2DL3, KIR2DL2,
+      KIR3DL1, KIR3DL227,28,'
+- claim_id: PMC12894996.c24
+  subject:
+    kind: rna
+    id: ENSG00000100453
+    label: GZMB
+  predicate: differs_between
+  object:
+    kind: other
+    label: bevacizumab-treated vestibular schwannoma
+    description: vestibular schwannoma from an NF2-SWN patient treated with bevacizumab for about ten years, n = 1
+  direction: increase
+  context_id: ctx_vs
+  comparison:
+    type: two_group
+    comparator:
+      label: treatment-naive vestibular schwannoma, n = 3
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e16
+  notes: One treated tumour against three naive tumours, no statistics given; CCL4, CLEC2B and SH2D1B moved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C, Fig. 4D
+    quote: iii) increased expression of molecules mediating NK cell and CD8+ T cell cytotoxicity and recruitment, including
+      Granzyme B (GZMB),
+- claim_id: PMC12894996.c25
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-PD1 antibody
+      description: PD-1-blocking monoclonal antibody given intraperitoneally at 200 ug per mouse in four doses every three
+        days
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: sciatic nerve schwannoma tumour diameter
+  direction: decrease
+  context_id: ctx_sn
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e17
+  notes: Mice first received three doses of anti-VEGF, then switched to anti-PD1 or received the combination; anti-VEGF alone
+    was the comparator.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: In the sciatic nerve model, both switching to αPD1 monotherapy and combining αPD1 with αVEGF significantly delayed
+      tumor growth compared to αVEGF alone, with the combination therapy demonstrating the greatest efficacy (Fig.
+- claim_id: PMC12894996.c26
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: combined anti-PD1 and anti-VEGF antibody therapy
+      description: concurrent intraperitoneal anti-PD1 and anti-VEGF B20.4.4 antibody treatment
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival of schwannoma-bearing mice
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: survival
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e18
+  reported_stats:
+    p_value: 0.0001
+  notes: Compared with continued anti-VEGF monotherapy after progression.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: Combining αPD1 with αVEGF treatment led to the most significant survival benefit and further prevented tumor-induced
+      hearing loss compared to αVEGF alone (pink line)(Fig.
+- claim_id: PMC12894996.c27
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-PD1 antibody
+      description: PD-1-blocking monoclonal antibody given intraperitoneally at 200 ug per mouse in four doses every three
+        days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of tumour-infiltrating NK cells
+  direction: increase
+  context_id: ctx_cpa
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12894996.e20
+  notes: Both the switch to anti-PD1 and the combination raised CD8+ T cells and NK cells and lowered MDSCs against anti-VEGF
+    alone.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5E
+    quote: Flow cytometry analysis revealed that both switching to αPD1 and combining αPD1 with αVEGF significantly increased
+      intratumoral CD8+ T cells and NK cells while reducing immune suppressive MDSCs compared to αVEGF monotherapy (Fig.
