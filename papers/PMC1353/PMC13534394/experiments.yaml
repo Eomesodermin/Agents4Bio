@@ -1,0 +1,131 @@
+schema_version: '0.4'
+paper_id: PMC13534394
+models: []
+contexts:
+- context_id: ctx_milk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001913
+    label: milk
+  cell_type:
+  - kind: cell_type
+    id: CL:0001067
+    label: group 1 innate lymphoid cell
+  - kind: cell_type
+    id: CL:0001069
+    label: group 2 innate lymphoid cell
+  - kind: cell_type
+    id: CL:0001071
+    label: group 3 innate lymphoid cell
+  model_system: human_primary_ex_vivo
+  sex: female
+  age_or_stage: adult mothers, postpartum day 3 to 13
+  disease_state: null
+- context_id: ctx_mblood
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0001067
+    label: group 1 innate lymphoid cell
+  - kind: cell_type
+    id: CL:0001069
+    label: group 2 innate lymphoid cell
+  - kind: cell_type
+    id: CL:0001071
+    label: group 3 innate lymphoid cell
+  model_system: human_primary_ex_vivo
+  sex: female
+  age_or_stage: adult mothers, postpartum day 3
+  disease_state: null
+- context_id: ctx_cocult
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000084
+    label: T cell
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: term newborn cord blood
+  disease_state: null
+experiments:
+- experiment_id: PMC13534394.e01
+  locator: Fig. 1A, Fig. 1C
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_milk
+  reported_n: 29
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13534394.e02
+  locator: Fig. 1B
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_milk
+  reported_n: 29
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13534394.e03
+  locator: Table 3
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_milk
+  reported_n: 29
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13534394.e04
+  locator: Fig. 2A
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_milk
+  reported_n: 27
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13534394.e05
+  locator: Fig. 2D
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_mblood
+  reported_n: 27
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13534394.e06
+  locator: Fig. 3
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 18
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0001065
+      label: innate lymphoid cell
+    detail: co-culture of cord blood T cells with breast milk-derived ILCs
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
