@@ -1,0 +1,365 @@
+schema_version: "0.4"
+paper_id: "PMC12960536"
+claims:
+  - claim_id: PMC12960536.c01
+    subject: {action: other, entity: {kind: exposure, label: "Schistosoma japonicum cercarial infection"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "hepatic collagen fibre deposition"}
+    direction: increase
+    context_id: ctx_liver_sj
+    comparison: {type: two_group, comparator: {label: "uninfected control mice"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B, 1C"
+      quote: "Pronounced infiltration of inflammatory cells forming ring-shaped granulomas around the eggs and a substantial increase in collagen fiber accumulation were evident in these regions (Figures 1B, C)."
+  - claim_id: PMC12960536.c02
+    subject: {action: other, entity: {kind: exposure, label: "Schistosoma japonicum cercarial infection"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "liver-to-body weight ratio"}
+    direction: increase
+    context_id: ctx_liver_sj
+    comparison: {type: two_group, comparator: {label: "uninfected control mice"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e02]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1D"
+      quote: "Consistently, the liver-to-body weight ratio was significantly elevated at 6 weeks post-infection, further validating the successful construction of the fibrosis model (Figure 1D)."
+  - claim_id: PMC12960536.c03
+    subject: {action: other, entity: {kind: exposure, label: "Schistosoma japonicum cercarial infection"}}
+    predicate: increases
+    object: {kind: rna, label: Tigit, id: ENSMUSG00000071552}
+    direction: increase
+    context_id: ctx_liver_sj
+    comparison: {type: two_group, comparator: {label: "liver before infection"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e03]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1E"
+      quote: "RT-qPCR analysis revealed that the expression levels of Acta2, Col1a1, and Fn were markedly upregulated in the liver at 6 weeks post-infection, accompanied by a significant increase in Tigit expression (Figure 1E)."
+  - claim_id: PMC12960536.c04
+    subject: {action: other, entity: {kind: exposure, label: "Schistosoma japonicum cercarial infection"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "percentage of TIGIT-positive hepatic NK cells"}
+    direction: increase
+    context_id: ctx_liver_sj
+    comparison: {type: time_course, time: {min: 0, max: 8, unit: weeks}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e04]
+    notes: "The authors report a progressive rise in TIGIT-positive hepatic NK cells across 0, 4, 6 and 8 weeks, peaking at 6 weeks post-infection."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1H"
+      quote: "there was a concomitant and progressive expansion of NK cells expressing the inhibitory immune checkpoint receptor TIGIT, which peaked at the same time point (Figure 1H)"
+  - claim_id: PMC12960536.c05
+    subject: {action: other, entity: {kind: exposure, label: "Schistosoma japonicum cercarial infection"}}
+    predicate: decreases
+    object: {kind: protein, label: Ifng, id: ENSMUSG00000055170}
+    direction: decrease
+    context_id: ctx_liver_sj
+    comparison: {type: time_course, time: {min: 0, max: 8, unit: weeks}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e04]
+    notes: "The sentence attributes the fall to TIGIT-positive NK cells, while the Figure 1 legend labels panels I and J as percentages of IFN gamma-positive and granzyme B-positive NK cells at different infection stages."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1I"
+      quote: "Importantly, these TIGIT+ NK cells displayed profound functional impairment, as indicated by significantly reduced production of IFNγ and granzyme B (Figures 1I, J)."
+  - claim_id: PMC12960536.c06
+    subject: {action: other, entity: {kind: exposure, label: "Schistosoma japonicum cercarial infection"}}
+    predicate: decreases
+    object: {kind: protein, label: Gzmb, id: ENSMUSG00000015437}
+    direction: decrease
+    context_id: ctx_liver_sj
+    comparison: {type: time_course, time: {min: 0, max: 8, unit: weeks}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e04]
+    notes: "Read out as the percentage of granzyme B-positive hepatic NK cells across infection stages; the sentence attributes the fall to TIGIT-positive NK cells."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1J"
+      quote: "Importantly, these TIGIT+ NK cells displayed profound functional impairment, as indicated by significantly reduced production of IFNγ and granzyme B (Figures 1I, J)."
+  - claim_id: PMC12960536.c07
+    subject: {action: knockdown, entity: {kind: gene, label: TIGIT, id: ENSG00000181847}}
+    predicate: increases
+    object: {kind: protein, label: IFNG, id: ENSG00000111537}
+    direction: increase
+    context_id: ctx_nk92
+    comparison: {type: two_group, comparator: {label: "negative control NK92 cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e06]
+    notes: "Read out as the proportion of IFN gamma-positive NK92 cells by flow cytometry."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2C, 2E"
+      quote: "Flow cytometric analysis demonstrated that TIGIT knockdown significantly increased IFNγ expression compared with control NK92 cells (Figures 2C, E), whereas GZMB expression remained unchanged (Figures 2D, F)."
+  - claim_id: PMC12960536.c08
+    subject: {action: knockdown, entity: {kind: gene, label: TIGIT, id: ENSG00000181847}}
+    predicate: no_effect_on
+    object: {kind: protein, label: GZMB, id: ENSG00000100453}
+    direction: "null"
+    context_id: ctx_nk92
+    comparison: {type: two_group, comparator: {label: "negative control NK92 cells"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e06]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2D, 2F"
+      quote: "Flow cytometric analysis demonstrated that TIGIT knockdown significantly increased IFNγ expression compared with control NK92 cells (Figures 2C, E), whereas GZMB expression remained unchanged (Figures 2D, F)."
+  - claim_id: PMC12960536.c09
+    subject: {action: knockdown, entity: {kind: gene, label: TIGIT, id: ENSG00000181847}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "apoptosis of LX-2 hepatic stellate cells"}
+    direction: increase
+    context_id: ctx_cocult
+    comparison: {type: two_group, comparator: {label: "LX-2 cells co-cultured with control NK92 cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e07]
+    notes: "Both early and late apoptotic fractions rose by Annexin V and propidium iodide staining after co-culture at an effector-to-target ratio of 5 to 1."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2G-2I"
+      quote: "Moreover, when co-cultured with LX-2 cells for 6 h, TIGIT-knockdown NK92 cells induced markedly higher levels of both early and late apoptosis in LX-2 cells compared with the control group (Figures 2G–I)."
+  - claim_id: PMC12960536.c10
+    subject: {action: knockdown, entity: {kind: gene, label: TIGIT, id: ENSG00000181847}}
+    predicate: increases
+    object: {kind: protein, label: IFI30, id: ENSG00000216490}
+    direction: increase
+    context_id: ctx_nk92
+    comparison: {type: two_group, comparator: {label: "negative control NK92 cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e08, PMC12960536.e09]
+    notes: "IFI30 came out of the RNA-seq comparison of knockdown against control NK92 cells and was then checked by RT-qPCR and western blot."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3C-3E"
+      quote: "Validation by RT-qPCR and WB confirmed that TIGIT downregulation led to a marked increase in IFI30 expression (Figures 3C–E)."
+  - claim_id: PMC12960536.c11
+    subject: {action: knockdown, entity: {kind: gene, label: TIGIT, id: ENSG00000181847}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "proportion of NK92 cells in S phase"}
+    direction: increase
+    context_id: ctx_nk92
+    comparison: {type: two_group, comparator: {label: "negative control NK92 cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e10]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3F, 3G"
+      quote: "Flow cytometric analysis further showed that the proportion of NK92 cells in the proliferative (S) phase was significantly higher after TIGIT knockdown, indicating enhanced proliferative activity (Figures 3F, G)."
+  - claim_id: PMC12960536.c12
+    subject: {action: treatment, entity: {kind: other, label: "IFN gamma antagonist 1", description: "small-molecule interferon-gamma antagonist applied to NK92 cells at 100 micromolar for 48 hours"}, dose: {value: 100, unit: "umol"}, time: {value: 48, unit: hours}}
+    predicate: decreases
+    object: {kind: rna, label: IFI30, id: ENSG00000216490}
+    direction: decrease
+    context_id: ctx_nk92_plain
+    comparison: {type: two_group, comparator: {label: "untreated NK92 cells"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e11]
+    notes: "Methods and Results describe untreated NK92 cells as the comparator; the Discussion instead describes the antagonist as reversing the knockdown-driven rise in Ifi30."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3H-3J"
+      quote: "Treatment of NK92 cells with an IFNγ antagonist for 48 h resulted in downregulation of Ifi30 expression, accompanied by decreased expression of the anti-apoptotic protein BCL2 and increased expression of the pro-apoptotic protein BAX (Figures 3H–J)."
+  - claim_id: PMC12960536.c13
+    subject: {action: treatment, entity: {kind: other, label: "IFN gamma antagonist 1", description: "small-molecule interferon-gamma antagonist applied to NK92 cells at 100 micromolar for 48 hours"}, dose: {value: 100, unit: "umol"}, time: {value: 48, unit: hours}}
+    predicate: decreases
+    object: {kind: protein, label: BCL2, id: ENSG00000171791}
+    direction: decrease
+    context_id: ctx_nk92_plain
+    comparison: {type: two_group, comparator: {label: "untreated NK92 cells"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e11]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3H-3J"
+      quote: "Treatment of NK92 cells with an IFNγ antagonist for 48 h resulted in downregulation of Ifi30 expression, accompanied by decreased expression of the anti-apoptotic protein BCL2 and increased expression of the pro-apoptotic protein BAX (Figures 3H–J)."
+  - claim_id: PMC12960536.c14
+    subject: {action: treatment, entity: {kind: other, label: "IFN gamma antagonist 1", description: "small-molecule interferon-gamma antagonist applied to NK92 cells at 100 micromolar for 48 hours"}, dose: {value: 100, unit: "umol"}, time: {value: 48, unit: hours}}
+    predicate: increases
+    object: {kind: protein, label: BAX, id: ENSG00000087088}
+    direction: increase
+    context_id: ctx_nk92_plain
+    comparison: {type: two_group, comparator: {label: "untreated NK92 cells"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e11]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3H-3J"
+      quote: "Treatment of NK92 cells with an IFNγ antagonist for 48 h resulted in downregulation of Ifi30 expression, accompanied by decreased expression of the anti-apoptotic protein BCL2 and increased expression of the pro-apoptotic protein BAX (Figures 3H–J)."
+  - claim_id: PMC12960536.c15
+    subject: {action: knockout, entity: {kind: gene, label: Tigit, id: ENSMUSG00000071552}, detail: "NK cell-specific deletion by Ncr1-driven Cre recombinase"}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "hepatic collagen fibre deposition"}
+    direction: decrease
+    context_id: ctx_liver_ko
+    comparison: {type: two_group, comparator: {label: "wild-type mice infected for 6 weeks"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e12]
+    notes: "Masson staining of liver sections 6 weeks after Schistosoma japonicum infection; inflammatory cell infiltration on HE staining fell in the same comparison."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B, 4C"
+      quote: "Compared with WT mice, Tigit-knockout mice exhibited markedly reduced inflammatory cell infiltration on HE staining (Figure 4B) and a notable decrease in collagen fiber deposition on Masson staining (Figure 4C)."
+  - claim_id: PMC12960536.c16
+    subject: {action: knockout, entity: {kind: gene, label: Tigit, id: ENSMUSG00000071552}, detail: "NK cell-specific deletion by Ncr1-driven Cre recombinase"}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "liver-to-body weight ratio"}
+    direction: decrease
+    context_id: ctx_liver_ko
+    comparison: {type: two_group, comparator: {label: "wild-type mice infected for 6 weeks"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e12]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4D"
+      quote: "Consistently, the liver-to-body weight ratio was significantly lower in Tigit-knockout mice than in WT controls at 6 weeks post-infection (Figure 4D)."
+  - claim_id: PMC12960536.c17
+    subject: {action: knockout, entity: {kind: gene, label: Tigit, id: ENSMUSG00000071552}, detail: "NK cell-specific deletion by Ncr1-driven Cre recombinase"}
+    predicate: decreases
+    object: {kind: rna, label: Col1a1, id: ENSMUSG00000001506}
+    direction: decrease
+    context_id: ctx_liver_ko
+    comparison: {type: two_group, comparator: {label: "wild-type mice infected for 6 weeks"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e13]
+    notes: "Acta2, Fn and Tigit mRNA fell in the same RT-qPCR panel, and alpha-SMA and collagen I protein fell on western blot."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4E"
+      quote: "Both RT-qPCR (Figure 4E) and WB (Figures 4F, G) demonstrated that the hepatic expression levels of Acta2, Col1a1, Fn, and Tigit were significantly decreased in Tigit-knockout mice compared with WT counterparts."
+  - claim_id: PMC12960536.c18
+    subject: {action: knockout, entity: {kind: gene, label: Tigit, id: ENSMUSG00000071552}, detail: "NK cell-specific deletion by Ncr1-driven Cre recombinase"}
+    predicate: increases
+    object: {kind: measured_outcome, label: "proportion of hepatic NK cells"}
+    direction: increase
+    context_id: ctx_liver_ko
+    comparison: {type: two_group, comparator: {label: "wild-type mice infected for 6 weeks"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e14]
+    notes: "Share of NK cells among hepatic nonparenchymal cells, with a fall in TIGIT-positive NK cells in the same panel."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4H, 4I"
+      quote: "Flow cytometric analysis of hepatic nonparenchymal cells isolated 6 weeks after infection revealed an increased proportion of NK cells (Figures 4H, I) and a significant reduction in TIGIT+ NK cells (Figures 4J, K) in Tigit-knockout mice."
+  - claim_id: PMC12960536.c19
+    subject: {action: knockout, entity: {kind: gene, label: Tigit, id: ENSMUSG00000071552}, detail: "NK cell-specific deletion by Ncr1-driven Cre recombinase"}
+    predicate: increases
+    object: {kind: protein, label: Ifng, id: ENSMUSG00000055170}
+    direction: increase
+    context_id: ctx_liver_ko
+    comparison: {type: two_group, comparator: {label: "wild-type mice infected for 6 weeks"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12960536.e14]
+    notes: "Measured as the proportion of IFN gamma-positive hepatic NK cells."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4L, 4M"
+      quote: "Moreover, IFNγ secretion by NK cells was markedly enhanced following Tigit deletion (Figures 4L, M)."
+  - claim_id: PMC12960536.c20
+    subject: {kind: protein, label: Tigit, id: ENSMUSG00000071552}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "NK cell antifibrotic activity in the liver"}
+    direction: decrease
+    context_id: ctx_liver_sj
+    comparison: {type: two_group, comparator: {label: "NK cells without TIGIT upregulation"}}
+    significance: not_tested
+    claim_type: interpretation
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC12960536.e01, PMC12960536.e04, PMC12960536.e07, PMC12960536.e12]
+    supported_by_claims: [PMC12960536.c04, PMC12960536.c05, PMC12960536.c09, PMC12960536.c15]
+    notes: "Summary model in Figure 5: TIGIT on NK cells suppresses IFN gamma, which lowers IFI30, exhausting NK cells and letting hepatic fibrosis progress. The authors call the evidence preliminary and note that the downstream pathway and human relevance remain untested."
+    rests_on: both
+    locator:
+      section: Discussion
+      figure_or_table: "Figure 5"
+      quote: "This study revealed the critical role of the TIGIT–IFNγ–IFI30 signaling axis in regulating NK cell function and schistosomiasis-induced liver fibrosis through both in vivo and in vitro experiments (Figure 5), underscoring its theoretical and translational significance."
+discrepancies:
+  - discrepancy_id: PMC12960536.d01
+    kind: within_paper
+    statements:
+      - quote: "NK92 cells from the negative control (NC) and TIGIT-knockdown (KD) groups were co-cultured with LX-2 cells at a ratio of 5:1 for 12 h."
+        locator: {section: "Materials and methods"}
+      - quote: "Moreover, when co-cultured with LX-2 cells for 6 h, TIGIT-knockdown NK92 cells induced markedly higher levels of both early and late apoptosis in LX-2 cells compared with the control group (Figures 2G–I)."
+        locator: {section: Results, figure_or_table: "Figure 2G-2I"}
+    claim_ids: [PMC12960536.c09]
