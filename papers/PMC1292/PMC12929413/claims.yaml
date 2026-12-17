@@ -1,0 +1,276 @@
+schema_version: "0.4"
+paper_id: "PMC12929413"
+claims:
+  - claim_id: PMC12929413.c01
+    subject: {kind: rna, label: SLC3A2, id: ENSG00000168003}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "overall survival of neuroblastoma patients"}
+    direction: decrease
+    context_id: ctx_seqc
+    comparison: {type: survival, comparator: {kind: other, label: "patients with low SLC3A2 expression", description: "the low-expression group of the Kaplan-scan cutoff in the SEQC cohort"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: 1.76e-19}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1A", quote: "This revealed a statistically significant correlation between the increased expression of SLC3A2 and SLC7A11 genes and a poor overall survival (Figures 1A, B; P = 1.76e-19 and P = 1.87e-04, respectively)."}
+  - claim_id: PMC12929413.c02
+    subject: {kind: rna, label: SLC7A11, id: ENSG00000151012}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "overall survival of neuroblastoma patients"}
+    direction: decrease
+    context_id: ctx_seqc
+    comparison: {type: survival, comparator: {kind: other, label: "patients with low SLC7A11 expression", description: "the low-expression group of the Kaplan-scan cutoff in the SEQC cohort"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: 1.87e-04}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1B", quote: "This revealed a statistically significant correlation between the increased expression of SLC3A2 and SLC7A11 genes and a poor overall survival (Figures 1A, B; P = 1.76e-19 and P = 1.87e-04, respectively)."}
+  - claim_id: PMC12929413.c03
+    subject: {kind: rna, label: SLC3A2, id: ENSG00000168003}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "overall survival of neuroblastoma patients"}
+    direction: decrease
+    context_id: ctx_cangelosi
+    comparison: {type: survival, comparator: {kind: other, label: "patients with low SLC3A2 expression", description: "the low-expression group of the Kaplan-scan cutoff in the Cangelosi cohort"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    reported_stats: {p_value: 2.45e-30}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1C", quote: "Similar results were obtained from the larger Cangelosi cohort (n=786), which also showed that higher expression levels of both SLC3A2 and SLC7A11 were significantly associated with poor overall survival rates in NB patients (Figures 1C, D; P = 2.45e-30 and P = 1.03e-07, respectively), suggesting that retained glutamate transportation could be associated with poor outcome."}
+  - claim_id: PMC12929413.c04
+    subject: {kind: rna, label: SLC7A11, id: ENSG00000151012}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "overall survival of neuroblastoma patients"}
+    direction: decrease
+    context_id: ctx_cangelosi
+    comparison: {type: survival, comparator: {kind: other, label: "patients with low SLC7A11 expression", description: "the low-expression group of the Kaplan-scan cutoff in the Cangelosi cohort"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    reported_stats: {p_value: 1.03e-07}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1D", quote: "Similar results were obtained from the larger Cangelosi cohort (n=786), which also showed that higher expression levels of both SLC3A2 and SLC7A11 were significantly associated with poor overall survival rates in NB patients (Figures 1C, D; P = 2.45e-30 and P = 1.03e-07, respectively), suggesting that retained glutamate transportation could be associated with poor outcome."}
+  - claim_id: PMC12929413.c05
+    subject: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}, dose: {min: 0.05, max: 10.0, unit: uM}, time: {value: 72, unit: hours}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "neuroblastoma cell viability"}
+    direction: decrease
+    context_id: ctx_nb_panel
+    comparison: {type: dose_response, dose: {min: 0.05, max: 10.0, unit: uM}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e03]
+    notes: "KELLY was the most sensitive line and SK-N-FI only moderately sensitive, as the authors read the viability curves."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2A", quote: "Consistent with previous findings (22), Erastin inhibited NB cell growth in a dose-dependent manner."}
+  - claim_id: PMC12929413.c06
+    subject: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}, dose: {label: "1 or 5 micromolar"}, time: {value: 14, unit: days}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "neuroblastoma foci formation"}
+    direction: decrease
+    context_id: ctx_nb_panel
+    comparison: {type: two_group, comparator: {kind: other, label: "DMSO-treated neuroblastoma cells", description: "cells carried through the same 14 day assay with DMSO as vehicle"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e04]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2B", quote: "We then treated the NB cells with Erastin for a long-term period (14 days), and foci formation was inhibited at both 1 \u00b5M and 5 \u00b5M concentrations across all four cell lines."}
+  - claim_id: PMC12929413.c07
+    subject: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "neuroblastoma cell viability"}
+    direction: decrease
+    context_id: ctx_nb_panel
+    comparison: {type: two_group, comparator: {kind: other, label: "DMSO-treated neuroblastoma cells", description: "cells treated with DMSO as vehicle in the same viability assay"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    conditions:
+      - {role: rescued_by, entity: {action: treatment, entity: {kind: chemical, label: liproxstatin-1, id: "CHEBI:173097"}, detail: "ferroptosis inhibitor given together with erastin"}}
+    backed_by: [e05]
+    notes: "The authors read the rescue by liproxstatin-1 as evidence that the erastin-induced death is ferroptotic."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3A", quote: "As seen in Figure 3A, the cell death induced by Erastin was prevented when NB cells were treated concomitantly with the ferroptosis inhibitor, Lip-1."}
+  - claim_id: PMC12929413.c08
+    subject: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "cellular lipid peroxidation"}
+    direction: increase
+    context_id: ctx_nb_panel
+    comparison: {type: two_group, comparator: {kind: other, label: "DMSO-treated neuroblastoma cells", description: "cells treated with DMSO as vehicle before the C11-BODIPY measurement"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e06]
+    notes: "Measured as the ratio of green to red fluorescence of the BODIPY 581/591 C11 probe by flow cytometry."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3B", quote: "Monitoring ROS formation by flow cytometry using the lipid peroxidation sensor, C11-BODIPY, revealed a significant increase in cellular lipid peroxidation following Erastin treatment (Figure 3B)."}
+  - claim_id: PMC12929413.c09
+    subject: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}, time: {value: 24, unit: hours}}
+    predicate: increases
+    object: {kind: rna, label: ULBP1, id: ENSG00000111981}
+    direction: increase
+    context_id: ctx_nb_panel
+    comparison: {type: two_group, comparator: {kind: other, label: "DMSO-treated neuroblastoma cells", description: "the DMSO control arm of the RNA-seq comparison"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e07]
+    notes: "ULBP1 was among the differentially expressed genes at a fold change of at least 1.5 and a p value at or below 0.05, in both KELLY and SK-N-AS cells."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 4A-C", quote: "Among the upregulated genes, ULBP1 emerged as one of the most prominent hits within the signaling receptor binding category, with robust induction observed in both cell lines following Erastin treatment (Figures 4A-C)."}
+  - claim_id: PMC12929413.c10
+    subject: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}}
+    predicate: increases
+    object: {kind: protein, label: ATF4, id: ENSG00000128272}
+    direction: increase
+    context_id: ctx_nb_panel
+    comparison: {type: two_group, comparator: {kind: other, label: "untreated neuroblastoma cells", description: "the untreated arm of the immunoblot comparison"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e08]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Supplementary Figure 2", quote: "Immunoblot analysis revealed that Erastin treatment upregulated both ATF4 and ULBP1 protein levels (Supplementary Figure 2), while silencing of ATF4 markedly reduced ULBP1 protein expression in the presence of Erastin (Supplementary Figure 2)."}
+  - claim_id: PMC12929413.c11
+    subject: {action: knockdown, entity: {kind: gene, label: ATF4, id: ENSG00000128272}}
+    predicate: decreases
+    object: {kind: protein, label: ULBP1, id: ENSG00000111981}
+    direction: decrease
+    context_id: ctx_nb_panel
+    comparison: {type: two_group, comparator: {kind: other, label: "scrambled siRNA control cells", description: "cells transfected with a Stealth scrambled siRNA at the same concentration"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    conditions:
+      - {role: under, entity: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}, detail: "erastin present during the knockdown experiment"}}
+    backed_by: [e08]
+    notes: "The authors read this as ATF4-dependent induction of ULBP1 under ferroptotic stress."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Supplementary Figure 2", quote: "Immunoblot analysis revealed that Erastin treatment upregulated both ATF4 and ULBP1 protein levels (Supplementary Figure 2), while silencing of ATF4 markedly reduced ULBP1 protein expression in the presence of Erastin (Supplementary Figure 2)."}
+  - claim_id: PMC12929413.c12
+    subject: {kind: rna, label: ULBP1, id: ENSG00000111981}
+    predicate: positively_associated_with
+    object: {kind: measured_outcome, label: "overall survival of neuroblastoma patients"}
+    direction: increase
+    context_id: ctx_seqc
+    comparison: {type: survival, comparator: {kind: other, label: "patients with low ULBP1 expression", description: "the 224 patients in the low ULBP1 expression group of the SEQC cohort"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e09]
+    reported_stats: {p_value: 1.01e-09}
+    notes: "The same direction held in the MYCN-amplified, progressive-disease and INSS stage 4 subsets, at p values of 0.012, 3.39e-04 and 3.00e-03."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 5A", quote: "In the complete cohort (Figure 5A), patients with low ULBP1 expression (n = 224) exhibited significantly poorer overall survival compared to those with high expression (n = 274; P = 1.01e-09)."}
+  - claim_id: PMC12929413.c13
+    subject: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}}
+    predicate: increases
+    object: {kind: protein, label: ULBP1, id: ENSG00000111981}
+    direction: increase
+    context_id: ctx_nb_panel
+    comparison: {type: two_group, comparator: {kind: other, label: "DMSO-treated neuroblastoma cells", description: "cells treated with DMSO as vehicle before surface staining"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e10]
+    notes: "Surface ULBP1 measured as median fluorescence intensity on live cells in all four neuroblastoma lines."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 6A", quote: "Across all four cell lines, a significant increase in ULBP1 expression was observed following Erastin treatment, indicating a consistent upregulation of ULBP1 in cells undergoing ferroptosis (Figure 6A; Supplementary Figure 5A)."}
+  - claim_id: PMC12929413.c14
+    subject: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "surface expression of other NKG2D ligands"}
+    direction: "null"
+    context_id: ctx_skn_as
+    comparison: {type: two_group, comparator: {kind: other, label: "untreated SK-N-AS cells", description: "SK-N-AS cells carried through the same staining without erastin"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e11]
+    notes: "Covers ULBP2/5/6, ULBP3, ULBP4 and MICA/B stained on SK-N-AS cells; the authors read it as selective induction of ULBP1."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Supplementary Figure 5B", quote: "Consistent with our RNA-seq data, no significant changes in the expression of these ligands were observed, indicating that Erastin-induced ferroptosis selectively upregulates ULBP1 rather than globally enhancing NKG2D ligand expression (Supplementary Figure 5B; Supplementary File 1)."}
+  - claim_id: PMC12929413.c15
+    subject: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}, time: {value: 48, unit: hours}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "NK-92 cell-mediated lysis of neuroblastoma cells"}
+    direction: increase
+    context_id: ctx_nk92_cocult
+    comparison: {type: two_group, comparator: {kind: other, label: "DMSO-pretreated neuroblastoma target cells", description: "target cells pretreated with DMSO before the co-culture"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e12]
+    notes: "Held in KELLY, SK-N-AS and SK-N-FI, including SK-N-FI which was only moderately sensitive in the proliferation and foci assays."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 6B", quote: "Our results demonstrated that Erastin treatment significantly enhanced NK cell-mediated cytotoxicity in all three NB cell lines (Figure 6B)."}
+  - claim_id: PMC12929413.c16
+    subject: {action: treatment, entity: {kind: chemical, label: liproxstatin-1, id: "CHEBI:173097"}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "NK-92 cell-mediated lysis of neuroblastoma cells"}
+    direction: decrease
+    context_id: ctx_nk92_cocult
+    comparison: {type: two_group, comparator: {kind: other, label: "erastin-only pretreated target cells", description: "target cells pretreated with erastin alone before the co-culture"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    conditions:
+      - {role: with, entity: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}, detail: "erastin pretreatment of the target cells"}}
+    backed_by: [e12]
+    notes: "The authors report the enhancement as significantly reduced rather than abolished."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 6B", quote: "However, when the ferroptosis inhibitor Lip-1 was added alongside Erastin, the observed enhancement in NK cell cytotoxicity was significantly reduced (Figure 6B)."}
+  - claim_id: PMC12929413.c17
+    subject: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}, dose: {value: 1, unit: uM}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "primary NK cell-mediated lysis of KELLY cells"}
+    direction: increase
+    context_id: ctx_pnk_cocult
+    comparison: {type: two_group, comparator: {kind: other, label: "untreated KELLY target cells", description: "KELLY cells taken into the co-culture without erastin pretreatment"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e13]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Supplementary Figure 5D", quote: "Consistent with the results obtained using NK-92 cells, Erastin pretreatment of NB cells resulted in a significant increase in primary NK cell-mediated cytotoxicity compared to untreated controls (Supplementary Figure 5D)."}
+  - claim_id: PMC12929413.c18
+    subject: {action: treatment, entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}, dose: {value: 1, unit: uM}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "primary NK cell degranulation by CD107a"}
+    direction: increase
+    context_id: ctx_pnk_cocult
+    comparison: {type: two_group, comparator: {kind: other, label: "untreated KELLY target cells", description: "KELLY cells taken into the co-culture without erastin pretreatment"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e13]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Supplementary Figure 5E", quote: "In addition, Erastin pretreatment significantly increased NK cell degranulation, as measured by surface expression of CD107a, indicating enhanced functional activation of primary NK cells upon engagement with ferroptosis-stressed NB cells (Supplementary Figure 5E)."}
