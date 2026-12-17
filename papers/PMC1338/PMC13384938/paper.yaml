@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13384938"
+kind: "research"
+pmid: "42483202"
+pmcid: "PMC13384938"
+doi: "10.3389/fimmu.2026.1843865"
+title: "Transcriptomic profiling of autoimmune hepatitis identifies TRAT1 as an in vitro negative regulator of NK cell effector functions"
+year: 2026
+journal: "Frontiers in Immunology"
+access_status: "open_access_reuse"  # draft; verify with a4b check-paper --verify-licence
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

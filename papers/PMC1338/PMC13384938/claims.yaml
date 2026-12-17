@@ -1,0 +1,626 @@
+schema_version: "0.4"
+paper_id: PMC13384938
+claims:
+- claim_id: PMC13384938.c01
+  subject:
+    kind: gene_set
+    label: 19 immune-related DEGs
+    defined_as: the 19 immune-related differentially expressed genes shared between the AIH versus PBC and AIH versus CHB comparisons and the InnateDB and ImmPort immune gene lists
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: lymphocyte-mediated immunity
+  direction: present
+  context_id: ctx_aih_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes used as the enrichment background
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e01
+  notes: Gene Ontology analysis of the 19 IRDEGs, with Benjamini-Hochberg adjusted p values; cellular component terms pointed to the T-cell receptor and immunoglobulin complexes and molecular function terms to antigen binding and receptor tyrosine kinase binding.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Gene Ontology (GO) enrichment analysis of these IRDEGs revealed that Biological Process (BP) terms were primarily associated with "production of molecular mediators of immune response," "lymphocyte-mediated immunity," and "immunoglobulin production."
+- claim_id: PMC13384938.c02
+  subject:
+    kind: rna
+    id: ENSG00000163519
+    label: TRAT1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0016264
+    label: autoimmune hepatitis
+  direction: increase
+  context_id: ctx_aih_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: liver tissue from primary biliary cholangitis patients, n = 3
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e02
+  notes: TRAT1 is one of the eight candidate genes left after immunoglobulin and T-cell receptor variable region genes were removed from the 19 IRDEGs; the authors call the three-per-group cohort without healthy liver controls a target prioritisation rather than biomarker validation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: As shown in Figure 2D, these genes exhibited significantly higher relative expression in AIH samples compared to PBC samples (top panels), and ROC analysis indicated their exploratory discriminatory potential for specifically distinguishing AIH from PBC (bottom panels).
+- claim_id: PMC13384938.c03
+  subject:
+    kind: rna
+    id: ENSG00000163519
+    label: TRAT1
+  predicate: predicts
+  object:
+    kind: disease
+    id: MONDO:0016264
+    label: autoimmune hepatitis
+  direction: present
+  context_id: ctx_aih_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: liver tissue from chronic hepatitis B patients, n = 3
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13384938.e02
+  reported_stats:
+    auc: 0.7
+    approximate: true
+  notes: Each of the eight candidate genes, TRAT1 among them, exceeded an AUC of 0.7 for separating AIH from CHB; bootstrap confidence intervals are in Supplementary Table 1 and the authors present the ROC analysis as exploratory target prioritisation only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Similarly, comparisons between AIH and CHB (Figure 2E) demonstrated consistent upregulation of these markers in AIH (top panels), with each gene achieving a calculated area under the curve (AUC) exceeding 0.7 (bottom panels; the bootstrap-estimated 95% confidence intervals are detailed in Supplementary Table 1).
+- claim_id: PMC13384938.c04
+  subject:
+    kind: gene_set
+    label: WGCNA blue module
+    defined_as: genes of the WGCNA blue co-expression module built from the public murine ConA hepatitis dataset GSE45413
+  predicate: differs_between
+  object:
+    kind: other
+    label: ConA-induced hepatitis status at 24 hours
+    description: treatment status trait in the murine concanavalin A hepatitis series, model versus control
+  direction: increase
+  context_id: ctx_mouse_public
+  comparison:
+    type: two_group
+    comparator:
+      label: control mice in the same series
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e03
+  notes: Five modules were found by WGCNA and the blue module correlated most strongly with the 24-hour hepatitis phenotype; intersecting this module with the murine liver DEGs and the murine orthologs of the 19 human IRDEGs left Trat1 as the prioritised candidate (Figure 3C). Correlation coefficients and p values are printed in the panel only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: The blue module exhibited the strongest positive correlation with the ConA-induced hepatitis phenotype at 24 hours (Figure 3B; Supplementary Table 3).
+- claim_id: PMC13384938.c05
+  subject:
+    kind: measured_outcome
+    label: CIBERSORT-estimated activated NK cell fraction
+  predicate: differs_between
+  object:
+    kind: other
+    label: liver tissue from ConA-treated mice at 24 hours
+    description: concanavalin A-treated samples of the public murine series GSE45413
+  direction: not_stated
+  context_id: ctx_mouse_public
+  comparison:
+    type: two_group
+    comparator:
+      label: control samples of the same series
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13384938.e04
+  notes: Macrophages, naive B cells, Th1 cells, gamma delta T cells and neutrophils also differed; the text gives no direction for the activated NK fraction and the authors stress these are inferred proportions, not absolute quantification.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Furthermore, CIBERSORT-based deconvolution suggested differences in the estimated proportions of several immune-cell populations, including macrophages, activated NK cells, naïve B cells, Th1 cells, γδ T cells, and neutrophils, between ConA-treated and control samples at 24 h (Figure 3D).
+- claim_id: PMC13384938.c06
+  subject:
+    kind: rna
+    id: ENSG00000163519
+    label: TRAT1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_pbmc_sc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e05
+  notes: In the public PBMC single-cell dataset TRAT1 transcripts sat mainly in T cells and NK cells and were lower in monocytes, B cells and dendritic cells. With one AIH and one control sample the authors read this descriptively, without inferential testing. The same panel set reports NK cells as the compartment differing most between the two samples (Figure 3E).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F
+    quote: TRAT1 transcripts were detectable predominantly in lymphoid populations, including T cells and NK cells, whereas comparatively lower expression was observed in monocytes, B cells, and DCs (Figure 3F).
+- claim_id: PMC13384938.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: concanavalin A
+      description: single intravenous dose of 20 mg/kg concanavalin A, analysed 24 hours later
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: serum ALT and AST activity
+    unit: U/L
+  direction: increase
+  context_id: ctx_mouse_cona
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS vehicle-injected mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e06
+  notes: H&E sections in the same figure showed inflammatory infiltration and focal necrosis around portal and centrilobular tracks, against preserved architecture in vehicle controls.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Consistently, serological assessments revealed elevations in both serum ALT and AST levels in the ConA group, confirming acute hepatocyte injury (Figure 4B).
+- claim_id: PMC13384938.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: concanavalin A
+      description: single intravenous dose of 20 mg/kg concanavalin A, analysed 24 hours later
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: hepatic NK and cytotoxic T cell frequency
+  direction: increase
+  context_id: ctx_mouse_cona
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS vehicle-injected mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e07
+  notes: Helper T cells fell in the same gating; NK cells were defined as CD45+CD3-NK1.1+CD49b+ and the authors call them an NK-cell-enriched population.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Utilizing a gating strategy designed to separate these specific lymphocyte subsets, we observed elevations in the estimated relative frequencies of hepatic cytotoxic T cells (Tc) and natural killer (NK) cells, along with a drop in helper T cells (Th), within the total intrahepatic lymphocyte pool following ConA administration (Figure 4C).
+- claim_id: PMC13384938.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: concanavalin A
+      description: single intravenous dose of 20 mg/kg concanavalin A, analysed 24 hours later
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000030775
+    label: Trat1
+  direction: increase
+  context_id: ctx_mouse_cona
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS vehicle-injected mice
+  conditions:
+  - role: only_in
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e08
+  notes: qRT-PCR on FACS-sorted hepatic subsets; the rise in helper and cytotoxic T cells was a non-significant upward trend, so the elevation was restricted to the NK-cell-enriched population. A preliminary CYP2D6 plasmid chronic injury model showed the same NK-restricted rise (Supplementary Figure 1).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Subsequently, fluorescence-activated cell sorting (FACS) combined with qPCR analysis on these isolated subpopulations revealed that while Trat1 expression displayed a non-significant upward trend in Th and Tc cell compartments, its expression was elevated in sorted hepatic NK-cell-enriched populations during the acute injury phase (Figure 4D).
+- claim_id: PMC13384938.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HepG2 co-culture
+      description: co-culture of NK cells with human HepG2 hepatoma target cells at an effector-to-target ratio of 5:1
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000163519
+    label: TRAT1
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 12
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e09
+  - PMC13384938.e10
+  notes: The induction peaked at 6 hours in both NK92-MI cells and enriched primary human NK cells over the 12-hour time course.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Monitoring the transcriptional kinetics over a 12-hour timeline revealed that TRAT1 mRNA levels were progressively induced upon sustained target-cell engagement, peaking synchronously at 6 hours post-co-culture in both NK92-MI and primary human NK cells (Figure 5A).
+- claim_id: PMC13384938.c11
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: killing of HepG2 target cells
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: time_course
+    comparator:
+      label: negative control siRNA
+    time:
+      min: 3
+      max: 12
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e11
+  notes: Two-way ANOVA with Bonferroni correction across 3, 6 and 12 hours; knockdown efficiency was confirmed by qRT-PCR at 48 h (Figure 5C).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Standard lactate dehydrogenase (LDH) release assays demonstrated that TRAT1 knockdown increased HepG2 cytotoxicity in both NK92-MI cells and primary human NK cells across the measured time points (Figure 5B).
+- claim_id: PMC13384938.c12
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: killing of HepG2 target cells
+  direction: increase
+  context_id: ctx_hsnk
+  comparison:
+    type: time_course
+    comparator:
+      label: negative control siRNA
+    time:
+      min: 3
+      max: 12
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e12
+  notes: The primary human NK cell arm was run to see whether the direction of the cytotoxicity phenotype held outside the cell line; later phenotypic and signalling work was done in NK92-MI cells only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Standard lactate dehydrogenase (LDH) release assays demonstrated that TRAT1 knockdown increased HepG2 cytotoxicity in both NK92-MI cells and primary human NK cells across the measured time points (Figure 5B).
+- claim_id: PMC13384938.c13
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of divided NK cells
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: negative control siRNA
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Cell proliferation was assessed by Carboxyfluorescein succinimidyl ester (CFSE) labeling; we observed that NK92-MI cells treated with si-TRAT1 exhibited significantly increased percent divided compared to the negative control (NC) group after 48 hours of spontaneous growth.
+- claim_id: PMC13384938.c14
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: intracellular IFN-gamma, TNF-alpha, granzyme B and perforin
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: negative control siRNA
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:37537
+        label: phorbol 13-acetate 12-myristate
+      detail: 10 ng/ml PMA with 1 ug/ml ionomycin for 6 hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e14
+  notes: The figure legend separates the readouts, granzyme B and TNF-alpha rising in both positive fraction and MFI, IFN-gamma only in the positive fraction and perforin only in MFI.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: After stimulation with PMA/Ionomycin for 6 hours, NK cells with TRAT1 KD exhibited significantly elevated intracellular levels of IFN-γ, TNF-α, GZMB, and perforin.
+- claim_id: PMC13384938.c15
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000189430
+    label: NCR1
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: negative control siRNA
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e15
+  notes: Surface staining of activated NK92-MI cells; NCR2 (NKp44) rose in the same way, while NCR3 (NKp30) was largely unaffected.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: Specifically, the surface expression of NCR1 (NKp46) and NCR2 (NKp44) was upregulated in activated NK cells upon TRAT1 KD, as primarily evidenced by the increased mean fluorescence intensity (MFI) alongside an elevated frequency of positive cells.
+- claim_id: PMC13384938.c16
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000213809
+    label: KLRK1
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: negative control siRNA
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e15
+  notes: NKG2D fell in both MFI and positive cell percentage, the opposite direction to the natural cytotoxicity receptors in the same panel; the authors say the mechanism is unclear.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: In contrast, NKG2D exhibited an opposite regulatory pattern, showing reduced expression (demonstrated by a marked decrease in MFI and positive cell percentage) after TRAT1 KD (Figure 5F).
+- claim_id: PMC13384938.c17
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: calcium influx in NK cells
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: time_course
+    comparator:
+      label: control NK92-MI cells
+    time:
+      label: over the recorded calcium trace
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e16
+  notes: The figure legend calls the increase significant but also states that no inferential statistical analysis was applied to the representative traces shown in Figure 6.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: TRAT1- KD NK cells showed increased Ca²+influx following stimulation with PMA/Ionomycin (Figure 6A).
+- claim_id: PMC13384938.c18
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000197943
+    label: PLCG2
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: dose_response
+    comparator:
+      label: control NK92-MI cells
+    dose:
+      min: 0
+      max: 100
+      unit: ng/ml
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e17
+  notes: Representative immunoblots over a PMA/ionomycin dose range, with no inferential statistics applied.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: Consistent with this observation, phosphorylation of PLCγ2 (p-PLCγ2), a key mediator of calcium signaling, was also increased in the absence of TRAT1 (Figure 6B).
+- claim_id: PMC13384938.c19
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000112062
+    label: MAPK14
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: time_course
+    comparator:
+      label: control NK92-MI cells
+    time:
+      min: 0
+      max: 30
+      unit: minutes
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13384938.e18
+  notes: ERK1/2 phosphorylation rose in the same blots; the panel shows representative immunoblots from three independent experiments with no inferential statistics.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: Further analysis of downstream signaling pathways revealed markedly increased phosphorylation of ERK1/2 and p38 in activated TRAT1- KD NK cells (Figure 6C), both kinases essential for NK cell activation and cytotoxicity.
+- claim_id: PMC13384938.c20
+  subject:
+    kind: gene
+    id: ENSG00000163519
+    label: TRAT1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell effector function in vitro
+  direction: decrease
+  context_id: ctx_nk92
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  significance: not_tested
+  backed_by:
+  - PMC13384938.e11
+  - PMC13384938.e16
+  - PMC13384938.e18
+  supported_by_claims:
+  - PMC13384938.c11
+  - PMC13384938.c13
+  - PMC13384938.c14
+  - PMC13384938.c17
+  - PMC13384938.c19
+  notes: The authors read the knockdown phenotype as TRAT1 acting as a candidate brake on NK effector function through calcium flux and MAPK activation, and restrict the conclusion to the in vitro setting.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: These results suggest that TRAT1 knockdown is associated with enhanced calcium flux and MAPK activation in NK92-MI cells, supporting its role as a candidate negative modulator of NK-cell effector function in vitro.
