@@ -1,0 +1,524 @@
+schema_version: '0.4'
+paper_id: PMC13125121
+claims:
+- claim_id: PMC13125121.c01
+  subject:
+    kind: variant
+    label: CD160 rs9728526 G allele
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of gastric cancer patients
+  direction: decrease
+  context_id: ctx_shanghai
+  comparison:
+    type: survival
+    adjusted_for:
+    - kind: other
+      label: patient age at gastric cancer diagnosis
+      description: patient age in years at gastric cancer diagnosis, a Cox model covariate
+    - kind: other
+      label: sex
+      description: patient sex, a Cox model covariate
+    - kind: other
+      label: smoking status
+      description: never, current or former smoker, a Cox model covariate
+    - kind: other
+      label: drinking status
+      description: drinker or non-drinker, a Cox model covariate
+    - kind: other
+      label: TNM stage
+      description: pathological tumour-node-metastasis stage I to III, a Cox model covariate
+    - kind: other
+      label: chemotherapy
+      description: whether the patient received chemotherapy, a Cox model covariate
+    - kind: other
+      label: radiotherapy
+      description: whether the patient received radiotherapy, a Cox model covariate
+    - kind: other
+      label: principal components 7 and 8
+      description: genetic ancestry principal components 7 and 8, Cox model covariates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e01
+  reported_stats:
+    p_value: 0.006
+    ci:
+      low: 1.05
+      high: 1.29
+      level: 95
+  magnitude: adjusted hazard ratio 1.16 per G allele
+  notes: From the multivariable stepwise Cox model in the Shanghai discovery cohort under an additive model; a hazard ratio above one means worse overall survival. The variant came through a screen of 12,476 SNPs in 151 NK-cell-related genes, filtered at adjusted p of 0.05 or less with a Bayesian false discovery probability of 0.80 or less, then replicated in Jiangsu. In the same model age at diagnosis, TNM stage and chemotherapy were independently associated with survival.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: As shown in Table 1, the three SNPs mentioned above were independently associated with OS in GC following a stepwise analysis (P = 0.006, P = 0.033, and P = 0.028, respectively).
+- claim_id: PMC13125121.c02
+  subject:
+    kind: variant
+    label: MERTK rs114788905 A allele
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of gastric cancer patients
+  direction: increase
+  context_id: ctx_shanghai
+  comparison:
+    type: survival
+    adjusted_for:
+    - kind: other
+      label: patient age at gastric cancer diagnosis
+      description: patient age in years at gastric cancer diagnosis, a Cox model covariate
+    - kind: other
+      label: sex
+      description: patient sex, a Cox model covariate
+    - kind: other
+      label: smoking status
+      description: never, current or former smoker, a Cox model covariate
+    - kind: other
+      label: drinking status
+      description: drinker or non-drinker, a Cox model covariate
+    - kind: other
+      label: TNM stage
+      description: pathological tumour-node-metastasis stage I to III, a Cox model covariate
+    - kind: other
+      label: chemotherapy
+      description: whether the patient received chemotherapy, a Cox model covariate
+    - kind: other
+      label: radiotherapy
+      description: whether the patient received radiotherapy, a Cox model covariate
+    - kind: other
+      label: principal components 7 and 8
+      description: genetic ancestry principal components 7 and 8, Cox model covariates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e01
+  reported_stats:
+    p_value: 0.033
+    ci:
+      low: 0.81
+      high: 0.99
+      level: 95
+  magnitude: adjusted hazard ratio 0.89 per A allele
+  notes: Hazard ratio below one, so the A allele tracks with better survival. The additive model gave a trend p of 0.014 and longer five- and ten-year restricted mean survival time, and the recessive model agreed (Table 3).
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: As shown in Table 1, the three SNPs mentioned above were independently associated with OS in GC following a stepwise analysis (P = 0.006, P = 0.033, and P = 0.028, respectively).
+- claim_id: PMC13125121.c03
+  subject:
+    kind: variant
+    label: IL15 rs140007893 A allele
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of gastric cancer patients
+  direction: increase
+  context_id: ctx_shanghai
+  comparison:
+    type: survival
+    adjusted_for:
+    - kind: other
+      label: patient age at gastric cancer diagnosis
+      description: patient age in years at gastric cancer diagnosis, a Cox model covariate
+    - kind: other
+      label: sex
+      description: patient sex, a Cox model covariate
+    - kind: other
+      label: smoking status
+      description: never, current or former smoker, a Cox model covariate
+    - kind: other
+      label: drinking status
+      description: drinker or non-drinker, a Cox model covariate
+    - kind: other
+      label: TNM stage
+      description: pathological tumour-node-metastasis stage I to III, a Cox model covariate
+    - kind: other
+      label: chemotherapy
+      description: whether the patient received chemotherapy, a Cox model covariate
+    - kind: other
+      label: radiotherapy
+      description: whether the patient received radiotherapy, a Cox model covariate
+    - kind: other
+      label: principal components 7 and 8
+      description: genetic ancestry principal components 7 and 8, Cox model covariates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e01
+  reported_stats:
+    p_value: 0.028
+    ci:
+      low: 0.62
+      high: 0.97
+      level: 95
+  magnitude: adjusted hazard ratio 0.77 per A allele
+  notes: The rarest of the three, with an effect allele frequency of 0.06 and only eight homozygotes in 2,211 patients, so the estimate rests largely on heterozygotes. Additive trend p was 0.019 and the dominant model agreed.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: As shown in Table 1, the three SNPs mentioned above were independently associated with OS in GC following a stepwise analysis (P = 0.006, P = 0.033, and P = 0.028, respectively).
+- claim_id: PMC13125121.c04
+  subject:
+    kind: variant
+    label: CD160 rs9728526 G allele
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of gastric cancer patients
+  direction: decrease
+  context_id: ctx_jiangsu
+  comparison:
+    type: survival
+    adjusted_for:
+    - kind: other
+      label: patient age at gastric cancer diagnosis
+      description: patient age in years at gastric cancer diagnosis, a Cox model covariate
+    - kind: other
+      label: sex
+      description: patient sex, a Cox model covariate
+    - kind: other
+      label: TNM stage
+      description: pathological tumour-node-metastasis stage I to III, a Cox model covariate
+    - kind: other
+      label: tumour location
+      description: non-cardia against cardia tumour location, a Cox model covariate
+    - kind: other
+      label: chemotherapy or radiotherapy
+      description: whether the patient received chemotherapy or radiotherapy, a Cox model covariate
+    - kind: other
+      label: top ten principal components
+      description: the top ten genetic ancestry principal components, Cox model covariates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e02
+  reported_stats:
+    p_value: 0.031
+    ci:
+      low: 1.01
+      high: 1.33
+      level: 95
+  magnitude: hazard ratio 1.16 in Jiangsu; 1.17 (95% CI 1.08 to 1.28) in the fixed-effects meta-analysis of 3,260 patients
+  notes: The independent validation cohort. The other two SNPs replicated too, MERTK rs114788905 at hazard ratio 0.83 and p 0.005 and IL15 rs140007893 at 0.73 and p 0.033, and the meta-analysis found no heterogeneity for any of the three, with Cochran Q p above 0.49 and I-squared of zero.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: These significant SNPs were subsequently replicated in the Jiangsu cohort, with three SNPs in three genes remaining significant (i.e., CD160 rs9728526 A>G, MERTK rs114788905 G>A, and IL15 rs140007893 T>A) (Padj ≤ 0.05).
+- claim_id: PMC13125121.c05
+  subject:
+    kind: measured_outcome
+    label: number of unfavourable genotypes across the three SNPs
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of gastric cancer patients
+  direction: decrease
+  context_id: ctx_shanghai
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e03
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Unfavourable genotypes were rs9728526 AG+GG, rs114788905 GG+GA and rs140007893 TT, counted into a score of 0 to 3. Higher scores went with shorter five- and ten-year restricted mean survival time, all p below 0.05, and the dichotomised 2-3 group fared worse than the 0-1 group. The value recorded is the trend p. A stratified analysis found the gap in most subgroups, and the interaction with TNM stage was significant at p 0.047.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2, Table 3
+    quote: As shown in Table 3, a higher NUG score was associated with worse OS (Ptrend < 0.001) and shorter five- and ten-year RMST (all P < 0.05).
+- claim_id: PMC13125121.c06
+  subject:
+    kind: variant
+    label: CD160 rs9728526 G allele
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    id: ENSG00000117281
+    label: CD160
+  direction: increase
+  context_id: ctx_gtex
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e05
+  reported_stats:
+    p_value: 7.5e-05
+  magnitude: p = 7.5e-5 in whole blood, 0.020 in normal stomach and 1.7e-6 in normal oesophageal mucosa
+  notes: GTEx expression quantitative trait locus data, with the value recorded for whole blood. The eQTLGen meta-analysis agreed for whole blood. The same allele raised CD160 in CD8+ T cells and memory CD4+ and memory T cells in single-cell data (Supplementary Table 8), while 1000 Genomes data showed no genotype-expression association for any of the three SNPs.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, Figure 3B, Figure 3C
+    quote: Data from the GTEx project indicated that the CD160 rs9728526 G allele was significantly associated with higher mRNA expression levels of CD160 in whole blood (P = 7.5e-5, Figure 3A), normal stomach tissues (P = 0.020, Figure 3B), and normal esophageal mucosa tissues (P = 1.7e-6, Figure 3C), whereas the MERTK rs114788905 A allele showed no significant correlation (Supplementary Figures 8A–C).
+- claim_id: PMC13125121.c07
+  subject:
+    kind: variant
+    label: MERTK rs114788905 A allele
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    id: ENSG00000153208
+    label: MERTK
+  direction: increase
+  context_id: ctx_scgate
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e06
+  reported_stats:
+    p_value: 0.016
+  notes: Single-cell eQTL in gastric dendritic cells from the scGaTE platform, 203 donors. Across immune cell types the same allele went the other way in memory Th1, memory Th2, naive CD4+ T and naive regulatory T cells (Supplementary Table 8), so the direction is cell-type-specific; the authors make that tissue and cell specificity part of their argument.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Moreover, available and significant sc-eQTL data from the scGaTE platform showed that the MERTK rs114788905 A allele was associated with higher mRNA expression levels of MERTK in gastric DCs (P = 0.016, Figure 3D).
+- claim_id: PMC13125121.c08
+  subject:
+    kind: variant
+    label: IL15 rs140007893 A allele
+  predicate: negatively_associated_with
+  object:
+    kind: rna
+    id: ENSG00000164136
+    label: IL15
+  direction: decrease
+  context_id: ctx_scgate
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e06
+  reported_stats:
+    p_value: 0.012
+  notes: In gastric stalk-like endothelial cells. The same allele went the opposite way in gastric inflammatory fibroblasts, higher IL15 at p 0.039, and lowered IL15 in memory regulatory T cells and several monocyte types. The two directions sit in one figure, so neither stands for the allele as a whole.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E, Figure 3F
+    quote: The IL15 rs140007893 A allele was associated with lower mRNA expression levels of IL15 in gastric stalk-like endothelial cells (P = 0.012, Figure 3E), while it was also associated with higher mRNA expression levels of IL15 in gastric inflammatory fibroblasts (P = 0.039, Figure 3F).
+- claim_id: PMC13125121.c09
+  subject:
+    kind: rna
+    id: ENSG00000164136
+    label: IL15
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005036
+    label: gastric adenocarcinoma
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent normal gastric tissue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e07
+  notes: Unpaired tests in both TCGA and Xena data. The paired test on the same TCGA data found no difference, which the authors attribute to the smaller paired sample; both results are in the figure. For the other two genes the picture was mixed, with no paired-test difference and, in Xena only, CD160 up and MERTK down.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4G, Figure 4H, Figure 4I
+    quote: Additionally, the paired test indicated no significant difference in IL15 mRNA expression levels between GC and adjacent normal tissues, while unpaired tests demonstrated elevated IL15 expression in GC based on TCGA and Xena data (Figures 4G–I).
+- claim_id: PMC13125121.c10
+  subject:
+    kind: rna
+    id: ENSG00000164136
+    label: IL15
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of gastric cancer patients
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: survival
+    comparator:
+      label: tumours with low IL15 expression
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e08
+  notes: KM Plotter analysis of gastric cancer stratified by expression. This runs the same way as the IL15 variant result, where the survival-favourable A allele lowered IL15 in some cell types and raised it in others, which the authors do not reconcile.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4L
+    quote: Moreover, KM Plotter analysis showed that the mRNA expression levels of CD160 and MERTK was not associated with OS in GC, while high mRNA expression levels of IL15 were associated with favorable OS in GC (Figures 4J-L).
+- claim_id: PMC13125121.c11
+  subject:
+    kind: rna
+    id: ENSG00000117281
+    label: CD160
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of gastric cancer patients
+  direction: 'null'
+  context_id: ctx_tcga
+  comparison:
+    type: survival
+    comparator:
+      label: tumours with low CD160 expression
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e08
+  notes: MERTK expression was likewise unassociated with survival. So for two of the three genes the variant predicted survival while the gene's own expression level did not.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4J, Figure 4K
+    quote: Moreover, KM Plotter analysis showed that the mRNA expression levels of CD160 and MERTK was not associated with OS in GC, while high mRNA expression levels of IL15 were associated with favorable OS in GC (Figures 4J-L).
+- claim_id: PMC13125121.c12
+  subject:
+    kind: measured_outcome
+    label: stromal, immune and ESTIMATE scores of the tumour
+  predicate: differs_between
+  object:
+    kind: other
+    label: gastric tumours with high CD160 expression
+    description: stomach adenocarcinoma samples in the CD160 high-expression group, split against the low-expression group at the median
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      label: gastric tumours with low CD160 expression
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e09
+  notes: Wilcoxon rank-sum tests on ESTIMATE scores. MERTK and IL15 showed the same pattern in the neighbouring panels. The authors read the set as high expression of all three marking an active immune microenvironment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A, Figure 5B, Figure 5C
+    quote: We found that the stromal, immune, and ESTIMATE scores were significantly higher in the CD160 high-expression group compared to the low-expression group (Figure 5A).
+- claim_id: PMC13125121.c13
+  subject:
+    kind: rna
+    id: ENSG00000153208
+    label: MERTK
+  predicate: positively_associated_with
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e10
+  notes: Spearman correlation against single-sample gene set enrichment infiltration scores in 408 TCGA stomach adenocarcinoma tumours, validated in TISIDB. IL15 behaved the same way, and the NK enrichment score was higher in the high-expression groups of both genes (Fig. 5E, 5F). MERTK expression also tracked with activated and immature dendritic cell infiltration, which follows the single-cell eQTL finding in gastric dendritic cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D, Figure 5E, Figure 5F
+    quote: Both MERTK and IL15 expression were positively correlated with NK cell infiltration, which was validated by data from the TISIDB database (Supplementary Figures 13H and 13I).
+- claim_id: PMC13125121.c14
+  subject:
+    kind: cell_type
+    id: CL:0000938
+    label: CD16-negative, CD56-bright natural killer cell, human
+  predicate: negatively_associated_with
+  object:
+    kind: rna
+    id: ENSG00000117281
+    label: CD160
+  direction: decrease
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13125121.e10
+  notes: 'The one negative NK correlation in the panel, and the odd one out: total NK cell infiltration showed no correlation with CD160 in either this analysis or TISIDB, and the NK enrichment score did not differ between CD160 high and low groups. Spearman correlation on infiltration scores in 408 tumours.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Notably, CD160 expression was significantly negatively correlated with CD56bright NK cell infiltration (Figure 5D).
+- claim_id: PMC13125121.c15
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: Cox prognostic model with the three NK-pathway SNPs added
+  task:
+    label: prediction of overall survival in gastric cancer
+  comparison_outcome: outperforms
+  comparator:
+    kind: method
+    label: the same clinical Cox model without the three SNPs
+  metrics:
+  - name: C-index
+    higher_is_better: true
+    method_value: 0.782
+  - name: 10-year net reclassification improvement
+    higher_is_better: true
+    delta: 0.033
+  - name: 10-year integrated discrimination improvement
+    higher_is_better: true
+    delta: 0.007
+  significance: significant
+  evaluation_split: authors_own_data
+  context_id: ctx_shanghai
+  backed_by:
+  - PMC13125121.e04
+  notes: 'C-index rose from 0.779 to 0.782 at p 0.025 in the Shanghai cohort, the same data the SNPs were selected in, so this is not an external validation. The gains are small, and the authors say so: the three-SNP 5-year AUC of 0.541 sits below chemotherapy at 0.577, age at 0.586 and TNM stage at 0.780, the time-dependent AUC improved only at months 96 and 120, and they conclude a wider polygenic score would be needed.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 4, Supplementary Table 5
+    quote: Additionally, after incorporating the three independent SNPs into the prognostic model, OS prediction was significantly enhanced, with the C-index increasing from 0.779 to 0.782 (P = 0.025).
