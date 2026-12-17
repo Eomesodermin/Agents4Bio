@@ -1,0 +1,372 @@
+schema_version: '0.4'
+paper_id: PMC13556296
+claims:
+- claim_id: PMC13556296.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: freeze-dried blueberry powder
+      description: two daily packets of freeze-dried blueberry powder equivalent to about 50 g of fresh blueberries with 1610 mg phenolics and 565 mg anthocyanins per day
+    dose:
+      value: 50
+      unit: g per day
+    time:
+      value: 12
+      unit: weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: regulatory T cell percentage of CD4 T cells
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: energy-matched placebo powder without phenolics or anthocyanins
+    adjusted_for:
+    - kind: phenotype
+      label: age
+      id: EFO:0000246
+    - kind: other
+      label: sex
+      description: participant sex recorded at baseline
+    - kind: measured_outcome
+      label: body mass index
+      id: "EFO:0004340"
+  significance: not_significant
+  reported_stats:
+    p_value: 0.68
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13556296.e01
+  magnitude: blueberry 5.3% to 3.2%, placebo 6.1% to 3.6%
+  notes: Co-primary outcome. The p-value given is the group-by-time interaction from the linear mixed-effects model; the group effect was p = 0.91.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: In the ITT analysis, no significant between-group differences were observed for regulatory T-cell phenotypes (Table 2).
+- claim_id: PMC13556296.c02
+  subject:
+    kind: cell_type
+    label: regulatory T cell
+    id: CL:0000815
+  predicate: differs_between
+  object:
+    kind: other
+    label: the end of the 12-week study period
+    description: the endpoint visit compared with baseline pooled across the blueberry and placebo arms
+  direction: decrease
+  context_id: ctx_trial
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 12
+      unit: weeks
+  significance: significant
+  reported_stats:
+    p_value: 0.01
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13556296.e01
+  notes: Time effect common to both arms, not an intervention effect; the authors report the same time effect for the CD45RA-negative effector regulatory subset.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: A significant time effect was observed (p = 0.01), but there was no group effect (p = 0.91) or interaction effect (p = 0.68).
+- claim_id: PMC13556296.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: freeze-dried blueberry powder
+      description: two daily packets of freeze-dried blueberry powder equivalent to about 50 g of fresh blueberries with 1610 mg phenolics and 565 mg anthocyanins per day
+    dose:
+      value: 50
+      unit: g per day
+    time:
+      value: 12
+      unit: weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell interferon-gamma release functional activity
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: energy-matched placebo powder without phenolics or anthocyanins
+    adjusted_for:
+    - kind: phenotype
+      label: age
+      id: EFO:0000246
+    - kind: other
+      label: sex
+      description: participant sex recorded at baseline
+    - kind: measured_outcome
+      label: body mass index
+      id: "EFO:0004340"
+  significance: not_significant
+  reported_stats:
+    p_value: 0.06
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13556296.e02
+  magnitude: beta 0.61
+  notes: Co-primary outcome, measured by whole-blood NK VUE interferon-gamma ELISA. The authors report no significant blueberry effect (p = 0.81) and describe the intervention estimate as favouring blueberry without reaching significance; they also report no significant within-group change over time.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: No statistically significant effect of blueberry intervention on NK cell functional activity was observed (p = 0.81). Effect estimates from the primary model suggested higher NK functional activity in the blueberry group, although the blueberry-versus-placebo intervention effect did not reach statistical significance (β = 0.61; p = 0.06).
+- claim_id: PMC13556296.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: freeze-dried blueberry powder
+      description: two daily packets of freeze-dried blueberry powder equivalent to about 50 g of fresh blueberries with 1610 mg phenolics and 565 mg anthocyanins per day
+    dose:
+      value: 50
+      unit: g per day
+    time:
+      value: 12
+      unit: weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CD3-CD16+CD56+ NK cell percentage of lymphocytes
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: energy-matched placebo powder without phenolics or anthocyanins
+    adjusted_for:
+    - kind: phenotype
+      label: age
+      id: EFO:0000246
+    - kind: other
+      label: sex
+      description: participant sex recorded at baseline
+    - kind: measured_outcome
+      label: body mass index
+      id: "EFO:0004340"
+  significance: not_significant
+  reported_stats:
+    p_value: 0.67
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13556296.e01
+  magnitude: blueberry 11.4% to 10.8%, placebo 8.9% to 10.4%
+  notes: Group-by-time interaction for the NK cell row of Table 2; a time effect across both arms was reported at p = 0.02.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: No statistically significant between-group differences were observed in the phenotype of immune cells over time (Table 2).
+- claim_id: PMC13556296.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: freeze-dried blueberry powder
+      description: two daily packets of freeze-dried blueberry powder equivalent to about 50 g of fresh blueberries with 1610 mg phenolics and 565 mg anthocyanins per day
+    dose:
+      value: 50
+      unit: g per day
+    time:
+      value: 12
+      unit: weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: circulating CRP, IL-6, TNF-alpha and IL-1beta
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: energy-matched placebo powder without phenolics or anthocyanins
+    adjusted_for:
+    - kind: phenotype
+      label: age
+      id: EFO:0000246
+    - kind: other
+      label: sex
+      description: participant sex recorded at baseline
+    - kind: measured_outcome
+      label: body mass index
+      id: "EFO:0004340"
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13556296.e03
+  notes: Grouped null across the circulating inflammatory biomarkers of Table 3; interaction p-values ranged from 0.60 to 0.98, with E-selectin, eotaxin and RANTES also unchanged.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: No statistically significant between-group differences were observed in any of the circulating inflammatory biomarkers (Table 3) or ex vivo stimulated cytokine responses analyzed (Supplementary Table S7).
+- claim_id: PMC13556296.c06
+  subject:
+    kind: measured_outcome
+    label: change in NK cell interferon-gamma functional activity
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: total body fat percentage
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: blueberry or placebo group assignment
+      description: randomised allocation to blueberry powder or to the energy-matched placebo powder
+  significance: significant
+  reported_stats:
+    p_value: 0.007
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13556296.e04
+  notes: Post hoc linear regression; body fat percentage was also associated with NK cell function at baseline (p = 0.02). In a separate interaction model the association was borderline (beta 0.17, 95% CI -0.02 to 0.35, p = 0.08).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table S8
+    quote: In the body-fat-adjusted sensitivity model, total body fat percentage was associated with NK-cell function at baseline (p = 0.02) and with its change over time (p = 0.007) (Supplementary Table S8).
+- claim_id: PMC13556296.c07
+  subject:
+    kind: measured_outcome
+    label: body mass index
+    id: "EFO:0004340"
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: change in NK cell interferon-gamma functional activity
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: continuous
+    adjusted_for:
+    - kind: other
+      label: blueberry or placebo group assignment
+      description: randomised allocation to blueberry powder or to the energy-matched placebo powder
+  significance: not_significant
+  reported_stats:
+    p_value: 0.49
+    ci:
+      low: -0.21
+      high: 0.42
+      level: 95
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13556296.e04
+  magnitude: beta 0.11
+  notes: The authors note this model explained 4% of the variance and was not significant overall (R2 = 0.04, p = 0.41).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table S8
+    quote: 'In contrast, BMI was not associated with changes in NK cell function in a comparable model adjusted for treatment group (β = 0.11, 95% CI: −0.21 to 0.42; p = 0.49), and no group effect was observed.'
+- claim_id: PMC13556296.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: freeze-dried blueberry powder
+      description: two daily packets of freeze-dried blueberry powder equivalent to about 50 g of fresh blueberries with 1610 mg phenolics and 565 mg anthocyanins per day
+    dose:
+      value: 50
+      unit: g per day
+    time:
+      value: 12
+      unit: weeks
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell interferon-gamma release functional activity
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: energy-matched placebo powder without phenolics or anthocyanins
+    adjusted_for:
+    - kind: measured_outcome
+      label: total body fat percentage
+    - kind: phenotype
+      label: age
+      id: EFO:0000246
+    - kind: other
+      label: sex
+      description: participant sex recorded at baseline
+    - kind: measured_outcome
+      label: body mass index
+      id: "EFO:0004340"
+  significance: not_significant
+  reported_stats:
+    p_value: 0.21
+    ci:
+      low: -0.73
+      high: 3.17
+      level: 95
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13556296.e04
+  magnitude: beta 1.22
+  notes: Body-fat-adjusted sensitivity model, reported separately from the primary unadjusted estimate in claim PMC13556296.c03.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table S8
+    quote: 'The adjusted blueberry-versus-placebo intervention effect remained non-significant (β = 1.22, 95% CI: −0.73 to 3.17; p = 0.21).'
+- claim_id: PMC13556296.c09
+  subject:
+    kind: measured_outcome
+    label: respiratory episode duration and mean ILISI severity
+  predicate: differs_between
+  object:
+    kind: other
+    label: the placebo arm
+    description: participants receiving the energy-matched placebo powder without phenolics or anthocyanins
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: the blueberry arm
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13556296.e05
+  magnitude: median episode duration 4 days placebo versus 2.6 days blueberry
+  notes: 'Exploratory and explicitly descriptive: 13 episodes in total (7 blueberry, 6 placebo) and the authors state that no statistical inference was performed because of the small number of episodes.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: As illustrated in Figure 3, episodes in the placebo group were reported as longer in duration and with higher mean ILISI, whereas episodes in the blueberry group were classified as lower severity and shorter in duration.

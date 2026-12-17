@@ -1,0 +1,126 @@
+schema_version: '0.4'
+paper_id: PMC13556296
+models: []
+contexts:
+- context_id: ctx_trial
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: 50-70 years
+  strain_or_population: middle-aged and older adults with overweight or obesity (BMI 25-32) on a low-polyphenol diet
+  disease_state:
+    kind: disease
+    id: MONDO:0011122
+    label: obesity disorder
+experiments:
+- experiment_id: PMC13556296.e01
+  locator: Table 2
+  assay: OBI:0000916
+  design: randomised_controlled_trial
+  context_id: ctx_trial
+  reported_n: 45
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: freeze-dried blueberry powder
+      description: two daily packets of freeze-dried blueberry powder equivalent to about 50 g of fresh blueberries with 1610 mg phenolics and 565 mg anthocyanins per day
+    dose:
+      value: 50
+      unit: g per day
+    time:
+      value: 12
+      unit: weeks
+    delivery:
+      mode: systemic
+- experiment_id: PMC13556296.e02
+  locator: Fig. 2B
+  assay: OBI:0000661
+  design: randomised_controlled_trial
+  context_id: ctx_trial
+  reported_n: 52
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: freeze-dried blueberry powder
+      description: two daily packets of freeze-dried blueberry powder equivalent to about 50 g of fresh blueberries with 1610 mg phenolics and 565 mg anthocyanins per day
+    dose:
+      value: 50
+      unit: g per day
+    time:
+      value: 12
+      unit: weeks
+    delivery:
+      mode: systemic
+- experiment_id: PMC13556296.e03
+  locator: Table 3
+  assay: OBI:0000661
+  design: randomised_controlled_trial
+  context_id: ctx_trial
+  reported_n: 45
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: freeze-dried blueberry powder
+      description: two daily packets of freeze-dried blueberry powder equivalent to about 50 g of fresh blueberries with 1610 mg phenolics and 565 mg anthocyanins per day
+    dose:
+      value: 50
+      unit: g per day
+    time:
+      value: 12
+      unit: weeks
+    delivery:
+      mode: systemic
+- experiment_id: PMC13556296.e04
+  locator: Results, Sensitivity analysis
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_trial
+  reported_n: 45
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13556296.e05
+  locator: Fig. 3
+  assay: UNRESOLVED:daily influenza-like illness symptom severity diary
+  design: randomised_controlled_trial
+  context_id: ctx_trial
+  reported_n: 13
+  reported_unit: event
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: freeze-dried blueberry powder
+      description: two daily packets of freeze-dried blueberry powder equivalent to about 50 g of fresh blueberries with 1610 mg phenolics and 565 mg anthocyanins per day
+    dose:
+      value: 50
+      unit: g per day
+    time:
+      value: 12
+      unit: weeks
+    delivery:
+      mode: systemic

@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13556296"
+kind: research
+pmid: "42719273"
+pmcid: "PMC13556296"
+doi: "10.3389/fimmu.2026.1926790"
+title: "Effect of blueberry consumption on regulatory lymphocyte phenotypes and NK cell functional activity in middle-aged and older adults with overweight or obesity: a randomized controlled trial"
+year: 2026
+journal: "Frontiers in Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
