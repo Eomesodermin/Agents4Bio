@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13293387"
+kind: research
+pmid: "42341012"
+pmcid: "PMC13293387"
+doi: "10.1371/journal.pone.0350750"
+title: "Mitochondrial dysfunction and autophagy activation underlie NK cell impairment induced by Cannabis"
+year: 2026
+journal: "PLOS One"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

@@ -1,0 +1,235 @@
+schema_version: "0.4"
+paper_id: PMC13293387
+models: []
+contexts:
+- context_id: ctx_nk_in_pbmc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: CD3-CD56+ NK cells within peripheral blood mononuclear cells
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult blood donor
+  disease_state: healthy
+- context_id: ctx_nk_purified
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells purified from exposed PBMCs
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult blood donor
+  disease_state: healthy
+experiments:
+- experiment_id: PMC13293387.e01
+  locator: Fig 1A, Fig 1B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_in_pbmc
+  reported_n: 4 to 7
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cannabis joint extract (CJE)
+      description: DMSO extract of a ground Orchid-variety cannabis joint containing 10.4 percent THC and 14.7 percent CBD per 500 mg
+    dose:
+      min: 1.5
+      max: 24
+      unit: micrograms per millilitre
+    time:
+      value: 18
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: kaggle_datasets_lionelloubaki_mitochondrial-dysfunction-and-nk-cell-impairment
+- experiment_id: PMC13293387.e02
+  locator: Fig 2A, Fig 2B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_in_pbmc
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cannabis joint extract (CJE)
+      description: DMSO extract of a ground cannabis joint, with an equivalent DMSO volume as vehicle control
+    dose:
+      value: 3
+      unit: micrograms per millilitre
+    time:
+      value: 18
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: kaggle_datasets_lionelloubaki_mitochondrial-dysfunction-and-nk-cell-impairment
+- experiment_id: PMC13293387.e03
+  locator: Fig 3A, Fig 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_in_pbmc
+  reported_n: 4 to 5
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cannabis joint extract (CJE)
+      description: DMSO extract of a ground cannabis joint, with an equivalent DMSO volume as vehicle control
+    dose:
+      value: 3
+      unit: micrograms per millilitre
+    time:
+      value: 18
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: kaggle_datasets_lionelloubaki_mitochondrial-dysfunction-and-nk-cell-impairment
+- experiment_id: PMC13293387.e04
+  locator: Fig 4D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_in_pbmc
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cannabis joint extract (CJE)
+      description: DMSO extract of a ground cannabis joint, with an equivalent DMSO volume as vehicle control
+    dose:
+      value: 3
+      unit: micrograms per millilitre
+    time:
+      value: 18
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: kaggle_datasets_lionelloubaki_mitochondrial-dysfunction-and-nk-cell-impairment
+- experiment_id: PMC13293387.e05
+  locator: Fig 4E, Fig 4F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_in_pbmc
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: chloroquine diphosphate
+    detail: 1 h pretreatment of PBMCs with the autophagy inhibitor before CJE exposure
+    dose:
+      value: 100
+      unit: micromolar
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: kaggle_datasets_lionelloubaki_mitochondrial-dysfunction-and-nk-cell-impairment
+- experiment_id: PMC13293387.e06
+  locator: Fig 5A
+  assay: UNRESOLVED:flow cytometry based NK cell killing assay against HeLa cells
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_purified
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cannabis joint extract (CJE)
+      description: DMSO extract of a ground cannabis joint applied to PBMCs before NK cell purification
+    dose:
+      value: 3
+      unit: micrograms per millilitre
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: kaggle_datasets_lionelloubaki_mitochondrial-dysfunction-and-nk-cell-impairment
+- experiment_id: PMC13293387.e07
+  locator: Fig 5B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_in_pbmc
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cannabis joint extract (CJE)
+      description: DMSO extract of a ground cannabis joint, with an equivalent DMSO volume as vehicle control
+    dose:
+      value: 3
+      unit: micrograms per millilitre
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: kaggle_datasets_lionelloubaki_mitochondrial-dysfunction-and-nk-cell-impairment
+- experiment_id: PMC13293387.e08
+  locator: Fig 5C, Fig 5D
+  assay: UNRESOLVED:transwell migration and fibronectin adhesion assays
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_purified
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cannabis joint extract (CJE)
+      description: DMSO extract of a ground cannabis joint applied to PBMCs before NK cell purification
+    dose:
+      value: 3
+      unit: micrograms per millilitre
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: kaggle_datasets_lionelloubaki_mitochondrial-dysfunction-and-nk-cell-impairment
+- experiment_id: PMC13293387.e09
+  locator: Fig 6A-F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_in_pbmc
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cannabis joint extract (CJE)
+      description: DMSO extract of a ground cannabis joint, with an equivalent DMSO volume as vehicle control
+    dose:
+      value: 3
+      unit: micrograms per millilitre
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: kaggle_datasets_lionelloubaki_mitochondrial-dysfunction-and-nk-cell-impairment
