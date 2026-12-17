@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import collections
+from collections.abc import Sequence
 import datetime
 import functools
 import hashlib
@@ -10,12 +11,14 @@ import json
 import os
 import re
 import subprocess
+import sys
 import threading
 from pathlib import Path, PurePosixPath
 from typing import Any, NamedTuple
 
 import yaml
 
+from a4b._common import read_regular_file
 from a4b.data_tables import (
     MAX_CLAIMS_YAML_BYTES,
     _read_regular_file_bounded,
@@ -23,7 +26,7 @@ from a4b.data_tables import (
     _validate_json_schema,
 )
 from a4b.charset import scan_bytes, scan_parsed_values
-from a4b.claims_hash import ClaimsHashError, _canonical, claims_content_sha256
+from a4b.claims_hash import ClaimsHashError, _HEX64_RE, _canonical, claims_content_sha256
 from a4b.grounding import check_quote_grounding
 from a4b.paper_text import fetch_open_access_text
 from a4b.registry import find_repo_root
@@ -2182,3 +2185,225 @@ def review_conflicts_snapshot(
         history_cache=history_cache,
         include_claims=True,
     )
+
+
+_MAX_SCALAR_LINE_CHARS = 1000
+
+
+def _top_level_scalar_text(raw_text: str, key: str) -> str | None:
+    """The first column-0 `key: value` scalar of a YAML file with quotes and a trailing comment removed."""
+    pat = re.compile(rf"^{re.escape(key)}:[ \t]*(.*)$")
+    for line in raw_text.split("\n"):
+        if len(line) > _MAX_SCALAR_LINE_CHARS:
+            continue
+        m = pat.match(line)
+        if not m:
+            continue
+        rest = m.group(1).split("#", 1)[0].strip(" \t")
+        if len(rest) >= 2 and rest[0] == rest[-1] and rest[0] in ("'", '"'):
+            rest = rest[1:-1].strip(" \t")
+        if "'" in rest or '"' in rest:
+            return None
+        return rest or None
+    return None
+
+
+def fresh_review_files(
+    folder_dir: Path,
+    files: Sequence[Path],
+    claims_raw: bytes,
+    *,
+    raw_sha: str | None = None,
+    content_sha: str | None = None,
+    check_experiments: bool = True,
+    max_bytes: int | None = MAX_REVIEW_YAML_BYTES,
+    first_filings: _FirstFilings | None = None,
+    filings_cache: dict[Path, _FirstFilings] | None = None,
+) -> set[Path]:
+    """Return the subset of `files` in `folder_dir` that count as fresh toward slots.
+
+    Claims freshness is checked first (`claims_content_sha256`, falling back to `claims_sha256`). When
+    `check_experiments` is true and `experiments.yaml` exists, any claims-fresh review whose `experiments_sha256`
+    differs from current `experiments.yaml` or is omitted (legacy review) is resolved from git history and freed
+    only when at least one judged claim in its `verdicts` has a dependency change under `_claim_dependencies_unchanged`.
+    Symlinks, non-regular files, missing history, duplicate/malformed keys, and parse errors all fail closed (fresh).
+    """
+    files_list = list(files)
+    if not files_list:
+        return set()
+    claims_raw_sha = raw_sha if raw_sha is not None else hashlib.sha256(claims_raw).hexdigest()
+    claims_content_sha = content_sha if content_sha is not None else claims_content_sha256(claims_raw)
+
+    current_exp_raw: bytes | None = None
+    current_exp_sha: str | None = None
+    if check_experiments:
+        exp_path = folder_dir / "experiments.yaml"
+        try:
+            if exp_path.is_symlink():
+                raise OSError("experiments.yaml is a symlink")
+            if exp_path.exists():
+                if not exp_path.is_file():
+                    raise OSError("experiments.yaml is not a regular file")
+                current_exp_raw = read_regular_file(exp_path)
+                current_exp_sha = hashlib.sha256(current_exp_raw).hexdigest()
+        except (OSError, ValueError) as exc:
+            print(
+                f"note: cannot read {folder_dir.name}/experiments.yaml, so every review counts as fresh: {exc}",
+                file=sys.stderr,
+            )
+            return set(files_list)
+
+    fresh: set[Path] = set()
+    need_history: list[tuple[Path, str | None, dict[str, Any]]] = []
+    for path in files_list:
+        try:
+            if path.is_symlink() or not path.is_file():
+                raise OSError("not a regular file")
+            if max_bytes is not None and path.stat().st_size > max_bytes:
+                raise OSError("exceeds max_bytes")
+            raw_text = read_regular_file(path, max_bytes=max_bytes).decode("utf-8")
+        except (OSError, ValueError, UnicodeDecodeError):
+            fresh.add(path)
+            continue
+
+        if any(line.startswith("claims_content_sha256:") for line in raw_text.split("\n")):
+            got = _top_level_scalar_text(raw_text, "claims_content_sha256")
+            claims_fresh = not (isinstance(got, str) and _HEX64_RE.fullmatch(got) and got != claims_content_sha)
+        else:
+            got = _top_level_scalar_text(raw_text, "claims_sha256")
+            claims_fresh = got == claims_raw_sha or not (isinstance(got, str) and _HEX64_RE.fullmatch(got))
+        if not claims_fresh:
+            continue
+
+        if not check_experiments or current_exp_raw is None:
+            fresh.add(path)
+            continue
+
+        exp_lines = [ln for ln in raw_text.split("\n") if ln.startswith("experiments_sha256:")]
+        if len(exp_lines) > 1:
+            fresh.add(path)
+            continue
+        try:
+            review_doc = _safe_load_no_aliases(raw_text)
+        except (ValueError, UnicodeDecodeError, yaml.YAMLError, RecursionError):
+            fresh.add(path)
+            continue
+        if not isinstance(review_doc, dict):
+            fresh.add(path)
+            continue
+
+        got_exp: str | None
+        if len(exp_lines) == 1:
+            got_exp = _top_level_scalar_text(raw_text, "experiments_sha256")
+            py_exp = review_doc.get("experiments_sha256")
+            if not (
+                isinstance(got_exp, str)
+                and _HEX64_RE.fullmatch(got_exp)
+                and isinstance(py_exp, str)
+                and py_exp == got_exp
+            ):
+                fresh.add(path)
+                continue
+            if got_exp == current_exp_sha:
+                fresh.add(path)
+                continue
+        else:
+            if "experiments_sha256" in review_doc:
+                fresh.add(path)
+                continue
+            got_exp = None
+
+        need_history.append((path, got_exp, review_doc))
+
+    if not need_history:
+        return fresh
+
+    assert current_exp_raw is not None
+    try:
+        current_exp_doc = _safe_load_no_aliases(current_exp_raw.decode("utf-8"))
+        current_claims_doc = _safe_load_no_aliases(claims_raw.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError, yaml.YAMLError, RecursionError):
+        fresh.update(p for p, _, _ in need_history)
+        return fresh
+    if not isinstance(current_exp_doc, dict) or not isinstance(current_claims_doc, dict):
+        fresh.update(p for p, _, _ in need_history)
+        return fresh
+
+    papers_root = folder_dir.parent.parent
+    if first_filings is not None:
+        filings = first_filings
+    elif filings_cache is not None:
+        if papers_root not in filings_cache:
+            filings_cache[papers_root] = _FirstFilings(
+                papers_root,
+                sorted(papers_root.glob("*/*/reviews/*.yaml")),
+            )
+        filings = filings_cache[papers_root]
+    else:
+        filings = _FirstFilings(papers_root, [p for p, _, _ in need_history])
+
+    query_items: list[tuple[Path, str | None]] = []
+    docs_by_path: dict[Path, dict[str, Any]] = {}
+    for path, got_exp, review_doc in need_history:
+        if filings.docs is None or filings._shallow or path not in filings.docs:
+            fresh.add(path)
+        else:
+            query_items.append((path, got_exp))
+            docs_by_path[path] = review_doc
+    if not query_items:
+        return fresh
+
+    try:
+        exp_results = filings.experiments_for_reviews(query_items)
+    except HistoryUnavailable:
+        fresh.update(p for p, _ in query_items)
+        return fresh
+
+    cur_by_id = _index_yaml_items(current_claims_doc, "claims", "claim_id").items
+    cur_snap = _exp_snapshot(current_exp_doc)
+    for path, _ in query_items:
+        verdicts = docs_by_path[path].get("verdicts")
+        if (
+            not isinstance(verdicts, list)
+            or not verdicts
+            or any(not isinstance(v, dict) or not isinstance(v.get("claim_id"), str) or not v["claim_id"] for v in verdicts)
+        ):
+            fresh.add(path)
+            continue
+
+        status, val = exp_results.get(path, ("no_history", None))
+        if status == "no_history":
+            fresh.add(path)
+            continue
+        reviewed_exp_doc: Any
+        if status == "raw":
+            assert isinstance(val, bytes)
+            if val == current_exp_raw:
+                fresh.add(path)
+                continue
+            try:
+                parsed_old = _safe_load_no_aliases(val.decode("utf-8"))
+            except (ValueError, UnicodeDecodeError, yaml.YAMLError, RecursionError):
+                fresh.add(path)
+                continue
+            if not isinstance(parsed_old, dict):
+                fresh.add(path)
+                continue
+            reviewed_exp_doc = parsed_old
+        elif status == "missing":
+            reviewed_exp_doc = None
+        elif status == "unmatched":
+            reviewed_exp_doc = False
+        else:
+            fresh.add(path)
+            continue
+
+        rev_snap = _exp_snapshot(reviewed_exp_doc)
+        stale_by_exp = any(
+            v["claim_id"] in cur_by_id
+            and not _claim_dependencies_unchanged(cur_by_id[v["claim_id"]], rev_snap, cur_snap)
+            for v in verdicts
+        )
+        if not stale_by_exp:
+            fresh.add(path)
+    return fresh

@@ -69,6 +69,7 @@ from _paper_gate.validation import (
     _blind_pass_identity_problems,
     _blind_pass_main_side,
     _check_data_provenance_matches_author,
+    _checked_reviews_hint,
     _claims_hash_problem,
     _confirmation_identity_problems,
     _confirmation_main_side,
@@ -2270,6 +2271,12 @@ def run_check(
         if single_claims_hash:
             out["claims_hash"] = single_claims_hash
 
+        single_reviews_hash = (
+            str(sorted_results[0]["reviews_hash"])
+            if len(sorted_results) == 1 and sorted_results[0].get("reviews_hash")
+            else ""
+        )
+
         if verdict_out is not None and verdict != "tooling":
             artifact_payload = {
                 **summary,
@@ -2280,6 +2287,8 @@ def run_check(
                 "claims_hash": single_claims_hash,
                 "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             }
+            if single_reviews_hash:
+                artifact_payload["reviews_hash"] = single_reviews_hash
             if extra and extra.get("dataset_id"):
                 artifact_payload["dataset_id"] = str(extra["dataset_id"])
             verdict_out.parent.mkdir(parents=True, exist_ok=True)
@@ -3681,7 +3690,7 @@ def run_check(
                 continue
             batch_repro_used += 1
 
-        records_by_folder[fcls.folder] = _make_result_record(
+        rec = _make_result_record(
             fcls.pmcid,
             fcls.folder,
             fcls.kind,
@@ -3690,6 +3699,11 @@ def run_check(
             claims_hash=chash,
             completeness=completeness_summary,
         )
+        if fcls.kind == "review_add":
+            rhash = _checked_reviews_hint(repo_root / fcls.folder)
+            if rhash:
+                rec["reviews_hash"] = rhash
+        records_by_folder[fcls.folder] = rec
 
     if per_folder and all(fcls.kind == "tooling" for fcls in per_folder):
         return result("tooling", "", [], mode="tooling")

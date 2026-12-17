@@ -90,6 +90,7 @@ from _paper_gate.validation import (
     lookup_original_contributor_id,
     parse_approval_comment,
     set_checked_claims,
+    set_checked_reviews,
     verify_submit_batch_pr_commit,
 )
 
@@ -130,6 +131,7 @@ def _verify_folder_rules_on_main(
     is_batch_pr: bool = False,
     lookup_memo: dict[str, dict[Any, Any]] | None = None,
     expected_claims_hash: str | None = None,
+    expected_reviews_hash: str | None = None,
 ) -> tuple[str, str, dict[str, str | None]]:
     """Re-verify one folder's main-side ownership, provenance, duplicates, slots, and caps."""
     owner = owner_login or api.repo.split("/", 1)[0]
@@ -369,6 +371,8 @@ def _verify_folder_rules_on_main(
     elif cls.kind in ("review_amend", "confirmation_add", "review_add"):
         if expected_claims_hash is not None:
             set_checked_claims(expected_claims_hash)
+        if expected_reviews_hash is not None:
+            set_checked_reviews(expected_reviews_hash)
         try:
             if cls.kind == "review_amend":
                 review_rel = next(iter(cls.files_by_name))
@@ -420,6 +424,8 @@ def _verify_folder_rules_on_main(
         finally:
             if expected_claims_hash is not None:
                 set_checked_claims("")
+            if expected_reviews_hash is not None:
+                set_checked_reviews("")
     else:
         raise GateError(f"merge refused: unsupported classification {cls.kind!r}")
 
@@ -1116,6 +1122,9 @@ def _verify_batch_for_merge(
         expected_claims_hash = expected_rec.get("claims_hash")
         if not isinstance(expected_claims_hash, str) or not expected_claims_hash:
             expected_claims_hash = None
+        expected_reviews_hash = expected_rec.get("reviews_hash")
+        if not isinstance(expected_reviews_hash, str) or not expected_reviews_hash:
+            expected_reviews_hash = None
         try:
             title, message, head_ids = _verify_folder_rules_on_main(
                 api,
@@ -1133,6 +1142,7 @@ def _verify_batch_for_merge(
                 is_batch_pr=is_batch_pr,
                 lookup_memo=lookup_memo,
                 expected_claims_hash=expected_claims_hash,
+                expected_reviews_hash=expected_reviews_hash,
             )
         except GateError as exc:
             if isinstance(exc, GitHubHTTPError) and exc.rate_limited:

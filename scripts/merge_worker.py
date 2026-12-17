@@ -36,6 +36,7 @@ from _paper_gate.common import (  # noqa: E402
     APP_BOT_LOGIN,
     BODY_HASH_RE,
     CHECKED_CLAIMS_RE,
+    CHECKED_REVIEWS_RE,
     DATASET_ID_RE,
     GATE_LABELS,
     GITHUB_ACTIONS_BOT_ID,
@@ -74,7 +75,12 @@ from _paper_gate.merge import (  # noqa: E402
 )
 from _paper_gate.report import _find_sticky_comment, render_sticky_comment  # noqa: E402
 from _paper_gate.telemetry import RateLimitTracker, flush_tracker_outputs  # noqa: E402
-from _paper_gate.validation import classify_pr_files, find_duplicate_ids_on_main, set_checked_claims  # noqa: E402
+from _paper_gate.validation import (  # noqa: E402
+    classify_pr_files,
+    find_duplicate_ids_on_main,
+    set_checked_claims,
+    set_checked_reviews,
+)
 
 DEFAULT_REPO = "Harlan144/Agents4Bio"
 GATE_WORKFLOW_FILE = "paper_gate.yml"
@@ -149,6 +155,7 @@ class VerdictRecord:
     event: str = "pull_request_target"
     comment_id: int | None = None
     checked_claims: str = ""
+    checked_reviews: str = ""
     commit_title: str | None = None
     commit_message: str | None = None
     pmid: str | None = None
@@ -412,6 +419,7 @@ def validate_verdict_record(raw: Any) -> VerdictRecord:
             "event": raw.event,
             "comment_id": raw.comment_id,
             "checked_claims": raw.checked_claims,
+            "checked_reviews": raw.checked_reviews,
             "commit_title": raw.commit_title,
             "commit_message": raw.commit_message,
             "pmid": raw.pmid,
@@ -504,6 +512,13 @@ def validate_verdict_record(raw: Any) -> VerdictRecord:
             raise MergeWorkerError(f"PR #{pr_number}: malformed checked_claims {raw_claims!r}")
         checked_claims = raw_claims
 
+    raw_reviews = raw_map.get("checked_reviews") if "checked_reviews" in raw_map else raw_map.get("reviews_hash")
+    checked_reviews = ""
+    if raw_reviews is not None and raw_reviews != "":
+        if not isinstance(raw_reviews, str) or not CHECKED_REVIEWS_RE.fullmatch(raw_reviews):
+            raise MergeWorkerError(f"PR #{pr_number}: malformed checked_reviews {raw_reviews!r}")
+        checked_reviews = raw_reviews
+
     commit_title = _validate_optional_text(raw_map.get("commit_title"), f"PR #{pr_number} commit_title", max_len=256)
     commit_message = _validate_optional_text(
         raw_map.get("commit_message"), f"PR #{pr_number} commit_message", max_len=4000
@@ -560,6 +575,7 @@ def validate_verdict_record(raw: Any) -> VerdictRecord:
         event=event,
         comment_id=comment_id,
         checked_claims=checked_claims,
+        checked_reviews=checked_reviews,
         commit_title=commit_title,
         commit_message=commit_message,
         pmid=pmid,
@@ -2194,6 +2210,7 @@ def _evaluate_and_merge_one(
         if verify_repo and repo_root is not None:
             try:
                 set_checked_claims(v.checked_claims)
+                set_checked_reviews(v.checked_reviews)
                 cls, title, message, _, head_ids = _verify_for_merge(
                     api,
                     repo_root,
@@ -2222,6 +2239,7 @@ def _evaluate_and_merge_one(
                 return "skipped", _skip_entry(v, reason, str(exc)), expected_base
             finally:
                 set_checked_claims("")
+                set_checked_reviews("")
             if cls.already_merged_by_name:
                 if dry_run:
                     return (

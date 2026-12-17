@@ -27,6 +27,7 @@ from _paper_gate.common import (
     BLIND_PASS_REL_RE,
     BLIND_PASS_SLOTS,
     CHECKED_CLAIMS_RE,
+    CHECKED_REVIEWS_RE,
     CONFIRMATION_AUTO_MERGE,
     CONFIRMATION_MAX_FILES,
     CONFIRMATION_PATH_RE,
@@ -288,6 +289,7 @@ def claims_content_sha256(raw: bytes) -> str:
 
 
 _CONTENT_SHA_HINTS: dict[str, str] = {}
+_REVIEW_FRESH_HINTS: dict[str, int] = {}
 
 
 def set_checked_claims(value: str | None) -> None:
@@ -299,6 +301,49 @@ def set_checked_claims(value: str | None) -> None:
         if not m:
             raise GateError(f"invalid checked claims hash: {value!r}")
         _CONTENT_SHA_HINTS[m.group(1)] = m.group(2)
+
+
+def set_checked_reviews(value: str | None) -> None:
+    """Give the merge job the fresh review count computed by `check` for main's folder state, as `<state_sha>:<count>`."""
+    _REVIEW_FRESH_HINTS.clear()
+    if value:
+        m = CHECKED_REVIEWS_RE.fullmatch(value)
+        if not m:
+            raise GateError(f"invalid checked reviews hash: {value!r}")
+        _REVIEW_FRESH_HINTS[m.group(1)] = int(m.group(2))
+
+
+def _review_fresh_state_sha(claims_raw: bytes, exp_raw: bytes, files: Sequence[Path]) -> str:
+    """Deterministic SHA-256 of main's `claims.yaml`, `experiments.yaml`, and sorted `reviews/*.yaml` bytes."""
+    h = hashlib.sha256()
+    h.update(hashlib.sha256(claims_raw).digest())
+    h.update(hashlib.sha256(exp_raw).digest())
+    for path in sorted(files, key=lambda p: p.name):
+        h.update(path.name.encode("utf-8"))
+        h.update(b"\0")
+        h.update(hashlib.sha256(path.read_bytes()).digest())
+    return h.hexdigest()
+
+
+def _checked_reviews_hint(folder_dir: Path) -> str | None:
+    """Compute `<state_sha>:<fresh_count>` on main when `reviews/` and `experiments.yaml` both exist, else None."""
+    review_dir = folder_dir / "reviews"
+    exp_path = folder_dir / "experiments.yaml"
+    if not review_dir.is_dir() or review_dir.is_symlink() or not exp_path.is_file() or exp_path.is_symlink():
+        return None
+    files = [p for p in review_dir.iterdir() if p.name.endswith(".yaml")]
+    if not files:
+        return None
+    try:
+        claims_raw = (folder_dir / "claims.yaml").read_bytes()
+        exp_raw = exp_path.read_bytes()
+        for p in files:
+            if p.is_symlink() or not p.is_file() or p.stat().st_size > MAX_REVIEW_YAML_BYTES:
+                return None
+        state_sha = _review_fresh_state_sha(claims_raw, exp_raw, files)
+    except OSError:
+        return None
+    return f"{state_sha}:{_fresh_review_count(folder_dir)}"
 
 
 def _main_content_sha(claims_raw: bytes) -> str:
@@ -318,9 +363,9 @@ def _claims_hash_problem(raw: bytes) -> str | None:
 
 
 def _review_text_is_fresh(raw_text: str, raw_sha: str, content_sha: str) -> bool:
-    """Whether a review file counts toward the slots. A review carrying `claims_content_sha256` is stale only when that
-    is a 64-hex string that differs from the content hash of main's claims.yaml. One without the key is compared on
-    `claims_sha256` against the raw hash. A value that is not a readable string never frees a slot."""
+    """Whether a review file counts toward the slots on claims freshness. A review carrying `claims_content_sha256` is
+    stale only when that is a 64-hex string that differs from the content hash of main's claims.yaml. One without the
+    key is compared on `claims_sha256` against the raw hash. A value that is not a readable string never frees a slot."""
     if any(line.startswith("claims_content_sha256:") for line in raw_text.split("\n")):
         got = _top_level_scalar(raw_text, "claims_content_sha256")
         return not (isinstance(got, str) and _HEX64_RE.match(got) and got != content_sha)
@@ -328,11 +373,18 @@ def _review_text_is_fresh(raw_text: str, raw_sha: str, content_sha: str) -> bool
     return got == raw_sha or not (isinstance(got, str) and _HEX64_RE.match(got))
 
 
-def _fresh_login_dir_count(folder_dir: Path, dirname: str, max_bytes: int, label: str) -> int:
-    """Files in `<folder_dir>/<dirname>` on main that count toward slots (see `_review_text_is_fresh`).
+def _fresh_login_dir_count(
+    folder_dir: Path,
+    dirname: str,
+    max_bytes: int,
+    label: str,
+    check_experiments: bool = False,
+) -> int:
+    """Files in `<folder_dir>/<dirname>` on main that count toward slots.
 
-    A file that cannot be read counts as fresh, and so does every file when main's claims.yaml cannot be
-    read or parsed, so a bad file never frees a slot.
+    When `check_experiments` is true and `experiments.yaml` exists, delegates to `a4b.reviews.fresh_review_files` so
+    slot freeing matches KAN-368 canonical/dependency freshness (using `_REVIEW_FRESH_HINTS` only in stdlib-only merge
+    runs lacking PyYAML). Any unreadable/symlink/non-regular file fails closed (counts as fresh).
     """
     sub_dir = folder_dir / dirname
     if not sub_dir.is_dir() or sub_dir.is_symlink():
@@ -345,6 +397,78 @@ def _fresh_login_dir_count(folder_dir: Path, dirname: str, max_bytes: int, label
     except (OSError, GateError) as exc:
         print(f"note: cannot hash the content of {folder_dir.name}/claims.yaml, so every {label} counts as fresh: {exc}", file=sys.stderr)
         return len(files)
+
+    exp_raw: bytes | None = None
+    if check_experiments:
+        exp_path = folder_dir / "experiments.yaml"
+        try:
+            if exp_path.is_symlink():
+                raise OSError("experiments.yaml is a symlink")
+            if exp_path.exists():
+                if not exp_path.is_file():
+                    raise OSError("experiments.yaml is not a regular file")
+                exp_raw = exp_path.read_bytes()
+        except OSError as exc:
+            print(f"note: cannot read {folder_dir.name}/experiments.yaml, so every {label} counts as fresh: {exc}", file=sys.stderr)
+            return len(files)
+
+    if not files:
+        return 0
+
+    if check_experiments and exp_raw is not None:
+        try:
+            import yaml  # noqa: F401
+            try:
+                from a4b.reviews import fresh_review_files
+            except ImportError:
+                src_dir = str(Path(__file__).resolve().parents[2] / "src")
+                if src_dir not in sys.path:
+                    sys.path.insert(0, src_dir)
+                from a4b.reviews import fresh_review_files
+        except ImportError:
+            exp_raw_sha = hashlib.sha256(exp_raw).hexdigest()
+            fast_fresh = 0
+            need_hint = False
+            for path in files:
+                try:
+                    if path.is_symlink() or not path.is_file() or path.stat().st_size > max_bytes:
+                        raise OSError
+                    text = path.read_text(encoding="utf-8")
+                    if not _review_text_is_fresh(text, raw_sha, content_sha):
+                        continue
+                    exp_lines = [ln for ln in text.split("\n") if ln.startswith("experiments_sha256:")]
+                    got_exp = _top_level_scalar(text, "experiments_sha256") if len(exp_lines) == 1 else None
+                    if len(exp_lines) == 1 and isinstance(got_exp, str) and _HEX64_RE.match(got_exp) and got_exp == exp_raw_sha:
+                        fast_fresh += 1
+                    else:
+                        need_hint = True
+                        break
+                except (OSError, UnicodeDecodeError, GateError):
+                    fast_fresh += 1
+            if not need_hint:
+                return fast_fresh
+            try:
+                for path in files:
+                    if path.is_symlink() or not path.is_file() or path.stat().st_size > max_bytes:
+                        raise OSError
+                hint = _REVIEW_FRESH_HINTS.get(_review_fresh_state_sha(claims_raw, exp_raw, files))
+                if hint is not None:
+                    return hint
+            except OSError:
+                pass
+            return len(files)
+        return len(
+            fresh_review_files(
+                folder_dir,
+                files,
+                claims_raw,
+                raw_sha=raw_sha,
+                content_sha=content_sha,
+                check_experiments=True,
+                max_bytes=max_bytes,
+            )
+        )
+
     fresh = 0
     for path in files:
         try:
@@ -359,7 +483,7 @@ def _fresh_login_dir_count(folder_dir: Path, dirname: str, max_bytes: int, label
 
 def _fresh_review_count(folder_dir: Path) -> int:
     """Review files on main that count toward REVIEW_SLOTS (see `_review_text_is_fresh`)."""
-    return _fresh_login_dir_count(folder_dir, "reviews", MAX_REVIEW_YAML_BYTES, "review")
+    return _fresh_login_dir_count(folder_dir, "reviews", MAX_REVIEW_YAML_BYTES, "review", check_experiments=True)
 
 
 def _fresh_confirmation_count(folder_dir: Path) -> int:

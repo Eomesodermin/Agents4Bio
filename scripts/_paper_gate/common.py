@@ -211,6 +211,7 @@ _YAML_SCALAR_RE = {
 
 _HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 CHECKED_CLAIMS_RE = re.compile(r"^([0-9a-f]{64}):([0-9a-f]{64})$")
+CHECKED_REVIEWS_RE = re.compile(r"^([0-9a-f]{64}):([0-9]+)$")
 
 
 class GateError(RuntimeError):
