@@ -1,0 +1,175 @@
+schema_version: "0.4"
+paper_id: "PMC13521009"
+claims:
+  - claim_id: PMC13521009.c01
+    subject: {kind: rna, label: MSLN, id: ENSG00000102854}
+    predicate: differs_between
+    object: {kind: disease, label: "pancreatic ductal adenocarcinoma", id: "MONDO:0005184"}
+    direction: increase
+    context_id: ctx1
+    comparison: {type: two_group, comparator: {label: "healthy pancreatic tissue"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 1A and 1B", quote: "Here, MSLN expression was significantly higher on the tumor compared to healthy tissue, whereas CD70 was elevated in tumors, however not significantly (Figures 1A and 1B)."}
+  - claim_id: PMC13521009.c02
+    subject: {kind: rna, label: CD70, id: ENSG00000125726}
+    predicate: differs_between
+    object: {kind: disease, label: "pancreatic ductal adenocarcinoma", id: "MONDO:0005184"}
+    direction: increase
+    context_id: ctx1
+    comparison: {type: two_group, comparator: {label: "healthy pancreatic tissue"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 1A and 1B", quote: "Here, MSLN expression was significantly higher on the tumor compared to healthy tissue, whereas CD70 was elevated in tumors, however not significantly (Figures 1A and 1B)."}
+  - claim_id: PMC13521009.c03
+    subject: {kind: measured_outcome, label: "overall survival", id: "EFO:0000638"}
+    predicate: differs_between
+    object: {kind: other, label: "high MSLN and high CD70 expression", description: "TCGA-PAAD patients in the upper quartile for both MSLN and CD70 transcript levels"}
+    direction: decrease
+    context_id: ctx1
+    comparison: {type: two_group, comparator: {label: "low MSLN and low CD70 expression"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    reported_stats: {p_value: 0.0206}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1E", quote: "Consistent with this, survival analysis demonstrated that patients with high levels of both markers (HH), had a significantly worse overall survival compared to patients exhibiting low expression levels (LL) (log rank p =0.0206) (Figure 1E)."}
+  - claim_id: PMC13521009.c04
+    subject: {kind: protein, label: CD70, id: ENSG00000125726}
+    predicate: expressed_in
+    object: {kind: cell_type, label: fibroblast, id: "CL:0000057"}
+    direction: present
+    context_id: ctx2
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e03]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 1F-1H", quote: "In primary tumors, MSLN expression was more confined to the tumor cells, whereas CD70 expression was mainly observed on CAFs, but also on tumor cells (Figures 1F-1H)."}
+    notes: "The authors describe these fibroblasts as cancer-associated fibroblasts (CAFs)."
+  - claim_id: PMC13521009.c05
+    subject: {kind: measured_outcome, label: "MSLN-positive cell proportion", unit: percent}
+    predicate: differs_between
+    object: {kind: anatomy, label: liver, id: "UBERON:0002107"}
+    direction: increase
+    context_id: ctx2
+    comparison: {type: two_group, comparator: {label: "primary pancreatic tumor"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 1H and 1I", quote: "In liver metastasis, the mean proportion of MSLN+ cells was 26.2% compared to 5.3% for CD70 (Figures 1H and 1I)."}
+    notes: "Mean MSLN-positive cells were 26.2% in liver metastases versus 12.6% in primary tumours; the authors state these differences were not significant."
+  - claim_id: PMC13521009.c06
+    subject: {action: treatment, entity: {kind: other, label: "MSLN-IL-15-CAR NK cells", description: "NK-92 cells electroporated with mesothelin-targeting IL-15-armored CAR mRNA"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "cytolysis of AsPC-1 cells", unit: percent}
+    direction: increase
+    context_id: ctx3
+    comparison: {type: two_group, comparator: {label: "control NK cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e04]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2F", quote: "In line with the MSLN expression data on AsPC-1, the anti-MSLN-IL-15-CAR NK cells displayed significantly higher cytolysis of AsPC-1 cells (32 ± 2.8%) compared to the CD70-IL-15-CAR (13.5 ± 4.9%) or the control condition (10.3 ± 5.2%) (Figure 2F)."}
+    notes: "Cytolysis 32% for MSLN-IL-15-CAR NK cells versus 10.3% for control NK cells at 24 h."
+  - claim_id: PMC13521009.c07
+    subject: {action: treatment, entity: {kind: other, label: "CD70-IL-15-CAR NK cells", description: "NK-92 cells electroporated with CD70-targeting IL-15-armored CAR mRNA"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "cytolysis of hPSC21 fibroblasts", unit: percent}
+    direction: increase
+    context_id: ctx3
+    comparison: {type: two_group, comparator: {label: "MSLN-IL-15-CAR NK cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e05]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2G", quote: "Nevertheless, CD70-IL-15-CAR NK cells killed hPSC21 in co-culture significantly better than the MSLN-IL-15-CAR NK cells (Figure 2G)."}
+  - claim_id: PMC13521009.c08
+    subject: {action: treatment, entity: {kind: other, label: "MSLN-IL-15-CAR NK cells", description: "NK-92 cells electroporated with mesothelin CAR mRNA that includes the IL-15 sequence"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "cytolysis of AsPC-1 cells", unit: percent}
+    direction: increase
+    context_id: ctx3
+    comparison: {type: two_group, comparator: {label: "MSLN-CAR NK cells without IL-15"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e06]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3D", quote: "However, MSLN-IL-15-CAR NK cells killed significantly better (44.2 ± 14.7%) than the MSLN-CAR NK cells or IL-15 mRNA electroporated NK cells."}
+    notes: "Cytolysis 44.2% for MSLN-IL-15-CAR versus 8.2% for MSLN-CAR without IL-15 in the NK-cell-resistant AsPC-1 line."
+  - claim_id: PMC13521009.c09
+    subject: {action: treatment, entity: {kind: other, label: "CD70-IL-15-CAR NK cells", description: "NK-92 cells electroporated with CD70 CAR mRNA that includes the IL-15 sequence"}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "viable CAF area in PDAC microtumors"}
+    direction: decrease
+    context_id: ctx4
+    comparison: {type: two_group, comparator: {label: "CD70-CAR NK cells without IL-15"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e07]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4D", quote: "A significant reduction, however, was observed between the CD70-IL-15-CAR NK cells (PDAC044: 0.49 ± 0.2; PDAC060: 0.62 ± 0.2) and the CD70-CAR NK cells (PDAC044: 0.76 ± 0.08; PDAC060: 0.87 ± 0.05) for both microtumors."}
+  - claim_id: PMC13521009.c10
+    subject: {action: treatment, entity: {kind: other, label: "pooled MSLN- and CD70-IL-15-CAR NK cells", description: "a pooled combination of separately electroporated MSLN-IL-15-CAR and CD70-IL-15-CAR NK-92 cells"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "cytotoxicity in patient-derived microtumors"}
+    direction: "null"
+    context_id: ctx4
+    comparison: {type: two_group, comparator: {label: "single-target CAR NK cell monotherapy"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e07, e08]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 4D and 4E", quote: "In contrast to our hypothesis, the pooled combination of MSLN-IL-15- and CD70-IL-15-CAR NK cells did not result in a significant increase in cytotoxicity in any of the three patient-derived microtumors."}
+  - claim_id: PMC13521009.c11
+    subject: {action: treatment, entity: {kind: other, label: "MSLN- and CD70-IL-15-CAR NK cells", description: "two intravenous doses of 5 x 10^6 CAR NK cells given alone or pooled to tumour-bearing NSG mice"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "survival of tumour-bearing mice"}
+    direction: "null"
+    context_id: ctx5
+    comparison: {type: two_group, comparator: {label: "control NK cells or untreated mice"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 5D", quote: "We witnessed no survival benefit for the monotherapies or the combination in comparison to the control or effect on tumor growth kinetics (Figures 5C-5F)."}
+  - claim_id: PMC13521009.c12
+    subject: {action: treatment, entity: {kind: other, label: "MSLN- and CD70-IL-15-CAR NK cells", description: "two intravenous doses of 5 x 10^6 CAR NK cells given alone or pooled to tumour-bearing NSG mice"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "subcutaneous tumour growth kinetics"}
+    direction: "null"
+    context_id: ctx5
+    comparison: {type: two_group, comparator: {label: "control NK cells or untreated mice"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 5C and 5F", quote: "We witnessed no survival benefit for the monotherapies or the combination in comparison to the control or effect on tumor growth kinetics (Figures 5C-5F)."}
