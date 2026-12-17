@@ -1,0 +1,577 @@
+schema_version: '0.4'
+paper_id: PMC13116091
+claims:
+- claim_id: PMC13116091.c01
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion of the IL-15Ralpha sushi domain to IL-15, co-expressed with the CD19 CAR via a P2A peptide
+  predicate: increases
+  object:
+    kind: protein
+    label: IL15
+    id: ENSG00000164136
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: 19zeta-IL15 CAR-NK cells (soluble IL-15)
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: As anticipated, supernatant from 19ζ-RLI cells contained substantially higher levels of IL15 (over 16-fold) compared to that from 19ζ-IL15 cells.
+  notes: Authors describe the supernatant IL-15 level as over 16-fold higher than with soluble IL-15 armoring.
+- claim_id: PMC13116091.c02
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion of the IL-15Ralpha sushi domain to IL-15, co-expressed with the CD19 CAR via a P2A peptide
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IL-2-independent CAR-NK cell expansion and viability
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: 19zeta-IL15 and 19zeta-mbIL15 CAR-NK cells
+    time:
+      value: 9
+      unit: days
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: Notably, 19ζ-RLI cells continued to expand throughout the 9-day observation period in the absence of rhIL-2, and maintained viability above 80% until day 6 (Figure 1H).
+  notes: Viability stayed above 80% until day 6 after IL-2 withdrawal, while the other armored groups expanded only transiently and then died.
+- claim_id: PMC13116091.c03
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion of the IL-15Ralpha sushi domain to IL-15, co-expressed with the CD19 CAR via a P2A peptide
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: antigen-driven CAR-NK cell proliferation (CFSE dilution)
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: 19zeta-IL15 and 19zeta-mbIL15 CAR-NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1I
+    quote: Among them, 19ζ-RLI cells exhibited the most robust proliferation in response to tumor stimulation (Figure 1I and Figure S3A–D).
+- claim_id: PMC13116091.c04
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: CD19-specific second-generation CAR (19zeta)
+      description: anti-CD19 scFv with CD8alpha hinge, CD28 transmembrane and costimulatory domain and CD3zeta signalling domain, delivered to primary NK cells by a BaEV-pseudotyped retroviral vector
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of CD19-positive tumour cells
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: non-transduced NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: As expected, 19ζ cells displayed significantly higher lysis of CD19+ targets compared to NT cells, while no difference was observed against CD19− cell lines (Figure 2C).
+  notes: No difference was seen against CD19-negative lines, which the authors take as evidence of antigen specificity.
+- claim_id: PMC13116091.c05
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion of the IL-15Ralpha sushi domain to IL-15, co-expressed with the CD19 CAR via a P2A peptide
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of CD19-positive tumour cells
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: 19zeta-IL15 and 19zeta-mbIL15 CAR-NK cells at E:T 1:10, 1:20 and 1:40
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Under these conditions, 19ζ-RLI cells demonstrated markedly enhanced cytotoxicity at an E:T ratios of 1:10, 1:20 and 1:40 (Figure 2D).
+  notes: At the higher E:T ratio of 1:2 the advantage over the other armored constructs was modest and significant only against Raji.
+- claim_id: PMC13116091.c06
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion of the IL-15Ralpha sushi domain to IL-15, co-expressed with the CD19 CAR via a P2A peptide
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis across repeated tumour rechallenge
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: time_course
+    time:
+      min: 24
+      max: 96
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 2E-H
+    quote: Across four rounds of challenge, 19ζ-RLI cells maintained superior anti-tumor activity compared to both 19ζ-IL15 and 19ζ-mbIL15 cells (Figure 2E–H).
+  notes: The advantage grew in rounds 3 and 4 of challenge.
+- claim_id: PMC13116091.c07
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion of the IL-15Ralpha sushi domain to IL-15, co-expressed with the CD19 CAR via a P2A peptide
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of NK cells migrating through a transwell
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: 19zeta-IL15 and 19zeta-mbIL15 CAR-NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: This experiment revealed that 19ζ-RLI cells displayed a significantly higher number of migrated cells compared to 19ζ-IL15 and 19ζ-mbIL15 cells (Figure 3C,D).
+- claim_id: PMC13116091.c08
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion of the IL-15Ralpha sushi domain to IL-15, co-expressed with the CD19 CAR via a P2A peptide
+  predicate: increases
+  object:
+    kind: protein
+    label: CD107a (LAMP1)
+    id: ENSG00000185896
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: 19zeta-IL15 and 19zeta-mbIL15 CAR-NK cells at E:T 1:4
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4A, B
+    quote: In this setting, 19ζ-RLI cells displayed significantly higher CD107a expression than both 19ζ-IL15 and 19ζ-mbIL15 cells (Figure 4A,B).
+  notes: At an E:T ratio of 1:1 no difference was detected among the three armored groups.
+- claim_id: PMC13116091.c09
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion of the IL-15Ralpha sushi domain to IL-15, co-expressed with the CD19 CAR via a P2A peptide
+  predicate: increases
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: 19zeta-IL15 and 19zeta-mbIL15 CAR-NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Notably, when cytokine production was examined under the second-round tumor rechallenge assay, the 19ζ-RLI group showed significantly higher secretion of IFNγ, GZMA, and GZMB compared to the other IL15 armed constructs, while 19ζ-IL15 and 19ζ-mbIL15 remained similar (Figure 4G).
+  notes: Granzyme A and granzyme B secretion were also higher; after a single round of stimulation the groups were comparable.
+- claim_id: PMC13116091.c10
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion of the IL-15Ralpha sushi domain to IL-15, co-expressed with the CD19 CAR via a P2A peptide
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: PDCD1
+    id: ENSG00000188389
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: 19zeta-IL15 and 19zeta-mbIL15 CAR-NK cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4C-F
+    quote: Expression of PD-1, LAG-3, TIM-3, and TIGIT was assessed, and no consistent reduction in any of these markers was observed in 19ζ-RLI cells compared to the other groups (Figure 4C–F and Figure S5).
+  notes: The same absence of a consistent reduction was reported for LAG-3, TIM-3 and TIGIT.
+- claim_id: PMC13116091.c11
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: IL15-armored CD19 CAR-NK cells
+      id: CL:0000623
+    detail: single intravenous dose of 5 x 10^6 cells armored with IL-15, mbIL-15 or RLI
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: bioluminescent tumour burden
+  direction: decrease
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated and non-transduced NK cell groups
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 5B-G
+    quote: All three IL15-armored CAR-NK cells mediated significant suppression of tumor progression compared to the untreated and NT cells.
+  notes: Tumour burden did not differ significantly among the three armored groups.
+- claim_id: PMC13116091.c12
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: 19zeta-RLI CAR-NK cells
+      id: CL:0000623
+    detail: single intravenous dose of 5 x 10^6 RLI-armored CD19 CAR-NK cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: overall survival
+    id: "EFO:0000638"
+  direction: decrease
+  context_id: ctx2
+  comparison:
+    type: survival
+    comparator:
+      label: mice given Nalm6 cells alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5I
+    quote: Their median survival was shortened to 19 days, compared to 23 days for Nalm6 alone groups (n = 5; Figure 5I), indicating treatment-related lethal toxicity.
+  notes: Median survival 19 days with RLI-armored CAR-NK cells versus 23 days for tumour alone, despite a markedly lower tumour burden.
+- claim_id: PMC13116091.c13
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: 19zeta-IL15 or 19zeta-mbIL15 CAR-NK cells
+      id: CL:0000623
+    detail: single intravenous dose of 5 x 10^6 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: overall survival
+    id: "EFO:0000638"
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: survival
+    comparator:
+      label: non-transduced NK cells and Nalm6 alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5I
+    quote: 'In contrast, mice treated with 19ζ-IL15 or 19ζ-mbIL15 survived significantly longer than both NT and Nalm6 alone groups, with no difference in median survival between the two IL15-armored groups (19ζ-IL15: 35 days; 19ζ-mbIL15: 34 days; n = 5 per group; Figure 5I).'
+  notes: Median survival 35 days with IL-15 armoring and 34 days with mbIL-15 armoring.
+- claim_id: PMC13116091.c14
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: 19zeta-RLI CAR-NK cells
+      id: CL:0000623
+    detail: single intravenous dose of 5 x 10^6 RLI-armored CD19 CAR-NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of human NK cells in blood and organs
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: mice given Nalm6 cells alone
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 6A, B
+    quote: Notably, human NK cells were present at extremely high frequencies in peripheral blood, liver, spleen, and lung of mice treated with 19ζ-RLI cells.
+  notes: Legend states that, given small and uneven group sizes, these data are presented descriptively without formal statistical comparison. A similar pattern was reported for IL-15 and mbIL-15 armored cells.
+- claim_id: PMC13116091.c15
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: IL15-armored CD19 CAR-NK cells
+      id: CL:0000623
+    detail: single intravenous dose of 5 x 10^6 cells armored with IL-15, mbIL-15 or RLI
+  predicate: increases
+  object:
+    kind: protein
+    label: IL15
+    id: ENSG00000164136
+    taxon: NCBITaxon:9606
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: mice given Nalm6 cells alone
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: Furthermore, high serum levels of human IL15 were detected in all IL15-armored groups at the endpoint (Figure 6C).
+- claim_id: PMC13116091.c16
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: IL15-armored CD19 CAR-NK cells
+      id: CL:0000623
+    detail: single intravenous dose of 5 x 10^6 cells armored with IL-15, mbIL-15 or RLI
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: spleen enlargement and inflammatory tissue damage
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: age-matched untreated mice
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 6E-G
+    quote: Compared with the blank control (age-matched, untreated mouse), all IL15-armored CAR-NK treatments resulted in abnormally enlarged spleens (Figure 6G), together with severe inflammatory infiltrates and substantial tissue damage in the liver, spleen, and lungs (Figure 6E).
+  notes: Immunohistochemistry showed massive human NK cell infiltration in liver and lung.
+- claim_id: PMC13116091.c17
+  subject:
+    kind: gene
+    label: BCL2
+    id: ENSG00000171791
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: other
+    label: 19zeta-RLI CAR-NK cells recovered from mice
+    description: RLI-armored CAR-NK cells recovered at necropsy, compared with the same cells kept in culture
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: 19zeta-RLI CAR-NK cells maintained in vitro
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 7C, I
+    quote: Concordantly, in vivo-recovered 19ζ-RLI cells exhibited a marked anti-apoptotic signature, with upregulation of genes such as BCL2 and MCL1 (Figure 7C,I) [38].
+  notes: MCL1 was reported as upregulated in the same anti-apoptotic module. Differential expression cut-offs were absolute log2 fold change above 1 and p below 0.05.
+- claim_id: PMC13116091.c18
+  subject:
+    kind: gene
+    label: GZMB
+    id: ENSG00000100453
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: other
+    label: 19zeta-RLI CAR-NK cells recovered from mice
+    description: RLI-armored CAR-NK cells recovered at necropsy, compared with the same cells kept in culture
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: 19zeta-RLI CAR-NK cells maintained in vitro
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7G
+    quote: Furthermore, this signature was driven by the pronounced upregulation of effector molecules such as GZMB, IFNG, TNF, and PRF1 (Figure 7G).
+  notes: IFNG, TNF and PRF1 were reported as upregulated in the same effector module.
+- claim_id: PMC13116091.c19
+  subject:
+    kind: gene_set
+    defined_as: genes differentially expressed between in vivo-recovered and in vitro-cultured 19zeta-RLI CAR-NK cells
+    label: DEGs in in vivo-recovered 19zeta-RLI CAR-NK cells
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: JAK/STAT signaling pathway
+  direction: present
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      label: 19zeta-RLI CAR-NK cells maintained in vitro
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e18
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 7D, E
+    quote: GO and KEGG enrichment analysis identified significant enrichment of pathways critically involved in cell survival and proliferation, including the apoptosis, JAK/STAT and PI3K/AKT signaling pathways, as well as the biological processes of negative regulation of apoptosis and positive regulation of lymphocyte proliferation (Figure 7D,E) [36,37].
+  notes: Apoptosis, PI3K/AKT, negative regulation of apoptosis and positive regulation of lymphocyte proliferation were enriched in the same analysis.
