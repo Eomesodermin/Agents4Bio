@@ -1136,6 +1136,7 @@ def test_b2_issue_comment_approval_and_review_claims_hash_carried_from_artifact(
         f"paper_id: {pmcid2}\n"
         f"claims_sha256: {gate._common.hashlib.sha256(claims_raw).hexdigest()}\n"
         f"claims_content_sha256: {gate.claims_content_sha256(claims_raw)}\n"
+        f"experiments_sha256: {gate._common.hashlib.sha256(seed_blobs2['experiments.yaml']).hexdigest()}\n"
         f"provenance:\n"
         f"  reviewer: carol-rev\n"
         f"  reviewer_id: 4002\n"

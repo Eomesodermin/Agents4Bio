@@ -411,6 +411,7 @@ def _verify_folder_rules_on_main(
                 r_probs = _review_identity_problems(
                     raw_blobs[review_rel].decode("utf-8"), label=review_rel, pmcid=cls.pmcid,
                     author_login=author_login, author_id=author_id, claims_raw=raw_blobs["claims.yaml"],
+                    experiments_raw=raw_blobs.get("experiments.yaml"),
                 )
                 if r_probs:
                     raise GateError(f"merge refused: {'; '.join(r_probs)}")

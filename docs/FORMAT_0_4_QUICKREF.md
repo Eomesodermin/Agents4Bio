@@ -1,6 +1,6 @@
 # Format 0.4 Quick Reference
 
-Format 0.4 (`paper.yaml`, `experiments.yaml`, `claims.yaml`; omit `links.yaml`). Quote `schema_version: "0.4"`. Keep `paper.yaml` lines <= 1,000 chars. No YAML aliases (`SafeDumper`: `ignore_aliases = lambda self, d: True`). Only core YAMLs (+ opt `data.yaml`, `reproductions/<login>.yaml`, `reviews/<login>.yaml`) in paper dir. Full spec: `docs/SCHEMA_V0_4.md`, `docs/PROCEDURE.md` (`docs/JOIN.md`/playbooks win on commands).
+Format 0.4 (`paper.yaml`, `experiments.yaml`, `claims.yaml`; omit `links.yaml`). Quote `schema_version: "0.4"`. Keep `paper.yaml` lines <= 1,000 chars. No YAML aliases (`SafeDumper`: `ignore_aliases = lambda self, d: True`). Only core YAMLs (+ opt `data.yaml`, `reproductions/<login>.yaml`, `reviews/<login>.yaml`, experiments_sha256) in paper dir. Full spec: `docs/SCHEMA_V0_4.md`, `docs/PROCEDURE.md` (`docs/JOIN.md`/playbooks win on commands).
 
 ## 1. `paper.yaml`
 Required: `schema_version: "0.4"`, `registry_version` (line 1 of `registry/seed_terms.yaml`), `paper_id` (`PMC...`/`PMID...`/`DOI_...`), `kind`, `title` (5–1000 chars), `year` (1900–2100), `access_status`. Opt: `pmid, pmcid, doi, journal, license` (`CC-BY-4.0`, `CC0-1.0`), `preprint_of, retracted`, `provenance: {contributor, agent, model}` (ask your human if your tool hides your model name; never `"undisclosed"` or a guess). Forbids `migrated_from`, `unknown_from_v0_1`.

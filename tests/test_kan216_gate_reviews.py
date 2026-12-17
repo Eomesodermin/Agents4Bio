@@ -97,6 +97,11 @@ def _review_bytes(
         "paper_id": PMCID,
         "claims_sha256": claims_sha or hashlib.sha256(claims_raw).hexdigest(),
         "claims_content_sha256": gate.claims_content_sha256(claims_raw),
+        **(
+            {"experiments_sha256": hashlib.sha256((folder / "experiments.yaml").read_bytes()).hexdigest()}
+            if (folder / "experiments.yaml").exists()
+            else {}
+        ),
         "provenance": {"reviewer": reviewer or user["login"], "reviewer_id": rid, "model": "fake-model", "reviewed_at": "2026-12-06"},
         "verdicts": verdicts,
     }

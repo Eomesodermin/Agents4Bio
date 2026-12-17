@@ -607,6 +607,7 @@ def collect_current_claim_verdicts(
         unchanged = getattr(review, "unchanged_with_deps_ids", None)
         if unchanged is None:
             unchanged = getattr(review, "unchanged_ids", frozenset())
+        fully_current = bool(review.current and getattr(review, "experiments_current", True))
         rank: int | None = getattr(review, "filing_rank", None)
         edited_dispute_rank: int | None = getattr(review, "dispute_rank", None)
         if edited_dispute_rank is None:
@@ -617,13 +618,13 @@ def collect_current_claim_verdicts(
                 continue
             qid = qualified_id(paper_id, cid)
             disputed = _is_disputed_verdict(v)
-            if review.current or cid in unchanged:
+            if fully_current or cid in unchanged:
                 if disputed:
                     paper_claims.setdefault(qid, []).append(v)
                 elif caught_plant and v.get("verdict") in ("agrees", "different_form"):
                     paper_claims.setdefault(qid, []).append(v)
                     key = (paper_id, qid)
-                    if review.current:
+                    if fully_current:
                         current_supported.add(key)
                     if rank is not None and (key not in best_support_rank or rank > best_support_rank[key]):
                         best_support_rank[key] = rank

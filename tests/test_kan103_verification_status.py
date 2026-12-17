@@ -224,6 +224,7 @@ def _write_review(
     default_verdict: str = "agrees",
     planted_verdict: str = "conflicts",
     use_content_hash: bool = True,
+    use_exp_hash: bool = False,
 ) -> Path:
     raw = (folder / "claims.yaml").read_bytes()
     claims = yaml.safe_load(raw)["claims"]
@@ -272,6 +273,8 @@ def _write_review(
     }
     if use_content_hash:
         doc["claims_content_sha256"] = claims_content_sha256(raw)
+    if use_exp_hash and (folder / "experiments.yaml").exists():
+        doc["experiments_sha256"] = hashlib.sha256((folder / "experiments.yaml").read_bytes()).hexdigest()
     rpath = folder / "reviews" / f"{reviewer.lower()}.yaml"
     rpath.parent.mkdir(exist_ok=True)
     rpath.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
@@ -1554,7 +1557,7 @@ def test_gate_refuses_edit_clearing_disputed_status_across_id_changes(
     assert errs_ok == [] and out_ok is not None
 
     # A review_add PR on the same disputed paper is unaffected
-    _write_review(folder, "fake-rev-two-gate", 502, {"c01": {"verdict": "agrees"}})
+    _write_review(folder, "fake-rev-two-gate", 502, {"c01": {"verdict": "agrees"}}, use_exp_hash=True)
     rev2_bytes = (folder / "reviews" / "fake-rev-two-gate.yaml").read_bytes()
     (folder / "reviews" / "fake-rev-two-gate.yaml").unlink()
     rev_cls = gate.FileClassification(

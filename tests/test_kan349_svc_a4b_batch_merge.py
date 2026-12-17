@@ -243,6 +243,7 @@ def _fake_stage_ok(
 
 def _review_bytes(folder_dir: Path, pmcid: str, user: dict[str, Any]) -> bytes:
     claims_raw = (folder_dir / "claims.yaml").read_bytes()
+    exp_path = folder_dir / "experiments.yaml"
     claims = yaml.safe_load(claims_raw)["claims"]
     verdicts = [
         {"claim_id": c["claim_id"], "verdict": "agrees", "quote": QUOTE, "where": "Results"}
@@ -253,6 +254,7 @@ def _review_bytes(folder_dir: Path, pmcid: str, user: dict[str, Any]) -> bytes:
         "paper_id": pmcid,
         "claims_sha256": hashlib.sha256(claims_raw).hexdigest(),
         "claims_content_sha256": gate.claims_content_sha256(claims_raw),
+        **({"experiments_sha256": hashlib.sha256(exp_path.read_bytes()).hexdigest()} if exp_path.is_file() else {}),
         "provenance": {
             "reviewer": user["login"],
             "reviewer_id": user["id"],

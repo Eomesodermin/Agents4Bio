@@ -4657,8 +4657,9 @@ def _reader_identity_problems(
 
 def _review_identity_problems(
     raw_text: str, *, label: str, pmcid: str, author_login: str, author_id: int, claims_raw: bytes,
+    experiments_raw: bytes | None = None,
 ) -> list[str]:
-    return _reader_identity_problems(
+    problems = _reader_identity_problems(
         raw_text,
         label=label,
         pmcid=pmcid,
@@ -4668,6 +4669,22 @@ def _review_identity_problems(
         skip_block="verdicts",
         stale_hint="run a4b review-template again and redo the review",
     )
+    has_exp_line = any(ln.startswith("experiments_sha256:") for ln in raw_text.split("\n"))
+    if has_exp_line or experiments_raw is not None:
+        got = _top_level_scalar(raw_text, "experiments_sha256")
+        if not (isinstance(got, str) and _HEX64_RE.match(got)):
+            problems.append(
+                f"{label} experiments_sha256 must be 64 lowercase hex characters; "
+                "run a4b review-template again and redo the review"
+            )
+        elif experiments_raw is None:
+            problems.append(f"{label} experiments_sha256 is set, but experiments.yaml is missing on main")
+        elif got != hashlib.sha256(experiments_raw).hexdigest():
+            problems.append(
+                f"{label} experiments_sha256 does not match the experiments.yaml on main; "
+                "run a4b review-template again and redo the review"
+            )
+    return problems
 
 
 def _confirmation_identity_problems(
@@ -5779,7 +5796,8 @@ def _amendment_main_side(repo_root: Path, cls: FileClassification, author_id: in
     try:
         if review_path.stat().st_size > MAX_REVIEW_YAML_BYTES:
             return "fail", [f"main {cls.folder}/{review_rel} is larger than {MAX_REVIEW_YAML_BYTES} bytes"]
-        ident = extract_review_identity_stdlib(review_path.read_text(encoding="utf-8"))
+        old_text = review_path.read_text(encoding="utf-8")
+        ident = extract_review_identity_stdlib(old_text)
     except (OSError, UnicodeDecodeError, GateError) as exc:
         return "fail", [f"main {cls.folder}/{review_rel} cannot be read: {exc}"]
     if ident["reviewer_id"] != author_id:
@@ -5807,11 +5825,22 @@ def _amendment_main_side(repo_root: Path, cls: FileClassification, author_id: in
             "the entry changed after the review: this review is of an older version of the claims, so it cannot be amended; "
             "file a new review if a slot is free"
         ]
+    if any(ln.startswith("experiments_sha256:") for ln in old_text.split("\n")):
+        old_exp = _top_level_scalar(old_text, "experiments_sha256")
+        try:
+            exp_raw = (repo_root / cls.folder / "experiments.yaml").read_bytes()
+        except OSError as exc:
+            return "fail", [f"experiments.yaml on main cannot be hashed ({exc})"]
+        if old_exp != hashlib.sha256(exp_raw).hexdigest():
+            return "fail", [
+                "the entry changed after the review: the experiments hash no longer matches the experiments.yaml on main; "
+                "file a new review if a slot is free"
+            ]
     return "ok", []
 
 
 def _amendment_identity_problems(old_text: str, new_text: str, *, label: str, pmcid: str, author_id: int) -> list[str]:
-    """What a review amendment may not change: the file's schema version, paper, both claims hashes and the reviewer."""
+    """What a review amendment may not change: the file's schema version, paper, claims/experiments hashes and the reviewer."""
     try:
         old, new = extract_review_identity_stdlib(old_text), extract_review_identity_stdlib(new_text)
     except GateError as exc:
@@ -5824,6 +5853,12 @@ def _amendment_identity_problems(old_text: str, new_text: str, *, label: str, pm
     for key in ("paper_id", "reviewer", "reviewer_id", "claims_sha256", "claims_content_sha256"):
         if new[key] != old[key]:
             problems.append(f"an amendment cannot change {key}: {label} has {new[key]!r}, the landed review has {old[key]!r}")
+    old_has_exp = any(ln.startswith("experiments_sha256:") for ln in old_text.split("\n"))
+    new_has_exp = any(ln.startswith("experiments_sha256:") for ln in new_text.split("\n"))
+    old_exp = _top_level_scalar(old_text, "experiments_sha256")
+    new_exp = _top_level_scalar(new_text, "experiments_sha256")
+    if old_has_exp != new_has_exp or new_exp != old_exp:
+        problems.append(f"an amendment cannot change experiments_sha256: {label} has {new_exp!r}, the landed review has {old_exp!r}")
     old_schema, new_schema = _top_level_scalar(old_text, "schema_version"), _top_level_scalar(new_text, "schema_version")
     if new_schema != old_schema:
         problems.append(f"an amendment cannot change schema_version: {label} has {new_schema!r}, the landed review has {old_schema!r}")

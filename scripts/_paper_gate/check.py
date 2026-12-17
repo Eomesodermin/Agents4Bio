@@ -83,6 +83,7 @@ from _paper_gate.validation import (
     _review_main_side,
     _sample_sheet_audit_main_side,
     _self_reproduction_reason,
+    _top_level_scalar,
     _validate_commits_count,
     build_main_duplicate_index,
     check_batch_body_rules,
@@ -940,7 +941,29 @@ def _cross_check_reader_identity(
 
 
 def _cross_check_review_identity(raw_bytes: bytes, parsed_doc: Any, *, label: str) -> list[str]:
-    return _cross_check_reader_identity(raw_bytes, parsed_doc, label=label, extractor=extract_review_identity_stdlib)
+    if not isinstance(parsed_doc, dict):
+        return [f"{label} must be a YAML mapping"]
+    try:
+        raw_text = raw_bytes.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return [f"{label} stdlib parser refused YAML: {exc}"]
+    exp_lines = [ln for ln in raw_text.split("\n") if ln.startswith("experiments_sha256:")]
+    if len(exp_lines) > 1:
+        return [f"{label} duplicate experiments_sha256 key"]
+    errs = _cross_check_reader_identity(raw_bytes, parsed_doc, label=label, extractor=extract_review_identity_stdlib)
+    if errs:
+        return errs
+    if "experiments_sha256" in parsed_doc or exp_lines:
+        py_exp = parsed_doc.get("experiments_sha256")
+        if type(py_exp) is not str:
+            return [f"{label} experiments_sha256 must be a str, got {type(py_exp).__name__}"]
+        std_exp = _top_level_scalar(raw_text, "experiments_sha256")
+        if std_exp != py_exp:
+            return [
+                f"{label} experiments_sha256 mismatch between PyYAML and stdlib parser "
+                f"(PyYAML={py_exp!r}, stdlib={std_exp!r})"
+            ]
+    return []
 
 
 
@@ -973,6 +996,10 @@ def _amendment_content_problems(
     else:
         if doc["claims_sha256"] != hashlib.sha256(claims_raw).hexdigest() or doc["claims_content_sha256"] != content:
             problems.append("the entry changed after the review: the claims hashes no longer match the claims.yaml on main")
+    if any(ln.startswith("experiments_sha256:") for ln in old_text.split("\n")):
+        exp_raw = raw_blobs.get("experiments.yaml")
+        if exp_raw is None or doc.get("experiments_sha256") != hashlib.sha256(exp_raw).hexdigest():
+            problems.append("the entry changed after the review: the experiments hash no longer matches the experiments.yaml on main")
 
     def claim_ids(d: Any) -> set[str] | None:
         verdicts = d.get("verdicts") if isinstance(d, dict) else None
@@ -1309,6 +1336,7 @@ def _review_content_problems(
     problems += _review_identity_problems(
         raw.decode("utf-8"), label=review_rel, pmcid=cls.pmcid, author_login=author_login,
         author_id=author_id, claims_raw=raw_blobs["claims.yaml"],
+        experiments_raw=raw_blobs.get("experiments.yaml"),
     )
     if problems:
         return problems, False

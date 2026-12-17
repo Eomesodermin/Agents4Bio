@@ -82,6 +82,11 @@ def _run_review_template(args: argparse.Namespace) -> int:
     out = pdir / "reviews" / (args.reviewer.lower() + ".yaml")
     try:
         raw, doc = _load_yaml(pdir / "claims.yaml", MAX_CLAIMS_YAML_BYTES)
+        exp_path = pdir / "experiments.yaml"
+        exp_sha: str | None = None
+        if exp_path.exists() or exp_path.is_symlink():
+            exp_raw, _ = _load_yaml(exp_path, MAX_CLAIMS_YAML_BYTES)
+            exp_sha = hashlib.sha256(exp_raw).hexdigest()
         backed = data_evidence(pdir, set(claim_ids_of(doc)))
         sample = [c["claim_id"] for c in review_task(pdir.resolve().name, args.reviewer_id, doc["claims"])]
     except ReviewError as exc:
@@ -95,6 +100,7 @@ def _run_review_template(args: argparse.Namespace) -> int:
         "paper_id": pdir.resolve().name,
         "claims_sha256": hashlib.sha256(raw).hexdigest(),
         "claims_content_sha256": claims_content_sha256(raw),
+        **({"experiments_sha256": exp_sha} if exp_sha is not None else {}),
         "provenance": {"reviewer": args.reviewer, "reviewer_id": args.reviewer_id, "model": args.model,
                        "reviewed_at": datetime.date.today().isoformat()},
         "verdicts": [{"claim_id": c, "verdict": "TODO", **({"data_supports": "TODO"} if c in backed else {})}

@@ -244,6 +244,7 @@ def _semantic_problems(
     allow_no_login: bool = False,
     claims_override: tuple[bytes, Any] | None = None,
     check_data: bool = True,
+    check_experiments: bool = True,
     data_usable: bool = True,
     data_problems: list[str] | None = None,
 ) -> list[str]:
@@ -285,6 +286,18 @@ def _semantic_problems(
             problems.append(f"claims_content_sha256 cannot be checked: {exc}")
     elif not stale and doc["claims_sha256"] != hashlib.sha256(claims_raw).hexdigest():
         problems.append("claims_sha256 does not match the claims.yaml in the folder")
+    if not stale and check_experiments and "experiments_sha256" in doc:
+        exp_path = paper_dir / "experiments.yaml"
+        if not (exp_path.is_symlink() or exp_path.exists()):
+            problems.append("experiments_sha256 is set, but experiments.yaml is missing from the folder")
+        else:
+            try:
+                exp_raw, _ = _load_yaml(exp_path, MAX_CLAIMS_YAML_BYTES)
+            except ReviewError as exc:
+                problems.append(str(exc))
+            else:
+                if hashlib.sha256(exp_raw).hexdigest() != doc["experiments_sha256"]:
+                    problems.append("experiments_sha256 does not match the experiments.yaml in the folder")
 
     known_ids = {i for i in (contributor_id, data_id) if i is not None}
     if login is not None and prov["reviewer"].lower() == login.lower():
@@ -381,6 +394,7 @@ class _Accepted(NamedTuple):
     filing_rank: int | None = None
     unchanged_with_deps_ids: frozenset[str] = frozenset()
     dispute_rank: int | None = None
+    experiments_current: bool = True
 
 
 def _claims_canonical_by_id(claims_doc: Any) -> dict[str, str]:
@@ -483,9 +497,9 @@ def _claim_dependencies_unchanged(
 
 
 def _counted_fields(doc: dict[str, Any]) -> dict[str, Any]:
-    """The parts of a review the counts and marks read: its paper id, claims hashes, reviewer, reviewer id and verdicts."""
+    """The parts of a review the counts and marks read: its paper id, claims/experiments hashes, reviewer, reviewer id and verdicts."""
     return {
-        **{k: doc[k] for k in ("paper_id", "claims_sha256", "claims_content_sha256") if k in doc},
+        **{k: doc[k] for k in ("paper_id", "claims_sha256", "claims_content_sha256", "experiments_sha256") if k in doc},
         "provenance": {k: doc["provenance"][k] for k in ("reviewer", "reviewer_id")},
         "verdicts": [{k: v[k] for k in ("claim_id", "verdict", "overclaim", "data_supports") if k in v}
                      for v in doc["verdicts"]],
@@ -574,7 +588,7 @@ def _accepted_reviews(
     are left out and listed as its docstring says."""
     skipped = stale_reviews if stale_reviews is not None else []
     accepted: list[_Accepted] = []
-    pending_plant: list[tuple[_Accepted, dict[str, Any], list[dict[str, Any]]]] = []
+    pending_plant: list[tuple[_Accepted, dict[str, Any], list[dict[str, Any]], Any, bytes | None, Any, str | None, bool]] = []
     history: _FolderHistory | None = None
     review_paths = (
         _scoped_review_paths(papers_root, only_dirs)
@@ -591,6 +605,16 @@ def _accepted_reviews(
                 raise ReviewError(f"{path}: " + "; ".join(errs))
             paper_dir = path.parent.parent
             claims_raw, current_claims_doc = _load_yaml(paper_dir / "claims.yaml", MAX_CLAIMS_YAML_BYTES)
+            exp_path = paper_dir / "experiments.yaml"
+            if exp_path.is_symlink() or exp_path.exists():
+                current_exp_raw, current_exp_doc = _load_yaml(exp_path, MAX_CLAIMS_YAML_BYTES)
+                if not isinstance(current_exp_doc, dict):
+                    raise ReviewError(f"{exp_path}: not a mapping")
+                current_exp_sha: str | None = hashlib.sha256(current_exp_raw).hexdigest()
+            else:
+                current_exp_raw = None
+                current_exp_doc = None
+                current_exp_sha = None
             claims_doc = current_claims_doc
             old: tuple[bytes, Any] | None = None
             key = _review_key(doc)
@@ -615,19 +639,17 @@ def _accepted_reviews(
             if old is None:
                 unchanged_ids = frozenset(real_ids)
                 unchanged_with_deps_ids = unchanged_ids
+                expected_exp_sha = doc.get("experiments_sha256")
+                experiments_current = expected_exp_sha is None or current_exp_sha == expected_exp_sha
+                need_exp_check = check_plant and (not experiments_current or expected_exp_sha is None)
             else:
                 reviewed_canon = _claims_canonical_by_id(claims_doc)
                 current_indexed = _index_yaml_items(current_claims_doc, "claims", "claim_id")
                 current_canon = current_indexed.canon
                 current_by_id = current_indexed.items
                 reviewed_exp_doc = history.experiments_for(key, review_name=path.name)
-                exp_path = paper_dir / "experiments.yaml"
-                if exp_path.is_symlink() or exp_path.exists():
-                    _, current_exp_doc = _load_yaml(exp_path, MAX_CLAIMS_YAML_BYTES)
-                    if not isinstance(current_exp_doc, dict):
-                        raise ReviewError(f"{exp_path}: not a mapping")
-                else:
-                    current_exp_doc = None
+                if "experiments_sha256" in doc and reviewed_exp_doc is None:
+                    reviewed_exp_doc = False
                 reviewed_snap = _exp_snapshot(reviewed_exp_doc)
                 current_snap = _exp_snapshot(current_exp_doc)
                 unchanged_ids = frozenset(
@@ -644,6 +666,8 @@ def _accepted_reviews(
                         current_snap,
                     )
                 )
+                experiments_current = False
+                need_exp_check = False
             usable = _data_usable(paper_dir, real_ids)
             data_changed = usable and _data_evidence_changed(paper_dir, doc, real_ids)
             if data_changed_reviews is not None:
@@ -662,17 +686,27 @@ def _accepted_reviews(
             if login is None:
                 skipped.append({"path": str(path), "reason": "paper.yaml names no contributor"})
                 continue
-            problems = _semantic_problems(paper_dir, path, _judged_doc(doc, old), None, check_data=not data_changed, claims_override=old,
-                                          data_usable=usable)
+            problems = _semantic_problems(paper_dir, path, _judged_doc(doc, old), None, check_data=not data_changed,
+                                          check_experiments=False, claims_override=old, data_usable=usable)
             if problems:
                 raise ReviewError(f"{path}: " + "; ".join(problems))
             item = _Accepted(
                 path, paper_dir, login, _counted_fields(doc), real_ids, set(backed),
                 old is None, unchanged_ids, True, unchanged_with_deps_ids=unchanged_with_deps_ids,
+                experiments_current=experiments_current,
             )
             accepted.append(item)
             if check_plant:
-                pending_plant.append((item, doc, claims_doc["claims"]))
+                pending_plant.append((
+                    item,
+                    doc,
+                    claims_doc["claims"],
+                    current_claims_doc if need_exp_check else None,
+                    current_exp_raw if need_exp_check else None,
+                    current_exp_doc if need_exp_check else None,
+                    doc.get("experiments_sha256") if need_exp_check else None,
+                    need_exp_check,
+                ))
         except HistoryUnavailable:
             raise
         except ReviewError as exc:
@@ -681,19 +715,62 @@ def _accepted_reviews(
             invalid_reviews.append({"path": str(path), "reason": str(exc)})
     if check_plant and pending_plant:
         filings = first_filings if first_filings is not None else _FirstFilings(
-            Path(papers_root), [item.path for item, _, _ in pending_plant]
+            Path(papers_root), [item.path for item, *_ in pending_plant]
         )
+        exp_items = [
+            (item.path, exp_sha)
+            for item, _, _, _, _, _, exp_sha, need in pending_plant
+            if need
+        ]
+        exp_results = filings.experiments_for_reviews(exp_items) if exp_items else {}
         out_accepted: list[_Accepted] = []
-        for item, full_doc, claims_list in pending_plant:
+        for item, full_doc, claims_list, cur_claims_doc, cur_exp_raw, cur_exp_doc, _exp_sha, need in pending_plant:
             filed = _first_filing_for_tally(filings, item.path, full_doc)
             planted, _, passed_plant = _review_plant_status(item.paper_dir.name, claims_list, filed)
             if filed is not None and planted == 0:
                 passed_plant = False
+            exp_cur = item.experiments_current
+            deps_ids = item.unchanged_with_deps_ids
+            if need:
+                status, val = exp_results.get(item.path, ("no_history", None))
+                reviewed_exp_doc: Any = None
+                compare_deps = False
+                if status == "missing":
+                    if cur_exp_doc is None:
+                        exp_cur = True
+                    else:
+                        exp_cur = False
+                        reviewed_exp_doc = None
+                        compare_deps = True
+                elif status == "raw":
+                    assert isinstance(val, bytes)
+                    if cur_exp_raw is not None and val == cur_exp_raw:
+                        exp_cur = True
+                    else:
+                        exp_cur = False
+                        parsed_old = _parse_claims(val)
+                        reviewed_exp_doc = parsed_old if isinstance(parsed_old, dict) else False
+                        compare_deps = True
+                elif status == "unmatched":
+                    exp_cur = False
+                    reviewed_exp_doc = False
+                    compare_deps = True
+                if compare_deps:
+                    cur_by_id = _index_yaml_items(cur_claims_doc, "claims", "claim_id").items
+                    rev_snap = _exp_snapshot(reviewed_exp_doc)
+                    cur_snap = _exp_snapshot(cur_exp_doc)
+                    deps_ids = frozenset(
+                        cid for cid in item.unchanged_ids
+                        if cid in cur_by_id
+                        and _claim_dependencies_unchanged(cur_by_id[cid], rev_snap, cur_snap)
+                    )
             out_accepted.append(
                 item._replace(
                     caught_plant=passed_plant,
                     filing_rank=filings.rank_for(item.path),
                     dispute_rank=filings.dispute_rank_for(item.path),
+                    unchanged_with_deps_ids=deps_ids,
+                    experiments_current=exp_cur,
                 )
             )
         return out_accepted
@@ -1475,6 +1552,7 @@ def trace_review_files(
     paths: set[str],
     *,
     latest_change_out: dict[str, str] | None = None,
+    latest_change_paths_out: dict[str, tuple[str, str]] | None = None,
 ) -> dict[str, tuple[list[tuple[str, str]], int]]:
     """For each review file now at a path in `paths`, its add commits [(commit, its path in that commit), ...] newest
     first and the number of commits that modified it, read from `review_file_changes`.
@@ -1483,7 +1561,8 @@ def trace_review_files(
     count as a modification) switch to the old path; an add at a new path whose blob matches a deleted review blob at
     another path continues from that deleted path; a deletion at the same path is passed over, so a file deleted and
     added again at the same path keeps its earlier adds and modifications. The earliest add is the first filing. When
-    `latest_change_out` is given, it records each traced file's newest content-changing or non-move add commit.
+    `latest_change_out` is given, it records each traced file's newest content-changing or non-move add commit;
+    `latest_change_paths_out` records `(commit, path_in_that_commit)` for the same change.
     """
     adds: dict[str, list[tuple[str, str]]] = {p: [] for p in paths}
     modified = dict.fromkeys(paths, 0)
@@ -1507,6 +1586,8 @@ def trace_review_files(
                     modified[name] += 1
                     if latest_change_out is not None:
                         latest_change_out.setdefault(name, commit)
+                    if latest_change_paths_out is not None:
+                        latest_change_paths_out.setdefault(name, (commit, path))
             else:
                 prev = _pop_deleted_source(deletes_by_oid, consumed, new_oid, path, idx)
                 if prev is not None:
@@ -1517,6 +1598,8 @@ def trace_review_files(
                         adds[name].append((commit, path))
                         if latest_change_out is not None:
                             latest_change_out.setdefault(name, commit)
+                        if latest_change_paths_out is not None:
+                            latest_change_paths_out.setdefault(name, (commit, path))
         elif status == "A":
             prev = _pop_deleted_source(deletes_by_oid, consumed, new_oid, path, idx)
             if prev is not None:
@@ -1527,11 +1610,15 @@ def trace_review_files(
                     adds[name].append((commit, path))
                     if latest_change_out is not None:
                         latest_change_out.setdefault(name, commit)
+                    if latest_change_paths_out is not None:
+                        latest_change_paths_out.setdefault(name, (commit, path))
         elif status == "M":
             for name in files:
                 modified[name] += 1
                 if latest_change_out is not None:
                     latest_change_out.setdefault(name, commit)
+                if latest_change_paths_out is not None:
+                    latest_change_paths_out.setdefault(name, (commit, path))
     return {p: (adds[p], modified[p]) for p in paths}
 
 
@@ -1550,12 +1637,16 @@ class _FirstFilings:
     """
 
     def __init__(self, papers_root: Path, paths: list[Path]) -> None:
+        self._papers_root = Path(papers_root)
         self.merged: set[Path] = set()
         self._checked_paths = set(paths)
         self._shallow = False
         self._n_commits = 0
         self.filing_rank: dict[Path, int] = {}
         self.latest_change_rank: dict[Path, int] = {}
+        self._adds_by_path: dict[Path, list[tuple[str, str]]] = {}
+        self._latest_commit_paths: dict[Path, tuple[str, str]] = {}
+        self._exp_raw_by_commit: dict[tuple[str, str], bytes | None] = {}
         info = _git_stdout(papers_root, "rev-parse", "--is-shallow-repository", "--show-prefix")
         if info is None:
             self.docs: dict[Path, dict[str, Any] | None] | None = None
@@ -1588,15 +1679,25 @@ class _FirstFilings:
             if change[6] and (change[1] == "A" or change[1].startswith("R"))
         }
         latest_changes: dict[str, str] = {}
-        traced = trace_review_files(changes, set(rel.values()), latest_change_out=latest_changes)
+        latest_change_paths: dict[str, tuple[str, str]] = {}
+        traced = trace_review_files(
+            changes,
+            set(rel.values()),
+            latest_change_out=latest_changes,
+            latest_change_paths_out=latest_change_paths,
+        )
         specs: list[str] = []
         keys: list[Path] = []
         for path, name in rel.items():
             adds = traced[name][0]
+            self._adds_by_path[path] = adds
             if adds:
                 rank = commit_rank.get(adds[-1][0])
                 if rank is not None:
                     self.filing_rank[path] = rank
+            latest_cp = latest_change_paths.get(name) or (adds[0] if adds else None)
+            if latest_cp is not None:
+                self._latest_commit_paths[path] = latest_cp
             latest_commit = latest_changes.get(name) or (adds[0][0] if adds else None)
             if latest_commit is not None:
                 d_rank = commit_rank.get(latest_commit)
@@ -1639,6 +1740,77 @@ class _FirstFilings:
     def dispute_rank_for(self, path: Path) -> int | None:
         """Newest review-changing commit order for disputes (higher = newer; untracked files rank above all commits)."""
         return self._rank_lookup(path, self.latest_change_rank)
+
+    def experiments_for_reviews(
+        self,
+        items: list[tuple[Path, str | None]],
+    ) -> dict[Path, tuple[str, bytes | bool | None]]:
+        """Resolve historical `experiments.yaml` bytes for `claims`-current reviews in one batched cat-file read."""
+        if not items:
+            return {}
+        if self._shallow and any(exp_sha is not None for _, exp_sha in items):
+            raise HistoryUnavailable(
+                f"{self._papers_root}: the clone is shallow, so the experiments.yaml history is incomplete; fetch the full history"
+            )
+        out: dict[Path, tuple[str, bytes | bool | None]] = {}
+        needed: set[tuple[str, str]] = set()
+        candidates_by_path: dict[Path, list[tuple[str, str]]] = {}
+        for path, exp_sha in items:
+            if self.docs is None or path not in self.docs:
+                out[path] = ("unmatched", False) if exp_sha is not None else ("no_history", None)
+                continue
+            if self._shallow:
+                out[path] = ("no_history", None)
+                continue
+            cands: list[tuple[str, str]] = []
+            if exp_sha is None:
+                adds = self._adds_by_path.get(path, ())
+                if adds:
+                    first_commit, first_rel = adds[-1]
+                    cands.append((first_commit, PurePosixPath(first_rel).parent.parent.as_posix()))
+            else:
+                latest = self._latest_commit_paths.get(path)
+                if latest is not None:
+                    cands.append((latest[0], PurePosixPath(latest[1]).parent.parent.as_posix()))
+                for commit, rel_path in self._adds_by_path.get(path, ()):
+                    pair = (commit, PurePosixPath(rel_path).parent.parent.as_posix())
+                    if pair not in cands:
+                        cands.append(pair)
+            if not cands:
+                out[path] = ("unmatched", False) if exp_sha is not None else ("no_history", None)
+                continue
+            candidates_by_path[path] = cands
+            needed.update(cands)
+
+        pending = sorted(needed - set(self._exp_raw_by_commit))
+        if pending:
+            specs = [
+                f"{commit}:{(PurePosixPath(folder_posix) / 'experiments.yaml').as_posix()}"
+                for commit, folder_posix in pending
+            ]
+
+            def on_blob(index: int, raw: bytes | None) -> bool:
+                self._exp_raw_by_commit[pending[index]] = raw
+                return False
+
+            _cat_file_batch(self._papers_root, specs, on_blob)
+
+        for path, exp_sha in items:
+            if path in out:
+                continue
+            cands = candidates_by_path[path]
+            if exp_sha is None:
+                raw = self._exp_raw_by_commit.get(cands[0])
+                out[path] = ("missing", None) if raw is None else ("raw", raw)
+            else:
+                matched_raw: bytes | None = None
+                for ck in cands:
+                    raw = self._exp_raw_by_commit.get(ck)
+                    if raw is not None and hashlib.sha256(raw).hexdigest() == exp_sha:
+                        matched_raw = raw
+                        break
+                out[path] = ("raw", matched_raw) if matched_raw is not None else ("unmatched", False)
+        return out
 
 
 def review_tally(
@@ -1742,8 +1914,8 @@ def review_tally(
                 data_changed.append({"path": str(path), "reason": DATA_UNUSABLE})
             data_problems: list[str] = []
             problems = _semantic_problems(paper_dir, path, _judged_doc(doc, old), None, stale=not fresh and old is None,
-                                          allow_no_login=True, claims_override=old, data_usable=usable,
-                                          data_problems=data_problems)
+                                          allow_no_login=True, claims_override=old, check_experiments=False,
+                                          data_usable=usable, data_problems=data_problems)
             if problems:
                 raise ReviewError(f"{path}: " + "; ".join(problems))
             if data_problems:
