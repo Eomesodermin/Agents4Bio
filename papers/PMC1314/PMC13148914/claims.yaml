@@ -1,0 +1,355 @@
+schema_version: '0.4'
+paper_id: PMC13148914
+claims:
+- claim_id: PMC13148914.c01
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:53448
+      label: methyl cellulose
+    detail: viscous transduction medium at 3 cPs
+    dose:
+      min: 1.5
+      max: 15
+      unit: cPs
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: GFP-positive primary NK cells after BaEV lentiviral transduction
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: dose_response
+    comparator:
+      label: standard medium at 0.8 cPs
+    dose:
+      min: 1.5
+      max: 15
+      unit: cPs
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13148914.e01
+  reported_stats:
+    p_value: 0.0036
+  magnitude: 7.8 plus or minus 2.0 fold more GFP-positive NK cells at the 3 cPs peak
+  notes: Transduction read 9 days after transduction to avoid pseudo-transduction; RM one-way ANOVA with Dunnett's test across the viscosity series, five donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B, Figure 1C
+    quote: Transduction efficiency peaked at 3 cPs, yielding a 7.8 ± 2.0 (p = 0.0036)-fold increase in %GFP+ NK cells.Figure 1Effects of medium viscosity on lentiviral transduction efficiency(A) Mean eGFP lentivirus titers of a single lentiviral production for BaEV and VSV-G as determined by functional titration on HEK293T cells or primary NK cells.
+- claim_id: PMC13148914.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:53448
+      label: methyl cellulose
+    detail: viscous transduction medium at 3 cPs with a fixed 1 uL of BaEV virus
+    dose:
+      value: 3
+      unit: cPs
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: transduction efficiency of primary NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: standard medium at 0.8 cPs with the same viral volume
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13148914.e02
+  magnitude: 5.02-fold with 1 uL of virus, against 2.07-fold from quintupling the viral volume from 1 to 5 uL in standard medium
+  notes: The authors read this as viscosity mattering more than viral dose; transduction with 0.25 uL of virus in VTM matched 5 uL in standard medium. No p value is given for the fold-change comparison itself.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Quintupling viral volume from 1 to 5 uL only yielded a 2.07-fold improvement in transduction, while increasing medium viscosity from 0.8 cPs to 3 cPs led to a 5.02-fold increase in transduction efficiency with just 1 uL of virus (Figure 1D).
+- claim_id: PMC13148914.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:53448
+      label: methyl cellulose
+    detail: viscous transduction medium of varying viscosity
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: viability of primary NK cells
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: standard medium at 0.8 cPs
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13148914.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: There were no differences in the viability of NK cells treated with standard medium or VTM (Figure 1E).
+- claim_id: PMC13148914.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:53448
+      label: methyl cellulose
+    detail: viscous transduction medium during VSV-G-pseudotyped lentiviral transduction
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: transduction efficiency of primary NK cells
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: standard medium at 0.8 cPs
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13148914.e04
+  notes: The authors take the VSV-G result as evidence that the viscosity effect depends on receptor-mediated endocytosis, since NK cells scarcely express the VSV-G receptor LDL-R but express the BaEV receptors ASCT1 and ASCT2. Some benefit appeared at lower viral volumes but maximum transduction was comparable, which they read as saturation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: In contrast, VSV-G lentivirus transduction did not significantly improve with VTM (Figure 1F), suggesting that VTM-mediated improvements in transduction efficiency remain dependent on receptor-mediated endocytosis pathways.17,18 Indeed, while there were some benefits to using VTM at lower viral volumes, the maximum transduction rates were comparable between VTM and standard transduction conditions, indicating a saturation of transduction with both approaches (Figure 1G).
+- claim_id: PMC13148914.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:53448
+      label: methyl cellulose
+    detail: 24 h in 3 cPs viscous transduction medium without virus followed by 48 h rest
+    dose:
+      value: 3
+      unit: cPs
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cytotoxicity, CD107a degranulation and IFN-gamma production
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: standard medium at 0.8 cPs
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13148914.e05
+  notes: Three-hour assay against K562 target cells, three donors; mixed-effects analysis with Sidak's test or a paired two-tailed t test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: VTM did not affect NK cytotoxic capacity, as measured by a classical cytotoxic assay against K562, nor did it impact degranulation, as measured by CD107a surface expression, or cytokine production (Figures 2A and 2B).
+- claim_id: PMC13148914.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:53448
+      label: methyl cellulose
+    detail: 24 h in 3 cPs viscous transduction medium without virus followed by 48 h rest
+    dose:
+      value: 3
+      unit: cPs
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: transcriptional profile of rested primary NK cells
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: standard medium at 0.8 cPs
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13148914.e06
+  notes: Bulk RNA-seq on two donors. Treated and untreated samples clustered together per donor in the PCA after resting and the top 100 differentially expressed genes showed no major difference, with inter-donor variability larger than any treatment effect. With two donors this is a weak null.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D, Figure 2E
+    quote: Furthermore, there were no major differences in the top 100 differentially expressed genes between NK cells treated with VTM or standard medium.
+- claim_id: PMC13148914.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:53448
+      label: methyl cellulose
+    detail: 3 cPs viscous transduction medium during BaEV lentiviral transduction
+    dose:
+      value: 3
+      unit: cPs
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: transduction efficiency and yield of primary NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: multi_level
+    comparator:
+      label: LentiBoost, ViralEntry, Vectofusin and RetroNectin
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13148914.e07
+  notes: Five donors, RM one-way ANOVA with Greenhouse-Geisser correction and Dunnett's test; p values are printed on the panels and not given in the text, so no number is recorded here. VTM also gave the highest yield of transduced cells at 9 days, and combining it with the commercial enhancers added nothing, which the authors read as VTM already maximising transduction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, Figure 3B, Figure 3C
+    quote: VTM was the most effective at improving transduction rates (Figures 3A and 3B).
+- claim_id: PMC13148914.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:53448
+      label: methyl cellulose
+    detail: 3 cPs viscous transduction medium during anti-CD22 CAR BFP transduction
+    dose:
+      value: 3
+      unit: cPs
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: anti-CD22 CAR expression on primary NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: standard medium at 0.8 cPs
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13148914.e08
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: 4.66 plus or minus 1.66 fold
+  notes: BaEV titres for the CAR construct were lower than for eGFP, which the authors attribute to the larger transgene; surface CAR measured with Siglec-2 tracked the BFP reporter closely.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Despite low viral titers, transduction with VTM increased CAR expression by 4.66 ± 1.66-fold (p < 0.0001) (Figure 4D).
+- claim_id: PMC13148914.c09
+  subject:
+    kind: measured_outcome
+    label: anti-CD22 CAR expression on primary NK cells
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: killing of CD22-positive B-ALL target cells
+  direction: increase
+  context_id: ctx_car_nk
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13148914.e09
+  notes: Cytotoxicity against RS4;11 cells and their CD22 knockout counterpart, so the killing is antigen-dependent. The authors present this as expected rather than as a tested dose-response, and give no correlation statistic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E
+    quote: As expected, NK cells with higher transduction levels and CAR expression showed more killing of CD22+ B-ALL target cells (RS4;11) (Figure 4E).
+- claim_id: PMC13148914.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:53448
+      label: methyl cellulose
+    detail: 3 cPs viscous transduction medium during Cas9-BFP transduction
+    dose:
+      value: 3
+      unit: cPs
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Cas9-BFP transduction efficiency of primary NK cells
+  direction: increase
+  context_id: ctx_cas9_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: standard medium at 0.8 cPs
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13148914.e10
+  notes: Construct of about 9.5 kb, near the roughly 10 kb lentiviral packaging limit; three donors, paired two-tailed t test, with the p value shown on the panel rather than in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: VTM significantly improved transduction of Cas9-BFP compared to standard medium (Figure 5B).
+- claim_id: PMC13148914.c11
+  subject:
+    kind: other
+    label: Cas9-mediated cleavage at the AAVS1 locus
+    description: T7 endonuclease I cleavage products from a roughly 500 bp PCR amplicon spanning the AAVS1 target site
+  predicate: occurs_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_cas9_nk
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13148914.e11
+  notes: Cleavage products appeared in sorted BFP-positive cells and were absent from the BFP-negative fraction, alongside an electroporated Cas9 positive control and a wild-type NK control.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C, Figure 5D
+    quote: The presence of cleavage products in BFP+ cells (Figure 5D) and the lack of cutting in the BFP− group confirmed active Cas9-mediated genome editing.Figure 5Transduction of Cas9 into primary NK cells using VTM(A) Schematic representation of the transgene, with approximate cargo size between LTRs.(B) Transduction efficiency of NK cells 9 days post-transduction with Cas9-BFP (n = 3 biological replicates).
