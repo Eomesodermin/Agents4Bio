@@ -1,0 +1,215 @@
+schema_version: '0.4'
+paper_id: PMC12886383
+claims:
+- claim_id: PMC12886383.c01
+  subject:
+    kind: cell_type
+    id: CL:0001067
+    label: group 1 innate lymphoid cell
+  predicate: occurs_in
+  object:
+    kind: disease
+    id: MONDO:0004989
+    label: breast carcinoma
+  direction: present
+  context_id: ctx_tumor
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12886383.e02
+  notes: Mammary tumours of MMTV-PyMT mice; NK cells, mostly of the M1 phenotype, and ILC1s made up most of the ILC infiltrate, while the lung was dominated by M2 NK cells and ILC2s.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C, Figure 2D
+    quote: In the lung, amongst the four ILC subsets, NK cells, particularly the M2 subset, and ILC2s constituted the major populations (Supplementary Figure 3C), while in mammary tumors, NK cells, largely of the M1 phenotype, and ILC1s represented most of the ILC infiltrate (Figures 2C, D).
+- claim_id: PMC12886383.c02
+  subject:
+    kind: protein
+    label: Mki67
+    id: ENSMUSG00000031004
+    taxon: NCBITaxon:10090
+  predicate: differs_between
+  object:
+    kind: other
+    label: PyMT mammary tumour ILCs
+    description: innate lymphoid cells infiltrating mammary tumours of MMTV-PyMT mice
+  direction: increase
+  context_id: ctx_tumor
+  comparison:
+    type: two_group
+    comparator:
+      label: ILCs from the lung of the same mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12886383.e03
+  - PMC12886383.e04
+  notes: Read from percent-positive heatmaps with no test printed; immature NK cells were the highest Ki67 subset within the tumour.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: We observed that immature NK cells express higher levels of Ki67 compared to the other ILC subsets, and proliferation capacity in tumors was markedly higher in all ILCs compared to those in the lung (Figure 3).
+- claim_id: PMC12886383.c03
+  subject:
+    kind: protein
+    label: Pdcd1
+    id: ENSMUSG00000026285
+    taxon: NCBITaxon:10090
+  predicate: differs_between
+  object:
+    kind: other
+    label: PyMT mammary tumour ILC2s
+    description: group 2 innate lymphoid cells infiltrating mammary tumours of MMTV-PyMT mice
+  direction: increase
+  context_id: ctx_tumor
+  comparison:
+    type: two_group
+    comparator:
+      label: ILC2s from the lung of the same mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12886383.e03
+  - PMC12886383.e04
+  notes: ILC2s carried the highest PD-1 of all tumour ILC subsets; lung ILC2s also had a smaller PD-1-positive fraction, so this is a shift rather than an on-off difference.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: We observed increased PD-1+ ILC2s in mammary tumors, similar to our previous observations in melanoma (34), although a smaller subset of ILC2s in the lung also expressed PD-1 (Figure 3).
+- claim_id: PMC12886383.c04
+  subject:
+    kind: protein
+    label: Il1rl1
+    id: ENSMUSG00000026069
+    taxon: NCBITaxon:10090
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0002089
+    label: group 2 innate lymphoid cell, mouse
+  direction: present
+  context_id: ctx_tumor
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12886383.e03
+  notes: ST2 is encoded by Il1rl1; the authors report it as exclusive to ILC2s among the ILC subsets in both tissues.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Unsurprisingly, ST2 expression was exclusive to ILC2s (Figure 3).
+- claim_id: PMC12886383.c05
+  subject:
+    kind: protein
+    label: Klrg1
+    id: ENSMUSG00000030114
+    taxon: NCBITaxon:10090
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0001067
+    label: group 1 innate lymphoid cell
+  direction: absent
+  context_id: ctx_tumor
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12886383.e03
+  notes: The same panel found KLRG1 on nearly half of lung ILC1s from the same mice, so the absence in tumour ILC1s is a positive finding rather than a staining failure.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Interestingly, KLRG1 was expressed by nearly half of lung ILC1s, whereas KLRG1+ ILC1s were absent in the tumor (Figure 3).
+- claim_id: PMC12886383.c06
+  subject:
+    kind: measured_outcome
+    label: ILC2 percentage of live CD45-positive cells
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: integrated clustering of the spectral flow data
+    description: the batch-integration step applied to lung and tumour spectral flow cytometry data before re-clustering
+  direction: 'null'
+  context_id: ctx_tumor
+  comparison:
+    type: two_group
+    comparator:
+      label: clustering before integration
+  significance: not_significant
+  claim_type: method
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12886383.e05
+  notes: Wilcoxon matched-pairs signed rank test with exact p values on the figure; the authors use this as evidence that integration added resolution without distorting proportions.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E, Figure 4F
+    quote: After quantification of the proportion of each cell type, we found that the percentage of ILC2s remained similar before and after integration (Figures 4E, F), indicating that the integration process did not affect clustering accuracy but, instead, improved data resolution with the identification of additional unique subsets.
+- claim_id: PMC12886383.c07
+  subject:
+    kind: measured_outcome
+    label: tumour-infiltrating lymphocyte frequency
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: acquisition on the Sony ID7000 spectral analyser
+    description: the same antibody panel acquired on a Sony ID7000 instead of the Cytek Aurora
+  direction: 'null'
+  context_id: ctx_tumor
+  comparison:
+    type: two_group
+    comparator:
+      label: acquisition on the Cytek Aurora
+  significance: not_significant
+  claim_type: method
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12886383.e06
+  notes: Marker-level differences did appear, notably CD25 on ILC2s, and CD4 T cell resolution was lower on the Sony instrument, so the equivalence claim covers frequencies only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: We did not observe differences in lymphocyte frequencies when compared to the data acquired from the Cytek Aurora flow cytometer (Figure 5A), although we did find small discrepancies in marker expression levels, particularly CD25 expression on ILC2s (Figure 3; Supplementary Figures 13-14).
+- claim_id: PMC12886383.c08
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: 25-parameter 24-colour spectral flow panel with clustering pipeline
+  task:
+    label: resolving innate lymphoid cell subsets in murine tissues
+  comparison_outcome: standalone
+  metrics:
+  - name: lymphoid cell subsets resolved
+    higher_is_better: true
+    method_value: 13
+  significance: not_tested
+  evaluation_split: authors_own_data
+  context_id: ctx_tumor
+  backed_by:
+  - PMC12886383.e01
+  is_authors_own_method: true
+  notes: The 13 subsets come from unsupervised clustering of 159,751 cells from lung and mammary tumour of MMTV-PyMT mice; the count is the authors' own labelling of merged clusters, not a benchmark against another method.
+  rests_on: both
+  locator:
+    section: Introduction
+    figure_or_table: Figure 1
+    quote: After unbiased clustering, we identified 13 lymphoid cell subsets, including NK cells, ILC1s, ILC2s, and ILC3s, and various sub-populations.
