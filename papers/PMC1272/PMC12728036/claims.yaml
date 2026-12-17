@@ -1,0 +1,169 @@
+schema_version: "0.4"
+paper_id: "PMC12728036"
+claims:
+  - claim_id: PMC12728036.c01
+    subject: {kind: measured_outcome, label: "percentage of CD16+CD56high NK cells among CD3-negative cells"}
+    predicate: differs_between
+    object: {kind: disease, label: insomnia, id: "MONDO:0013600"}
+    direction: decrease
+    context_id: ctx_students
+    comparison: {type: two_group, comparator: {kind: other, label: "students with normal sleep", description: "students scoring above 16 on the Sleep Condition Indicator"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: 0.022}
+    magnitude: "4.5 percent versus 7.4 percent"
+    notes: "Self-reported insomnia by questionnaire. The absolute count of this subset did not reach significance, at p of 0.067, and the other blood count and NK parameters did not differ."
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Table 2"}
+  - claim_id: PMC12728036.c02
+    subject: {kind: measured_outcome, label: "blood haemoglobin concentration"}
+    predicate: differs_between
+    object: {kind: disease, label: insomnia, id: "MONDO:0013600"}
+    direction: increase
+    context_id: ctx_students
+    comparison: {type: two_group, comparator: {kind: other, label: "students with normal sleep", description: "students scoring above 16 on the Sleep Condition Indicator"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: 0.039}
+    magnitude: "13.3 versus 12.6 grams per decilitre"
+    notes: "The authors note that the higher value stayed within the normal range."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 2", quote: "Students who reported experiencing insomnia had a higher hemoglobin concentration compared to normal students; however, the value remained within normal range (Table 2)."}
+  - claim_id: PMC12728036.c03
+    subject: {kind: measured_outcome, label: "percentage of total NK cells among CD3-negative cells"}
+    predicate: differs_between
+    object: {kind: measured_outcome, label: "GAD-7 anxiety severity category"}
+    direction: decrease
+    context_id: ctx_students
+    comparison: {type: multi_level}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    reported_stats: {p_value: 0.004}
+    magnitude: "37.5 percent in the normal group down to 10.9 percent in the severe group"
+    notes: "Across the minimal, mild, moderate and severe GAD-7 categories. The absolute count fell in the same way, at p of 0.027, and the text gives p of 0.0018 for the Figure 3A comparison."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3A", quote: "The percentage of total NK cells was negatively correlated with increasing symptoms of GAD-7, showing the lowest percentage of such cells among students with severe symptoms (p = 0.0018; Figure 3A)."}
+  - claim_id: PMC12728036.c04
+    subject: {kind: measured_outcome, label: "percentage of CD16+CD56dim NK cells among CD3-negative cells"}
+    predicate: differs_between
+    object: {kind: measured_outcome, label: "GAD-7 anxiety severity category"}
+    direction: decrease
+    context_id: ctx_students
+    comparison: {type: multi_level}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    reported_stats: {p_value: 0.009}
+    magnitude: "29 percent in the normal group down to 7.5 percent in the severe group"
+    notes: "The absolute count of this subset fell as well, at p of 0.026."
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Figure 3B; Table 3"}
+  - claim_id: PMC12728036.c05
+    subject: {kind: measured_outcome, label: "percentage of CD16+CD56high NK cells among CD3-negative cells"}
+    predicate: differs_between
+    object: {kind: measured_outcome, label: "GAD-7 anxiety severity category"}
+    direction: decrease
+    context_id: ctx_students
+    comparison: {type: multi_level}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    reported_stats: {p_value: 0.034}
+    notes: "The absolute count of this subset did not reach significance, at p of 0.071."
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Table 3"}
+  - claim_id: PMC12728036.c06
+    subject: {kind: measured_outcome, label: "GAD-7 total score"}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "percentage of total NK cells among CD3-negative cells"}
+    direction: decrease
+    context_id: ctx_insomnia
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    magnitude: "Spearman rs of -0.457"
+    notes: "Spearman correlation among the 32 students reporting insomnia; the count of total NK cells correlated similarly, at rs of -0.439."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 4", quote: "The analysis indicated a significant negative moderate correlation between the proportion and count of both total NK cells and the CD16+CD56dim subset and GAD-7 scoring only among the participants who reported experiencing insomnia (rs = \u22120.457, rs = \u22120.439, rs = \u22120.474, and rs = \u22120.446, respectively; Table 4)."}
+  - claim_id: PMC12728036.c07
+    subject: {kind: measured_outcome, label: "GAD-7 total score"}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "percentage of CD16+CD56dim NK cells among CD3-negative cells"}
+    direction: decrease
+    context_id: ctx_insomnia
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    magnitude: "Spearman rs of -0.474"
+    notes: "Among the students reporting insomnia; the count of this subset gave rs of -0.446. The CD16+CD56high subset did not reach significance in either measure."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 4", quote: "The analysis indicated a significant negative moderate correlation between the proportion and count of both total NK cells and the CD16+CD56dim subset and GAD-7 scoring only among the participants who reported experiencing insomnia (rs = \u22120.457, rs = \u22120.439, rs = \u22120.474, and rs = \u22120.446, respectively; Table 4)."}
+  - claim_id: PMC12728036.c08
+    subject: {kind: measured_outcome, label: "GAD-7 total score"}
+    predicate: not_associated_with
+    object: {kind: measured_outcome, label: "percentage of total NK cells among CD3-negative cells"}
+    direction: "null"
+    context_id: ctx_normal_sleep
+    comparison: {type: continuous}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    magnitude: "Spearman rs of -0.261"
+    notes: "Among the 28 students with normal sleep none of the NK measures reached significance, which is the contrast the authors draw with the insomnia group."
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Table 4"}
+  - claim_id: PMC12728036.c09
+    subject: {kind: measured_outcome, label: "GAD-7 total score"}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "percentage of CD16+CD56dim NK cells among CD3-negative cells"}
+    direction: decrease
+    context_id: ctx_insomnia
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    reported_stats: {p_value: 0.004, ci: {low: -2.345, high: -0.479, level: 95}}
+    magnitude: "regression coefficient -1.412, R squared 0.242"
+    notes: "Multivariate regression among the students reporting insomnia; the absolute count gave a coefficient of -47.080 with an R squared of 0.216 and p of 0.007. In the normal sleep group none of these regressions reached significance."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 4E-4H", quote: "The regression coefficient for the percentage was \u03b2 = -1.412 (SE = 0.457, 95% CI: -2.345 to -0.479, R2 = 0.242, p = 0.004)."}
+  - claim_id: PMC12728036.c10
+    subject: {kind: measured_outcome, label: "GAD-7 total score"}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "percentage of total NK cells among CD3-negative cells"}
+    direction: decrease
+    context_id: ctx_insomnia
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    reported_stats: {p_value: 0.007, ci: {low: -2.664, high: -0.467, level: 95}}
+    magnitude: "regression coefficient -1.565, R squared 0.220"
+    notes: "Multivariate regression among the students reporting insomnia, covering Figures 4A to 4D; the authors report that the GAD-7 score explained 22 percent of the variation in the proportion of total NK cells and 17.8 percent of the variation in their number."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 4A-4D", quote: "Among the students who reported experiencing insomnia, GAD-7 scoring predicted a smaller proportion of total NK cell frequency and count, wherein GAD-7 scoring explained 22% and 17.8% of the change in proportion and number of total NK cells, respectively (Figures 4A-D)."}
