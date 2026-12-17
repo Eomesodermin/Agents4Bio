@@ -1,0 +1,266 @@
+schema_version: '0.4'
+paper_id: PMC12592164
+models: []
+contexts:
+- context_id: ctx_dog_sts
+  taxon: NCBITaxon:9615
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0700156
+    label: canine soft tissue sarcoma
+- context_id: ctx_dog_tissues
+  taxon: NCBITaxon:9615
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  - kind: anatomy
+    id: UBERON:0001987
+    label: placenta
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_human_tissues
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  - kind: anatomy
+    id: UBERON:0001987
+    label: placenta
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_human_ups
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0002142
+    label: undifferentiated pleomorphic sarcoma
+- context_id: ctx_dog_trial
+  taxon: NCBITaxon:9615
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_tcga_ups
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0002142
+    label: undifferentiated pleomorphic sarcoma
+- context_id: ctx_tcga_mel
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+experiments:
+- experiment_id: PMC12592164.e01
+  locator: Figure 1A, Figure 1B, Figure 1C
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_dog_sts
+  reported_n: 1
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1259073
+  datasets:
+  - use: deposited
+    described_as: single-cell RNA sequencing of CD45-positive cells from a canine spindle cell sarcoma
+    source_kind: repository
+    locatable: true
+    dataset_id: PRJNA1259073
+    repository: SRA
+- experiment_id: PMC12592164.e02
+  locator: Figure 1D, Figure 1E, Figure 1F, Figure 1G, Figure 1H, Figure 1I
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_dog_tissues
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1259073
+  datasets:
+  - use: deposited
+    described_as: canine tumour NK cells integrated with canine blood and tissue NK cells
+    source_kind: repository
+    locatable: true
+    dataset_id: PRJNA1259073
+    repository: SRA
+- experiment_id: PMC12592164.e03
+  locator: Figure 2A, Figure 2B, Figure 2C, Figure 2D, Figure 2E, Figure 2F, Figure 2G, Figure 2H, Figure 2I
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_human_tissues
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: published human and canine blood and tissue single-cell NK cell datasets
+    source_kind: atlas
+    locatable: false
+- experiment_id: PMC12592164.e04
+  locator: Figure 2J, Figure 2K, Figure 2L, Figure 2M, Figure 2N
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_human_ups
+  reported_n: 1
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: single-cell RNA sequencing of a human undifferentiated pleomorphic sarcoma, sample SRC141
+    source_kind: repository
+    locatable: true
+    dataset_id: GSE212527
+    repository: GEO
+- experiment_id: PMC12592164.e05
+  locator: Figure 3D, Figure 3E, Figure 3F, Figure 3G, Figure 3H, Figure 3I
+  assay: EFO:0008913
+  design: prospective_cohort
+  context_id: ctx_dog_trial
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1259073
+  datasets:
+  - use: deposited
+    described_as: single-cell RNA sequencing of twelve pre- and post-treatment PBMC samples from six trial dogs
+    source_kind: repository
+    locatable: true
+    dataset_id: PRJNA1259073
+    repository: SRA
+- experiment_id: PMC12592164.e06
+  locator: Figure 4A, Figure 4B, Figure 4C, Figure 4D, Figure 4E, Figure 4F, Figure 4G
+  assay: EFO:0008913
+  design: prospective_cohort
+  context_id: ctx_dog_trial
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1259073
+  datasets:
+  - use: deposited
+    described_as: NK cells subset from the integrated trial PBMC single-cell dataset
+    source_kind: repository
+    locatable: true
+    dataset_id: PRJNA1259073
+    repository: SRA
+- experiment_id: PMC12592164.e07
+  locator: Figure 4H
+  assay: UNRESOLVED:survival analysis of public bulk expression data
+  design: retrospective_cohort
+  context_id: ctx_tcga_ups
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: TCGA-SARC clinical and RNA expression data for undifferentiated pleomorphic sarcoma, retrieved through UCSC Xena
+    source_kind: web_tool
+    locatable: false
+- experiment_id: PMC12592164.e08
+  locator: Figure 4I
+  assay: UNRESOLVED:survival analysis of public bulk expression data
+  design: retrospective_cohort
+  context_id: ctx_tcga_mel
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: TCGA melanoma clinical and RNA expression data, retrieved through UCSC Xena
+    source_kind: web_tool
+    locatable: false
+- experiment_id: PMC12592164.e09
+  locator: Figure 2C, Figure 2G, Figure 2H, Figure 2I
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_dog_tissues
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: published canine blood and tissue single-cell NK cell datasets integrated with the human datasets
+    source_kind: atlas
+    locatable: false
