@@ -2633,7 +2633,9 @@ def check_registry_ids(
     return []
 
 
-def unresolved_term_summary(entry: dict[str, Any], reg: Any = None) -> dict[str, Any]:
+def unresolved_term_summary(
+    entry: dict[str, Any], reg: Any = None, *, repo_root: Path | None = None
+) -> dict[str, Any]:
     """Count resolved and unresolved biological term mentions in a v0.2-v0.4 entry."""
     resolved = 0
     unresolved = 0
@@ -2653,7 +2655,7 @@ def unresolved_term_summary(entry: dict[str, Any], reg: Any = None) -> dict[str,
             taxon = ent.get("taxon") if isinstance(ent.get("taxon"), str) else default_taxon
             if isinstance(taxon, str) and taxon != MIGRATION_MARKER:
                 if reg is None:
-                    reg = _default_registry(str(Path(_schema_dir(None)).parents[1]))
+                    reg = _default_registry(str(Path(_schema_dir(repo_root)).parents[1]))
                 if not has_gene_table(reg, taxon):
                     return
         unresolved += 1

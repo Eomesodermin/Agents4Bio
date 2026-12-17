@@ -1345,7 +1345,10 @@ class Registry:
             root = default_root
             is_external_custom_data_dir = default_reg_dir is None or reg_dir.resolve() != default_reg_dir.resolve()
         else:
-            root = find_repo_root(repo_root)
+            if repo_root is not None and (Path(repo_root) / "registry" / "seed_terms.yaml").is_file():
+                root = Path(repo_root).resolve()
+            else:
+                root = find_repo_root(repo_root)
             seed = root / "registry" / "seed_terms.yaml"
             reg_dir = Path(data_dir) if data_dir else root / "registry"
             is_external_custom_data_dir = data_dir is not None and reg_dir.resolve() != (root / "registry").resolve()

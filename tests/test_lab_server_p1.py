@@ -2237,3 +2237,177 @@ def test_r4_f8_build_node_id_unvalidated_omits_attr() -> None:
         graph_src="graph.json",
     )
     assert "data-cmap-node-id" not in html_str
+
+
+def test_submit_installed_wheel_threads_repo_root_without_find_repo_root(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Regression: SubmitService with explicit repo_root works from an installed wheel outside any checkout."""
+    import a4b.map_postprocess as map_postprocess
+    import a4b.paper_check_v02 as paper_check_v02
+    import a4b.registry as a4b_registry
+    import a4b.schema_v02 as schema_v02
+    import a4b.server.submit as submit_mod
+    from a4b.server.submit import SubmitService
+
+    def _fail_find_repo_root(*_args: Any, **_kwargs: Any) -> Path:
+        raise FileNotFoundError("no repo root in wheel env")
+
+    monkeypatch.setattr(a4b_registry, "find_repo_root", _fail_find_repo_root)
+    monkeypatch.setattr(schema_v02, "find_repo_root", _fail_find_repo_root)
+    monkeypatch.setattr(submit_mod, "find_repo_root", _fail_find_repo_root)
+    monkeypatch.setattr(map_postprocess, "find_repo_root", _fail_find_repo_root)
+    monkeypatch.chdir(tmp_path)
+
+    captured_ce: list[dict[str, Any]] = []
+    orig_check_entry = paper_check_v02.check_entry
+
+    def _spy_check_entry(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        res = orig_check_entry(*args, **kwargs)
+        captured_ce.append(res)
+        return res
+
+    monkeypatch.setattr(paper_check_v02, "check_entry", _spy_check_entry)
+
+    pmcid = "PMC9199001"
+    q1 = "SYNTH_GENE_A increased synthetic fixture condition A in treated samples."
+    q2 = "SYNTH_GENE_B increased SYNTH_NOVEL_UNMAPPED_GENE_XYZ in treated samples."
+    paper_text = f"{q1}\n{q2}\n"
+    paper_doc = {
+        "schema_version": "0.4",
+        "registry_version": "2026.12.ensembl-verified-v0.2",
+        "paper_id": pmcid,
+        "kind": "research",
+        "pmcid": pmcid,
+        "pmid": "39199001",
+        "doi": "10.1234/wheel.9199001",
+        "title": f"Wheel repo_root threading regression {pmcid}",
+        "year": 2026,
+        "journal": "Synthetic Biology Journal",
+        "access_status": "open_access_reuse",
+        "license": "CC-BY-4.0",
+        "retracted": False,
+        "provenance": {
+            "contributor": "wheel-user",
+            "agent": "test-client",
+            "model": "test-model",
+        },
+    }
+    exp_doc = {
+        "schema_version": "0.4",
+        "paper_id": pmcid,
+        "models": [],
+        "contexts": [
+            {
+                "context_id": "ctx1",
+                "taxon": HUMAN,
+                "anatomy": [{"kind": "anatomy", "id": "UBERON:0002107", "label": "liver"}],
+                "cell_type": [],
+                "disease_state": {"kind": "disease", "label": "NAFLD"},
+                "model_system": "human_in_vivo",
+                "sex": "not_reported",
+                "age_or_stage": "not_reported",
+            }
+        ],
+        "experiments": [
+            {
+                "experiment_id": "exp1",
+                "locator": "Figure 1",
+                "assay": "UNRESOLVED:SYNTH_ASSAY",
+                "design": "controlled_laboratory_experiment",
+                "context_id": "ctx1",
+                "reported_n": "not_reported",
+                "reported_unit": "not_reported",
+                "data_availability": {"kind": "not_deposited", "accession_or_file": None},
+            }
+        ],
+    }
+    claims_doc = {
+        "schema_version": "0.4",
+        "paper_id": pmcid,
+        "claims": [
+            {
+                "claim_id": f"{pmcid}.c01",
+                "claim_kind": "biological",
+                "subject": {"kind": "gene", "id": SYNTH_GENE_A, "label": "SYNTH_GENE_A"},
+                "predicate": "increases",
+                "object": {"kind": "disease", "id": DISEASE, "label": "synthetic fixture condition A"},
+                "direction": "increase",
+                "comparison": {"type": "two_group", "comparator": {"label": "control group"}},
+                "context_id": "ctx1",
+                "significance": "significant",
+                "claim_type": "qualitative_result",
+                "asserted_strength": "causal",
+                "author_certainty": "demonstrated",
+                "backed_by": ["exp1"],
+                "rests_on": "text",
+                "locator": {"section": "Results", "quote": q1},
+            },
+            {
+                "claim_id": f"{pmcid}.c02",
+                "claim_kind": "biological",
+                "subject": {"kind": "gene", "id": SYNTH_GENE_B, "label": "SYNTH_GENE_B"},
+                "predicate": "increases",
+                "object": {"kind": "gene", "label": "SYNTH_NOVEL_UNMAPPED_GENE_XYZ"},
+                "direction": "increase",
+                "comparison": {"type": "two_group", "comparator": {"label": "control group"}},
+                "context_id": "ctx1",
+                "significance": "significant",
+                "claim_type": "qualitative_result",
+                "asserted_strength": "causal",
+                "author_certainty": "demonstrated",
+                "backed_by": ["exp1"],
+                "rests_on": "text",
+                "locator": {"section": "Results", "quote": q2},
+            },
+        ],
+        "citations": [],
+    }
+    raw_body = json.dumps(
+        {
+            "papers": [
+                {
+                    "pmcid": pmcid,
+                    "files": {
+                        "paper.yaml": yaml.safe_dump(paper_doc, sort_keys=False),
+                        "experiments.yaml": yaml.safe_dump(exp_doc, sort_keys=False),
+                        "claims.yaml": yaml.safe_dump(claims_doc, sort_keys=False),
+                    },
+                }
+            ]
+        }
+    ).encode("utf-8")
+
+    schema_v02._schema_dir_cached.cache_clear()
+    schema_v02._default_registry_cached.cache_clear()
+    try:
+        qdb = tmp_path / "submit_queue.sqlite"
+        svc = SubmitService(
+            queue_db_path=qdb,
+            repo_root=REPO_ROOT,
+            paper_text_provider=lambda _pmcid: paper_text,
+            fetch_paper_text=False,
+            verify_licence=False,
+            verify_sources=False,
+        )
+        status_code, payload = svc.submit_authenticated_payload(
+            424242, "wheel-user", "ghp_wheel_test_token_1234567890", raw_body
+        )
+    finally:
+        schema_v02._schema_dir_cached.cache_clear()
+        schema_v02._default_registry_cached.cache_clear()
+
+    assert status_code == 202, payload
+    assert len(payload["submissions"]) == 1
+    sub = payload["submissions"][0]
+    assert sub["pmcid"] == pmcid
+    assert sub["status"] == "queued"
+    assert len(captured_ce) == 1
+    ce = captured_ce[0]
+    assert ce["result"] == "passed"
+    assert "gene:SYNTH_NOVEL_UNMAPPED_GENE_XYZ" in ce["unresolved_terms"]
+    assert any(
+        m.get("mark") == "unlinked_disease_state" and "MONDO:0013209" in m.get("sentence", "")
+        for m in ce["marks"]
+    )
+

@@ -618,6 +618,7 @@ def check_paper_dir(
         text_file=text_file,
         fetch=fetch,
         verify_licence=effective_verify_licence,
+        repo_root=repo_root,
     )
     ce_errors = [f"{e.get('kind', 'ERR')}: {e.get('message', '')}" for e in (ce.get("errors") or [])]
     if ce_errors:

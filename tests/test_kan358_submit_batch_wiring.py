@@ -1469,7 +1469,7 @@ def test_end_to_end_submit_flush_check_merge_worker_reconcile(
 
     svc = SubmitService(
         queue_db_path=qdb,
-        repo_root=checkout,
+        repo_root=REPO_ROOT,
         token_verifier=_verifier,
         paper_text_provider=lambda _pm: QUOTE + "\n",
     )

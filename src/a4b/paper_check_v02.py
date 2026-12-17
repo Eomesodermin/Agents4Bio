@@ -850,7 +850,11 @@ def _submission_problems(entry: dict[str, Any]) -> list[str]:
 
 
 def _format_problems(
-    entry: dict[str, Any], file_problems: list[str], *, allow_older_v02: bool = False,
+    entry: dict[str, Any],
+    file_problems: list[str],
+    *,
+    allow_older_v02: bool = False,
+    repo_root: Path | None = None,
 ) -> tuple[list[str], dict[str, Any]]:
     old = _old_format(entry.get("paper"), allow_older_v02=allow_older_v02)
     if old:
@@ -867,7 +871,7 @@ def _format_problems(
         checked_entry = upgrade_v03_to_v04(checked_entry)
     try:
         problems = (
-            validate_entry_docs(checked_entry, strict_unresolved=not allow_older_v02)
+            validate_entry_docs(checked_entry, repo_root=repo_root, strict_unresolved=not allow_older_v02)
             or _submission_problems(checked_entry)
             + _identifier_problems(checked_entry["paper"])
             + _licence_problems(checked_entry["paper"])
@@ -877,7 +881,9 @@ def _format_problems(
         return ["entry: nested too deeply"], checked_entry
 
 
-def _disease_state_marks(entry: dict[str, Any], reg: Any = None) -> list[dict[str, str]]:
+def _disease_state_marks(
+    entry: dict[str, Any], reg: Any = None, *, repo_root: Path | None = None
+) -> list[dict[str, str]]:
     """Non-blocking marks for bare free-text context.disease_state labels that match a MONDO term."""
     candidates: list[tuple[str, str, str]] = []
     for ctx in (entry.get("experiments") or {}).get("contexts") or []:
@@ -892,7 +898,7 @@ def _disease_state_marks(entry: dict[str, Any], reg: Any = None) -> list[dict[st
     if not candidates:
         return []
     if reg is None:
-        reg = _default_registry(str(Path(_schema_dir(None)).parents[1]))
+        reg = _default_registry(str(Path(_schema_dir(repo_root)).parents[1]))
     marks: list[dict[str, str]] = []
     for target_id, where, label in candidates:
         term = reg.resolve_disease_label(label)
@@ -928,6 +934,7 @@ def check_entry(
     *,
     allow_older_v02: bool = False,
     verifications_dir: Path | None = None,
+    repo_root: Path | None = None,
 ) -> dict[str, Any]:
     out: dict[str, Any] = {
         "result": "refused", "errors": [], "marks": [], "reason": None,
@@ -947,11 +954,13 @@ def check_entry(
 
     given_text = None if text_file is None else _read_text_file(text_file)
     entry, file_problems = _load_entry(entry_dir)
-    format_problems, entry = _format_problems(entry, file_problems, allow_older_v02=allow_older_v02)
+    format_problems, entry = _format_problems(
+        entry, file_problems, allow_older_v02=allow_older_v02, repo_root=repo_root
+    )
     for problem in format_problems:
         error("FORMAT", problem)
     if not file_problems and isinstance(entry, dict) and not _old_format(entry.get("paper"), allow_older_v02=allow_older_v02):
-        out.update(unresolved_term_summary(entry))
+        out.update(unresolved_term_summary(entry, repo_root=repo_root))
     if format_problems:
         if verifications_dir is not None:
             paper_obj = entry.get("paper") if isinstance(entry, dict) else None
@@ -1035,8 +1044,8 @@ def check_entry(
                 file=sys.stderr,
             )
             out["completeness"] = {"status": "error"}
-    out["marks"] = [{"claim_id": c, "mark": m, "sentence": s} for c, m, s in entry_marks(entry)]
-    out["marks"].extend(_disease_state_marks(entry))
+    out["marks"] = [{"claim_id": c, "mark": m, "sentence": s} for c, m, s in entry_marks(entry, repo_root=repo_root)]
+    out["marks"].extend(_disease_state_marks(entry, repo_root=repo_root))
     if text is not None:
         out["marks"].extend(human_taxon_guard_marks(entry, text))
     if out["completeness"].get("sparse_flag"):
@@ -1048,7 +1057,7 @@ def check_entry(
             "mark": "sparse_entry",
             "sentence": "; ".join(comp_reasons),
         })
-    conf_verdicts, conf_errors = entry_confirmation_verdicts(entry_dir)
+    conf_verdicts, conf_errors = entry_confirmation_verdicts(entry_dir, repo_root=repo_root)
     for conf_err in conf_errors:
         error("CONFIRMATION", conf_err)
     if text is not None and entry["paper"]["access_status"] != OPEN_ACCESS and not conf_errors:
@@ -1100,6 +1109,7 @@ def check_entry(
             probs = check_blind_pass(
                 entry_dir,
                 bpath,
+                repo_root=repo_root,
                 verify_grounding=(text is not None),
                 paper_text=text,
             )

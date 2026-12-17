@@ -93,13 +93,14 @@ def _digest(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def _schema() -> dict[str, Any]:
-    path = find_repo_root() / "schema" / "confirmation_v0.1" / "confirmation.schema.json"
+def _schema(repo_root: Path | None = None) -> dict[str, Any]:
+    root = Path(repo_root) if repo_root is not None else find_repo_root()
+    path = root / "schema" / "confirmation_v0.1" / "confirmation.schema.json"
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _validate_schema(doc: Any) -> list[str]:
-    validator = jsonschema.Draft202012Validator(_schema())
+def _validate_schema(doc: Any, *, repo_root: Path | None = None) -> list[str]:
+    validator = jsonschema.Draft202012Validator(_schema(repo_root))
     errs = sorted(validator.iter_errors(doc), key=lambda e: list(e.path))
     out: list[str] = []
     for err in errs:
@@ -294,6 +295,7 @@ def check_confirmation(
     contributor_id: int | None = None,
     allow_no_login: bool = False,
     require_task_coverage: bool = True,
+    repo_root: Path | None = None,
 ) -> list[str]:
     """Validate a `confirmations/<login>.yaml` file; return problem messages (empty means passed)."""
     pdir = Path(paper_dir)
@@ -317,7 +319,7 @@ def check_confirmation(
         return [f"{cpath}: {exc}"]
     if value_problems := scan_parsed_values(doc, str(cpath)):
         return value_problems
-    schema_problems = [f"confirmation {err}" for err in _validate_schema(doc)]
+    schema_problems = [f"confirmation {err}" for err in _validate_schema(doc, repo_root=repo_root)]
     if schema_problems:
         return schema_problems
 
@@ -508,6 +510,7 @@ def _collect_paper_confirmations(
     require_task_coverage: bool = True,
     history_cache: dict[Path, dict[str, tuple[bytes, Any] | None]] | None = None,
     relative_error_prefix: bool = False,
+    repo_root: Path | None = None,
 ) -> tuple[dict[str, list[dict[str, Any]]], list[tuple[Path, str]]]:
     """Validate and collect confirmation verdicts for one paper directory.
 
@@ -549,6 +552,7 @@ def _collect_paper_confirmations(
             path,
             contributor_id=contributor_id,
             require_task_coverage=require_task_coverage and fresh,
+            repo_root=repo_root,
         )
         if not fresh:
             problems = [
@@ -757,6 +761,7 @@ def entry_confirmation_verdicts(
     contributor_id: int | None = None,
     check_plant: bool = True,
     require_task_coverage: bool = True,
+    repo_root: Path | None = None,
 ) -> tuple[dict[str, list[dict[str, Any]]], list[str]]:
     """Validate all `confirmations/*.yaml` inside `entry_dir` and return `(verdicts_by_qid, errors)`."""
     edir = Path(entry_dir)
@@ -787,6 +792,7 @@ def entry_confirmation_verdicts(
         require_task_coverage=require_task_coverage,
         history_cache={},
         relative_error_prefix=True,
+        repo_root=repo_root,
     )
     return verdicts, [reason for _, reason in errs]
 

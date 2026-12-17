@@ -298,7 +298,10 @@ def _load_map_aliases_cached(alias_path_str: str, mtime_ns: int, size: int) -> d
 
 def load_map_aliases(repo_root: Path | None = None) -> dict[tuple[str, str], str]:
     """Load and validate `registry/map_aliases.yaml`, cached by file path and stat metadata."""
-    root = find_repo_root(repo_root)
+    if repo_root is not None and (Path(repo_root) / "registry" / "seed_terms.yaml").is_file():
+        root = Path(repo_root).resolve()
+    else:
+        root = find_repo_root(repo_root)
     alias_path = root / "registry" / "map_aliases.yaml"
     if not alias_path.is_file():
         return {}
