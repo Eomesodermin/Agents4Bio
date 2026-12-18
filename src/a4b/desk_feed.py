@@ -339,17 +339,26 @@ def _filed(folder: Path) -> tuple[list[str], list[str]]:
 _UNSET = object()
 
 
-def _review_doc_is_fresh(doc: object, raw_sha: str, content_sha: str) -> bool:
-    """The gate's rule (`_review_text_is_fresh`) on a parsed review: with a `claims_content_sha256` key, stale only when
-    it is a 64-hex string that differs from the content hash of the current claims.yaml; without the key, stale only
-    when a 64-hex `claims_sha256` differs from the sha256 of its bytes. Anything unreadable or not a hex hash is fresh."""
-    if not isinstance(doc, dict):
-        return True
-    if "claims_content_sha256" in doc:
-        got = doc["claims_content_sha256"]
-        return not (isinstance(got, str) and re.fullmatch(r"[0-9a-f]{64}", got) and got != content_sha)
-    got = doc.get("claims_sha256")
-    return not (isinstance(got, str) and re.fullmatch(r"[0-9a-f]{64}", got)) or got == raw_sha
+def _match_review_paths(folder: Path, names: list[str]) -> tuple[dict[str, list[Path]], list[Path]]:
+    """Map each login in `names` to matching `reviews/*.yaml` paths and the flat path list."""
+    matched_by_name: dict[str, list[Path]] = {name: [] for name in names}
+    all_paths: list[Path] = []
+    review_files = sorted((folder / "reviews").glob("*.yaml"))
+    for name in names:
+        for f in review_files:
+            if f.stem.lower() == name:
+                matched_by_name[name].append(f)
+                all_paths.append(f)
+    return matched_by_name, all_paths
+
+
+def _names_in_path_set(names: list[str], matched_by_name: dict[str, list[Path]], path_set: set[Path]) -> list[str]:
+    """Ordered unique logins from `names` with at least one file in `path_set`."""
+    selected: list[str] = []
+    for name in names:
+        if any(f in path_set for f in matched_by_name[name]) and name not in selected:
+            selected.append(name)
+    return selected
 
 
 def _fresh_names(
@@ -374,14 +383,7 @@ def _fresh_names(
         return []
     from a4b.reviews import fresh_review_files
 
-    matched_by_name: dict[str, list[Path]] = {name: [] for name in names}
-    all_paths: list[Path] = []
-    review_files = sorted((folder / "reviews").glob("*.yaml"))
-    for name in names:
-        for f in review_files:
-            if f.stem.lower() == name:
-                matched_by_name[name].append(f)
-                all_paths.append(f)
+    matched_by_name, all_paths = _match_review_paths(folder, names)
     if not all_paths:
         return []
     fresh_set = fresh_review_files(
@@ -394,11 +396,7 @@ def _fresh_names(
         max_bytes=None,
         filings_cache=_filings_cache,  # type: ignore[arg-type]
     )
-    fresh = []
-    for name in names:
-        if any(f in fresh_set for f in matched_by_name[name]) and name not in fresh:
-            fresh.append(name)
-    return fresh
+    return _names_in_path_set(names, matched_by_name, fresh_set)
 
 
 def _read_blobs(ids: list[str]) -> dict[str, bytes]:
@@ -594,8 +592,12 @@ def _review_tasks(papers_root: Path, held, resolve):
             return True
         return False
 
+    from a4b import reviews as _reviews
+
     seen: dict[object, int] = {}
-    filings_cache: dict[Path, object] = {}
+    pending_reviews: list[dict] = []
+    need_history_paths: list[Path] = []
+    need_history_items: list[tuple[Path, str | None]] = []
     for path, doc in found:
         paper = path.parent.name
         if doc.get("retracted") is True:
@@ -626,23 +628,101 @@ def _review_tasks(papers_root: Path, held, resolve):
                     continue
                 except OSError:
                     claims = None
+            raw_sha: str | None = None
+            content_sha: str | None = None
+            matched_by_name: dict[str, list[Path]] = {name: [] for name in names}
+            all_paths: list[Path] = []
+            fast_fresh: set[Path] = set()
+            paper_need_history: list[tuple[Path, str | None, dict]] = []
+            current_exp_raw: bytes | None = None
+            if names and claims is not None:
+                try:
+                    raw_sha = hashlib.sha256(claims).hexdigest()
+                    content_sha = claims_content_sha256(claims)
+                except ClaimsHashError as e:
+                    exclude(paper, "review", "claims_unreadable", f"claims.yaml cannot be hashed ({e})")
+                    continue
+                matched_by_name, all_paths = _match_review_paths(path.parent, names)
+                if all_paths:
+                    fast_fresh, paper_need_history, current_exp_raw = _reviews._scan_reviews_fast(
+                        path.parent,
+                        all_paths,
+                        claims,
+                        raw_sha=raw_sha,
+                        content_sha=content_sha,
+                        check_experiments=True,
+                        max_bytes=None,
+                    )
+                    for rev_path, got_exp, _ in paper_need_history:
+                        need_history_paths.append(rev_path)
+                        need_history_items.append((rev_path, got_exp))
+            pending_reviews.append({
+                "paper": paper,
+                "folder": path.parent,
+                "owner": owner,
+                "names": names,
+                "claims": claims,
+                "raw_sha": raw_sha,
+                "content_sha": content_sha,
+                "matched_by_name": matched_by_name,
+                "all_paths": all_paths,
+                "fast_fresh": fast_fresh,
+                "need_history": paper_need_history,
+                "current_exp_raw": current_exp_raw,
+            })
+
+    filings: object = None
+    if need_history_paths:
+        # Scope _FirstFilings strictly to review files needing history, and pre-warm all experiments blobs in one batch.
+        filings = _reviews._FirstFilings(
+            papers_root,
+            list(dict.fromkeys(need_history_paths)),
+            load_docs=False,
+        )
+        if filings.docs is not None and not filings._shallow and need_history_items:
             try:
-                fresh = _fresh_names(path.parent, names, claims, _filings_cache=filings_cache)
-                stale = [n for n in names if n not in fresh]
-                exp_stale = (
-                    [
-                        n
-                        for n in stale
-                        if n in _fresh_names(path.parent, names, claims, experiments_sha=None, _filings_cache=filings_cache)
-                    ]
-                    if stale else []
-                )
-            except ClaimsHashError as e:
-                exclude(paper, "review", "claims_unreadable", f"claims.yaml cannot be hashed ({e})")
-                continue
-            candidates.append({"paper": paper, "task": "review", "login": owner[1], "when": times[paper], "bound": bound[paper], "commit": commits[paper],
-                               "names": names, "dir": "reviews", "count": "excluded", "fresh": fresh,
-                               "stale": stale, "exp_stale": exp_stale})
+                filings.experiments_for_reviews(need_history_items)
+            except _reviews.HistoryUnavailable:
+                pass
+
+    for item in pending_reviews:
+        paper = item["paper"]
+        names = item["names"]
+        claims = item["claims"]
+        if not names:
+            fresh: list[str] = []
+        elif claims is None or not item["all_paths"]:
+            fresh = list(names) if claims is None else []
+        else:
+            fresh_set = _reviews._finish_fresh_review_files(
+                item["folder"],
+                claims,
+                item["fast_fresh"],
+                item["need_history"],
+                item["current_exp_raw"],
+                first_filings=filings,  # type: ignore[arg-type]
+            )
+            fresh = _names_in_path_set(names, item["matched_by_name"], fresh_set)
+        stale = [n for n in names if n not in fresh]
+        if stale and claims is not None:
+            claims_fresh_set, _, _ = _reviews._scan_reviews_fast(
+                item["folder"],
+                item["all_paths"],
+                claims,
+                raw_sha=item["raw_sha"],
+                content_sha=item["content_sha"],
+                check_experiments=False,
+                max_bytes=None,
+            )
+            exp_stale = [
+                n for n in stale
+                if any(f in claims_fresh_set for f in item["matched_by_name"][n])
+            ]
+        else:
+            exp_stale = list(stale)
+        candidates.append({"paper": paper, "task": "review", "login": item["owner"][1], "when": times[paper],
+                           "bound": bound[paper], "commit": commits[paper], "names": names, "dir": "reviews",
+                           "count": "excluded", "fresh": fresh, "stale": stale, "exp_stale": exp_stale})
     with_data = []
     for path, doc in found:
         if (path.parent / "data.yaml").is_file():

@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import hashlib
+import io
+import json
 import os
 from pathlib import Path
+import shutil
+import stat
 import subprocess
 import sys
 from typing import Any
@@ -35,6 +39,7 @@ from test_kan216_gate_reviews import (  # noqa: E402,F401
     _open_review_pr,
     _refused,
     _review_bytes,
+    _stage,
     _summary,
     switches_on_and_no_network,
 )
@@ -452,7 +457,6 @@ def test_security_fail_closed_and_f3_mutants_killed(tmp_path: Path) -> None:
 
     # Backward-compatible 3-arg calls ignore experiments_sha256
     assert gate._review_text_is_fresh(base_text.replace(real_exp_sha, other_exp_sha), raw_sha, content_sha) is True
-    assert desk_feed._review_doc_is_fresh(yaml.safe_load(base_text.replace(real_exp_sha, other_exp_sha)), raw_sha, content_sha) is True
     rev_a_path.write_text(base_text, encoding="utf-8")
 
     # 2. Claims-stale review MUST STILL count as fresh when experiments.yaml is unreadable/dir/symlink (kills F3 mutants!)
@@ -668,3 +672,676 @@ def test_merge_worker_without_pyyaml_merges_after_experiments_edit_and_fails_clo
         api_ok, repo_root=checkout, refresh_main=True, remote_url=str(origin), allow_local_remote=True, owner_login="Harlan144",
     )
     assert [m["pr_number"] for m in summary_ok["merged"]] == [401]
+
+
+def test_cat_file_batch_handles_2600_specs_without_deadlock(tmp_path: Path) -> None:
+    """R2-F1: _cat_file_batch streams stdin from a writer thread so >64 KiB spec batches never deadlock."""
+    repo = tmp_path / "repo"
+    papers = repo / "papers"
+    n_specs = 2600
+    for i in range(n_specs):
+        d = papers / "PMC9400" / f"PMC9400{i // 10:04d}" / "reviews"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"rev-{i}.yaml").write_text("schema_version: review-0.1\nnote: " + ("x" * 1500) + "\n", encoding="utf-8")
+    _init_repo(repo)
+    specs = [f"HEAD:papers/PMC9400/PMC9400{i // 10:04d}/reviews/rev-{i}.yaml" for i in range(n_specs)]
+    seen: list[int] = []
+    reviews._cat_file_batch(papers, specs, lambda idx, raw: seen.append(idx if raw is not None else -1) and False)
+    assert len(seen) == n_specs and all(idx >= 0 for idx in seen)
+
+
+def test_desk_feed_scopes_first_filings_to_history_needed_papers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """R2-F1: desk_feed constructs at most one _FirstFilings per run, scoped strictly to papers needing history."""
+    repo = tmp_path / "repo"
+    papers = repo / "papers"
+    p_legacy = "PMC9371101"
+    p_hashed_ok = "PMC9371102"
+    p_no_exp = "PMC9371103"
+    p_unsampled = "PMC9371104"
+
+    f_legacy = _write_entry_with_experiments(papers, p_legacy, [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    f_hashed = _write_entry_with_experiments(papers, p_hashed_ok, [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    f_no_exp = _write_entry_with_experiments(papers, p_no_exp, [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    (f_no_exp / "experiments.yaml").unlink()
+    f_unsampled = _write_entry_with_experiments(papers, p_unsampled, [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    _init_repo(repo)
+
+    _write_review_with_exp_hash(f_legacy, "rev-leg", 9601, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _write_review_with_exp_hash(f_hashed, "rev-hash", 9602, {"c01": {"verdict": "agrees"}}, include_exp_hash=True)
+    _write_review_with_exp_hash(f_no_exp, "rev-noexp", 9603, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _write_review_with_exp_hash(f_unsampled, "rev-unsamp", 9604, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _git_ts(repo, 1_900_000_100, "Add reviews across 4 papers")
+
+    # Edit exp1 on p_legacy so it needs history resolution
+    edoc = yaml.safe_load((f_legacy / "experiments.yaml").read_text(encoding="utf-8"))
+    edoc["experiments"][0]["assay"] = "OBI:0000854"
+    (f_legacy / "experiments.yaml").write_text(yaml.safe_dump(edoc, sort_keys=False), encoding="utf-8")
+    _git_ts(repo, 1_900_200_000, "Edit exp1 on legacy paper")
+
+    recorded: list[tuple[list[Path], bool]] = []
+    orig_cls = reviews._FirstFilings
+
+    def spy_filings(root: Path, paths: list[Path], **kwargs: Any) -> reviews._FirstFilings:
+        recorded.append((list(paths), bool(kwargs.get("load_docs", True))))
+        return orig_cls(root, paths, **kwargs)
+
+    monkeypatch.chdir(repo)
+    monkeypatch.setattr(reviews, "_FirstFilings", spy_filings)
+    monkeypatch.setattr(desk_feed, "review_sampled", lambda paper, position, commit: paper != p_unsampled)
+
+    rows, _ = desk_feed.review_tasks(repo / "papers")
+    assert rows[(p_legacy, "review")]["slots"] == 2
+    assert rows[(p_hashed_ok, "review")]["slots"] == 1
+    assert rows[(p_no_exp, "review")]["slots"] == 1
+    assert len(recorded) == 1
+    assert recorded[0][0] == [f_legacy / "reviews" / "rev-leg.yaml"]
+    assert recorded[0][1] is False
+
+
+def test_gate_fresh_review_count_cache_invalidates_on_mutations(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """R2-F1: gate._fresh_review_count reuses cached state on identical repeats and invalidates on any mutation."""
+    repo = tmp_path / "repo"
+    papers = repo / "papers"
+    pid = "PMC9371105"
+    folder = _write_entry_with_experiments(papers, pid, [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    _init_repo(repo)
+    _write_review_with_exp_hash(folder, "rev-a", 9611, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _git_ts(repo, 1_900_000_100, "Add legacy review")
+
+    assert gate._fresh_review_count(folder) == 1
+    assert gate._fresh_review_count(folder) == 1
+
+    # Working-tree experiments.yaml edit invalidates immediately (before commit)
+    edoc = yaml.safe_load((folder / "experiments.yaml").read_text(encoding="utf-8"))
+    edoc["experiments"][0]["assay"] = "OBI:0000854"
+    (folder / "experiments.yaml").write_text(yaml.safe_dump(edoc, sort_keys=False), encoding="utf-8")
+    assert gate._fresh_review_count(folder) == 0
+    _git_ts(repo, 1_900_100_000, "Commit assay edit")
+    assert gate._fresh_review_count(folder) == 0
+
+    # Untracked vs staged-in-index review invalidates on git add / git reset even without HEAD change
+    extra = _write_review_with_exp_hash(folder, "rev-b", 9612, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    assert gate._fresh_review_count(folder) == 1  # rev-b untracked -> fresh, rev-a stale
+    _gate_git(repo, "add", str(extra.relative_to(repo)))
+    assert gate._fresh_review_count(folder) == 1
+    _gate_git(repo, "reset", "-q")
+    extra.unlink()
+
+    # Removing git from PATH still raises HistoryUnavailable
+    empty_bin = tmp_path / "emptybin"
+    empty_bin.mkdir()
+    monkeypatch.setenv("PATH", str(empty_bin))
+    with pytest.raises(reviews.HistoryUnavailable):
+        gate._fresh_review_count(folder)
+
+
+def test_unmatched_hashed_review_stays_fresh_and_missing_experiments_frees_legacy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """R2-F2 & rv_missing_status_kept: squashed unmatched hashed review stays fresh; legacy before experiments.yaml frees."""
+    # 1. R2-F2: owner squash removes old experiments.yaml commit -> status == "unmatched" must keep slot
+    repo = tmp_path / "repo_sq"
+    papers = repo / "papers"
+    pid = "PMC9371106"
+    folder = _write_entry_with_experiments(papers, pid, [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    _init_repo(repo)
+    _write_review_with_exp_hash(folder, "rev-a", 9621, {"c01": {"verdict": "agrees"}})
+    _write_review_with_exp_hash(folder, "rev-b", 9622, {"c01": {"verdict": "agrees"}})
+    _git_ts(repo, 1_900_000_100, "Add hashed reviews")
+
+    edoc = yaml.safe_load((folder / "experiments.yaml").read_text(encoding="utf-8"))
+    edoc["experiments"][0]["assay"] = "OBI:0000854"
+    (folder / "experiments.yaml").write_text(yaml.safe_dump(edoc, sort_keys=False), encoding="utf-8")
+    _git_ts(repo, 1_900_200_000, "Biological edit")
+    assert gate._fresh_review_count(folder) == 0
+
+    squashed = tmp_path / "squashed"
+    shutil.copytree(repo, squashed, ignore=shutil.ignore_patterns(".git"))
+    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=squashed, check=True)
+    _git_ts(squashed, 1_900_300_000, "Squashed history")
+    sq_folder = squashed / "papers" / pid[:7] / pid
+    claims_raw = (sq_folder / "claims.yaml").read_bytes()
+    assert gate._fresh_review_count(sq_folder) == 2
+    assert desk_feed._fresh_names(sq_folder, ["rev-a", "rev-b"], claims_raw) == ["rev-a", "rev-b"]
+    # Tally still drops reader_verified on unmatched history
+    assert resolve_papers_verification_statuses(squashed / "papers")[f"{pid}.c01"] == "unverified"
+
+    # 2. rv_missing_status_kept: legacy review committed BEFORE experiments.yaml existed frees slot once experiments.yaml is added
+    repo2 = tmp_path / "repo_missing"
+    papers2 = repo2 / "papers"
+    pid2 = "PMC9371107"
+    folder2 = _write_entry_with_experiments(papers2, pid2, [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    saved_exp = (folder2 / "experiments.yaml").read_bytes()
+    (folder2 / "experiments.yaml").unlink()
+    _init_repo(repo2)
+    _write_review_with_exp_hash(folder2, "rev-leg", 9623, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _git_ts(repo2, 1_900_000_100, "Legacy review before experiments.yaml")
+    (folder2 / "experiments.yaml").write_bytes(saved_exp)
+    _git_ts(repo2, 1_900_200_000, "Add experiments.yaml after legacy review")
+    claims2 = (folder2 / "claims.yaml").read_bytes()
+    assert gate._fresh_review_count(folder2) == 0
+    assert desk_feed._fresh_names(folder2, ["rev-leg"], claims2) == []
+
+
+def test_unjudged_claim_edit_and_fail_closed_history_branches(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """R2-F3: kill rv_unjudged_claims_count and all fail-closed branch survivors in reviews.fresh_review_files."""
+    repo = tmp_path / "repo"
+    papers = repo / "papers"
+    pid = "PMC9371108"
+    folder = _write_entry_with_experiments(
+        papers,
+        pid,
+        [
+            _claim_with_exp("c01", "exp1"),
+            _claim_with_exp("c02", "exp2", direction="decrease", label=SYNTH_GENE_B),
+            _claim_with_exp("c03", "exp3", direction="increase", label="TP53"),
+        ],
+        [_exp("exp1"), _exp("exp2"), _exp("exp3")],
+    )
+    _init_repo(repo)
+    # Reviews judge c01 and c02 only; c03 (backed by exp3) is unjudged
+    for idx, (rname, rid, inc_exp) in enumerate((("rev-a", 9631, True), ("rev-b", 9632, False))):
+        rp = _write_review_with_exp_hash(folder, rname, rid, {"c01": {"verdict": "agrees"}, "c02": {"verdict": "agrees"}}, include_exp_hash=inc_exp)
+        rdoc = yaml.safe_load(rp.read_text(encoding="utf-8"))
+        rdoc["verdicts"] = [v for v in rdoc["verdicts"] if v["claim_id"] not in ("c03", f"{pid}.c03")]
+        rp.write_text(yaml.safe_dump(rdoc, sort_keys=False), encoding="utf-8")
+    _git_ts(repo, 1_900_000_100, "Hashed and legacy reviews judging c01/c02 only")
+
+    claims_raw = (folder / "claims.yaml").read_bytes()
+    exp_path = folder / "experiments.yaml"
+    edoc = yaml.safe_load(exp_path.read_text(encoding="utf-8"))
+    # Edit exp3 (only backs unjudged c03) -> MUST keep both slots (kills rv_unjudged_claims_count)
+    edoc["experiments"][2]["assay"] = "OBI:0000854"
+    exp_path.write_text(yaml.safe_dump(edoc, sort_keys=False), encoding="utf-8")
+    _git_ts(repo, 1_900_100_000, "Edit exp3 backing unjudged c03")
+    assert gate._fresh_review_count(folder) == 2
+    assert desk_feed._fresh_names(folder, ["rev-a", "rev-b"], claims_raw) == ["rev-a", "rev-b"]
+
+    # Now edit exp1 (judged) -> frees both slots
+    edoc["experiments"][0]["assay"] = "OBI:0000854"
+    valid_edited = yaml.safe_dump(edoc, sort_keys=False).encode("utf-8")
+    exp_path.write_bytes(valid_edited)
+    _git_ts(repo, 1_900_200_000, "Edit exp1 backing judged c01")
+    assert gate._fresh_review_count(folder) == 0
+
+    # rv_parsed_only_key_frees: quoted key `"experiments_sha256":` absent from line-start must fail closed, not act legacy
+    rev_a = folder / "reviews" / "rev-a.yaml"
+    orig_a = rev_a.read_text(encoding="utf-8")
+    rev_a.write_text(orig_a.replace("experiments_sha256:", '"experiments_sha256":'), encoding="utf-8")
+    assert gate._fresh_review_count(folder) == 1
+    assert desk_feed._fresh_names(folder, ["rev-a", "rev-b"], claims_raw) == ["rev-a"]
+    rev_a.write_text(orig_a, encoding="utf-8")
+
+    # rv_no_history_status_frees: staged-only legacy review (in index, no commit) must fail closed
+    rev_staged = _write_review_with_exp_hash(
+        folder, "rev-staged", 9633, {"c01": {"verdict": "agrees"}, "c02": {"verdict": "agrees"}}, include_exp_hash=False
+    )
+    _gate_git(repo, "add", str(rev_staged.relative_to(repo)))
+    assert gate._fresh_review_count(folder) == 1
+    assert desk_feed._fresh_names(folder, ["rev-a", "rev-b", "rev-staged"], claims_raw) == ["rev-staged"]
+    _gate_git(repo, "reset", "-q")
+    rev_staged.unlink()
+
+    # rv_unparsable_current_frees: unparsable current experiments.yaml must fail closed
+    exp_path.write_bytes(b": [unclosed\n")
+    assert gate._fresh_review_count(folder) == 2
+    assert desk_feed._fresh_names(folder, ["rev-a", "rev-b"], claims_raw) == ["rev-a", "rev-b"]
+    exp_path.write_bytes(valid_edited)
+
+    # rv_history_error_frees: HistoryUnavailable during experiments_for_reviews must fail closed
+    monkeypatch.setattr(
+        reviews._FirstFilings,
+        "experiments_for_reviews",
+        lambda self, items: (_ for _ in ()).throw(reviews.HistoryUnavailable("boom")),
+    )
+    assert gate._fresh_review_count(folder) == 2
+    assert desk_feed._fresh_names(folder, ["rev-a", "rev-b"], claims_raw) == ["rev-a", "rev-b"]
+    monkeypatch.undo()
+
+    # rv_unparsable_reviewed_frees: legacy review over committed unparsable experiments.yaml must fail closed
+    repo3 = tmp_path / "repo_bad_old"
+    folder3 = _write_entry_with_experiments(repo3 / "papers", "PMC9371109", [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    (folder3 / "experiments.yaml").write_bytes(b": [unclosed\n")
+    _init_repo(repo3)
+    _write_review_with_exp_hash(folder3, "rev-leg", 9634, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _git_ts(repo3, 1_900_000_100, "Legacy review over invalid experiments.yaml")
+    (folder3 / "experiments.yaml").write_text(yaml.safe_dump({"schema_version": "0.4", "experiments": [_exp("exp1")]}, sort_keys=False), encoding="utf-8")
+    _git_ts(repo3, 1_900_100_000, "Fix experiments.yaml")
+    assert gate._fresh_review_count(folder3) == 1
+    assert desk_feed._fresh_names(folder3, ["rev-leg"], (folder3 / "claims.yaml").read_bytes()) == ["rev-leg"]
+
+
+def test_check_emits_reviews_hash_and_batch_merge_uses_hint_without_pyyaml(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """R2-F3: kill ck_record_hint_dropped, ck_artifact_hint_dropped, and mg_batch_hint_ignored."""
+    repo, pulls = _write_gate_compatible_entry(tmp_path)
+    folder = repo / FOLDER
+    (folder / "reviews").mkdir(exist_ok=True)
+    for num, user in enumerate((BOB, CAROL), start=70):
+        (folder / "reviews" / f"{user['login']}.yaml").write_bytes(_passing_review_bytes(folder, user, include_exp_hash=False))
+        rsha = _git_ts(repo, 1_900_000_100 + num, f"Legacy review {user['login']}")
+        pulls[rsha] = [{"number": num, "merged_at": "2026-12-05T00:00:00Z", "merge_commit_sha": rsha, "user": user}]
+
+    edoc = yaml.safe_load((folder / "experiments.yaml").read_text(encoding="utf-8"))
+    edoc["experiments"][0]["assay"] = "OBI:0000854"
+    (folder / "experiments.yaml").write_text(yaml.safe_dump(edoc, sort_keys=False), encoding="utf-8")
+    _git_ts(repo, 1_900_500_000, "Biological edit to exp1")
+
+    expected_hint = gate._checked_reviews_hint(folder)
+    assert expected_hint is not None and expected_hint.endswith(":0")
+
+    dave_raw = _passing_review_bytes(folder, DAVE)
+    api, remote, head = _open_review_pr(tmp_path / "pr_hint", repo, pulls, DAVE, number=75, raw=dave_raw)
+    vout = tmp_path / "verdict.json"
+    out = gate.run_check(
+        api, repo, 75, "pull_request_target", expected_sha=head, remote_url=remote,
+        allow_local_remote=True, stage_runner=_stage, verdict_out=vout,
+    )
+    assert out is not None and out["verdict"] == "merge", _summary(out)
+    artifact = json.loads(vout.read_text(encoding="utf-8"))
+    assert artifact.get("reviews_hash") == expected_hint
+    assert [r.get("reviews_hash") for r in artifact["results"]] == [expected_hint]
+
+    # mg_batch_hint_ignored: merge.py's _verify_folder_rules_on_main applies expected_reviews_hash without PyYAML
+    claims_raw = (folder / "claims.yaml").read_bytes()
+    claims_hint = f"{hashlib.sha256(claims_raw).hexdigest()}:{gate.claims_content_sha256(claims_raw)}"
+    cls = gate.FileClassification(
+        "review_add", pmcid=PMCID, shard="PMC9876", folder=FOLDER,
+        files_by_name={"reviews/dave-reviewer.yaml": {}},
+    )
+    raw_blobs = {
+        "reviews/dave-reviewer.yaml": dave_raw,
+        "paper.yaml": (folder / "paper.yaml").read_bytes(),
+        "claims.yaml": claims_raw,
+        "experiments.yaml": (folder / "experiments.yaml").read_bytes(),
+    }
+    monkeypatch.setitem(sys.modules, "yaml", None)
+    gate.set_checked_claims(claims_hint)
+    try:
+        with pytest.raises(gate.GateError, match="review slots are taken"):
+            gate._verify_folder_rules_on_main(
+                api, repo, 75, head, "pull_request_target", cls, raw_blobs,
+                author_login=DAVE["login"], author_id=DAVE["id"], expected_reviews_hash=None,
+            )
+        title, _, _ = gate._verify_folder_rules_on_main(
+            api, repo, 75, head, "pull_request_target", cls, raw_blobs,
+            author_login=DAVE["login"], author_id=DAVE["id"], expected_reviews_hash=expected_hint,
+        )
+        assert PMCID in title
+    finally:
+        gate.set_checked_claims("")
+        gate.set_checked_reviews("")
+
+
+def test_stdlib_reviews_hash_hint_drift_and_pre_deploy_no_hint_fail_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """R2-F3 & R2-F4: hint binds to claims+experiments+review bytes (kills gv_hint_any_state / gv_state_sha_omits_*);
+    pre-deploy artifact without reviews_hash fails closed cleanly when claims-stale + legacy are mixed."""
+    repo, pulls = _write_gate_compatible_entry(tmp_path)
+    folder = repo / FOLDER
+    (folder / "reviews").mkdir(exist_ok=True)
+    bob_path = folder / "reviews" / "bob-reviewer.yaml"
+    carol_path = folder / "reviews" / "carol-reviewer.yaml"
+    bob_path.write_bytes(_passing_review_bytes(folder, BOB, include_exp_hash=False))
+    carol_doc = yaml.safe_load(_passing_review_bytes(folder, CAROL, include_exp_hash=False).decode("utf-8"))
+    carol_doc["claims_content_sha256"] = "f" * 64  # claims-stale
+    carol_path.write_text(yaml.safe_dump(carol_doc, sort_keys=False), encoding="utf-8")
+    _git_ts(repo, 1_900_000_100, "Legacy + claims-stale reviews")
+
+    orig_exp = (folder / "experiments.yaml").read_bytes()
+    edoc = yaml.safe_load(orig_exp.decode("utf-8"))
+    edoc["experiments"][0]["assay"] = "OBI:0000854"
+    edited_exp = yaml.safe_dump(edoc, sort_keys=False).encode("utf-8")
+    (folder / "experiments.yaml").write_bytes(edited_exp)
+    _git_ts(repo, 1_900_200_000, "Biological edit frees bob too")
+
+    claims_raw = (folder / "claims.yaml").read_bytes()
+    claims_hint = f"{hashlib.sha256(claims_raw).hexdigest()}:{gate.claims_content_sha256(claims_raw)}"
+    freed_hint = gate._checked_reviews_hint(folder)
+    assert freed_hint is not None and freed_hint.endswith(":0")
+    assert gate._fresh_review_count(folder) == 0
+
+    with monkeypatch.context() as mp:
+        mp.setitem(sys.modules, "yaml", None)
+        gate.set_checked_claims(claims_hint)
+        try:
+            # Pre-deploy no-hint with mixed claims-stale + legacy fails closed to len(files) == 2 (R2-F4)
+            gate.set_checked_reviews("")
+            assert gate._fresh_review_count(folder) == 2
+
+            # Matching hint gives 0
+            gate.set_checked_reviews(freed_hint)
+            assert gate._fresh_review_count(folder) == 0
+
+            # Foreign hint from another state is ignored -> fails closed to 2 (kills gv_hint_any_state)
+            gate.set_checked_reviews(("0" * 64) + ":0")
+            assert gate._fresh_review_count(folder) == 2
+
+            # Drift in experiments.yaml invalidates hint -> fails closed to 2 (kills gv_state_sha_omits_experiments)
+            gate.set_checked_reviews(freed_hint)
+            (folder / "experiments.yaml").write_bytes(orig_exp)
+            assert gate._fresh_review_count(folder) == 2
+            (folder / "experiments.yaml").write_bytes(edited_exp)
+
+            # Drift in review bytes invalidates hint -> fails closed to 2 (kills gv_state_sha_omits_review_bytes)
+            bob_orig = bob_path.read_bytes()
+            bob_path.write_bytes(bob_orig + b"# drift\n")
+            assert gate._fresh_review_count(folder) == 2
+            bob_path.write_bytes(bob_orig)
+        finally:
+            gate.set_checked_reviews("")
+            gate.set_checked_claims("")
+
+    # End-to-end merge_worker without reviews_hash on mixed claims-stale + legacy fails closed cleanly (R2-F4)
+    seed, origin, checkout = _setup_real_git_pr_repo(tmp_path / "mw_r2f4")
+    mw_folder = seed / FOLDER
+    mw_folder.mkdir(parents=True)
+    (mw_folder / "paper.yaml").write_bytes((folder / "paper.yaml").read_bytes())
+    (mw_folder / "claims.yaml").write_bytes(claims_raw)
+    (mw_folder / "experiments.yaml").write_bytes(edited_exp)
+    (mw_folder / "reviews").mkdir()
+    (mw_folder / "reviews" / "bob-reviewer.yaml").write_bytes(bob_path.read_bytes())
+    (mw_folder / "reviews" / "carol-reviewer.yaml").write_bytes(carol_path.read_bytes())
+    _gate_git(seed, "add", "-A")
+    _gate_git(seed, "commit", "-qm", "Seed mixed claims-stale + legacy on edited experiments")
+    _gate_git(seed, "push", "-q", str(origin), "HEAD:refs/heads/main")
+    base_sha = _gate_git(seed, "rev-parse", "HEAD")
+
+    work = tmp_path / "mw_r2f4_work"
+    subprocess.run(["git", "clone", "-q", str(origin), str(work)], check=True)
+    _gate_git(work, "config", "user.name", "Dave")
+    _gate_git(work, "config", "user.email", "fake")
+    _gate_git(work, "checkout", "-qb", "pr-dave")
+    (work / FOLDER / "reviews" / "dave-reviewer.yaml").write_bytes(_passing_review_bytes(work / FOLDER, DAVE))
+    _gate_git(work, "add", "-A")
+    _gate_git(work, "commit", "-qm", "Add Dave review")
+    head_sha = _gate_git(work, "rev-parse", "HEAD")
+    _gate_git(work, "push", "-q", str(origin), "HEAD:refs/pull/402/head")
+    pr_files = [{"filename": f"{FOLDER}/reviews/dave-reviewer.yaml", "status": "added", "sha": _gate_git(work, "rev-parse", f"HEAD:{FOLDER}/reviews/dave-reviewer.yaml")}]
+    pr = {
+        "number": 402, "state": "open", "draft": False, "merged": False,
+        "base": {"ref": "main", "sha": base_sha}, "head": {"sha": head_sha},
+        "user": DAVE, "commits": 1, "changed_files": 1,
+        "body": f"Paper: {PMCID}\nBlocked: none\n",
+        "mergeable": True, "mergeable_state": "clean", "labels": [{"name": "checked"}],
+    }
+
+    class _MixedAPI(_StatefulMockGitHubAPI):
+        def list_pr_files(self, pr_number: int, max_files: int = 3000) -> list[dict[str, Any]]:
+            return pr_files
+
+        def list_commit_pulls(self, commit_sha: str) -> list[dict[str, Any]]:
+            return [{"state": "closed", "merged_at": "2026-12-11T00:00:00Z", "merge_commit_sha": commit_sha, "base": {"ref": "main"}, "user": ALICE}]
+
+        def get_commit(self, commit_sha: str) -> dict[str, Any]:
+            names = subprocess.run(
+                ["git", "-C", str(seed), "diff-tree", "--no-commit-id", "--name-only", "-r", commit_sha],
+                check=True, capture_output=True, text=True,
+            ).stdout.splitlines()
+            return {"sha": commit_sha, "files": [{"filename": n} for n in names if n]}
+
+    api_mixed = _MixedAPI(main_sha=base_sha, prs={402: dict(pr)})
+    payload_mixed = _make_gate_artifact_payload(
+        402, head_sha, checker_main_sha=base_sha, pmcid=PMCID, mode="review_add",
+        body=pr["body"], claims_hash=claims_hint, checked_at="2026-12-11T10:00:00Z",
+    )
+    api_mixed.add_gate_artifact_run(4020, 402, head_sha, payload_mixed)
+    monkeypatch.setitem(sys.modules, "yaml", None)
+    summary_mixed = mw.run_merge_worker(
+        api_mixed, repo_root=checkout, refresh_main=True, remote_url=str(origin), allow_local_remote=True, owner_login="Harlan144",
+    )
+    assert summary_mixed["merged"] == [] and any(s["pr_number"] == 402 and "review slots" in s["detail"] for s in summary_mixed["skipped"])
+
+
+def test_cat_file_batch_fails_closed_before_on_blob_on_timeout_and_cut_reads(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Kill cf_timeout_ignored and cf_ended_early_ignored; cut cat-file answers never reach on_blob or caches."""
+    repo = tmp_path / "repo"
+    papers = repo / "papers"
+    pid = "PMC9371110"
+    folder = _write_entry_with_experiments(papers, pid, [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    _init_repo(repo)
+    _write_review_with_exp_hash(folder, "rev-a", 9701, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _git_ts(repo, 1_900_000_100, "Add rev-a")
+    _write_review_with_exp_hash(folder, "rev-b", 9702, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _git_ts(repo, 1_900_000_200, "Add rev-b")
+
+    edoc = yaml.safe_load((folder / "experiments.yaml").read_text(encoding="utf-8"))
+    edoc["experiments"][0]["assay"] = "OBI:0000854"
+    (folder / "experiments.yaml").write_text(yaml.safe_dump(edoc, sort_keys=False), encoding="utf-8")
+    _git_ts(repo, 1_900_100_000, "Biological edit frees both legacy reviews")
+    assert gate._fresh_review_count(folder) == 0
+
+    # 1. Direct _cat_file_batch cut-output cases: never invoke on_blob on cut/malformed answers
+    for payload, expected_seen in (
+        (b"deadbeef blob", []),  # cut 2-word header without trailing newline
+        (b"deadbeef blob\n", []),  # malformed 2-word header (not "<spec> missing")
+        (b"deadbeef blob 10\nabc", []),  # truncated payload
+        (b"deadbeef blob 3\nabc", []),  # missing trailing newline after payload
+        (b"deadbeef blob 3\nabcX", []),  # wrong trailing byte after payload
+        (b"deadbeef blob 3\nabc\n", [(0, b"abc")]),  # 2nd spec missing (early EOF)
+        (b"deadbeef blob 3\nabc\ndeadbeef blob 5\nhi", [(0, b"abc")]),  # last spec truncated
+    ):
+        class _CutProc:
+            def __init__(self, data: bytes) -> None:
+                self.stdin = io.BytesIO()
+                self.stdout = io.BytesIO(data)
+
+            def kill(self) -> None:
+                pass
+
+            def wait(self) -> int:
+                return 0
+
+        seen: list[tuple[int, bytes | None]] = []
+        with monkeypatch.context() as mp:
+            mp.setattr(reviews.subprocess, "Popen", lambda *a, **kw: _CutProc(payload))
+            with pytest.raises(reviews.HistoryUnavailable):
+                reviews._cat_file_batch(
+                    folder,
+                    ["spec0", "spec1"],
+                    lambda idx, raw: seen.append((idx, raw)) and False,
+                )
+        assert seen == expected_seen
+
+    # Valid "<spec> missing\n" still yields None normally
+    seen_missing: list[tuple[int, bytes | None]] = []
+    class _MissingProc:
+        def __init__(self) -> None:
+            self.stdin = io.BytesIO()
+            self.stdout = io.BytesIO(b"spec0 missing\n")
+
+        def kill(self) -> None:
+            pass
+
+        def wait(self) -> int:
+            return 0
+
+    with monkeypatch.context() as mp:
+        mp.setattr(reviews.subprocess, "Popen", lambda *a, **kw: _MissingProc())
+        reviews._cat_file_batch(folder, ["spec0"], lambda idx, raw: seen_missing.append((idx, raw)) and False)
+    assert seen_missing == [(0, None)]
+
+    # 2. Fake git on PATH: stall (timeout), cut header, cut body, and last-spec truncated through real pipe & gate
+    real_git = shutil.which("git")
+    assert real_git is not None
+    fake_script = (
+        f"#!{sys.executable}\n"
+        "import os, subprocess, sys, time\n"
+        f"REAL = {real_git!r}\n"
+        "MODE = os.environ['FAKE_CF_MODE']\n"
+        "args = sys.argv[1:]\n"
+        "if 'cat-file' in args and '--batch' in args:\n"
+        "    p = subprocess.Popen([REAL, *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE)\n"
+        "    out = sys.stdout.buffer\n"
+        "    specs = []\n"
+        "    while True:\n"
+        "        line = sys.stdin.buffer.readline()\n"
+        "        if not line:\n"
+        "            break\n"
+        "        specs.append(line)\n"
+        "    for idx, line in enumerate(specs):\n"
+        "        p.stdin.write(line); p.stdin.flush()\n"
+        "        header = p.stdout.readline()\n"
+        "        parts = header.split()\n"
+        "        body = p.stdout.read(int(parts[2]) + 1) if len(parts) == 3 else b''\n"
+        "        target = (idx == len(specs) - 1) if MODE == 'last_cut' else (idx == 0)\n"
+        "        if target:\n"
+        "            if MODE == 'cut_header':\n"
+        "                out.raw.write(b' '.join(parts[:2])); os._exit(0)\n"
+        "            out.write(header); out.write(body[:5]); out.flush()\n"
+        "            if MODE == 'stall':\n"
+        "                time.sleep(10)\n"
+        "            os._exit(0)\n"
+        "        out.write(header); out.write(body); out.flush()\n"
+        "    sys.exit(0)\n"
+        "os.execv(REAL, [REAL, *args])\n"
+    )
+    fake_bin = tmp_path / "fakebin"
+    fake_bin.mkdir()
+    fake_git = fake_bin / "git"
+    fake_git.write_text(fake_script, encoding="utf-8")
+    fake_git.chmod(fake_git.stat().st_mode | stat.S_IXUSR)
+
+    exp_specs = [
+        f"{_gate_git(repo, 'rev-parse', 'HEAD~2')}:papers/{pid[:7]}/{pid}/experiments.yaml",
+        f"{_gate_git(repo, 'rev-parse', 'HEAD~1')}:papers/{pid[:7]}/{pid}/experiments.yaml",
+    ]
+    old_path = os.environ["PATH"]
+    for mode in ("stall", "cut_header", "cut_body", "last_cut"):
+        with monkeypatch.context() as mp:
+            mp.setenv("PATH", f"{fake_bin}{os.pathsep}{old_path}")
+            mp.setenv("FAKE_CF_MODE", mode)
+            mp.setattr(reviews, "GIT_HISTORY_TIMEOUT_S", 0.2)
+            # Direct _cat_file_batch must raise HistoryUnavailable (kills cf_timeout_ignored & cf_ended_early_ignored)
+            direct_seen: list[int] = []
+            with pytest.raises(reviews.HistoryUnavailable):
+                reviews._cat_file_batch(folder, exp_specs, lambda idx, raw: direct_seen.append(idx) and False)
+            if mode == "last_cut":
+                assert direct_seen == [0]
+            else:
+                assert direct_seen == []
+            # Gate must fail closed to 2 (never 0)
+            assert gate._fresh_review_count(folder) == 2, mode
+        # Healthy git immediately afterwards must not see a poisoned gate cache
+        assert gate._fresh_review_count(folder) == 0, mode
+
+
+def test_gate_cache_distinguishes_head_and_git_rm_cached(tmp_path: Path) -> None:
+    """Kill gc_key_no_head and gc_key_no_tracked."""
+    repo = tmp_path / "repo"
+    papers = repo / "papers"
+    pid = "PMC9371111"
+    folder = _write_entry_with_experiments(papers, pid, [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    _init_repo(repo)
+    e1 = (folder / "experiments.yaml").read_bytes()
+    _gate_git(repo, "branch", "alt")
+
+    _write_review_with_exp_hash(folder, "rev-a", 9711, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _write_review_with_exp_hash(folder, "rev-b", 9712, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _git_ts(repo, 1_900_000_100, "Add legacy reviews on E1")
+    keep_reviews = tmp_path / "keep_reviews"
+    shutil.copytree(folder / "reviews", keep_reviews)
+    assert gate._fresh_review_count(folder) == 2
+
+    edoc = yaml.safe_load(e1.decode("utf-8"))
+    edoc["experiments"][0]["assay"] = "OBI:0000854"
+    e2 = yaml.safe_dump(edoc, sort_keys=False).encode("utf-8")
+    (folder / "experiments.yaml").write_bytes(e2)
+    _git_ts(repo, 1_900_100_200, "Biological edit E1 -> E2")
+    assert gate._fresh_review_count(folder) == 0
+
+    # Same working-tree bytes on branch alt where reviews were filed on E2 -> count is 2 (kills gc_key_no_head)
+    _gate_git(repo, "checkout", "-q", "alt")
+    (folder / "experiments.yaml").write_bytes(e2)
+    _git_ts(repo, 1_900_100_300, "E2 before reviews on alt")
+    shutil.copytree(keep_reviews, folder / "reviews")
+    _git_ts(repo, 1_900_100_400, "Identical review bytes filed on E2")
+    assert gate._fresh_review_count(folder) == 2
+
+    _gate_git(repo, "checkout", "-q", "main")
+    assert gate._fresh_review_count(folder) == 0
+
+    # git rm --cached changes tracked set with identical HEAD & working-tree bytes -> count 1 (kills gc_key_no_tracked)
+    rel_rev_a = (folder / "reviews" / "rev-a.yaml").relative_to(repo)
+    _gate_git(repo, "rm", "--cached", "-q", str(rel_rev_a))
+    assert gate._fresh_review_count(folder) == 1
+    _gate_git(repo, "reset", "-q")
+    assert gate._fresh_review_count(folder) == 0
+
+
+def test_desk_feed_mixed_hashed_legacy_and_prewarm_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Kill dfi_finish_skipped and dfi_prewarm_error_raises in desk_feed.review_tasks."""
+    repo = tmp_path / "repo"
+    papers = repo / "papers"
+    p_mix = "PMC9371112"
+    p_bio = "PMC9371113"
+    f_mix = _write_entry_with_experiments(papers, p_mix, [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    f_bio = _write_entry_with_experiments(papers, p_bio, [_claim_with_exp("c01", "exp1")], [_exp("exp1")])
+    _init_repo(repo)
+
+    _write_review_with_exp_hash(f_mix, "rev-leg", 9721, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _write_review_with_exp_hash(f_bio, "rev-leg2", 9722, {"c01": {"verdict": "agrees"}}, include_exp_hash=False)
+    _git_ts(repo, 1_900_000_100, "Add legacy reviews")
+
+    # Cosmetic edit on p_mix (legacy stays fresh); biological edit on p_bio (legacy becomes stale)
+    (f_mix / "experiments.yaml").write_bytes((f_mix / "experiments.yaml").read_bytes() + b"# cosmetic note\n")
+    edoc = yaml.safe_load((f_bio / "experiments.yaml").read_text(encoding="utf-8"))
+    edoc["experiments"][0]["assay"] = "OBI:0000854"
+    (f_bio / "experiments.yaml").write_text(yaml.safe_dump(edoc, sort_keys=False), encoding="utf-8")
+    _git_ts(repo, 1_900_100_200, "Cosmetic edit on p_mix, bio edit on p_bio")
+
+    # Add a current hashed review to each paper so item['fast_fresh'] is non-empty alongside a legacy review
+    _write_review_with_exp_hash(f_mix, "rev-curr", 9723, {"c01": {"verdict": "agrees"}}, include_exp_hash=True)
+    _write_review_with_exp_hash(f_bio, "rev-curr2", 9724, {"c01": {"verdict": "agrees"}}, include_exp_hash=True)
+    _git_ts(repo, 1_900_100_300, "Add current hashed reviews")
+
+    monkeypatch.chdir(repo)
+    monkeypatch.setattr(desk_feed, "review_sampled", lambda paper, position, commit: True)
+
+    # 1. Paper with 1 current hashed review + 1 legacy review still resolves history for the legacy review (kills dfi_finish_skipped)
+    rows, _ = desk_feed.review_tasks(repo / "papers")
+    assert rows[(p_mix, "review")]["slots"] == 0
+    assert rows[(p_mix, "review")]["filed"] == ["rev-curr", "rev-leg"]
+    assert rows[(p_bio, "review")]["slots"] == 1
+    assert rows[(p_bio, "review")]["filed"] == ["rev-curr2", "rev-leg2"]
+
+    # 2. Pre-warm hitting HistoryUnavailable does not crash review_tasks and affected papers fail closed (kills dfi_prewarm_error_raises)
+    orig_exp = reviews._FirstFilings.experiments_for_reviews
+    calls = 0
+
+    def fail_prewarm_once(self: reviews._FirstFilings, items: list[tuple[Path, str | None]]) -> dict[Path, tuple[str, bytes | bool | None]]:
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            raise reviews.HistoryUnavailable("transient prewarm error")
+        return orig_exp(self, items)
+
+    with monkeypatch.context() as mp:
+        mp.setattr(reviews._FirstFilings, "experiments_for_reviews", fail_prewarm_once)
+        rows_retry, _ = desk_feed.review_tasks(repo / "papers")
+    assert calls >= 2
+    assert rows_retry[(p_mix, "review")]["slots"] == 0
+    assert rows_retry[(p_bio, "review")]["slots"] == 1
+
+    # Persistent HistoryUnavailable during pre-warm and per-paper pass fails closed (slots == 0 for both)
+    with monkeypatch.context() as mp:
+        mp.setattr(
+            reviews._FirstFilings,
+            "experiments_for_reviews",
+            lambda self, items: (_ for _ in ()).throw(reviews.HistoryUnavailable("persistent error")),
+        )
+        rows_closed, _ = desk_feed.review_tasks(repo / "papers")
+    assert rows_closed[(p_mix, "review")]["slots"] == 0
+    assert rows_closed[(p_bio, "review")]["slots"] == 0

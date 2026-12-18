@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import OrderedDict
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 import hashlib
@@ -9,7 +10,9 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 from types import MappingProxyType
@@ -290,6 +293,9 @@ def claims_content_sha256(raw: bytes) -> str:
 
 _CONTENT_SHA_HINTS: dict[str, str] = {}
 _REVIEW_FRESH_HINTS: dict[str, int] = {}
+_FRESH_REVIEW_COUNT_CACHE: OrderedDict[tuple[Any, ...], int] = OrderedDict()
+_REVIEW_CHANGES_CACHE: OrderedDict[tuple[str, str, str], list[tuple[Any, ...]]] = OrderedDict()
+_FRESH_REVIEW_COUNT_CACHE_MAX = 128
 
 
 def set_checked_claims(value: str | None) -> None:
@@ -419,12 +425,12 @@ def _fresh_login_dir_count(
         try:
             import yaml  # noqa: F401
             try:
-                from a4b.reviews import fresh_review_files
+                from a4b import reviews as reviews_mod
             except ImportError:
                 src_dir = str(Path(__file__).resolve().parents[2] / "src")
                 if src_dir not in sys.path:
                     sys.path.insert(0, src_dir)
-                from a4b.reviews import fresh_review_files
+                from a4b import reviews as reviews_mod
         except ImportError:
             exp_raw_sha = hashlib.sha256(exp_raw).hexdigest()
             fast_fresh = 0
@@ -457,8 +463,78 @@ def _fresh_login_dir_count(
             except OSError:
                 pass
             return len(files)
-        return len(
-            fresh_review_files(
+        unpatched = (
+            getattr(reviews_mod.fresh_review_files, "__module__", "") == "a4b.reviews"
+            and getattr(reviews_mod._scan_reviews_fast, "__module__", "") == "a4b.reviews"
+            and getattr(reviews_mod._finish_fresh_review_files, "__module__", "") == "a4b.reviews"
+            and getattr(reviews_mod._FirstFilings, "__module__", "") == "a4b.reviews"
+            and getattr(reviews_mod._FirstFilings.experiments_for_reviews, "__module__", "") == "a4b.reviews"
+            and getattr(reviews_mod.review_file_changes, "__module__", "") == "a4b.reviews"
+            and getattr(reviews_mod._cat_file_batch, "__module__", "") == "a4b.reviews"
+            and getattr(reviews_mod._git_stdout, "__module__", "") == "a4b.reviews"
+            and getattr(reviews_mod.subprocess.run, "__module__", "") == "subprocess"
+            and getattr(reviews_mod.subprocess.Popen, "__module__", "") == "subprocess"
+        )
+        cache_key: tuple[Any, ...] | None = None
+        changes_key: tuple[str, str, str] | None = None
+        if unpatched and getattr(subprocess.run, "__module__", "") == "subprocess":
+            git_bin = shutil.which("git")
+            git_state: tuple[str, str, str, str] | None = None
+            if git_bin is not None:
+                git_env = {**os.environ, "LC_ALL": "C"}
+                try:
+                    info = subprocess.run(
+                        [git_bin, "-C", str(folder_dir), "rev-parse", "--git-dir", "--is-shallow-repository", "HEAD"],
+                        capture_output=True,
+                        text=True,
+                        timeout=10,
+                        check=False,
+                        env=git_env,
+                    )
+                    lines = info.stdout.splitlines() if info.returncode == 0 else []
+                    if len(lines) >= 3 and lines[1] == "false":
+                        tracked = subprocess.run(
+                            [git_bin, "-C", str(folder_dir), "ls-files", "-z", "--", dirname],
+                            capture_output=True,
+                            timeout=10,
+                            check=False,
+                            env=git_env,
+                        )
+                        if tracked.returncode == 0:
+                            git_state = (
+                                git_bin,
+                                str((folder_dir / lines[0]).resolve()),
+                                lines[2],
+                                hashlib.sha256(tracked.stdout).hexdigest(),
+                            )
+                except (OSError, subprocess.SubprocessError):
+                    git_state = None
+            if git_state is not None:
+                try:
+                    file_sigs = tuple(
+                        (p.name, hashlib.sha256(p.read_bytes()).hexdigest())
+                        for p in sorted(files, key=lambda item: item.name)
+                        if not p.is_symlink() and p.is_file() and p.stat().st_size <= max_bytes
+                    )
+                    if len(file_sigs) == len(files):
+                        cache_key = (
+                            str(folder_dir.resolve()),
+                            dirname,
+                            max_bytes,
+                            raw_sha,
+                            content_sha,
+                            hashlib.sha256(exp_raw).hexdigest(),
+                            file_sigs,
+                            git_state,
+                        )
+                        changes_key = git_state[:3]
+                except OSError:
+                    cache_key = None
+        if cache_key is not None and cache_key in _FRESH_REVIEW_COUNT_CACHE:
+            _FRESH_REVIEW_COUNT_CACHE.move_to_end(cache_key)
+            return _FRESH_REVIEW_COUNT_CACHE[cache_key]
+        count = len(
+            reviews_mod.fresh_review_files(
                 folder_dir,
                 files,
                 claims_raw,
@@ -466,8 +542,15 @@ def _fresh_login_dir_count(
                 content_sha=content_sha,
                 check_experiments=True,
                 max_bytes=max_bytes,
+                changes_cache=_REVIEW_CHANGES_CACHE if changes_key is not None else None,
+                changes_cache_key=changes_key,
             )
         )
+        if cache_key is not None:
+            _FRESH_REVIEW_COUNT_CACHE[cache_key] = count
+            if len(_FRESH_REVIEW_COUNT_CACHE) > _FRESH_REVIEW_COUNT_CACHE_MAX:
+                _FRESH_REVIEW_COUNT_CACHE.popitem(last=False)
+        return count
 
     fresh = 0
     for path in files:

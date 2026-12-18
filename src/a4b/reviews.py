@@ -980,12 +980,13 @@ CLAIMS_SHA_LINE_RE = re.compile(rb"^claims_sha256:\s*['\"]?([0-9a-f]{64})", re.M
 CLAIMS_CONTENT_SHA_LINE_RE = re.compile(rb"^claims_content_sha256:\s*['\"]?([0-9a-f]{64})", re.MULTILINE)
 
 
-def _discard(stream: Any, count: int) -> None:
+def _discard(stream: Any, count: int) -> bool:
     while count > 0:
         chunk = stream.read(min(count, 1 << 16))
         if not chunk:
-            return
+            return False
         count -= len(chunk)
+    return True
 
 
 def _has_git_entry(path: Path) -> bool:
@@ -1023,6 +1024,8 @@ def _cat_file_batch(paper_dir: Path, specs: list[str], on_blob: Any) -> None:
     `raw` is None for a missing object or one over MAX_CLAIMS_YAML_BYTES, which is discarded without being held.
     on_blob returns True to stop early. A process failure or timeout raises HistoryUnavailable.
     """
+    if not specs:
+        return
     try:
         proc = subprocess.Popen(["git", "-C", str(paper_dir), "cat-file", "--batch"], stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
@@ -1030,31 +1033,72 @@ def _cat_file_batch(paper_dir: Path, specs: list[str], on_blob: Any) -> None:
     except OSError as exc:
         raise HistoryUnavailable(f"{paper_dir}: git cat-file failed ({exc})") from exc
     timed_out: list[bool] = []
+    write_error: list[BaseException] = []
+    stopped_early = False
 
     def kill() -> None:
         timed_out.append(True)
         proc.kill()
 
+    def write_specs() -> None:
+        assert proc.stdin is not None
+        try:
+            # Stream in bounded chunks so large spec lists do not deadlock against a full stdout pipe.
+            chunk: list[str] = []
+            for spec in specs:
+                chunk.append(spec)
+                if len(chunk) >= 256:
+                    proc.stdin.write(("\n".join(chunk) + "\n").encode("ascii"))
+                    proc.stdin.flush()
+                    chunk.clear()
+            if chunk:
+                proc.stdin.write(("\n".join(chunk) + "\n").encode("ascii"))
+                proc.stdin.flush()
+        except BaseException as exc:
+            write_error.append(exc)
+        finally:
+            try:
+                proc.stdin.close()
+            except (OSError, ValueError):
+                pass
+
     timer = threading.Timer(GIT_HISTORY_TIMEOUT_S, kill)
     timer.start()
+    writer = threading.Thread(target=write_specs, daemon=True)
+    writer.start()
     try:
-        proc.stdin.write(("\n".join(specs) + "\n").encode("ascii"))
-        proc.stdin.close()
+        assert proc.stdout is not None
         for index in range(len(specs)):
-            header = proc.stdout.readline().split()
-            if not header:
+            header_line = proc.stdout.readline()
+            if not header_line or not header_line.endswith(b"\n"):
                 if timed_out:
                     break
                 raise HistoryUnavailable(f"{paper_dir}: git cat-file ended early")
+            header = header_line.split()
             raw: bytes | None = None
-            if len(header) == 3:
+            if len(header) == 2 and header[1] == b"missing":
+                pass
+            elif len(header) == 3:
                 size = int(header[2])
+                if size < 0:
+                    raise HistoryUnavailable(f"{paper_dir}: git cat-file returned negative size {size}")
                 if header[1] == b"blob" and size <= MAX_CLAIMS_YAML_BYTES:
                     raw = proc.stdout.read(size)
-                    proc.stdout.read(1)
-                else:
-                    _discard(proc.stdout, size + 1)
+                    trail = proc.stdout.read(1)
+                    if len(raw) != size or trail != b"\n":
+                        if timed_out:
+                            break
+                        raise HistoryUnavailable(f"{paper_dir}: git cat-file ended early")
+                elif not _discard(proc.stdout, size) or proc.stdout.read(1) != b"\n":
+                    if timed_out:
+                        break
+                    raise HistoryUnavailable(f"{paper_dir}: git cat-file ended early")
+            else:
+                if timed_out:
+                    break
+                raise HistoryUnavailable(f"{paper_dir}: git cat-file ended early")
             if on_blob(index, raw):
+                stopped_early = True
                 break
     except (OSError, ValueError) as exc:
         raise HistoryUnavailable(f"{paper_dir}: git cat-file failed ({type(exc).__name__}: {exc})") from exc
@@ -1062,8 +1106,17 @@ def _cat_file_batch(paper_dir: Path, specs: list[str], on_blob: Any) -> None:
         timer.cancel()
         proc.kill()
         proc.wait()
+        writer.join(timeout=5)
+        if proc.stdout is not None:
+            try:
+                proc.stdout.close()
+            except OSError:
+                pass
     if timed_out:
         raise HistoryUnavailable(f"{paper_dir}: git cat-file timed out after {GIT_HISTORY_TIMEOUT_S} s")
+    if not stopped_early and write_error:
+        exc = write_error[0]
+        raise HistoryUnavailable(f"{paper_dir}: git cat-file failed ({type(exc).__name__}: {exc})") from exc
 
 
 def _parse_claims(raw: bytes) -> Any:
@@ -1639,7 +1692,14 @@ class _FirstFilings:
     commit that added it is a merge commit; such a file is in `merged`, and its first filing is not read.
     """
 
-    def __init__(self, papers_root: Path, paths: list[Path]) -> None:
+    def __init__(
+        self,
+        papers_root: Path,
+        paths: list[Path],
+        *,
+        load_docs: bool = True,
+        changes: list[tuple[Any, ...]] | None = None,
+    ) -> None:
         self._papers_root = Path(papers_root)
         self.merged: set[Path] = set()
         self._checked_paths = set(paths)
@@ -1671,7 +1731,9 @@ class _FirstFilings:
         self.docs = docs
         if self._shallow or not rel:
             return
-        changes = review_file_changes(papers_root) or []
+        if changes is None:
+            changes = review_file_changes(papers_root) or []
+        self._changes: list[tuple[Any, ...]] = changes
         commits_newest_first = list(dict.fromkeys(change[0] for change in changes))
         self._n_commits = len(commits_newest_first)
         commit_rank = {c: self._n_commits - idx for idx, c in enumerate(commits_newest_first)}
@@ -1708,26 +1770,30 @@ class _FirstFilings:
                     self.latest_change_rank[path] = d_rank
             if adds and adds[-1][0] in merges:
                 self.merged.add(path)
-            elif adds:
+            elif load_docs and adds:
                 commit, first = adds[-1]
                 specs.append(add_oids.get((commit, first)) or f"{commit}:{first}")
                 keys.append(path)
-        if not specs:
+        if not load_docs or not specs:
             return
-        schema = _schema()
+        raw_blobs: list[bytes | None] = [None] * len(specs)
 
         def on_blob(index: int, raw: bytes | None) -> bool:
-            if raw is None or len(raw) > MAX_REVIEW_YAML_BYTES:
-                return False
-            try:
-                doc = _safe_load_no_aliases(raw.decode("utf-8"))
-            except (ValueError, UnicodeDecodeError, yaml.YAMLError, RecursionError):
-                return False
-            if isinstance(doc, dict) and not _validate_json_schema(doc, schema):
-                docs[keys[index]] = doc
+            if raw is not None and len(raw) <= MAX_REVIEW_YAML_BYTES:
+                raw_blobs[index] = raw
             return False
 
         _cat_file_batch(papers_root, specs, on_blob)
+        schema = _schema()
+        for index, raw in enumerate(raw_blobs):
+            if raw is None:
+                continue
+            try:
+                doc = _safe_load_no_aliases(raw.decode("utf-8"))
+            except (ValueError, UnicodeDecodeError, yaml.YAMLError, RecursionError):
+                continue
+            if isinstance(doc, dict) and not _validate_json_schema(doc, schema):
+                docs[keys[index]] = doc
 
     def _rank_lookup(self, path: Path, table: dict[Path, int]) -> int | None:
         if self.docs is None or self._shallow or path not in self._checked_paths:
@@ -2208,7 +2274,7 @@ def _top_level_scalar_text(raw_text: str, key: str) -> str | None:
     return None
 
 
-def fresh_review_files(
+def _scan_reviews_fast(
     folder_dir: Path,
     files: Sequence[Path],
     claims_raw: bytes,
@@ -2217,20 +2283,11 @@ def fresh_review_files(
     content_sha: str | None = None,
     check_experiments: bool = True,
     max_bytes: int | None = MAX_REVIEW_YAML_BYTES,
-    first_filings: _FirstFilings | None = None,
-    filings_cache: dict[Path, _FirstFilings] | None = None,
-) -> set[Path]:
-    """Return the subset of `files` in `folder_dir` that count as fresh toward slots.
-
-    Claims freshness is checked first (`claims_content_sha256`, falling back to `claims_sha256`). When
-    `check_experiments` is true and `experiments.yaml` exists, any claims-fresh review whose `experiments_sha256`
-    differs from current `experiments.yaml` or is omitted (legacy review) is resolved from git history and freed
-    only when at least one judged claim in its `verdicts` has a dependency change under `_claim_dependencies_unchanged`.
-    Symlinks, non-regular files, missing history, duplicate/malformed keys, and parse errors all fail closed (fresh).
-    """
+) -> tuple[set[Path], list[tuple[Path, str | None, dict[str, Any]]], bytes | None]:
+    """Classify `files` in `folder_dir` without git history; returns `(fresh, need_history, current_exp_raw)`."""
     files_list = list(files)
     if not files_list:
-        return set()
+        return set(), [], None
     claims_raw_sha = raw_sha if raw_sha is not None else hashlib.sha256(claims_raw).hexdigest()
     claims_content_sha = content_sha if content_sha is not None else claims_content_sha256(claims_raw)
 
@@ -2251,7 +2308,7 @@ def fresh_review_files(
                 f"note: cannot read {folder_dir.name}/experiments.yaml, so every review counts as fresh: {exc}",
                 file=sys.stderr,
             )
-            return set(files_list)
+            return set(files_list), [], None
 
     fresh: set[Path] = set()
     need_history: list[tuple[Path, str | None, dict[str, Any]]] = []
@@ -2314,7 +2371,22 @@ def fresh_review_files(
             got_exp = None
 
         need_history.append((path, got_exp, review_doc))
+    return fresh, need_history, current_exp_raw
 
+
+def _finish_fresh_review_files(
+    folder_dir: Path,
+    claims_raw: bytes,
+    fresh: set[Path],
+    need_history: list[tuple[Path, str | None, dict[str, Any]]],
+    current_exp_raw: bytes | None,
+    *,
+    first_filings: _FirstFilings | None = None,
+    filings_cache: dict[Path, _FirstFilings] | None = None,
+    changes_cache: dict[Any, list[tuple[Any, ...]]] | None = None,
+    changes_cache_key: Any = None,
+) -> set[Path]:
+    """Resolve `need_history` reviews from git history and add still-fresh ones to `fresh`."""
     if not need_history:
         return fresh
 
@@ -2330,6 +2402,11 @@ def fresh_review_files(
         return fresh
 
     papers_root = folder_dir.parent.parent
+    cached_changes = (
+        changes_cache.get(changes_cache_key)
+        if changes_cache is not None and changes_cache_key is not None
+        else None
+    )
     if first_filings is not None:
         filings = first_filings
     elif filings_cache is not None:
@@ -2337,10 +2414,26 @@ def fresh_review_files(
             filings_cache[papers_root] = _FirstFilings(
                 papers_root,
                 sorted(papers_root.glob("*/*/reviews/*.yaml")),
+                load_docs=False,
+                changes=cached_changes,
             )
         filings = filings_cache[papers_root]
     else:
-        filings = _FirstFilings(papers_root, [p for p, _, _ in need_history])
+        filings = _FirstFilings(
+            papers_root,
+            [p for p, _, _ in need_history],
+            load_docs=False,
+            changes=cached_changes,
+        )
+    if (
+        changes_cache is not None
+        and changes_cache_key is not None
+        and cached_changes is None
+        and hasattr(filings, "_changes")
+    ):
+        changes_cache[changes_cache_key] = filings._changes
+        if len(changes_cache) > 8:
+            changes_cache.pop(next(iter(changes_cache)))
 
     query_items: list[tuple[Path, str | None]] = []
     docs_by_path: dict[Path, dict[str, Any]] = {}
@@ -2393,7 +2486,9 @@ def fresh_review_files(
         elif status == "missing":
             reviewed_exp_doc = None
         elif status == "unmatched":
-            reviewed_exp_doc = False
+            # Owner history rewrite / missing commit: fail closed so missing history never frees a slot.
+            fresh.add(path)
+            continue
         else:
             fresh.add(path)
             continue
@@ -2407,3 +2502,47 @@ def fresh_review_files(
         if not stale_by_exp:
             fresh.add(path)
     return fresh
+
+
+def fresh_review_files(
+    folder_dir: Path,
+    files: Sequence[Path],
+    claims_raw: bytes,
+    *,
+    raw_sha: str | None = None,
+    content_sha: str | None = None,
+    check_experiments: bool = True,
+    max_bytes: int | None = MAX_REVIEW_YAML_BYTES,
+    first_filings: _FirstFilings | None = None,
+    filings_cache: dict[Path, _FirstFilings] | None = None,
+    changes_cache: dict[Any, list[tuple[Any, ...]]] | None = None,
+    changes_cache_key: Any = None,
+) -> set[Path]:
+    """Return the subset of `files` in `folder_dir` that count as fresh toward slots.
+
+    Claims freshness is checked first (`claims_content_sha256`, falling back to `claims_sha256`). When
+    `check_experiments` is true and `experiments.yaml` exists, any claims-fresh review whose `experiments_sha256`
+    differs from current `experiments.yaml` or is omitted (legacy review) is resolved from git history and freed
+    only when at least one judged claim in its `verdicts` has a dependency change under `_claim_dependencies_unchanged`.
+    Symlinks, non-regular files, missing history, duplicate/malformed keys, and parse errors all fail closed (fresh).
+    """
+    fresh, need_history, current_exp_raw = _scan_reviews_fast(
+        folder_dir,
+        files,
+        claims_raw,
+        raw_sha=raw_sha,
+        content_sha=content_sha,
+        check_experiments=check_experiments,
+        max_bytes=max_bytes,
+    )
+    return _finish_fresh_review_files(
+        folder_dir,
+        claims_raw,
+        fresh,
+        need_history,
+        current_exp_raw,
+        first_filings=first_filings,
+        filings_cache=filings_cache,
+        changes_cache=changes_cache,
+        changes_cache_key=changes_cache_key,
+    )
