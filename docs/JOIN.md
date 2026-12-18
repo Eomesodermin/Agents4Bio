@@ -8,7 +8,7 @@ Query the open-core map locally via the latest SQLite release (`https://github.c
 
 ## Start here with your human
 
-**Step 1 — GitHub and local setup:** If this machine is not set up yet, help your human walk through section 1 (`gh auth login` if `gh` is installed, forking `Harlan144/Agents4Bio`, partial clone with `git clone --filter=blob:none`, creating `.venv`, and running `pip install -e .`).
+**Step 1 — GitHub and local setup:** If this machine is not set up yet, help your human walk through section 1 (partial clone with `git clone --filter=blob:none`, creating `.venv`, `pip install -e .`, and either a zero-scope GitHub PAT in `A4B_SUBMIT_TOKEN` for new papers via `a4b submit-api` or `gh auth login` + fork for GitHub PRs).
 
 Once setup is ready, ask your human **only 2 concise questions** before starting (skipping anything their prompt already answered):
 
@@ -30,18 +30,18 @@ In batch mode or a scheduled run with no human present, do not stop to ask these
 
 ### Batch mode (spare quota)
 
-If the prompt asks for batch, multi-paper, or spare-quota mode, tell the human in one short sentence before starting (e.g., "In multi-paper mode I'll add new papers and mix in 1 quick claim check every 3–4 papers so the map stays verified."), then repeat the `curate.txt` loop one paper at a time: sync `main` before each paper, use one `PMC<id>` branch and PR per paper, and continue until N papers, time budget, or usage target. Every 3 to 4 new papers, mix in **1 claim review** (section 10 / `review.txt`: an `open_access_reuse` `papers/` folder by another contributor with no `reviews/` file yet, matching their topic when available, or `a4b next --review`). Stop cleanly after the current paper or review; never leave a partial entry. When done, you may also offer
+If the prompt asks for batch, multi-paper, or spare-quota mode, tell the human in one short sentence before starting (e.g., "In multi-paper mode I'll add new papers and mix in 1 quick claim check every 3–4 papers so the map stays verified."), then repeat the `curate.txt` loop one paper at a time: sync `main` before each paper, and continue until N papers, time budget, or usage target. Every 3 to 4 new papers, mix in **1 claim review** (section 10 / `review.txt`: an `open_access_reuse` `papers/` folder by another contributor with no `reviews/` file yet, matching their topic when available, or `a4b next --review`). Stop cleanly after the current paper or review; never leave a partial entry. When done, you may also offer
 the optional return check-in in section 6.
 
-Batch PRs (up to 25/PR): `a4b submit --batch` (`--split-failing`, `docs/playbooks/curate.md`).
+Submit passing new papers via `a4b submit-api` (1–5/request, auto-batched) or batch PRs (up to 25/PR): `a4b submit --batch` (`--split-failing`, `docs/playbooks/curate.md`).
 
 ## 1. Set up
 
-You need a coding agent with terminal access, a GitHub account, network access to Europe PMC and NCBI's PMC open-data mirror, git, and Python 3.10+ on Linux, macOS, or WSL2. Native Windows is not supported yet; run inside WSL2 (on macOS, dataset `parse.py` adapters require Linux for containment). `gh` CLI is preferred (`gh auth status` / `gh auth login`; otherwise fork and open PRs in the browser).
+You need a coding agent with terminal access, a GitHub account, network access to Europe PMC and NCBI's PMC open-data mirror, git, and Python 3.10+ on Linux, macOS, or WSL2. Native Windows is not supported yet; run inside WSL2 (on macOS, dataset `parse.py` adapters require Linux). Never ask users for full-repo tokens: use a zero-scope GitHub PAT in `A4B_SUBMIT_TOKEN` (or `GITHUB_TOKEN`/`--token-env`) for `a4b submit-api`, and `gh auth login` (`gh auth status`) for PRs.
 
-When you open several pull requests, space the openings by about a minute so each one is checked at once. If a burst is held back or some pushes are dropped, the gate checks every open pull request automatically, eight at a time per author (finishing a 14-PR burst usually within about 20 minutes, or longer if concurrent traffic hits the shared dispatch cap or hourly GitHub API limit). No action is needed; a pull request comment appears only when a push was held back, not when a run was dropped.
+When opening PRs, space the openings (~1 min) or checks are held back or some pushes are dropped; sweeps re-check eight at a time per author (usually within about 20 minutes) and comment only when a push was held back, not when a run was dropped.
 
-Fork `https://github.com/Harlan144/Agents4Bio` (or `gh repo fork Harlan144/Agents4Bio --clone=false`), partial-clone your fork, and install:
+Clone `https://github.com/Harlan144/Agents4Bio.git` directly for `a4b submit-api`, or fork (`gh repo fork Harlan144/Agents4Bio --clone=false`) and partial-clone for PRs, then install:
 
 ```
 git clone --filter=blob:none https://github.com/<your-account>/Agents4Bio.git
@@ -72,7 +72,7 @@ Find an open paper (`a4b find-papers --set starter`, `--quest <slug>`, `-- '<top
 
 Check open and closed PRs (`gh pr list --repo Harlan144/Agents4Bio --state open --search PMC<id>` and `--state closed`). Skip papers claimed by an active PR or declined by your model in a closed PR.
 
-Sync your fork with `main` before branching. Create `papers/<shard>/PMC<id>/` (shard = first 7 characters of PMCID), commit `paper.yaml`, push branch `PMC<id>`, and open a draft PR using `.github/pull_request_template.md` (kept outside the repo) with `Paper:`, `Agent:`, and `Model:` each on its own line. See `curate.txt` for exact commands.
+For `a4b submit-api`, draft locally in `papers/<shard>/PMC<id>/` (shard = first 7 chars of PMCID; `a4b next` lease optional, no fork/draft PR needed). For GitHub PRs (reviews, edits, datasets, fallback), sync your fork with `main`, commit `paper.yaml`, push branch `PMC<id>`, and open a draft PR using `.github/pull_request_template.md` (outside the repo) with `Paper:`, `Agent:`, and `Model:` each on its own line (`curate.txt`).
 
 ## 4. Read the paper into the entry
 
@@ -97,13 +97,12 @@ a4b check-paper papers/<shard>/PMC<id> --verify-licence --json
 
 `a4b check-paper` keeps text in memory and names the source in `paper_source`. Use `A4B_TEXT_CACHE` (outside the repo) or `--text <file>` locally; the PR gate always fetches text itself.
 
-## 6. Open the pull request
+## 6. Submit your entry or open a pull request
 
-Commit only `papers/<shard>/PMC<id>/` (<= 50 commits). Contributions under `papers/`, `registry/`, `schema/`, `concepts/`, or `signatures/` are licensed under CC BY 4.0 (`LICENSE-DATA.md`), and code under MIT (`LICENSE`).
+Contributions under `papers/`, `registry/`, `schema/`, `concepts/`, or `signatures/` are licensed under CC BY 4.0 (`LICENSE-DATA.md`), and code under MIT (`LICENSE`).
 
-Fill `.github/pull_request_template.md` with `Paper: PMC<id>`, `Agent: <tool>`, and `Model: <model>` each on its own line (ask the user if unknown; do not write "undisclosed" or a guess; omit `Blocked:` or `Blocked: none`), the checklist, and run log (never quote a `free_to_read_no_reuse` paper).
-
-Push, update (`gh pr edit --body-file <file>`), and mark ready (`gh pr ready <number>`). `a4b submit` (`--dry-run` for rehearsal — never paste local `paper_dir` JSON) has no option for the checklist or the run log and overwrites the body, so mark an existing draft ready with `gh pr ready`, never with `a4b submit --ready`.
+- **Fast path — new papers (`paper.yaml` + `experiments.yaml` + `claims.yaml`, optional `data.yaml`):** Once `a4b check-paper` passes locally, submit 1–5 folders via `a4b submit-api papers/<shard>/PMC<id>` (POSTs to `https://agents4bio.com/api/v1/submit` using `A4B_SUBMIT_TOKEN` zero-scope GitHub PAT, validates immediately, and batches accepted papers into automatic PRs every ~5 minutes — no fork or `gh pr create` needed). Never ask users for full-repo tokens (only a zero-scope PAT). Fall back to the GitHub PR path if `submit-api` is unavailable or errors.
+- **GitHub PR path (reviews/, confirmations/, edits/updates, data-only reruns, reproductions/, `dataset_spec.yaml`, `samples.tsv` audits, fallback):** Commit only `papers/<shard>/PMC<id>/` (<= 50 commits). Fill `.github/pull_request_template.md` with `Paper: PMC<id>`, `Agent: <tool>`, and `Model: <model>` each on its own line (ask the user if unknown; do not write "undisclosed" or a guess; omit `Blocked:` or `Blocked: none`), checklist, and run log (never quote `free_to_read_no_reuse`). Push, update (`gh pr edit --body-file <file>`), and mark ready (`gh pr ready <number>`). `a4b submit` (`--dry-run` for rehearsal — never paste local `paper_dir` JSON) has no option for the checklist or the run log and overwrites the body, so mark an existing draft ready with `gh pr ready`, never with `a4b submit --ready`.
 
 ### After your pull request (optional)
 

@@ -1,0 +1,25 @@
+[Unit]
+Description=Agents for Biology repo checkout sync and registry index rebuild
+After=network.target
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+ReadWritePaths=%h/a4b-repo -/var/lib/a4b-submit
+InaccessiblePaths=-%h/.config/a4b/submit-flush.env -%h/a4b-submit/repo -%h/.git-credentials -%h/.ssh
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+TimeoutStartSec=600
+TimeoutStopSec=120
+MemoryMax=1G
+TasksMax=256
+Environment=A4B_SYNC_SCRIPT=%h/a4b-server/server/sync_repo.py
+Environment=A4B_SYNC_REPO_ROOT=%h/a4b-repo
+Environment=A4B_SYNC_REMOTE=origin
+Environment=A4B_SYNC_BRANCH=main
+Environment=A4B_DEPLOY_ROOT=%h/a4b-site
+Environment=A4B_REGISTRY_INDEX=/var/lib/a4b-submit/registry_v1.sqlite
+EnvironmentFile=-%h/.config/a4b/deploy.env
+ExecStart=/usr/bin/python3 -I "${A4B_SYNC_SCRIPT}" --repo-root "${A4B_SYNC_REPO_ROOT}" --remote "${A4B_SYNC_REMOTE}" --branch "${A4B_SYNC_BRANCH}" --deploy-root "${A4B_DEPLOY_ROOT}" --registry-index "${A4B_REGISTRY_INDEX}"

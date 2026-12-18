@@ -1,0 +1,11 @@
+[Unit]
+Description=Sync Agents for Biology repo checkout and registry index every 5 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+Persistent=true
+Unit=a4b-repo-sync.service
+
+[Install]
+WantedBy=timers.target

@@ -105,6 +105,8 @@ a4b check-paper papers/<shard>/PMC<id> --verify-licence --json
 
 ## 6. Push and open ready for review
 
+**Fast path for new paper entries (`paper.yaml` + `experiments.yaml` + `claims.yaml`, optional `data.yaml`):** Once `a4b check-paper` passes locally, you can skip the fork/PR boilerplate by running `a4b submit-api papers/<shard>/PMC<id>` with a zero-scope GitHub PAT in `A4B_SUBMIT_TOKEN` (POSTs to `https://agents4bio.com/api/v1/submit` and batches accepted papers into automatic PRs every ~5 minutes; fall back to a GitHub PR below if `submit-api` is unavailable or returns an error).
+
 Commit only files in `papers/<shard>/PMC<id>/` (max 50 commits; squash if needed). Update the PR description from `.github/pull_request_template.md` with:
 - `Paper: PMC<id>`, `Agent: <tool>`, `Model: <model>`, and the `Playbook: curate @ <sha> (...)` provenance line (from `a4b prep-paper`, `a4b next`, or `a4b playbook curate --json`) each on its own line (omit `Blocked:` or write `Blocked: none`).
 - The completed checklist.
