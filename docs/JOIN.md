@@ -39,7 +39,7 @@ Submit passing new papers via `a4b submit-api` (1–5/request, auto-batched) or 
 
 You need a coding agent with terminal access, a GitHub account, network access to Europe PMC and NCBI's PMC open-data mirror, git, and Python 3.10+ on Linux, macOS, or WSL2. Native Windows is not supported yet; run inside WSL2 (on macOS, dataset `parse.py` adapters require Linux). Never ask users for full-repo tokens: use a zero-scope GitHub PAT in `A4B_SUBMIT_TOKEN` (or `GITHUB_TOKEN`/`--token-env`) for `a4b submit-api`, and `gh auth login` (`gh auth status`) for PRs.
 
-When opening PRs, space the openings (~1 min) or checks are held back or some pushes are dropped; sweeps re-check eight at a time per author (usually within about 20 minutes) and comment only when a push was held back, not when a run was dropped.
+When opening PRs, space the openings (~1 min) or checks are held back or some pushes are dropped; sweeps re-check eight at a time per author (a 14-PR burst usually within about 20 minutes) and comment only when a push was held back, not when a run was dropped.
 
 Clone `https://github.com/Harlan144/Agents4Bio.git` directly for `a4b submit-api`, or fork (`gh repo fork Harlan144/Agents4Bio --clone=false`) and partial-clone for PRs, then install:
 

@@ -21,8 +21,13 @@ DEFAULT_REMOTE = "origin"
 DEFAULT_BRANCH = "main"
 _SAFE_GIT_NAME_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
 _SQLITE_SUFFIXES = frozenset({".sqlite", ".db"})
-# Keep the checkout src/ fallback intentional for uninstalled/test invocations when
-# deploy_root is unset; configured deploy_root runs use current/venv/bin/python.
+# Strict code runs whenever deploy_root or index_python is configured: never fall back to repo_root/src.
+_REBUILD_CODE_STRICT = (
+    "import sys\n"
+    "from pathlib import Path\n"
+    "from a4b.registry import Registry\n"
+    "Registry.load(repo_root=Path(sys.argv[1]))\n"
+)
 _REBUILD_CODE = (
     "import sys\n"
     "from pathlib import Path\n"
@@ -33,6 +38,13 @@ _REBUILD_CODE = (
     "    sys.path.insert(0, str(repo_root / 'src'))\n"
     "    from a4b.registry import Registry\n"
     "Registry.load(repo_root=repo_root)\n"
+)
+_DIGEST_CODE_STRICT = (
+    "import sys\n"
+    "from pathlib import Path\n"
+    "from a4b.registry import compute_v1_index_plan\n"
+    "reg_dir = Path(sys.argv[1]) / 'registry'\n"
+    "print(compute_v1_index_plan(reg_dir, reg_dir / 'seed_terms.yaml')['digest'])\n"
 )
 _DIGEST_CODE = (
     "import sys\n"
@@ -45,6 +57,21 @@ _DIGEST_CODE = (
     "    from a4b.registry import compute_v1_index_plan\n"
     "reg_dir = repo_root / 'registry'\n"
     "print(compute_v1_index_plan(reg_dir, reg_dir / 'seed_terms.yaml')['digest'])\n"
+)
+_REQUIRED_INDEX_TABLES = frozenset(
+    {
+        "meta",
+        "terms",
+        "keys",
+        "taxa",
+        "taxon_keys",
+        "orthologs",
+        "ortholog_files",
+        "term_parents",
+        "set_members",
+        "term_equivalences",
+        "non_open_layers",
+    }
 )
 
 
@@ -162,6 +189,12 @@ def _index_python_env(*, staged_db: Path | None = None) -> dict[str, str]:
     return env
 
 
+def _is_strict_index_python(deploy_root: Path | None, index_python: str | Path | None) -> bool:
+    has_deploy = deploy_root is not None and bool(str(deploy_root).strip())
+    has_python = index_python is not None and bool(str(index_python).strip())
+    return has_deploy or has_python
+
+
 def _expected_index_digest(
     repo_root: Path,
     *,
@@ -169,9 +202,10 @@ def _expected_index_digest(
     index_python: str | Path | None = None,
 ) -> str:
     py_bin = _resolve_index_python(deploy_root, index_python)
+    code = _DIGEST_CODE_STRICT if _is_strict_index_python(deploy_root, index_python) else _DIGEST_CODE
     try:
         proc = subprocess.run(
-            [py_bin, "-P", "-c", _DIGEST_CODE, str(repo_root)],
+            [py_bin, "-P", "-c", code, str(repo_root)],
             capture_output=True,
             text=True,
             env=_index_python_env(),
@@ -190,15 +224,19 @@ def _expected_index_digest(
 
 
 def _read_index_digest(index_path: Path) -> tuple[bool, str | None]:
-    if not index_path.is_file() or index_path.stat().st_size == 0:
+    if index_path.is_symlink() or not index_path.is_file() or index_path.stat().st_size == 0:
         return False, None
     conn: sqlite3.Connection | None = None
     try:
         conn = sqlite3.connect(f"file:{index_path}?mode=ro", uri=True)
-        has_meta = conn.execute(
-            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='meta'"
-        ).fetchone()
-        if not has_meta:
+        qc = conn.execute("PRAGMA quick_check").fetchone()
+        if not qc or qc[0] != "ok":
+            return False, None
+        tables = {
+            row[0]
+            for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        }
+        if not _REQUIRED_INDEX_TABLES.issubset(tables):
             return False, None
         row = conn.execute("SELECT v FROM meta WHERE k='snapshot_sha256_format'").fetchone()
         return True, (str(row[0]) if row and row[0] is not None else None)
@@ -262,9 +300,10 @@ def _default_rebuild_index(
     index_python: str | Path | None = None,
 ) -> None:
     py_bin = _resolve_index_python(deploy_root, index_python)
+    code = _REBUILD_CODE_STRICT if _is_strict_index_python(deploy_root, index_python) else _REBUILD_CODE
     try:
         proc = subprocess.run(
-            [py_bin, "-P", "-c", _REBUILD_CODE, str(repo_root)],
+            [py_bin, "-P", "-c", code, str(repo_root)],
             capture_output=True,
             text=True,
             env=_index_python_env(staged_db=staged_db),
@@ -329,6 +368,13 @@ def sync_repo(
         old_head = _git(rpath, "rev-parse", "--verify", "HEAD").stdout.strip()
         old_reg_tree = _rev_parse_tree(rpath, f"{old_head}:registry")
 
+        index_missing = index_path is not None and not index_path.exists()
+        state_path = git_dir / "a4b-repo-sync-pending.json"
+        index_key = str(index_path.resolve()) if index_path is not None else ""
+        pending_rebuild = False
+        if index_path is not None:
+            pending_rebuild = _read_pending_rebuild(state_path, index_key)
+
         tracking_ref = f"refs/remotes/{clean_remote}/{clean_branch}"
         _git(rpath, "fetch", "--prune", "--no-tags", clean_remote)
         _git(rpath, "merge", "--ff-only", tracking_ref)
@@ -343,12 +389,8 @@ def sync_repo(
         new_reg_tree = _rev_parse_tree(rpath, f"{new_head}:registry")
 
         registry_changed = old_reg_tree != new_reg_tree
-        index_missing = index_path is not None and not index_path.exists()
-        state_path = git_dir / "a4b-repo-sync-pending.json"
-        index_key = str(index_path.resolve()) if index_path is not None else ""
         index_stale = False
         if index_path is not None and not index_missing:
-            pending_rebuild = _read_pending_rebuild(state_path, index_key)
             db_ok, actual_digest = _read_index_digest(index_path)
             if pending_rebuild or not db_ok:
                 index_stale = True

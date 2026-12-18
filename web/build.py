@@ -1201,6 +1201,7 @@ def build_single_file_specimens(
             papers_href="#explore",
             points_href="#contributors",
             quests_href="#quests",
+            join_href="#join-guide",
             quests_doc=quests_doc,
             fig2_src=fig2_data_uri,
         ),

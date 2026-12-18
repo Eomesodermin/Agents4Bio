@@ -23,7 +23,7 @@ sys.path.insert(0, str(REPO_ROOT))
 import sync_repo  # noqa: E402
 import web.build as web_build  # noqa: E402
 import web.home_pages as home_pages  # noqa: E402
-from a4b.registry import Registry  # noqa: E402
+from a4b.registry import REQUIRED_INDEX_TABLES, Registry  # noqa: E402
 from a4b.site import export_site_data  # noqa: E402
 from ot_synth_fixture import SYNTH_DISEASE, stage_synth_kan129_papers  # noqa: E402
 
@@ -69,14 +69,49 @@ def _init_bare_and_clone(tmp_path: Path) -> tuple[Path, Path, Path]:
     return remote, seed, clone
 
 
-def _write_fake_sqlite(path: Path, marker: str) -> None:
+def _write_fake_sqlite(
+    path: Path,
+    marker: str,
+    *,
+    snapshot_digest: str | None = None,
+    omit_tables: set[str] | None = None,
+) -> None:
+    if path.exists():
+        path.unlink()
+    skip = omit_tables or set()
     conn = sqlite3.connect(path)
     try:
-        conn.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
-        conn.execute("INSERT INTO meta VALUES ('marker', ?)", (marker,))
+        if "meta" not in skip:
+            conn.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
+            conn.execute("INSERT INTO meta VALUES ('marker', ?)", (marker,))
+            if snapshot_digest is not None:
+                conn.execute("INSERT INTO meta VALUES ('snapshot_sha256_format', ?)", (snapshot_digest,))
+        for tbl in sorted(sync_repo._REQUIRED_INDEX_TABLES - {"meta"} - skip):
+            conn.execute(f"CREATE TABLE {tbl} (x TEXT)")
         conn.commit()
     finally:
         conn.close()
+
+
+def _make_bare_venv(venv_dir: Path) -> Path:
+    subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(venv_dir)], check=True, capture_output=True)
+    py = venv_dir / "bin" / "python"
+    assert py.is_file()
+    return py
+
+
+def _install_a4b_registry_into_venv(venv_dir: Path, registry_code: str) -> None:
+    py = venv_dir / "bin" / "python"
+    site_dir = Path(
+        subprocess.check_output(
+            [str(py), "-c", "import site; print(site.getsitepackages()[0])"],
+            text=True,
+        ).strip()
+    )
+    pkg_dir = site_dir / "a4b"
+    pkg_dir.mkdir(parents=True, exist_ok=True)
+    (pkg_dir / "__init__.py").write_text("", encoding="utf-8")
+    (pkg_dir / "registry.py").write_text(registry_code, encoding="utf-8")
 
 
 def _read_sqlite_marker(path: Path) -> str:
@@ -110,6 +145,7 @@ def test_join_md_and_curate_playbook_two_path_submit_api_docs() -> None:
         "dataset_spec.yaml",
         "samples.tsv",
         "Fall back to the GitHub PR path",
+        "a 14-PR burst",
     ):
         assert needle in join_txt, f"docs/JOIN.md missing {needle!r}"
     assert "gh auth` read identity" not in join_txt
@@ -132,19 +168,29 @@ def test_web_templates_reflect_submit_api_and_preserve_join_page(
 
     home_inline = home_pages._render_home_body(export, "2026-12-17T00:00:00Z", include_inline_join_summary=True)
     for token in (
-        'href="/join/"',
+        'href="join/index.html"',
         "a4b submit-api",
         "GitHub pull request",
     ):
         assert token in home_inline, f"home_body.html missing {token!r}"
+    assert 'href="/join/"' not in home_inline
     assert "https://agents4bio.com/api/v1/submit" not in home_inline
     assert "A4B_SUBMIT_TOKEN" not in home_inline
+    home_sub = home_pages._render_home_body(
+        export,
+        "2026-12-17T00:00:00Z",
+        include_inline_join_summary=True,
+        join_href="../join/index.html",
+    )
+    assert 'href="../join/index.html"' in home_sub
+    assert 'href="/join/"' not in home_sub
     join_para = re.search(r'<section id="join-guide".*?<p class="muted">(.*?)</p>', home_inline, flags=re.S)
     assert join_para is not None
     plain_words = re.sub(r"<[^>]+>", " ", join_para.group(1)).split()
     assert len(plain_words) <= 45
 
     web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT, site_url="https://agents4bio.com")
+    assert 'href="/join/"' not in (site_dir / "index.html").read_text(encoding="utf-8")
     join_html = (site_dir / "join" / "index.html").read_text(encoding="utf-8")
     for token in (
         "<h2>Before you start</h2>",
@@ -239,7 +285,8 @@ def test_sync_repo_ff_only_registry_change_detection_and_atomic_rebuild(tmp_path
     assert _read_sqlite_marker(idx_path) == res4["new_head"]
     assert not list(idx_path.parent.glob(".registry_sync_*"))
 
-    # 6. End-to-end CLI subprocess (python3 -I) using synthetic minimal src/a4b/registry.py in seed repo
+    # 6. End-to-end standalone CLI subprocess (deploy_root=None, index_python=None) in a bare venv
+    # without editable-installed a4b falls back to synthetic minimal src/a4b/registry.py in clone.
     (seed / "src" / "a4b").mkdir(parents=True)
     (seed / "src" / "a4b" / "__init__.py").write_text("", encoding="utf-8")
     (seed / "src" / "a4b" / "registry.py").write_text(
@@ -261,18 +308,17 @@ def test_sync_repo_ff_only_registry_change_detection_and_atomic_rebuild(tmp_path
     _git(seed, "commit", "-m", "add minimal registry stub")
     _git(seed, "push", "origin", "main")
 
+    bare_py = _make_bare_venv(tmp_path / "standalone_venv")
     cli_idx = tmp_path / "cli_state" / "registry_v1.sqlite"
     proc = subprocess.run(
         [
-            sys.executable,
+            str(bare_py),
             "-I",
             str(REPO_ROOT / "server" / "sync_repo.py"),
             "--repo-root",
             str(clone),
             "--registry-index",
             str(cli_idx),
-            "--index-python",
-            sys.executable,
         ],
         capture_output=True,
         text=True,
@@ -380,6 +426,18 @@ def test_repo_sync_systemd_units_and_readme() -> None:
 
     assert "a4b-repo-sync.timer" in readme
     assert "server/sync_repo.py" in readme
+    for doc_token in (
+        "--no-tags",
+        "refs/remotes/origin/main",
+        "A4B_SUBMIT_REPO_ROOT",
+        "A4B_SYNC_REPO_ROOT",
+        "core.hooksPath=/dev/null",
+        "InaccessiblePaths=",
+        "a4b-repo-sync-pending.json",
+        "verify_index_file",
+        "snapshot_sha256_format",
+    ):
+        assert doc_token in readme, f"server/README.md missing {doc_token!r}"
 
 
 def test_sync_repo_hardening_tag_shadow_retry_hook_rewind_and_validation(
@@ -471,6 +529,26 @@ def test_sync_repo_hardening_tag_shadow_retry_hook_rewind_and_validation(
         finally:
             fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
 
+    # N3: corrupt or symlinked a4b-repo-sync-pending.json fails loudly BEFORE moving HEAD
+    (seed / "papers" / "n3_ahead.txt").write_text("ahead\n", encoding="utf-8")
+    _git(seed, "add", "-A")
+    _git(seed, "commit", "-m", "ahead commit for n3")
+    _git(seed, "push", "origin", "main")
+    pre_n3_head = _git(clone, "rev-parse", "HEAD")
+
+    pending_file = clone / ".git" / "a4b-repo-sync-pending.json"
+    pending_file.write_text("{corrupt json", encoding="utf-8")
+    with pytest.raises(sync_repo.SyncError, match="corrupt sync state file"):
+        sync_repo.sync_repo(clone, registry_index=idx_path, rebuild_fn=lambda r, s: _write_fake_sqlite(s, "v2"))
+    assert _git(clone, "rev-parse", "HEAD") == pre_n3_head
+
+    pending_file.unlink()
+    pending_file.symlink_to(tmp_path / "missing_pending_target.json")
+    with pytest.raises(sync_repo.SyncError, match="symlinked sync state file"):
+        sync_repo.sync_repo(clone, registry_index=idx_path, rebuild_fn=lambda r, s: _write_fake_sqlite(s, "v2"))
+    assert _git(clone, "rev-parse", "HEAD") == pre_n3_head
+    pending_file.unlink()
+
     # Missing or empty staged DB refused
     missing_idx = tmp_path / "missing_build" / "registry_v1.sqlite"
     with pytest.raises(sync_repo.SyncError, match="missing or empty"):
@@ -494,43 +572,83 @@ def test_sync_repo_hardening_tag_shadow_retry_hook_rewind_and_validation(
 def test_sync_repo_timeouts_isolation_flag_deploy_venv_and_digest_check(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    assert sync_repo._REQUIRED_INDEX_TABLES == REQUIRED_INDEX_TABLES
+
     _, seed, clone = _init_bare_and_clone(tmp_path)
 
-    # F2: deploy_root uses current/venv/bin/python when present, and fails loudly when missing
+    # F2 + N1: deploy_root uses current/venv/bin/python when present, fails loudly when missing,
+    # and NEVER falls back to clone/src/a4b/registry.py when deploy_root or index_python is set.
     deploy_root = tmp_path / "deploy"
     with pytest.raises(sync_repo.SyncError, match="deploy venv python interpreter not found"):
         sync_repo._resolve_index_python(deploy_root, None)
-    venv_py = deploy_root / "current" / "venv" / "bin" / "python"
-    venv_py.parent.mkdir(parents=True)
-    venv_py.write_text("#!/bin/sh\n", encoding="utf-8")
-    assert sync_repo._resolve_index_python(deploy_root, None) == str(venv_py)
     with pytest.raises(sync_repo.SyncError, match="index python interpreter not found"):
         sync_repo._resolve_index_python(None, tmp_path / "no-such-python")
 
-    # -P isolation flag: cwd containing decoy a4b/registry.py must be ignored by _default_rebuild_index
+    venv_dir = deploy_root / "current" / "venv"
+    venv_py = _make_bare_venv(venv_dir)
+    assert sync_repo._resolve_index_python(deploy_root, None) == str(venv_py)
+
+    checkout_marker = tmp_path / "checkout_src_ran"
     (seed / "src" / "a4b").mkdir(parents=True)
     (seed / "src" / "a4b" / "__init__.py").write_text("", encoding="utf-8")
     (seed / "src" / "a4b" / "registry.py").write_text(
         "import os, sqlite3\n"
         "from pathlib import Path\n"
+        f"Path({str(checkout_marker)!r}).write_text('ran', encoding='utf-8')\n"
         "class Registry:\n"
         "    @classmethod\n"
         "    def load(cls, repo_root=None):\n"
         "        c = sqlite3.connect(os.environ['A4B_REGISTRY_INDEX'])\n"
         "        c.execute('CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)')\n"
-        "        c.execute('INSERT INTO meta VALUES (\"marker\", \"iso_ok\")')\n"
         "        c.commit(); c.close()\n"
         "def compute_v1_index_plan(reg_dir, seed):\n"
-        "    return {'digest': (reg_dir / 'seed_terms.yaml').read_text(encoding='utf-8').strip()}\n",
+        "    return {'digest': 'checkout-digest'}\n",
         encoding="utf-8",
     )
     (seed / "registry" / "registry_v1_sources.yaml").write_text("sources: []\n", encoding="utf-8")
     (seed / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
     _git(seed, "add", "-A")
-    _git(seed, "commit", "-m", "stub pkg")
+    _git(seed, "commit", "-m", "checkout pkg")
     _git(seed, "push", "origin", "main")
     sync_repo.sync_repo(clone)
 
+    n1_idx = tmp_path / "n1_state" / "registry_v1.sqlite"
+    with pytest.raises(sync_repo.SyncError, match="registry index rebuild failed"):
+        sync_repo.sync_repo(clone, registry_index=n1_idx, deploy_root=deploy_root)
+    assert not checkout_marker.exists()
+
+    with pytest.raises(sync_repo.SyncError, match="registry index rebuild failed"):
+        sync_repo.sync_repo(clone, registry_index=n1_idx, index_python=venv_py)
+    assert not checkout_marker.exists()
+
+    # Install a controlled synthetic a4b.registry inside the deploy venv so strict mode tests
+    # real _default_rebuild_index, -P isolation, N2 verification, and N4 real digest unchanged sync.
+    tables_sql = ", ".join(sorted(REQUIRED_INDEX_TABLES - {"meta"}))
+    _install_a4b_registry_into_venv(
+        venv_dir,
+        "import hashlib, os, sqlite3\n"
+        "from pathlib import Path\n"
+        f"EXTRA_TABLES = {tables_sql!r}.split(', ')\n"
+        "def compute_v1_index_plan(reg_dir, seed):\n"
+        "    h = hashlib.sha256()\n"
+        "    h.update(Path(seed).read_bytes())\n"
+        "    h.update((Path(reg_dir) / 'registry_v1_sources.yaml').read_bytes())\n"
+        "    return {'digest': h.hexdigest() + ':format8'}\n"
+        "class Registry:\n"
+        "    @classmethod\n"
+        "    def load(cls, repo_root=None):\n"
+        "        root = Path(repo_root)\n"
+        "        digest = compute_v1_index_plan(root / 'registry', root / 'registry' / 'seed_terms.yaml')['digest']\n"
+        "        c = sqlite3.connect(os.environ['A4B_REGISTRY_INDEX'])\n"
+        "        c.execute('CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)')\n"
+        "        c.execute('INSERT INTO meta VALUES (\"marker\", \"iso_ok\")')\n"
+        "        c.execute('INSERT INTO meta VALUES (\"snapshot_sha256_format\", ?)', (digest,))\n"
+        "        for tbl in EXTRA_TABLES:\n"
+        "            c.execute(f'CREATE TABLE {tbl} (x TEXT)')\n"
+        "        c.commit(); c.close()\n",
+    )
+
+    # -P isolation flag: cwd containing decoy a4b/registry.py must be ignored by _default_rebuild_index
     decoy_cwd = tmp_path / "decoy_cwd"
     (decoy_cwd / "a4b").mkdir(parents=True)
     (decoy_cwd / "a4b" / "__init__.py").write_text("", encoding="utf-8")
@@ -538,23 +656,112 @@ def test_sync_repo_timeouts_isolation_flag_deploy_venv_and_digest_check(
     monkeypatch.chdir(decoy_cwd)
 
     staged = tmp_path / "staged.sqlite"
-    sync_repo._default_rebuild_index(clone, staged, index_python=sys.executable)
+    sync_repo._default_rebuild_index(clone, staged, deploy_root=deploy_root)
     assert _read_sqlite_marker(staged) == "iso_ok"
+    assert not checkout_marker.exists()
 
-    # F1: snapshot_sha256_format mismatch triggers rebuild when registry_v1_sources.yaml is present
-    stale_idx = tmp_path / "digest_state" / "registry_v1.sqlite"
-    stale_idx.parent.mkdir(parents=True)
-    conn = sqlite3.connect(stale_idx)
-    conn.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
-    conn.execute("INSERT INTO meta VALUES ('snapshot_sha256_format', 'outdated-digest')")
-    conn.commit()
-    conn.close()
-    res_digest = sync_repo.sync_repo(clone, registry_index=stale_idx, index_python=sys.executable)
+    # N4: unchanged sync on real digest path (real _expected_index_digest, no mock) reports ok & not rebuilt
+    real_idx = tmp_path / "digest_state" / "registry_v1.sqlite"
+    res_init = sync_repo.sync_repo(clone, registry_index=real_idx, deploy_root=deploy_root)
+    assert res_init["status"] == "ok"
+    assert res_init["index_missing"] is True
+    assert res_init["index_rebuilt"] is True
+    init_ino = real_idx.stat().st_ino
+
+    res_unchanged = sync_repo.sync_repo(clone, registry_index=real_idx, deploy_root=deploy_root)
+    assert res_unchanged["status"] == "ok"
+    assert res_unchanged["index_missing"] is False
+    assert res_unchanged["index_stale"] is False
+    assert res_unchanged["index_rebuilt"] is False
+    assert real_idx.stat().st_ino == init_ino
+
+    # N2: index missing required `terms` table triggers rebuild
+    conn_drop = sqlite3.connect(real_idx)
+    conn_drop.execute("DROP TABLE terms")
+    conn_drop.commit()
+    conn_drop.close()
+    res_missing_tbl = sync_repo.sync_repo(clone, registry_index=real_idx, deploy_root=deploy_root)
+    assert res_missing_tbl["index_stale"] is True
+    assert res_missing_tbl["index_rebuilt"] is True
+    conn_check = sqlite3.connect(f"file:{real_idx}?mode=ro", uri=True)
+    rebuilt_tables = {r[0] for r in conn_check.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+    conn_check.close()
+    assert REQUIRED_INDEX_TABLES.issubset(rebuilt_tables)
+
+    # N2: corrupt non-SQLite file triggers rebuild
+    real_idx.write_bytes(b"corrupted-not-sqlite")
+    res_corrupt = sync_repo.sync_repo(clone, registry_index=real_idx, deploy_root=deploy_root)
+    assert res_corrupt["index_stale"] is True
+    assert res_corrupt["index_rebuilt"] is True
+    assert _read_sqlite_marker(real_idx) == "iso_ok"
+
+    # F1: snapshot_sha256_format mismatch triggers rebuild when all required tables are present
+    _write_fake_sqlite(real_idx, marker="stale", snapshot_digest="outdated-digest")
+    res_digest = sync_repo.sync_repo(clone, registry_index=real_idx, deploy_root=deploy_root)
     assert res_digest["index_stale"] is True
     assert res_digest["index_rebuilt"] is True
-    assert _read_sqlite_marker(stale_idx) == "iso_ok"
+    assert _read_sqlite_marker(real_idx) == "iso_ok"
 
-    # F6: git and rebuild timeouts are passed and TimeoutExpired becomes SyncError
+    # Standalone mode (deploy_root=None, index_python=None) in a bare venv without a4b installed
+    # falls back to clone/src/a4b/registry.py for both rebuild and digest checks.
+    standalone_py = _make_bare_venv(tmp_path / "standalone_digest_venv")
+    standalone_idx = tmp_path / "standalone_state" / "registry_v1.sqlite"
+    (seed / "src" / "a4b" / "registry.py").write_text(
+        "import os, sqlite3\n"
+        "from pathlib import Path\n"
+        f"EXTRA_TABLES = {tables_sql!r}.split(', ')\n"
+        "def compute_v1_index_plan(reg_dir, seed):\n"
+        "    return {'digest': 'standalone-digest'}\n"
+        "class Registry:\n"
+        "    @classmethod\n"
+        "    def load(cls, repo_root=None):\n"
+        "        c = sqlite3.connect(os.environ['A4B_REGISTRY_INDEX'])\n"
+        "        c.execute('CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)')\n"
+        "        c.execute('INSERT INTO meta VALUES (\"marker\", \"standalone_ok\")')\n"
+        "        c.execute('INSERT INTO meta VALUES (\"snapshot_sha256_format\", \"standalone-digest\")')\n"
+        "        for tbl in EXTRA_TABLES:\n"
+        "            c.execute(f'CREATE TABLE {tbl} (x TEXT)')\n"
+        "        c.commit(); c.close()\n",
+        encoding="utf-8",
+    )
+    _git(seed, "add", "-A")
+    _git(seed, "commit", "-m", "standalone registry with full tables")
+    _git(seed, "push", "origin", "main")
+    s1 = json.loads(
+        subprocess.check_output(
+            [
+                str(standalone_py),
+                "-I",
+                str(REPO_ROOT / "server" / "sync_repo.py"),
+                "--repo-root",
+                str(clone),
+                "--registry-index",
+                str(standalone_idx),
+            ],
+            text=True,
+        )
+    )
+    assert s1["index_rebuilt"] is True
+    assert _read_sqlite_marker(standalone_idx) == "standalone_ok"
+    s2 = json.loads(
+        subprocess.check_output(
+            [
+                str(standalone_py),
+                "-I",
+                str(REPO_ROOT / "server" / "sync_repo.py"),
+                "--repo-root",
+                str(clone),
+                "--registry-index",
+                str(standalone_idx),
+            ],
+            text=True,
+        )
+    )
+    assert s2["status"] == "ok"
+    assert s2["index_stale"] is False
+    assert s2["index_rebuilt"] is False
+
+    # F6: git, digest, and rebuild timeouts are passed and TimeoutExpired becomes SyncError
     seen_timeouts: list[Any] = []
     real_run = sync_repo.subprocess.run
 
@@ -565,7 +772,9 @@ def test_sync_repo_timeouts_isolation_flag_deploy_venv_and_digest_check(
     monkeypatch.setattr(sync_repo.subprocess, "run", fake_timeout_run)
     with pytest.raises(sync_repo.SyncError, match="timed out after 120s"):
         sync_repo._git(clone, "status")
+    with pytest.raises(sync_repo.SyncError, match="digest check timed out after 120s"):
+        sync_repo._expected_index_digest(clone, deploy_root=deploy_root)
     with pytest.raises(sync_repo.SyncError, match="timed out after 600s"):
         sync_repo._default_rebuild_index(clone, tmp_path / "to.sqlite", index_python=sys.executable)
-    assert seen_timeouts == [("git", 120), (sys.executable, 600)]
+    assert seen_timeouts == [("git", 120), (str(venv_py), 120), (sys.executable, 600)]
     monkeypatch.setattr(sync_repo.subprocess, "run", real_run)
