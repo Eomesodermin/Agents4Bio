@@ -16,6 +16,7 @@ import signal
 import struct
 import subprocess
 import sys
+import threading
 import time
 from typing import Any, Callable
 
@@ -601,81 +602,86 @@ def main(argv: list[str]) -> int:
     def _on_sigterm(_signum: int, _frame: Any) -> None:
         raise SystemExit(1)
 
-    signal.signal(signal.SIGTERM, _on_sigterm)
-
-    with open(stderr_log_path, "wb") as err_fh:
-        proc = subprocess.Popen(
-            runner_cmd,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL,
-            stderr=err_fh,
-            cwd=runner_cwd,
-            start_new_session=True,
-            close_fds=True,
-            preexec_fn=_make_rlimit_preexec(max_memory_bytes, max_fsize_bytes, max_nproc=max_nproc),
-        )
-
-    runner_pgid: int | None = proc.pid
-    timed_out = False
-    tree_oom = False
-    tree_rss_bytes = 0
-    rc: int | None = None
-    remaining: list[int] = []
-    deadline = time.monotonic() + timeout_seconds
-    tick = 0
+    is_main_thread = threading.current_thread() is threading.main_thread()
+    prev_sigterm = signal.signal(signal.SIGTERM, _on_sigterm) if is_main_thread else None
 
     try:
-        while True:
-            _reap_children(proc)
-            rc = proc.poll()
-            if rc is not None:
-                break
-            if is_linux and (tick % 2 == 0):
-                tree_rss_bytes = _descendant_rss_bytes(sup_pid)
-                if tree_rss_bytes > max_memory_bytes:
-                    tree_oom = True
+        with open(stderr_log_path, "wb") as err_fh:
+            proc = subprocess.Popen(
+                runner_cmd,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=err_fh,
+                cwd=runner_cwd,
+                start_new_session=True,
+                close_fds=True,
+                preexec_fn=_make_rlimit_preexec(max_memory_bytes, max_fsize_bytes, max_nproc=max_nproc),
+            )
+
+        runner_pgid: int | None = proc.pid
+        timed_out = False
+        tree_oom = False
+        tree_rss_bytes = 0
+        rc: int | None = None
+        remaining: list[int] = []
+        deadline = time.monotonic() + timeout_seconds
+        tick = 0
+
+        try:
+            while True:
+                _reap_children(proc)
+                rc = proc.poll()
+                if rc is not None:
                     break
-            now = time.monotonic()
-            if now >= deadline:
-                timed_out = True
-                break
-            tick += 1
-            time.sleep(min(0.02, max(0.005, deadline - now)))
-    finally:
-        _kill_all_descendants(sup_pid, runner_pgid, proc)
-        if rc is None:
-            try:
-                rc = proc.wait(timeout=2)
-            except subprocess.TimeoutExpired:
-                _kill_all_descendants(sup_pid, runner_pgid, proc)
+                if is_linux and (tick % 2 == 0):
+                    tree_rss_bytes = _descendant_rss_bytes(sup_pid)
+                    if tree_rss_bytes > max_memory_bytes:
+                        tree_oom = True
+                        break
+                now = time.monotonic()
+                if now >= deadline:
+                    timed_out = True
+                    break
+                tick += 1
+                time.sleep(min(0.02, max(0.005, deadline - now)))
+        finally:
+            _kill_all_descendants(sup_pid, runner_pgid, proc)
+            if rc is None:
                 try:
-                    proc.kill()
-                except OSError:
-                    pass
-                rc = proc.wait()
-        remaining = _kill_all_descendants(sup_pid, runner_pgid, proc)
-        if remaining:
-            time.sleep(0.05)
+                    rc = proc.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    _kill_all_descendants(sup_pid, runner_pgid, proc)
+                    try:
+                        proc.kill()
+                    except OSError:
+                        pass
+                    rc = proc.wait()
             remaining = _kill_all_descendants(sup_pid, runner_pgid, proc)
+            if remaining:
+                time.sleep(0.05)
+                remaining = _kill_all_descendants(sup_pid, runner_pgid, proc)
 
-    containment_error: str | None = None
-    if remaining:
-        containment_error = f"Adapter descendant processes remained alive after containment cleanup: {remaining}"
+        containment_error: str | None = None
+        if remaining:
+            containment_error = f"Adapter descendant processes remained alive after containment cleanup: {remaining}"
 
-    _write_sup_meta_fd(
-        sup_meta_fd,
-        {
-            "timed_out": timed_out,
-            "tree_oom": tree_oom,
-            "tree_rss_bytes": tree_rss_bytes,
-            "returncode": rc,
-            "subreaper_active": subreaper_active,
-            "user_mount_ns": user_mount_ns_active,
-            "private_devshm": private_devshm_active,
-            "containment_error": containment_error,
-        },
-    )
-    return 0
+        _write_sup_meta_fd(
+            sup_meta_fd,
+            {
+                "timed_out": timed_out,
+                "tree_oom": tree_oom,
+                "tree_rss_bytes": tree_rss_bytes,
+                "returncode": rc,
+                "subreaper_active": subreaper_active,
+                "user_mount_ns": user_mount_ns_active,
+                "private_devshm": private_devshm_active,
+                "containment_error": containment_error,
+            },
+        )
+        return 0
+    finally:
+        if is_main_thread and prev_sigterm is not None:
+            signal.signal(signal.SIGTERM, prev_sigterm)
 
 
 if __name__ == "__main__":

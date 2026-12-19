@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import Future, ProcessPoolExecutor
 import json
 import multiprocessing
 import os
@@ -72,6 +72,10 @@ def _sleep_forever_worker(item: dict[str, Any]) -> dict[str, Any]:
 
 def _crash_worker(_item: dict[str, Any]) -> dict[str, Any]:
     os._exit(1)
+
+
+def _system_exit_worker(_item: dict[str, Any]) -> dict[str, Any]:
+    raise SystemExit(1)
 
 
 def _ignore_sigterm_sleep_worker(item: dict[str, Any]) -> dict[str, Any]:
@@ -467,6 +471,111 @@ def test_phase1_pool_worktree_cleanup_on_failure_and_cutoff_termination(
         repo, items, work_tmp=work_tmp, worker_env={}, phase1_cutoff=time.monotonic() + 30.0
     )
     assert res_broken[cls1.folder]["status"] == "not_checked"
+    assert gate._git(repo, "worktree", "list", "--porcelain").stdout.decode("utf-8").count("worktree ") == 1
+
+
+def test_phase1_pool_handles_inherited_sigterm_and_worker_system_exit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = _init_repo_with_main(tmp_path / "repo")
+    work_tmp = tmp_path / "pool_work"
+    work_tmp.mkdir()
+    cls1 = gate.FileClassification(
+        "new", "PMC9300002", "PMC9300", "papers/PMC9300/PMC9300002", {"paper.yaml": {"filename": "papers/PMC9300/PMC9300002/paper.yaml"}}
+    )
+    items = [{"cls": cls1, "raw_blobs": {"paper.yaml": b"not: [valid"}, "repo_root": str(repo), "author_login": "alice", "author_id": 1}]
+
+    def _parent_on_sigterm(_signum: int, _frame: Any) -> None:
+        raise SystemExit(1)
+
+    prev_sigterm = signal.signal(signal.SIGTERM, _parent_on_sigterm)
+    try:
+        monkeypatch.setattr(gate, "_run_phase1_worker_task", _sleep_forever_worker)
+        t0 = time.monotonic()
+        res_term = gate._run_phase1_pool(
+            repo, items, work_tmp=work_tmp, worker_env={}, phase1_cutoff=t0 + 0.3
+        )
+        elapsed = time.monotonic() - t0
+        assert elapsed < 4.0
+        assert res_term[cls1.folder]["status"] == "not_checked"
+        assert "Phase-1 deadline" in res_term[cls1.folder]["reasons"][0]
+        assert gate._git(repo, "worktree", "list", "--porcelain").stdout.decode("utf-8").count("worktree ") == 1
+    finally:
+        signal.signal(signal.SIGTERM, prev_sigterm)
+
+    monkeypatch.setattr(gate, "_run_phase1_worker_task", _system_exit_worker)
+    res_sys_exit = gate._run_phase1_pool(
+        repo, items, work_tmp=work_tmp, worker_env={}, phase1_cutoff=time.monotonic() + 30.0
+    )
+    assert res_sys_exit[cls1.folder]["status"] == "not_checked"
+    assert "SystemExit: 1" in res_sys_exit[cls1.folder]["reasons"][0]
+    assert "Phase-1 deadline" not in res_sys_exit[cls1.folder]["reasons"][0]
+    assert gate._git(repo, "worktree", "list", "--porcelain").stdout.decode("utf-8").count("worktree ") == 1
+
+
+def test_phase1_pool_pending_sysexit_and_interrupt_propagation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = _init_repo_with_main(tmp_path / "repo")
+    work_tmp = tmp_path / "pool_work"
+    work_tmp.mkdir()
+    cls1 = gate.FileClassification(
+        "new", "PMC9300003", "PMC9300", "papers/PMC9300/PMC9300003", {"paper.yaml": {"filename": "papers/PMC9300/PMC9300003/paper.yaml"}}
+    )
+    items = [{"cls": cls1, "raw_blobs": {"paper.yaml": b"not: [valid"}, "repo_root": str(repo), "author_login": "alice", "author_id": 1}]
+
+    class _FakePool:
+        def __init__(self, futs: list[Future[dict[str, Any]]]) -> None:
+            self._futs = iter(futs)
+
+        def submit(self, *_a: Any, **_kw: Any) -> Future[dict[str, Any]]:
+            return next(self._futs)
+
+        def shutdown(self, wait: bool = True, cancel_futures: bool = False) -> None:
+            pass
+
+    # 1. Completed future raising KeyboardInterrupt must propagate out of _run_phase1_pool.
+    ki_fut: Future[dict[str, Any]] = Future()
+    ki_fut.set_exception(KeyboardInterrupt())
+    with monkeypatch.context() as mp:
+        mp.setattr(gate_check.concurrent.futures, "ProcessPoolExecutor", lambda **_kw: _FakePool([ki_fut]))
+        with pytest.raises(KeyboardInterrupt):
+            gate._run_phase1_pool(
+                repo, items, work_tmp=work_tmp, worker_env={}, phase1_cutoff=time.monotonic() + 30.0
+            )
+    assert gate._git(repo, "worktree", "list", "--porcelain").stdout.decode("utf-8").count("worktree ") == 1
+
+    # 2. Pending future raising SystemExit after cutoff yields not_checked with deadline reason.
+    pending_se_fut: Future[dict[str, Any]] = Future()
+    assert pending_se_fut.set_running_or_notify_cancel()
+    with monkeypatch.context() as mp:
+        mp.setattr(gate_check.concurrent.futures, "ProcessPoolExecutor", lambda **_kw: _FakePool([pending_se_fut]))
+        mp.setattr(
+            gate_check,
+            "_terminate_worker_process_groups",
+            lambda _pids: pending_se_fut.set_exception(SystemExit(1)),
+        )
+        res_pending_se = gate._run_phase1_pool(
+            repo, items, work_tmp=work_tmp, worker_env={}, phase1_cutoff=time.monotonic() + 0.05
+        )
+    assert res_pending_se[cls1.folder]["status"] == "not_checked"
+    assert "Phase-1 deadline" in res_pending_se[cls1.folder]["reasons"][0]
+    assert gate._git(repo, "worktree", "list", "--porcelain").stdout.decode("utf-8").count("worktree ") == 1
+
+    # 3. Pending future raising GateError after cutoff must propagate instead of becoming not_checked.
+    pending_ge_fut: Future[dict[str, Any]] = Future()
+    assert pending_ge_fut.set_running_or_notify_cancel()
+    with monkeypatch.context() as mp:
+        mp.setattr(gate_check.concurrent.futures, "ProcessPoolExecutor", lambda **_kw: _FakePool([pending_ge_fut]))
+        mp.setattr(
+            gate_check,
+            "_terminate_worker_process_groups",
+            lambda _pids: pending_ge_fut.set_exception(gate.GateError("operational failure")),
+        )
+        with pytest.raises(gate.GateError, match="operational failure"):
+            gate._run_phase1_pool(
+                repo, items, work_tmp=work_tmp, worker_env={}, phase1_cutoff=time.monotonic() + 0.05
+            )
     assert gate._git(repo, "worktree", "list", "--porcelain").stdout.decode("utf-8").count("worktree ") == 1
 
 

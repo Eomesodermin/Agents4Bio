@@ -1397,6 +1397,7 @@ def _remove_detached_worktree(repo_root: Path, dest: Path, is_git_wt: bool) -> N
 def _phase1_worker_init(wt_queue: Any, pid_dir_str: str, worker_env: dict[str, str]) -> None:
     global _WORKER_WORKTREE
     os.setpgrp()
+    signal.signal(signal.SIGTERM, signal.SIG_DFL)
     for key, val in worker_env.items():
         if val:
             os.environ[key] = val
@@ -1646,18 +1647,21 @@ def _run_phase1_pool(
                 cls = fut_to_cls[fut]
                 try:
                     results[cls.folder] = fut.result()
-                except GateError:
+                except (GateError, KeyboardInterrupt):
                     raise
-                except (BrokenProcessPool, Exception) as exc:
+                except (BrokenProcessPool, SystemExit, Exception) as exc:
+                    is_nc = isinstance(exc, (BrokenProcessPool, SystemExit))
+                    if isinstance(exc, SystemExit) and time.monotonic() < phase1_cutoff:
+                        reason = f"Phase-1 worker exited unexpectedly (SystemExit: {exc.code})"
+                    elif is_nc:
+                        reason = "batch Phase-1 deadline reached before check completed"
+                    else:
+                        reason = f"Phase-1 worker failed ({type(exc).__name__}: {exc})"
                     results[cls.folder] = {
                         "folder": cls.folder,
                         "pmcid": cls.pmcid,
-                        "status": "not_checked" if isinstance(exc, BrokenProcessPool) else "fail",
-                        "reasons": [
-                            "batch Phase-1 deadline reached before check completed"
-                            if isinstance(exc, BrokenProcessPool)
-                            else f"Phase-1 worker failed ({type(exc).__name__}: {exc})"
-                        ],
+                        "status": "not_checked" if is_nc else "fail",
+                        "reasons": [reason],
                     }
 
         if pending:
@@ -1671,7 +1675,9 @@ def _run_phase1_pool(
                     try:
                         results[cls.folder] = fut.result()
                         continue
-                    except (BrokenProcessPool, Exception):
+                    except (GateError, KeyboardInterrupt):
+                        raise
+                    except (BrokenProcessPool, SystemExit, Exception):
                         pass
                 results[cls.folder] = {
                     "folder": cls.folder,

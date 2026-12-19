@@ -2406,3 +2406,156 @@ def test_setsid_fork_and_exit_chain_killed_without_timeout_or_leftovers(tmp_path
         assert b1 == b0, f"setsid fork-and-exit chain kept advancing after return ({b0} -> {b1})"
     finally:
         stop.write_text("stop", encoding="utf-8")
+
+
+def test_adapter_supervisor_restores_sigterm_handler(tmp_path: Path) -> None:
+    from a4b import _adapter_supervisor
+
+    def _sentinel_sigterm(_signum: int, _frame: Any) -> None:
+        pass
+
+    prev_handler = signal.signal(signal.SIGTERM, _sentinel_sigterm)
+    try:
+        # 1. Normal exit restores the caller's SIGTERM handler.
+        r_fd, w_fd = os.pipe()
+        try:
+            rc = _adapter_supervisor.main(
+                [
+                    "_adapter_supervisor.py",
+                    str(w_fd),
+                    "5.0",
+                    str(1024 ** 3),
+                    str(512 * 1024 * 1024),
+                    str(tmp_path / "sup_ok.log"),
+                    str(tmp_path),
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    "pass",
+                ]
+            )
+            assert rc == 0
+            payload = json.loads(os.read(r_fd, 65536).decode("utf-8"))
+            assert payload["timed_out"] is False
+            assert payload["returncode"] == 0
+        finally:
+            os.close(r_fd)
+        assert signal.getsignal(signal.SIGTERM) is _sentinel_sigterm
+
+        # 2. Timeout path restores the caller's SIGTERM handler.
+        r_fd, w_fd = os.pipe()
+        try:
+            rc = _adapter_supervisor.main(
+                [
+                    "_adapter_supervisor.py",
+                    str(w_fd),
+                    "0.1",
+                    str(1024 ** 3),
+                    str(512 * 1024 * 1024),
+                    str(tmp_path / "sup_to.log"),
+                    str(tmp_path),
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    "import time; time.sleep(10)",
+                ]
+            )
+            assert rc == 0
+            payload = json.loads(os.read(r_fd, 65536).decode("utf-8"))
+            assert payload["timed_out"] is True
+        finally:
+            os.close(r_fd)
+        assert signal.getsignal(signal.SIGTERM) is _sentinel_sigterm
+
+        # 3. Failure/exception path (missing executable) restores the caller's SIGTERM handler.
+        r_fd, w_fd = os.pipe()
+        try:
+            with pytest.raises(OSError):
+                _adapter_supervisor.main(
+                    [
+                        "_adapter_supervisor.py",
+                        str(w_fd),
+                        "5.0",
+                        str(1024 ** 3),
+                        str(512 * 1024 * 1024),
+                        str(tmp_path / "sup_err.log"),
+                        str(tmp_path),
+                        str(tmp_path / "does_not_exist_binary"),
+                    ]
+                )
+        finally:
+            os.close(r_fd)
+            os.close(w_fd)
+        assert signal.getsignal(signal.SIGTERM) is _sentinel_sigterm
+    finally:
+        signal.signal(signal.SIGTERM, prev_handler)
+
+
+def test_adapter_supervisor_sigterm_kills_adapter_and_setsid_child(tmp_path: Path) -> None:
+    sup_path = REPO_ROOT / "src" / "a4b" / "_adapter_supervisor.py"
+    a_pid_path = tmp_path / "adapter.pid"
+    g_pid_path = tmp_path / "grandchild.pid"
+    marker = f"KAN60_SUP_TERM_{os.getpid()}_{time.monotonic_ns()}"
+    adapter_code = (
+        "import os, subprocess, sys, time\n"
+        "from pathlib import Path\n"
+        f"p = subprocess.Popen([sys.executable, '-I', '-c', 'import time; time.sleep(60)', {marker!r}], start_new_session=True)\n"
+        f"a_tmp = Path({str(a_pid_path) + '.tmp'!r})\n"
+        "a_tmp.write_text(str(os.getpid()), encoding='ascii')\n"
+        f"os.replace(a_tmp, Path({str(a_pid_path)!r}))\n"
+        f"g_tmp = Path({str(g_pid_path) + '.tmp'!r})\n"
+        "g_tmp.write_text(str(p.pid), encoding='ascii')\n"
+        f"os.replace(g_tmp, Path({str(g_pid_path)!r}))\n"
+        "time.sleep(60)\n"
+    )
+    r_fd, w_fd = os.pipe()
+    sup_proc: subprocess.Popen[bytes] | None = None
+    try:
+        sup_proc = subprocess.Popen(
+            [
+                sys.executable,
+                "-I",
+                str(sup_path),
+                str(w_fd),
+                "30",
+                str(1024 ** 3),
+                str(512 * 1024 * 1024),
+                str(tmp_path / "adapter_stderr.log"),
+                str(tmp_path),
+                sys.executable,
+                "-I",
+                "-c",
+                adapter_code,
+            ],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            pass_fds=(w_fd,),
+            start_new_session=True,
+        )
+        os.close(w_fd)
+        w_fd = -1
+
+        deadline = time.monotonic() + 15.0
+        while time.monotonic() < deadline and not (a_pid_path.exists() and g_pid_path.exists()):
+            assert sup_proc.poll() is None, f"supervisor exited early with rc={sup_proc.returncode}"
+            time.sleep(0.05)
+        assert a_pid_path.exists() and g_pid_path.exists(), "adapter and setsid child did not start"
+
+        sup_proc.send_signal(signal.SIGTERM)
+        sup_proc.wait(timeout=5)
+        assert sup_proc.returncode == 1
+        _assert_marker_dead(marker)
+    finally:
+        if w_fd >= 0:
+            os.close(w_fd)
+        os.close(r_fd)
+        if sup_proc is not None and sup_proc.poll() is None:
+            sup_proc.kill()
+            sup_proc.wait()
+        for pfile in (a_pid_path, g_pid_path):
+            if pfile.exists():
+                try:
+                    os.kill(int(pfile.read_text(encoding="utf-8").strip()), signal.SIGKILL)
+                except (OSError, ValueError):
+                    pass
