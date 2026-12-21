@@ -1,0 +1,7372 @@
+schema_version: '0.4'
+paper_id: PMC8497331
+claims:
+- claim_id: PMC8497331.c01
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: ipsilateral mechanical responses at day 7
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: On Day 7 after SNI surgery, the responses had significantly increased in the female group (F SNI vs.
+      Sham p < 0.001), but not in male rats (Fig. 1a).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: not_significant
+- claim_id: PMC8497331.c02
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ipsilateral mechanical responses at day 21
+  direction: increase
+  context_id: ctx1
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: On Day 21, the number of responses had further increased in the SNI groups, with both SNI groups showing
+      robust increases (M SNI vs. Sham p < 0.001; F SNI vs. Sham p < 0.0001).
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c03
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cold responses at day 7
+  direction: increase
+  context_id: ctx1
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: In Experiment I, both males and females in the SNI groups demonstrated robust increases in responses
+      to the acetone test on the ipsilateral side after both Days 7 and 21, with significant differences for M SNI
+      vs. Sham and F SNI vs. Sham (p < 0.0001) (Fig.
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c04
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cold responses at day 21
+  direction: increase
+  context_id: ctx1
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: In Experiment I, both males and females in the SNI groups demonstrated robust increases in responses
+      to the acetone test on the ipsilateral side after both Days 7 and 21, with significant differences for M SNI
+      vs. Sham and F SNI vs. Sham (p < 0.0001) (Fig.
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c05
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: contralateral cold responses at day 7
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: Identical testing on the contralateral side revealed no changes between the SNI- and sham-treated rats
+      in the positive responses to acetone testing in Experiment I on baseline, on Day 7 or in Experiment II.
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: not_reported
+- claim_id: PMC8497331.c06
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: mechanical responses
+  direction: 'null'
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: On Day 7 after surgery, females showed an increased number of responses compared with baseline (p < 0.0001),
+      while males did not (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: baseline
+  significance: not_significant
+- claim_id: PMC8497331.c07
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ipsilateral cold responses
+  direction: increase
+  context_id: ctx2
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: In Experiment II, however, while both SNI groups showed more frequent responses than the respective sham
+      groups on Day 7 (M SNI vs. Sham and F SNI vs. Sham p < 0.0001), no difference in responses between SNI-treated
+      males and females could be demonstrated at this time point (Fig.
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c08
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: contralateral cold responses
+  direction: 'null'
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: Identical testing on the contralateral side revealed no changes between the SNI- and sham-treated rats
+      in the positive responses to acetone testing in Experiment I on baseline, on Day 7 or in Experiment II.
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: not_reported
+- claim_id: PMC8497331.c09
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ventral horn IBA1 area
+  direction: increase
+  context_id: ctx3
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: SNI rats showed a significantly larger area of IBA1 staining on the ipsilateral side of L4 SC tissue
+      in ventral horns (VHs) and dorsal horns (DHs) in both males (VH 201%, DH 201%) and females (VH 244%, DH 156%)
+      than the respective sham groups (p < 0.05).
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    percent: 201
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c10
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: dorsal horn IBA1 area
+  direction: increase
+  context_id: ctx3
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: SNI rats showed a significantly larger area of IBA1 staining on the ipsilateral side of L4 SC tissue
+      in ventral horns (VHs) and dorsal horns (DHs) in both males (VH 201%, DH 201%) and females (VH 244%, DH 156%)
+      than the respective sham groups (p < 0.05).
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    percent: 201
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c11
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: dorsal horn IBA1 cell count
+  direction: increase
+  context_id: ctx3
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Similarly, the number of IBA1-positive cells increased in both SNI males and females in VHs and DHs,
+      compared with sham rats (p < 0.05).
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c12
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ventral horn IBA1 cell count
+  direction: increase
+  context_id: ctx3
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Similarly, the number of IBA1-positive cells increased in both SNI males and females in VHs and DHs,
+      compared with sham rats (p < 0.05).
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c13
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: dorsal horn GFAP area
+  direction: increase
+  context_id: ctx3
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: area of staining L4 DH 1.3 t(17) = 3.6, p < 0.01 1.3 t(18) = 2.9, p < 0.01
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+    fold_change: 1.3
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c14
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: dorsal horn GFAP cell count
+  direction: increase
+  context_id: ctx3
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: number of cells L4 DH 1.3 t(17) = 2.4, p < 0.05 1.4 t(18) = 3.1, p < 0.01
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+    fold_change: 1.4
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c15
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ventral horn GFAP area
+  direction: increase
+  context_id: ctx3
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: area of staining L4 VH 1.9 t(17) = 4.8, p < 0.001 1.3 t(17) = 2.3, p < 0.05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    fold_change: 1.3
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c16
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: ventral horn GFAP cell count
+  direction: 'null'
+  context_id: ctx3
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: number of cells L4 VH 1.83 t(17) = 4.3, p < 0.001 NS (p > 0.05)
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: not_significant
+- claim_id: PMC8497331.c17
+  subject:
+    kind: measured_outcome
+    label: IB4-positive cells
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: ipsilateral injury side
+  direction: decrease
+  context_id: ctx4
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: IB4-immunostaining revealed a 59% fewer IB4-positive cells in male and 51% fewer in female SNI-operated
+      rats on the ipsilateral side than on the contralateral side (p < 0.05) (Fig.
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    percent: 59
+  comparison:
+    type: two_group
+    comparator:
+      label: contralateral side
+  notes: Percentage reduction.
+  significance: significant
+- claim_id: PMC8497331.c18
+  subject:
+    kind: measured_outcome
+    label: CGRP-positive cells
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: ipsilateral injury side
+  direction: decrease
+  context_id: ctx4
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Immunostaining for CGRP (Calcitonin gene-related peptide) in L4 DRG in males demonstrated 42% fewer (p
+      < 0.05) CGRP-positive cells on the ipsilateral side than on the contralateral side, following SNI (Fig.
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    percent: 42
+  comparison:
+    type: two_group
+    comparator:
+      label: contralateral side
+  notes: Percentage reduction.
+  significance: significant
+- claim_id: PMC8497331.c19
+  subject:
+    kind: measured_outcome
+    label: CGRP-positive cells
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: ipsilateral sham side
+  direction: 'null'
+  context_id: ctx4
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Neither male nor female shams showed a difference between the ipsi- and contralateral sides.
+  comparison:
+    type: two_group
+    comparator:
+      label: contralateral side
+  significance: not_reported
+- claim_id: PMC8497331.c20
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ipsilateral mechanical responses at day 7
+  direction: increase
+  context_id: ctx5
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: On Day 7 after SNI surgery, the responses had significantly increased in the female group (F SNI vs.
+      Sham p < 0.001), but not in male rats (Fig. 1a).
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c21
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ipsilateral mechanical responses at day 21
+  direction: increase
+  context_id: ctx5
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: On Day 21, the number of responses had further increased in the SNI groups, with both SNI groups showing
+      robust increases (M SNI vs. Sham p < 0.001; F SNI vs. Sham p < 0.0001).
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c22
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cold responses at day 7
+  direction: increase
+  context_id: ctx5
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: In Experiment I, both males and females in the SNI groups demonstrated robust increases in responses
+      to the acetone test on the ipsilateral side after both Days 7 and 21, with significant differences for M SNI
+      vs. Sham and F SNI vs. Sham (p < 0.0001) (Fig.
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c23
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cold responses at day 21
+  direction: increase
+  context_id: ctx5
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: In Experiment I, both males and females in the SNI groups demonstrated robust increases in responses
+      to the acetone test on the ipsilateral side after both Days 7 and 21, with significant differences for M SNI
+      vs. Sham and F SNI vs. Sham (p < 0.0001) (Fig.
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c24
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: contralateral cold responses at day 7
+  direction: 'null'
+  context_id: ctx5
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: Identical testing on the contralateral side revealed no changes between the SNI- and sham-treated rats
+      in the positive responses to acetone testing in Experiment I on baseline, on Day 7 or in Experiment II.
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: not_reported
+- claim_id: PMC8497331.c25
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mechanical responses
+  direction: increase
+  context_id: ctx6
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: On Day 7 after surgery, females showed an increased number of responses compared with baseline (p < 0.0001),
+      while males did not (Fig.
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: baseline
+  significance: significant
+- claim_id: PMC8497331.c26
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ipsilateral cold responses
+  direction: increase
+  context_id: ctx6
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: In Experiment II, however, while both SNI groups showed more frequent responses than the respective sham
+      groups on Day 7 (M SNI vs. Sham and F SNI vs. Sham p < 0.0001), no difference in responses between SNI-treated
+      males and females could be demonstrated at this time point (Fig.
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c27
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: contralateral cold responses
+  direction: 'null'
+  context_id: ctx6
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: Identical testing on the contralateral side revealed no changes between the SNI- and sham-treated rats
+      in the positive responses to acetone testing in Experiment I on baseline, on Day 7 or in Experiment II.
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: not_reported
+- claim_id: PMC8497331.c28
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ventral horn IBA1 area
+  direction: increase
+  context_id: ctx7
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: SNI rats showed a significantly larger area of IBA1 staining on the ipsilateral side of L4 SC tissue
+      in ventral horns (VHs) and dorsal horns (DHs) in both males (VH 201%, DH 201%) and females (VH 244%, DH 156%)
+      than the respective sham groups (p < 0.05).
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    percent: 244
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c29
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: dorsal horn IBA1 area
+  direction: increase
+  context_id: ctx7
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: SNI rats showed a significantly larger area of IBA1 staining on the ipsilateral side of L4 SC tissue
+      in ventral horns (VHs) and dorsal horns (DHs) in both males (VH 201%, DH 201%) and females (VH 244%, DH 156%)
+      than the respective sham groups (p < 0.05).
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    percent: 156
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c30
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: dorsal horn IBA1 cell count
+  direction: increase
+  context_id: ctx7
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Similarly, the number of IBA1-positive cells increased in both SNI males and females in VHs and DHs,
+      compared with sham rats (p < 0.05).
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c31
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ventral horn IBA1 cell count
+  direction: increase
+  context_id: ctx7
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Similarly, the number of IBA1-positive cells increased in both SNI males and females in VHs and DHs,
+      compared with sham rats (p < 0.05).
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c32
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: dorsal horn GFAP area
+  direction: increase
+  context_id: ctx7
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: area of staining L4 DH 1.3 t(17) = 3.6, p < 0.01 1.3 t(18) = 2.9, p < 0.01
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+    fold_change: 1.3
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c33
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: dorsal horn GFAP cell count
+  direction: increase
+  context_id: ctx7
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: number of cells L4 DH 1.3 t(17) = 2.4, p < 0.05 1.4 t(18) = 3.1, p < 0.01
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    fold_change: 1.3
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c34
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ventral horn GFAP area
+  direction: increase
+  context_id: ctx7
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: area of staining L4 VH 1.9 t(17) = 4.8, p < 0.001 1.3 t(17) = 2.3, p < 0.05
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    fold_change: 1.9
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c35
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ventral horn GFAP cell count
+  direction: increase
+  context_id: ctx7
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: number of cells L4 VH 1.83 t(17) = 4.3, p < 0.001 NS (p > 0.05)
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    fold_change: 1.83
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c36
+  subject:
+    kind: measured_outcome
+    label: IB4-positive cells
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: ipsilateral injury side
+  direction: decrease
+  context_id: ctx8
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: IB4-immunostaining revealed a 59% fewer IB4-positive cells in male and 51% fewer in female SNI-operated
+      rats on the ipsilateral side than on the contralateral side (p < 0.05) (Fig.
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    percent: 51
+  comparison:
+    type: two_group
+    comparator:
+      label: contralateral side
+  notes: Percentage reduction.
+  significance: significant
+- claim_id: PMC8497331.c37
+  subject:
+    kind: measured_outcome
+    label: CGRP-positive cells
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: ipsilateral injury side
+  direction: decrease
+  context_id: ctx8
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Similarly, females showed 35% fewer CGRP-positive cells on the ipsilateral side.
+  reported_stats:
+    percent: 35
+  comparison:
+    type: two_group
+    comparator:
+      label: contralateral side
+  notes: Percentage reduction.
+  significance: not_reported
+- claim_id: PMC8497331.c38
+  subject:
+    kind: measured_outcome
+    label: CGRP-positive cells
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: ipsilateral sham side
+  direction: 'null'
+  context_id: ctx8
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Neither male nor female shams showed a difference between the ipsi- and contralateral sides.
+  comparison:
+    type: two_group
+    comparator:
+      label: contralateral side
+  significance: not_reported
+- claim_id: PMC8497331.c39
+  subject:
+    kind: measured_outcome
+    label: day 21 mechanical responses
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: injured females
+  direction: increase
+  context_id: ctx9
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: Females had more positive responses than males on Day 21 (p < 0.05).
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: injured males
+  significance: significant
+- claim_id: PMC8497331.c40
+  subject:
+    kind: measured_outcome
+    label: day 7 response to 1 g
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: injured females
+  direction: increase
+  context_id: ctx9
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: When inspecting responses recorded with individual filaments, lower threshold filaments showed larger
+      sex differences on Day 7 (M vs. F SNI 1 g p < 0.001, 2 g p > 0.05 and 4 g p > 0.05) but not on Day 21 (Fig.
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: injured males
+  significance: significant
+- claim_id: PMC8497331.c41
+  subject:
+    kind: measured_outcome
+    label: day 7 response to 2 g
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: injured females
+  direction: 'null'
+  context_id: ctx9
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: When inspecting responses recorded with individual filaments, lower threshold filaments showed larger
+      sex differences on Day 7 (M vs. F SNI 1 g p < 0.001, 2 g p > 0.05 and 4 g p > 0.05) but not on Day 21 (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: injured males
+  significance: not_significant
+- claim_id: PMC8497331.c42
+  subject:
+    kind: measured_outcome
+    label: day 7 response to 4 g
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: injured females
+  direction: 'null'
+  context_id: ctx9
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: When inspecting responses recorded with individual filaments, lower threshold filaments showed larger
+      sex differences on Day 7 (M vs. F SNI 1 g p < 0.001, 2 g p > 0.05 and 4 g p > 0.05) but not on Day 21 (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: injured males
+  significance: not_significant
+- claim_id: PMC8497331.c43
+  subject:
+    kind: measured_outcome
+    label: day 7 cold responses
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: injured females
+  direction: increase
+  context_id: ctx9
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: Female SNI rats showed more frequent responses than male SNI rats on Day 7 (p < 0.001), but this difference
+      had disappeared by Day 21 when male responses had risen to a level similar to that of the females.
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: injured males
+  significance: significant
+- claim_id: PMC8497331.c44
+  subject:
+    kind: measured_outcome
+    label: day 21 cold responses
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: injured females
+  direction: 'null'
+  context_id: ctx9
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: Female SNI rats showed more frequent responses than male SNI rats on Day 7 (p < 0.001), but this difference
+      had disappeared by Day 21 when male responses had risen to a level similar to that of the females.
+  comparison:
+    type: two_group
+    comparator:
+      label: injured males
+  significance: not_reported
+- claim_id: PMC8497331.c45
+  subject:
+    kind: measured_outcome
+    label: day 7 mechanical responses
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: injured females
+  direction: increase
+  context_id: ctx10
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: A significant sex difference was observed, with females showing more frequent responses, indicating greater
+      mechanical allodynia (p < 0.0001).
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: injured males
+  significance: significant
+- claim_id: PMC8497331.c46
+  subject:
+    kind: measured_outcome
+    label: day 7 response to 1 g
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: injured females
+  direction: increase
+  context_id: ctx10
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: Results on individual filaments showed an even more robust gender difference, as stimulation with lower
+      threshold filaments resulted in more responses in females on Day 7 (M vs. F SNI 1g p < 0.0001, 2g p < 0.001
+      and 4g p < 0.01) (Fig.
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: injured males
+  significance: significant
+- claim_id: PMC8497331.c47
+  subject:
+    kind: measured_outcome
+    label: day 7 response to 2 g
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: injured females
+  direction: increase
+  context_id: ctx10
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: Results on individual filaments showed an even more robust gender difference, as stimulation with lower
+      threshold filaments resulted in more responses in females on Day 7 (M vs. F SNI 1g p < 0.0001, 2g p < 0.001
+      and 4g p < 0.01) (Fig.
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: injured males
+  significance: significant
+- claim_id: PMC8497331.c48
+  subject:
+    kind: measured_outcome
+    label: day 7 response to 4 g
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: injured females
+  direction: increase
+  context_id: ctx10
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: Results on individual filaments showed an even more robust gender difference, as stimulation with lower
+      threshold filaments resulted in more responses in females on Day 7 (M vs. F SNI 1g p < 0.0001, 2g p < 0.001
+      and 4g p < 0.01) (Fig.
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: injured males
+  significance: significant
+- claim_id: PMC8497331.c49
+  subject:
+    kind: measured_outcome
+    label: day 7 cold responses
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: injured females
+  direction: 'null'
+  context_id: ctx10
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e18
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: Sham p < 0.0001), no difference in responses between SNI-treated males and females could be demonstrated
+      at this time point (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: injured males
+  significance: not_reported
+- claim_id: PMC8497331.c50
+  subject:
+    kind: measured_outcome
+    label: IBA1 area
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: female
+  direction: 'null'
+  context_id: ctx11
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: We observed no differences between the sexes in the area of IBA1 staining or in the number of IBA-1 positive
+      cells in the L4 region of the SC in either sham- or SNI-operated animals (p > 0.05) (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: male
+  notes: Both injury and sham strata.
+  significance: not_significant
+- claim_id: PMC8497331.c51
+  subject:
+    kind: measured_outcome
+    label: IBA1 cell number
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: female
+  direction: 'null'
+  context_id: ctx11
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: We observed no differences between the sexes in the area of IBA1 staining or in the number of IBA-1 positive
+      cells in the L4 region of the SC in either sham- or SNI-operated animals (p > 0.05) (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: male
+  notes: Both injury and sham strata.
+  significance: not_significant
+- claim_id: PMC8497331.c52
+  subject:
+    kind: measured_outcome
+    label: ventral GFAP expression
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: female
+  direction: 'null'
+  context_id: ctx11
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: We observed no statistically significant differences between sexes in the expression of GFAP in either
+      the VHs or the DHs of sham-operated animals, or in the DH of the L4 region of the SC of SNI-operated animals.
+  comparison:
+    type: two_group
+    comparator:
+      label: male
+  significance: not_significant
+- claim_id: PMC8497331.c53
+  subject:
+    kind: measured_outcome
+    label: dorsal GFAP expression
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: female
+  direction: 'null'
+  context_id: ctx11
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: We observed no statistically significant differences between sexes in the expression of GFAP in either
+      the VHs or the DHs of sham-operated animals, or in the DH of the L4 region of the SC of SNI-operated animals.
+  comparison:
+    type: two_group
+    comparator:
+      label: male
+  significance: not_significant
+- claim_id: PMC8497331.c54
+  subject:
+    kind: measured_outcome
+    label: contralateral CGRP staining
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: female sham
+  direction: not_stated
+  context_id: ctx12
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e20
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: A sex difference in immunostaining for CGRP was found when comparing contralateral male shams with female
+      shams (p < 0.05), a difference not observed between, for example, male contralateral SNI rats and female contralateral
+      shams.
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: male sham
+  significance: significant
+- claim_id: PMC8497331.c55
+  subject:
+    kind: measured_outcome
+    label: ipsilateral IB4 staining
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: female sham
+  direction: 'null'
+  context_id: ctx12
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e20
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: No sex differences between the ipsilateral sides of the sham-operated, or between the contralateral sides
+      of SNI- or sham-operated rats, were observed.
+  comparison:
+    type: two_group
+    comparator:
+      label: male sham
+  significance: not_reported
+- claim_id: PMC8497331.c56
+  subject:
+    kind: measured_outcome
+    label: CSF protein abundances
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: nerve injury
+  direction: 'null'
+  context_id: ctx13
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e21
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: No protein in the CSF demonstrated a change in amount after SNI, compared with sham surgery, in either
+      sex.
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: No significant injury effect in either sex.
+  significance: not_significant
+- claim_id: PMC8497331.c57
+  subject:
+    kind: measured_outcome
+    label: A1BG
+  predicate: expressed_in
+  object:
+    kind: measured_outcome
+    label: male CSF
+  direction: absent
+  context_id: ctx13
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e21
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: A1BG was not expressed at all in males and the protein group LOC259246;RGD1566134;LOC298116;LOC688457;LOC298111
+      was not expressed in females.
+  notes: Below detection.
+  significance: not_tested
+- claim_id: PMC8497331.c58
+  subject:
+    kind: measured_outcome
+    label: alpha-2u globulin group
+  predicate: expressed_in
+  object:
+    kind: measured_outcome
+    label: female CSF
+  direction: absent
+  context_id: ctx13
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e21
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: A1BG was not expressed at all in males and the protein group LOC259246;RGD1566134;LOC298116;LOC688457;LOC298111
+      was not expressed in females.
+  notes: Below detection.
+  significance: not_tested
+- claim_id: PMC8497331.c59
+  subject:
+    kind: measured_outcome
+    label: AFM
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: female injury
+  direction: decrease
+  context_id: ctx13
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e21
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: AFM 1,00NS 0,85NS 0,48 * 0,57NS
+  reported_stats:
+    fold_change: 0.48
+    p_value:
+      value: 0.05
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: male injury
+  significance: significant
+- claim_id: PMC8497331.c60
+  subject:
+    kind: measured_outcome
+    label: KNG1L1
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: female sham
+  direction: increase
+  context_id: ctx13
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e21
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: KNG1L1 1,24NS 1,41NS 2,79NS 2,45 **
+  reported_stats:
+    fold_change: 2.45
+    p_value:
+      value: 0.01
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: male sham
+  significance: significant
+- claim_id: PMC8497331.c61
+  subject:
+    kind: measured_outcome
+    label: KNG1 and MAP1 group
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: female sham
+  direction: increase
+  context_id: ctx13
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e21
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: KNG1; MAP1 1,38NS 1,18NS 2,11NS 2,46 **
+  reported_stats:
+    fold_change: 2.46
+    p_value:
+      value: 0.01
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: male sham
+  significance: significant
+- claim_id: PMC8497331.c62
+  subject:
+    kind: measured_outcome
+    label: VTN
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: female sham
+  direction: decrease
+  context_id: ctx13
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e21
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: VTN 0,87 1,29 0,83NS 0,57 *
+  reported_stats:
+    fold_change: 0.57
+    p_value:
+      value: 0.05
+      relation: below
+  comparison:
+    type: two_group
+    comparator:
+      label: male sham
+  significance: significant
+- claim_id: PMC8497331.c67
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Cxcl13
+    id: ENSRNOG00000024899
+  direction: increase
+  context_id: ctx14
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e22
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Cxcl13 4.10 2.1E-24 Cxcl13 4.02 3.74E-10 Cxcl13 4.19 7.77E-12
+  reported_stats:
+    log2_fold_change: 4.1
+    p_adjust: 2.1e-24
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c68
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Cxcl13
+    id: ENSRNOG00000024899
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Cxcl13 4.10 2.1E-24 Cxcl13 4.02 3.74E-10 Cxcl13 4.19 7.77E-12
+  reported_stats:
+    log2_fold_change: 4.02
+    p_adjust: 3.74e-10
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c69
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Cxcl13
+    id: ENSRNOG00000024899
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Cxcl13 4.10 2.1E-24 Cxcl13 4.02 3.74E-10 Cxcl13 4.19 7.77E-12
+  reported_stats:
+    log2_fold_change: 4.19
+    p_adjust: 7.77e-12
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c70
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Loc299282
+  direction: increase
+  context_id: ctx14
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e22
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Loc299282 2.82 4.16E-10 Ankrd1 2.61 1.92E-02 Loc299282 3.15 4.87E-05
+  reported_stats:
+    log2_fold_change: 2.82
+    p_adjust: 4.16e-10
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c74
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Reg3b
+    id: ENSRNOG00000006151
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Ankrd1 2.22 1.36E-04 Reg3b 2.55 5.37E-06 Prg4 3.08 4.64E-03
+  reported_stats:
+    log2_fold_change: 2.55
+    p_adjust: 5.37e-06
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c83
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Ccl2
+    id: ENSRNOG00000007159
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Fcrl2 1.86 4.28E-16 Ccl2 2.21 3.70E-04 Clec7a 1.85 6.59E-05
+  reported_stats:
+    log2_fold_change: 2.21
+    p_adjust: 0.00037
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c86
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Atf3
+    id: ENSRNOG00000003745
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Tfec 1.83 8.09E-05 Atf3 2.13 6.14E-04 Mir146a 1.76 9.12E-03
+  reported_stats:
+    log2_fold_change: 2.13
+    p_adjust: 0.000614
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c89
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Fcrl2
+    id: ENSRNOG00000016164
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Ccl7 1.80 2.34E-05 Fcrl2 2.00 1.34E-08 Csf2rb 1.73 7.11E-08
+  reported_stats:
+    log2_fold_change: 2.0
+    p_adjust: 1.34e-08
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c98
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: C1qc
+    id: ENSRNOG00000012804
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Csf2rb 1.66 6.84E-16 C1qc 1.79 1.27E-16 Loc100910270 1.62 2.95E-06
+  reported_stats:
+    log2_fold_change: 1.79
+    p_adjust: 1.27e-16
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c108
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: C1qc
+    id: ENSRNOG00000012804
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Il18rap 1.59 9.76E-06 Mrgprx3 1.70 3.84E-02 C1qc 1.46 4.02E-11
+  reported_stats:
+    log2_fold_change: 1.46
+    p_adjust: 4.02e-11
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c128
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: C1qb
+    id: ENSRNOG00000012749
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Fcgr3a 1.40 5.9E-19 C1qb 1.51 9.27E-15 Itgal 1.32 1.16E-08
+  reported_stats:
+    log2_fold_change: 1.51
+    p_adjust: 9.27e-15
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c135
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: C1qa
+    id: ENSRNOG00000012807
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Loc691141 1.32 5.86E-03 Rbm47 1.47 9.77E-03 C1qa 1.26 3.92E-10
+  reported_stats:
+    log2_fold_change: 1.26
+    p_adjust: 3.92e-10
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c142
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Hoxd9
+    id: ENSRNOG00000001580
+  direction: decrease
+  context_id: ctx14
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e22
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Hoxd9 -0.57 4.84E-02 None - - Ddx3 -2.09 2.87E-02
+  reported_stats:
+    log2_fold_change: -0.57
+    p_adjust: 0.0484
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c143
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Ddx3
+    id: ENSRNOG00000002501
+  direction: decrease
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Hoxd9 -0.57 4.84E-02 None - - Ddx3 -2.09 2.87E-02
+  reported_stats:
+    log2_fold_change: -2.09
+    p_adjust: 0.0287
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale. Prose calls Amot the most decreased transcript in females, but this table
+    lists Ddx3.
+  significance: significant
+- claim_id: PMC8497331.c144
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Rpe65
+    id: ENSRNOG00000009582
+  direction: decrease
+  context_id: ctx14
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e22
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Rpe65 -0.32 1.97E-04 Zbtb16 -1.01 3.95E-05
+  reported_stats:
+    log2_fold_change: -0.32
+    p_adjust: 0.000197
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c157
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Amot
+    id: ENSRNOG00000007345
+  direction: decrease
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Amot -0.17 6.46E-04 Amot -0.23 1.59E-03
+  reported_stats:
+    log2_fold_change: -0.23
+    p_adjust: 0.00159
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c159
+  subject:
+    kind: measured_outcome
+    label: transcript downregulation at FDR below 0.05
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: spared nerve injury
+  direction: 'null'
+  context_id: ctx15
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: The largest upregulation in males occurred in Cxcl13, no significant downregulation was observed in the
+      male SC (FDR < 0.05) (Table 3 and supplementary table 2a).
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+- claim_id: PMC8497331.c160
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Aif1
+    id: ENSRNOG00000000853
+  direction: increase
+  context_id: ctx15
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table 2a
+    quote: Also of interest are Tyrobp and Aif1 (coding for IBA1), both upregulated only in males (FDR < 0.05),
+      (Table 5, and supplementary table 2a).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c161
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Tyrobp
+    id: ENSRNOG00000020845
+  direction: increase
+  context_id: ctx15
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table 2a
+    quote: Also of interest are Tyrobp and Aif1 (coding for IBA1), both upregulated only in males (FDR < 0.05),
+      (Table 5, and supplementary table 2a).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c163
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Abcc3
+    id: ENSRNOG00000002948
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Abcc3 Canalicular multispecific organic anion transporter 2 0,76 1,53** 1,08 1,17NS
+  reported_stats:
+    fold_change: 1.53
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c164
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Abcc3
+    id: ENSRNOG00000002948
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Abcc3 Canalicular multispecific organic anion transporter 2 0,76 1,53** 1,08 1,17NS
+  reported_stats:
+    fold_change: 1.17
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c165
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Ccr5
+    id: ENSRNOG00000049115
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Ccr5 C-C chemokine receptor type 5 1,08 1,33NS 0,98 1,44**
+  reported_stats:
+    fold_change: 1.33
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c166
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Ccr5
+    id: ENSRNOG00000049115
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Ccr5 C-C chemokine receptor type 5 1,08 1,33NS 0,98 1,44**
+  reported_stats:
+    fold_change: 1.44
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c167
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Ifngr1
+    id: ENSRNOG00000012074
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Ifngr1 Interferon gamma receptor 1 0,82 1,40** 1,72 1,15NS
+  reported_stats:
+    fold_change: 1.4
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c168
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Ifngr1
+    id: ENSRNOG00000012074
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Ifngr1 Interferon gamma receptor 1 0,82 1,40** 1,72 1,15NS
+  reported_stats:
+    fold_change: 1.15
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c169
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Kcnj5
+    id: ENSRNOG00000033796
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Kcnj5 G protein-activated inward rectifier potassium channel 4 1,30 1,43NS 0,79 1,87**
+  reported_stats:
+    fold_change: 1.43
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c170
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Kcnj5
+    id: ENSRNOG00000033796
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Kcnj5 G protein-activated inward rectifier potassium channel 4 1,30 1,43NS 0,79 1,87**
+  reported_stats:
+    fold_change: 1.87
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c171
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: P2ry12
+    id: ENSRNOG00000013902
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: P2ry12 Purinergic receptor P2Y12 1,20 1,38NS 0,96 1,65****
+  reported_stats:
+    fold_change: 1.38
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c172
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: P2ry12
+    id: ENSRNOG00000013902
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: P2ry12 Purinergic receptor P2Y12 1,20 1,38NS 0,96 1,65****
+  reported_stats:
+    fold_change: 1.65
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c173
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Pdyn
+    id: ENSRNOG00000026036
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Pdyn Prodynorphin 0,70 1,93*** 1,08 1,34NS
+  reported_stats:
+    fold_change: 1.93
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c174
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Pdyn
+    id: ENSRNOG00000026036
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Pdyn Prodynorphin 0,70 1,93*** 1,08 1,34NS
+  reported_stats:
+    fold_change: 1.34
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c175
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Prkcd
+    id: ENSRNOG00000016346
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Prkcd Protein kinase C delta 1,06 1,19NS 0,90 1,27*
+  reported_stats:
+    fold_change: 1.19
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c176
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Prkcd
+    id: ENSRNOG00000016346
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Prkcd Protein kinase C delta 1,06 1,19NS 0,90 1,27*
+  reported_stats:
+    fold_change: 1.27
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c177
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Tlr3
+    id: ENSRNOG00000021726
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Tlr3 Toll like receptor 3 1,12 1,14NS 0,82 1,27***
+  reported_stats:
+    fold_change: 1.14
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c178
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Tlr3
+    id: ENSRNOG00000021726
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Tlr3 Toll like receptor 3 1,12 1,14NS 0,82 1,27***
+  reported_stats:
+    fold_change: 1.27
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c179
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Tlr4
+    id: ENSRNOG00000010522
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Tlr4 Toll like receptor 4 0,91 1,40** 1,18 1,28NS
+  reported_stats:
+    fold_change: 1.4
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c180
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Tlr4
+    id: ENSRNOG00000010522
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Tlr4 Toll like receptor 4 0,91 1,40** 1,18 1,28NS
+  reported_stats:
+    fold_change: 1.28
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c181
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Trpm2
+    id: ENSRNOG00000001216
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Trpm2 Transient receptor potential cation channel subfamily M member 2 0,87 1,42*** 1,19 1,24NS
+  reported_stats:
+    fold_change: 1.42
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c182
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Trpm2
+    id: ENSRNOG00000001216
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Trpm2 Transient receptor potential cation channel subfamily M member 2 0,87 1,42*** 1,19 1,24NS
+  reported_stats:
+    fold_change: 1.24
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c183
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Mrgprx3
+    id: ENSRNOG00000014227
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Mrgprx3 MAS related GPR family member X3 0,43 3,29** 1,63 1,43NS
+  reported_stats:
+    fold_change: 3.29
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c184
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Mrgprx3
+    id: ENSRNOG00000014227
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Mrgprx3 MAS related GPR family member X3 0,43 3,29** 1,63 1,43NS
+  reported_stats:
+    fold_change: 1.43
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c185
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Atf3
+    id: ENSRNOG00000003745
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Atf3 Activating transcription factor 3 0,16 4,29*** 2,94 0,70NS
+  reported_stats:
+    fold_change: 4.29
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c186
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Atf3
+    id: ENSRNOG00000003745
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Atf3 Activating transcription factor 3 0,16 4,29*** 2,94 0,70NS
+  reported_stats:
+    fold_change: 0.7
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c187
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Il21r
+    id: ENSRNOG00000015773
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Il21r Interleukin 21 receptor 0,33 3,55*** 1,82 1,16NS
+  reported_stats:
+    fold_change: 3.55
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c188
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Il21r
+    id: ENSRNOG00000015773
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Il21r Interleukin 21 receptor 0,33 3,55*** 1,82 1,16NS
+  reported_stats:
+    fold_change: 1.16
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c189
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Ms4a6a
+    id: ENSRNOG00000020991
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Ms4a6a Membrane spanning 4-domains A6A 0,48 2,00* 1,36 0,96NS
+  reported_stats:
+    fold_change: 2.0
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c190
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Ms4a6a
+    id: ENSRNOG00000020991
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Ms4a6a Membrane spanning 4-domains A6A 0,48 2,00* 1,36 0,96NS
+  reported_stats:
+    fold_change: 0.96
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c191
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Pbk
+    id: ENSRNOG00000015308
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Pbk PDZ binding kinase 0,38 3,04* 1,60 1,15NS
+  reported_stats:
+    fold_change: 3.04
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c192
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Pbk
+    id: ENSRNOG00000015308
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Pbk PDZ binding kinase 0,38 3,04* 1,60 1,15NS
+  reported_stats:
+    fold_change: 1.15
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c193
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Gpr65
+    id: ENSRNOG00000065590
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Gpr65 G protein-coupled receptor 65 0,36 2,65* 1,36 0,95NS
+  reported_stats:
+    fold_change: 2.65
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c194
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Gpr65
+    id: ENSRNOG00000065590
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Gpr65 G protein-coupled receptor 65 0,36 2,65* 1,36 0,95NS
+  reported_stats:
+    fold_change: 0.95
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c195
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: mir146a
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: mir146a MicroRNA 146a 0,44 1,11NS 3,37 0,49**
+  reported_stats:
+    fold_change: 1.11
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c196
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: mir146a
+  direction: decrease
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: mir146a MicroRNA 146a 0,44 1,11NS 3,37 0,49**
+  reported_stats:
+    fold_change: 0.49
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c197
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Lilrb3a
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Lilrb3a leukocyte immunoglobulin-like receptor. subfamily B (with TM and ITIM domains). member 3-like
+      2.87 0.97NS 0.57 2.78 *
+  reported_stats:
+    fold_change: 0.97
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c198
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Lilrb3a
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Lilrb3a leukocyte immunoglobulin-like receptor. subfamily B (with TM and ITIM domains). member 3-like
+      2.87 0.97NS 0.57 2.78 *
+  reported_stats:
+    fold_change: 2.78
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c199
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Mx1
+    id: ENSRNOG00000001959
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Mx1 myxovirus (influenza virus) resistance 1 2.57 1.03NS 0.48 2.64*
+  reported_stats:
+    fold_change: 1.03
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c200
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Mx1
+    id: ENSRNOG00000001959
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Mx1 myxovirus (influenza virus) resistance 1 2.57 1.03NS 0.48 2.64*
+  reported_stats:
+    fold_change: 2.64
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c201
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Rps9l1
+    id: ENSRNOG00000039203
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Rps9l1 ribosomal protein S9 2.47 0.77NS 0.65 1.90*
+  reported_stats:
+    fold_change: 0.77
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c202
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Rps9l1
+    id: ENSRNOG00000039203
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Rps9l1 ribosomal protein S9 2.47 0.77NS 0.65 1.90*
+  reported_stats:
+    fold_change: 1.9
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c203
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Fam180a
+    id: ENSRNOG00000011750
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Fam180a family with sequence similarity 180. member A 2.39 0.85NS 1.14 2.03*
+  reported_stats:
+    fold_change: 0.85
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c204
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Fam180a
+    id: ENSRNOG00000011750
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Fam180a family with sequence similarity 180. member A 2.39 0.85NS 1.14 2.03*
+  reported_stats:
+    fold_change: 2.03
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c205
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Cd40
+    id: ENSRNOG00000018488
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Cd40 CD40 molecule 1.61 1.49NS 0.67 2.39*
+  reported_stats:
+    fold_change: 1.49
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c206
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Cd40
+    id: ENSRNOG00000018488
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Cd40 CD40 molecule 1.61 1.49NS 0.67 2.39*
+  reported_stats:
+    fold_change: 2.39
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c207
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Rac2
+    id: ENSRNOG00000007350
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Rac2 Rac family small GTPase 2 1.55 1.35NS 0.96 2.08*
+  reported_stats:
+    fold_change: 1.35
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c208
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Rac2
+    id: ENSRNOG00000007350
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Rac2 Rac family small GTPase 2 1.55 1.35NS 0.96 2.08*
+  reported_stats:
+    fold_change: 2.08
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c209
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Parvg
+    id: ENSRNOG00000052064
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Parvg parvin gamma 1.51 1.31NS 0.77 1.97*
+  reported_stats:
+    fold_change: 1.31
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c210
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Parvg
+    id: ENSRNOG00000052064
+  direction: increase
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Parvg parvin gamma 1.51 1.31NS 0.77 1.97*
+  reported_stats:
+    fold_change: 1.97
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c211
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Ankrd1
+    id: ENSRNOG00000018598
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Ankrd1 ankyrin repeat domain 1 0.66 5.85* 1.43 3.83NS
+  reported_stats:
+    fold_change: 5.85
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c212
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Ankrd1
+    id: ENSRNOG00000018598
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Ankrd1 ankyrin repeat domain 1 0.66 5.85* 1.43 3.83NS
+  reported_stats:
+    fold_change: 3.83
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c213
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Cd22
+    id: ENSRNOG00000024000
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Cd22 CD22 molecule 0.59 3.13* 1.24 1.86NS
+  reported_stats:
+    fold_change: 3.13
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c214
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Cd22
+    id: ENSRNOG00000024000
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Cd22 CD22 molecule 0.59 3.13* 1.24 1.86NS
+  reported_stats:
+    fold_change: 1.86
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c215
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Pbk
+    id: ENSRNOG00000015308
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Pbk PDZ binding kinase 0.53 3.04* 1.15 1.60NS
+  reported_stats:
+    fold_change: 1.6
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Tables 5 and 6 appear to swap the two female ratios. Both within-sex comparisons are nonsignificant. Values
+    require source-data checks.
+  significance: not_significant
+- claim_id: PMC8497331.c216
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Frmpd1
+    id: ENSRNOG00000012546
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Frmpd1 FERM and PDZ domain containing 1 0.52 1.18NS 1.71 0.61*
+  reported_stats:
+    fold_change: 1.18
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c217
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Frmpd1
+    id: ENSRNOG00000012546
+  direction: decrease
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Frmpd1 FERM and PDZ domain containing 1 0.52 1.18NS 1.71 0.61*
+  reported_stats:
+    fold_change: 0.61
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c218
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Gpr65
+    id: ENSRNOG00000065590
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Gpr65 G-protein coupled receptor 65 0.51 2.65* 0.95 1.36NS
+  reported_stats:
+    fold_change: 1.36
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Tables 5 and 6 appear to swap the two female ratios. Both within-sex comparisons are nonsignificant. Values
+    require source-data checks.
+  significance: not_significant
+- claim_id: PMC8497331.c219
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Il21r
+    id: ENSRNOG00000015773
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Il21r interleukin 21 receptor 0.51 3.55* 1.16 1.82NS
+  reported_stats:
+    fold_change: 1.82
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Tables 5 and 6 appear to swap the two female ratios. Both within-sex comparisons are nonsignificant. Values
+    require source-data checks.
+  significance: not_significant
+- claim_id: PMC8497331.c220
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Zbtb16
+    id: ENSRNOG00000029980
+  direction: 'null'
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Zbtb16 zinc finger and BTB domain containing 16 0.48 0.98NS 2.39 0.47*
+  reported_stats:
+    fold_change: 0.98
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c221
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Zbtb16
+    id: ENSRNOG00000029980
+  direction: decrease
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Zbtb16 zinc finger and BTB domain containing 16 0.48 0.98NS 2.39 0.47*
+  reported_stats:
+    fold_change: 0.47
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c222
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Rbm47
+    id: ENSRNOG00000002408
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Rbm47 RNA binding motif protein 47 0.46 2.78* 2.04 1.28NS
+  reported_stats:
+    fold_change: 2.78
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c223
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Rbm47
+    id: ENSRNOG00000002408
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Rbm47 RNA binding motif protein 47 0.46 2.78* 2.04 1.28NS
+  reported_stats:
+    fold_change: 1.28
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c224
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Reg3b
+    id: ENSRNOG00000006151
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Reg3b regenerating family member 3 beta 0.46 5.77* 1.31 2.63NS
+  reported_stats:
+    fold_change: 5.77
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c225
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Reg3b
+    id: ENSRNOG00000006151
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Reg3b regenerating family member 3 beta 0.46 5.77* 1.31 2.63NS
+  reported_stats:
+    fold_change: 2.63
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c226
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Ccl2
+    id: ENSRNOG00000007159
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Ccl2 C-C motif chemokine ligand 2 0.41 4.68* 1.23 1.94NS
+  reported_stats:
+    fold_change: 4.68
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c227
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Ccl2
+    id: ENSRNOG00000007159
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Ccl2 C-C motif chemokine ligand 2 0.41 4.68* 1.23 1.94NS
+  reported_stats:
+    fold_change: 1.94
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c228
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: F10
+    id: ENSRNOG00000033444
+  direction: increase
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: F10 coagulation factor X 0.41 5.39* 1.95 2.21NS
+  reported_stats:
+    fold_change: 5.39
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c229
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: F10
+    id: ENSRNOG00000033444
+  direction: 'null'
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: F10 coagulation factor X 0.41 5.39* 1.95 2.21NS
+  reported_stats:
+    fold_change: 2.21
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c231
+  subject:
+    kind: gene_set
+    label: pooled injury response genes
+    defined_as: 328 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Systemic lupus erythematosus
+  direction: present
+  context_id: ctx14
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e22
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: Systemic lupus erythematosus 3.517e-6
+  reported_stats:
+    p_adjust: 3.517e-06
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c232
+  subject:
+    kind: gene_set
+    label: pooled injury response genes
+    defined_as: 328 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Chemokine signalling pathway
+  direction: present
+  context_id: ctx14
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e22
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: Chemokine signalling pathway 6.586e-6
+  reported_stats:
+    p_adjust: 6.586e-06
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c233
+  subject:
+    kind: gene_set
+    label: pooled injury response genes
+    defined_as: 328 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Cytokine-cytokine receptor interaction
+  direction: present
+  context_id: ctx14
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e22
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: Cytokine-cytokine receptor interaction 1.516e-5
+  reported_stats:
+    p_adjust: 1.516e-05
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c234
+  subject:
+    kind: gene_set
+    label: pooled injury response genes
+    defined_as: 328 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Phagosome
+  direction: present
+  context_id: ctx14
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e22
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: Phagosome 1.530e-5
+  reported_stats:
+    p_adjust: 1.53e-05
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c235
+  subject:
+    kind: gene_set
+    label: male injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Inflammatory bowel disease (IBD)
+  direction: present
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: Inflammatory bowel disease (IBD) 0.006
+  reported_stats:
+    p_adjust: 0.006
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c236
+  subject:
+    kind: gene_set
+    label: male injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Platelet activation
+    id: GO:0030168
+  direction: present
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: Platelet activation 0.019
+  reported_stats:
+    p_adjust: 0.019
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c237
+  subject:
+    kind: gene_set
+    label: male injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: JAK-STAT signalling pathway
+  direction: present
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: JAK-STAT signalling pathway 0.019
+  reported_stats:
+    p_adjust: 0.019
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c239
+  subject:
+    kind: gene_set
+    label: male injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: microglia development
+    id: GO:0014005
+  direction: present
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: microglia development 0.036 0.029
+  reported_stats:
+    p_adjust: 0.036
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c240
+  subject:
+    kind: gene_set
+    label: male injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: microglial cell activation involved in immune response
+    id: GO:0002282
+  direction: present
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: microglial cell activation involved in immune response 1.500e-6 4.800e-4
+  reported_stats:
+    p_adjust: 1.5e-06
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c241
+  subject:
+    kind: gene_set
+    label: male injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: microglial cell activation
+    id: GO:0001774
+  direction: present
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: microglial cell activation 0.001 2.000e-4
+  reported_stats:
+    p_adjust: 0.001
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c242
+  subject:
+    kind: gene_set
+    label: male injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: activated T cell proliferation
+    id: GO:0050798
+  direction: present
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: activated T cell proliferation 0.003 2.400e-5
+  reported_stats:
+    p_adjust: 0.003
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c243
+  subject:
+    kind: gene_set
+    label: male injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: positive regulation of T cell proliferation
+    id: GO:0042102
+  direction: present
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: positive regulation of T cell proliferation 3.300e-5 1.400e-5
+  reported_stats:
+    p_adjust: 3.3e-05
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c244
+  subject:
+    kind: pathway_or_process
+    label: regulation of mast cell degranulation
+    id: GO:0043304
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: spared nerve injury
+  direction: 'null'
+  context_id: ctx15
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: regulation of mast cell degranulation NS 0.003
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: No significant enrichment after Elim pruning.
+  significance: not_significant
+- claim_id: PMC8497331.c245
+  subject:
+    kind: pathway_or_process
+    label: neuron remodelling
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: spared nerve injury
+  direction: 'null'
+  context_id: ctx15
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: neuron remodelling NS 0.009
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: No significant enrichment after Elim pruning.
+  significance: not_significant
+- claim_id: PMC8497331.c246
+  subject:
+    kind: gene_set
+    label: male injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: positive regulation of neuron death
+  direction: present
+  context_id: ctx15
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: positive regulation of neuron death 0.009 NS
+  reported_stats:
+    p_adjust: 0.009
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c247
+  subject:
+    kind: pathway_or_process
+    label: respiratory burst
+    id: GO:0045730
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: spared nerve injury
+  direction: 'null'
+  context_id: ctx15
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: respiratory burst NS 4.200e-5
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: No significant enrichment after Elim pruning.
+  significance: not_significant
+- claim_id: PMC8497331.c248
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Toll-like receptor signalling pathway
+  direction: present
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: Toll-like receptor signalling pathway 6.769e-4
+  reported_stats:
+    p_adjust: 0.0006769
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c249
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Transcriptional misregulation in cancer
+  direction: present
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: Transcriptional misregulation in cancer 0.025
+  reported_stats:
+    p_adjust: 0.025
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c251
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: microglia development
+    id: GO:0014005
+  direction: present
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: microglia development 0.036 0.029
+  reported_stats:
+    p_adjust: 0.029
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c252
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: microglial cell activation involved in immune response
+    id: GO:0002282
+  direction: present
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: microglial cell activation involved in immune response 1.500e-6 4.800e-4
+  reported_stats:
+    p_adjust: 0.00048
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c253
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: microglial cell activation
+    id: GO:0001774
+  direction: present
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: microglial cell activation 0.001 2.000e-4
+  reported_stats:
+    p_adjust: 0.0002
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c254
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: activated T cell proliferation
+    id: GO:0050798
+  direction: present
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: activated T cell proliferation 0.003 2.400e-5
+  reported_stats:
+    p_adjust: 2.4e-05
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c255
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: positive regulation of T cell proliferation
+    id: GO:0042102
+  direction: present
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: positive regulation of T cell proliferation 3.300e-5 1.400e-5
+  reported_stats:
+    p_adjust: 1.4e-05
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c256
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: regulation of mast cell degranulation
+    id: GO:0043304
+  direction: present
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: regulation of mast cell degranulation NS 0.003
+  reported_stats:
+    p_adjust: 0.003
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c257
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: neuron remodelling
+  direction: present
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: neuron remodelling NS 0.009
+  reported_stats:
+    p_adjust: 0.009
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c258
+  subject:
+    kind: pathway_or_process
+    label: positive regulation of neuron death
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: spared nerve injury
+  direction: 'null'
+  context_id: ctx16
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: positive regulation of neuron death 0.009 NS
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: No significant enrichment after Elim pruning.
+  significance: not_significant
+- claim_id: PMC8497331.c259
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 151 transcripts altered after spared nerve injury in spinal cord at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: respiratory burst
+    id: GO:0045730
+  direction: present
+  context_id: ctx16
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 8
+    quote: respiratory burst NS 4.200e-5
+  reported_stats:
+    p_adjust: 4.2e-05
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c264
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Lce1f
+    id: ENSRNOG00000066187
+  direction: increase
+  context_id: ctx17
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e25
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 9
+    quote: Lce1f 5.86 1.27E-19 En1 6.57 9.88E-11 Lce1f 5.65 6.65E-09
+  reported_stats:
+    log2_fold_change: 5.86
+    p_adjust: 1.27e-19
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c265
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: En1
+    id: ENSRNOG00000056580
+  direction: increase
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 9
+    quote: Lce1f 5.86 1.27E-19 En1 6.57 9.88E-11 Lce1f 5.65 6.65E-09
+  reported_stats:
+    log2_fold_change: 6.57
+    p_adjust: 9.88e-11
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c266
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Lce1f
+    id: ENSRNOG00000066187
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 9
+    quote: Lce1f 5.86 1.27E-19 En1 6.57 9.88E-11 Lce1f 5.65 6.65E-09
+  reported_stats:
+    log2_fold_change: 5.65
+    p_adjust: 6.65e-09
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c296
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Reg3b
+    id: ENSRNOG00000006151
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 9
+    quote: Cldn4 4.32 4.97E-20 Cldn4 4.46 1.65E-09 Reg3b 4.40 1.33E-17
+  reported_stats:
+    log2_fold_change: 4.4
+    p_adjust: 1.33e-17
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c325
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Reg3b
+    id: ENSRNOG00000006151
+  direction: increase
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 9
+    quote: Rhcg 4.04 1.23E-04 Reg3b 4.09 1.58E-16 Loc102554842 3.88 3.07E-05
+  reported_stats:
+    log2_fold_change: 4.09
+    p_adjust: 1.58e-16
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c339
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Tbx22
+    id: ENSRNOG00000002346
+  direction: decrease
+  context_id: ctx17
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e25
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 9
+    quote: Tbx22 -2.73 1.20E-05 Th -2.75 1.80E-03 Tbx22 -3.29 1.63E-03
+  reported_stats:
+    log2_fold_change: -2.73
+    p_adjust: 1.2e-05
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c340
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Th
+    id: ENSRNOG00000020410
+  direction: decrease
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 9
+    quote: Tbx22 -2.73 1.20E-05 Th -2.75 1.80E-03 Tbx22 -3.29 1.63E-03
+  reported_stats:
+    log2_fold_change: -2.75
+    p_adjust: 0.0018
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c341
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Tbx22
+    id: ENSRNOG00000002346
+  direction: decrease
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 9
+    quote: Tbx22 -2.73 1.20E-05 Th -2.75 1.80E-03 Tbx22 -3.29 1.63E-03
+  reported_stats:
+    log2_fold_change: -3.29
+    p_adjust: 0.00163
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c346
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Mcpt1l1
+    id: ENSRNOG00000053494
+  direction: decrease
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 9
+    quote: Tent5b -2.47 2.78E-03 Mcpt1l1 -2.22 2.60E-02 Aabr07033324.1 -2.28 4.81E-02
+  reported_stats:
+    log2_fold_change: -2.22
+    p_adjust: 0.026
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: DESeq2 effect on the log2 scale.
+  significance: significant
+- claim_id: PMC8497331.c414
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Aif1
+    id: ENSRNOG00000000853
+  direction: increase
+  context_id: ctx18
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table 2b
+    quote: Both Aif1 and Tyrobp showed significant increases in expression in both sexes (FDR < 0.05).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c415
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Tyrobp
+    id: ENSRNOG00000020845
+  direction: increase
+  context_id: ctx18
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table 2b
+    quote: Both Aif1 and Tyrobp showed significant increases in expression in both sexes (FDR < 0.05).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c416
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Aif1
+    id: ENSRNOG00000000853
+  direction: increase
+  context_id: ctx19
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table 2b
+    quote: Both Aif1 and Tyrobp showed significant increases in expression in both sexes (FDR < 0.05).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c417
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Tyrobp
+    id: ENSRNOG00000020845
+  direction: increase
+  context_id: ctx19
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Table 2b
+    quote: Both Aif1 and Tyrobp showed significant increases in expression in both sexes (FDR < 0.05).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  significance: significant
+- claim_id: PMC8497331.c419
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Bhlhe22
+    id: ENSRNOG00000021745
+  direction: increase
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Bhlhe22 Basic helix-loop-helix family member e22 1,56 1,20*** 0,57 1,87NS
+  reported_stats:
+    fold_change: 1.2
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c420
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Bhlhe22
+    id: ENSRNOG00000021745
+  direction: 'null'
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Bhlhe22 Basic helix-loop-helix family member e22 1,56 1,20*** 0,57 1,87NS
+  reported_stats:
+    fold_change: 1.87
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c421
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: C5ar1
+    id: ENSRNOG00000074439
+  direction: 'null'
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: C5ar1 Complement C5a receptor 1 2,38 0,76NS 0,62 1,80*
+  reported_stats:
+    fold_change: 0.76
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c422
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: C5ar1
+    id: ENSRNOG00000074439
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: C5ar1 Complement C5a receptor 1 2,38 0,76NS 0,62 1,80*
+  reported_stats:
+    fold_change: 1.8
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c423
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Ccr5
+    id: ENSRNOG00000049115
+  direction: 'null'
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Ccr5 C-C motif chemokine receptor 5 2,55 0,99NS 0,40 2,52***
+  reported_stats:
+    fold_change: 0.99
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c424
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Ccr5
+    id: ENSRNOG00000049115
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Ccr5 C-C motif chemokine receptor 5 2,55 0,99NS 0,40 2,52***
+  reported_stats:
+    fold_change: 2.52
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c425
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Cd274
+    id: ENSRNOG00000016112
+  direction: decrease
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Cd274 CD274 molecule 1,13 0,99**** 0,79 1,12NS
+  reported_stats:
+    fold_change: 0.99
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c426
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Cd274
+    id: ENSRNOG00000016112
+  direction: 'null'
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Cd274 CD274 molecule 1,13 0,99**** 0,79 1,12NS
+  reported_stats:
+    fold_change: 1.12
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c427
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Chrna4
+    id: ENSRNOG00000011202
+  direction: decrease
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Chrna4 Cholinergic receptor nicotinic alpha 4 subunit 0,83 0,87* 1,21 0,72NS
+  reported_stats:
+    fold_change: 0.87
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c428
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Chrna4
+    id: ENSRNOG00000011202
+  direction: 'null'
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Chrna4 Cholinergic receptor nicotinic alpha 4 subunit 0,83 0,87* 1,21 0,72NS
+  reported_stats:
+    fold_change: 0.72
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c429
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Cnr2
+    id: ENSRNOG00000009260
+  direction: 'null'
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Cnr2 Cannabinoid receptor 2 1,88 0,96NS 0,58 1,81*
+  reported_stats:
+    fold_change: 0.96
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c430
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Cnr2
+    id: ENSRNOG00000009260
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Cnr2 Cannabinoid receptor 2 1,88 0,96NS 0,58 1,81*
+  reported_stats:
+    fold_change: 1.81
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c431
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Dpp4
+    id: ENSRNOG00000030763
+  direction: 'null'
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Dpp4 Dipeptidyl peptidase 4 2,75 0,62NS 0,58 1,71*
+  reported_stats:
+    fold_change: 0.62
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c432
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Dpp4
+    id: ENSRNOG00000030763
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Dpp4 Dipeptidyl peptidase 4 2,75 0,62NS 0,58 1,71*
+  reported_stats:
+    fold_change: 1.71
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c433
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Grin2a
+    id: ENSRNOG00000033942
+  direction: increase
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Grin2a Glutamate ionotropic receptor NMDA type subunit 2A 1,26 1,32* 0,90 1,67NS
+  reported_stats:
+    fold_change: 1.32
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c434
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Grin2a
+    id: ENSRNOG00000033942
+  direction: 'null'
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Grin2a Glutamate ionotropic receptor NMDA type subunit 2A 1,26 1,32* 0,90 1,67NS
+  reported_stats:
+    fold_change: 1.67
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c435
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Hrh3
+    id: ENSRNOG00000061153
+  direction: 'null'
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Hrh3 Histamine receptor H3 0,49 0,95NS 1,15 0,47***
+  reported_stats:
+    fold_change: 0.95
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c436
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Hrh3
+    id: ENSRNOG00000061153
+  direction: decrease
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Hrh3 Histamine receptor H3 0,49 0,95NS 1,15 0,47***
+  reported_stats:
+    fold_change: 0.47
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c437
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Prokr1
+    id: ENSRNOG00000009556
+  direction: increase
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Prokr1 Prokineticin receptor 1 1,03 1,04*** 0,99 1,07NS
+  reported_stats:
+    fold_change: 1.04
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c438
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Prokr1
+    id: ENSRNOG00000009556
+  direction: 'null'
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Prokr1 Prokineticin receptor 1 1,03 1,04*** 0,99 1,07NS
+  reported_stats:
+    fold_change: 1.07
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c439
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Thbs4
+    id: ENSRNOG00000012471
+  direction: 'null'
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Thbs4 Thrombospondin 4 2,23 0,70NS 0,61 1,57**
+  reported_stats:
+    fold_change: 0.7
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c440
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Thbs4
+    id: ENSRNOG00000012471
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 10
+    quote: Thbs4 Thrombospondin 4 2,23 0,70NS 0,61 1,57**
+  reported_stats:
+    fold_change: 1.57
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c441
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: decreases
+  object:
+    kind: rna
+    label: Mcpt1l1
+    id: ENSRNOG00000053494
+  direction: decrease
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Mcpt1l1 mast cell protease 1-like 1 9.66 0.21* 0.22 2.06NS
+  reported_stats:
+    fold_change: 0.21
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c442
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Mcpt1l1
+    id: ENSRNOG00000053494
+  direction: 'null'
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Mcpt1l1 mast cell protease 1-like 1 9.66 0.21* 0.22 2.06NS
+  reported_stats:
+    fold_change: 2.06
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c443
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Cxcr2
+    id: ENSRNOG00000063618
+  direction: 'null'
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Cxcr2 C-X-C motif chemokine receptor 2 5.34 0.76NS 0.53 4.05*
+  reported_stats:
+    fold_change: 0.76
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c444
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Cxcr2
+    id: ENSRNOG00000063618
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Cxcr2 C-X-C motif chemokine receptor 2 5.34 0.76NS 0.53 4.05*
+  reported_stats:
+    fold_change: 4.05
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c447
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Il1b
+    id: ENSRNOG00000004649
+  direction: 'null'
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Il1b interleukin 1 beta 4.48 1.41NS 0.32 6.31*
+  reported_stats:
+    fold_change: 1.41
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c448
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Il1b
+    id: ENSRNOG00000004649
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Il1b interleukin 1 beta 4.48 1.41NS 0.32 6.31*
+  reported_stats:
+    fold_change: 6.31
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c449
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Ctla4
+    id: ENSRNOG00000054129
+  direction: 'null'
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Ctla4 cytotoxic T-lymphocyte-associated protein 4 4.44 1.38NS 0.48 6.14*
+  reported_stats:
+    fold_change: 1.38
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c450
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Ctla4
+    id: ENSRNOG00000054129
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Ctla4 cytotoxic T-lymphocyte-associated protein 4 4.44 1.38NS 0.48 6.14*
+  reported_stats:
+    fold_change: 6.14
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c451
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Dntt
+    id: ENSRNOG00000013615
+  direction: 'null'
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Dntt DNA nucleotidylexotransferase 4.27 1.64NS 0.34 7.01*
+  reported_stats:
+    fold_change: 1.64
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c452
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Dntt
+    id: ENSRNOG00000013615
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Dntt DNA nucleotidylexotransferase 4.27 1.64NS 0.34 7.01*
+  reported_stats:
+    fold_change: 7.01
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c455
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Prf1
+    id: ENSRNOG00000000562
+  direction: 'null'
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Prf1 perforin 1 4.20 1.30NS 0.43 5.47*
+  reported_stats:
+    fold_change: 1.3
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c456
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Prf1
+    id: ENSRNOG00000000562
+  direction: increase
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Prf1 perforin 1 4.20 1.30NS 0.43 5.47*
+  reported_stats:
+    fold_change: 5.47
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c509
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: increases
+  object:
+    kind: rna
+    label: Trpv6
+    id: ENSRNOG00000014714
+  direction: increase
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Trpv6 Transient receptor potential cation channel. subfamily V. member 6 0.17 4.09* 3.51 0.69NS
+  reported_stats:
+    fold_change: 4.09
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: significant
+- claim_id: PMC8497331.c510
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: spared nerve injury
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Trpv6
+    id: ENSRNOG00000014714
+  direction: 'null'
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 11
+    quote: Trpv6 Transient receptor potential cation channel. subfamily V. member 6 0.17 4.09* 3.51 0.69NS
+  reported_stats:
+    fold_change: 0.69
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: Ratio of mean normalized counts as printed. Within-sex significance alone cannot establish an interaction.
+  significance: not_significant
+- claim_id: PMC8497331.c512
+  subject:
+    kind: measured_outcome
+    label: male-specific pathway changes
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: spared nerve injury
+  direction: 'null'
+  context_id: ctx18
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Table 12
+    quote: No pathways were altered in males only, while 11 were altered in females only.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+- claim_id: PMC8497331.c514
+  subject:
+    kind: gene_set
+    label: pooled injury response genes
+    defined_as: 5063 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Haematopoietic cell lineage
+  direction: present
+  context_id: ctx17
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e25
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 12
+    quote: Haematopoietic cell lineage 1.785e-11
+  reported_stats:
+    p_adjust: 1.785e-11
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c515
+  subject:
+    kind: gene_set
+    label: pooled injury response genes
+    defined_as: 5063 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Cell adhesion molecules
+  direction: present
+  context_id: ctx17
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e25
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 12
+    quote: Cell adhesion molecules 6.130e-10
+  reported_stats:
+    p_adjust: 6.13e-10
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c516
+  subject:
+    kind: gene_set
+    label: pooled injury response genes
+    defined_as: 5063 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Systemic lupus erythematosus
+  direction: present
+  context_id: ctx17
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e25
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 12
+    quote: Systemic lupus erythematosus 1.072e-6
+  reported_stats:
+    p_adjust: 1.072e-06
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c517
+  subject:
+    kind: gene_set
+    label: pooled injury response genes
+    defined_as: 5063 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Phagosome
+  direction: present
+  context_id: ctx17
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e25
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 12
+    quote: Phagosome 5.770e-6
+  reported_stats:
+    p_adjust: 5.77e-06
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c518
+  subject:
+    kind: gene_set
+    label: pooled injury response genes
+    defined_as: 5063 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Cytokine-cytokine receptor interaction
+  direction: present
+  context_id: ctx17
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e25
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 12
+    quote: Cytokine-cytokine receptor interaction 5.770e-6
+  reported_stats:
+    p_adjust: 5.77e-06
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c541
+  subject:
+    kind: pathway_or_process
+    label: regulation of microglial cell migration
+    id: GO:1904139
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: spared nerve injury
+  direction: 'null'
+  context_id: ctx18
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 13
+    quote: regulation of microglial cell migration NS 0.020
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: No significant enrichment after Elim pruning.
+  significance: not_significant
+- claim_id: PMC8497331.c542
+  subject:
+    kind: pathway_or_process
+    label: microglial cell activation
+    id: GO:0001774
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: spared nerve injury
+  direction: 'null'
+  context_id: ctx18
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 13
+    quote: microglial cell activation NS 0.002
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: No significant enrichment after Elim pruning.
+  significance: not_significant
+- claim_id: PMC8497331.c543
+  subject:
+    kind: pathway_or_process
+    label: neuronal action potential
+    id: GO:0019228
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: spared nerve injury
+  direction: 'null'
+  context_id: ctx18
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 13
+    quote: neuronal action potential NS 0.022
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: No significant enrichment after Elim pruning.
+  significance: not_significant
+- claim_id: PMC8497331.c545
+  subject:
+    kind: gene_set
+    label: male injury response genes
+    defined_as: 2842 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: positive regulation of synaptic transmission, glutamatergic
+    id: GO:0051968
+  direction: present
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 13
+    quote: positive regulation of synaptic transmission, glutamatergic 0.006 0.040
+  reported_stats:
+    p_adjust: 0.006
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c546
+  subject:
+    kind: gene_set
+    label: male injury response genes
+    defined_as: 2842 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: regulation of synaptic transmission, GABAergic
+    id: GO:0032228
+  direction: present
+  context_id: ctx18
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 13
+    quote: regulation of synaptic transmission, GABAergic 0.016 NS
+  reported_stats:
+    p_adjust: 0.016
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c547
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 2842 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Cell adhesion molecules
+  direction: present
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 12
+    quote: Cell adhesion molecules 9.765e-4
+  reported_stats:
+    p_adjust: 0.0009765
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c548
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 2842 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Phagosome
+  direction: present
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 12
+    quote: Phagosome 0.016
+  reported_stats:
+    p_adjust: 0.016
+  comparison:
+    type: multi_level
+  significance: significant
+- claim_id: PMC8497331.c571
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 2842 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: regulation of microglial cell migration
+    id: GO:1904139
+  direction: present
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 13
+    quote: regulation of microglial cell migration NS 0.020
+  reported_stats:
+    p_adjust: 0.02
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c572
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 2842 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: microglial cell activation
+    id: GO:0001774
+  direction: present
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 13
+    quote: microglial cell activation NS 0.002
+  reported_stats:
+    p_adjust: 0.002
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c573
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 2842 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: neuronal action potential
+    id: GO:0019228
+  direction: present
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 13
+    quote: neuronal action potential NS 0.022
+  reported_stats:
+    p_adjust: 0.022
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c575
+  subject:
+    kind: gene_set
+    label: female injury response genes
+    defined_as: 2842 transcripts altered after spared nerve injury in dorsal root ganglion at FDR below 0.05.
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: positive regulation of synaptic transmission, glutamatergic
+    id: GO:0051968
+  direction: present
+  context_id: ctx19
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 13
+    quote: positive regulation of synaptic transmission, glutamatergic 0.006 0.040
+  reported_stats:
+    p_adjust: 0.04
+  comparison:
+    type: multi_level
+  notes: Elim pruning result.
+  significance: significant
+- claim_id: PMC8497331.c576
+  subject:
+    kind: pathway_or_process
+    label: regulation of synaptic transmission, GABAergic
+    id: GO:0032228
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: spared nerve injury
+  direction: 'null'
+  context_id: ctx19
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 13
+    quote: regulation of synaptic transmission, GABAergic 0.016 NS
+  comparison:
+    type: two_group
+    comparator:
+      label: sham surgery
+  notes: No significant enrichment after Elim pruning.
+  significance: not_significant
+- claim_id: PMC8497331.c577
+  subject:
+    kind: gene
+    label: Trpv6
+    id: ENSRNOG00000014714
+  predicate: associated_with
+  object:
+    kind: pathway_or_process
+    label: sensory perception of pain
+    id: GO:0019233
+  direction: not_stated
+  context_id: ctx18
+  claim_type: open_question
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - e26
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: TRPV6 has been studied as a tumour marker and target [96] but its role in nociception and NP remains
+      unknown.
+  notes: The contribution of Trpv6 to pain signaling in sensory ganglia remains uncertain.
+- claim_id: PMC8497331.c578
+  subject:
+    kind: gene
+    label: Bhlhe22
+    id: ENSRNOG00000021745
+  predicate: associated_with
+  object:
+    kind: pathway_or_process
+    label: sensory perception of pain
+    id: GO:0019233
+  direction: not_stated
+  context_id: ctx18
+  claim_type: open_question
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - e26
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: However, the possible role of Bhlhe22 in the modulation of nociception/sensory systems at the DRG level
+      remains to be studied.
+  notes: The contribution of Bhlhe22 to pain signaling in sensory ganglia remains uncertain.
+discrepancies:
+- discrepancy_id: d1
+  kind: within_paper
+  claim_ids:
+  - PMC8497331.c143
+  statements:
+  - locator:
+      section: Results
+    quote: In females, the largest single gene upregulation and downregulation occurred in Cxcl13 and Amot, respectively.
+  - locator:
+      section: Results
+      figure_or_table: Table 3
+    quote: Hoxd9 -0.57 4.84E-02 None - - Ddx3 -2.09 2.87E-02
+- discrepancy_id: d2
+  kind: within_paper
+  claim_ids:
+  - PMC8497331.c192
+  - PMC8497331.c215
+  statements:
+  - locator:
+      section: Results
+    quote: Pbk PDZ binding kinase 0,38 3,04* 1,60 1,15NS
+  - locator:
+      section: Results
+      figure_or_table: Table 6
+    quote: Pbk PDZ binding kinase 0.53 3.04* 1.15 1.60NS
+- discrepancy_id: d3
+  kind: within_paper
+  claim_ids:
+  - PMC8497331.c194
+  - PMC8497331.c218
+  statements:
+  - locator:
+      section: Results
+    quote: Gpr65 G protein-coupled receptor 65 0,36 2,65* 1,36 0,95NS
+  - locator:
+      section: Results
+      figure_or_table: Table 6
+    quote: Gpr65 G-protein coupled receptor 65 0.51 2.65* 0.95 1.36NS
+- discrepancy_id: d4
+  kind: within_paper
+  claim_ids:
+  - PMC8497331.c188
+  - PMC8497331.c219
+  statements:
+  - locator:
+      section: Results
+    quote: Il21r Interleukin 21 receptor 0,33 3,55*** 1,82 1,16NS
+  - locator:
+      section: Results
+      figure_or_table: Table 6
+    quote: Il21r interleukin 21 receptor 0.51 3.55* 1.16 1.82NS
+- discrepancy_id: d5
+  kind: within_paper
+  claim_ids:
+  - PMC8497331.c420
+  statements:
+  - locator:
+      section: Results
+    quote: However, all genes showed DE associated with SNI in both sexes (FDR < 0.05).
+  - locator:
+      section: Results
+      figure_or_table: Table 10
+    quote: Bhlhe22 Basic helix-loop-helix family member e22 1,56 1,20*** 0,57 1,87NS
