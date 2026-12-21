@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import collections
 import csv
+import gc
 import hashlib
 import html
 import importlib.metadata
@@ -4608,6 +4609,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
             authors_by_paper=authors_by_paper or None,
             recomputed_by_claim=recomputed_by_claim or None,
         )
+        del local_rows, partner_rows, local_years, partner_years
     else:
         normal_rows, years, left_out = _claims_map_rows_and_years(v02_entries, [], claim_statuses=claim_statuses)
         claims = claims_map(
@@ -4618,6 +4620,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
             authors_by_paper=authors_by_paper or None,
             recomputed_by_claim=recomputed_by_claim or None,
         )
+        del normal_rows, years, left_out
     pages = list(disease_data(
         disease_ids, papers_path, views_dir, include_share_alike, reg,
         _loaded=loaded, _demo_checked=True, claim_statuses=claim_statuses, repo_root=repo_root,
@@ -4625,6 +4628,8 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         _precomputed_two_paper=claims["two_paper_edges"],
         _precomputed_nodes={n["id"]: n for n in claims["nodes"]},
     ))
+    loaded.clear()
+    del loaded, recomputed_by_claim, authors_by_paper, stage1_excluded
     points = contributor_points(
         v02_entries,
         entries_left_out=0,
@@ -4671,20 +4676,24 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
-    for disease, data in pages:
+    for i in range(len(pages)):
+        disease, data = pages[i]
         fname = disease.replace(":", "_") + ".json"
-        (out_dir / fname).write_text(json.dumps(data, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
+        with (out_dir / fname).open("w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False, indent=1, allow_nan=False)
         written.append(_summary(disease, data, fname))
-    (out_dir / CLAIMS_MAP_FILE).write_text(json.dumps(claims, ensure_ascii=False, indent=1, allow_nan=False),
-                                           encoding="utf-8")
-    (out_dir / POINTS_FILE).write_text(json.dumps(points, ensure_ascii=False, indent=1, allow_nan=False),
-                                       encoding="utf-8")
-    (out_dir / CONTRIBUTORS_FILE).write_text(json.dumps(profiles, ensure_ascii=False, indent=1, allow_nan=False),
-                                             encoding="utf-8")
-    (out_dir / REVIEWS_FILE).write_text(json.dumps(reviews_doc, ensure_ascii=False, indent=1, allow_nan=False),
-                                        encoding="utf-8")
-    (out_dir / QUESTS_EXPORT_FILE).write_text(json.dumps(quests_doc, ensure_ascii=False, indent=1, allow_nan=False),
-                                              encoding="utf-8")
+        pages[i] = None  # type: ignore[call-overload]
+    del pages
+    with (out_dir / CLAIMS_MAP_FILE).open("w", encoding="utf-8") as fh:
+        json.dump(claims, fh, ensure_ascii=False, indent=1, allow_nan=False)
+    with (out_dir / POINTS_FILE).open("w", encoding="utf-8") as fh:
+        json.dump(points, fh, ensure_ascii=False, indent=1, allow_nan=False)
+    with (out_dir / CONTRIBUTORS_FILE).open("w", encoding="utf-8") as fh:
+        json.dump(profiles, fh, ensure_ascii=False, indent=1, allow_nan=False)
+    with (out_dir / REVIEWS_FILE).open("w", encoding="utf-8") as fh:
+        json.dump(reviews_doc, fh, ensure_ascii=False, indent=1, allow_nan=False)
+    with (out_dir / QUESTS_EXPORT_FILE).open("w", encoding="utf-8") as fh:
+        json.dump(quests_doc, fh, ensure_ascii=False, indent=1, allow_nan=False)
     _write_exclusions_csv(out_dir / EXCLUSIONS_CSV_FILE, excluded_entries)
     _warn_excluded_entries(excluded_entries)
     _warn_stale_reviews(stale_reviews)
@@ -4744,6 +4753,26 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
     if release_dir is not None:
         from a4b.map_sqlite import build_map_sqlite_release
 
+        del (
+            points,
+            profiles,
+            reviews_doc,
+            quests_doc,
+            quest_list,
+            q_papers_by_id,
+            q_reviews_by_paper,
+            freeze_res,
+            tallies,
+            verdicts_by_paper,
+            disagreement,
+            loaded_verifications,
+            stale_reviews,
+            excluded_entries,
+            written,
+            index,
+            listed,
+        )
+        gc.collect()
         summary["map_release"] = build_map_sqlite_release(
             out_dir,
             release_dir,
@@ -4755,7 +4784,10 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
             github_repo=github_repo,
             release_tag=release_tag,
             skip_git_history=skip_git_history,
+            claims_map_doc=claims,
+            consume_v02_entries=True,
         )
+        del claims, v02_entries
     return summary
 
 
