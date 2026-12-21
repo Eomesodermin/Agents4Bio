@@ -988,9 +988,151 @@ def test_daily_issue_triage_workflow_security_and_pin_invariants() -> None:
     assert "scripts/verify_ci_lockfile.py --lockfile requirements/ci-core-lock.txt" in full_run
     assert "scripts/triage_intake.py" in full_run
     assert "--open-or-update-summary" in full_run
-    assert "sha256sum -c a4b_map.sqlite.sha256" in full_run
+    assert "sha256sum -c a4b_map.sqlite.gz.sha256" in full_run
+    assert "a4b_map.sqlite.sha256" not in full_run
+    assert '--pattern "a4b_map.sqlite.gz" --pattern "a4b_map.sqlite.gz.sha256"' in full_run
+    assert "gzip -dc -- _triage_work/a4b_map.sqlite.gz > _triage_work/a4b_map.sqlite.tmp" in full_run
     assert "release not found|HTTP 404" in full_run
     assert 'exit "$RELEASE_RC"' in full_run
+
+
+@pytest.mark.parametrize(
+    ("mode", "expect_rc", "expect_err", "expect_map_arg"),
+    [
+        ("valid", 0, "", True),
+        ("missing_release_404", 0, "Release map-latest not found", False),
+        ("missing_gz", 1, "Missing, empty, or non-regular downloaded release asset", None),
+        ("symlink_gz", 1, "Missing, empty, or non-regular downloaded release asset", None),
+        ("symlink_sha", 1, "Missing, empty, or non-regular downloaded release asset", None),
+        ("bad_checksum_value", 1, "FAILED", None),
+        ("bad_checksum_filename", 1, "Malformed checksum file", None),
+        ("corrupt_gzip", 1, "gzip", None),
+    ],
+)
+def test_daily_issue_triage_workflow_map_gz_step(
+    tmp_path: Path,
+    mode: str,
+    expect_rc: int,
+    expect_err: str,
+    expect_map_arg: bool | None,
+) -> None:
+    wf = yaml.safe_load(WORKFLOW_PATH.read_text(encoding="utf-8"))
+    triage_steps = wf["jobs"]["triage"]["steps"]
+    step = next(s for s in triage_steps if "scripts/triage_intake.py" in s.get("run", ""))
+    script = step["run"]
+
+    payload = b"SQLite format 3\x00synthetic-map-payload"
+    gz_bytes = gzip.compress(payload)
+    gz_sha = hashlib.sha256(gz_bytes).hexdigest()
+    bad_gz_bytes = b"not-a-valid-gzip-stream"
+    bad_gz_sha = hashlib.sha256(bad_gz_bytes).hexdigest()
+
+    assets_dir = tmp_path / "assets"
+    assets_dir.mkdir()
+    real_gz = assets_dir / "a4b_map.sqlite.gz"
+    real_gz.write_bytes(gz_bytes)
+    real_sha = assets_dir / "a4b_map.sqlite.gz.sha256"
+    real_sha.write_text(f"{gz_sha}  a4b_map.sqlite.gz\n", encoding="utf-8")
+
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    args_log = tmp_path / "python_args.txt"
+    gh_stub = bin_dir / "gh"
+    gh_stub.write_text(
+        "#!/usr/bin/env bash\n"
+        "set -euo pipefail\n"
+        'if [ "$1" = "release" ] && [ "$2" = "view" ]; then\n'
+        '  if [ "${STUB_MODE}" = "missing_release_404" ]; then\n'
+        '    echo "HTTP 404: release not found" >&2\n'
+        "    exit 1\n"
+        "  fi\n"
+        "  exit 0\n"
+        "fi\n"
+        'if [ "$1" = "release" ] && [ "$2" = "download" ]; then\n'
+        '  dest="_triage_work"\n'
+        '  case "${STUB_MODE}" in\n'
+        '    valid)\n'
+        '      cp "${ASSETS_DIR}/a4b_map.sqlite.gz" "$dest/a4b_map.sqlite.gz"\n'
+        '      cp "${ASSETS_DIR}/a4b_map.sqlite.gz.sha256" "$dest/a4b_map.sqlite.gz.sha256"\n'
+        "      ;;\n"
+        '    missing_gz)\n'
+        '      cp "${ASSETS_DIR}/a4b_map.sqlite.gz.sha256" "$dest/a4b_map.sqlite.gz.sha256"\n'
+        "      ;;\n"
+        '    symlink_gz)\n'
+        '      ln -s "${ASSETS_DIR}/a4b_map.sqlite.gz" "$dest/a4b_map.sqlite.gz"\n'
+        '      cp "${ASSETS_DIR}/a4b_map.sqlite.gz.sha256" "$dest/a4b_map.sqlite.gz.sha256"\n'
+        "      ;;\n"
+        '    symlink_sha)\n'
+        '      cp "${ASSETS_DIR}/a4b_map.sqlite.gz" "$dest/a4b_map.sqlite.gz"\n'
+        '      ln -s "${ASSETS_DIR}/a4b_map.sqlite.gz.sha256" "$dest/a4b_map.sqlite.gz.sha256"\n'
+        "      ;;\n"
+        '    bad_checksum_value)\n'
+        '      cp "${ASSETS_DIR}/a4b_map.sqlite.gz" "$dest/a4b_map.sqlite.gz"\n'
+        f'      printf "%s  a4b_map.sqlite.gz\\n" "{"0" * 64}" > "$dest/a4b_map.sqlite.gz.sha256"\n'
+        "      ;;\n"
+        '    bad_checksum_filename)\n'
+        '      cp "${ASSETS_DIR}/a4b_map.sqlite.gz" "$dest/a4b_map.sqlite.gz"\n'
+        f'      printf "%s  a4b_map.sqlite\\n" "{gz_sha}" > "$dest/a4b_map.sqlite.gz.sha256"\n'
+        "      ;;\n"
+        '    corrupt_gzip)\n'
+        '      cp "${ASSETS_DIR}/bad.gz" "$dest/a4b_map.sqlite.gz"\n'
+        f'      printf "%s  a4b_map.sqlite.gz\\n" "{bad_gz_sha}" > "$dest/a4b_map.sqlite.gz.sha256"\n'
+        "      ;;\n"
+        "  esac\n"
+        "  exit 0\n"
+        "fi\n"
+        'echo "unexpected gh args: $*" >&2\n'
+        "exit 2\n",
+        encoding="utf-8",
+    )
+    gh_stub.chmod(0o755)
+    (assets_dir / "bad.gz").write_bytes(bad_gz_bytes)
+
+    py_stub = bin_dir / "python"
+    py_stub.write_text(
+        "#!/usr/bin/env bash\n"
+        f'printf "%s\\n" "$@" > "{args_log}"\n',
+        encoding="utf-8",
+    )
+    py_stub.chmod(0o755)
+
+    workdir = tmp_path / "work"
+    workdir.mkdir()
+    env = {
+        "PATH": f"{bin_dir}:{os.environ.get('PATH', '/usr/bin:/bin')}",
+        "HOME": str(tmp_path),
+        "GH_REPO": "Harlan144/Agents4Bio",
+        "RUN_URL": "https://github.com/Harlan144/Agents4Bio/actions/runs/1",
+        "STUB_MODE": mode,
+        "ASSETS_DIR": str(assets_dir),
+    }
+    res = subprocess.run(
+        ["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
+        cwd=workdir,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    combined = res.stdout + res.stderr
+    assert res.returncode == expect_rc, f"mode={mode} rc={res.returncode} out={combined!r}"
+    if expect_err:
+        assert expect_err.lower() in combined.lower(), f"mode={mode} out={combined!r}"
+    if expect_map_arg is None:
+        assert not args_log.exists(), f"mode={mode} unexpectedly invoked python"
+        assert not (workdir / "_triage_work" / "a4b_map.sqlite").exists()
+    elif expect_map_arg:
+        argv = args_log.read_text(encoding="utf-8").splitlines()
+        assert "--map-sqlite" in argv
+        assert "_triage_work/a4b_map.sqlite" in argv
+        db_out = workdir / "_triage_work" / "a4b_map.sqlite"
+        assert db_out.is_file() and not db_out.is_symlink()
+        assert db_out.read_bytes() == payload
+        assert not (workdir / "_triage_work" / "a4b_map.sqlite.gz").exists()
+        assert not (workdir / "_triage_work" / "a4b_map.sqlite.tmp").exists()
+    else:
+        argv = args_log.read_text(encoding="utf-8").splitlines()
+        assert "--map-sqlite" not in argv
 
 
 def test_triage_intake_hardening_regressions(

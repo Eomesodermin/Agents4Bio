@@ -1,5 +1,5 @@
 # Daily intake triage on main: classify open GitHub issues ([Term proposal], data-reader handbacks,
-# format/bug/paper-concern), join ranked unresolved_term_candidates from map-latest a4b_map.sqlite,
+# format/bug/paper-concern), join ranked unresolved_term_candidates from map-latest a4b_map.sqlite.gz,
 # summarize open needs-owner PRs, and idempotently update one rolling triage summary issue.
 name: Daily issue triage
 
@@ -58,8 +58,27 @@ jobs:
           RELEASE_RC=$?
           set -e
           if [ "$RELEASE_RC" -eq 0 ]; then
-            gh release download map-latest --repo "$GH_REPO" --pattern "a4b_map.sqlite" --pattern "a4b_map.sqlite.sha256" --dir _triage_work --clobber
-            (cd _triage_work && sha256sum -c a4b_map.sqlite.sha256)
+            gh release download map-latest --repo "$GH_REPO" --pattern "a4b_map.sqlite.gz" --pattern "a4b_map.sqlite.gz.sha256" --dir _triage_work --clobber
+            for asset in a4b_map.sqlite.gz a4b_map.sqlite.gz.sha256; do
+              path="_triage_work/$asset"
+              if [ -L "$path" ] || [ ! -f "$path" ] || [ ! -s "$path" ]; then
+                echo "Missing, empty, or non-regular downloaded release asset: $path" >&2
+                exit 1
+              fi
+            done
+            if ! awk 'NF { n++; ok = ($0 ~ /^[0-9a-fA-F]{64} [ *]a4b_map\.sqlite\.gz$/) } END { exit !(n == 1 && ok) }' _triage_work/a4b_map.sqlite.gz.sha256; then
+              echo "Malformed checksum file: _triage_work/a4b_map.sqlite.gz.sha256" >&2
+              exit 1
+            fi
+            (cd _triage_work && sha256sum -c a4b_map.sqlite.gz.sha256)
+            rm -f _triage_work/a4b_map.sqlite _triage_work/a4b_map.sqlite.tmp
+            gzip -dc -- _triage_work/a4b_map.sqlite.gz > _triage_work/a4b_map.sqlite.tmp
+            if [ -L _triage_work/a4b_map.sqlite.tmp ] || [ ! -f _triage_work/a4b_map.sqlite.tmp ] || [ ! -s _triage_work/a4b_map.sqlite.tmp ]; then
+              echo "Decompressed map database is missing, empty, or non-regular: _triage_work/a4b_map.sqlite.tmp" >&2
+              exit 1
+            fi
+            mv -f _triage_work/a4b_map.sqlite.tmp _triage_work/a4b_map.sqlite
+            rm -f _triage_work/a4b_map.sqlite.gz
             MAP_ARGS=(--map-sqlite _triage_work/a4b_map.sqlite)
           elif printf '%s' "$RELEASE_ERR" | grep -qiE 'release not found|HTTP 404'; then
             echo "::warning::Release map-latest not found in $GH_REPO; running intake triage without a4b_map.sqlite."
