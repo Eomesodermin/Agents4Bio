@@ -1,0 +1,11 @@
+[Unit]
+Description=Publish verified Agents for Biology public snapshot daily
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=15min
+Persistent=true
+Unit=a4b-snapshot-publish.service
+
+[Install]
+WantedBy=timers.target

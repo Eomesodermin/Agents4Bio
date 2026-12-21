@@ -1,0 +1,29 @@
+[Unit]
+Description=Agents for Biology checksum-verified public snapshot publisher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+InaccessiblePaths=-%h/.config/a4b/submit-flush.env -%h/.config/a4b/deploy.env -%h/a4b-submit/repo -%h/.git-credentials -%h/.ssh
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+TimeoutStartSec=1800
+TimeoutStopSec=120
+MemoryMax=1G
+TasksMax=256
+# Set A4B_SNAPSHOT_PYTHON to a venv python with huggingface_hub/boto3 for live uploads.
+# Pass target flags (e.g. --hf-repo <org>/<name>, --s3-bucket, --s3-endpoint, --lock-file) via A4B_SNAPSHOT_ARGS in snapshot-publish.env.
+Environment=A4B_SNAPSHOT_PYTHON=/usr/bin/python3
+Environment=A4B_SNAPSHOT_PUBLISH_SCRIPT=%h/a4b-server/scripts/publish_public_snapshot.py
+Environment=A4B_SNAPSHOT_DIR=/var/lib/a4b-snapshot/current
+Environment=A4B_SNAPSHOT_TARGET=huggingface
+Environment="A4B_SNAPSHOT_ARGS=--dry-run --resolve-root-symlink"
+EnvironmentFile=-%h/.config/a4b/snapshot-publish.env
+ExecStart=/bin/sh -c 'set -f; exec "$1" -I "$2" --snapshot-dir "$3" --target "$4" $5' _ "${A4B_SNAPSHOT_PYTHON}" "${A4B_SNAPSHOT_PUBLISH_SCRIPT}" "${A4B_SNAPSHOT_DIR}" "${A4B_SNAPSHOT_TARGET}" "${A4B_SNAPSHOT_ARGS}"
