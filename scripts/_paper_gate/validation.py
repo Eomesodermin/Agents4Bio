@@ -3648,6 +3648,11 @@ _NOREPLY_LOGIN_RE = re.compile(
     re.IGNORECASE,
 )
 _KNOWN_MAINTAINER_IDS: Mapping[str, int] = MappingProxyType({"harlan144": 27825556})
+_PINNED_OWNER_SEED_COMMIT_SHA = "1d20803a6cf3a81c36791031519b09e82e368beb"
+_PINNED_SEED_COMMIT_CONTRIBUTOR_IDS: Mapping[str, int] = MappingProxyType({
+    _PINNED_OWNER_SEED_COMMIT_SHA: _KNOWN_MAINTAINER_IDS["harlan144"],
+})
+_PINNED_SEED_PAPER_FILES = frozenset({"paper.yaml", "claims.yaml", "experiments.yaml"})
 _MAX_CODEOWNERS_BYTES = 64 * 1024
 
 
@@ -4317,6 +4322,9 @@ def lookup_original_contributor_id(
     `A4B-Submit-Paper` trailers on `bot/batch-merge-submit-<batch_id>` (bound to the commit's touched paper
     folders) or from the unique `A4B-Contributor-Id` and `A4B-Source-PR` trailers cross-checked against
     `api.get_pr(orig_pr)["user"]["id"]`.
+
+    The pinned public seed commit pushed directly with no PR resolves to the repository owner id only for
+    its added paper entry files (`paper.yaml`, `claims.yaml`, `experiments.yaml`).
     """
     if not isinstance(path_or_folder, str):
         return None
@@ -4372,6 +4380,12 @@ def lookup_original_contributor_id(
     if norm_folder:
         am = _CALLER_PAPER_FILE_RE.fullmatch(added_rel_path)
         added_folder = f"papers/{am.group(1)}/{am.group(2)}" if am else ""
+
+    pinned_uid = _PINNED_SEED_COMMIT_CONTRIBUTOR_IDS.get(commit_sha)
+    if pinned_uid is not None:
+        if added_folder and added_rel_path in {f"{added_folder}/{name}" for name in _PINNED_SEED_PAPER_FILES}:
+            return pinned_uid
+        return None
 
     lookup_memo = _get_contributor_lookup_memo(api, memo)
     commit_cache = lookup_memo["commit_contributors"]
