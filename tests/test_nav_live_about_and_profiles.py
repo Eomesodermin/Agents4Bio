@@ -138,7 +138,7 @@ def test_grouped_nav_active_states_and_app_js_safety(built_kan228_site: tuple[Pa
         assert 'href="https://github.com/Harlan144/Agents4Bio"' in nav_html
         assert 'class="nav-cta nav-cta-support' in nav_html
         assert 'class="nav-cta nav-cta-join' in nav_html
-        assert "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite" in nav_html
+        assert "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite.gz" in nav_html
         assert "points/index.html#rules" in nav_html
         footer_m = re.search(r'<footer class="site-footer">(.*?)</footer>', html_txt, re.S)
         assert footer_m is not None

@@ -39,7 +39,8 @@ BUNDLE_META_MEMBER = "meta/bundle_meta.json"
 WHEELS_LOCK_MEMBER = "wheels/requirements-lock.txt"
 SCHEMA_VERSION = 1
 MAX_BUNDLE_BYTES = 2 * 1024 * 1024 * 1024  # 2 GiB GitHub release asset cap
-MAX_ARCHIVE_MEMBERS = 100_000
+MAX_UNPACKED_BYTES = 16 * 1024 * 1024 * 1024  # 16 GiB unpacked bundle cap
+MAX_ARCHIVE_MEMBERS = 500_000
 MAX_PAX_HEADER_CHARS = 16_384
 
 _COMMIT_40_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -176,7 +177,7 @@ def _collect_tree_files(
             elif stat.S_ISREG(st.st_mode):
                 if st.st_nlink != 1:
                     raise ValueError(f"refusing hardlink in {label}: {PurePosixPath(*rel_parts, name)}")
-                if st.st_size > MAX_BUNDLE_BYTES:
+                if st.st_size > MAX_UNPACKED_BYTES:
                     raise ValueError(f"file exceeds size cap in {label}: {PurePosixPath(*rel_parts, name)}")
                 rel_posix = PurePosixPath(arc_prefix, *rel_parts, name).as_posix()
                 if existing_count + len(collected) >= MAX_ARCHIVE_MEMBERS:
@@ -437,8 +438,8 @@ def pack_site_bundle(
         + lic_stat.st_size
         + len(bundle_meta_bytes)
     )
-    if total_unpacked > MAX_BUNDLE_BYTES:
-        raise ValueError(f"unpacked bundle size {total_unpacked} exceeds {MAX_BUNDLE_BYTES} bytes")
+    if total_unpacked > MAX_UNPACKED_BYTES:
+        raise ValueError(f"unpacked bundle size {total_unpacked} exceeds {MAX_UNPACKED_BYTES} bytes")
 
     ensure_safe_output_dir(
         out_path,

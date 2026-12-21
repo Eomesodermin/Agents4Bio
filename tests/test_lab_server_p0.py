@@ -383,9 +383,13 @@ def test_pack_site_bundle_refuses_symlinks_hardlinks_bad_commits_wheels_and_over
             site_dir, rel_wrong_commit, wheels_dir, tmp_path / "o7", build_commit=COMMIT_A
         )
 
-    # Size cap exceeded
+    # Compressed and unpacked size caps enforced independently
+    with monkeypatch.context() as mp:
+        mp.setattr(pack_site_bundle, "MAX_UNPACKED_BYTES", 128)
+        with pytest.raises(ValueError, match="size cap|exceeds"):
+            pack_site_bundle.pack_site_bundle(site_dir, rel_dir, wheels_dir, tmp_path / "o8u", build_commit=COMMIT_A)
     monkeypatch.setattr(pack_site_bundle, "MAX_BUNDLE_BYTES", 128)
-    with pytest.raises(ValueError, match="size cap|exceeds"):
+    with pytest.raises(ValueError, match="compressed bundle size|outside"):
         pack_site_bundle.pack_site_bundle(site_dir, rel_dir, wheels_dir, tmp_path / "o8", build_commit=COMMIT_A)
 
 
@@ -1784,6 +1788,11 @@ def test_lab_server_p0_hardening_and_mutant_coverage(
 ) -> None:
     # 1. Manifest JSON format & constant caps (json_commit_any, json_sha_any, size_cap_constant_2tb)
     assert deploy_site.MAX_BUNDLE_BYTES == 2 * 1024 * 1024 * 1024
+    assert deploy_site.MAX_UNPACKED_BYTES == 16 * 1024 * 1024 * 1024
+    assert deploy_site.MAX_ARCHIVE_MEMBERS == 500_000
+    assert pack_site_bundle.MAX_BUNDLE_BYTES == 2 * 1024 * 1024 * 1024
+    assert pack_site_bundle.MAX_UNPACKED_BYTES == 16 * 1024 * 1024 * 1024
+    assert pack_site_bundle.MAX_ARCHIVE_MEMBERS == 500_000
     valid_manifest = {
         "schema_version": 1,
         "build_commit": COMMIT_A,

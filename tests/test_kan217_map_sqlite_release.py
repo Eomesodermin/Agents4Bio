@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import getpass
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -33,6 +34,8 @@ from a4b.map_sqlite import (  # noqa: E402
     DATA_LICENSE_NOTE,
     MAP_RELEASE_META_FILENAME,
     MAP_SQLITE_FILENAME,
+    MAP_SQLITE_GZ_FILENAME,
+    MAP_SQLITE_GZ_SHA256_FILENAME,
     MAP_SQLITE_SHA256_FILENAME,
     _assert_no_private_strings,
     _open_core_sources,
@@ -231,11 +234,15 @@ def test_sqlite_map_bundle_counts_indexes_license_and_privacy(
 
     db_path = rel_dir / MAP_SQLITE_FILENAME
     sha_path = rel_dir / MAP_SQLITE_SHA256_FILENAME
+    gz_path = rel_dir / MAP_SQLITE_GZ_FILENAME
+    gz_sha_path = rel_dir / MAP_SQLITE_GZ_SHA256_FILENAME
     lic_path = rel_dir / "LICENSE-DATA.md"
     meta_path = rel_dir / MAP_RELEASE_META_FILENAME
 
     assert db_path.is_file()
     assert sha_path.is_file()
+    assert gz_path.is_file()
+    assert gz_sha_path.is_file()
     assert lic_path.is_file()
     assert meta_path.is_file()
 
@@ -243,6 +250,11 @@ def test_sqlite_map_bundle_counts_indexes_license_and_privacy(
     actual_sha = hashlib.sha256(db_path.read_bytes()).hexdigest()
     sha_text = sha_path.read_text(encoding="utf-8")
     assert sha_text == f"{actual_sha}  {MAP_SQLITE_FILENAME}\n"
+
+    actual_gz_sha = hashlib.sha256(gz_path.read_bytes()).hexdigest()
+    gz_sha_text = gz_sha_path.read_text(encoding="utf-8")
+    assert gz_sha_text == f"{actual_gz_sha}  {MAP_SQLITE_GZ_FILENAME}\n"
+    assert gzip.decompress(gz_path.read_bytes()) == db_path.read_bytes()
 
     # LICENSE-DATA.md copied verbatim
     assert lic_path.read_bytes() == (REPO_ROOT / "LICENSE-DATA.md").read_bytes()
@@ -255,12 +267,17 @@ def test_sqlite_map_bundle_counts_indexes_license_and_privacy(
     assert meta_doc["filename"] == MAP_SQLITE_FILENAME
     assert meta_doc["sha256"] == actual_sha
     assert meta_doc["size_bytes"] == db_path.stat().st_size
+    assert meta_doc["gz_filename"] == MAP_SQLITE_GZ_FILENAME
+    assert meta_doc["gz_sha256_filename"] == MAP_SQLITE_GZ_SHA256_FILENAME
+    assert meta_doc["gz_sha256"] == actual_gz_sha
+    assert meta_doc["gz_size_bytes"] == gz_path.stat().st_size
     assert meta_doc["paper_count"] == len(d_doc["papers"]) == 2
     assert meta_doc["claim_count"] == cm_doc["counts"]["claims"] == 2
     assert meta_doc["node_count"] == cm_doc["counts"]["nodes"] == 3
     assert meta_doc["link_count"] == cm_doc["counts"]["links"] == 2
     assert meta_doc["method_performance_claim_count"] == 1
-    assert meta_doc["download_url"] == "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite"
+    assert meta_doc["download_url"] == "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite.gz"
+    assert meta_doc["sha256_url"] == "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite.gz.sha256"
     assert meta_doc["release_tag"] == "map-latest"
 
     conn = sqlite3.connect(db_path)
@@ -722,27 +739,33 @@ def test_map_and_papers_pages_and_docs_link_sqlite_release(
 
     meta_doc = json.loads((rel_dir / MAP_RELEASE_META_FILENAME).read_text(encoding="utf-8"))
     expected_size = web_build._human_bytes(meta_doc["size_bytes"])
+    expected_gz_size = web_build._human_bytes(meta_doc["gz_size_bytes"])
 
     for rel_page in ("map/index.html", "papers/index.html"):
         html_txt = (site_dir / rel_page).read_text(encoding="utf-8")
         assert "Download the full map" in html_txt
-        assert "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite" in html_txt
-        assert "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite.sha256" in html_txt
+        assert "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite.gz" in html_txt
+        assert "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite.gz.sha256" in html_txt
         assert "CC BY 4.0" in html_txt
         assert expected_size in html_txt
+        assert expected_gz_size in html_txt
         expected_release_date = web_build._format_build_date_only(meta_doc["built_at"])
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", expected_release_date)
         download_card = html_txt.split('id="map-download"', 1)[1].split("</section>", 1)[0]
         assert f"built <strong>{expected_release_date}</strong>" in download_card
         assert meta_doc["built_at"] not in download_card
         assert "1 paper" in html_txt
+        assert "gunzip -f a4b_map.sqlite.gz" in html_txt
         assert "sqlite3 a4b_map.sqlite" in html_txt
 
     readme_txt = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     join_md = (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
     join_txt = (site_dir / "join.txt").read_text(encoding="utf-8")
-    assert "releases/download/map-latest/a4b_map.sqlite" in readme_txt
-    assert "releases/download/map-latest/a4b_map.sqlite" in join_md
+    assert "releases/download/map-latest/a4b_map.sqlite.gz" in readme_txt
+    assert "releases/download/map-latest/a4b_map.sqlite.gz.sha256" in readme_txt
+    assert "gunzip -f a4b_map.sqlite.gz" in readme_txt
+    assert "releases/download/map-latest/a4b_map.sqlite.gz" in join_md
+    assert ".gz.sha256" in join_md
     assert join_txt == join_md
 
     # B3: HTML escaping & meta validation mutants in web/build.py
@@ -815,10 +838,30 @@ def test_pages_workflow_publish_map_release_security_invariants() -> None:
         "pack-site-bundle",
         "publish-site-bundle",
     }
+    assert jobs["build"]["timeout-minutes"] == 90
+    assert jobs["pack-site-bundle"]["timeout-minutes"] == 20
+    assert jobs["publish-map-release"]["timeout-minutes"] == 15
+    assert jobs["publish-site-bundle"]["timeout-minutes"] == 15
     assert jobs["build"]["permissions"] == {"contents": "read", "pages": "read"}
     assert jobs["deploy"]["permissions"] == {"pages": "write", "id-token": "write"}
     # B2: deploy must wait for both build and publish-map-release
     assert jobs["deploy"]["needs"] == ["build", "publish-map-release"]
+
+    map_art_steps = [
+        s for s in jobs["build"]["steps"]
+        if (s.get("with") or {}).get("name") == "map-sqlite-release"
+    ]
+    assert len(map_art_steps) == 1
+    art_paths = map_art_steps[0]["with"]["path"]
+    for rel_item in (
+        "_site_work/release/a4b_map.sqlite",
+        "_site_work/release/a4b_map.sqlite.sha256",
+        "_site_work/release/a4b_map.sqlite.gz",
+        "_site_work/release/a4b_map.sqlite.gz.sha256",
+        "_site_work/release/LICENSE-DATA.md",
+        "_site_work/release/map_release_meta.json",
+    ):
+        assert rel_item in art_paths
 
     pub = jobs["publish-map-release"]
     assert pub["permissions"] == {"contents": "write"}
@@ -845,16 +888,17 @@ def test_pages_workflow_publish_map_release_security_invariants() -> None:
     assert any(s.get("uses", "").startswith("actions/download-artifact@") for s in pub_steps)
     pub_run = "\n".join(s.get("run", "") for s in pub_steps)
     assert "sha256sum -c a4b_map.sqlite.sha256" in pub_run
+    assert "sha256sum -c a4b_map.sqlite.gz.sha256" in pub_run
     assert "gh release upload" in pub_run
     assert "--clobber" in pub_run
     assert "gh release create" in pub_run
     assert "gh release download" in pub_run
     assert "skipping release upload" in pub_run
-    assert "_release_bundle/a4b_map.sqlite" in pub_run
-    assert "_release_bundle/a4b_map.sqlite.sha256" in pub_run
+    assert "_release_bundle/a4b_map.sqlite.gz" in pub_run
+    assert "_release_bundle/a4b_map.sqlite.gz.sha256" in pub_run
     assert "_release_bundle/LICENSE-DATA.md" in pub_run
 
-    # R3: .sha256 is uploaded in its own separate gh release upload command *after* a4b_map.sqlite
+    # R3: .gz.sha256 is uploaded in its own separate gh release upload command *after* a4b_map.sqlite.gz
     upload_cmds: list[str] = []
     cur_cmd: list[str] = []
     for raw_ln in pub_run.splitlines():
@@ -870,13 +914,13 @@ def test_pages_workflow_publish_map_release_security_invariants() -> None:
                 upload_cmds.append(s)
                 cur_cmd = []
     assert len(upload_cmds) == 4
-    assert "_release_bundle/a4b_map.sqlite " in upload_cmds[0]
-    assert "_release_bundle/a4b_map.sqlite.sha256" not in upload_cmds[0]
-    assert "_release_bundle/a4b_map.sqlite.sha256" in upload_cmds[1]
+    assert "_release_bundle/a4b_map.sqlite.gz " in upload_cmds[0]
+    assert "_release_bundle/a4b_map.sqlite.gz.sha256" not in upload_cmds[0]
+    assert "_release_bundle/a4b_map.sqlite.gz.sha256" in upload_cmds[1]
     assert "gh release create" in upload_cmds[2]
-    assert "_release_bundle/a4b_map.sqlite.sha256" not in upload_cmds[2]
+    assert "_release_bundle/a4b_map.sqlite.gz.sha256" not in upload_cmds[2]
     assert "gh release upload" in upload_cmds[3]
-    assert "_release_bundle/a4b_map.sqlite.sha256" in upload_cmds[3]
+    assert "_release_bundle/a4b_map.sqlite.gz.sha256" in upload_cmds[3]
 
     # Execute the Python verification snippet inside publish-map-release against valid & tampered bundles
     m = re.search(r"python3 -I - <<'PYEOF'\n(.*?)\nPYEOF", pub_run, re.S)
@@ -890,8 +934,12 @@ def test_pages_workflow_publish_map_release_security_invariants() -> None:
         (bundle / "LICENSE-DATA.md").write_text("open core CC BY 4.0\n", encoding="utf-8")
         db_bytes = b"SQLite format 3\x00test"
         db_sha = hashlib.sha256(db_bytes).hexdigest()
+        gz_bytes = gzip.compress(db_bytes, compresslevel=6, mtime=0)
+        gz_sha = hashlib.sha256(gz_bytes).hexdigest()
         (bundle / "a4b_map.sqlite").write_bytes(db_bytes)
         (bundle / "a4b_map.sqlite.sha256").write_text(f"{db_sha}  a4b_map.sqlite\n", encoding="utf-8")
+        (bundle / "a4b_map.sqlite.gz").write_bytes(gz_bytes)
+        (bundle / "a4b_map.sqlite.gz.sha256").write_text(f"{gz_sha}  a4b_map.sqlite.gz\n", encoding="utf-8")
         good_meta = {
             "paper_count": 1,
             "claim_count": 1,
@@ -901,23 +949,86 @@ def test_pages_workflow_publish_map_release_security_invariants() -> None:
             "built_at": "2026-12-05T00:00:00Z",
             "size_bytes": len(db_bytes),
             "sha256": db_sha,
+            "gz_size_bytes": len(gz_bytes),
+            "gz_sha256": gz_sha,
             "license": DATA_LICENSE_NOTE,
         }
         (bundle / "map_release_meta.json").write_text(json.dumps(good_meta), encoding="utf-8")
         ok_proc = subprocess.run([sys.executable, "-I", "-c", verify_code], cwd=tmp_ws, capture_output=True, text=True)
         assert ok_proc.returncode == 0, ok_proc.stderr
-        assert (bundle / "release_notes.md").is_file()
+        release_notes = (bundle / "release_notes.md").read_text(encoding="utf-8")
+        assert f"{len(gz_bytes):,} bytes" in release_notes
+        assert f"{len(db_bytes):,} bytes" in release_notes
 
-        # Tampered meta sha256 must fail
-        (bundle / "map_release_meta.json").write_text(json.dumps({**good_meta, "sha256": "0" * 64}), encoding="utf-8")
-        bad_sha_proc = subprocess.run([sys.executable, "-I", "-c", verify_code], cwd=tmp_ws, capture_output=True, text=True)
-        assert bad_sha_proc.returncode != 0
+        # Tampered meta sha256 / size_bytes / gz_sha256 / gz_size_bytes must fail
+        for bad_patch in (
+            {"sha256": "0" * 64},
+            {"size_bytes": len(db_bytes) + 1},
+            {"gz_sha256": "0" * 64},
+            {"gz_size_bytes": len(gz_bytes) + 1},
+        ):
+            (bundle / "map_release_meta.json").write_text(
+                json.dumps({**good_meta, **bad_patch}), encoding="utf-8"
+            )
+            bad_proc = subprocess.run([sys.executable, "-I", "-c", verify_code], cwd=tmp_ws, capture_output=True, text=True)
+            assert bad_proc.returncode != 0, f"expected failure for {bad_patch}"
 
-        # Tampered LICENSE-DATA.md must fail
+        # Tampered .gz payload (even with updated gz_sha256/gz_size_bytes) must fail decompression parity check
+        tampered_gz = gzip.compress(b"SQLite format 3\x00evil", compresslevel=6, mtime=0)
+        tampered_gz_sha = hashlib.sha256(tampered_gz).hexdigest()
+        (bundle / "a4b_map.sqlite.gz").write_bytes(tampered_gz)
+        (bundle / "a4b_map.sqlite.gz.sha256").write_text(
+            f"{tampered_gz_sha}  a4b_map.sqlite.gz\n", encoding="utf-8"
+        )
+        (bundle / "map_release_meta.json").write_text(
+            json.dumps({**good_meta, "gz_sha256": tampered_gz_sha, "gz_size_bytes": len(tampered_gz)}),
+            encoding="utf-8",
+        )
+        bad_dec_proc = subprocess.run([sys.executable, "-I", "-c", verify_code], cwd=tmp_ws, capture_output=True, text=True)
+        assert bad_dec_proc.returncode != 0
+        assert "Decompressed" in bad_dec_proc.stderr
+
+        # Restore .gz, tampered LICENSE-DATA.md must fail
+        (bundle / "a4b_map.sqlite.gz").write_bytes(gz_bytes)
+        (bundle / "a4b_map.sqlite.gz.sha256").write_text(f"{gz_sha}  a4b_map.sqlite.gz\n", encoding="utf-8")
         (bundle / "map_release_meta.json").write_text(json.dumps(good_meta), encoding="utf-8")
         (bundle / "LICENSE-DATA.md").write_text("tampered license\n", encoding="utf-8")
         bad_lic_proc = subprocess.run([sys.executable, "-I", "-c", verify_code], cwd=tmp_ws, capture_output=True, text=True)
         assert bad_lic_proc.returncode != 0
+
+
+def test_map_sqlite_gz_deterministic_and_decompression_parity(
+    tmp_path: Path, views: Path, reg: Registry
+) -> None:
+    papers_root = tmp_path / "papers"
+    e1 = _write_v03_entry(papers_root, "PMC0000987")
+    assert validate_entry(e1, reg=reg) == []
+
+    exp_dir = tmp_path / "export"
+    export_site_data([DISEASE], papers_root, views, exp_dir, reg=reg)
+
+    rel_a = tmp_path / "release_a"
+    rel_b = tmp_path / "release_b"
+    kw = dict(
+        papers_root=papers_root,
+        repo_root=REPO_ROOT,
+        reg=reg,
+        built_at="2026-12-20T00:00:00Z",
+        build_commit="263cf81d",
+        skip_git_history=True,
+    )
+    meta_a = build_map_sqlite_release(exp_dir, rel_a, **kw)
+    meta_b = build_map_sqlite_release(exp_dir, rel_b, **kw)
+
+    gz_a = (rel_a / MAP_SQLITE_GZ_FILENAME).read_bytes()
+    gz_b = (rel_b / MAP_SQLITE_GZ_FILENAME).read_bytes()
+    assert gz_a == gz_b
+    assert (rel_a / MAP_SQLITE_GZ_SHA256_FILENAME).read_bytes() == (
+        rel_b / MAP_SQLITE_GZ_SHA256_FILENAME
+    ).read_bytes()
+    assert gzip.decompress(gz_a) == (rel_a / MAP_SQLITE_FILENAME).read_bytes()
+    assert meta_a["gz_sha256"] == meta_b["gz_sha256"]
+    assert meta_a["gz_size_bytes"] == meta_b["gz_size_bytes"] == len(gz_a)
 
 
 def test_ci_paper_gate_step3_runs_release_builder(

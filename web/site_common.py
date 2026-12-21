@@ -116,6 +116,8 @@ LEADERBOARD_EXCLUDED_CONTRIBUTORS: frozenset[str] = _contributors_mod.LEADERBOAR
 DEFAULT_MAP_RELEASE_TAG = "map-latest"
 MAP_SQLITE_FILENAME = "a4b_map.sqlite"
 MAP_SQLITE_SHA256_FILENAME = "a4b_map.sqlite.sha256"
+MAP_SQLITE_GZ_FILENAME = "a4b_map.sqlite.gz"
+MAP_SQLITE_GZ_SHA256_FILENAME = "a4b_map.sqlite.gz.sha256"
 META_DESCRIPTION = "Send your AI agent to read biology papers and add their claims, figures, and processed data to an open knowledge map."
 OG_IMAGE_REL = "assets/og-card.png"
 CHECK_COMMAND = "a4b check-paper papers/<shard>/PMC<id>"
@@ -673,7 +675,7 @@ def _github_repo_slug(github_repo: str = DEFAULT_GITHUB_REPO) -> str:
 
 def _map_sqlite_download_url(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
     repo = _github_repo_slug(github_repo)
-    return f"https://github.com/{repo}/releases/download/{DEFAULT_MAP_RELEASE_TAG}/{MAP_SQLITE_FILENAME}"
+    return f"https://github.com/{repo}/releases/download/{DEFAULT_MAP_RELEASE_TAG}/{MAP_SQLITE_GZ_FILENAME}"
 
 
 def _public_site_url(site_url: str = DEFAULT_SITE_URL) -> str:
@@ -1282,7 +1284,11 @@ def _render_map_download_card(
     if map_release_meta is not None:
         download_url: str | None = map_release_meta["download_url"]
         sha256_url: str | None = map_release_meta["sha256_url"]
-        size_label = _human_bytes(int(map_release_meta["size_bytes"]))
+        unpacked_size_label = _human_bytes(int(map_release_meta["size_bytes"]))
+        if map_release_meta.get("gz_size_bytes") is not None:
+            size_label = f"{_human_bytes(int(map_release_meta['gz_size_bytes']))} gz ({unpacked_size_label} unpacked)"
+        else:
+            size_label = unpacked_size_label
         date_label = _format_build_date_only(str(map_release_meta["built_at"]))
         paper_count = int(map_release_meta["paper_count"])
         sha_short = str(map_release_meta["sha256"])[:12]
@@ -1290,8 +1296,8 @@ def _render_map_download_card(
     else:
         if clean_repo:
             base = f"https://github.com/{clean_repo}/releases/download/{DEFAULT_MAP_RELEASE_TAG}"
-            download_url = f"{base}/{MAP_SQLITE_FILENAME}"
-            sha256_url = f"{base}/{MAP_SQLITE_SHA256_FILENAME}"
+            download_url = f"{base}/{MAP_SQLITE_GZ_FILENAME}"
+            sha256_url = f"{base}/{MAP_SQLITE_GZ_SHA256_FILENAME}"
         else:
             download_url = None
             sha256_url = None
@@ -1302,13 +1308,16 @@ def _render_map_download_card(
         license_label = "CC BY 4.0 (see LICENSE-DATA.md)"
 
     if download_url is not None and sha256_url is not None:
-        line1 = f"curl -LO {download_url}"
+        cmd_lines = [
+            f"curl -LO {download_url}",
+            f"gunzip -f {MAP_SQLITE_GZ_FILENAME}",
+        ]
     else:
-        line1 = "a4b build-map-sqlite --export-dir export --release-dir release"
+        cmd_lines = ["a4b build-map-sqlite --export-dir export --release-dir release"]
 
     sql_example = "\n".join(
         [
-            line1,
+            *cmd_lines,
             f'sqlite3 {MAP_SQLITE_FILENAME} "SELECT node_id, label, kind, claim_count FROM nodes ORDER BY claim_count DESC LIMIT 10;"',
             f'sqlite3 {MAP_SQLITE_FILENAME} "SELECT source_id, target_id, predicate_family, paper_count FROM links ORDER BY paper_count DESC, claim_count DESC LIMIT 10;"',
         ]
@@ -1319,6 +1328,8 @@ def _render_map_download_card(
         sha256_url=sha256_url,
         sqlite_filename=MAP_SQLITE_FILENAME,
         sqlite_sha_filename=MAP_SQLITE_SHA256_FILENAME,
+        download_filename=MAP_SQLITE_GZ_FILENAME,
+        download_sha_filename=MAP_SQLITE_GZ_SHA256_FILENAME,
         size_label=size_label,
         date_label=date_label,
         paper_count=paper_count,

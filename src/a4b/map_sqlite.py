@@ -11,6 +11,7 @@ from a4b._sqlite import sqlite3
 import csv
 from datetime import datetime, timezone
 import getpass
+import gzip
 from importlib import resources
 import importlib.util
 import json
@@ -38,6 +39,8 @@ OPEN_CORE_LAYER = "open_core"
 
 MAP_SQLITE_FILENAME = "a4b_map.sqlite"
 MAP_SQLITE_SHA256_FILENAME = "a4b_map.sqlite.sha256"
+MAP_SQLITE_GZ_FILENAME = "a4b_map.sqlite.gz"
+MAP_SQLITE_GZ_SHA256_FILENAME = "a4b_map.sqlite.gz.sha256"
 MAP_RELEASE_META_FILENAME = "map_release_meta.json"
 DEFAULT_RELEASE_TAG = "map-latest"
 DEFAULT_GITHUB_REPO = "Harlan144/Agents4Bio"
@@ -1424,6 +1427,8 @@ def build_map_sqlite_release(
     rel_path.mkdir(parents=True, exist_ok=True)
     db_dest = rel_path / MAP_SQLITE_FILENAME
     sha_dest = rel_path / MAP_SQLITE_SHA256_FILENAME
+    gz_dest = rel_path / MAP_SQLITE_GZ_FILENAME
+    gz_sha_dest = rel_path / MAP_SQLITE_GZ_SHA256_FILENAME
     lic_dest = rel_path / "LICENSE-DATA.md"
     meta_dest = rel_path / MAP_RELEASE_META_FILENAME
 
@@ -1457,19 +1462,30 @@ def build_map_sqlite_release(
             conn.close()
         shutil.copyfile(tmp_db, db_dest)
 
+    with db_dest.open("rb") as src_in, gz_dest.open("wb") as raw_out:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_out, compresslevel=6, mtime=0) as gz_out:
+            shutil.copyfileobj(src_in, gz_out, length=1 << 20)
+
     sha256_hex = _sha256_file(db_dest)
     size_bytes = db_dest.stat().st_size
     sha_dest.write_text(f"{sha256_hex}  {MAP_SQLITE_FILENAME}\n", encoding="utf-8")
+    gz_sha256_hex = _sha256_file(gz_dest)
+    gz_size_bytes = gz_dest.stat().st_size
+    gz_sha_dest.write_text(f"{gz_sha256_hex}  {MAP_SQLITE_GZ_FILENAME}\n", encoding="utf-8")
     shutil.copyfile(license_src, lic_dest)
 
-    download_url = f"https://github.com/{clean_repo}/releases/download/{clean_tag}/{MAP_SQLITE_FILENAME}"
-    sha256_url = f"https://github.com/{clean_repo}/releases/download/{clean_tag}/{MAP_SQLITE_SHA256_FILENAME}"
+    download_url = f"https://github.com/{clean_repo}/releases/download/{clean_tag}/{MAP_SQLITE_GZ_FILENAME}"
+    sha256_url = f"https://github.com/{clean_repo}/releases/download/{clean_tag}/{MAP_SQLITE_GZ_SHA256_FILENAME}"
     release_meta = {
         "schema_version": MAP_SQLITE_SCHEMA_VERSION,
         "filename": MAP_SQLITE_FILENAME,
         "sha256_filename": MAP_SQLITE_SHA256_FILENAME,
         "sha256": sha256_hex,
         "size_bytes": size_bytes,
+        "gz_filename": MAP_SQLITE_GZ_FILENAME,
+        "gz_sha256_filename": MAP_SQLITE_GZ_SHA256_FILENAME,
+        "gz_sha256": gz_sha256_hex,
+        "gz_size_bytes": gz_size_bytes,
         "built_at": stamp,
         "build_commit": commit,
         "paper_count": len(paper_rows),
@@ -1493,6 +1509,8 @@ def build_map_sqlite_release(
         "release_dir": str(rel_path),
         "sqlite_path": str(db_dest),
         "sha256_path": str(sha_dest),
+        "gz_path": str(gz_dest),
+        "gz_sha256_path": str(gz_sha_dest),
         "license_path": str(lic_dest),
         "meta_path": str(meta_dest),
     }

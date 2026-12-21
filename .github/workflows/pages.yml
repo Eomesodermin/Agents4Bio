@@ -95,7 +95,7 @@ jobs:
     if: github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'
     needs: build-wheelhouse
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     permissions:
       contents: read
       pages: read
@@ -189,6 +189,8 @@ jobs:
           path: |
             _site_work/release/a4b_map.sqlite
             _site_work/release/a4b_map.sqlite.sha256
+            _site_work/release/a4b_map.sqlite.gz
+            _site_work/release/a4b_map.sqlite.gz.sha256
             _site_work/release/LICENSE-DATA.md
             _site_work/release/map_release_meta.json
           if-no-files-found: error
@@ -324,7 +326,7 @@ jobs:
     if: github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -355,31 +357,65 @@ jobs:
           RELEASE_TAG: map-latest
         run: |
           (cd _release_bundle && sha256sum -c a4b_map.sqlite.sha256)
+          (cd _release_bundle && sha256sum -c a4b_map.sqlite.gz.sha256)
           python3 -I - <<'PYEOF'
+          import gzip
           import hashlib
           import json
           from pathlib import Path
+
+          def sha256_file(path: Path) -> tuple[str, int]:
+              h = hashlib.sha256()
+              total = 0
+              with path.open("rb") as fh:
+                  while chunk := fh.read(1 << 20):
+                      h.update(chunk)
+                      total += len(chunk)
+              return h.hexdigest(), total
 
           bundle = Path("_release_bundle")
           meta = json.loads((bundle / "map_release_meta.json").read_text(encoding="utf-8"))
           sha_line = (bundle / "a4b_map.sqlite.sha256").read_text(encoding="utf-8").strip()
           expected_sha = sha_line.split()[0]
-          actual_sha = hashlib.sha256((bundle / "a4b_map.sqlite").read_bytes()).hexdigest()
+          actual_sha, actual_size = sha256_file(bundle / "a4b_map.sqlite")
           if actual_sha != expected_sha or actual_sha != meta["sha256"]:
               raise SystemExit("SHA-256 mismatch in downloaded map release bundle")
+          if actual_size != int(meta["size_bytes"]):
+              raise SystemExit("Size mismatch for a4b_map.sqlite in downloaded map release bundle")
+
+          gz_path = bundle / "a4b_map.sqlite.gz"
+          gz_sha_line = (bundle / "a4b_map.sqlite.gz.sha256").read_text(encoding="utf-8").strip()
+          expected_gz_sha = gz_sha_line.split()[0]
+          actual_gz_sha, actual_gz_size = sha256_file(gz_path)
+          if actual_gz_sha != expected_gz_sha or actual_gz_sha != meta["gz_sha256"]:
+              raise SystemExit("SHA-256 mismatch for a4b_map.sqlite.gz in downloaded map release bundle")
+          if actual_gz_size != int(meta["gz_size_bytes"]):
+              raise SystemExit("Size mismatch for a4b_map.sqlite.gz in downloaded map release bundle")
+
+          dec_h = hashlib.sha256()
+          dec_size = 0
+          with gzip.open(gz_path, "rb") as gz_in:
+              while chunk := gz_in.read(1 << 20):
+                  dec_h.update(chunk)
+                  dec_size += len(chunk)
+          if dec_h.hexdigest() != actual_sha or dec_size != actual_size:
+              raise SystemExit("Decompressed a4b_map.sqlite.gz does not match a4b_map.sqlite")
+
           if (bundle / "LICENSE-DATA.md").read_bytes() != Path("LICENSE-DATA.md").read_bytes():
               raise SystemExit("LICENSE-DATA.md mismatch in downloaded map release bundle")
 
           notes = (
-              f"Open-core compiled claims map (`a4b_map.sqlite`) built from `main`.\n\n"
+              f"Open-core compiled claims map (`a4b_map.sqlite.gz`, decompresses to `a4b_map.sqlite`) built from `main`.\n\n"
               f"- **Papers:** {int(meta['paper_count']):,}\n"
               f"- **Biological claims:** {int(meta['claim_count']):,}\n"
               f"- **Nodes:** {int(meta['node_count']):,}\n"
               f"- **Links:** {int(meta['link_count']):,}\n"
               f"- **Build commit:** `{meta['build_commit']}`\n"
               f"- **Built at:** {meta['built_at']}\n"
-              f"- **Size:** {int(meta['size_bytes']):,} bytes\n"
-              f"- **SHA-256:** `{meta['sha256']}`\n"
+              f"- **Compressed size (`a4b_map.sqlite.gz`):** {int(meta['gz_size_bytes']):,} bytes\n"
+              f"- **Compressed SHA-256:** `{meta['gz_sha256']}`\n"
+              f"- **Uncompressed size (`a4b_map.sqlite`):** {int(meta['size_bytes']):,} bytes\n"
+              f"- **Uncompressed SHA-256:** `{meta['sha256']}`\n"
               f"- **Licence:** {meta['license']}\n"
           )
           (bundle / "release_notes.md").write_text(notes, encoding="utf-8")
@@ -387,21 +423,21 @@ jobs:
           mkdir -p _rate_limit
           if gh release view "$RELEASE_TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
             remote_sha=""
-            if gh release download "$RELEASE_TAG" --repo "$GH_REPO" --pattern "a4b_map.sqlite.sha256" --dir _release_bundle/remote --clobber >/dev/null 2>&1; then
-              remote_sha=$(awk '{print $1}' _release_bundle/remote/a4b_map.sqlite.sha256 || true)
+            if gh release download "$RELEASE_TAG" --repo "$GH_REPO" --pattern "a4b_map.sqlite.gz.sha256" --dir _release_bundle/remote --clobber >/dev/null 2>&1; then
+              remote_sha=$(awk '{print $1}' _release_bundle/remote/a4b_map.sqlite.gz.sha256 || true)
             fi
-            local_sha=$(awk '{print $1}' _release_bundle/a4b_map.sqlite.sha256)
+            local_sha=$(awk '{print $1}' _release_bundle/a4b_map.sqlite.gz.sha256)
             if [ -n "$remote_sha" ] && [ "$remote_sha" = "$local_sha" ]; then
               echo "Remote $RELEASE_TAG already matches sha256 $local_sha; skipping release upload."
             else
               gh release upload "$RELEASE_TAG" \
-                _release_bundle/a4b_map.sqlite \
+                _release_bundle/a4b_map.sqlite.gz \
                 _release_bundle/LICENSE-DATA.md \
                 --repo "$GH_REPO" \
                 --clobber
               printf '1\n' >> _rate_limit/extra_writes.txt
               gh release upload "$RELEASE_TAG" \
-                _release_bundle/a4b_map.sqlite.sha256 \
+                _release_bundle/a4b_map.sqlite.gz.sha256 \
                 --repo "$GH_REPO" \
                 --clobber
               printf '1\n' >> _rate_limit/extra_writes.txt
@@ -413,7 +449,7 @@ jobs:
             fi
           else
             gh release create "$RELEASE_TAG" \
-              _release_bundle/a4b_map.sqlite \
+              _release_bundle/a4b_map.sqlite.gz \
               _release_bundle/LICENSE-DATA.md \
               --repo "$GH_REPO" \
               --target "$GITHUB_SHA_VAL" \
@@ -421,7 +457,7 @@ jobs:
               --notes-file _release_bundle/release_notes.md
             printf '1\n' >> _rate_limit/extra_writes.txt
             gh release upload "$RELEASE_TAG" \
-              _release_bundle/a4b_map.sqlite.sha256 \
+              _release_bundle/a4b_map.sqlite.gz.sha256 \
               --repo "$GH_REPO" \
               --clobber
             printf '1\n' >> _rate_limit/extra_writes.txt
@@ -454,7 +490,7 @@ jobs:
     if: github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
@@ -539,7 +575,7 @@ jobs:
     if: github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: pack-site-bundle
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:

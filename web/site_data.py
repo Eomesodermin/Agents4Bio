@@ -1600,6 +1600,13 @@ def _load_map_release_meta(path: Path) -> dict[str, Any]:
         raw_int = doc.get(int_key)
         if not isinstance(raw_int, int) or isinstance(raw_int, bool) or raw_int < 0:
             raise ValueError(f"{path.name} {int_key} must be a non-negative integer")
+    if "gz_sha256" in doc and doc["gz_sha256"] is not None:
+        if not isinstance(doc["gz_sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", doc["gz_sha256"]):
+            raise ValueError(f"{path.name} gz_sha256 must be 64 lowercase hex characters")
+    if "gz_size_bytes" in doc and doc["gz_size_bytes"] is not None:
+        raw_gz_size = doc["gz_size_bytes"]
+        if not isinstance(raw_gz_size, int) or isinstance(raw_gz_size, bool) or raw_gz_size < 0:
+            raise ValueError(f"{path.name} gz_size_bytes must be a non-negative integer")
     return {
         **doc,
         "download_url": download_url,

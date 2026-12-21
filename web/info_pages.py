@@ -46,7 +46,7 @@ DEFAULT_SITE_URL = _sc.DEFAULT_SITE_URL
 GITHUB_SPONSORS_ENABLED = _sc.GITHUB_SPONSORS_ENABLED
 GITHUB_SPONSORS_URL = _sc.GITHUB_SPONSORS_URL
 KOFI_URL = _sc.KOFI_URL
-MAP_SQLITE_FILENAME = _sc.MAP_SQLITE_FILENAME
+MAP_SQLITE_GZ_FILENAME = _sc.MAP_SQLITE_GZ_FILENAME
 _github_repo_slug = _sc._github_repo_slug
 _map_sqlite_download_url = _sc._map_sqlite_download_url
 _read_join_txt_from_docs = _sd._read_join_txt_from_docs
@@ -305,7 +305,7 @@ def _render_about_body(
         repo_url=repo_url,
         concern_url=f"{repo_url}/issues/new?template=paper-concern.yml",
         sqlite_url=_map_sqlite_download_url(github_repo=github_repo),
-        sqlite_filename=MAP_SQLITE_FILENAME,
+        sqlite_filename=MAP_SQLITE_GZ_FILENAME,
         license_data_url=f"{repo_url}/blob/main/LICENSE-DATA.md",
         sponsors_doc_url=f"{repo_url}/blob/main/docs/SPONSORS.md",
         what_you_can_ask_html=Markup(_render_what_you_can_ask_section()),

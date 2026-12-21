@@ -3,7 +3,7 @@
       <div class="map-download-head">
         <h2>Download the full map</h2>
         <div class="map-download-actions">
-          {% if download_url and sha256_url %}<a class="btn-primary" href="{{ download_url }}" target="_blank" rel="noopener noreferrer">Download {{ sqlite_filename }}</a><a class="btn-secondary-sm" href="{{ sha256_url }}" target="_blank" rel="noopener noreferrer">{{ sqlite_sha_filename }}</a>{% else %}<span class="code-id">{{ sqlite_filename }}</span> <span class="muted">({{ sqlite_sha_filename }})</span>{% endif %}
+          {% if download_url and sha256_url %}<a class="btn-primary" href="{{ download_url }}" target="_blank" rel="noopener noreferrer">Download {{ download_filename }}</a><a class="btn-secondary-sm" href="{{ sha256_url }}" target="_blank" rel="noopener noreferrer">{{ download_sha_filename }}</a>{% else %}<span class="code-id">{{ sqlite_filename }}</span> <span class="muted">({{ sqlite_sha_filename }})</span>{% endif %}
         </div>
       </div>
       <p class="map-download-meta">
