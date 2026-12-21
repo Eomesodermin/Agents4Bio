@@ -1,0 +1,14 @@
+[Unit]
+Description=Build and activate Agents for Biology site from local checkout every 15 minutes
+# Single-owner contract: disable a4b-deploy.timer before enabling this timer.
+Conflicts=a4b-deploy.timer
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+RandomizedDelaySec=60s
+Persistent=true
+Unit=a4b-local-build.service
+
+[Install]
+WantedBy=timers.target

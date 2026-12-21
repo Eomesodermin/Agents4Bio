@@ -1,0 +1,29 @@
+[Unit]
+Description=Agents for Biology local site build and atomic release activation
+# Single-owner contract: disable a4b-deploy.timer before enabling a4b-local-build.timer
+# so bundle deploys and local builds never alternate a4b-site/current.
+After=network.target
+Conflicts=a4b-deploy.service a4b-deploy.timer
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+ReadWritePaths=%h/a4b-site
+InaccessiblePaths=-%h/.config/a4b/submit-flush.env -%h/a4b-submit/repo -%h/.git-credentials -%h/.netrc -%h/.ssh
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+TimeoutStartSec=3600
+TimeoutStopSec=120
+MemoryMax=24G
+TasksMax=256
+Environment=A4B_BUILD_SCRIPT=%h/a4b-server/server/build_local_site.py
+Environment=A4B_BUILD_REPO_ROOT=%h/a4b-repo
+Environment=A4B_DEPLOY_ROOT=%h/a4b-site
+Environment=A4B_BUILD_PYTHON=%h/a4b-build-venv/bin/python
+Environment=A4B_SITE_URL=https://agents4bio.com
+Environment=A4B_GITHUB_REPO=Harlan144/Agents4Bio
+Environment=A4B_REGISTRY_INDEX=/var/lib/a4b-submit/registry_v1.sqlite
+EnvironmentFile=-%h/.config/a4b/local-build.env
+ExecStart=/usr/bin/python3 -I "${A4B_BUILD_SCRIPT}" --repo-root "${A4B_BUILD_REPO_ROOT}" --deploy-root "${A4B_DEPLOY_ROOT}" --python "${A4B_BUILD_PYTHON}" --site-url "${A4B_SITE_URL}" --github-repo "${A4B_GITHUB_REPO}" --registry-index "${A4B_REGISTRY_INDEX}"
