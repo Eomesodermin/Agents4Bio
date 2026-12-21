@@ -237,6 +237,83 @@ def _compile_pair(
 # ---------------------------------------------------------------- 1. Real-corpus parity sanity & invented structural pairs (F7)
 
 
+def _promotable_claims_for_link(lk: dict[str, Any], by_cid: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    is_conceptual = lk.get("is_conceptual") is True
+    out: list[dict[str, Any]] = []
+    for paper in lk["papers"]:
+        for cl in paper["claims"]:
+            row = by_cid[cl["claim_id"]]
+            if row.get("claim_type") == "open_question":
+                continue
+            if row.get("paper_retracted") or row.get("verification_status") == "disputed":
+                continue
+            if is_conceptual and row.get("claim_type") not in ("quantitative_result", "qualitative_result"):
+                continue
+            out.append(row)
+    return out
+
+
+def _assert_link_matches_claim_equivalence(
+    lk: dict[str, Any],
+    by_cid: dict[str, dict[str, Any]],
+    reg: Registry,
+) -> None:
+    lk_cids = [cl["claim_id"] for p in lk["papers"] for cl in p["claims"]]
+    assert len(lk_cids) >= 2
+    anchor = by_cid[lk_cids[0]]
+    assert claims_equivalent(anchor, by_cid[lk_cids[1]], reg=reg, repo_root=REPO_ROOT) is True
+    for other_cid in lk_cids[1:]:
+        ev = explain_claim_equivalence(anchor, by_cid[other_cid], reg=reg, repo_root=REPO_ROOT)
+        assert ev["equivalent"] is True
+        assert ev["link_key_a"] == lk["key"]
+        assert ev["link_key_b"] == lk["key"]
+
+    promotable = _promotable_claims_for_link(lk, by_cid)
+    reps: list[dict[str, Any]] = []
+    seen_sigs: set[tuple[str, bool, frozenset[str], frozenset[str], str]] = set()
+    for row in promotable:
+        raw_ds = row.get("dataset_ids")
+        raw_nds = row.get("named_dataset_ids")
+        raw_eds = row.get("entry_dataset_ids")
+        ds_list = json.loads(raw_ds) if isinstance(raw_ds, str) else raw_ds
+        nds_list = (
+            json.loads(raw_nds)
+            if isinstance(raw_nds, str)
+            else (raw_nds if raw_nds is not None else (ds_list or []))
+        )
+        eds_list = json.loads(raw_eds) if isinstance(raw_eds, str) else (raw_eds or [])
+        sig = (
+            str(row["paper_id"]),
+            ds_list is not None,
+            frozenset(str(d).casefold() for d in nds_list),
+            frozenset(str(d).casefold() for d in eds_list),
+            str(row["direction"]),
+        )
+        if sig not in seen_sigs:
+            seen_sigs.add(sig)
+            reps.append(row)
+
+    found_edge_pair = False
+    for i in range(len(reps)):
+        for j in range(i + 1, len(reps)):
+            if reps[i]["paper_id"] == reps[j]["paper_id"]:
+                continue
+            ev = explain_claim_equivalence(reps[i], reps[j], reg=reg, repo_root=REPO_ROOT)
+            assert ev["equivalent"] is True
+            assert ev["link_key_a"] == lk["key"]
+            assert ev["link_key_b"] == lk["key"]
+            if ev["projected_status"] == "edge":
+                found_edge_pair = True
+                break
+        if found_edge_pair:
+            break
+
+    expected_status = "edge" if found_edge_pair else "claim"
+    assert expected_status == lk["status"], (
+        f"link {lk['key']!r}: claims_map status={lk['status']!r}, pairwise projected={expected_status!r}"
+    )
+
+
 def test_real_corpus_claims_map_links_agree_with_claim_equivalence(
     reg: Registry,
     corpus_data: dict[str, Any],
@@ -249,13 +326,87 @@ def test_real_corpus_claims_map_links_agree_with_claim_equivalence(
     ]
     assert multi_links
     for lk in multi_links:
-        lk_cids = [cl["claim_id"] for p in lk["papers"] for cl in p["claims"]]
-        ev = explain_claim_equivalence(by_cid[lk_cids[0]], by_cid[lk_cids[1]], reg=reg, repo_root=REPO_ROOT)
-        assert ev["equivalent"] is True
-        assert claims_equivalent(by_cid[lk_cids[0]], by_cid[lk_cids[1]], reg=reg, repo_root=REPO_ROOT) is True
-        assert ev["link_key_a"] == lk["key"]
-        assert ev["link_key_b"] == lk["key"]
-        assert ev["projected_status"] == lk["status"]
+        _assert_link_matches_claim_equivalence(lk, by_cid, reg)
+
+
+def test_claims_map_link_equivalence_with_multi_claim_first_paper(
+    tmp_path: Path,
+    reg: Registry,
+) -> None:
+    gene_a = {"kind": "gene", "id": SYNTH_GENE_A, "label": "SYNTH_GENE_A"}
+    disease_a = {"kind": "disease", "id": SYNTH_DISEASE, "label": "synthetic fixture condition A"}
+    comp = {"type": "two_group", "comparator": {"label": "healthy donors"}}
+    ctx = [_ctx("ctx1", disease_state=disease_a)]
+
+    # Paper 0 has 2 claims and Paper 1 has 1 claim on the same edge link: naive [0],[1] hits same_paper.
+    root_a = tmp_path / "multi_first" / "papers"
+    _write_v04_paper(
+        root_a,
+        paper_id="PMC9902001",
+        contexts=ctx,
+        experiments=[_exp("e1", dataset_id="GSE52001"), _exp("e2", dataset_id="GSE52002")],
+        claims=[
+            _claim("c1", gene_a, "differs_between", disease_a, "increase", backed_by=["e1"], comparison=comp),
+            _claim("c2", gene_a, "differs_between", disease_a, "increase", backed_by=["e2"], comparison=comp),
+        ],
+    )
+    _write_v04_paper(
+        root_a,
+        paper_id="PMC9902002",
+        contexts=ctx,
+        experiments=[_exp("e1", dataset_id="GSE52003")],
+        claims=[_claim("c1", gene_a, "differs_between", disease_a, "increase", backed_by=["e1"], comparison=comp)],
+    )
+    for pid in ("PMC9902001", "PMC9902002"):
+        assert validate_entry(root_a / pid[:7] / pid, REPO_ROOT, reg=reg) == []
+    rows_a, years_a, left_a = claims_map_input(root_a, reg)
+    cm_a = claims_map(rows_a, years_a, left_a, reg)
+    by_cid_a = {r["claim_id"]: r for r in rows_a}
+    assert len(cm_a["links"]) == 1
+    lk_a = cm_a["links"][0]
+    assert lk_a["status"] == "edge"
+    assert len(lk_a["papers"][0]["claims"]) == 2
+    assert len(lk_a["papers"][1]["claims"]) == 1
+    naive_a = explain_claim_equivalence(
+        by_cid_a["PMC9902001.c1"], by_cid_a["PMC9902001.c2"], reg=reg, repo_root=REPO_ROOT
+    )
+    assert naive_a["same_paper"] is True
+    assert naive_a["projected_status"] == "claim"
+    _assert_link_matches_claim_equivalence(lk_a, by_cid_a, reg)
+
+    # First cross-paper pair disagrees in direction while the second cross-paper pair agrees and promotes to edge.
+    root_b = tmp_path / "cross_order" / "papers"
+    _write_v04_paper(
+        root_b,
+        paper_id="PMC9902003",
+        contexts=ctx,
+        experiments=[_exp("e1", dataset_id="GSE52004"), _exp("e2", dataset_id="GSE52005")],
+        claims=[
+            _claim("c1", gene_a, "differs_between", disease_a, "decrease", backed_by=["e1"], comparison=comp),
+            _claim("c2", gene_a, "differs_between", disease_a, "increase", backed_by=["e2"], comparison=comp),
+        ],
+    )
+    _write_v04_paper(
+        root_b,
+        paper_id="PMC9902004",
+        contexts=ctx,
+        experiments=[_exp("e1", dataset_id="GSE52006")],
+        claims=[_claim("c1", gene_a, "differs_between", disease_a, "increase", backed_by=["e1"], comparison=comp)],
+    )
+    for pid in ("PMC9902003", "PMC9902004"):
+        assert validate_entry(root_b / pid[:7] / pid, REPO_ROOT, reg=reg) == []
+    rows_b, years_b, left_b = claims_map_input(root_b, reg)
+    cm_b = claims_map(rows_b, years_b, left_b, reg)
+    by_cid_b = {r["claim_id"]: r for r in rows_b}
+    assert len(cm_b["links"]) == 1
+    lk_b = cm_b["links"][0]
+    assert lk_b["status"] == "edge"
+    first_cross = explain_claim_equivalence(
+        by_cid_b["PMC9902003.c1"], by_cid_b["PMC9902004.c1"], reg=reg, repo_root=REPO_ROOT
+    )
+    assert first_cross["same_paper"] is False
+    assert first_cross["projected_status"] == "claim"
+    _assert_link_matches_claim_equivalence(lk_b, by_cid_b, reg)
 
 
 def test_invented_near_misses_modalities_forms_adjustments_and_aliases(

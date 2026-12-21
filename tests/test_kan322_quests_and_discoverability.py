@@ -16,7 +16,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from a4b.quests import load_quests, summarize_quests  # noqa: E402
+from a4b.quests import load_quest_completions, load_quests, summarize_quests  # noqa: E402
 from a4b.registry import Registry  # noqa: E402
 from a4b.site import export_site_data  # noqa: E402
 from conftest import write_paper_entry  # noqa: E402
@@ -47,6 +47,7 @@ def _summarize_and_validate_quests(
         for pid in sorted(paper_ids)
     }
     summary = summarize_quests(loaded, papers_by_id=papers_by_id)
+    frozen_ledger = load_quest_completions()
     validated = web_build._validate_quests_doc(summary, REPO_ROOT, label)
     schema_raw = json.loads(SITE_SCHEMA.read_text(encoding="utf-8"))
     sub = {
@@ -67,7 +68,9 @@ def _summarize_and_validate_quests(
         assert row["total"] == quest["goal_count"]
         assert row["completed"] == expected_completed
         assert row["pct"] == round(100.0 * expected_completed / quest["goal_count"], 1)
-        assert row["status"] == ("completed" if len(overlap) >= quest["goal_count"] else "active")
+        expected_status = "completed" if (quest["status"] == "completed" or slug in frozen_ledger) else "active"
+        assert row["manifest_status"] == quest["status"]
+        assert row["status"] == expected_status
         assert sum(1 for target in row["targets"] if target["status"] == "entered") == len(overlap)
         assert sum(1 for target in row["targets"] if target["status"] == "open") == remaining
     return validated

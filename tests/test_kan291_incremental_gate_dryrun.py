@@ -569,6 +569,12 @@ def test_incremental_gate_verdicts_match_full_dryrun_on_all_committed_papers(
     shutil.copy2(REPO_ROOT / "LICENSE-DATA.md", repo / "LICENSE-DATA.md")
     (repo / "registry").mkdir(parents=True, exist_ok=True)
     shutil.copy2(REPO_ROOT / "registry" / "seed_terms.yaml", repo / "registry" / "seed_terms.yaml")
+    # Provide non-shallow git history for copied papers so summarize_quests can derive at-goal completion snapshots.
+    _git(repo, "init", "-q", "-b", "main")
+    _git(repo, "config", "user.name", "Test Bot")
+    _git(repo, "config", "user.email", "user@example.org")
+    _git(repo, "add", "papers")
+    _git(repo, "commit", "-qm", "Seed committed papers")
 
     views_dir = tmp_path / "views"
     materialize_open_core_views(
