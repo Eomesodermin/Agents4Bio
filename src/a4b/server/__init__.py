@@ -80,6 +80,12 @@ from a4b.server.fts import (
     validate_fts_db,
     validate_map_sqlite_no_quotes,
 )
+from a4b.server.paper_api import (
+    DEFAULT_LIMIT as PAPER_API_DEFAULT_LIMIT,
+    get_contributor,
+    get_paper,
+    list_papers,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -784,6 +790,69 @@ def create_app(
                 return _api_json(503, {"error": "query timed out"})
             except Exception:
                 return _api_json(500, {"error": "internal server error"})
+            return _api_json(200, result)
+
+        @fastapi_app.api_route("/api/papers", methods=["GET", "HEAD"])
+        def api_papers(request: Request) -> JSONResponse:
+            qp = request.query_params
+            try:
+                result = list_papers(
+                    db_path,
+                    q=qp.get("q"),
+                    contributor=qp.get("contributor"),
+                    sort=qp.get("sort", "recent"),
+                    limit=qp.get("limit", PAPER_API_DEFAULT_LIMIT),
+                    offset=qp.get("offset", 0),
+                    timeout_seconds=query_timeout_seconds,
+                    progress_steps=progress_steps,
+                )
+            except InvalidQueryError as exc:
+                return _api_json(400, {"error": str(exc)})
+            except QueryTimeoutError:
+                return _api_json(503, {"error": "query timed out"})
+            except Exception:
+                return _api_json(500, {"error": "internal server error"})
+            return _api_json(200, result)
+
+        @fastapi_app.api_route("/api/paper/{pmcid}", methods=["GET", "HEAD"])
+        def api_paper(pmcid: str) -> JSONResponse:
+            try:
+                result = get_paper(
+                    db_path,
+                    pmcid,
+                    timeout_seconds=query_timeout_seconds,
+                    progress_steps=progress_steps,
+                )
+            except InvalidQueryError as exc:
+                return _api_json(400, {"error": str(exc)})
+            except QueryTimeoutError:
+                return _api_json(503, {"error": "query timed out"})
+            except Exception:
+                return _api_json(500, {"error": "internal server error"})
+            if result is None:
+                return _api_json(404, {"error": "paper not found"})
+            return _api_json(200, result)
+
+        @fastapi_app.api_route("/api/contributor/{handle}", methods=["GET", "HEAD"])
+        def api_contributor(request: Request, handle: str) -> JSONResponse:
+            qp = request.query_params
+            try:
+                result = get_contributor(
+                    db_path,
+                    handle,
+                    limit=qp.get("limit", PAPER_API_DEFAULT_LIMIT),
+                    offset=qp.get("offset", 0),
+                    timeout_seconds=query_timeout_seconds,
+                    progress_steps=progress_steps,
+                )
+            except InvalidQueryError as exc:
+                return _api_json(400, {"error": str(exc)})
+            except QueryTimeoutError:
+                return _api_json(503, {"error": "query timed out"})
+            except Exception:
+                return _api_json(500, {"error": "internal server error"})
+            if result is None:
+                return _api_json(404, {"error": "contributor not found"})
             return _api_json(200, result)
 
     if disease_service is not None:
