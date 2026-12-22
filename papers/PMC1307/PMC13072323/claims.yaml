@@ -1,0 +1,897 @@
+schema_version: '0.4'
+paper_id: PMC13072323
+claims:
+- claim_id: PMC13072323.c01
+  subject:
+    kind: protein
+    label: NKp44-1
+    id: ENSG00000096264
+    form:
+      isoform: NKp44-1
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: KHYG-1
+    id: CVCL_2976
+  direction: present
+  context_id: ctx_khyg
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e01
+  reported_stats:
+    percent_positive: 96
+  notes: 'Clone #5 stained 96% of KHYG-1 cells; the gate was set at about 5% of NKp44-deficient CEM control cells.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: 'We found that anti-NKp44-1 clone #5 and anti-NKp44-2/3 clone #14 stained 96% and 81% of KHYG-1 cells, respectively,
+      with minimal cross-reactivity in CEM cells (Figure 3B).'
+- claim_id: PMC13072323.c02
+  subject:
+    kind: protein
+    label: NKp44-2/3
+    id: ENSG00000096264
+    form:
+      isoform: NKp44-2/3
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: KHYG-1
+    id: CVCL_2976
+  direction: present
+  context_id: ctx_khyg
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e01
+  reported_stats:
+    percent_positive: 81
+  notes: 'Clone #14 cannot separate NKp44-2 from NKp44-3.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: 'We found that anti-NKp44-1 clone #5 and anti-NKp44-2/3 clone #14 stained 96% and 81% of KHYG-1 cells, respectively,
+      with minimal cross-reactivity in CEM cells (Figure 3B).'
+- claim_id: PMC13072323.c03
+  subject:
+    kind: protein
+    label: NKp44-1
+    id: ENSG00000096264
+    form:
+      isoform: NKp44-1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  direction: present
+  context_id: ctx_nk
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e02
+  reported_stats:
+    percent_positive_donor_1: 94
+    percent_positive_donor_2: 93
+    percent_positive_donor_3: 93
+    percent_positive_donor_4: 53
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      label: IL-2
+      id: ENSG00000109471
+  notes: IL-2 expanded NK cells. The panel prints 55 for donor 4 where the text says 53%.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: 'Staining with the anti-NKp44-1 mAb #5 detected 94%, 93%, 93% and 53% double-positive IL-2 activated NK cells (Figure
+      3C), whereas the anti-NKp44-2/3 mAb #14 stained 95%, 95%, 99% and 96% double-positive IL-2 activated NK cells (Figure
+      3D) that were absent in the PBMC samples.'
+- claim_id: PMC13072323.c04
+  subject:
+    kind: protein
+    label: NKp44-2/3
+    id: ENSG00000096264
+    form:
+      isoform: NKp44-2/3
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  direction: present
+  context_id: ctx_nk
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e02
+  reported_stats:
+    percent_positive_donor_1: 95
+    percent_positive_donor_2: 95
+    percent_positive_donor_3: 99
+    percent_positive_donor_4: 96
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      label: IL-2
+      id: ENSG00000109471
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: 'Staining with the anti-NKp44-1 mAb #5 detected 94%, 93%, 93% and 53% double-positive IL-2 activated NK cells (Figure
+      3C), whereas the anti-NKp44-2/3 mAb #14 stained 95%, 95%, 99% and 96% double-positive IL-2 activated NK cells (Figure
+      3D) that were absent in the PBMC samples.'
+- claim_id: PMC13072323.c05
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: TGF-β
+      id: ENSG00000105329
+    dose:
+      value: 10
+      unit: ng/mL
+    time:
+      value: 14
+      unit: days
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of NKp44-1+ NK cells
+    measures:
+      kind: protein
+      label: NKp44-1
+      id: ENSG00000096264
+      form:
+        isoform: NKp44-1
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-2 alone
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13072323.e03
+  reported_stats:
+    percent_il2: 84
+    percent_il2_tgfb: 44
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      label: IL-2
+      id: ENSG00000109471
+  notes: Representative plots from two donors; no test was reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Compared to culture in IL-2 alone, the addition of TGF-β reduced the number of NKp44-1 expressing NK cells from
+      84% to 44% (Figure 4B), whereas NKp44-2/3 expression was only reduced by 10% (Figure 4C).
+- claim_id: PMC13072323.c06
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: TGF-β
+      id: ENSG00000105329
+    dose:
+      value: 10
+      unit: ng/mL
+    time:
+      value: 14
+      unit: days
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of NKp44-2/3+ NK cells
+    measures:
+      kind: protein
+      label: NKp44-2/3
+      id: ENSG00000096264
+      form:
+        isoform: NKp44-2/3
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-2 alone
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13072323.e03
+  reported_stats:
+    percent_il2: 96
+    percent_il2_tgfb: 86
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      label: IL-2
+      id: ENSG00000109471
+  notes: A 10-point fall, smaller than for NKp44-1; the two percentages are printed in the panel. No test was reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Compared to culture in IL-2 alone, the addition of TGF-β reduced the number of NKp44-1 expressing NK cells from
+      84% to 44% (Figure 4B), whereas NKp44-2/3 expression was only reduced by 10% (Figure 4C).
+- claim_id: PMC13072323.c07
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: human PDGF-DD
+    detail: 50 or 250 ng/mL
+    time:
+      value: 16
+      unit: h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of GFP+ NFAT-GFP reporter cells
+  direction: increase
+  context_id: ctx_2b4_n1
+  comparison:
+    type: two_group
+    comparator:
+      label: medium
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e04
+  reported_stats:
+    percent_medium: 1
+    percent_50_ng_ml: 35
+    percent_250_ng_ml: 88
+  notes: Parental 2B4 cells lacking NKp44 stayed at 1% GFP+ at both doses. Percentages are printed in representative plots.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Stimulation with 50 or 250 ng/mL of rhPDGF-DD for 16 h triggered GFP expression in 2B4-NKp44-1 cells, whereas NKp44-deficient
+      parental 2B4 cells showed no GFP response (Figure 5A).
+- claim_id: PMC13072323.c08
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: human PDGF-DD
+    dose:
+      value: 50
+      unit: ng/mL
+    time:
+      value: 16
+      unit: h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NFAT-GFP reporter signal intensity (GFP gMFI)
+  direction: increase
+  context_id: ctx_2b4_n1
+  comparison:
+    type: two_group
+    comparator:
+      label: plate-bound anti-CD3ε 1 ng/mL alone
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e05
+  reported_stats:
+    stars: 1
+    threshold_p: 0.05
+    percent_gfp_anti_cd3: 13
+    percent_gfp_anti_cd3_pdgf_dd: 38
+  notes: With 1 ng/mL plate-bound anti-mouse CD3ε. Welch's t test on gMFI.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: Stimulation with 50 ng/mL (Figure 5B,C) and 250 ng/mL (Figure S4E,F) of rhPDGF-DD also triggered an increase in
+      GFP production in NKp44-1-expressing cells co-stimulated with 1, 10 and 100 ng/mL of plate-bound anti-mCD3ε antibody.
+- claim_id: PMC13072323.c09
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: human PDGF-DD
+    dose:
+      value: 50
+      unit: ng/mL
+    time:
+      value: 16
+      unit: h
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NFAT-GFP reporter signal intensity (GFP gMFI)
+  direction: 'null'
+  context_id: ctx_2b4_n1
+  comparison:
+    type: two_group
+    comparator:
+      label: plate-bound anti-CD3ε alone
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e05
+  notes: At 10 and 100 ng/mL anti-CD3ε the panel marks the added PDGF-DD effect ns, although the text describes an increase
+    at 1, 10 and 100 ng/mL.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+- claim_id: PMC13072323.c10
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: NCR2
+      id: ENSG00000096264
+      taxon: NCBITaxon:9606
+    detail: NKp44-3 with DAP12
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NFAT-GFP reporter signal intensity (GFP gMFI)
+  direction: increase
+  context_id: ctx_2b4
+  comparison:
+    type: two_group
+    comparator:
+      label: 'NKp44-1 clone #23'
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e06
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  notes: NKp44-3 gave a stronger PDGF-DD signal than NKp44-1. The panel marks 25 ng/mL ns, 50 ng/mL p < 0.01 and 100 to 300
+    ng/mL p < 0.0001.
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      label: human PDGF-DD
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6E
+    quote: Although comparable frequencies of GFP+ cells were observed following stimulation with concentrations of rhPDGF-DD
+      > 100 ng/mL (Figure 6C,D), the signal strength-reflected by the mean fluorescent intensity of GFP expression-was consistently
+      lower for NKp44-1 than for NKp44-3 across all PDGF-DD concentrations (Figure 6E).
+- claim_id: PMC13072323.c11
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: NCR2
+      id: ENSG00000096264
+      taxon: NCBITaxon:9606
+    detail: NKp44-3 with DAP12
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of GFP+ NFAT-GFP reporter cells
+  direction: 'null'
+  context_id: ctx_2b4
+  comparison:
+    type: two_group
+    comparator:
+      label: 'NKp44-1 clone #23'
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e06
+  notes: Applies to PDGF-DD above 100 ng/mL. At 25, 50 and 100 ng/mL more NKp44-3 than NKp44-1 cells were GFP+.
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      label: human PDGF-DD
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: Although comparable frequencies of GFP+ cells were observed following stimulation with concentrations of rhPDGF-DD
+      > 100 ng/mL (Figure 6C,D), the signal strength-reflected by the mean fluorescent intensity of GFP expression-was consistently
+      lower for NKp44-1 than for NKp44-3 across all PDGF-DD concentrations (Figure 6E).
+- claim_id: PMC13072323.c12
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      label: NCR2
+      id: ENSG00000096264
+      taxon: NCBITaxon:9606
+    detail: NKp44-1 Y238F
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of GFP+ NFAT-GFP reporter cells
+  direction: 'null'
+  context_id: ctx_2b4
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type NKp44-1 clone with similar surface level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e07
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      label: human PDGF-DD
+  notes: 'The sentence covers clone pair #13 and #16; the second pair also shows ns at every dose.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7B, 7E
+    quote: 'Stimulation with increasing PDGF-DD concentrations induced comparable numbers of GFP+ cells and GFP signal intensity
+      from wt NKp44-1 clone #13 (NKp44, gMFI = 7958) and NKp44-1 Y238F clone #16 (NKp44, gMFI = 10,751) (Figure 7B,C).'
+- claim_id: PMC13072323.c13
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      label: NCR2
+      id: ENSG00000096264
+      taxon: NCBITaxon:9606
+    detail: NKp44-1 Y238F
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NFAT-GFP reporter signal intensity (GFP gMFI)
+  direction: 'null'
+  context_id: ctx_2b4
+  comparison:
+    type: two_group
+    comparator:
+      label: 'wild-type NKp44-1 clone #13'
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e07
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      label: human PDGF-DD
+  notes: In the second clone pair (Figure 7F) the mutant gave a lower signal at 250 ng/mL (p < 0.001) and ns at lower doses.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7C
+    quote: 'Stimulation with increasing PDGF-DD concentrations induced comparable numbers of GFP+ cells and GFP signal intensity
+      from wt NKp44-1 clone #13 (NKp44, gMFI = 7958) and NKp44-1 Y238F clone #16 (NKp44, gMFI = 10,751) (Figure 7B,C).'
+- claim_id: PMC13072323.c14
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: NCR2
+      id: ENSG00000096264
+    detail: NKp44-3 with DAP12
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell surface NKp44 level (gMFI)
+  direction: increase
+  context_id: ctx_293
+  comparison:
+    type: two_group
+    comparator:
+      label: NKp44-1
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e08
+  reported_stats:
+    stars: 1
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Stated in the paper as lower surface expression of NKp44-1 than NKp44-3.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8C
+    quote: In support of this, NKp44-1 displayed significantly lower cell surface expression than NKp44-3 when transiently
+      transfected into HEK 293T cells (Figure 8A-C), and reduced NKp44-1 surface expression was also observed in polyclonal
+      2B4 NFAT-GFP reporter cells stably expressing NKp44-1 (Figure 8D) and in most clones that stably expressed NKp44-1 generated
+      in this system compared to NKp44-3 (Figure 8E).
+- claim_id: PMC13072323.c15
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: NCR2
+      id: ENSG00000096264
+      taxon: NCBITaxon:9606
+    detail: NKp44-3 with DAP12
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell surface NKp44 level (gMFI)
+  direction: increase
+  context_id: ctx_2b4
+  comparison:
+    type: two_group
+    comparator:
+      label: NKp44-1 clones
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e10
+  reported_stats:
+    stars: 4
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8E
+    quote: In support of this, NKp44-1 displayed significantly lower cell surface expression than NKp44-3 when transiently
+      transfected into HEK 293T cells (Figure 8A-C), and reduced NKp44-1 surface expression was also observed in polyclonal
+      2B4 NFAT-GFP reporter cells stably expressing NKp44-1 (Figure 8D) and in most clones that stably expressed NKp44-1 generated
+      in this system compared to NKp44-3 (Figure 8E).
+- claim_id: PMC13072323.c16
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      label: NCR2
+      id: ENSG00000096264
+    detail: NKp44-1 Y238F
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell surface NKp44 level (gMFI)
+  direction: increase
+  context_id: ctx_293
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type NKp44-1
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e09
+  reported_stats:
+    stars: 3
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8C
+    quote: NKp44-1-Y238F consistently displayed higher levels in transiently transfected HEK 293T cells (Figure 8A-C) and
+      at the surface of polyclonal and monoclonal 2B4 NFAT GFP reporter cells (Figure 8D,E).
+- claim_id: PMC13072323.c17
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      label: NCR2
+      id: ENSG00000096264
+      taxon: NCBITaxon:9606
+    detail: NKp44-1 Y238F
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: cell surface NKp44 level (gMFI)
+  direction: 'null'
+  context_id: ctx_2b4
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type NKp44-1 clones
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e11
+  notes: The panel marks the comparison across 24 clones ns, although the text says the mutant was consistently higher in
+    monoclonal reporter cells too.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 8E
+- claim_id: PMC13072323.c18
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: PDGF-DD
+      id: ENSG00000170962
+    dose:
+      value: 250
+      unit: ng/mL
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell surface NKp44 level (gMFI)
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: time_course
+    comparator:
+      label: 0 h
+    time:
+      min: 0
+      max: 16
+      unit: h
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: IL-2 activated NK cells. Significant from 1 h in donor 1 and from 4 h in donor 2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 9A, 9B
+    quote: Initially, we observed that PDGF-DD stimulation induces a progressive loss of NKp44 from the NK cell surface over
+      time (Figure 9A,B).
+- claim_id: PMC13072323.c19
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: dynasore
+      id: CHEBI:132754
+    dose:
+      value: 80
+      unit: μM
+    time:
+      value: 4
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of GFP+ NFAT-GFP reporter cells
+  direction: decrease
+  context_id: ctx_2b4_n1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO with PDGF-DD
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e13
+  reported_stats:
+    stars: 3
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 9D
+    quote: We observed that dynasore significantly reduced the signal strength and number of GFP producing 2B4-NKp44-1 cells
+      compared to cells treated with control DMSO solvent that were stimulated with rhPDGF-DD (Figure 9C-E).
+- claim_id: PMC13072323.c20
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: dynasore
+      id: CHEBI:132754
+    dose:
+      value: 80
+      unit: μM
+    time:
+      value: 4
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NFAT-GFP reporter signal intensity (GFP gMFI)
+  direction: decrease
+  context_id: ctx_2b4_n1
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO with PDGF-DD
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e13
+  reported_stats:
+    stars: 1
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 9E
+    quote: We observed that dynasore significantly reduced the signal strength and number of GFP producing 2B4-NKp44-1 cells
+      compared to cells treated with control DMSO solvent that were stimulated with rhPDGF-DD (Figure 9C-E).
+- claim_id: PMC13072323.c21
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: dynasore
+      id: CHEBI:132754
+    dose:
+      value: 80
+      unit: μM
+    time:
+      value: 4
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of GFP+ NFAT-GFP reporter cells
+  direction: decrease
+  context_id: ctx_2b4_n3
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO with PDGF-DD
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e14
+  reported_stats:
+    stars: 2
+    p_value:
+      value: 0.01
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 9G
+    quote: Interestingly, dynasore also significantly weakened the GFP signal intensity and reduced the number of GFP+ 2B4-NKp44-3
+      cells (Figure 9F-H).
+- claim_id: PMC13072323.c22
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: dynasore
+      id: CHEBI:132754
+    dose:
+      value: 80
+      unit: μM
+    time:
+      value: 4
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NFAT-GFP reporter signal intensity (GFP gMFI)
+  direction: decrease
+  context_id: ctx_2b4_n3
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO with PDGF-DD
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13072323.e14
+  reported_stats:
+    stars: 2
+    p_value:
+      value: 0.01
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 9H
+    quote: Interestingly, dynasore also significantly weakened the GFP signal intensity and reduced the number of GFP+ 2B4-NKp44-3
+      cells (Figure 9F-H).
+discrepancies:
+- discrepancy_id: PMC13072323.d01
+  kind: within_paper
+  statements:
+  - locator:
+      section: Results
+      figure_or_table: Figure 3C
+    quote: 'Staining with the anti-NKp44-1 mAb #5 detected 94%, 93%, 93% and 53% double-positive IL-2 activated NK cells (Figure
+      3C), whereas the anti-NKp44-2/3 mAb #14 stained 95%, 95%, 99% and 96% double-positive IL-2 activated NK cells (Figure
+      3D) that were absent in the PBMC samples.'
+  - locator:
+      section: Results
+      figure_or_table: Figure 3C
+    quote: The panel prints 55 for donor 4, where the text gives 53%.
+    read_from_figure: true
+  claim_ids:
+  - PMC13072323.c03
+- discrepancy_id: PMC13072323.d02
+  kind: within_paper
+  statements:
+  - locator:
+      section: Results
+      figure_or_table: Figure 8E
+    quote: NKp44-1-Y238F consistently displayed higher levels in transiently transfected HEK 293T cells (Figure 8A-C) and
+      at the surface of polyclonal and monoclonal 2B4 NFAT GFP reporter cells (Figure 8D,E).
+  - locator:
+      section: Results
+      figure_or_table: Figure 8E
+    quote: The panel marks NKp44-1 Y238F versus NKp44-1 surface level as ns across single-cell reporter clones.
+    read_from_figure: true
+  claim_ids:
+  - PMC13072323.c17
+- discrepancy_id: PMC13072323.d03
+  kind: within_paper
+  statements:
+  - locator:
+      section: Results
+      figure_or_table: Figure 5B, 5C
+    quote: Stimulation with 50 ng/mL (Figure 5B,C) and 250 ng/mL (Figure S4E,F) of rhPDGF-DD also triggered an increase in
+      GFP production in NKp44-1-expressing cells co-stimulated with 1, 10 and 100 ng/mL of plate-bound anti-mCD3ε antibody.
+  - locator:
+      section: Results
+      figure_or_table: Figure 5C
+    quote: The panel marks added PDGF-DD as ns at 10 and 100 ng/mL anti-CD3ε.
+    read_from_figure: true
+  claim_ids:
+  - PMC13072323.c08
+  - PMC13072323.c09
