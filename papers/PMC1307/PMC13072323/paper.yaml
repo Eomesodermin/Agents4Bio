@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13072323"
+kind: research
+pmid: "41976321"
+pmcid: "PMC13072323"
+doi: "10.3390/cancers18071099"
+title: "The NKp44-1 Isoform Is an Activating Receptor for PDGF-DD Expressed on Natural Killer Cells"
+year: 2026
+journal: "Cancers"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "claude"
