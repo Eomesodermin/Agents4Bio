@@ -778,9 +778,9 @@ def test_data_yaml_requires_scored_claims_and_claim_evidence_backing(
 
     for backed_user in ("fake-backed-data", "fake-unqual-data"):
         assert by_row[backed_user]["data_yamls"] == 1
-        assert by_row[backed_user]["points"] == 20
+        assert by_row[backed_user]["points"] == 55
         assert by_prof[backed_user]["data_yamls"] == 1
-        assert by_prof[backed_user]["points"] == 20
+        assert by_prof[backed_user]["points"] == 55
     assert pts_doc["counts"]["data_yamls"] == 2
 
     # 7) Zero-claim entry directly via review_and_rerun_tallies + contributor_points -> data.yaml passes check but earns 0 pts

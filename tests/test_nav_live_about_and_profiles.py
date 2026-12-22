@@ -435,13 +435,13 @@ def test_maintainer_excluded_from_leaderboard_but_profile_kept(
             "claims": 0,
             "reviews": 200,
             "reruns": 0,
-            "points": 1000,
+            "points": 3000,
         },
         *pts_doc["rows"],
     ]
     pts_doc["counts"]["contributors"] += 1
     pts_doc["counts"]["reviews"] += 200
-    pts_doc["counts"]["points"] += 1000
+    pts_doc["counts"]["points"] += 3000
     pts_path.write_text(json.dumps(pts_doc, indent=2) + "\n", encoding="utf-8")
 
     contrib_path = exp_copy / "contributors.json"
@@ -457,7 +457,7 @@ def test_maintainer_excluded_from_leaderboard_but_profile_kept(
             "claims": 0,
             "reviews": 200,
             "reruns": 0,
-            "points": 1000,
+            "points": 3000,
             "entries": [],
         }
     )

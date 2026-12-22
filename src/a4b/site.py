@@ -3036,11 +3036,11 @@ POINT_WEIGHTS = {
     "paper": 5,
     "paper_full_coverage": 5,
     "claim": 1,
-    "data_yaml": 15,
-    "dataset_spec": 30,
-    "review": 5,
-    "sample_sheet_audit": 10,
-    "rerun": 1,
+    "data_yaml": 50,
+    "dataset_spec": 100,
+    "review": 15,
+    "sample_sheet_audit": 25,
+    "rerun": 5,
 }
 CLAIM_POINTS_DIVISOR = 20
 

@@ -263,11 +263,11 @@ def test_review_points_including_reviewer_with_no_papers(
         "paper": 5,
         "paper_full_coverage": 5,
         "claim": 1,
-        "data_yaml": 15,
-        "dataset_spec": 30,
-        "review": 5,
-        "sample_sheet_audit": 10,
-        "rerun": 1,
+        "data_yaml": 50,
+        "dataset_spec": 100,
+        "review": 15,
+        "sample_sheet_audit": 25,
+        "rerun": 5,
     }
 
     papers_root = tmp_path / "papers"
@@ -290,11 +290,11 @@ def test_review_points_including_reviewer_with_no_papers(
         "paper": 5,
         "paper_full_coverage": 5,
         "claim": 1,
-        "data_yaml": 15,
-        "dataset_spec": 30,
-        "review": 5,
-        "sample_sheet_audit": 10,
-        "rerun": 1,
+        "data_yaml": 50,
+        "dataset_spec": 100,
+        "review": 15,
+        "sample_sheet_audit": 25,
+        "rerun": 5,
     }
     assert pts["claim_divisor"] == 20
     assert pts["counts"] == {
@@ -304,7 +304,7 @@ def test_review_points_including_reviewer_with_no_papers(
         "claims": 9,
         "reviews": 3,
         "reruns": 0,
-        "points": 30,
+        "points": 60,
         "entries_left_out": 0,
     }
     assert exp_summary["points"]["reviews"] == 3
@@ -328,7 +328,7 @@ def test_review_points_including_reviewer_with_no_papers(
         "claims": 4,
         "reviews": 1,
         "reruns": 0,
-        "points": 10,
+        "points": 20,
     }
     assert by_row["Fake-Rev-Only"] == {
         "contributor": "Fake-Rev-Only",
@@ -338,24 +338,24 @@ def test_review_points_including_reviewer_with_no_papers(
         "claims": 0,
         "reviews": 2,
         "reruns": 0,
-        "points": 10,
+        "points": 30,
     }
 
     by_prof = {c["contributor"]: c for c in contribs["contributors"]}
     assert by_prof["Fake-Rev-Only"]["papers"] == 0
     assert by_prof["Fake-Rev-Only"]["reviews"] == 2
-    assert by_prof["Fake-Rev-Only"]["points"] == 10
+    assert by_prof["Fake-Rev-Only"]["points"] == 30
     assert by_prof["Fake-Rev-Only"]["entries"] == []
     assert by_prof["fake-both"]["reviews"] == 1
-    assert by_prof["fake-both"]["points"] == 10
+    assert by_prof["fake-both"]["points"] == 20
 
     site_dir = tmp_path / "site"
     build_summary = web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT)
     assert build_summary["contributor_pages"] == 3
 
     points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
-    assert "Each review counts for 5 points, or 0 if it missed its planted check." in points_html
-    assert "Each mechanical Stage-1 data rerun receipt counts for 1 point (compute credit)." in points_html
+    assert "Each review counts for 15 points, or 0 if it missed its planted check." in points_html
+    assert "Each mechanical Stage-1 data rerun receipt counts for 5 points (compute credit)." in points_html
     assert "<th>Data tables</th>" in points_html
     assert "<th>Reviews</th>" in points_html
     assert "<th>Reruns</th>" in points_html
@@ -363,7 +363,7 @@ def test_review_points_including_reviewer_with_no_papers(
 
     rev_only_html = (site_dir / "contributors" / "fake-rev-only" / "index.html").read_text(encoding="utf-8")
     assert "<h1>Fake-Rev-Only</h1>" in rev_only_html
-    assert "0 papers, 0 claims, 2 reviews, 10 points" in rev_only_html
+    assert "0 papers, 0 claims, 2 reviews, 30 points" in rev_only_html
     assert "No submitted papers recorded for this contributor in this export." in rev_only_html
 
 
@@ -526,9 +526,9 @@ def test_stale_reviews_not_counted_and_reported(
     # Only the fresh review (10 claims) is counted, not the stale review
     assert by_prof["fake-stale-author"]["checked"] == 10
     assert by_prof["fake-stale-author"]["agrees"] == 10
-    # No git history here, so the stale review earns 0 and the fresh one earns 5
+    # No git history here, so the stale review earns 0 and the fresh one earns 15
     assert by_prof["fake-stale-rev"]["reviews"] == 1
-    assert by_prof["fake-stale-rev"]["points"] == 5
+    assert by_prof["fake-stale-rev"]["points"] == 15
 
 
 @pytest.mark.slow
@@ -674,8 +674,8 @@ def test_rerun_receipt_points_go_to_the_rerunner_not_the_data_contributor(
 
     site_dir, pts, by_prof = _build_pages(tmp_path, papers_root, views, reg)
 
-    assert pts["weights"]["rerun"] == 1
-    assert pts["weights"]["data_yaml"] == 15
+    assert pts["weights"]["rerun"] == 5
+    assert pts["weights"]["data_yaml"] == 50
     assert pts["counts"]["reruns"] == 3
     assert pts["counts"]["data_yamls"] == 2
     by_row = {r["contributor"]: r for r in pts["rows"]}
@@ -687,15 +687,15 @@ def test_rerun_receipt_points_go_to_the_rerunner_not_the_data_contributor(
         "claims": 0,
         "reviews": 0,
         "reruns": 2,
-        "points": 2,
+        "points": 10,
     }
-    assert by_row["fake-other"]["reruns"] == 1 and by_row["fake-other"]["points"] == 1
+    assert by_row["fake-other"]["reruns"] == 1 and by_row["fake-other"]["points"] == 5
     assert by_row["fake-data-owner"]["reruns"] == 0
     assert by_row["fake-data-owner"]["data_yamls"] == 2
-    assert by_row["fake-data-owner"]["points"] == 2 * (5 + 15)
+    assert by_row["fake-data-owner"]["points"] == 2 * (5 + 50)
     assert by_prof["Fake-Rerunner"]["reruns"] == 2
     assert by_prof["Fake-Rerunner"]["papers"] == 0
-    assert by_prof["Fake-Rerunner"]["points"] == 2
+    assert by_prof["Fake-Rerunner"]["points"] == 10
     assert by_prof["fake-data-owner"]["reruns"] == 0
     assert by_prof["fake-data-owner"]["data_yamls"] == 2
 
@@ -703,7 +703,7 @@ def test_rerun_receipt_points_go_to_the_rerunner_not_the_data_contributor(
     assert "<th>Reruns</th>" in points_html
     assert "3 reruns" in points_html
     page = (site_dir / "contributors" / "fake-rerunner" / "index.html").read_text(encoding="utf-8")
-    assert "0 papers, 0 claims, 2 reruns, 2 points" in page
+    assert "0 papers, 0 claims, 2 reruns, 10 points" in page
 
 
 def test_self_receipt_and_bad_receipt_stop_the_build(tmp_path: Path, views: Path, reg: Registry) -> None:
@@ -745,7 +745,7 @@ def test_missed_plant_earns_zero_and_caught_line_counts_it(tmp_path: Path, views
 
     site_dir, pts, by_prof = _build_pages(tmp_path, papers_root, views, reg)
     by_row = {r["contributor"]: r for r in pts["rows"]}
-    assert by_row["Fake-Sharp"]["reviews"] == 1 and by_row["Fake-Sharp"]["points"] == 5
+    assert by_row["Fake-Sharp"]["reviews"] == 1 and by_row["Fake-Sharp"]["points"] == 15
     assert by_row["fake-careless"]["reviews"] == 0 and by_row["fake-careless"]["points"] == 0
     assert pts["counts"]["reviews"] == 1
     for login, prof in by_prof.items():
@@ -768,7 +768,7 @@ def test_review_of_paper_without_plant_earns_five_and_shows_no_caught_line(
 
     site_dir, pts, by_prof = _build_pages(tmp_path, papers_root, views, reg)
     by_row = {r["contributor"]: r for r in pts["rows"]}
-    assert by_row["fake-plain-rev"]["reviews"] == 1 and by_row["fake-plain-rev"]["points"] == 5
+    assert by_row["fake-plain-rev"]["reviews"] == 1 and by_row["fake-plain-rev"]["points"] == 15
     assert by_prof["fake-plain-rev"]["planted_checks"] == 0
     page = (site_dir / "contributors" / "fake-plain-rev" / "index.html").read_text(encoding="utf-8")
     assert "Planted checks caught" not in page
@@ -835,7 +835,7 @@ def test_honest_review_gone_stale_is_scored_on_the_version_it_reviewed(
     site_dir, pts, by_prof = _build_pages(tmp_path, papers_root, views, reg)
     _check_site_validators(tmp_path / "export")
     by_row = {r["contributor"]: r for r in pts["rows"]}
-    assert by_row["fake-rev"]["reviews"] == 1 and by_row["fake-rev"]["points"] == 5
+    assert by_row["fake-rev"]["reviews"] == 1 and by_row["fake-rev"]["points"] == 15
     assert (by_prof["fake-rev"]["planted_checks"], by_prof["fake-rev"]["planted_caught"]) == (1, 1)
     page = (site_dir / "contributors" / "fake-rev" / "index.html").read_text(encoding="utf-8")
     assert "Planted checks caught: 1 of 1." in page
@@ -1040,8 +1040,8 @@ def test_failing_data_yaml_is_named_and_left_out_without_stopping_the_export(
     contribs = json.loads((exp_dir / "contributors.json").read_text(encoding="utf-8"))
     by_row = {r["contributor"]: r for r in pts["rows"]}
     by_prof = {c["contributor"]: c for c in contribs["contributors"]}
-    assert by_row["fake-rerunner"]["reruns"] == 1 and by_row["fake-rerunner"]["points"] == 1
-    assert by_row["fake-good-owner"]["data_yamls"] == 1 and by_row["fake-good-owner"]["points"] == 5 + 15
+    assert by_row["fake-rerunner"]["reruns"] == 1 and by_row["fake-rerunner"]["points"] == 5
+    assert by_row["fake-good-owner"]["data_yamls"] == 1 and by_row["fake-good-owner"]["points"] == 5 + 50
     assert "data_yamls" not in by_row["fake-bad-owner"] and by_row["fake-bad-owner"]["points"] == 5
     assert by_row["fake-bad-paper-rev"]["reviews"] == 1
     assert "fake-other-rerunner" not in by_row
@@ -1181,7 +1181,7 @@ def test_fresh_review_survives_a_later_data_yaml_change(tmp_path: Path, views: P
     summary = export_site_data([DISEASE], papers_root, views, tmp_path / "export", reg=reg)
     assert [x["reason"] for x in summary["data_changed_reviews"]] == [reviews_mod.DATA_CHANGED]
     pts = json.loads((tmp_path / "export" / "points.json").read_text(encoding="utf-8"))
-    assert {r["contributor"]: r for r in pts["rows"]}["fake-rev"]["points"] == 5
+    assert {r["contributor"]: r for r in pts["rows"]}["fake-rev"]["points"] == 15
 
 
 def test_history_found_stale_review_survives_a_later_data_yaml_change(
@@ -1199,7 +1199,7 @@ def test_history_found_stale_review_survives_a_later_data_yaml_change(
     assert [x["reason"] for x in summary["data_changed_reviews"]] == [reviews_mod.DATA_CHANGED]
     assert reviews_mod.NOT_IN_HISTORY not in [x["reason"] for x in summary["stale_reviews"]]
     pts = json.loads((tmp_path / "export" / "points.json").read_text(encoding="utf-8"))
-    assert {r["contributor"]: r for r in pts["rows"]}["fake-rev"]["points"] == 5
+    assert {r["contributor"]: r for r in pts["rows"]}["fake-rev"]["points"] == 15
 
 
 def _break_review(path: Path) -> None:

@@ -143,18 +143,18 @@ def test_point_weights_and_activity_points_helper() -> None:
         "paper": 5,
         "paper_full_coverage": 5,
         "claim": 1,
-        "data_yaml": 15,
-        "dataset_spec": 30,
-        "review": 5,
-        "sample_sheet_audit": 10,
-        "rerun": 1,
+        "data_yaml": 50,
+        "dataset_spec": 100,
+        "review": 15,
+        "sample_sheet_audit": 25,
+        "rerun": 5,
     }
     assert site.activity_points("paper_full_coverage", 2) == 10
     assert site.activity_points("claim", 45) == 2
-    assert site.activity_points("data_yaml", 2) == 30
-    assert site.activity_points("dataset_spec", 2) == 60
-    assert site.activity_points("sample_sheet_audit", 3) == 30
-    assert site.activity_points("rerun", 4) == 4
+    assert site.activity_points("data_yaml", 2) == 100
+    assert site.activity_points("dataset_spec", 2) == 200
+    assert site.activity_points("sample_sheet_audit", 3) == 75
+    assert site.activity_points("rerun", 4) == 20
     with pytest.raises(ValueError, match="unknown point weight kind"):
         site.activity_points("unknown_kind", 1)
     for bad in (-1, True, "1"):
@@ -206,7 +206,7 @@ def test_stage1_data_yaml_authoring_15pt_vs_mechanical_rerun_1pt(
 
     by_row = {r["contributor"]: r for r in pts["rows"]}
     assert by_row["Fake-Data-Author"]["data_yamls"] == 1
-    assert by_row["Fake-Data-Author"]["points"] == 20
+    assert by_row["Fake-Data-Author"]["points"] == 55
     assert by_row["fake-data-specialist"] == {
         "contributor": "fake-data-specialist",
         "contributor_label": "fake-data-specialist",
@@ -216,7 +216,7 @@ def test_stage1_data_yaml_authoring_15pt_vs_mechanical_rerun_1pt(
         "data_yamls": 1,
         "reviews": 0,
         "reruns": 0,
-        "points": 15,
+        "points": 50,
     }
     assert by_row["fake-paper-only"]["points"] == 5
     assert by_row["fake-rerun-bot"] == {
@@ -227,30 +227,31 @@ def test_stage1_data_yaml_authoring_15pt_vs_mechanical_rerun_1pt(
         "claims": 0,
         "reviews": 0,
         "reruns": 1,
-        "points": 1,
+        "points": 5,
     }
     assert pts["counts"]["data_yamls"] == 2
     assert pts["counts"]["reruns"] == 1
-    assert pts["counts"]["points"] == 41
+    assert pts["counts"]["points"] == 115
 
     by_prof = {c["contributor"]: c for c in contribs["contributors"]}
     assert by_prof["fake-data-specialist"]["data_yamls"] == 1
-    assert by_prof["fake-data-specialist"]["points"] == 15
-    assert by_prof["fake-rerun-bot"]["points"] == 1
+    assert by_prof["fake-data-specialist"]["points"] == 50
+    assert by_prof["fake-rerun-bot"]["points"] == 5
 
     site_dir = tmp_path / "site"
     web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT)
     points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
-    assert "Each Stage-1 <span class=\"code-id\">data.yaml</span> backing at least one scored claim counts for 15 points," in points_html
-    assert "each Route B+C dataset spec counts for 30 points." in points_html
-    assert "Each independent sample-sheet audit counts for 10 points." in points_html
-    assert "Each mechanical Stage-1 data rerun receipt counts for 1 point (compute credit)." in points_html
+    assert "Each Stage-1 <span class=\"code-id\">data.yaml</span> backing at least one scored claim counts for 50 points," in points_html
+    assert "each Route B+C dataset spec counts for 100 points." in points_html
+    assert "Each review counts for 15 points, or 0 if it missed its planted check." in points_html
+    assert "Each independent sample-sheet audit counts for 25 points." in points_html
+    assert "Each mechanical Stage-1 data rerun receipt counts for 5 points (compute credit)." in points_html
     assert "8 points" not in points_html
     assert "<th>Data tables</th>" in points_html
     assert "2 data tables" in points_html
 
     spec_page = (site_dir / "contributors" / "fake-data-specialist" / "index.html").read_text(encoding="utf-8")
-    assert "0 papers, 0 claims, 1 data table, 15 points" in spec_page
+    assert "0 papers, 0 claims, 1 data table, 50 points" in spec_page
 
 
 def test_route_bc_dataset_spec_and_sample_sheet_audit_hooks_and_validation(
@@ -276,12 +277,12 @@ def test_route_bc_dataset_spec_and_sample_sheet_audit_hooks_and_validation(
     by_row = {r["contributor"]: r for r in pts["rows"]}
 
     assert by_row["Fake-Spec-Author"]["dataset_specs"] == 2
-    assert by_row["Fake-Spec-Author"]["points"] == 60
+    assert by_row["Fake-Spec-Author"]["points"] == 200
     assert by_row["fake-sheet-auditor"]["sample_sheet_audits"] == 3
-    assert by_row["fake-sheet-auditor"]["points"] == 30
+    assert by_row["fake-sheet-auditor"]["points"] == 75
     assert pts["counts"]["dataset_specs"] == 2
     assert pts["counts"]["sample_sheet_audits"] == 3
-    assert pts["counts"]["points"] == 95
+    assert pts["counts"]["points"] == 280
 
     site_dir = tmp_path / "site"
     web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT)
@@ -292,15 +293,15 @@ def test_route_bc_dataset_spec_and_sample_sheet_audit_hooks_and_validation(
     assert "3 sample-sheet audits" in points_html
 
     spec_page = (site_dir / "contributors" / "fake-spec-author" / "index.html").read_text(encoding="utf-8")
-    assert "0 papers, 0 claims, 2 dataset specs, 60 points" in spec_page
+    assert "0 papers, 0 claims, 2 dataset specs, 200 points" in spec_page
     audit_page = (site_dir / "contributors" / "fake-sheet-auditor" / "index.html").read_text(encoding="utf-8")
-    assert "0 papers, 0 claims, 3 sample-sheet audits, 30 points" in audit_page
+    assert "0 papers, 0 claims, 3 sample-sheet audits, 75 points" in audit_page
 
     # Validation catches tampered points or missing weight keys
     bad_math = copy.deepcopy(pts)
     bad_math["rows"][0]["points"] += 1
     bad_math["counts"]["points"] += 1
-    with pytest.raises(ValueError, match="expected 60"):
+    with pytest.raises(ValueError, match="expected 200"):
         web_build._validate_points_doc(bad_math, REPO_ROOT)
 
     bad_missing_weight = copy.deepcopy(pts)
@@ -319,33 +320,36 @@ def test_docs_and_playbooks_reflect_rebalance_and_join_size_limit() -> None:
     join_bytes = join_path.read_bytes()
     assert len(join_bytes) < 25_000, f"docs/JOIN.md is {len(join_bytes)} bytes (must be < 25,000)"
     join_text = join_bytes.decode("utf-8")
+    assert "`50` points" in join_text
+    assert "`100` points" in join_text
     assert "`15` points" in join_text
-    assert "`30` points" in join_text
-    assert "`10` points" in join_text
-    assert "`1` point" in join_text
+    assert "`25` points" in join_text
+    assert "`5` points" in join_text
 
     rerun_md = (REPO_ROOT / "docs" / "playbooks" / "rerun.md").read_text(encoding="utf-8")
-    assert "worth 1 point per merged receipt" in rerun_md
-    assert "15 points" in rerun_md
+    assert "worth 5 points per merged receipt" in rerun_md
+    assert "50 points" in rerun_md
     assert "8 points" not in rerun_md
 
     review_md = (REPO_ROOT / "docs" / "playbooks" / "review.md").read_text(encoding="utf-8")
     assert "paper 5 base" in review_md
-    assert "Stage-1 `data.yaml` 15" in review_md
-    assert "Route B+C dataset spec 30" in review_md
-    assert "independent sample-sheet audit 10" in review_md
-    assert "data rerun receipt 1" in review_md
+    assert "Stage-1 `data.yaml` 50" in review_md
+    assert "Route B+C dataset spec 100" in review_md
+    assert "claim review 15" in review_md
+    assert "independent sample-sheet audit 25" in review_md
+    assert "data rerun receipt 5" in review_md
     assert "data rerun receipt 8" not in review_md
 
     curate_md = (REPO_ROOT / "docs" / "playbooks" / "curate.md").read_text(encoding="utf-8")
-    assert "15` points" in curate_md
+    assert "50` points" in curate_md
     assert "8 points" not in curate_md
 
     site_md = (REPO_ROOT / "docs" / "SITE.md").read_text(encoding="utf-8")
-    assert "`15` points per valid Stage-1 `data.yaml`" in site_md
-    assert "`30` points per Route B+C" in site_md
-    assert "`10` points per independent" in site_md
-    assert "`1` point per mechanical Stage-1 data rerun receipt" in site_md
+    assert "`50` points per valid Stage-1 `data.yaml`" in site_md
+    assert "`100` points per Route B+C" in site_md
+    assert "`15` points per valid claim review" in site_md
+    assert "`25` points per independent" in site_md
+    assert "`5` points per mechanical Stage-1 data rerun receipt" in site_md
 
 
 def _write_passing_data_yaml(paper_dir: Path, login: str, uid: int, tbl: dict[str, Any]) -> None:
@@ -434,7 +438,7 @@ def test_casefold_data_yaml_custom_rerun_weight_count_validation_and_column_cell
     assert len(pts_case["rows"]) == 1
     assert pts_case["rows"][0]["contributor"] == "fake-case-author"
     assert pts_case["rows"][0]["data_yamls"] == 1
-    assert pts_case["rows"][0]["points"] == 20
+    assert pts_case["rows"][0]["points"] == 55
 
     # Validation refuses counts.data_yamls mismatch (kills validate_counts_data_yamls_off)
     bad_data_count = copy.deepcopy(pts_case)
@@ -508,8 +512,8 @@ def test_casefold_data_yaml_custom_rerun_weight_count_validation_and_column_cell
         "Points",
     ]
     rows_by_who = _extract_points_rows(points_html)
-    # 1 paper (5) + 4 claims (0) + 2 data.yaml (30) + 1 review (5) + 3 reruns (3) = 43
-    assert rows_by_who["fake-all-cols"] == ("fake-all-cols", "1", "0", "4", "2", "1", "3", "43")
+    # 1 paper (5) + 4 claims (0) + 2 data.yaml (100) + 1 review (15) + 3 reruns (15) = 135
+    assert rows_by_who["fake-all-cols"] == ("fake-all-cols", "1", "0", "4", "2", "1", "3", "135")
 
     # 4) Excluded data.yaml warning names agreement, data-table, and rerun counts
     site._warn_data_excluded([{"paper_id": "PMC0000999", "folder": "PMC0000/PMC0000999", "reason": "bad yaml"}])

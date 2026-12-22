@@ -95,11 +95,11 @@ def test_points_counts_casefold_merge_padding_ordering_and_retired_v01_excluded(
         "paper": 5,
         "paper_full_coverage": 5,
         "claim": 1,
-        "data_yaml": 15,
-        "dataset_spec": 30,
-        "review": 5,
-        "sample_sheet_audit": 10,
-        "rerun": 1,
+        "data_yaml": 50,
+        "dataset_spec": 100,
+        "review": 15,
+        "sample_sheet_audit": 25,
+        "rerun": 5,
     }
     assert site.CLAIM_POINTS_DIVISOR == 20
     assert not hasattr(site, "MAX_CLAIM_POINTS_PER_PAPER")
@@ -155,11 +155,11 @@ def test_points_counts_casefold_merge_padding_ordering_and_retired_v01_excluded(
         "paper": 5,
         "paper_full_coverage": 5,
         "claim": 1,
-        "data_yaml": 15,
-        "dataset_spec": 30,
-        "review": 5,
-        "sample_sheet_audit": 10,
-        "rerun": 1,
+        "data_yaml": 50,
+        "dataset_spec": 100,
+        "review": 15,
+        "sample_sheet_audit": 25,
+        "rerun": 5,
     }
     assert pts_direct["claim_divisor"] == 20
     assert pts_direct["rows"] == expected_rows
@@ -420,7 +420,7 @@ def test_account_names_are_html_escaped_and_all_points_build_checks_are_enforced
     # web03: duplicate contributor in points.json (plus case-variant duplicate)
     bad_dup = {
         "schema_version": "0.1",
-        "weights": {"paper": 5, "paper_full_coverage": 5, "claim": 1, "data_yaml": 15, "dataset_spec": 30, "review": 5, "sample_sheet_audit": 10, "rerun": 1},
+        "weights": {"paper": 5, "paper_full_coverage": 5, "claim": 1, "data_yaml": 50, "dataset_spec": 100, "review": 15, "sample_sheet_audit": 25, "rerun": 5},
         "claim_divisor": 20,
         "counts": {"contributors": 2, "papers": 2, "full_coverage_papers": 0, "claims": 2, "reviews": 0, "reruns": 0, "points": 10, "entries_left_out": 0},
         "rows": [
@@ -461,7 +461,7 @@ def test_account_names_are_html_escaped_and_all_points_build_checks_are_enforced
     # web07: unsorted rows
     bad_order = {
         "schema_version": "0.1",
-        "weights": {"paper": 5, "paper_full_coverage": 5, "claim": 1, "data_yaml": 15, "dataset_spec": 30, "review": 5, "sample_sheet_audit": 10, "rerun": 1},
+        "weights": {"paper": 5, "paper_full_coverage": 5, "claim": 1, "data_yaml": 50, "dataset_spec": 100, "review": 15, "sample_sheet_audit": 25, "rerun": 5},
         "claim_divisor": 20,
         "counts": {"contributors": 2, "papers": 2, "full_coverage_papers": 0, "claims": 25, "reviews": 0, "reruns": 0, "points": 11, "entries_left_out": 0},
         "rows": [
@@ -600,7 +600,7 @@ def test_uncapped_claim_points_divisor_and_validation(
     def _single_row_doc(papers: int, full_cov: int, claims: int, points: int) -> dict:
         return {
             "schema_version": "0.1",
-            "weights": {"paper": 5, "paper_full_coverage": 5, "claim": 1, "data_yaml": 15, "dataset_spec": 30, "review": 5, "sample_sheet_audit": 10, "rerun": 1},
+            "weights": {"paper": 5, "paper_full_coverage": 5, "claim": 1, "data_yaml": 50, "dataset_spec": 100, "review": 15, "sample_sheet_audit": 25, "rerun": 5},
             "claim_divisor": 20,
             "counts": {"contributors": 1, "papers": papers, "full_coverage_papers": full_cov, "claims": claims, "reviews": 0, "reruns": 0, "points": points, "entries_left_out": 0},
             "rows": [
