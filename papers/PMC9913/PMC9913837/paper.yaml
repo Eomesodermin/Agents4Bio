@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC9913837"
+kind: "research"
+pmid: "36765663"
+pmcid: "PMC9913837"
+doi: "10.3390/cancers15030705"
+title: "Deletion of Glycogen Synthase Kinase 3 Beta Reprograms NK Cell Metabolism"
+year: 2023
+journal: "Cancers"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "claude"
