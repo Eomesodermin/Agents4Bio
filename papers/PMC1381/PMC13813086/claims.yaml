@@ -1,0 +1,27 @@
+schema_version: '0.4'
+paper_id: PMC13813086
+claims:
+- claim_id: PMC13813086.c01
+  subject:
+    kind: gene
+    label: NCR1
+    id: ENSG00000189430
+  predicate: associated_with
+  object:
+    kind: gene
+    label: LEP
+    id: ENSG00000174697
+  direction: not_stated
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Abstract
+    quote: NKp46 expression correlated with leptin and signal transducer and activator of transcription 3 (STAT3) expression
+  significance: not_reported
+  comparison:
+    type: continuous
