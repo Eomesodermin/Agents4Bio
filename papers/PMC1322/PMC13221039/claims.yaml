@@ -1,0 +1,47 @@
+schema_version: '0.4'
+paper_id: PMC13221039
+claims:
+- claim_id: PMC13221039.c01
+  subject:
+    kind: measured_outcome
+    label: very active minutes per day
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: natural NK cell cytotoxicity
+  direction: not_stated
+  context_id: ctx1
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Abstract
+    quote: Higher number of very active minutes per day was associated with stronger natural killing ability of NK cells
+  comparison:
+    type: continuous
+  significance: significant
+- claim_id: PMC13221039.c02
+  subject:
+    kind: measured_outcome
+    label: steps per day
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: proportion of CD56brightCD16+ NK cells
+  direction: not_stated
+  context_id: ctx1
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Abstract
+    quote: A higher number of steps per day was positively associated with the proportion of CD56brightCD16+ NK cells
+  comparison:
+    type: continuous
+  significance: significant
