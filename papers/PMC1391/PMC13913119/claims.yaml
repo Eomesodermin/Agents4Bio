@@ -1187,7 +1187,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: nuclear level
+    label: nuclear abundance
     measures:
       kind: protein
       label: NF-kB p65
@@ -1230,7 +1230,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: nuclear level
+    label: nuclear abundance
     measures:
       kind: protein
       label: NF-kB p65
