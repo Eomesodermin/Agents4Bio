@@ -173,7 +173,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: e15
     locator: "Figure 3E"
-    assay: "UNRESOLVED:linear mixed-effects model of CD107a against the number of inhibitory receptors"
+    assay: "UNRESOLVED:linear mixed-effects model"
     design: controlled_laboratory_experiment
     context_id: ctx_car
     reported_n: 18
@@ -251,7 +251,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: e21
     locator: "Figure 5I"
-    assay: "UNRESOLVED:linear mixed-effects model of log10 CD107a against the number of cognate inhibitory receptors"
+    assay: "UNRESOLVED:linear mixed-effects model"
     design: controlled_laboratory_experiment
     context_id: ctx_car_all
     reported_n: "6 cord blood donors and 8 B-ALL samples"

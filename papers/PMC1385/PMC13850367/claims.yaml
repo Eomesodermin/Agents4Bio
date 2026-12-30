@@ -1792,10 +1792,7 @@ claims:
   object:
     kind: measured_outcome
     label: degranulation of CD19CAR-NK cells
-    measures:
-      kind: pathway_or_process
-      label: natural killer cell degranulation
-      id: GO:0043320
+    id: GO:0043320
   direction: not_stated
   context_id: ctx_car
   claim_type: open_question
