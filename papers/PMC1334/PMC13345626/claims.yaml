@@ -1,0 +1,1118 @@
+schema_version: "0.4"
+paper_id: "PMC13345626"
+claims:
+- claim_id: PMC13345626.c01
+  subject:
+    kind: cell_type
+    id: CL:4052028
+    label: uterine natural killer cell
+  predicate: localizes_to
+  object:
+    kind: anatomy
+    id: UBERON:0000995
+    label: uterus
+  direction: present
+  context_id: ctx_wt_ut
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e01
+  rests_on: both
+  notes: CD49a+ Eomes+ trNK cells and CD49a+ Eomes- ILC1s in implantation sites escaped labelling by intravascular
+    anti-CD45.2, placing them outside the vasculature.
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    sentence_ids: [36]
+- claim_id: PMC13345626.c02
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: localizes_to
+  object:
+    kind: anatomy
+    id: UBERON:0000995
+    label: uterus
+  direction: present
+  context_id: ctx_wt_ut
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e01
+  rests_on: both
+  notes: Extravascular CD49b+ Eomes+ conventional NK cells were found inside implantation sites, so circulating cNK
+    cells leave the vasculature in the pregnant uterus.
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    sentence_ids: [37]
+- claim_id: PMC13345626.c03
+  subject:
+    kind: measured_outcome
+    label: absolute number of non-vascular CD49b+ Eomes+ conventional NK cells per implantation site
+  predicate: differs_between
+  object:
+    kind: other
+    label: gestational day 14.5 implantation sites
+    description: implantation sites of wildtype C57BL/6 dams dissected at gestational day 14.5
+  direction: increase
+  context_id: ctx_wt_ut
+  comparison:
+    type: two_group
+    comparator:
+      label: implantation sites of wildtype dams at gestational day 6.5
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e01
+  reported_stats:
+    p_value: 0.0005
+    stars: 3
+  rests_on: both
+  notes: The p value comes from the statistical comparison the authors added in revision; the figure legend shows the
+    same comparison as three asterisks.
+  locator:
+    section: Author response
+    figure_or_table: Figure 1B
+    sentence_ids: [325]
+- claim_id: PMC13345626.c04
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: precedes
+  object:
+    kind: cell_type
+    id: CL:4052028
+    label: uterine natural killer cell
+  direction: present
+  context_id: ctx_tr_wt
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e02
+  rests_on: both
+  notes: Adoptively transferred splenic cNK cells upregulated CD49a and downregulated CD49b in the gravid uterus by
+    gestational day 10.5, taking on the CD49a+ CD49b- Eomes+ phenotype of uterine trNK cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    sentence_ids: [55]
+- claim_id: PMC13345626.c05
+  subject:
+    kind: measured_outcome
+    label: percentage of uterine innate lymphoid cells derived from adoptively transferred splenic cNK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: donor-derived cells with a CD49b+ Eomes+ conventional NK cell phenotype
+    description: uterine ILCs derived from transferred splenic cNK cells that kept a conventional NK cell phenotype
+      at gestational day 10.5
+  direction: increase
+  context_id: ctx_tr_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: donor-derived cells with a CD49a+ Eomes+ uterine trNK cell phenotype
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e02
+  reported_stats:
+    read_from_figure: true
+    approximate: true
+  rests_on: figure
+  notes: Read from Figure 1D, donor-derived uterine ILCs were about 0.5 percent of ILCs with a cNK phenotype, about
+    0.2 percent with a trNK phenotype and about 0.02 percent with an ILC1 phenotype; no test is marked on the panel.
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    sentence_ids: [46]
+- claim_id: PMC13345626.c06
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: precedes
+  object:
+    kind: cell_type
+    id: CL:4052028
+    label: uterine natural killer cell
+  direction: present
+  context_id: ctx_tr_wt
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e01
+  - PMC13345626.e02
+  supported_by_claims:
+  - PMC13345626.c02
+  - PMC13345626.c04
+  rests_on: text
+  notes: The authors read the intravascular labelling and transfer experiments together as plasticity of peripheral
+    cNK cells that lets them convert into uterine trNK cells during pregnancy.
+  locator:
+    section: Results
+    sentence_ids: [56]
+- claim_id: PMC13345626.c07
+  subject:
+    kind: protein
+    id: ENSMUSG00000032440
+    label: Tgfbr2
+  predicate: differs_between
+  object:
+    kind: other
+    label: conventional NK cells in the gravid uterus
+    description: CD49b+ Eomes+ conventional NK cells recovered from implantation sites of pregnant wildtype dams at
+      gestational day 10.5
+  direction: increase
+  context_id: ctx_wt_spl_ut
+  comparison:
+    type: two_group
+    comparator:
+      label: conventional NK cells in the spleen of the same pregnant wildtype dams
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e03
+  reported_stats:
+    stars: 3
+  rests_on: both
+  notes: Median fluorescence intensity of TGF-beta receptor II; the three asterisks in Figure 2A mark the splenic cNK
+    versus uterine cNK comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    sentence_ids: [59]
+- claim_id: PMC13345626.c08
+  subject:
+    kind: protein
+    id: ENSMUSG00000032440
+    label: Tgfbr2
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:4052028
+    label: uterine natural killer cell
+  direction: present
+  context_id: ctx_wt_spl_ut
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e03
+  reported_stats:
+    read_from_figure: true
+  rests_on: figure
+  notes: Figure 2A also shows uterine trNK cells of pregnant wildtype dams carrying the highest TGF-beta receptor II
+    signal of the subsets plotted, above splenic cNK cells; the asterisks on the panel mark the splenic versus uterine
+    cNK pair.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    sentence_ids: [71]
+- claim_id: PMC13345626.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: absolute number of CD49b+ Eomes+ conventional NK cells in the spleen of pregnant dams
+  direction: 'null'
+  context_id: ctx_tko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control dams
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e04
+  rests_on: both
+  notes: The authors report no difference in total number or frequency of splenic cNK cells during gestation; no test
+    result is marked on Figure 2C.
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    sentence_ids: [64]
+- claim_id: PMC13345626.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: absolute number of CD49a+ Eomes- type 1 innate lymphoid cells in the gravid uterus
+  direction: decrease
+  context_id: ctx_tko_ut
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control dams at gestational day 6.5
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e05
+  reported_stats:
+    stars: 4
+  rests_on: both
+  notes: Four asterisks on Figure 2E; the authors note this parallels the loss of ILC1s reported in the virgin uterus
+    of the same strain.
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    sentence_ids: [65]
+- claim_id: PMC13345626.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: absolute number of CD49a+ Eomes+ tissue-resident NK cells in the gravid uterus
+  direction: decrease
+  context_id: ctx_tko_ut
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control dams at gestational day 6.5
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e05
+  reported_stats:
+    stars: 4
+  rests_on: both
+  notes: Four asterisks on Figure 2E for the trNK cell comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    sentence_ids: [66]
+- claim_id: PMC13345626.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: absolute number and frequency of CD49b+ Eomes+ conventional NK cells in the gravid uterus
+  direction: increase
+  context_id: ctx_tko_ut
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control dams at gestational day 6.5
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e05
+  reported_stats:
+    stars: 4
+  rests_on: both
+  notes: The authors call this a small increase and state elsewhere that cNK cells do not accumulate in the tissue;
+    four asterisks are shown for the cNK comparison in Figure 2E.
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    sentence_ids: [67]
+- claim_id: PMC13345626.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: required_for
+  object:
+    kind: cell_type
+    id: CL:4052028
+    label: uterine natural killer cell
+  direction: present
+  context_id: ctx_tko_ut
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13345626.e05
+  supported_by_claims:
+  - PMC13345626.c11
+  - PMC13345626.c12
+  rests_on: text
+  notes: The authors read the loss of uterine trNK cells in TGF-betaRII-deficient dams as evidence that a TGF-beta-driven
+    pathway converts peripheral cNK cells into uterine trNK cells during pregnancy; they state this as a suggestion.
+  locator:
+    section: Results
+    sentence_ids: [68]
+- claim_id: PMC13345626.c14
+  subject:
+    action: other
+    entity:
+      kind: gene
+      id: ENSMUSG00000062524
+      label: Ncr1
+    detail: Ncr1iCre knock-in allele carried without a floxed target
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: absolute numbers of uterine trNK cells, ILC1s and conventional NK cells at gestational day 6.5
+  direction: 'null'
+  context_id: ctx_cre_ut
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype C57BL/6 CD45.1 dams
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e06
+  rests_on: both
+  notes: Control for the Cre allele itself; no test marks are shown on Figure 2-figure supplement 1D.
+  locator:
+    section: Results
+    figure_or_table: Figure 2-figure supplement 1D
+    sentence_ids: [62]
+- claim_id: PMC13345626.c15
+  subject:
+    action: other
+    entity:
+      kind: gene
+      id: ENSMUSG00000062524
+      label: Ncr1
+    detail: Ncr1iCre knock-in allele carried without a floxed target
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: absolute numbers of splenic trNK cells, ILC1s and conventional NK cells in pregnant dams
+  direction: 'null'
+  context_id: ctx_cre_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype C57BL/6 CD45.1 dams
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e07
+  reported_stats:
+    read_from_figure: true
+  rests_on: figure
+  notes: Figure 2-figure supplement 1A and 1B show the splenic compartment of Ncr1iCre dams overlapping with wildtype
+    controls; no test marks are shown.
+  locator:
+    section: Results
+    figure_or_table: Figure 2-figure supplement 1B
+    sentence_ids: [87]
+- claim_id: PMC13345626.c16
+  subject:
+    action: other
+    entity:
+      kind: gene
+      id: ENSMUSG00000062524
+      label: Ncr1
+    detail: Ncr1iCre knock-in allele carried without a floxed target
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of implantation sites at gestational day 6.5
+  direction: 'null'
+  context_id: ctx_cre_ut
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype C57BL/6 CD45.1 dams
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e08
+  rests_on: both
+  notes: Figure 2-figure supplement 1E is marked ns.
+  locator:
+    section: Results
+    figure_or_table: Figure 2-figure supplement 1E
+    sentence_ids: [90]
+- claim_id: PMC13345626.c17
+  subject:
+    action: other
+    entity:
+      kind: gene
+      id: ENSMUSG00000062524
+      label: Ncr1
+    detail: Ncr1iCre knock-in allele carried without a floxed target
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: fetal resorption rate at gestational day 6.5
+  direction: 'null'
+  context_id: ctx_cre_ut
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype C57BL/6 CD45.1 dams
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e08
+  rests_on: both
+  notes: Figure 2-figure supplement 1F is marked ns; resorption rate is the percentage of resorbed implantation sites
+    per uterus.
+  locator:
+    section: Results
+    figure_or_table: Figure 2-figure supplement 1F
+    sentence_ids: [90]
+- claim_id: PMC13345626.c18
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of live pups at first parturition
+  direction: decrease
+  context_id: ctx_tko_dam
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control dams
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e09
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  rests_on: both
+  notes: Figure 3A carries three asterisks; read from the panel, control litters average about 10 live pups and knockout
+    litters about 5.
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    sentence_ids: [102]
+- claim_id: PMC13345626.c19
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: pup birth weight
+  direction: 'null'
+  context_id: ctx_tko_dam
+  comparison:
+    type: two_group
+    comparator:
+      label: pups of littermate control dams
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e09
+  rests_on: both
+  notes: The authors also report no relationship between litter size and pup birth weight; no test mark is shown on
+    Figure 3B.
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    sentence_ids: [103]
+- claim_id: PMC13345626.c20
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: gestational length in days
+  direction: 'null'
+  context_id: ctx_tko_dam
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control dams
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e09
+  rests_on: both
+  notes: No test mark is shown on Figure 3C.
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    sentence_ids: [104]
+- claim_id: PMC13345626.c21
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of implantation sites at gestational day 10.5
+  direction: decrease
+  context_id: ctx_tko_gd10
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control dams at gestational day 10.5
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e10
+  reported_stats:
+    stars: 2
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    sentence_ids: [116]
+- claim_id: PMC13345626.c22
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: fetal resorption rate at gestational day 10.5
+  direction: increase
+  context_id: ctx_tko_gd10
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control dams at gestational day 10.5
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e10
+  reported_stats:
+    stars: 2
+  rests_on: both
+  notes: Two asterisks on Figure 4B; resorption rate is the percentage of resorbed implantation sites per pregnant
+    uterus.
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    sentence_ids: [116]
+- claim_id: PMC13345626.c23
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: luminal area of decidual spiral arteries at gestational day 10.5
+  direction: decrease
+  context_id: ctx_tko_gd10
+  comparison:
+    type: two_group
+    comparator:
+      label: decidual spiral arteries of littermate control dams
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e11
+  reported_stats:
+    percent_reduction: 37
+  rests_on: text
+  notes: The 37 percent figure is stated in the text without an accompanying test; the panel plots the wall-to-lumen
+    ratio rather than luminal area.
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    sentence_ids: [118]
+- claim_id: PMC13345626.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: wall thickness of decidual spiral arteries at gestational day 10.5
+  direction: increase
+  context_id: ctx_tko_gd10
+  comparison:
+    type: two_group
+    comparator:
+      label: decidual spiral arteries of littermate control dams
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e11
+  reported_stats:
+    percent_increase: 75
+  rests_on: text
+  notes: The 75 percent figure is stated in the text without an accompanying test.
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    sentence_ids: [118]
+- claim_id: PMC13345626.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: wall-to-lumen ratio of individual decidual spiral arteries at gestational day 10.5
+  direction: increase
+  context_id: ctx_tko_gd10
+  comparison:
+    type: two_group
+    comparator:
+      label: decidual spiral arteries of littermate control dams
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e11
+  reported_stats:
+    stars: 4
+  rests_on: both
+  notes: Four asterisks on Figure 4D; ratios were measured on 257 arteries from 6 control dams and 305 arteries from
+    7 knockout dams, with the analyst blinded to genotype.
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    sentence_ids: [127]
+- claim_id: PMC13345626.c26
+  subject:
+    kind: cell_type
+    id: CL:4052028
+    label: uterine natural killer cell
+  predicate: required_for
+  object:
+    kind: pathway_or_process
+    id: GO:0001974
+    label: blood vessel remodeling
+  direction: present
+  context_id: ctx_tko_gd10
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e10
+  - PMC13345626.e11
+  supported_by_claims:
+  - PMC13345626.c11
+  - PMC13345626.c22
+  - PMC13345626.c25
+  rests_on: text
+  notes: The authors conclude that trNK cell differentiation failing in the absence of TGF-beta signalling disrupts
+    decidual spiral artery remodelling, with more fetal resorptions at mid-gestation and smaller litters at birth.
+  locator:
+    section: Results
+    sentence_ids: [119]
+- claim_id: PMC13345626.c27
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: precedes
+  object:
+    kind: cell_type
+    id: CL:4052028
+    label: uterine natural killer cell
+  direction: present
+  context_id: ctx_recon
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e12
+  rests_on: both
+  notes: Wildtype CD45.1 splenic cNK cells transferred into TGF-betaRII-deficient dams were found in the gravid uterus
+    at gestational day 10.5, where a subset upregulated CD49a and downregulated CD49b.
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    sentence_ids: [136]
+- claim_id: PMC13345626.c28
+  subject:
+    kind: measured_outcome
+    label: absolute number of CD45.1+ donor-derived innate lymphoid cells in gestational day 10.5 implantation sites
+  predicate: differs_between
+  object:
+    kind: other
+    label: donor-derived cells with a conventional NK cell phenotype
+    description: CD45.1+ cells in implantation sites of reconstituted TGF-betaRIINcr1 dams that kept a CD49b+ Eomes+
+      conventional NK cell phenotype
+  direction: increase
+  context_id: ctx_recon
+  comparison:
+    type: two_group
+    comparator:
+      label: donor-derived cells with a CD49a+ Eomes+ uterine trNK cell phenotype
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e12
+  reported_stats:
+    read_from_figure: true
+    approximate: true
+  rests_on: both
+  notes: Transfer only partly refilled the uterine trNK compartment; read from Figure 5B, donor-derived cNK-phenotype
+    cells numbered about 2,600 per implantation site against about 700 trNK-phenotype cells and about 100 ILC1s, and
+    Figure 5C shows the same ordering as percentages. No test is marked on the panels.
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    sentence_ids: [137]
+- claim_id: PMC13345626.c29
+  subject:
+    kind: measured_outcome
+    label: number of implantation sites at gestational day 10.5
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: reconstitution of TGF-betaRIINcr1 dams with wildtype splenic cNK cells
+    description: TGF-betaRIINcr1 dams given 3.0 million wildtype CD45.1+ splenic cNK cells at gestational day 0.5
+  direction: 'null'
+  context_id: ctx_recon
+  comparison:
+    type: two_group
+    comparator:
+      label: HBSS-injected littermate control dams
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e13
+  rests_on: both
+  notes: Reconstituted knockout dams matched HBSS-treated littermate controls; Figure 5D marks this comparison ns.
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    sentence_ids: [139]
+- claim_id: PMC13345626.c30
+  subject:
+    kind: measured_outcome
+    label: fetal resorption rate at gestational day 10.5
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: reconstitution of TGF-betaRIINcr1 dams with wildtype splenic cNK cells
+    description: TGF-betaRIINcr1 dams given 3.0 million wildtype CD45.1+ splenic cNK cells at gestational day 0.5
+  direction: 'null'
+  context_id: ctx_recon
+  comparison:
+    type: two_group
+    comparator:
+      label: HBSS-injected littermate control dams
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e13
+  rests_on: both
+  notes: Figure 5E marks the reconstituted versus littermate control comparison ns.
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    sentence_ids: [139]
+- claim_id: PMC13345626.c31
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre, with HBSS given at gestational day 0.5
+      instead of cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: fetal resorption rate at gestational day 10.5
+  direction: increase
+  context_id: ctx_recon
+  comparison:
+    type: two_group
+    comparator:
+      label: HBSS-injected littermate control dams
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13345626.e13
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: figure
+  notes: In the transfer cohort of Figure 5E, HBSS-treated knockout dams still resorbed more implantation sites than
+    HBSS-treated littermate controls, marked with one asterisk; Figure 5D shows the same single asterisk for implantation
+    site number in these dams.
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    sentence_ids: [149]
+- claim_id: PMC13345626.c32
+  subject:
+    kind: cell_type
+    id: CL:4052028
+    label: uterine natural killer cell
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: implantation site numbers and fetal resorption rates at mid-gestation
+  direction: present
+  context_id: ctx_recon
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13345626.e12
+  - PMC13345626.e13
+  supported_by_claims:
+  - PMC13345626.c28
+  - PMC13345626.c29
+  - PMC13345626.c30
+  rests_on: text
+  notes: The authors read the rescue by partial reconstitution as evidence that uterine trNK cells are the NK cell
+    subset that matters most for successful murine pregnancy.
+  locator:
+    section: Results
+    sentence_ids: [140]
+- claim_id: PMC13345626.c33
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: conditional deletion in NKp46-expressing cells using Ncr1iCre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: retention of conventional NK cells within the gravid uterus
+  direction: decrease
+  context_id: ctx_tko_ut
+  significance: not_tested
+  claim_type: hypothesis
+  asserted_strength: causal
+  author_certainty: speculated
+  backed_by:
+  - PMC13345626.e05
+  rests_on: text
+  notes: Because cNK cells do not pile up in the uterus when TGF-beta signalling is lost, the authors propose that
+    the cells fail to acquire residency programmes and keep transiting through the tissue, a defect of retention rather
+    than recruitment.
+  locator:
+    section: Discussion
+    sentence_ids: [164]
+- claim_id: PMC13345626.c34
+  subject:
+    kind: cell_type
+    id: CL:0001067
+    label: group 1 innate lymphoid cell
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: adverse pregnancy outcomes of TGF-betaRII-deficient dams
+  direction: 'null'
+  context_id: ctx_tko_ut
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13345626.e05
+  supported_by_claims:
+  - PMC13345626.c10
+  rests_on: text
+  notes: Drawing on their earlier Eomes work, the authors argue that uterine ILC1s are not required for successful
+    gestation in mice, so the loss of ILC1s in these dams is unlikely to explain the pregnancy defects they report.
+  locator:
+    section: Discussion
+    sentence_ids: [187]
+- claim_id: PMC13345626.c35
+  subject:
+    kind: cell_type
+    id: CL:4052028
+    label: uterine natural killer cell
+  predicate: modifies
+  object:
+    kind: anatomy
+    id: UBERON:0015171
+    label: uterine spiral artery
+  direction: not_stated
+  context_id: ctx_tko_gd10
+  claim_type: open_question
+  asserted_strength: descriptive
+  author_certainty: speculated
+  backed_by:
+  - PMC13345626.e11
+  rests_on: text
+  notes: The authors say more work is needed on the molecular mechanisms by which uterine trNK cells remodel decidual
+    spiral arteries in the pregnant mouse uterus.
+  locator:
+    section: Discussion
+    sentence_ids: [174]
+- claim_id: PMC13345626.c36
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: precedes
+  object:
+    kind: cell_type
+    id: CL:4052028
+    label: uterine natural killer cell
+  direction: not_stated
+  context_id: ctx_tr_wt
+  claim_type: open_question
+  asserted_strength: descriptive
+  author_certainty: speculated
+  backed_by:
+  - PMC13345626.e02
+  rests_on: text
+  notes: The authors ask how much of the uterine trNK pool comes from circulating cNK cells against locally maintained
+    sources, and when during reproductive life each route operates.
+  locator:
+    section: Discussion
+    sentence_ids: [179]
+- claim_id: PMC13345626.c37
+  subject:
+    kind: cell_type
+    id: CL:4052028
+    label: uterine natural killer cell
+  predicate: modifies
+  object:
+    kind: phenotype
+    id: MP:0001727
+    label: abnormal embryo implantation
+  direction: not_stated
+  context_id: ctx_tko_gd10
+  claim_type: open_question
+  asserted_strength: descriptive
+  author_certainty: speculated
+  backed_by:
+  - PMC13345626.e10
+  rests_on: text
+  notes: Having seen fewer implantation sites in the knockout dams, the authors ask whether TGF-beta-dependent changes
+    in signals from uterine trNK cells shape the cellular crosstalk behind embryo implantation.
+  locator:
+    section: Discussion
+    sentence_ids: [183]
+- claim_id: PMC13345626.c38
+  subject:
+    kind: pathway_or_process
+    id: GO:0007179
+    label: transforming growth factor beta receptor signaling pathway
+  predicate: conserved_across
+  object:
+    kind: organism
+    id: NCBITaxon:9606
+    label: Homo sapiens
+  direction: not_stated
+  context_id: ctx_wt_ut
+  claim_type: open_question
+  asserted_strength: descriptive
+  author_certainty: speculated
+  backed_by:
+  - PMC13345626.e05
+  rests_on: text
+  notes: The authors name it an important question for future work whether a similar TGF-beta-driven programme of uterine
+    trNK cell differentiation operates in human pregnancy.
+  locator:
+    section: Discussion
+    sentence_ids: [192]
