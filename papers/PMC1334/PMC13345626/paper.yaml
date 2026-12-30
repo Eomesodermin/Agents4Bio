@@ -4,7 +4,7 @@
 schema_version: "0.4"
 registry_version: "2026.12.ensembl-verified-v0.2"
 paper_id: "PMC13345626"
-kind: "TODO_CHOOSE_PAPER_KIND"  # research | method_or_resource | review | meta_analysis | case_report
+kind: "research"
 pmid: "42417504"
 pmcid: "PMC13345626"
 doi: "10.7554/eLife.109878"
@@ -13,8 +13,8 @@ year: 2026
 journal: "eLife"
 access_status: "open_access_reuse"  # draft; verify with a4b check-paper --verify-licence
 license: "CC-BY-4.0"
-retracted: null  # TODO: verify not retracted and set false
+retracted: false
 provenance:
-  contributor: null  # TODO: fill your GitHub login
-  agent: null  # TODO: fill agent tool name
-  model: null  # TODO: fill exact model name
+  contributor: "Eomesodermin"
+  agent: "Claude Code"
+  model: "Claude Opus 5.5"
