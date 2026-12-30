@@ -1216,9 +1216,9 @@ claims:
       level: 95
     p_value: 0.189
   notes: FasL-positive % of CD4+CD28- T cells versus DAS28-CRP. The abstract nevertheless lists lower FasL in CD4+CD28- cells
-    among the correlates of higher DAS28-CRP; that finding comes from the Table 3 stratified comparison (p = 0.043), not from
-    this correlation (see discrepancy d01). Spearman rank correlation across 28 RA patients; FDR by Benjamini-Hochberg within
-    each predefined cell population.
+    among the correlates of higher DAS28-CRP; the matching significant result appears to be the Table 3 stratified comparison
+    (p = 0.043), not this correlation (see discrepancy d01). Spearman rank correlation across 28 RA patients; FDR by Benjamini-Hochberg
+    within each predefined cell population.
 - claim_id: PMC13665205.c36
   subject:
     kind: protein
@@ -1656,7 +1656,7 @@ claims:
     kind: protein
     label: granzyme B (GZMB)
     id: ENSG00000100453
-  predicate: required_for
+  predicate: associated_with
   object:
     kind: pathway_or_process
     label: cell killing
@@ -1664,7 +1664,7 @@ claims:
   direction: not_stated
   context_id: ctx_cc_nk
   claim_type: open_question
-  asserted_strength: causal
+  asserted_strength: associational
   author_certainty: speculated
   backed_by:
   - e05
