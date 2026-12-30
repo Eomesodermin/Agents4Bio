@@ -25,3 +25,28 @@ claims:
   significance: not_reported
   comparison:
     type: continuous
+- claim_id: PMC13813086.c02
+  subject:
+    kind: gene
+    label: NCR1
+    id: ENSG00000189430
+  predicate: associated_with
+  object:
+    kind: gene
+    label: STAT3
+    id: ENSG00000168610
+  direction: not_stated
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: LEP and STAT3 mRNA levels in VAT from individuals with obesity positively correlated with NKp46 expression levels on VAT-resident NK cells
+  significance: not_reported
+  comparison:
+    type: continuous
