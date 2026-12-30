@@ -1,0 +1,59 @@
+schema_version: '0.4'
+paper_id: PMC13564879
+claims:
+- claim_id: PMC13564879.c01
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      label: CD14-positive monocyte
+      id: CL:0001054
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell activation
+  direction: decrease
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  comparison:
+    type: two_group
+    comparator:
+      label: undepleted PBMCs
+  significance: not_reported
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Abstract
+    quote: CD14+ monocyte depletion attenuated activation, identifying monocyte-dependent crosstalk as a key mechanism.
+- claim_id: PMC13564879.c02
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      label: CD14-positive monocyte
+      id: CL:0001054
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: nanoparticle uptake
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells
+  significance: not_reported
+  backed_by:
+  - e02
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: In this context, CD14+ monocytes dominated the uptake regardless of the CM source, whereas NK cells consistently
+      showed lower uptake (Figure B).
