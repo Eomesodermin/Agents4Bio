@@ -30,3 +30,59 @@ claims:
     comparator:
       label: low NK cell infiltration fraction
   significance: significant
+- claim_id: PMC12835219.c02
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      label: natural killer cell infiltration
+      id: CL:0000623
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: response to neoadjuvant chemotherapy
+  direction: not_stated
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Furthermore, as the treatment response for neoadjuvant chemotherapy increased, the fraction of NK cell infiltration increased in the YCU cohort (Figure 4C, p = 0.012).
+  comparison:
+    type: two_group
+    comparator:
+      label: low NK cell infiltration fraction
+  significance: significant
+- claim_id: PMC12835219.c03
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      label: natural killer cell infiltration
+      id: CL:0000623
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: silent and non-silent mutation rate
+  direction: not_stated
+  context_id: ctx3
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: We found that high NK cell infiltration fraction was significantly associated with high score of silent and non-silent mutation rates in the TCGA cohort (Figure 3B, both p < 0.001).
+  comparison:
+    type: two_group
+    comparator:
+      label: low NK cell infiltration fraction
+  significance: significant

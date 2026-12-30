@@ -10,11 +10,45 @@ contexts:
   sex: not_reported
   age_or_stage: not reported
   strain_or_population: gastric cancer patients in the GSE84437 and TCGA cohorts
+- context_id: ctx2
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: not reported
+  strain_or_population: gastric cancer patients treated with neoadjuvant chemotherapy in the YCU cohort
+- context_id: ctx3
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: not reported
+  strain_or_population: gastric cancer patients in the TCGA cohort
 experiments:
 - experiment_id: e01
   locator: Figure 4B
   assay: UNRESOLVED:transcriptome deconvolution of NK cell infiltration with survival analysis
   context_id: ctx1
+  design: in_silico_reanalysis
+  reported_n: not_reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+- experiment_id: e02
+  locator: Figure 4C
+  assay: UNRESOLVED:transcriptome deconvolution of NK cell infiltration with survival analysis
+  context_id: ctx2
+  design: in_silico_reanalysis
+  reported_n: not_reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+- experiment_id: e03
+  locator: Figure 3B
+  assay: UNRESOLVED:transcriptome deconvolution of NK cell infiltration with survival analysis
+  context_id: ctx3
   design: in_silico_reanalysis
   reported_n: not_reported
   reported_unit: patient
