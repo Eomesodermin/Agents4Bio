@@ -45,3 +45,25 @@ claims:
   comparison:
     type: continuous
   significance: significant
+- claim_id: PMC13221039.c03
+  subject:
+    kind: measured_outcome
+    label: very active minutes per day
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: IL-2-induced change in NK cell cytotoxicity
+  direction: not_stated
+  context_id: ctx1
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Results
+    quote: significantly negatively associated with ΔCytotoxicity – percentage change in NK cell cytotoxicity between unstimulated (natural) and IL-2-activated conditions (β = −0.25, p = 0.048)
+  comparison:
+    type: continuous
+  significance: significant
