@@ -672,7 +672,7 @@ claims:
   author_certainty: demonstrated
   backed_by:
   - e05
-  rests_on: figure
+  rests_on: both
   notes: Macroautophagy and regulation of autophagy appear only in the HC column of Fig 3G; authors read this as reduced clearance
     capacity in PD.
   locator:
