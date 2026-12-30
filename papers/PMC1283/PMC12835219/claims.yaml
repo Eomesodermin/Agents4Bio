@@ -86,3 +86,31 @@ claims:
     comparator:
       label: low NK cell infiltration fraction
   significance: significant
+- claim_id: PMC12835219.c04
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: novel NK cell and clinicopathologic prognostic score
+      description: weighted sum of N-category, T-category and age minus NK cell score
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: disease-specific survival
+  direction: not_stated
+  context_id: ctx3
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Further, high novel score was also significantly associated with poor disease-specific survival of gastric cancer in the TCGA cohort (Figure 5A, p = 0.002).
+  comparison:
+    type: two_group
+    comparator:
+      label: low novel score
+  significance: significant

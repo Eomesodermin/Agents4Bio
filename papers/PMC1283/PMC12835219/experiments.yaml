@@ -54,3 +54,12 @@ experiments:
   reported_unit: patient
   data_availability:
     kind: not_deposited
+- experiment_id: e04
+  locator: Figure 5A
+  assay: UNRESOLVED:NK cell-based prognostic score with survival analysis
+  context_id: ctx3
+  design: in_silico_reanalysis
+  reported_n: not_reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
