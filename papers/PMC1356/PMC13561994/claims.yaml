@@ -1,0 +1,58 @@
+schema_version: '0.4'
+paper_id: PMC13561994
+claims:
+- claim_id: PMC13561994.c01
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: CEA-specific chimeric antigen receptor
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of CEA-positive colorectal cancer cells
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D, E
+    quote: In contrast, CAR hESC-NK cells exhibited significantly enhanced killing activity specifically against CEA-positive cell lines (SW1116 and SW837 but not Caco-2) compared to hESC-NK cells (Figures 4D, E).
+  comparison:
+    type: two_group
+    comparator:
+      label: unmodified hESC-NK cells
+  significance: significant
+- claim_id: PMC13561994.c02
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: CAR-CEA hESC-derived NK cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: tumor volume
+  direction: decrease
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D, E
+    quote: Notably, in the CAR hESC-NK treatment group, tumor volumes began to decrease from the second week onward, with significant shrinkage observed (Figure 5D, E; Supplementary Figure 3B).
+  comparison:
+    type: two_group
+    comparator:
+      label: hESC-NK cells
+  significance: significant

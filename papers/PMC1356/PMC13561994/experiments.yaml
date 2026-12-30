@@ -1,0 +1,57 @@
+schema_version: '0.4'
+paper_id: PMC13561994
+models: []
+contexts:
+- context_id: ctx1
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not reported
+  strain_or_population: SW1116, SW837 and Caco-2 colorectal cancer cells co-cultured with hESC-derived NK cells
+- context_id: ctx2
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not reported
+  strain_or_population: mice bearing SW1116 colorectal cancer xenografts
+experiments:
+- experiment_id: e01
+  locator: Figure 4E
+  assay: UNRESOLVED:LDH release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+- experiment_id: e02
+  locator: Figure 4D
+  assay: UNRESOLVED:IFN-gamma release assay
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+- experiment_id: e03
+  locator: Figure 5D, E
+  assay: UNRESOLVED:bioluminescence imaging of tumor burden
+  design: controlled_laboratory_experiment
+  context_id: ctx2
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+- experiment_id: e04
+  locator: Figure 5F
+  assay: UNRESOLVED:Kaplan-Meier survival analysis
+  design: controlled_laboratory_experiment
+  context_id: ctx2
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
