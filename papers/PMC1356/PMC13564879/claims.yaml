@@ -57,3 +57,31 @@ claims:
     figure_or_table: Figure 2B
     quote: In this context, CD14+ monocytes dominated the uptake regardless of the CM source, whereas NK cells consistently
       showed lower uptake (Figure B).
+- claim_id: PMC13564879.c03
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: IFN-gamma-treated cancer membrane coated IL-15 VLPSi-30 nanoparticle
+      description: virus-like mesoporous silica nanoparticle with 30 nm spikes, IL-15 loaded, coated with membrane from IFN-gamma-treated MDA-MB-231 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD25 expression on NK cells
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  comparison:
+    type: two_group
+    comparator:
+      label: bare IL15@VLPSi-30
+  significance: significant
+  backed_by:
+  - e03
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure D (IL-15 VLPSi NK activation figure)
+    quote: γCM/IL15@VLPSi-30 significantly upregulated CD25 expression compared to bare IL15@VLPSi-5 and IL15@VLPSi-30 and free CM or γCM controls (Figure D).
