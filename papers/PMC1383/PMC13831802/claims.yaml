@@ -1,0 +1,124 @@
+schema_version: '0.4'
+paper_id: PMC13831802
+claims:
+- claim_id: PMC13831802.c01
+  subject:
+    kind: measured_outcome
+    label: baseline IFN-gamma-based NK cell activity
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: ex vivo NK cell expansion capacity
+  direction: not_stated
+  context_id: ctx1
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Abstract
+    quote: Baseline NK cell activity showed a significant positive correlation with NK cell expansion capacity (r = 0.46, p = 0.007).
+  significance: significant
+  comparison:
+    type: continuous
+    comparator:
+      label: patients with lower baseline NK cell activity
+- claim_id: PMC13831802.c02
+  subject:
+    kind: measured_outcome
+    label: age
+    id: EFO:0000246
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: ex vivo NK cell expansion capacity
+  direction: "null"
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Abstract
+    quote: In contrast, age, leukocyte counts, peripheral NK cell frequency, and initial NK cell number were not significantly associated with expansion outcomes.
+  significance: not_significant
+  comparison:
+    type: continuous
+    comparator:
+      label: patients with lower age
+- claim_id: PMC13831802.c03
+  subject:
+    kind: measured_outcome
+    label: peripheral blood leukocyte count
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: ex vivo NK cell expansion capacity
+  direction: "null"
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Abstract
+    quote: In contrast, age, leukocyte counts, peripheral NK cell frequency, and initial NK cell number were not significantly associated with expansion outcomes.
+  significance: not_significant
+  comparison:
+    type: continuous
+    comparator:
+      label: patients with lower peripheral blood leukocyte count
+- claim_id: PMC13831802.c04
+  subject:
+    kind: measured_outcome
+    label: peripheral NK cell frequency
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: ex vivo NK cell expansion capacity
+  direction: "null"
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Abstract
+    quote: In contrast, age, leukocyte counts, peripheral NK cell frequency, and initial NK cell number were not significantly associated with expansion outcomes.
+  significance: not_significant
+  comparison:
+    type: continuous
+    comparator:
+      label: patients with lower peripheral NK cell frequency
+- claim_id: PMC13831802.c05
+  subject:
+    kind: measured_outcome
+    label: initial NK cell number
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: ex vivo NK cell expansion capacity
+  direction: "null"
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: text
+  locator:
+    section: Abstract
+    quote: In contrast, age, leukocyte counts, peripheral NK cell frequency, and initial NK cell number were not significantly associated with expansion outcomes.
+  significance: not_significant
+  comparison:
+    type: continuous
+    comparator:
+      label: patients with lower initial NK cell number
